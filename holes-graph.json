@@ -1,23 +1,27 @@
 {
- "updated": "2026-11-28T16:46:41Z",
+ "updated": "2026-11-28T16:58:07Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 271,
  "counts": {
   "open": 141,
   "blocked": 154,
-  "done": 519
+  "done": 524
  },
  "goalCounts": {
   "open": 0,
   "blocked": 21,
-  "done": 74
+  "done": 76
  },
  "subgoalCounts": {
   "open": 141,
   "blocked": 133,
-  "done": 445
+  "done": 448
  },
- "untagged": [],
+ "untagged": [
+  "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+  "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+  "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+ ],
  "legend": {
   "open": "All imported modules done — prove / verify next",
   "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that is not done yet)",
@@ -1166,7 +1170,8 @@
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
@@ -1205,7 +1210,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.besselCapacity_le_of_feasible — subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7 (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1240,7 +1246,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Bessel.IsBrownianPolar"
@@ -1289,7 +1296,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.isBrownianPolar_of_nonpos — subgoal of Lemma B.1, `T ≤ 0` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1324,7 +1332,8 @@
     "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.isNull_potential_eq_top — subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1360,7 +1369,8 @@
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
@@ -1410,7 +1420,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.lintegral_lt_top_of_le_one — subgoal of Lemma B.1, `d ≤ 1` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1442,7 +1453,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.nonnegPotential_congr_ae — subgoal of Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1474,7 +1486,9 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.nonnegPotential_const_mul — subgoal of Lemma B.1, homogeneity of the potential (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -1513,7 +1527,8 @@
     "Bessel.BesselKernel",
     "Bessel.BesselKernel::besselKernel.asymptotic_origin",
     "Bessel.BesselKernel::besselKernel.nonneg",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
@@ -1567,7 +1582,8 @@
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
-    "Bessel.IsBrownianPolar"
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Bessel.IsBrownianPolar"
@@ -1625,7 +1641,8 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
@@ -4588,6 +4605,59 @@
    "detail": "Verified (builds, no sorry)."
   },
   {
+   "id": "Bessel.NonnegPotentialBasic",
+   "label": "NonnegPotentialBasic",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "Definition 2.7 g_α ⋆ h: homogeneity",
+   "file": "WeakPathwiseIto/Bessel/NonnegPotentialBasic.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "kind": "goal",
+   "status": "done",
+   "deps": [
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
+   ],
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
+  },
+  {
+   "id": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "label": "nonnegPotential_const_mul",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Definition 2.7 g_α ⋆ h: homogeneity",
+   "parentGoal": "Bessel.NonnegPotentialBasic",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Bessel/NonnegPotentialBasic.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "Positive homogeneity of the potential: `g_α ⋆ (c h) = c (g_α ⋆ h)` for `c ≥ 0`, `α ≠ 0`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.NonnegPotential"
+   ],
+   "blockers": [],
+   "detail": "proved: BesselSpace.nonnegPotential_const_mul — subgoal of Definition 2.7 g_α ⋆ h: homogeneity (in Bessel.NonnegPotentialBasic) [UNTAGGED: add **Subgoal** (…) to its docstring] · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.Theorem26",
    "label": "Theorem26",
    "section": "Bessel",
@@ -7080,6 +7150,7 @@
    "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
@@ -7143,6 +7214,7 @@
    "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
@@ -7202,6 +7274,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7240,6 +7314,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7296,6 +7371,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7352,6 +7428,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7405,6 +7482,7 @@
    "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7443,6 +7521,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7500,6 +7579,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7558,6 +7638,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7614,6 +7695,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -7670,6 +7752,7 @@
    "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
@@ -7743,6 +7826,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
@@ -17167,7 +17251,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -17230,7 +17315,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.ac_add_const — subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17278,7 +17364,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.ac_of_test — subgoal of Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every interval (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17326,7 +17413,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.ac_primitive — subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17373,7 +17461,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.ae_comp_coord_zero_iff — subgoal of Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -17406,7 +17495,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.ae_deriv_primitive — subgoal of Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e. (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17457,7 +17547,8 @@
    "status": "blocked",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero"
@@ -17504,7 +17595,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.continuous_of_ac — subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -17534,7 +17626,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.coord_zero_apply — subgoal of Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -17564,7 +17657,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.coord_zero_single — subgoal of Remark 5.4 dim one, D1.2: `(t e_0 (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -17606,7 +17700,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -17664,7 +17759,8 @@
    "status": "blocked",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one"
@@ -17714,7 +17810,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.exists_test_integral_one — subgoal of Remark 5.4 dim one, D4.1: a test function of integral one (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17762,7 +17859,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.exists_vanish_off_Ioo — subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17814,7 +17912,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
@@ -17866,7 +17965,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.integral_comp_coord_zero — subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -17900,7 +18000,8 @@
    "status": "blocked",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo"
@@ -17953,7 +18054,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
@@ -18007,7 +18109,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
@@ -18061,7 +18164,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
@@ -18114,7 +18218,8 @@
    "status": "blocked",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv"
@@ -18161,7 +18266,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.isWeakDerivative_congr_ae — subgoal of Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of `f` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18201,7 +18307,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
@@ -18258,7 +18365,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
@@ -18311,7 +18419,8 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_zero_self — subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18361,7 +18470,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff — subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18409,7 +18519,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc — subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18459,7 +18570,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive"
@@ -18506,7 +18618,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.measurable_coord_zero — subgoal of Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18540,7 +18653,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.measurePreserving_coord_zero — subgoal of Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue measure on `ℝ` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18573,7 +18687,8 @@
    ],
    "status": "open",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.memLp_Icc_of_ae_eq — subgoal of Remark 5.4 dim one, D5.7: `L²` on intervals passes to an a.e. equal function (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18622,7 +18737,8 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.memLp_Icc_of_restrict_compact — subgoal of Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of `ℝ¹` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18671,7 +18787,8 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.memLp_restrict_compact_of_Icc — subgoal of Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18721,7 +18838,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc"
@@ -18768,7 +18886,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.memLp_two_Icc_of_continuous — subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18808,7 +18927,8 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
@@ -18863,7 +18983,8 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.multiIndex_cases — subgoal of Remark 5.4 dim one, D2.6: the multi-indices of order `≤ 1` in `ℕ¹` are `0` and `e_0` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -18908,7 +19029,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.order_eq_apply_zero — subgoal of Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18938,7 +19060,8 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.single_coord_zero — subgoal of Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -18973,7 +19096,8 @@
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.testDeriv_single_eq_deriv — subgoal of Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19018,7 +19142,9 @@
    ],
    "status": "done",
    "deps": [
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.testDeriv_zero — subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -19049,7 +19175,8 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.test_comp_coord_zero — subgoal of Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on `ℝ¹` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
@@ -19083,7 +19210,8 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.test_comp_single — subgoal of Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21302,7 +21430,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -21378,7 +21507,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff — subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21429,7 +21559,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.eLpNorm_le_liminf — subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21482,7 +21613,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
@@ -21540,7 +21672,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
@@ -21596,7 +21729,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exists_cutoff — subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21654,7 +21788,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -21713,7 +21848,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exists_smooth_approx — subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21764,7 +21900,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exists_weakGradient — subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21815,7 +21952,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exponents_case_a — subgoal of Remark 5.4 sufficient, S6.1: case (a (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21866,7 +22004,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exponents_case_b_le — subgoal of Remark 5.4 sufficient, S6.5: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21917,7 +22056,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exponents_case_b_r — subgoal of Remark 5.4 sufficient, S6.3: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21968,7 +22108,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exponents_case_b_sp — subgoal of Remark 5.4 sufficient, S6.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22019,7 +22160,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exponents_case_b_two_le — subgoal of Remark 5.4 sufficient, S6.4: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22070,7 +22212,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.gagliardo_clamp_le — subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22123,7 +22266,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.gagliardo_hessian_coord_le — subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22176,7 +22320,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.gagliardo_mul_cutoff_le — subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22237,7 +22382,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -22308,7 +22454,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -22375,7 +22522,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -22431,7 +22579,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
@@ -22484,7 +22633,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.isWeakGradient_mul_cutoff — subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22535,7 +22685,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.lintegral_compl_kernel_ge — subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22586,7 +22737,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.locallyIntegrable_of_memLp — subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22634,7 +22786,9 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.memLp_hessian_coord — subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
@@ -22674,7 +22828,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
@@ -22734,7 +22889,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -22793,7 +22949,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
@@ -22851,7 +23008,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memLp_restrict_mono_exponent — subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22902,7 +23060,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memLp_restrict_of_memLp — subgoal of Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22953,7 +23112,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23007,7 +23167,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
@@ -23063,7 +23224,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
@@ -23119,7 +23281,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
@@ -23176,7 +23339,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
@@ -23227,7 +23391,9 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.memWLoc_dim_zero — subgoal of Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in `W^{1,2}_loc` (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
@@ -23264,7 +23430,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
@@ -23320,7 +23487,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
@@ -23375,7 +23543,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memW_one_of_memW_two — subgoal of Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23426,7 +23595,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.multiIndex_cases — subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23477,7 +23647,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.norm_fderiv_eq_norm_gradient — subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23528,7 +23699,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
-    "Sobolev.MemWLoc"
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.tsum_le_of_antitone — subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23813,7 +23985,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "Verified (builds, no sorry)."
@@ -23855,7 +24028,8 @@
     "Occupation.OccupationSeminorm::occupationSeminorm.add_le",
     "Smooth.FollmerItoFormula",
     "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.abs_covariation_sub_le — subgoal of Theorem 5.1 proof, eqs. (19 (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -23891,7 +24065,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.contDiffBounded_sub — subgoal of Theorem 5.1 proof: `C²_b` is closed under differences, used for `F_m - F_k` (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -23927,7 +24102,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.gradient_smoothHessian_sub — subgoal of Theorem 5.1 proof: linearity of `∇` and `∇²` on `C²` (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -23963,7 +24139,9 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.isWeakDerivative_ae_unique — subgoal of Theorem 5.1 proof, uniqueness: weak derivatives are unique a.e., by the fundamental lemma of the calculus of variations (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -24000,7 +24178,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.isWeakHessian_ae — subgoal of Theorem 5.1 proof, uniqueness: weak Hessians are unique a.e. and a.e.-strongly measurable (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -24038,7 +24217,8 @@
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
     "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.pathwiseCovariation_sub — subgoal of Theorem 5.1 proof: linearity of the covariation on `C²_b` (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -24076,7 +24256,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.tendsto_covariation — subgoal of Theorem 5.1 proof, (20 (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -24114,7 +24295,8 @@
     "Main.WeakPathwiseIntegral",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
-    "Smooth.Proposition31"
+    "Smooth.Proposition31",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: theorem_5_1.tendsto_integral — subgoal of Theorem 5.1 proof, (22 (in Main.Theorem51Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -34757,6 +34939,90 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_3.maximal_lt_top_of_isLebesguePoint — subgoal of Theorem 2.3 proof: at a common Lebesgue point of the coordinates of a locally integrable `G`, some local maximal function of `G` is finite (in Sobolev.Theorem23Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Sobolev.WeakDerivativeBasic",
+   "label": "WeakDerivativeBasic",
+   "section": "Sobolev",
+   "sectionTitle": "§2.1 Sobolev spaces",
+   "paper": "Section 2.1 weak derivative: uniqueness, D^0",
+   "file": "WeakPathwiseIto/Sobolev/WeakDerivativeBasic.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 2
+   },
+   "paperGoal": false,
+   "verified": true,
+   "kind": "goal",
+   "status": "done",
+   "deps": [
+    "Sobolev.IsWeakDerivative",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+   ],
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
+  },
+  {
+   "id": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "label": "ae_unique",
+   "kind": "subgoal",
+   "section": "Sobolev",
+   "sectionTitle": "§2.1 Sobolev spaces",
+   "paper": "subgoal of Section 2.1 weak derivative: uniqueness, D^0",
+   "parentGoal": "Sobolev.WeakDerivativeBasic",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Sobolev/WeakDerivativeBasic.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "Weak derivatives are unique almost everywhere (fundamental lemma of the calculus of variations).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Sobolev.IsWeakDerivative"
+   ],
+   "blockers": [],
+   "detail": "proved: IsWeakDerivative.ae_unique — subgoal of Section 2.1 weak derivative: uniqueness, D^0 (in Sobolev.WeakDerivativeBasic) [UNTAGGED: add **Subgoal** (…) to its docstring] · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "label": "testDeriv_zero",
+   "kind": "subgoal",
+   "section": "Sobolev",
+   "sectionTitle": "§2.1 Sobolev spaces",
+   "paper": "subgoal of Section 2.1 weak derivative: uniqueness, D^0",
+   "parentGoal": "Sobolev.WeakDerivativeBasic",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Sobolev/WeakDerivativeBasic.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "The order-`0` test derivative is the function itself: `D^0 ψ = ψ`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Sobolev.IsWeakDerivative"
+   ],
+   "blockers": [],
+   "detail": "proved: IsWeakDerivative.testDeriv_zero — subgoal of Section 2.1 weak derivative: uniqueness, D^0 (in Sobolev.WeakDerivativeBasic) [UNTAGGED: add **Subgoal** (…) to its docstring] · axioms: propext, Classical.choice, Quot.sound"
   }
  ],
  "edges": [
@@ -39924,6 +40190,156 @@
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.supFn_props",
    "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.NonnegPotentialBasic",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "to": "Bessel.NonnegPotentialBasic",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26",
@@ -55936,6 +56352,21 @@
    "kind": "hard"
   },
   {
+   "from": "Sobolev.IsWeakDerivative",
+   "to": "Sobolev.WeakDerivativeBasic",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakDerivative",
+   "to": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakDerivative",
+   "to": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "kind": "hard"
+  },
+  {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53",
    "kind": "hard"
@@ -61799,6 +62230,506 @@
    "from": "Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint",
    "to": "Sobolev.Theorem23Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.gradient_smoothHessian_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.isWeakHessian_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.pathwiseCovariation_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.tendsto_covariation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.tendsto_integral",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Sobolev.WeakDerivativeBasic",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Sobolev.WeakDerivativeBasic",
+   "kind": "subgoal"
   }
  ],
  "drawEdges": [
@@ -63497,6 +64428,82 @@
   {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.supFn"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "to": "Bessel.NonnegPotentialBasic"
   },
   {
    "from": "Bessel.Theorem26",
@@ -68975,6 +69982,14 @@
    "to": "Sobolev.MemWLoc"
   },
   {
+   "from": "Sobolev.IsWeakDerivative",
+   "to": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
+  },
+  {
+   "from": "Sobolev.IsWeakDerivative",
+   "to": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+  },
+  {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
   },
@@ -70517,6 +71532,194 @@
   {
    "from": "Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint",
    "to": "Sobolev.Theorem23Steps"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.gradient_smoothHessian_sub"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Sobolev.WeakDerivativeBasic"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Sobolev.WeakDerivativeBasic"
   }
  ],
  "difficultyCounts": {

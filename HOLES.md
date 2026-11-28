@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T16:46:41Z  
-**`sorry` occurrences:** 271 · 141 open · 154 blocked · 519 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 74} · subgoals {'open': 141, 'blocked': 133, 'done': 445} · 12 file(s) with `sorry`.
+**Updated:** 2026-11-28T16:58:07Z  
+**`sorry` occurrences:** 271 · 141 open · 154 blocked · 524 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 76} · subgoals {'open': 141, 'blocked': 133, 'done': 448} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -130,6 +130,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar` | subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero | 1 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
 | open | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 1 |
+| done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7 g_α ⋆ h: homogeneity (untagged) | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv` | subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one` | subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff` | subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 | 1 |
@@ -750,6 +751,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.Theorem23Steps::theorem_2_3.lintegral_kernel_le_maximal` | subgoal of Theorem 2.3 proof: Lemma 2.2 for vector- or operator-valued integrands, with the maximal radius enlarged to any `R ≥ diam Q` | 0 |
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le` | subgoal of Theorem 2.3 proof: the gradient of `∂_i f` is dominated by the Hessian | 0 |
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint` | subgoal of Theorem 2.3 proof: at a common Lebesgue point of the coordinates of a locally integrable `G`, some local maximal function of `G` is finite | 0 |
+| done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique` | subgoal of Section 2.1 weak derivative: uniqueness, D^0 (untagged) | 0 |
+| done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero` | subgoal of Section 2.1 weak derivative: uniqueness, D^0 (untagged) | 0 |
 
 ## All modules by section
 
@@ -786,6 +789,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.Theorem21Second` |  | 0 |  |
 | done | `Sobolev.Theorem23` | Theorem 2.3 | 0 |  |
 | done | `Sobolev.Theorem23Steps` |  | 0 |  |
+| done | `Sobolev.WeakDerivativeBasic` | Section 2.1 weak derivative: uniqueness, D^0 | 0 |  |
 
 ### §2.2 Bessel potentials, capacity, polar sets
 
@@ -797,6 +801,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.BesselCapacity`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
+| done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | blocked | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
 | blocked | `Bessel.Theorem26Steps` |  | 39 | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv`, `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.dim_zero`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_potential`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator`, `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff`, `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel`, `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_potential`, `Bessel.Theorem26Steps::theorem_2_6.potential_injective`, `Bessel.Theorem26Steps::theorem_2_6.potential_potential`, `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq`, `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
 | blocked | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |

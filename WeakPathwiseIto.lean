@@ -20,6 +20,7 @@ public import WeakPathwiseIto.Basic.SmoothHessian
 public import WeakPathwiseIto.Basic.WeakLpTendsto
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.NonnegPotential
+public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
 public import WeakPathwiseIto.Bessel.BesselKernel
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
@@ -83,6 +84,7 @@ public import WeakPathwiseIto.Smooth.PathwiseCovariation
 public import WeakPathwiseIto.Smooth.Proposition31
 public import WeakPathwiseIto.Sobolev.IsLebesguePoint
 public import WeakPathwiseIto.Sobolev.IsWeakDerivative
+public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 public import WeakPathwiseIto.Sobolev.Lemma22

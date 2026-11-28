@@ -5,6 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
+public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.MemW2PlusS
@@ -120,24 +121,7 @@ theorem memLp_hessian_coord {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : 
   have hord : IsWeakDerivative.order (Pi.single i 1 + Pi.single j 1 : Fin d → ℕ) ≤ 2 := by
     simp [IsWeakDerivative.order, Finset.sum_add_distrib]
   obtain ⟨g, hg, hgp⟩ := hF.2 _ hord
-  refine hgp.ae_eq ?_
-  obtain ⟨_, hgl, hgi⟩ := hg
-  obtain ⟨_, hgl', hgi'⟩ := hH i j
-  have h0 := ae_eq_zero_of_integral_contDiff_smul_eq_zero (hgl.sub hgl') fun φ hφ hφc => by
-    have hne : ((-1 : ℝ) ^ IsWeakDerivative.order (Pi.single i 1 + Pi.single j 1 : Fin d → ℕ))
-        ≠ 0 := pow_ne_zero _ (by norm_num)
-    have heq : ∫ x, g x * φ x = ∫ x, Rd.coord i (H x (Rd.basisVec j)) * φ x :=
-      mul_left_cancel₀ hne ((hgi φ hφ hφc).symm.trans (hgi' φ hφ hφc))
-    have hi : Integrable (fun x => φ x • g x) :=
-      hgl.integrable_smul_left_of_hasCompactSupport hφ.continuous hφc
-    have hi' : Integrable (fun x => φ x • Rd.coord i (H x (Rd.basisVec j))) :=
-      hgl'.integrable_smul_left_of_hasCompactSupport hφ.continuous hφc
-    simp only [Pi.sub_apply, smul_sub]
-    rw [integral_sub hi hi']
-    simp only [smul_eq_mul, mul_comm (φ _)]
-    rw [heq, sub_self]
-  filter_upwards [h0] with x hx
-  exact sub_eq_zero.1 hx
+  exact hgp.ae_eq (IsWeakDerivative.ae_unique hg (hH i j))
 
 /-- **Subgoal** (Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most
 that of `∇²F`, `|(A)_{ij}| ≤ ‖A‖`). -/
@@ -355,13 +339,7 @@ theorem memWLoc_dim_zero (F : Rd 0 → ℝ) : MemWLoc 1 2 F := by
   refine ⟨hK, fun α _ => ⟨F, ⟨hli, hli, fun φ hφ hφc => ?_⟩, hK⟩⟩
   have hα : α = 0 := Subsingleton.elim _ _
   subst hα
-  have hdir : IsWeakDerivative.directions (0 : Fin 0 → ℕ) = [] := by
-    simp [IsWeakDerivative.directions, List.flatMap_eq_nil_iff]
-  have ht : ∀ x, IsWeakDerivative.testDeriv 0 φ x = φ x := fun x => by
-    unfold IsWeakDerivative.testDeriv
-    generalize IsWeakDerivative.directions (0 : Fin 0 → ℕ) = l at hdir ⊢
-    subst hdir
-    simp
+  have ht : ∀ x, IsWeakDerivative.testDeriv 0 φ x = φ x := IsWeakDerivative.testDeriv_zero φ
   simp only [ht, IsWeakDerivative.order, Pi.zero_apply, Finset.sum_const_zero, pow_zero, one_mul]
 
 /-! ### S7. `∇F ∈ L²_loc` -/

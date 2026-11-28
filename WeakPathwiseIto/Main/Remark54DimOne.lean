@@ -5,6 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
+public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.MemWLoc
 
 /-! # Remark 5.4, dimension one: subgoal decomposition
@@ -151,12 +152,7 @@ theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) 
 /-- **Subgoal** (Remark 5.4 dim one, D2.4: the zeroth test derivative is the function). -/
 theorem testDeriv_zero {d : ℕ} (ψ : Rd d → ℝ) (v : Rd d) :
     IsWeakDerivative.testDeriv 0 ψ v = ψ v := by
-  have hdir : IsWeakDerivative.directions (0 : Fin d → ℕ) = [] := by
-    simp [IsWeakDerivative.directions, List.flatMap_eq_nil_iff]
-  unfold IsWeakDerivative.testDeriv
-  generalize IsWeakDerivative.directions (0 : Fin d → ℕ) = l at hdir ⊢
-  subst hdir
-  simp
+  exact IsWeakDerivative.testDeriv_zero ψ v
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹`). -/
 theorem order_eq_apply_zero (α : Fin 1 → ℕ) : IsWeakDerivative.order α = α 0 := by

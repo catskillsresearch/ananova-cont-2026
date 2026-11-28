@@ -5,6 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
+public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.Theorem26
 public import WeakPathwiseIto.Sobolev.MemW
@@ -97,13 +98,8 @@ theorem besselCapacity_superlevel_le {α : ℝ} (hα : α ≠ 0) {p : ℝ} (hp :
   have hp0 : 0 < p := zero_lt_one.trans hp
   have hci : 0 ≤ c⁻¹ := inv_nonneg.2 hc.le
   have hpot : BesselSpace.nonnegPotential d α (fun x => c⁻¹ * h x) =
-      fun x => ENNReal.ofReal c⁻¹ * BesselSpace.nonnegPotential d α h x := by
-    funext x
-    simp only [BesselSpace.nonnegPotential, hα, ite_false, ENNReal.ofReal_mul hci]
-    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    congr 1
-    funext y
-    ring
+      fun x => ENNReal.ofReal c⁻¹ * BesselSpace.nonnegPotential d α h x :=
+    BesselSpace.nonnegPotential_const_mul hα hci h
   have hfeas : ∀ x ∈ {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x},
       1 ≤ BesselSpace.nonnegPotential d α (fun x => c⁻¹ * h x) x := by
     intro x hx
