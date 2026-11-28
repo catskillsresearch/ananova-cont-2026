@@ -221,9 +221,66 @@ theorem besselKernel_sub_comm {α : ℝ} (x y : Rd d) :
 `∫ |h(x)| ν(|x - x₀|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x₀)` (the point `x = x₀` is null). -/
 theorem lintegral_le_norm_add_potential (hd : 2 ≤ d) : ∃ C : ℝ≥0, ∀ (h : Rd d → ℝ) (x₀ : Rd d),
     ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) ≤
-      C * ∫⁻ x, ‖h x‖ₑ + C * BesselSpace.nonnegPotential d 2 (fun x => |h x|) x₀ := by
-  have := @potentialProfile_le_besselKernel
-  sorry
+      (C * ∫⁻ x, ‖h x‖ₑ) + C * BesselSpace.nonnegPotential d 2 (fun x => |h x|) x₀ := by
+  obtain ⟨C₀, hC₀⟩ := potentialProfile_le_besselKernel hd
+  refine ⟨(max C₀ 1).toNNReal, fun h x₀ => ?_⟩
+  set C : ℝ≥0 := (max C₀ 1).toNNReal with hC
+  have hC1 : (1 : ℝ) ≤ max C₀ 1 := le_max_right _ _
+  have hCe : (C : ℝ≥0∞) = ENNReal.ofReal (max C₀ 1) := rfl
+  have hC0 : (C : ℝ≥0∞) ≠ 0 := by
+    rw [hCe]; exact (ENNReal.ofReal_pos.2 (by linarith)).ne'
+  set G : Rd d → ℝ≥0∞ := fun x => ENNReal.ofReal (besselKernel d 2 (x - x₀)) with hG_def
+  have hG : AEMeasurable G :=
+    ((besselKernel.integrable (d := d) (α := 2) two_pos).aestronglyMeasurable.comp_measurePreserving
+      (measurePreserving_sub_right volume x₀)).aemeasurable.ennreal_ofReal
+  have : Nontrivial (Rd d) :=
+    Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace, Fintype.card_fin]; omega)
+  have hne : ∀ᵐ x ∂(volume : Measure (Rd d)), x ≠ x₀ := by
+    rw [ae_iff]; simp
+  have hpt : ∀ᵐ x ∂(volume : Measure (Rd d)),
+      ENNReal.ofReal (potentialProfile d ‖x - x₀‖) ≤ C * (1 + G x) := by
+    filter_upwards [hne] with x hx
+    have hg := besselKernel.nonneg (d := d) (α := 2) two_pos (x - x₀)
+    calc ENNReal.ofReal (potentialProfile d ‖x - x₀‖)
+        ≤ ENNReal.ofReal (max C₀ 1 * (1 + besselKernel d 2 (x - x₀))) :=
+          ENNReal.ofReal_le_ofReal ((hC₀ (x - x₀) (sub_ne_zero.2 hx)).trans
+            (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)))
+      _ = C * (1 + G x) := by
+          rw [ENNReal.ofReal_mul (by linarith), ENNReal.ofReal_add zero_le_one hg,
+            ENNReal.ofReal_one, hCe]
+  obtain ⟨φ, hφm, hφle, hφeq⟩ := exists_measurable_le_lintegral_eq volume
+    (fun x => ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖))
+  have hden0 : ∀ x, (C : ℝ≥0∞) * (1 + G x) ≠ 0 := fun x =>
+    mul_ne_zero hC0 (by simp)
+  have hdentop : ∀ x, (C : ℝ≥0∞) * (1 + G x) ≠ ⊤ := fun x =>
+    ENNReal.mul_ne_top ENNReal.coe_ne_top (by simp [G])
+  set ψ : Rd d → ℝ≥0∞ := fun x => φ x / (C * (1 + G x)) with hψ_def
+  have hψ : AEMeasurable ψ :=
+    hφm.aemeasurable.div (aemeasurable_const.mul (aemeasurable_const.add hG))
+  have hψle : ∀ᵐ x ∂(volume : Measure (Rd d)), ψ x ≤ ‖h x‖ₑ := by
+    filter_upwards [hpt] with x hx
+    exact ENNReal.div_le_of_le_mul ((hφle x).trans (by dsimp only; gcongr))
+  have hφψ : ∀ x, φ x = C * ψ x + C * (G x * ψ x) := fun x => by
+    have : φ x / (C * (1 + G x)) * (C * (1 + G x)) = φ x :=
+      ENNReal.div_mul_cancel (hden0 x) (hdentop x)
+    calc φ x = ψ x * (C * (1 + G x)) := this.symm
+      _ = _ := by ring
+  have hsym : ∀ y, G y = ENNReal.ofReal (besselKernel d 2 (x₀ - y)) := fun y => by
+    show ENNReal.ofReal (besselKernel d 2 (y - x₀)) = _
+    rw [besselKernel_sub_comm]
+  rw [hφeq]
+  calc ∫⁻ x, φ x = ∫⁻ x, C * ψ x + C * (G x * ψ x) := lintegral_congr hφψ
+    _ = (C * ∫⁻ x, ψ x) + C * ∫⁻ x, G x * ψ x := by
+        rw [lintegral_add_left' (hψ.const_mul _), lintegral_const_mul' _ _ ENNReal.coe_ne_top,
+          lintegral_const_mul' _ _ ENNReal.coe_ne_top]
+    _ ≤ (C * ∫⁻ x, ‖h x‖ₑ) + C * BesselSpace.nonnegPotential d 2 (fun x => |h x|) x₀ := by
+        gcongr (C : ℝ≥0∞) * ?_ + (C : ℝ≥0∞) * ?_
+        · exact lintegral_mono_ae hψle
+        · simp only [BesselSpace.nonnegPotential, show (2 : ℝ) ≠ 0 by norm_num, ite_false]
+          apply lintegral_mono_ae
+          filter_upwards [hψle] with y hy
+          rw [hsym y, ← Real.enorm_eq_ofReal_abs]
+          gcongr
 
 /-- **Subgoal** (Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0`). -/
 theorem nonnegPotential_congr_ae {α : ℝ} (hα : α ≠ 0) {h h' : Rd d → ℝ} (hh : h =ᵐ[volume] h') :
