@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:39:18Z  
-**`sorry` occurrences:** 206 · 72 open · 162 blocked · 699 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 623} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:40:10Z  
+**`sorry` occurrences:** 206 · 72 open · 162 blocked · 700 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 624} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -239,6 +239,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto` | subgoal of Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential` | subgoal of Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials: `∂_j (g_α ⋆ F | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one` | subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff` | subgoal of Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self` | subgoal of Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr` | subgoal of Theorem 2.6, T6.2 helper, test-derivative commutation | 0 |

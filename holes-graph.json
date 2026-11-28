@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:39:18Z",
+ "updated": "2026-11-28T21:40:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 699
+  "done": 700
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 623
+  "done": 624
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 62
+    "theorem": 63
    },
    "paperGoal": false,
    "verified": false,
@@ -8050,6 +8050,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
@@ -9813,6 +9814,40 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "label": "isWeakDerivative_single_of_contDiff",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_single_of_contDiff — subgoal of Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -44096,6 +44131,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -47303,6 +47343,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -68376,6 +68421,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -71426,6 +71476,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -72162,6 +72217,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient",
    "to": "Sobolev.Theorem21Second",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "uses"
   },
   {
@@ -73022,6 +73082,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "hard"
   },
   {
@@ -75202,6 +75267,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self"
   },
   {
@@ -76147,6 +76216,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -82890,6 +82963,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self"
   },
   {
@@ -83367,6 +83444,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

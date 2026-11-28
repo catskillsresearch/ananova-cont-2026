@@ -432,6 +432,28 @@ theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyInt
   refine ⟨hf, hf, fun φ _ _ => ?_⟩
   simp [IsWeakDerivative.testDeriv_zero, IsWeakDerivative.order]
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak
+derivative (integration by parts)). -/
+theorem isWeakDerivative_single_of_contDiff {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 1 u)
+    (i : Fin d) :
+    IsWeakDerivative (Pi.single i 1) u (fun x => fderiv ℝ u x (Rd.basisVec i)) := by
+  have hdc : Continuous fun x => fderiv ℝ u x (Rd.basisVec i) :=
+    (hu.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  refine ⟨hu.continuous.locallyIntegrable, hdc.locallyIntegrable, fun φ hφ hφc => ?_⟩
+  have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by exact_mod_cast le_top)
+  have hφd : Continuous fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hφdc : HasCompactSupport fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
+  have hord : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  simp only [theorem_2_1_first.testDeriv_single, hord, pow_one, neg_one_mul]
+  refine integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable ?_ ?_ ?_
+    (fun x _ => (hu.differentiable one_ne_zero) x) (fun x _ => (hφ1.differentiable one_ne_zero) x)
+  · exact (hdc.mul hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left
+  · exact (hu.continuous.mul hφd).integrable_of_hasCompactSupport hφdc.mul_left
+  · exact (hu.continuous.mul hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
