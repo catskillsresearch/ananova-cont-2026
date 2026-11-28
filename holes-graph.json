@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:05:14Z",
+ "updated": "2026-11-28T18:06:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 225,
+ "sorryCount": 224,
  "counts": {
-  "open": 95,
+  "open": 94,
   "blocked": 156,
-  "done": 585
+  "done": 586
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 95,
+  "open": 94,
   "blocked": 135,
-  "done": 509
+  "done": 510
  },
  "untagged": [],
  "legend": {
@@ -17791,7 +17791,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 21,
+   "sorryCount": 20,
    "holes": [
     "memLp_restrict_compact_of_Icc",
     "memLp_Icc_of_restrict_compact",
@@ -17810,7 +17810,6 @@
     "integral_primitive_mul_deriv",
     "integral_sub_mul_deriv_eq_zero",
     "locallyIntegrable_primitive",
-    "ac_add_const",
     "exists_weakDeriv_real",
     "exists_ac_of_memWLoc",
     "exists_continuous_rep_of_isWeakDerivative"
@@ -17873,7 +17872,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
@@ -17895,7 +17893,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "21 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "20 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -17907,10 +17905,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.ac_add_const"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17919,33 +17915,16 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.ac_add_const — subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "61 tokens; 4 binders; cites 0",
-    "features": {
-     "tokens": 61,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.ac_add_const — subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
@@ -18343,7 +18322,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
@@ -18408,7 +18386,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
@@ -22204,12 +22181,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 33 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 32 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 33,
+     "deep": 32,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22890,12 +22867,12 @@
     "score": 56.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "77 tokens; 2 binders; cites 4; 15 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4; 14 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23450,12 +23427,12 @@
     "score": 40.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 2; 13 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 2; 12 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 2,
-     "deep": 13,
+     "deep": 12,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23512,12 +23489,12 @@
     "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "86 tokens; 4 binders; cites 3; 23 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 22 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 23,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23570,12 +23547,12 @@
     "score": 37.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "41 tokens; 1 binders; cites 1; 15 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1; 14 more unfinished underneath",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -73711,7 +73688,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 38,
+   "T2": 37,
    "T3": 35,
    "T4": 20,
    "T5": 2

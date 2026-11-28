@@ -416,7 +416,8 @@ derivative). -/
 theorem ac_add_const {P : ℝ → ℝ} (hP : ∀ a b, AbsolutelyContinuousOnInterval P a b) (c : ℝ) :
     (∀ a b, AbsolutelyContinuousOnInterval (fun t => P t + c) a b) ∧
       deriv (fun t => P t + c) = deriv P := by
-  sorry
+  refine ⟨fun a b => (hP a b).add (contDiffOn_const (c := c)).absolutelyContinuousOnInterval,
+    funext fun t => deriv_add_const c⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.7: `L²` on intervals passes to an a.e. equal function). -/
 theorem memLp_Icc_of_ae_eq {h h' : ℝ → ℝ} (hh : h =ᵐ[volume] h')

@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:05:14Z",
+ "updated": "2026-11-28T18:06:25Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 38,
+   "T2": 37,
    "T3": 35,
    "T4": 20,
    "T5": 2
@@ -179,24 +179,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-   "score": 26.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "61 tokens; 4 binders; cites 0",
-   "features": {
-    "tokens": 61,
-    "binders": 4,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
@@ -2333,12 +2315,12 @@
    "score": 37.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 15 more unfinished underneath",
+   "reason": "41 tokens; 1 binders; cites 1; 14 more unfinished underneath",
    "features": {
     "tokens": 41,
     "binders": 1,
     "uses": 1,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2405,12 +2387,12 @@
    "score": 40.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 2; 13 more unfinished underneath",
+   "reason": "38 tokens; 1 binders; cites 2; 12 more unfinished underneath",
    "features": {
     "tokens": 38,
     "binders": 1,
     "uses": 2,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2495,12 +2477,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 23 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 22 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 23,
+    "deep": 22,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3005,12 +2987,12 @@
    "score": 56.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 15 more unfinished underneath",
+   "reason": "77 tokens; 2 binders; cites 4; 14 more unfinished underneath",
    "features": {
     "tokens": 77,
     "binders": 2,
     "uses": 4,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3503,12 +3485,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 33 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 32 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 33,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": false,
