@@ -45,7 +45,11 @@ theorem isBrownianPolar_of_nonpos {T : ℝ} (hT : T ≤ 0) (S : Set (Rd d)) :
 point, where `ν(0) = 0`), so `E = ∅` works. -/
 theorem lintegral_lt_top_of_le_one (hd : d ≤ 1) {h : Rd d → ℝ} (hh : Integrable h) (x₀ : Rd d) :
     ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤ := by
-  sorry
+  rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hd with rfl | rfl
+  · have : ∀ x : Rd 0, ‖x - x₀‖ = 0 := fun x => by simp [Subsingleton.elim x x₀]
+    simp [potentialProfile, this]
+  · simp only [potentialProfile, ite_true, ENNReal.ofReal_one, mul_one]
+    exact hh.2
 
 /-- **Subgoal** (Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4)):
 `g_2(x) ≥ c log(1/|x|)` near `0` for some `c > 0`. -/

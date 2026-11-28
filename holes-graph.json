@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:28:20Z",
+ "updated": "2026-11-28T16:28:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 291,
+ "sorryCount": 290,
  "counts": {
-  "open": 154,
+  "open": 153,
   "blocked": 161,
-  "done": 499
+  "done": 500
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 154,
+  "open": 153,
   "blocked": 140,
-  "done": 425
+  "done": 426
  },
  "untagged": [],
  "legend": {
@@ -1137,9 +1137,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
-    "lintegral_lt_top_of_le_one",
     "besselKernel_two_ge_log",
     "potentialProfile_le_of_le",
     "potentialProfile_le_besselKernel",
@@ -1177,14 +1176,13 @@
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
-    "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
     "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "9 sorry: lintegral_lt_top_of_le_one, besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, nonnegPotential_const_mul, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
+   "detail": "8 sorry: besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, nonnegPotential_const_mul, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1443,10 +1441,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.lintegral_lt_top_of_le_one"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1455,35 +1451,17 @@
    "doc": "**Subgoal** (Lemma B.1, `d ≤ 1`): \"the case `d = 1` is trivial since `ν ≡ 1`\" (and `ℝ⁰` is a point, where `ν(0) = 0`), so `E = ∅` works.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_1.lintegral_lt_top_of_le_one — subgoal of Lemma B.1, `d ≤ 1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 5.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "53 tokens; 1 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 53,
-     "binders": 1,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_1.lintegral_lt_top_of_le_one — subgoal of Lemma B.1, `d ≤ 1` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae",
@@ -1720,7 +1698,6 @@
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
-    "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
@@ -70959,7 +70936,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 51,
+   "T1": 50,
    "T2": 53,
    "T3": 34,
    "T4": 15,
