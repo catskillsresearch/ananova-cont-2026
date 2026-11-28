@@ -157,12 +157,113 @@ theorem IsNull.iUnion {α : ℝ} {p : ℝ≥0∞} {S : ℕ → Set (Rd d)} (h : 
   simp only [IsNull] at h
   simp [h]
 
+/-- **Subgoal** (Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π)} δ^{(α-d)/2}/δ` is nonincreasing in `|z|` for `δ > 0`). -/
+theorem besselKernel_slice_le {α : ℝ} {z w : Rd d} (h : ‖w‖ ≤ ‖z‖) {δ : ℝ} (hδ : 0 < δ) :
+    Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ ≤
+      Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ := by
+  have hsq : ‖w‖ * ‖w‖ ≤ ‖z‖ * ‖z‖ := mul_self_le_mul_self (norm_nonneg w) h
+  have he : Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) ≤ Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) :=
+    Real.exp_le_exp.2 (div_le_div_of_nonneg_right (by nlinarith [Real.pi_pos]) hδ.le)
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right he (Real.exp_pos _).le) (Real.rpow_nonneg hδ.le _)) hδ.le
+
+/-- **Subgoal** (Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued
+function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice,
+or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry`)
+`g_α` is continuous by dominated convergence; elsewhere `g_α(z) = 0`). -/
+theorem lowerSemicontinuous_besselKernel {α : ℝ} (hα : 0 < α) :
+    LowerSemicontinuous fun z : Rd d => ENNReal.ofReal (besselKernel d α z) := by
+  intro z
+  set k : Rd d → ℝ → ℝ := fun z δ => Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ with hk
+  have hknn : ∀ z, ∀ δ, 0 < δ → 0 ≤ k z δ := fun z δ hδ =>
+    div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+      (Real.rpow_nonneg hδ.le _)) hδ.le
+  -- continuity of the kernel at `z` from a dominating integrable slice
+  have hcont : ∀ w : Rd d, ∀ U ∈ 𝓝 z, (∀ z' ∈ U, ‖w‖ ≤ ‖z'‖) →
+      IntegrableOn (k w) (Ioi 0) → ContinuousAt (fun z => ENNReal.ofReal (besselKernel d α z)) z := by
+    intro w U hU hUw hw
+    refine ENNReal.continuous_ofReal.continuousAt.comp ?_
+    unfold besselKernel
+    refine continuousAt_const.mul ?_
+    refine continuousAt_of_dominated (bound := k w) ?_ ?_ hw ?_
+    · exact Eventually.of_forall fun z' => by
+        have : Measurable (k z') := by rw [hk]; fun_prop
+        exact this.aestronglyMeasurable
+    · filter_upwards [hU] with z' hz'
+      filter_upwards [ae_restrict_mem measurableSet_Ioi] with δ hδ
+      rw [Real.norm_of_nonneg (hknn z' δ hδ)]
+      exact besselKernel_slice_le (hUw z' hz') hδ
+    · exact Eventually.of_forall fun δ => by
+        have : Continuous fun z => k z δ := by rw [hk]; fun_prop
+        exact this.continuousAt
+  by_cases hz : z = 0
+  · by_cases hi : IntegrableOn (k z) (Ioi 0)
+    · exact (hcont z univ univ_mem (fun z' _ => by rw [hz, norm_zero]; exact norm_nonneg _) hi).lowerSemicontinuousAt
+    · have h0 : besselKernel d α z = 0 := by
+        unfold besselKernel
+        rw [integral_undef hi, mul_zero]
+      intro s hs
+      have hs' : s < ENNReal.ofReal (besselKernel d α z) := hs
+      rw [h0, ENNReal.ofReal_zero] at hs'
+      exact absurd hs' not_lt_zero
+  · -- pick `w` with `‖w‖ < ‖z‖` and an integrable slice
+    have hae0 := (besselKernel.integrable_uncurry (d := d) hα).prod_right_ae
+    have hae : ∀ᵐ w : Rd d, IntegrableOn (k w) (Ioi 0) := by
+      filter_upwards [hae0] with w hw
+      exact hw
+    have hpos : (volume : Measure (Rd d)) (Metric.ball (0 : Rd d) ‖z‖) ≠ 0 :=
+      (Metric.measure_ball_pos (volume : Measure (Rd d)) (0 : Rd d) (norm_pos_iff.2 hz)).ne'
+    have hnb : (ae ((volume : Measure (Rd d)).restrict (Metric.ball (0 : Rd d) ‖z‖))).NeBot :=
+      ae_restrict_neBot.2 hpos
+    have hboth : ∀ᵐ w ∂((volume : Measure (Rd d)).restrict (Metric.ball (0 : Rd d) ‖z‖)),
+        IntegrableOn (k w) (Ioi 0) ∧ w ∈ Metric.ball (0 : Rd d) ‖z‖ :=
+      (ae_restrict_of_ae hae).and (ae_restrict_mem Metric.isOpen_ball.measurableSet)
+    obtain ⟨w, hw, hwb⟩ := hboth.exists
+    have hwz : ‖w‖ < ‖z‖ := by simpa using hwb
+    refine (hcont w {z' | ‖w‖ < ‖z'‖} ?_ (fun z' hz' => le_of_lt hz') hw).lowerSemicontinuousAt
+    exact (isOpen_lt continuous_const continuous_norm).mem_nhds hwz
+
 /-- **Subgoal** (Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`:
 Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0`). -/
 theorem lowerSemicontinuous_nonnegPotential {α : ℝ} (hα : 0 < α) {h : Rd d → ℝ}
     (hm : Measurable h) (h0 : 0 ≤ h) :
     LowerSemicontinuous (BesselSpace.nonnegPotential d α h) := by
-  sorry
+  have hG := lowerSemicontinuous_besselKernel (d := d) hα
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d α z) := hG.measurable
+  intro x t ht
+  simp only [BesselSpace.nonnegPotential, hα.ne', ite_false] at ht ⊢
+  by_contra hcon
+  rw [Filter.not_eventually] at hcon
+  obtain ⟨xs, hxs, hle⟩ := exists_seq_forall_of_frequently hcon
+  simp only [not_lt] at hle
+  have hpt : ∀ y, ENNReal.ofReal (besselKernel d α (x - y)) * ENNReal.ofReal (h y) ≤
+      liminf (fun n => ENNReal.ofReal (besselKernel d α (xs n - y)) * ENNReal.ofReal (h y)) atTop := by
+    intro y
+    refine le_of_not_gt fun hlt => ?_
+    obtain ⟨s, hs2, hs⟩ := exists_between hlt
+    by_cases hc : ENNReal.ofReal (h y) = 0
+    · rw [hc, mul_zero] at hs; exact absurd hs not_lt_zero
+    have hcf : ENNReal.ofReal (h y) ≠ ∞ := ENNReal.ofReal_ne_top
+    have hs' : s / ENNReal.ofReal (h y) < ENNReal.ofReal (besselKernel d α (x - y)) :=
+      (ENNReal.div_lt_iff (Or.inl hc) (Or.inl hcf)).2 hs
+    have hev0 : ∀ᶠ z' in 𝓝 (x - y), s / ENNReal.ofReal (h y) <
+        ENNReal.ofReal (besselKernel d α z') := hG (x - y) _ hs'
+    have htend : Tendsto (fun n => xs n - y) atTop (𝓝 (x - y)) := hxs.sub_const y
+    have hev := htend.eventually hev0
+    have hev2 : ∀ᶠ n in atTop, s ≤ ENNReal.ofReal (besselKernel d α (xs n - y)) *
+        ENNReal.ofReal (h y) := by
+      filter_upwards [hev] with n hn
+      exact ((ENNReal.div_lt_iff (Or.inl hc) (Or.inl hcf)).1 hn).le
+    exact absurd (Filter.le_liminf_of_le (h := hev2)) (not_le.2 hs2)
+  have hmeas : ∀ n, AEMeasurable (fun y => ENNReal.ofReal (besselKernel d α (xs n - y)) *
+      ENNReal.ofReal (h y)) := fun n =>
+    ((hGm.comp (measurable_const.sub measurable_id)).mul hm.ennreal_ofReal).aemeasurable
+  have := (lintegral_mono hpt).trans (lintegral_liminf_le' hmeas)
+  have h2 : liminf (fun n => ∫⁻ y, ENNReal.ofReal (besselKernel d α (xs n - y)) *
+      ENNReal.ofReal (h y)) atTop ≤ t :=
+    Filter.liminf_le_of_frequently_le' (Frequently.of_forall hle)
+  exact absurd (this.trans h2) (not_le.2 ht)
 
 /-- **Subgoal** (Definition 2.7, outer regularity of null sets): a `(1,2)`-null set lies in a
 `(1,2)`-null `G_δ` set (`{g_1 ⋆ h > 1 - ε}` is open for feasible `h`). -/

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:29:01Z",
+ "updated": "2026-11-28T17:31:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 267,
+ "sorryCount": 266,
  "counts": {
   "open": 127,
-  "blocked": 164,
-  "done": 542
+  "blocked": 163,
+  "done": 545
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 127,
-  "blocked": 143,
-  "done": 466
+  "blocked": 142,
+  "done": 469
  },
  "untagged": [],
  "legend": {
@@ -2872,9 +2872,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
-    "lowerSemicontinuous_nonnegPotential",
     "exists_isGδ_isNull",
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
@@ -2886,7 +2885,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 17
+    "theorem": 19
    },
    "paperGoal": false,
    "verified": false,
@@ -2896,6 +2895,7 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
     "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
     "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
     "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
@@ -2904,6 +2904,7 @@
     "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum",
     "Bessel.BesselCapacity::besselCapacity.iUnion_le",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
     "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
@@ -2911,6 +2912,7 @@
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
     "Bessel.BesselCapacity::besselCapacity.supFn",
     "Bessel.BesselCapacity::besselCapacity.supFn_props",
+    "Bessel.BesselKernel::besselKernel.integrable_uncurry",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential"
    ],
@@ -2921,11 +2923,10 @@
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
-    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "9 sorry: lowerSemicontinuous_nonnegPotential, exists_isGδ_isNull, hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, one_two_of_two_one_low, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "8 sorry: exists_isGδ_isNull, hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, one_two_of_two_one_low, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3078,6 +3079,37 @@
    }
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "label": "besselKernel_slice_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π)} δ^{(α-d)/2}/δ` is nonincreasing in `|z|` for `δ > 0`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.besselKernel_slice_le — subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "label": "eLpNorm_rpow_eq",
    "kind": "subgoal",
@@ -3165,15 +3197,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
-   ],
+   "blockers": [],
    "detail": "sorry: besselCapacity.exists_isGδ_isNull — subgoal of Definition 2.7, outer regularity of null sets (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 7.3,
@@ -3421,6 +3451,38 @@
    }
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "label": "lowerSemicontinuous_besselKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry`",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry`) `g_α` is continuous by dominated convergence; elsewhere `g_α(z) = 0`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.lowerSemicontinuous_besselKernel — subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
    "label": "lowerSemicontinuous_nonnegPotential",
    "kind": "subgoal",
@@ -3430,10 +3492,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.lowerSemicontinuous_nonnegPotential"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3442,33 +3502,17 @@
    "doc": "**Subgoal** (Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lowerSemicontinuous_nonnegPotential — subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "42 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 42,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.lowerSemicontinuous_nonnegPotential — subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
@@ -39551,6 +39595,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -39638,6 +39692,16 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
    "kind": "uses"
   },
   {
@@ -39902,6 +39966,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable_uncurry",
+   "to": "Bessel.BesselCapacity",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable_uncurry",
    "to": "Bessel.BesselKernel",
    "kind": "subgoal"
   },
@@ -40002,6 +40071,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "kind": "hard"
   },
@@ -40038,6 +40112,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
    "kind": "hard"
   },
   {
@@ -41022,6 +41101,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "kind": "hard"
   },
@@ -41058,6 +41142,11 @@
   {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
    "kind": "hard"
   },
   {
@@ -65646,6 +65735,10 @@
    "to": "Bessel.BesselCapacity"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le"
   },
@@ -65680,6 +65773,10 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
@@ -65779,6 +65876,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
   },
   {
@@ -65800,10 +65901,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -66059,6 +66156,10 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
   },
   {
@@ -66080,10 +66181,6 @@
   {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
   },
   {
    "from": "Bessel.NonnegPotential",
@@ -73471,7 +73568,7 @@
    "T5": 2
   },
   "blocked": {
-   "T1": 4,
+   "T1": 3,
    "T2": 25,
    "T3": 35,
    "T4": 49,

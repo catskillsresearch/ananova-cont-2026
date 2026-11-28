@@ -744,6 +744,8 @@ Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one -uses-> Appendix
 Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p -uses-> Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue
+Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel
 Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.BesselCapacity::besselCapacity.exists_feasible_lt -hard-> Bessel.BesselCapacity
@@ -762,6 +764,8 @@ Bessel.BesselCapacity::besselCapacity.iUnion_le -uses-> Bessel.Theorem29Steps::t
 Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -hard-> Bessel.BesselCapacity
@@ -814,6 +818,7 @@ Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theo
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem29Steps::theorem_2_9.continuous_potential
 Bessel.BesselKernel::besselKernel.integrableOn_profile -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrableOn_profile -uses-> Bessel.BesselKernel::besselKernel.integrable_uncurry
+Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselCapacity
 Bessel.BesselKernel::besselKernel.integrable_uncurry -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.fourier_fubini
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.integrable
@@ -834,6 +839,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.iUnion
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
+Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.exists_feasible_lt
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
@@ -842,6 +848,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
+Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero
@@ -1038,6 +1045,7 @@ Bessel.NonnegPotential -hard-> Bessel.BesselCapacity
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.iUnion
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
+Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.exists_feasible_lt
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
@@ -1046,6 +1054,7 @@ Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.hausdorff_n
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
+Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero
