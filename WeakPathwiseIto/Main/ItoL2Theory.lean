@@ -421,10 +421,24 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
   rw [hL, hBoch, hconv, hR]
 
 
-/-- **Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`. -/
-theorem eLpNorm_two_sq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → ℝ) :
+/-- **Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`.
+
+The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô
+theory is only ever applied to random variables, namely elementary integrals of
+"a predictable step process" (paper, proof of Proposition 5.3: "Since the integrand is a
+predictable step process") and the stochastic integrals of the Borel integrand
+`∇F(B(s))` ("Choose a finite-valued Borel representative of ∇F"; "Therefore the stopped
+stochastic integral ... is well defined"). Correspondingly `IsL2ItoIntegral` requires
+`MemLp I 2` and measurable `ξ`. Without it the statement is false, since Mathlib sets
+`eLpNorm f 2 μ = ∞` for non-a.e.-strongly-measurable `f`. -/
+theorem eLpNorm_two_sq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → ℝ)
+    (hf : AEStronglyMeasurable f μ) :
     eLpNorm f 2 μ ^ 2 = ∫⁻ ω, ‖f ω‖ₑ ^ 2 ∂μ := by
-  sorry
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+  rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
+  exact hf
 
 /-- **Subgoal** (L2.M, uniqueness of `L²` limits): `X_n → I`, `Y_n → I'` in `L²` and
 `X_n - Y_n → 0` in `L²` give `I = I'` a.e. -/

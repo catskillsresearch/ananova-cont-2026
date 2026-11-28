@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:02:06Z",
+ "updated": "2026-11-28T18:03:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 229,
+ "sorryCount": 228,
  "counts": {
-  "open": 99,
+  "open": 98,
   "blocked": 156,
-  "done": 581
+  "done": 582
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 99,
+  "open": 98,
   "blocked": 135,
-  "done": 505
+  "done": 506
  },
  "untagged": [],
  "legend": {
@@ -8934,12 +8934,11 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 40,
+   "sorryCount": 39,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
     "exists_elementary_sub",
-    "eLpNorm_two_sq",
     "ae_eq_of_tendsto_eLpNorm",
     "lintegral_sub_sq_le_two_mul",
     "aemeasurable_lintegral_sub_of_isProgressive",
@@ -9062,7 +9061,6 @@
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.continuous_movingAverage",
-    "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
@@ -9098,7 +9096,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "40 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "39 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -9456,15 +9454,15 @@
    ],
    "detail": "sorry: itoL2.condExp_isL2ItoIntegral — subgoal of L2.M, martingale property (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 53.7,
+    "score": 52.2,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "79 tokens; 0 binders; cites 7; 7 more unfinished underneath",
+    "reason": "79 tokens; 0 binders; cites 7; 6 more unfinished underneath",
     "features": {
      "tokens": 79,
      "binders": 0,
      "uses": 7,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -9695,49 +9693,28 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.eLpNorm_two_sq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`.",
+   "doc": "**Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`. The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô theory is only ever applied to random variables, namely elementary integrals of \"a predictable step process\" (paper, proof of Proposition 5.3: \"Since the integrand is a predictable step process\") and the stochastic integrals of the Borel integrand `∇F(B(s))` (\"Choose a finite-valued Borel representative of ∇F\"; \"Therefore the stopped stochastic integral ... is well defined\"). Correspondingly `IsL2ItoIntegral` requires `MemLp I 2` and measurable `ξ`. Without it the statement is false, since Mathlib sets `eLpNorm f 2 μ = ∞` for non-a.e.-strongly-measurable `f`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.eLpNorm_two_sq — subgoal of L2.M, the `L²` norm squared (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "43 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 43,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.eLpNorm_two_sq — subgoal of L2.M, the `L²` norm squared (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
@@ -9951,12 +9928,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 32 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 31 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 32,
+     "deep": 31,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -10251,7 +10228,6 @@
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-    "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
@@ -10324,12 +10300,12 @@
     "score": 94.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "125 tokens; 2 binders; cites 4; 12 more unfinished underneath; heavy: BDG",
+    "reason": "125 tokens; 2 binders; cites 4; 11 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 125,
      "binders": 2,
      "uses": 4,
-     "deep": 12,
+     "deep": 11,
      "heavy": [
       "BDG"
      ],
@@ -10804,7 +10780,6 @@
    "blockers": [
     "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
     "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-    "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
@@ -11188,12 +11163,12 @@
     "score": 86.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "98 tokens; 2 binders; cites 3; 23 more unfinished underneath; heavy: Doob",
+    "reason": "98 tokens; 2 binders; cites 3; 22 more unfinished underneath; heavy: Doob",
     "features": {
      "tokens": 98,
      "binders": 2,
      "uses": 3,
-     "deep": 23,
+     "deep": 22,
      "heavy": [
       "Doob"
      ],
@@ -11247,12 +11222,12 @@
     "score": 86.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "112 tokens; 3 binders; cites 2; 14 more unfinished underneath; heavy: BDG, Doob",
+    "reason": "112 tokens; 3 binders; cites 2; 13 more unfinished underneath; heavy: BDG, Doob",
     "features": {
      "tokens": 112,
      "binders": 3,
      "uses": 2,
-     "deep": 14,
+     "deep": 13,
      "heavy": [
       "BDG",
       "Doob"
@@ -11315,12 +11290,12 @@
     "score": 87.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "59 tokens; 2 binders; cites 6; 18 more unfinished underneath; heavy: BDG",
+    "reason": "59 tokens; 2 binders; cites 6; 17 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 59,
      "binders": 2,
      "uses": 6,
-     "deep": 18,
+     "deep": 17,
      "heavy": [
       "BDG"
      ],
@@ -12835,12 +12810,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 55 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 54 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 55,
+     "deep": 54,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13080,12 +13055,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 87,
+     "deep": 86,
      "heavy": [
       "Itô integral"
      ],
@@ -13684,12 +13659,12 @@
     "score": 87.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "83 tokens; 2 binders; cites 4; 12 more unfinished underneath; heavy: local property",
+    "reason": "83 tokens; 2 binders; cites 4; 11 more unfinished underneath; heavy: local property",
     "features": {
      "tokens": 83,
      "binders": 2,
      "uses": 4,
-     "deep": 12,
+     "deep": 11,
      "heavy": [
       "local property"
      ],
@@ -13867,12 +13842,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "129 tokens; 5 binders; cites 5; 16 more unfinished underneath",
+    "reason": "129 tokens; 5 binders; cites 5; 15 more unfinished underneath",
     "features": {
      "tokens": 129,
      "binders": 5,
      "uses": 5,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13938,12 +13913,12 @@
     "score": 57.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "95 tokens; 3 binders; cites 3; 16 more unfinished underneath",
+    "reason": "95 tokens; 3 binders; cites 3; 15 more unfinished underneath",
     "features": {
      "tokens": 95,
      "binders": 3,
      "uses": 3,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14014,12 +13989,12 @@
     "score": 96.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "101 tokens; 3 binders; cites 7; 31 more unfinished underneath; heavy: BDG",
+    "reason": "101 tokens; 3 binders; cites 7; 30 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 101,
      "binders": 3,
      "uses": 7,
-     "deep": 31,
+     "deep": 30,
      "heavy": [
       "BDG"
      ],
@@ -14088,12 +14063,12 @@
     "score": 96.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "107 tokens; 5 binders; cites 4; 24 more unfinished underneath; heavy: BDG",
+    "reason": "107 tokens; 5 binders; cites 4; 23 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 107,
      "binders": 5,
      "uses": 4,
-     "deep": 24,
+     "deep": 23,
      "heavy": [
       "BDG"
      ],
@@ -14264,12 +14239,12 @@
     "score": 75.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 4 binders; cites 1; 23 more unfinished underneath; heavy: BDG, Burkholder",
+    "reason": "65 tokens; 4 binders; cites 1; 22 more unfinished underneath; heavy: BDG, Burkholder",
     "features": {
      "tokens": 65,
      "binders": 4,
      "uses": 1,
-     "deep": 23,
+     "deep": 22,
      "heavy": [
       "BDG",
       "Burkholder"
@@ -14530,12 +14505,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 42 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 41 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 42,
+     "deep": 41,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14603,12 +14578,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 52 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 51 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 52,
+     "deep": 51,
      "heavy": [
       "Itô integral"
      ],
@@ -16306,12 +16281,12 @@
     "score": 99.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "90 tokens; 6 binders; cites 5; 28 more unfinished underneath; heavy: BDG",
+    "reason": "90 tokens; 6 binders; cites 5; 27 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 90,
      "binders": 6,
      "uses": 5,
-     "deep": 28,
+     "deep": 27,
      "heavy": [
       "BDG"
      ],
@@ -73821,7 +73796,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 41,
    "T3": 35,
    "T4": 20,
