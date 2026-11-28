@@ -38,7 +38,7 @@ namespace dim_one
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0`). -/
 theorem coord_zero_apply (v : Rd 1) : Rd.coord 0 v = v 0 := by
-  sorry
+  simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.2: `(t e_0)⁰ = t`). -/
 theorem coord_zero_single (t : ℝ) : Rd.coord 0 (EuclideanSpace.single (0 : Fin 1) t) = t := by
