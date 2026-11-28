@@ -184,7 +184,29 @@ theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) 
       deriv (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) (Rd.coord 0 v) := by
   have := @coord_zero_apply
   have := @coord_zero_single
-  sorry
+  have hdir : IsWeakDerivative.directions (Pi.single (0 : Fin 1) 1 : Fin 1 → ℕ) =
+      [Rd.basisVec 0] := by
+    simp [IsWeakDerivative.directions, List.finRange_succ]
+  have h1 : IsWeakDerivative.testDeriv (Pi.single 0 1) ψ v = fderiv ℝ ψ v (Rd.basisVec 0) := by
+    unfold IsWeakDerivative.testDeriv
+    generalize IsWeakDerivative.directions (Pi.single (0 : Fin 1) 1 : Fin 1 → ℕ) = l at hdir ⊢
+    subst hdir
+    simp [iteratedFDeriv_one_apply]
+  rw [h1]
+  have hγ : ∀ t : ℝ, HasDerivAt (fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t)
+      (Rd.basisVec 0) t := by
+    intro t
+    have : (fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t) =
+        fun t => t • Rd.basisVec (d := 1) 0 := by
+      funext t; ext i; fin_cases i; simp [Rd.basisVec]
+    rw [this]
+    simpa using (hasDerivAt_id t).smul_const (Rd.basisVec (d := 1) 0)
+  have hd : DifferentiableAt ℝ ψ v := hψ.differentiable one_ne_zero v
+  have hc := hd.hasFDerivAt
+  rw [← single_coord_zero v] at hc
+  have := hc.comp_hasDerivAt (Rd.coord 0 v) (hγ (Rd.coord 0 v))
+  rw [show (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) = ψ ∘ EuclideanSpace.single 0 from rfl,
+    this.deriv, single_coord_zero]
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.4: the zeroth test derivative is the function). -/
 theorem testDeriv_zero {d : ℕ} (ψ : Rd d → ℝ) (v : Rd d) :
