@@ -1,0 +1,5429 @@
+{
+ "updated": "2026-11-28T15:54:22Z",
+ "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases)\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
+ "counts": {
+  "open": {
+   "T1": 62,
+   "T2": 51,
+   "T3": 34,
+   "T4": 15,
+   "T5": 1
+  },
+  "blocked": {
+   "T1": 12,
+   "T2": 35,
+   "T3": 44,
+   "T4": 36,
+   "T5": 18
+  }
+ },
+ "open": [
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "27 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 27,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, `T ≤ 0`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "30 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 30,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, `τ_R` is monotone in `R`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "12 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 12,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "19 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 19,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.2: `(t e_0"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "8 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 8,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "14 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 14,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "19 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 19,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹`"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+   "score": 0.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "32 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 32,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Definition 2.8, monotonicity"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
+   "score": 1.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "36 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 36,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Theorem 2.9, Lebesgue points depend only on the a.e. class"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
+   "score": 1.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "39 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 39,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, stopping twice"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.measurable_sample",
+   "score": 2.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "43 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 43,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, a progressive process at a fixed time `r ≥ 0` is `𝓕_r`-measurable"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae",
+   "score": 2.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "44 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 44,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
+   "score": 3.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "49 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 49,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of `f`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
+   "score": 4.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "54 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 54,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
+   "score": 5.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "53 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 53,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, `d ≤ 1`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.dyadicGrid_props",
+   "score": 6.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "43 tokens; 0 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 43,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, the dyadic grid is a grid of `[0, t]`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball",
+   "score": 6.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "53 tokens; 2 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 53,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1`"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
+   "score": 8.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "60 tokens; 2 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 60,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, homogeneity of the potential"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
+   "score": 8.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "71 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 71,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal",
+   "score": 9.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "61 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 61,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, weighted integrals of an a.e.-finite `f` agree with those of `|f.toReal|`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
+   "score": 9.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "80 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 80,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "score": 11.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "96 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 96,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand",
+   "score": 11.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "82 tokens; 2 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 82,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.D, the `L²` integral only sees the integrand a.e. in time"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
+   "score": 12.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "12 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 12,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in `W^{1,2}_loc`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "score": 12.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "68 tokens; 4 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 68,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, the subsequence"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma",
+   "score": 13.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "101 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 101,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
+   "score": 14.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "28 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the stopped integrand is progressive"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
+   "score": 14.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "28 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
+   "score": 15.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "32 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 32,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+   "score": 15.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "24 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 24,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "score": 15.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "33 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 33,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "score": 15.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "34 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 34,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
+   "score": 16.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "36 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 36,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N1.1: the exponents: `p(6 + s"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
+   "score": 16.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "37 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, `k = 0`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+   "score": 16.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "37 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, `τ_R` is a stopping time"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
+   "score": 16.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "101 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 101,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.M, common refinement, step 3: linearity on a common grid"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "score": 16.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "29 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 29,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
+   "score": 16.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "38 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 38,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
+   "score": 16.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "30 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 30,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
+   "score": 16.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "40 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 40,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every interval"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
+   "score": 16.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "41 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 41,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
+   "score": 17.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "42 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 42,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
+   "score": 17.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "33 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 33,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
+   "score": 17.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "19 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 19,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N3.2: `F = 0` off `B_2`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+   "score": 17.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "46 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 46,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
+   "score": 17.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "38 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `g(B(u"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+   "score": 17.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "38 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
+   "score": 18.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "41 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S` has continuous paths on `[0, T]`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
+   "score": 18.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "43 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, the `L²` norm squared"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
+   "score": 18.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "28 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
+   "score": 18.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "35 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 35,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, \"every Brownian path belongs to `Ω_R` for some `R`\""
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
+   "score": 18.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "35 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 35,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.1: a test function of integral one"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
+   "score": 19.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "36 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 36,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
+   "score": 19.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "32 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 32,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, truncations of a progressive process are progressive"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
+   "score": 19.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "47 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 47,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+   "score": 19.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "47 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 47,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
+   "score": 19.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "57 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 57,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.2: case (b"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
+   "score": 19.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "40 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 40,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+   "score": 19.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "49 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 49,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, joint measurability of a progressive process on `Ω × (0, t]`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_glued",
+   "score": 19.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "40 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 40,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, gluing"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
+   "score": 19.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "49 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 49,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `g(B(η(u"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.memLp_two_of_bounded",
+   "score": 19.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "50 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 50,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, bounded measurable random vectors are `L²`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
+   "score": 20.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "114 tokens; 4 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 114,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, almost sure and `L²` limits agree (a subsequence converges a.s."
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a",
+   "score": 20.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "60 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 60,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.1: case (a"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
+   "score": 20.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "44 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 44,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+   "score": 20.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "64 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 64,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.norm_truncate_le",
+   "score": 20.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "41 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 41,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, the truncation is bounded by `n`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+   "score": 20.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "47 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 47,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`, `e_i + e_j`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm",
+   "score": 21.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "57 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 57,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \\ {0}`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
+   "score": 21.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "60 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 60,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, elementary integrands are progressive"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
+   "score": 22.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "54 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 54,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.7: `L²` on intervals passes to an a.e. equal function"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow",
+   "score": 22.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "64 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 64,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le",
+   "score": 22.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "77 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 77,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.5: case (b"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
+   "score": 23.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "69 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 69,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, Bessel representation via Theorem 2.6"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r",
+   "score": 23.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 78,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.3: case (b"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
+   "score": 23.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "53 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 53,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
+   "score": 23.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "65 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 65,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, Lebesgue points from maximal convergence"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
+   "score": 23.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "65 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 65,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, elementary integral processes `t ↦ ∫_0^{s ∧ t} H dB` have continuous paths on `[0, T]`"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
+   "score": 24.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "75 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 75,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, maximal function of a potential"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
+   "score": 24.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "66 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
+   "score": 24.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "28 tokens; 1 binders; cites 2",
+   "features": {
+    "tokens": 28,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
+   "score": 24.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "52 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 52,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, the moving average of a bounded progressive process is progressive"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+   "score": 24.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "68 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 68,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, measurability of the integrand errors"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
+   "score": 24.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "60 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 60,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
+   "score": 24.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "70 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 70,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S` as an elementary integral"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
+   "score": 25.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "90 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 90,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials: `∂_j (g_α ⋆ F"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "score": 25.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "72 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 72,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
+   "score": 25.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "73 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 73,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, the integrand `g(B(η(u"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
+   "score": 25.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "74 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 74,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, before `τ_R` the path stays in `B̄_R`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
+   "score": 26.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "69 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 69,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
+   "score": 26.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 78,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
+   "score": 26.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "61 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 61,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
+   "score": 26.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "71 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 71,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
+   "score": 26.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "67 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 67,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, the moving average keeps the bound `C`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
+   "score": 26.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "58 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, truncations converge in `L²(dℙ ⊗ ds"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
+   "score": 26.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "58 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, finite energy of `g(B"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "score": 26.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "32 tokens; 1 binders; cites 0; cites literature/standard",
+   "features": {
+    "tokens": 32,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "score": 27.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "67 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 67,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `sup |·|² → 0` gives `sup |·| → 0`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
+   "score": 27.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "103 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 103,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.4: case (b"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+   "score": 27.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 78,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.continuous_movingAverage",
+   "score": 27.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "63 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 63,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, the moving average has continuous paths"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+   "score": 27.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "89 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 89,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, the coefficients `g(B(t_j"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
+   "score": 28.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "84 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 84,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, density"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
+   "score": 28.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "84 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 84,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+   "score": 29.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "98 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 98,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, elementary integrals are `L²`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "score": 29.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "98 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 98,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
+   "score": 30.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "11 tokens; 0 binders; cites 1; heavy: Stein; looks like bookkeeping",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [
+     "Stein"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Theorem 2.6, T3.1: `A_m ≥ 0`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+   "score": 31.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "90 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 90,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, geometric decay with estimates (45"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
+   "score": 31.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "99 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 99,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
+   "score": 31.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "91 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 91,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "86 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 86,
+    "binders": 5,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, measurability of the running supremum"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
+   "score": 32.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "117 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 117,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, truncating an elementary integrand at `r`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "score": 33.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "116 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 116,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp",
+   "score": 35.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "123 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 123,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, conditional expectation is continuous on `L²`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
+   "score": 35.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "99 tokens; 3 binders; cites 1",
+   "features": {
+    "tokens": 99,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, left-endpoint sampling of a continuous path converges"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
+   "score": 35.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "62 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 62,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e."
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
+   "score": 35.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "119 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 119,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, Assumption 1"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
+   "score": 35.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "128 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 128,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with equal norms"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
+   "score": 36.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "116 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 116,
+    "binders": 5,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, second moments converge along `L²` limits"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
+   "score": 37.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "102 tokens; 7 binders; cites 0",
+   "features": {
+    "tokens": 102,
+    "binders": 7,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
+   "score": 38.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "142 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 142,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
+   "score": 38.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "216 tokens; 9 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 216,
+    "binders": 9,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\""
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
+   "score": 38.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "109 tokens; 7 binders; cites 0",
+   "features": {
+    "tokens": 109,
+    "binders": 7,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, completeness of `L²`"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
+   "score": 39.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "147 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 147,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_merge_grid",
+   "score": 40.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "139 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 139,
+    "binders": 5,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, common refinement, step 1: the merged grid"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
+   "score": 40.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "85 tokens; 1 binders; cites 0; heavy: Itô integral; looks like bookkeeping",
+   "features": {
+    "tokens": 85,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [
+     "Itô integral"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, linearity of the `L²` Itô integral"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_refine_elementary",
+   "score": 41.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "153 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 153,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, common refinement, step 2: refining the grid"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
+   "score": 43.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "154 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 154,
+    "binders": 5,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, uniqueness of `L²` limits"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
+   "score": 44.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "27 tokens; 0 binders; cites 0; heavy: Lebesgue differentiation",
+   "features": {
+    "tokens": 27,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "Lebesgue differentiation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
+   "score": 45.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "140 tokens; 8 binders; cites 0",
+   "features": {
+    "tokens": 140,
+    "binders": 8,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C/D, indistinguishability from fixed times"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+   "score": 46.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "27 tokens; 1 binders; cites 0; heavy: Markov property",
+   "features": {
+    "tokens": 27,
+    "binders": 1,
+    "uses": 0,
+    "heavy": [
+     "Markov property"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
+   "score": 47.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "74 tokens; 4 binders; cites 1; heavy: Gaussian law, estimate (3; looks like bookkeeping",
+   "features": {
+    "tokens": 74,
+    "binders": 4,
+    "uses": 1,
+    "heavy": [
+     "Gaussian law",
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, estimate (36"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
+   "score": 48.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "113 tokens; 3 binders; cites 0; heavy: Markov property, joint density; looks like bookkeeping",
+   "features": {
+    "tokens": 113,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [
+     "Markov property",
+     "joint density"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, Markov property and the joint density of `(B(s"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.iSup_sq_eq",
+   "score": 49.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "36 tokens; 2 binders; cites 0; heavy: BDG",
+   "features": {
+    "tokens": 36,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, `(max_j a_j"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
+   "score": 50.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "42 tokens; 2 binders; cites 0; heavy: Lebesgue differentiation",
+   "features": {
+    "tokens": 42,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [
+     "Lebesgue differentiation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e."
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
+   "score": 50.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "190 tokens; 7 binders; cites 0",
+   "features": {
+    "tokens": 190,
+    "binders": 7,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
+   "score": 50.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "198 tokens; 7 binders; cites 0",
+   "features": {
+    "tokens": 198,
+    "binders": 7,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
+   "score": 51.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "48 tokens; 2 binders; cites 0; heavy: BDG",
+   "features": {
+    "tokens": 48,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, the dyadic maxima increase with `n`; the grids are nested"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
+   "score": 51.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "49 tokens; 2 binders; cites 0; heavy: Gaussian law, Tonelli and the Gaussian",
+   "features": {
+    "tokens": 49,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [
+     "Gaussian law",
+     "Tonelli and the Gaussian"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, Tonelli and the Gaussian law of `B(u"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
+   "score": 51.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "169 tokens; 9 binders; cites 0",
+   "features": {
+    "tokens": 169,
+    "binders": 9,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, dominated convergence in `L²(dℙ ⊗ ds"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
+   "score": 51.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "124 tokens; 4 binders; cites 0; heavy: Gagliardo; looks like bookkeeping",
+   "features": {
+    "tokens": 124,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
+   "score": 52.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "58 tokens; 2 binders; cites 0; heavy: quadratic variation",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 0,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, quadratic variation, deterministic step"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
+   "score": 53.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "171 tokens; 10 binders; cites 0",
+   "features": {
+    "tokens": 171,
+    "binders": 10,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
+   "score": 54.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "53 tokens; 1 binders; cites 1; heavy: Borel–Cantelli",
+   "features": {
+    "tokens": 53,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, Borel–Cantelli for capacities"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
+   "score": 54.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "123 tokens; 6 binders; cites 0; heavy: quadratic variation; looks like bookkeeping",
+   "features": {
+    "tokens": 123,
+    "binders": 6,
+    "uses": 0,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
+   "score": 54.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "28 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "score": 54.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "29 tokens; 0 binders; cites 0; heavy: equilibrium, capacitab; cites literature/standard",
+   "features": {
+    "tokens": 29,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "equilibrium",
+     "capacitab"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
+   "score": 55.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "227 tokens; 13 binders; cites 0",
+   "features": {
+    "tokens": 227,
+    "binders": 13,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, energies converge"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
+   "score": 56.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "37 tokens; 0 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71], `(2,1"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+   "score": 56.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "37 tokens; 0 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
+   "score": 57.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "43 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 43,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
+   "score": 57.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "77 tokens; 3 binders; cites 0; heavy: BDG",
+   "features": {
+    "tokens": 77,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, the supremum over `[0, T]` along dyadic times"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
+   "score": 58.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "52 tokens; 0 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 52,
+    "binders": 0,
+    "uses": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71], `(2,p"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
+   "score": 59.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 1; heavy: BDG",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, Lipschitz step of the BDG bound"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "score": 61.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "91 tokens; 4 binders; cites 0; heavy: quadratic variation",
+   "features": {
+    "tokens": 91,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
+   "score": 62.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "86 tokens; 3 binders; cites 1; heavy: Lebesgue differentiation",
+   "features": {
+    "tokens": 86,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [
+     "Lebesgue differentiation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, Lebesgue differentiation: `H_n(u"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "score": 63.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "114 tokens; 3 binders; cites 0; heavy: Calder, Riesz",
+   "features": {
+    "tokens": 114,
+    "binders": 3,
+    "uses": 0,
+    "heavy": [
+     "Calder",
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
+   "score": 65.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "150 tokens; 10 binders; cites 0; heavy: Borel–Cantelli; looks like bookkeeping",
+   "features": {
+    "tokens": 150,
+    "binders": 10,
+    "uses": 0,
+    "heavy": [
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, Borel–Cantelli along a fast subsequence"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
+   "score": 65.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "245 tokens; 15 binders; cites 0; cites literature/standard",
+   "features": {
+    "tokens": 245,
+    "binders": 15,
+    "uses": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, mollified gradients converge in `L²_loc`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "score": 65.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "118 tokens; 4 binders; cites 0; heavy: Gagliardo",
+   "features": {
+    "tokens": 118,
+    "binders": 4,
+    "uses": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
+   "score": 67.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "118 tokens; 5 binders; cites 0; heavy: estimate (3",
+   "features": {
+    "tokens": 118,
+    "binders": 5,
+    "uses": 0,
+    "heavy": [
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, estimate (35"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
+   "score": 72.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "128 tokens; 2 binders; cites 2; heavy: Fourier",
+   "features": {
+    "tokens": 128,
+    "binders": 2,
+    "uses": 2,
+    "heavy": [
+     "Fourier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|²"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
+   "score": 80.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "170 tokens; 8 binders; cites 0; heavy: Gagliardo",
+   "features": {
+    "tokens": 170,
+    "binders": 8,
+    "uses": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}`"
+  }
+ ],
+ "blocked": [
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+   "score": 6.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "26 tokens; 2 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 26,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
+   "score": 7.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "41 tokens; 1 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Definition 2.7, outer regularity of null sets"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
+   "score": 7.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "32 tokens; 2 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 32,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
+   "score": 8.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "8 tokens; 0 binders; cites 3; looks like bookkeeping",
+   "features": {
+    "tokens": 8,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue measure on `ℝ`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "score": 9.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "27 tokens; 1 binders; cites 2; looks like bookkeeping",
+   "features": {
+    "tokens": 27,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
+   "score": 14.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "38 tokens; 1 binders; cites 3; looks like bookkeeping",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le",
+   "score": 14.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "68 tokens; 3 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 68,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
+   "score": 15.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "80 tokens; 2 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 80,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on `ℝ¹`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
+   "score": 17.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "23 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 23,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.6: the multi-indices of order `≤ 1` in `ℕ¹` are `0` and `e_0`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
+   "score": 18.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "25 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 25,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
+   "score": 18.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "97 tokens; 2 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 97,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "score": 19.3,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "8 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 8,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10}"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
+   "score": 20.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "82 tokens; 5 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 82,
+    "binders": 5,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, the integral bound"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
+   "score": 21.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "21 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 21,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \\ {0}`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "score": 22.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "41 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "score": 22.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "28 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
+   "score": 23.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "6 tokens; 0 binders; cites 3",
+   "features": {
+    "tokens": 6,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10}"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+   "score": 25.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "36 tokens; 1 binders; cites 2",
+   "features": {
+    "tokens": 36,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
+   "score": 25.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "114 tokens; 5 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 114,
+    "binders": 5,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
+   "score": 25.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "61 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 61,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
+   "score": 26.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "43 tokens; 1 binders; cites 2",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "score": 27.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "36 tokens; 2 binders; cites 2",
+   "features": {
+    "tokens": 36,
+    "binders": 2,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.5: the primitive is locally integrable"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
+   "score": 27.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "56 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 56,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, `I(t"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
+   "score": 27.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "86 tokens; 4 binders; cites 3; looks like bookkeeping",
+   "features": {
+    "tokens": 86,
+    "binders": 4,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
+   "score": 27.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "24 tokens; 1 binders; cites 3",
+   "features": {
+    "tokens": 24,
+    "binders": 1,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+   "score": 27.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "73 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 73,
+    "binders": 1,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
+   "score": 27.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "55 tokens; 3 binders; cites 1",
+   "features": {
+    "tokens": 55,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of `ℝ¹`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
+   "score": 27.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "55 tokens; 3 binders; cites 1",
+   "features": {
+    "tokens": 55,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
+   "score": 27.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "50 tokens; 1 binders; cites 2",
+   "features": {
+    "tokens": 50,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "score": 28.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "86 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 86,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
+   "score": 28.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "59 tokens; 3 binders; cites 1",
+   "features": {
+    "tokens": 59,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
+   "score": 28.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "38 tokens; 0 binders; cites 3",
+   "features": {
+    "tokens": 38,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N3.5: `|∇F(x"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
+   "score": 28.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "39 tokens; 0 binders; cites 3",
+   "features": {
+    "tokens": 39,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
+   "score": 30.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 78,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
+   "score": 30.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "56 tokens; 2 binders; cites 2",
+   "features": {
+    "tokens": 56,
+    "binders": 2,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "score": 30.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "5 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 5,
+    "binders": 0,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "score": 31.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 78,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
+   "score": 31.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "84 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 84,
+    "binders": 2,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "score": 31.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "9 tokens; 0 binders; cites 6",
+   "features": {
+    "tokens": 9,
+    "binders": 0,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "11 tokens; 0 binders; cites 5",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "11 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
+   "score": 32.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "72 tokens; 4 binders; cites 1",
+   "features": {
+    "tokens": 72,
+    "binders": 4,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+   "score": 32.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "14 tokens; 0 binders; cites 5",
+   "features": {
+    "tokens": 14,
+    "binders": 0,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+   "score": 34.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "55 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 55,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x"
+  },
+  {
+   "id": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
+   "score": 34.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "77 tokens; 5 binders; cites 1",
+   "features": {
+    "tokens": 77,
+    "binders": 5,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "score": 34.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "18 tokens; 1 binders; cites 6",
+   "features": {
+    "tokens": 18,
+    "binders": 1,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
+   "score": 34.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "58 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, truncation"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
+   "score": 35.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "37 tokens; 2 binders; cites 4",
+   "features": {
+    "tokens": 37,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1, `ν(|z|"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
+   "score": 35.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 4 binders; cites 1",
+   "features": {
+    "tokens": 92,
+    "binders": 4,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in `W^{1,2}_loc`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
+   "score": 35.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "63 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 63,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
+   "score": 36.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "55 tokens; 1 binders; cites 4",
+   "features": {
+    "tokens": 55,
+    "binders": 1,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
+   "score": 37.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "50 tokens; 2 binders; cites 4",
+   "features": {
+    "tokens": 50,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N3.4: `|D^k F(x"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
+   "score": 39.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "77 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 77,
+    "binders": 3,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "score": 39.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 4 binders; cites 2",
+   "features": {
+    "tokens": 92,
+    "binders": 4,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "score": 39.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "64 tokens; 2 binders; cites 4",
+   "features": {
+    "tokens": 64,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
+   "score": 40.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 2 binders; cites 5",
+   "features": {
+    "tokens": 43,
+    "binders": 2,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "score": 40.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "26 tokens; 0 binders; cites 4; cites literature/standard",
+   "features": {
+    "tokens": 26,
+    "binders": 0,
+    "uses": 4,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
+   "score": 40.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 83,
+    "binders": 3,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "score": 40.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "76 tokens; 4 binders; cites 3",
+   "features": {
+    "tokens": 76,
+    "binders": 4,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+   "score": 41.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "78 tokens; 4 binders; cites 3",
+   "features": {
+    "tokens": 78,
+    "binders": 4,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, existence of `J_m`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
+   "score": 41.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 0 binders; cites 4",
+   "features": {
+    "tokens": 92,
+    "binders": 0,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
+   "score": 41.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "69 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 69,
+    "binders": 0,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, uniqueness"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "score": 41.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "77 tokens; 2 binders; cites 4",
+   "features": {
+    "tokens": 77,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "score": 42.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "125 tokens; 5 binders; cites 1",
+   "features": {
+    "tokens": 125,
+    "binders": 5,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "score": 42.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "95 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 95,
+    "binders": 3,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
+   "score": 42.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 1 binders; cites 6",
+   "features": {
+    "tokens": 66,
+    "binders": 1,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, the isometry for the `L²` integral"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "score": 43.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "60 tokens; 2 binders; cites 5",
+   "features": {
+    "tokens": 60,
+    "binders": 2,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
+   "score": 43.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "79 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 79,
+    "binders": 0,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, martingale property"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
+   "score": 43.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "64 tokens; 2 binders; cites 6",
+   "features": {
+    "tokens": 64,
+    "binders": 2,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "score": 44.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "75 tokens; 1 binders; cites 8",
+   "features": {
+    "tokens": 75,
+    "binders": 1,
+    "uses": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "score": 44.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 2 binders; cites 6",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
+   "score": 44.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 2 binders; cites 8",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, existence at a fixed time"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
+   "score": 45.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "122 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 122,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
+   "score": 47.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "108 tokens; 2 binders; cites 4",
+   "features": {
+    "tokens": 108,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
+   "score": 47.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 9",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "score": 47.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 7",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "score": 48.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 2 binders; cites 6",
+   "features": {
+    "tokens": 92,
+    "binders": 2,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
+   "score": 48.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "86 tokens; 3 binders; cites 7",
+   "features": {
+    "tokens": 86,
+    "binders": 3,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S_n^m` is an elementary integral"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "score": 49.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "54 tokens; 0 binders; cites 9; assembly step",
+   "features": {
+    "tokens": 54,
+    "binders": 0,
+    "uses": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": true,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
+   "score": 49.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "128 tokens; 4 binders; cites 3",
+   "features": {
+    "tokens": 128,
+    "binders": 4,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
+   "score": 49.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 4 binders; cites 7",
+   "features": {
+    "tokens": 83,
+    "binders": 4,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "score": 51.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "124 tokens; 6 binders; cites 3",
+   "features": {
+    "tokens": 124,
+    "binders": 6,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
+   "score": 52.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "157 tokens; 8 binders; cites 1",
+   "features": {
+    "tokens": 157,
+    "binders": 8,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+   "score": 52.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli; looks like bookkeeping",
+   "features": {
+    "tokens": 50,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [
+     "quadratic variation",
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
+   "score": 52.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "184 tokens; 3 binders; cites 2",
+   "features": {
+    "tokens": 184,
+    "binders": 3,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, the isometry for differences"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "score": 52.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "5 tokens; 0 binders; cites 3; heavy: Stein",
+   "features": {
+    "tokens": 5,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [
+     "Stein"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "score": 53.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "93 tokens; 5 binders; cites 5",
+   "features": {
+    "tokens": 93,
+    "binders": 5,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
+   "score": 53.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "163 tokens; 8 binders; cites 1",
+   "features": {
+    "tokens": 163,
+    "binders": 8,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
+   "score": 53.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "112 tokens; 6 binders; cites 4",
+   "features": {
+    "tokens": 112,
+    "binders": 6,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "score": 53.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "125 tokens; 2 binders; cites 8",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "score": 54.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "111 tokens; 4 binders; cites 7",
+   "features": {
+    "tokens": 111,
+    "binders": 4,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
+  },
+  {
+   "id": "Appendix.LemmaB2::lemma_B_2_literal",
+   "score": 55.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "216 tokens; 13 binders; cites 0",
+   "features": {
+    "tokens": 216,
+    "binders": 13,
+    "uses": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, literal reading"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
+   "score": 55.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "161 tokens; 7 binders; cites 2",
+   "features": {
+    "tokens": 161,
+    "binders": 7,
+    "uses": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.3: zero weak derivative gives `∫ u φ = (∫ φ"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
+   "score": 55.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
+   "features": {
+    "tokens": 36,
+    "binders": 1,
+    "uses": 2,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_sub",
+   "score": 55.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "176 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 176,
+    "binders": 3,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, common refinement"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "score": 56.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "138 tokens; 2 binders; cites 12",
+   "features": {
+    "tokens": 138,
+    "binders": 2,
+    "uses": 12,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "score": 56.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "49 tokens; 0 binders; cites 2; heavy: Riesz",
+   "features": {
+    "tokens": 49,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
+   "score": 56.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "53 tokens; 2 binders; cites 10; heavy: Doob, Borel–Cantelli; looks like bookkeeping",
+   "features": {
+    "tokens": 53,
+    "binders": 2,
+    "uses": 10,
+    "heavy": [
+     "Doob",
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.E, continuous version"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "score": 57.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "59 tokens; 2 binders; cites 6; heavy: BDG; looks like bookkeeping",
+   "features": {
+    "tokens": 59,
+    "binders": 2,
+    "uses": 6,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of L2.BDG, `p = 2`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
+   "score": 58.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "148 tokens; 5 binders; cites 4",
+   "features": {
+    "tokens": 148,
+    "binders": 5,
+    "uses": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
+   "score": 59.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "120 tokens; 6 binders; cites 5",
+   "features": {
+    "tokens": 120,
+    "binders": 6,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `J_m → J` uniformly"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
+   "score": 59.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "129 tokens; 5 binders; cites 5",
+   "features": {
+    "tokens": 129,
+    "binders": 5,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, consistency of the stopped integrals"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+   "score": 60.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "55 tokens; 2 binders; cites 2; heavy: Riesz",
+   "features": {
+    "tokens": 55,
+    "binders": 2,
+    "uses": 2,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "score": 60.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "65 tokens; 4 binders; cites 1; heavy: BDG, Burkholder",
+   "features": {
+    "tokens": 65,
+    "binders": 4,
+    "uses": 1,
+    "heavy": [
+     "BDG",
+     "Burkholder"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "score": 61.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "82 tokens; 0 binders; cites 2; heavy: Riesz",
+   "features": {
+    "tokens": 82,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p`"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
+   "score": 62.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, [AM71]"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+   "score": 62.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
+   "score": 62.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "84 tokens; 0 binders; cites 2; heavy: Fourier",
+   "features": {
+    "tokens": 84,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [
+     "Fourier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "score": 62.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "152 tokens; 11 binders; cites 3",
+   "features": {
+    "tokens": 152,
+    "binders": 11,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "score": 65.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "188 tokens; 9 binders; cites 3",
+   "features": {
+    "tokens": 188,
+    "binders": 9,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
+  },
+  {
+   "id": "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
+   "score": 65.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "46 tokens; 0 binders; cites 2; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 46,
+    "binders": 0,
+    "uses": 2,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93]"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
+   "score": 66.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "209 tokens; 4 binders; cites 6",
+   "features": {
+    "tokens": 209,
+    "binders": 4,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "score": 67.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "58 tokens; 4 binders; cites 3; heavy: estimate (3",
+   "features": {
+    "tokens": 58,
+    "binders": 4,
+    "uses": 3,
+    "heavy": [
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, first claim"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+   "score": 67.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 3; heavy: Riesz, duality",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [
+     "Riesz",
+     "duality"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+   "score": 67.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 3; heavy: Calder, Riesz, weak type",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [
+     "Calder",
+     "Riesz",
+     "weak type"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.6: weak type `(1,1"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
+   "score": 68.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "82 tokens; 2 binders; cites 3; heavy: Riesz, Marcinkiewicz, interpolation",
+   "features": {
+    "tokens": 82,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [
+     "Riesz",
+     "Marcinkiewicz",
+     "interpolation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5: `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
+   "score": 68.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "152 tokens; 9 binders; cites 5",
+   "features": {
+    "tokens": 152,
+    "binders": 9,
+    "uses": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, bounded progressive ⇒ continuous in time"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "score": 69.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "124 tokens; 3 binders; cites 1; heavy: Riesz",
+   "features": {
+    "tokens": 124,
+    "binders": 3,
+    "uses": 1,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "score": 69.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "58 tokens; 0 binders; cites 5; heavy: Stein",
+   "features": {
+    "tokens": 58,
+    "binders": 0,
+    "uses": 5,
+    "heavy": [
+     "Stein"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "score": 69.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "59 tokens; 0 binders; cites 5; heavy: Fourier",
+   "features": {
+    "tokens": 59,
+    "binders": 0,
+    "uses": 5,
+    "heavy": [
+     "Fourier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
+   "score": 71.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "112 tokens; 3 binders; cites 2; heavy: BDG, Doob",
+   "features": {
+    "tokens": 112,
+    "binders": 3,
+    "uses": 2,
+    "heavy": [
+     "BDG",
+     "Doob"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, finite time sets"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
+   "score": 71.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "98 tokens; 2 binders; cites 3; heavy: Doob",
+   "features": {
+    "tokens": 98,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [
+     "Doob"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, Doob for elementary processes"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
+   "score": 72.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "83 tokens; 2 binders; cites 4; heavy: local property",
+   "features": {
+    "tokens": 83,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [
+     "local property"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, local property of the `L²` integral at `τ_R`"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
+   "score": 73.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "100 tokens; 3 binders; cites 3; heavy: Hardy–Littlewood",
+   "features": {
+    "tokens": 100,
+    "binders": 3,
+    "uses": 3,
+    "heavy": [
+     "Hardy–Littlewood"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
+   "score": 73.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "183 tokens; 9 binders; cites 7",
+   "features": {
+    "tokens": 183,
+    "binders": 9,
+    "uses": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density for bounded integrands continuous in time"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
+   "score": 74.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "72 tokens; 4 binders; cites 4; heavy: transition density, estimate (4",
+   "features": {
+    "tokens": 72,
+    "binders": 4,
+    "uses": 4,
+    "heavy": [
+     "transition density",
+     "estimate (4"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
+   "score": 74.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "77 tokens; 1 binders; cites 6; heavy: BDG",
+   "features": {
+    "tokens": 77,
+    "binders": 1,
+    "uses": 6,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
+   "score": 75.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "120 tokens; 2 binders; cites 3; heavy: Gagliardo, Sobolev embedding",
+   "features": {
+    "tokens": 120,
+    "binders": 2,
+    "uses": 3,
+    "heavy": [
+     "Gagliardo",
+     "Sobolev embedding"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
+   "score": 75.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 2 binders; cites 5; heavy: Gagliardo",
+   "features": {
+    "tokens": 73,
+    "binders": 2,
+    "uses": 5,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
+   "score": 75.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 2 binders; cites 6; heavy: Gagliardo",
+   "features": {
+    "tokens": 73,
+    "binders": 2,
+    "uses": 6,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
+   "score": 76.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "142 tokens; 3 binders; cites 2; heavy: Riesz, Fourier, multiplier",
+   "features": {
+    "tokens": 142,
+    "binders": 3,
+    "uses": 2,
+    "heavy": [
+     "Riesz",
+     "Fourier",
+     "multiplier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with `f̂(ξ"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "score": 77.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "86 tokens; 2 binders; cites 5; heavy: Riesz",
+   "features": {
+    "tokens": 86,
+    "binders": 2,
+    "uses": 5,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
+   "score": 78.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 4 binders; cites 5; heavy: Itô integral",
+   "features": {
+    "tokens": 73,
+    "binders": 4,
+    "uses": 5,
+    "heavy": [
+     "Itô integral"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the local Itô integral `J`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "score": 79.5,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
+   "features": {
+    "tokens": 135,
+    "binders": 6,
+    "uses": 2,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
+   "score": 79.8,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "125 tokens; 2 binders; cites 4; heavy: BDG",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 4,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, the sampled process is a discrete martingale"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "score": 80.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "94 tokens; 3 binders; cites 6; heavy: Fourier",
+   "features": {
+    "tokens": 94,
+    "binders": 3,
+    "uses": 6,
+    "heavy": [
+     "Fourier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
+   "score": 81.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "101 tokens; 3 binders; cites 7; heavy: BDG",
+   "features": {
+    "tokens": 101,
+    "binders": 3,
+    "uses": 7,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, Tonelli for `S_n^m`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
+   "score": 81.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "107 tokens; 5 binders; cites 4; heavy: BDG",
+   "features": {
+    "tokens": 107,
+    "binders": 5,
+    "uses": 4,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `D_m^R → 0`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+   "score": 83.5,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "123 tokens; 2 binders; cites 5; heavy: Stein, Fourier, multiplier",
+   "features": {
+    "tokens": 123,
+    "binders": 2,
+    "uses": 5,
+    "heavy": [
+     "Stein",
+     "Fourier",
+     "multiplier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|²"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "score": 84.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "90 tokens; 6 binders; cites 5; heavy: BDG",
+   "features": {
+    "tokens": 90,
+    "binders": 6,
+    "uses": 5,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, BDG bound for `S_n^m - J_m`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
+   "score": 85.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "206 tokens; 13 binders; cites 6; assembly step",
+   "features": {
+    "tokens": 206,
+    "binders": 13,
+    "uses": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": true,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, assembly; same statement as `lemma_B_2`"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "score": 90.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "260 tokens; 12 binders; cites 5; heavy: Theorem 5.2's construction; looks like bookkeeping",
+   "features": {
+    "tokens": 260,
+    "binders": 12,
+    "uses": 5,
+    "heavy": [
+     "Theorem 5.2's construction"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, Theorem 5.2's construction with gradient convergence"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
+   "score": 93.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "202 tokens; 13 binders; cites 2; heavy: Gagliardo",
+   "features": {
+    "tokens": 202,
+    "binders": 13,
+    "uses": 2,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "score": 95.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "65 tokens; 3 binders; cites 6; heavy: AM71; cites literature/standard; assembly step",
+   "features": {
+    "tokens": 65,
+    "binders": 3,
+    "uses": 6,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": true,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1, assembly; same statement as `lemma_B_1`"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "score": 100.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "215 tokens; 9 binders; cites 19; heavy: Itô integral; assembly step",
+   "features": {
+    "tokens": 215,
+    "binders": 9,
+    "uses": 19,
+    "heavy": [
+     "Itô integral"
+    ],
+    "cite": false,
+    "assembly": true,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, assembly of Proposition 5.3"
+  }
+ ]
+}

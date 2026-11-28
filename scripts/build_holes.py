@@ -633,6 +633,13 @@ def embed_html(data):
 
 def main():
     data = build()
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import difficulty
+        difficulty.annotate(data)
+    except Exception as ex:  # the board must still build
+        print("warning: difficulty scoring failed:", ex)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_md(data)
     write_edges(data)
