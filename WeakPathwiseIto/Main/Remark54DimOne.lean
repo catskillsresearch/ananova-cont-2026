@@ -435,6 +435,22 @@ theorem exists_ac_of_memWLoc (F : Rd 1 → ℝ) (hF : MemWLoc 1 2 F) :
   have := @ae_comp_coord_zero_iff
   sorry
 
+/-- **Subgoal** (Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally
+integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰)` a.e.
+with `G = P + c`, `P` the primitive of `g(t e_0)`). -/
+theorem exists_continuous_rep_of_isWeakDerivative {F g : Rd 1 → ℝ}
+    (hg : IsWeakDerivative (Pi.single 0 1) F g) :
+    ∃ G : ℝ → ℝ, Continuous G ∧ ∀ᵐ v, F v = G (Rd.coord 0 v) := by
+  have := @isWeakDerivative_single_iff
+  have := @locallyIntegrable_comp_coord_zero_iff
+  have := @ac_primitive
+  have := @integral_sub_mul_deriv_eq_zero
+  have := @ae_eq_const_of_deriv_zero
+  have := @ac_add_const
+  have := @continuous_of_ac
+  have := @ae_comp_coord_zero_iff
+  sorry
+
 end dim_one
 
 end remark_5_4

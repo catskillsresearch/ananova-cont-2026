@@ -10,6 +10,7 @@ public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.MemW2PlusS
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
+public import WeakPathwiseIto.Main.Remark54DimOne
 
 /-! # Remark 5.4, sufficient Sobolev embedding condition: subgoal decomposition
 
@@ -337,10 +338,12 @@ theorem exponents_case_b_le {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative
-is `L²` on compact sets (continuous representative)). -/
+is `L²` on compact sets (continuous representative, D3.11, then D3.8)). -/
 theorem memLp_two_loc_dim_one {f g : Rd 1 → ℝ} (hg : IsWeakDerivative (Pi.single 0 1) f g) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp f 2 (volume.restrict K) := by
-  sorry
+  intro K hK
+  obtain ⟨G, hG, hFG⟩ := remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative hg
+  exact remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq hG hFG K hK
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in
 `W^{1,2}_loc`). -/
