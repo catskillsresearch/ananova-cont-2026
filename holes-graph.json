@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:40:24Z",
+ "updated": "2026-11-28T23:41:17Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 188,
  "counts": {
   "open": 59,
   "blocked": 142,
   "provisional": 14,
-  "done": 756
+  "done": 757
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 129,
   "provisional": 5,
-  "done": 680
+  "done": 681
  },
  "untagged": [],
  "legend": {
@@ -8038,7 +8038,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 94
+    "theorem": 95
    },
    "paperGoal": false,
    "verified": false,
@@ -8067,6 +8067,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
@@ -9031,6 +9032,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.exists_cutoff_seq — subgoal of Theorem 2.6, T5.1d.3: smooth cutoffs `η_n = χ(·/(n+1 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "label": "exists_eq_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.3d: every multi-index `α ≠ 0` is `β + e_j` for some `j`, `β`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.3d: every multi-index `α ≠ 0` is `β + e_j` for some `j`, `β`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.exists_eq_add_single — subgoal of Theorem 2.6, T6.3d: every multi-index `α ≠ 0` is `β + e_j` for some `j`, `β` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -44923,6 +44957,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "kind": "hard"
   },
@@ -48235,6 +48274,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -69888,6 +69932,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "kind": "hard"
   },
@@ -73128,6 +73177,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "kind": "hard"
   },
@@ -74914,6 +74968,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
    "kind": "hard"
   },
   {
@@ -77356,6 +77415,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
   },
   {
@@ -78325,6 +78388,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -85344,6 +85411,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
   },
   {
@@ -85893,6 +85964,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

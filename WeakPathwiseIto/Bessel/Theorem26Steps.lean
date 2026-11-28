@@ -1701,6 +1701,16 @@ theorem iInf_isWeakDerivative_zero {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ}
   refine le_antisymm (iInf₂_le F h0) (le_iInf₂ fun g hg => ?_)
   rw [eLpNorm_congr_ae (IsWeakDerivative.ae_unique h0 hg)]
 
+/-- **Subgoal** (Theorem 2.6, T6.3d: every multi-index `α ≠ 0` is `β + e_j` for some `j`, `β`). -/
+theorem exists_eq_add_single {d : ℕ} {α : Fin d → ℕ} (hα : α ≠ 0) :
+    ∃ (j : Fin d) (β : Fin d → ℕ), α = β + Pi.single j 1 := by
+  obtain ⟨j, hj⟩ := Function.ne_iff.1 hα
+  refine ⟨j, α - Pi.single j 1, funext fun i => ?_⟩
+  by_cases hi : i = j
+  · subst hi; simp only [Pi.add_apply, Pi.sub_apply, Pi.single_eq_same]
+    simp only [Pi.zero_apply] at hj; omega
+  · simp [hi]
+
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/
 theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
