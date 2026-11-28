@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T13:39:27Z",
+ "updated": "2026-11-28T13:41:05Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 37,
+ "sorryCount": 36,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 14,
-  "done": 458
+  "done": 459
  },
  "goalCounts": {
   "open": 3,
@@ -13,9 +13,9 @@
   "done": 73
  },
  "subgoalCounts": {
-  "open": 29,
+  "open": 28,
   "blocked": 3,
-  "done": 385
+  "done": 386
  },
  "untagged": [],
  "legend": {
@@ -4465,9 +4465,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
-    "exists_subseq_summable_L2_ball",
     "bdg_two",
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
@@ -4530,13 +4529,12 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
    ],
-   "detail": "13 sorry: exists_subseq_summable_L2_ball, bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, lintegral_path_eta_sub_le, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "12 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, lintegral_path_eta_sub_le, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -4988,23 +4986,20 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_subseq_summable_L2_ball"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (P53.C, deterministic subsequence): if `g_m → G` in `L²_loc`, a subsequence satisfies `∑_m ‖g_m - G‖²_{L²(B_R)} < ∞` for every integer `R ≥ 1` (chosen inductively with `‖g_m - G‖²_{L²(B_j)} ≤ 2^{-m}`, `1 ≤ j ≤ m`).",
+   "doc": "**Subgoal** (P53.C, deterministic subsequence): if `g_m → G` in `L²_loc`, a subsequence satisfies `∑_m ‖g_m - G‖²_{L²(B_R)} < ∞` for every integer `R ≥ 1` (chosen inductively with `‖g_m - G‖²_{L²(B_j)} ≤ 2^{-m}`, `1 ≤ j ≤ m`). Convergence in `L²_loc` includes that each `‖g_m - G‖_{L²(B_R)}` is finite (`hfin`; in the paper `g_m = ∇F_m` with `F_m` smooth and `G = ∇F ∈ L²_loc`); without it the statement fails.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -5018,10 +5013,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
-   "detail": "sorry: proposition_5_3.exists_subseq_summable_L2_ball — subgoal of P53.C, deterministic subsequence (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exists_subseq_summable_L2_ball — subgoal of P53.C, deterministic subsequence (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
