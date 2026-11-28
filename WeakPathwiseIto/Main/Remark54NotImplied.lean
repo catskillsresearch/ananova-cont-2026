@@ -98,7 +98,58 @@ theorem lintegral_kernel_tail {d : ℕ} (hd : 0 < d) {σ : ℝ} (hσ : 0 < σ) :
 theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
     ∃ C : ℝ≥0, ∀ ρ : ℝ, 0 < ρ →
       ∫⁻ h in Metric.ball (0 : Rd d) ρ, ‖h‖ₑ ^ (β - d) ≤ C * ENNReal.ofReal ρ ^ β := by
-  sorry
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hdim : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+  set V := (volume : Measure (Rd d)).real (Metric.ball 0 1)
+  refine ⟨(d * V / β).toNNReal, fun ρ hρ => le_of_eq ?_⟩
+  -- the radial integral
+  have hrad : ∫ y in Ioi (0:ℝ), y ^ (d - 1) • (Iio ρ).indicator (fun y => y ^ (β - d)) y =
+      ρ ^ β / β := by
+    have : ∀ y ∈ Ioi (0:ℝ), y ^ (d - 1) • (Iio ρ).indicator (fun y => y ^ (β - d)) y =
+        (Iio ρ).indicator (fun y => y ^ (β - 1)) y := by
+      intro y hy
+      by_cases hyρ : y ∈ Iio ρ
+      · rw [indicator_of_mem hyρ, indicator_of_mem hyρ, smul_eq_mul, ← Real.rpow_natCast,
+          ← Real.rpow_add hy]
+        congr 1; rw [Nat.cast_sub hd]; push_cast; ring
+      · simp [indicator_of_notMem hyρ]
+    rw [setIntegral_congr_fun measurableSet_Ioi this, integral_indicator measurableSet_Iio,
+      Measure.restrict_restrict measurableSet_Iio, Iio_inter_Ioi,
+      ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hρ.le,
+      integral_rpow (Or.inl (by linarith))]
+    simp [Real.zero_rpow hβ.ne']
+  have hint : IntegrableOn (fun h : Rd d => ‖h‖ ^ (β - d)) (Metric.ball 0 ρ) := by
+    rw [integrableOn_fun_norm_addHaar (volume : Measure (Rd d)) (f := fun y => y ^ (β - d))]
+    refine (((intervalIntegral.integrableOn_Ioo_rpow_iff hρ).2 (by linarith : -1 < β - 1))).congr_fun
+      (fun y hy => ?_) measurableSet_Ioo
+    rw [hdim, smul_eq_mul, ← Real.rpow_natCast, ← Real.rpow_add hy.1]
+    congr 1; rw [Nat.cast_sub hd]; push_cast; ring
+  have hball : ∫ h in Metric.ball (0 : Rd d) ρ, ‖h‖ ^ (β - d) = d * V * (ρ ^ β / β) := by
+    have := integral_fun_norm_addHaar (volume : Measure (Rd d))
+      ((Iio ρ).indicator (fun y => y ^ (β - d)))
+    rw [hdim, hrad] at this
+    rw [← integral_indicator measurableSet_ball]
+    convert this using 1
+    · congr 1; funext h
+      by_cases hh : h ∈ Metric.ball (0 : Rd d) ρ
+      · rw [indicator_of_mem hh, indicator_of_mem (by simpa using hh)]
+      · rw [indicator_of_notMem hh, indicator_of_notMem (by simpa using hh)]
+    · simp [V, nsmul_eq_mul, mul_assoc]
+  have hae : ∀ᵐ h ∂(volume.restrict (Metric.ball (0 : Rd d) ρ)),
+      ‖h‖ₑ ^ (β - d) = ENNReal.ofReal (‖h‖ ^ (β - d)) := by
+    have h0 : ∀ᵐ h ∂(volume : Measure (Rd d)), h ∉ ({0} : Set (Rd d)) :=
+      (Set.countable_singleton 0).ae_notMem _
+    filter_upwards [ae_restrict_of_ae h0] with h hh
+    rw [mem_singleton_iff] at hh
+    rw [← ofReal_norm, ENNReal.ofReal_rpow_of_pos (norm_pos_iff.2 hh)]
+  rw [lintegral_congr_ae hae, ← ofReal_integral_eq_lintegral_ofReal hint
+    (Eventually.of_forall fun h => by positivity), hball,
+    ENNReal.ofReal_rpow_of_pos hρ]
+  have hV : 0 ≤ V := measureReal_nonneg
+  change ENNReal.ofReal _ = ENNReal.ofReal _ * ENNReal.ofReal _
+  rw [← ENNReal.ofReal_mul (by positivity)]
+  congr 1
+  field_simp
 
 /-! ### N2. Classical derivatives of `|x|^{-b}` away from `0` -/
 
