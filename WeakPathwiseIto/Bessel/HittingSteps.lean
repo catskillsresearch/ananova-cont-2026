@@ -1306,6 +1306,30 @@ theorem exists_bounds_measure_image_ge {X : Type*} [MeasurableSpace X] (μ : Mea
         gcongr
         exact (ENNReal.sum_le_tsum _).trans hε'.le
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2f; Lusin–Choquet): an analytic set has compact subsets of
+measure within `ε` of its (outer) measure, for finite Borel `μ` on a Hausdorff space. -/
+theorem exists_compact_subset_measure_ge {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
+    (hs : AnalyticSet s) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K ⊆ s, IsCompact K ∧ μ s ≤ μ K + ε := by
+  rw [AnalyticSet] at hs
+  rcases hs with rfl | ⟨f, hf, rfl⟩
+  · exact ⟨∅, le_rfl, isCompact_empty, by simp⟩
+  obtain ⟨k, hk⟩ := exists_bounds_measure_image_ge μ f hε
+  set T := {x : ℕ → ℕ | ∀ i, x i ≤ k i}
+  refine ⟨f '' T, image_subset_range _ _, (isCompact_boundedSeqs k).image hf, ?_⟩
+  set C : ℕ → Set X := fun m => closure (f '' {x | ∀ i < m, x i ≤ k i})
+  have hCanti : Antitone C := fun a b hab => closure_mono (image_mono fun x hx i hi =>
+    hx i (lt_of_lt_of_le hi hab))
+  have hCm : ∀ m, NullMeasurableSet (C m) μ := fun m => isClosed_closure.measurableSet.nullMeasurableSet
+  have hinter : μ (⋂ m, C m) = ⨅ m, μ (C m) :=
+    hCanti.measure_iInter hCm ⟨0, measure_ne_top _ _⟩
+  calc μ (range f) ≤ (⨅ m, μ (C m)) + ε := by
+        rw [ENNReal.iInf_add]
+        exact le_iInf fun m => (hk m).trans (by gcongr; exact subset_closure)
+    _ = μ (⋂ m, C m) + ε := by rw [hinter]
+    _ ≤ μ (f '' T) + ε := by gcongr; exact iInter_closure_image_subset hf k
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has
