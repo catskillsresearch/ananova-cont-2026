@@ -812,6 +812,47 @@ theorem exists_cutoff_seq {d : ℕ} : ∃ η : ℕ → Rd d → ℝ,
       _ ≤ C * 1 := mul_le_mul (hC _) hv (norm_nonneg _) ((norm_nonneg _).trans (hC 0))
       _ = C := mul_one C
 
+/-- **Subgoal** (Theorem 2.6, T5.1d.4: convergence of the cutoff: `‖η_n f - f‖_p → 0` (dominated
+convergence)). -/
+theorem tendsto_eLpNorm_mul_sub_self {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {f : Rd d → ℝ}
+    (hf : MemLp f (ENNReal.ofReal p)) {η : ℕ → Rd d → ℝ} (hη : ∀ n, Continuous (η n))
+    (hη01 : ∀ n x, 0 ≤ η n x ∧ η n x ≤ 1) (hη1 : ∀ x, ∀ᶠ n in atTop, η n x = 1) :
+    Tendsto (fun n => eLpNorm ((fun x => η n x * f x) - f) (ENNReal.ofReal p) volume)
+      atTop (𝓝 0) := by
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp; linarith
+  have hpr : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal (by linarith)
+  have hm : ∀ n, AEStronglyMeasurable ((fun x => η n x * f x) - f) volume := fun n =>
+    ((hη n).aestronglyMeasurable.mul hf.aestronglyMeasurable).sub hf.aestronglyMeasurable
+  simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 ENNReal.ofReal_ne_top (hm _), hpr]
+  have hlim : Tendsto (fun n => ∫⁻ x, ‖((fun x => η n x * f x) - f) x‖ₑ ^ p) atTop (𝓝 0) := by
+    have hfin : ∫⁻ x, ‖f x‖ₑ ^ p ≠ ⊤ := by
+      have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp0 ENNReal.ofReal_ne_top
+        hf.eLpNorm_lt_top
+      rw [hpr] at this
+      exact this.ne
+    have := tendsto_lintegral_of_dominated_convergence' (fun x => ‖f x‖ₑ ^ p)
+      (F := fun n x => ‖((fun x => η n x * f x) - f) x‖ₑ ^ p) (f := fun _ => 0)
+      (fun n => (hm n).aemeasurable.enorm.pow_const p)
+      (fun n => Eventually.of_forall fun x => by
+        refine ENNReal.rpow_le_rpow ?_ (by linarith)
+        rw [enorm_le_iff_norm_le]
+        have h1 : ((fun x => η n x * f x) - f) x = (η n x - 1) * f x := by simp; ring
+        rw [h1, norm_mul]
+        have : ‖η n x - 1‖ ≤ 1 := by
+          rw [Real.norm_eq_abs, abs_le]; constructor <;> linarith [hη01 n x]
+        calc ‖η n x - 1‖ * ‖f x‖ ≤ 1 * ‖f x‖ :=
+              mul_le_mul_of_nonneg_right this (norm_nonneg _)
+          _ = ‖f x‖ := one_mul _)
+      hfin
+      (Eventually.of_forall fun x => by
+        refine tendsto_const_nhds.congr' ?_
+        filter_upwards [hη1 x] with n hn
+        simp [hn, ENNReal.zero_rpow_of_pos (show 0 < p by linarith)])
+    simpa using this
+  have hp1 : 0 < 1 / p := div_pos one_pos (by linarith)
+  have := ((ENNReal.continuous_rpow_const (y := 1 / p)).tendsto 0).comp hlim
+  rwa [ENNReal.zero_rpow_of_pos hp1] at this
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
