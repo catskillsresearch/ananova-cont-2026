@@ -76,7 +76,7 @@ def IsOneExcessive (v : Rd d → ℝ≥0∞) : Prop :=
 /-- The `1`-order energy `𝓔_1(u,u) = ½ ∫ |∇u|² + ∫ u²` of the Dirichlet form of Brownian
 motion, for `u` with weak gradient `G`. -/
 def energyOne (u : Rd d → ℝ) (G : Rd d → Rd d) : ℝ≥0∞ :=
-  2⁻¹ * ∫⁻ x, ‖G x‖ₑ ^ 2 + ∫⁻ x, ‖u x‖ₑ ^ 2
+  2⁻¹ * (∫⁻ x, ‖G x‖ₑ ^ 2) + ∫⁻ x, ‖u x‖ₑ ^ 2
 
 /-- Fukushima's `1`-capacity of an open set: `Cap_1(U) = inf {𝓔_1(u,u) : u ≥ 1 a.e. on U}`. -/
 def capOneOpen (U : Set (Rd d)) : ℝ≥0∞ :=
@@ -147,7 +147,7 @@ theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (hm : Measurable h)
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)
     {G : Rd d → Rd d} (hG : IsWeakGradient (BesselSpace.potential d 1 h) G) :
-    ∫⁻ x, ‖BesselSpace.potential d 1 h x‖ₑ ^ 2 + ∫⁻ x, ‖G x‖ₑ ^ 2 = eLpNorm h 2 volume ^ 2 := by
+    (∫⁻ x, ‖BesselSpace.potential d 1 h x‖ₑ ^ 2) + ∫⁻ x, ‖G x‖ₑ ^ 2 = eLpNorm h 2 volume ^ 2 := by
   have := @theorem_2_6.fourier_potential
   sorry
 
