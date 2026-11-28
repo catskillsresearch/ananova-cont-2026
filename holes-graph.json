@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:56:18Z",
+ "updated": "2026-11-28T19:57:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 216,
  "counts": {
   "open": 80,
   "blocked": 164,
-  "done": 662
+  "done": 663
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 80,
   "blocked": 142,
-  "done": 586
+  "done": 587
  },
  "untagged": [],
  "legend": {
@@ -4296,7 +4296,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 55
+    "theorem": 56
    },
    "paperGoal": false,
    "verified": false,
@@ -4333,6 +4333,7 @@
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+    "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
     "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel",
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
@@ -5734,6 +5735,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "label": "lintegral_fin_prod_eq_prod",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, M2.2; Tonelli in `n` variables",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, M2.2; Tonelli in `n` variables): the lower integral of a product of coordinate functions over `Measure.pi` is the product of the lower integrals.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_fin_prod_eq_prod — subgoal of Thm 4.2.1 route, M2.2; Tonelli in `n` variables (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
@@ -38273,6 +38310,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "kind": "hard"
   },
@@ -42038,6 +42080,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "kind": "hard"
   },
@@ -43468,6 +43515,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "kind": "hard"
   },
@@ -44155,6 +44207,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
@@ -45419,6 +45476,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -46934,6 +46996,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -49174,6 +49241,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -64378,6 +64450,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "kind": "hard"
   },
@@ -71723,6 +71800,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub"
   },
   {
@@ -72671,6 +72752,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub"
   },
   {
@@ -73230,6 +73315,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel"
   },
@@ -73644,6 +73733,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -74251,6 +74344,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub"
   },
   {
@@ -74740,6 +74837,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
   },
   {
    "from": "Main.IsItoIntegral",

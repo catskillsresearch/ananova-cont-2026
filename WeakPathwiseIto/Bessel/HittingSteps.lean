@@ -287,6 +287,31 @@ theorem map_W_eval_eq_pi {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'}
   rw [(ProbabilityTheory.iIndepFun_iff_map_fun_eq_pi_map fun i => (hL i).aemeasurable).1 hind']
   congr 1; funext i; exact (hL i).map_eq
 
+/-- **Subgoal** (Thm 4.2.1 route, M2.2; Tonelli in `n` variables): the lower integral of a
+product of coordinate functions over `Measure.pi` is the product of the lower integrals. -/
+theorem lintegral_fin_prod_eq_prod {n : ℕ} {E : Fin n → Type*}
+    {mE : ∀ i, MeasurableSpace (E i)} {μ : (i : Fin n) → Measure (E i)} [∀ i, SigmaFinite (μ i)]
+    {f : (i : Fin n) → E i → ℝ≥0∞} (hf : ∀ i, Measurable (f i)) :
+    ∫⁻ x : (i : Fin n) → E i, ∏ i, f i (x i) ∂(Measure.pi μ) = ∏ i, ∫⁻ x, f i x ∂(μ i) := by
+  set_option backward.isDefEq.respectTransparency false in
+  induction n with
+  | zero => simp
+  | succ n n_ih =>
+      calc
+        _ = ∫⁻ x : E 0 × ((i : Fin n) → E (Fin.succ i)),
+            f 0 x.1 * ∏ i : Fin n, f (Fin.succ i) (x.2 i)
+            ∂((μ 0).prod (Measure.pi (fun i ↦ μ i.succ))) := by
+          rw [← ((measurePreserving_piFinSuccAbove μ 0).symm).lintegral_comp_emb
+            (MeasurableEquiv.measurableEmbedding _)]
+          simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
+            Fin.prod_univ_succ, Fin.insertNth_zero, Equiv.coe_fn_mk, Fin.cons_succ,
+            Fin.zero_succAbove, cast_eq, Fin.cons_zero]
+        _ = (∫⁻ x, f 0 x ∂μ 0)
+            * ∏ i : Fin n, ∫⁻ (x : E (Fin.succ i)), f (Fin.succ i) x ∂(μ i.succ) := by
+          rw [← n_ih (fun i => hf i.succ), ← lintegral_prod_mul (hf 0).aemeasurable
+            (Finset.measurable_prod _ fun i _ => (hf i.succ).comp (measurable_pi_apply i)).aemeasurable]
+        _ = ∏ i, ∫⁻ x, f i x ∂(μ i) := by rw [Fin.prod_univ_succ]
+
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
 theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}

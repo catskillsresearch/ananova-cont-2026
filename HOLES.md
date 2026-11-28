@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T19:56:18Z  
-**`sorry` occurrences:** 216 · 80 open · 164 blocked · 662 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 80, 'blocked': 142, 'done': 586} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T19:57:04Z  
+**`sorry` occurrences:** 216 · 80 open · 164 blocked · 663 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 80, 'blocked': 142, 'done': 587} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -153,6 +153,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul` | subgoal of Thm 4.2.1 route, C4.1 | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup` | subgoal of Thm 4.2.1 route, M2 | 1 |
 | blocked | `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le` | subgoal of Thm 4.2.1 route, G1 | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod` | subgoal of Thm 4.2.1 route, M2.2; Tonelli in `n` variables | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub` | subgoal of Thm 4.2.1 route, O3.2a | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel` | subgoal of Thm 4.2.1 route, O3.2c; Chapman–Kolmogorov | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one` | subgoal of Thm 4.2.1 route, O3.3a | 0 |
