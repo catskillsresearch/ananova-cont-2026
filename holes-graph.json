@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:17:04Z",
+ "updated": "2026-11-28T17:28:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 271,
+ "sorryCount": 270,
  "counts": {
-  "open": 130,
+  "open": 129,
   "blocked": 165,
-  "done": 538
+  "done": 539
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 130,
+  "open": 129,
   "blocked": 144,
-  "done": 462
+  "done": 463
  },
  "untagged": [],
  "legend": {
@@ -7192,12 +7192,11 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
     "volume_nonLebesgue_eq_zero",
     "exists_potential_rep",
     "exists_continuous_approx",
-    "continuous_potential",
     "localMaximal_potential_le",
     "besselCapacity_maximal_superlevel_le",
     "isNull_limsup_of_summable",
@@ -7236,7 +7235,6 @@
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
@@ -7245,7 +7243,7 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "9 sorry: volume_nonLebesgue_eq_zero, exists_potential_rep, exists_continuous_approx, continuous_potential, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
+   "detail": "8 sorry: volume_nonLebesgue_eq_zero, exists_potential_rep, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7358,10 +7356,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.continuous_potential"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7370,13 +7366,13 @@
    "doc": "**Subgoal** (Theorem 2.9, potentials of continuous compactly supported functions are continuous): `g_k ∈ L¹` for `k ≥ 1`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Sobolev.HardyLittlewood",
@@ -7384,27 +7380,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
-   ],
-   "detail": "sorry: theorem_2_9.continuous_potential — subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 16.8,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "41 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 41,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_9.continuous_potential — subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
@@ -7820,7 +7797,6 @@
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
@@ -39982,6 +39958,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
    "kind": "uses"
   },
   {
@@ -73553,7 +73534,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 22,
+   "T1": 21,
    "T2": 54,
    "T3": 32,
    "T4": 20,

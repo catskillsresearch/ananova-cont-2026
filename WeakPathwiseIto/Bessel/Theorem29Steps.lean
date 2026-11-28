@@ -90,7 +90,13 @@ theorem exists_continuous_approx {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ}
 continuous): `g_k ∈ L¹` for `k ≥ 1`. -/
 theorem continuous_potential {k : ℕ} (hk : 1 ≤ k) {f : Rd d → ℝ} (hf : Continuous f)
     (hfc : HasCompactSupport f) : Continuous (BesselSpace.potential d k f) := by
-  sorry
+  have hk0 : (k : ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  have hg := (besselKernel.integrable (d := d) (α := k) (by exact_mod_cast hk)).locallyIntegrable
+  have := hfc.continuous_convolution_left (ContinuousLinearMap.mul ℝ ℝ) hf hg (μ := volume)
+  convert this using 1
+  funext x
+  simp only [BesselSpace.potential, hk0, if_false, convolution, ContinuousLinearMap.mul_apply']
+  exact integral_congr_ae (Eventually.of_forall fun y => mul_comm _ _)
 
 /-- **Subgoal** (Theorem 2.9, maximal function of a potential): for `u ∈ L^p`, `p > 1`,
 `M_1(g_k ⋆ u)(x) ≤ (g_k ⋆ M_1|u|)(x)` (Fubini: averages commute with convolution; `M_1|u|` is
