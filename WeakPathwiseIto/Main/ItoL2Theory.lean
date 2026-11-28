@@ -501,7 +501,29 @@ theorem aemeasurable_lintegral_sub_of_isProgressive (x : Rd d) (t : ℝ)
     AEMeasurable (fun ω => ∫⁻ u in Ioc 0 t, ‖H u ω - H' u ω‖ₑ ^ 2)
         (CanonicalWienerSpace.P (T := T) x) ∧
       ∀ ω, AEMeasurable (fun u => ‖H u ω - H' u ω‖ₑ ^ 2) (volume.restrict (Ioc 0 t)) := by
-  sorry
+  rcases le_or_gt t 0 with ht | ht
+  · simp [Ioc_eq_empty_of_le ht]
+  have hmle := naturalSigma_le (d := d) (T := T) t
+  have hm : ∀ K : ℝ → CanonicalWienerSpace d T → Rd d, IsProgressive K →
+      Measurable (fun q : CanonicalWienerSpace d T × ℝ => K (projIcc 0 t ht.le q.2) q.1) := by
+    intro K hK
+    have hKt := hK t ht.le
+    let _ : MeasurableSpace (Icc (0:ℝ) t × CanonicalWienerSpace d T) :=
+      MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T t)
+    exact hKt.comp (f := fun q : CanonicalWienerSpace d T × ℝ => (projIcc 0 t ht.le q.2, q.1))
+      (((continuous_projIcc (h := ht.le)).measurable.comp measurable_snd).prodMk
+        ((measurable_id.mono le_rfl hmle).comp measurable_fst))
+  have hG : Measurable (fun q : CanonicalWienerSpace d T × ℝ =>
+      ‖H (projIcc 0 t ht.le q.2) q.1 - H' (projIcc 0 t ht.le q.2) q.1‖ₑ ^ 2) :=
+    (((hm H hH).sub (hm H' hH')).enorm).pow_const 2
+  have hpr : ∀ u ∈ Ioc 0 t, ((projIcc 0 t ht.le u : Icc (0:ℝ) t) : ℝ) = u := fun u hu =>
+    congrArg Subtype.val (projIcc_of_mem ht.le (Ioc_subset_Icc_self hu))
+  refine ⟨(hG.lintegral_prod_right' (ν := volume.restrict (Ioc 0 t))).aemeasurable.congr
+    (Eventually.of_forall fun ω => ?_), fun ω => ?_⟩
+  · exact setLIntegral_congr_fun measurableSet_Ioc fun u hu => by simp only [hpr u hu]
+  · refine (hG.comp (measurable_prodMk_left (x := ω))).aemeasurable.congr ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu
+    simp only [Function.comp, hpr u hu]
 
 /-- **Subgoal** (L2.M, joint measurability of a progressive process on `Ω × (0, t]`). -/
 theorem aemeasurable_uncurry_of_isProgressive (x : Rd d) (t : ℝ)
