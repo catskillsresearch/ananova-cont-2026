@@ -221,6 +221,46 @@ theorem lintegral_compl_ball_le_compl {d : ℕ} {a : ℝ} (ha : 0 ≤ a) (x : Rd
     _ ≤ ∫⁻ y in Metric.ball x ρ \ E, 1 / edist x y ^ a :=
         setLIntegral_mono hk (fun y hy => hin y hy.1)
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.1b, annulus bound): `(2ρ)^{-a} |B(x,ρ)| ≤ ∫_{B(x,ρ)ᶜ} |x
+- y|^{-a} dy` (integrate over `B(x,2ρ) \ B(x,ρ)`, `|B(x,2ρ)| ≥ 2 |B(x,ρ)|`). -/
+theorem lintegral_compl_ball_ge {d : ℕ} (hd : 0 < d) {a : ℝ} (ha : 0 ≤ a) (x : Rd d) {ρ : ℝ}
+    (hρ : 0 < ρ) :
+    ENNReal.ofReal ((2 * ρ) ^ (-a)) * volume (Metric.ball x ρ) ≤
+      ∫⁻ y in (Metric.ball x ρ)ᶜ, 1 / edist x y ^ a := by
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hk : Measurable fun y : Rd d => 1 / edist x y ^ a := by fun_prop
+  have hρ2 : 0 < 2 * ρ := by positivity
+  have hvol : volume (Metric.ball x ρ) ≤ volume (Metric.ball x (2 * ρ) \ Metric.ball x ρ) := by
+    rw [measure_sdiff (Metric.ball_subset_ball (by linarith))
+      Metric.isOpen_ball.measurableSet.nullMeasurableSet measure_ball_lt_top.ne,
+      Measure.addHaar_ball_of_pos _ x hρ2, Measure.addHaar_ball_of_pos _ x hρ,
+      finrank_euclideanSpace, Fintype.card_fin]
+    refine ENNReal.le_sub_of_add_le_left (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+      measure_ball_lt_top.ne) ?_
+    rw [← add_mul, ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    refine mul_le_mul_left ?_ _
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [mul_pow]
+    have h2 : (2 : ℝ) ≤ 2 ^ d := by
+      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm
+        _ ≤ 2 ^ d := pow_le_pow_right₀ (by norm_num) hd
+    nlinarith [pow_pos hρ d]
+  calc ENNReal.ofReal ((2 * ρ) ^ (-a)) * volume (Metric.ball x ρ)
+      ≤ ENNReal.ofReal ((2 * ρ) ^ (-a)) *
+          volume (Metric.ball x (2 * ρ) \ Metric.ball x ρ) := by gcongr
+    _ = ∫⁻ y in Metric.ball x (2 * ρ) \ Metric.ball x ρ, ENNReal.ofReal ((2 * ρ) ^ (-a)) :=
+        (setLIntegral_const _ _).symm
+    _ ≤ ∫⁻ y in Metric.ball x (2 * ρ) \ Metric.ball x ρ, 1 / edist x y ^ a := by
+        refine setLIntegral_mono hk fun y hy => ?_
+        have hle : edist x y ≤ ENNReal.ofReal (2 * ρ) := by
+          rw [edist_dist, dist_comm]; exact ENNReal.ofReal_le_ofReal (Metric.mem_ball.1 hy.1).le
+        calc ENNReal.ofReal ((2 * ρ) ^ (-a)) = 1 / ENNReal.ofReal (2 * ρ) ^ a := by
+              rw [ENNReal.ofReal_rpow_of_pos hρ2, one_div, ← ENNReal.ofReal_inv_of_pos
+                (by positivity), Real.rpow_neg hρ2.le]
+          _ ≤ 1 / edist x y ^ a := ENNReal.div_le_div_left (ENNReal.rpow_le_rpow hle ha) 1
+    _ ≤ ∫⁻ y in (Metric.ball x ρ)ᶜ, 1 / edist x y ^ a :=
+        lintegral_mono_set fun y hy => hy.2
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure,
 `∫_{Eᶜ} |x - y|^{-(d+sp)} dy ≥ C |E|^{-sp/d}`). -/
 theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
