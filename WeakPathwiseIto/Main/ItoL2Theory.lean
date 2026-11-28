@@ -839,7 +839,20 @@ theorem isProgressive_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd
 theorem norm_movingAverage_le {H : ℝ → CanonicalWienerSpace d T → Rd d} {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) (u : ℝ) (ω : CanonicalWienerSpace d T) :
     ‖movingAverage H n u ω‖ ≤ C := by
-  sorry
+  unfold movingAverage
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simpa using hC0
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  rw [norm_smul, Real.norm_natCast]
+  have hI := norm_setIntegral_le_of_norm_le_const (μ := volume)
+    (s := Ioc (max (u - 1 / n) 0) u) (f := fun v => H v ω) (C := C) measure_Ioc_lt_top
+    (fun v _ => hC v ω)
+  have hlen : volume.real (Ioc (max (u - 1 / (n:ℝ)) 0) u) ≤ 1 / n := by
+    rw [Real.volume_real_Ioc]
+    refine max_le (by linarith [le_max_left (u - 1 / (n:ℝ)) 0]) (by positivity)
+  calc (n:ℝ) * ‖∫ v in Ioc (max (u - 1 / n) 0) u, H v ω‖ ≤ n * (C * (1 / n)) := by
+        gcongr; exact hI.trans (mul_le_mul_of_nonneg_left hlen hC0)
+    _ = C := by field_simp
 
 /-- **Subgoal** (L2.E, the moving average has continuous paths). -/
 theorem continuous_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
