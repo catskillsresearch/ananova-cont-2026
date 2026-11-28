@@ -383,7 +383,12 @@ theorem isL2ItoIntegral_congr_integrand (x : Rd d) {H H' : ℝ → CanonicalWien
     {t : ℝ} {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (hH' : IsProgressive H') (h : ∀ ω, ∀ᵐ u ∂(volume.restrict (Ioc 0 t)), H u ω = H' u ω) :
     IsL2ItoIntegral x H' t I := by
-  sorry
+  obtain ⟨hP, hm, hfin, k, s, ξ, hs, hξ, hξm, hconv, hI⟩ := hI
+  refine ⟨hH', hm, ?_, k, s, ξ, hs, hξ, hξm, ?_, hI⟩
+  · refine lt_of_eq_of_lt (lintegral_congr fun ω => ?_) hfin
+    exact lintegral_congr_ae ((h ω).mono fun u hu => by simp only [hu])
+  · refine hconv.congr fun n => lintegral_congr fun ω => ?_
+    exact lintegral_congr_ae ((h ω).mono fun u hu => by simp only [hu])
 
 /-- **Subgoal** (P53.D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g`
 (Gaussian moments)). -/
