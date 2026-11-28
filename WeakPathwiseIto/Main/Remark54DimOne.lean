@@ -42,7 +42,7 @@ theorem coord_zero_apply (v : Rd 1) : Rd.coord 0 v = v 0 := by
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.2: `(t e_0)⁰ = t`). -/
 theorem coord_zero_single (t : ℝ) : Rd.coord 0 (EuclideanSpace.single (0 : Fin 1) t) = t := by
-  sorry
+  simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹`). -/
 theorem single_coord_zero (v : Rd 1) : EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v) = v := by
