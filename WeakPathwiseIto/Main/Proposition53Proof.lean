@@ -804,7 +804,14 @@ theorem lintegral_sup_itoRiemannSum_sub_le : ∃ C : ℝ≥0, ∀ (x : Rd d) (π
 theorem tendsto_iSup_of_tendsto_iSup_sq {f : ℕ → ℝ → ℝ} {S : Set ℝ}
     (h : Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ ^ 2) atTop (𝓝 0)) :
     Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ) atTop (𝓝 0) := by
-  sorry
+  have hsq : ∀ n, (⨆ t ∈ S, ‖f n t‖ₑ) ^ 2 = ⨆ t ∈ S, ‖f n t‖ₑ ^ 2 := fun n => by
+    rw [ENNReal.iSup_pow_of_ne_zero two_ne_zero]
+    exact iSup_congr fun t => ENNReal.iSup_pow_of_ne_zero two_ne_zero _
+  have hc := ((ENNReal.continuous_rpow_const (y := ((2 : ℕ) : ℝ)⁻¹)).tendsto 0).comp h
+  rw [ENNReal.zero_rpow_of_pos (by norm_num)] at hc
+  refine hc.congr fun n => ?_
+  simp only [Function.comp, ← hsq]
+  exact ENNReal.pow_rpow_inv_natCast two_ne_zero _
 
 /-- **Subgoal** (P53.D, measurability of the running supremum): for a.s. continuous processes
 with measurable time slices, `sup_{t ∈ [0, T]} |X(t)|²` is a.e.-measurable (a countable supremum
