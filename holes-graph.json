@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:00:31Z",
+ "updated": "2026-11-28T21:00:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 212,
  "counts": {
   "open": 76,
   "blocked": 165,
-  "done": 673
+  "done": 674
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 76,
   "blocked": 143,
-  "done": 597
+  "done": 598
  },
  "untagged": [],
  "legend": {
@@ -1730,7 +1730,7 @@
     "proof"
    ],
    "declKinds": {
-    "theorem": 13
+    "theorem": 14
    },
    "paperGoal": false,
    "verified": false,
@@ -1745,6 +1745,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -2062,6 +2063,41 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.exists_subseq_summable — subgoal of Lemma B.2, the subsequence (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "label": "lintegral_heatKernel_div_eq_scaled",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, B2.5c.1; Brownian scaling `s = |z|² u`",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, B2.5c.1; Brownian scaling `s = |z|² u`): `∫_0^∞ p_s(z) / s ds = |z|^{-d} ∫_0^∞ (2πu)^{-d/2} e^{-1/(2u)} / u du`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "proved: lemma_B_2.lintegral_heatKernel_div_eq_scaled — subgoal of Lemma B.2, B2.5c.1; Brownian scaling `s = |z|² u` (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -38334,6 +38370,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
    "kind": "hard"
   },
@@ -39269,6 +39310,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
    "kind": "hard"
   },
@@ -39951,6 +39997,11 @@
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -44994,6 +45045,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
    "kind": "hard"
   },
@@ -48419,6 +48475,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
    "kind": "hard"
   },
@@ -49045,6 +49106,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
    "kind": "hard"
   },
   {
@@ -59985,6 +60051,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
    "kind": "hard"
   },
   {
@@ -72533,6 +72604,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le"
   },
   {
@@ -72702,6 +72777,10 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
+   "to": "Appendix.LemmaB2Steps"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -79050,6 +79129,10 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled"
   },
   {
    "from": "Occupation.DiscreteSeminorm",

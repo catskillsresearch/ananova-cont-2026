@@ -21,6 +21,7 @@ Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
@@ -208,6 +209,7 @@ Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
@@ -345,6 +347,7 @@ Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum -hard-> Appendi
 Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum -uses-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable -uses-> Appendix.LemmaB2Steps::lemma_B_2.proof
+Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le -uses-> Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential -hard-> Appendix.LemmaB2Steps
@@ -1353,6 +1356,7 @@ Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
@@ -2038,6 +2042,7 @@ Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mes
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
@@ -2164,6 +2169,7 @@ Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mes
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
@@ -4352,6 +4358,7 @@ Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
+Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof

@@ -169,6 +169,57 @@ theorem tsum_inv_indicator_le {δ : ℕ → ℝ} {M : ℝ} (hM : 1 < M) (hδ : �
   rw [← ENNReal.ofReal_sum_of_nonneg fun n _ => ha0 n]
   exact ENNReal.ofReal_le_ofReal (key N).2
 
+/-- **Subgoal** (Lemma B.2, B2.5c.1; Brownian scaling `s = |z|² u`):
+`∫_0^∞ p_s(z) / s ds = |z|^{-d} ∫_0^∞ (2πu)^{-d/2} e^{-1/(2u)} / u du`. -/
+theorem lintegral_heatKernel_div_eq_scaled (z : Rd d) (hz : z ≠ 0) :
+    ∫⁻ s in Ioi 0, ENNReal.ofReal (heatKernel d s z / s) =
+      ENNReal.ofReal (1 / ‖z‖ ^ d) *
+        ∫⁻ u in Ioi 0, ENNReal.ofReal ((2 * Real.pi * u) ^ (-(d : ℝ) / 2) *
+          Real.exp (-1 / (2 * u)) / u) := by
+  have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
+  set a := ‖z‖ ^ 2 with ha
+  have ha0 : 0 < a := by positivity
+  set f : ℝ → ℝ≥0∞ := (Ioi (0 : ℝ)).indicator fun s => ENNReal.ofReal (heatKernel d s z / s) with hf
+  have hfm : Measurable f := by
+    refine Measurable.indicator ?_ measurableSet_Ioi
+    unfold heatKernel; fun_prop
+  have hmap := Real.map_volume_mul_left ha0.ne'
+  have h1 : ∫⁻ u, f (a * u) = ENNReal.ofReal (a⁻¹) * ∫⁻ s, f s := by
+    rw [← lintegral_map hfm (measurable_const_mul a), hmap, lintegral_smul_measure,
+      abs_of_pos (inv_pos.2 ha0), smul_eq_mul]
+  have hfa : ∀ u, f (a * u) = (Ioi (0:ℝ)).indicator (fun u => ENNReal.ofReal (1 / ‖z‖ ^ d) *
+      ENNReal.ofReal (a⁻¹) * ENNReal.ofReal ((2 * Real.pi * u) ^ (-(d : ℝ) / 2) *
+          Real.exp (-1 / (2 * u)) / u)) u := by
+    intro u
+    by_cases hu : 0 < u
+    · have hau : 0 < a * u := mul_pos ha0 hu
+      simp only [hf, indicator_of_mem (show a * u ∈ Ioi (0:ℝ) from hau),
+        indicator_of_mem (show u ∈ Ioi (0:ℝ) from hu)]
+      rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+      congr 1
+      unfold heatKernel
+      have e1 : (2 * Real.pi * (a * u)) ^ (-(d : ℝ) / 2) =
+          ‖z‖ ^ (-(d:ℝ)) * (2 * Real.pi * u) ^ (-(d : ℝ) / 2) := by
+        rw [show 2 * Real.pi * (a * u) = a * (2 * Real.pi * u) by ring,
+          Real.mul_rpow ha0.le (by positivity), ha, ← Real.rpow_natCast, ← Real.rpow_mul hr.le]
+        congr 2; push_cast; ring
+      have e2 : -‖z‖ ^ 2 / (2 * (a * u)) = -1 / (2 * u) := by
+        rw [ha]; field_simp
+      rw [e1, e2, Real.rpow_neg hr.le, Real.rpow_natCast]
+      field_simp
+    · have hau : ¬ 0 < a * u := fun h => hu (pos_of_mul_pos_right h ha0.le)
+      simp [hf, hau, hu]
+  have h2 : ∫⁻ s in Ioi 0, ENNReal.ofReal (heatKernel d s z / s) = ∫⁻ s, f s := by
+    rw [hf, lintegral_indicator measurableSet_Ioi]
+  rw [h2]
+  have h3 := h1
+  simp_rw [hfa] at h3
+  rw [lintegral_indicator measurableSet_Ioi,
+    lintegral_const_mul' _ _ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)] at h3
+  have hc0 : ENNReal.ofReal a⁻¹ ≠ 0 := by simpa using inv_pos.2 ha0
+  refine (ENNReal.mul_right_inj hc0 ENNReal.ofReal_ne_top).1 ?_
+  rw [← h3, mul_comm (ENNReal.ofReal (1 / ‖z‖ ^ d)), mul_assoc]
+
 /-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
 `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
 theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
