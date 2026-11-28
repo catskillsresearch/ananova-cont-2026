@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:20:43Z",
+ "updated": "2026-11-28T18:23:29Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 209,
+ "sorryCount": 208,
  "counts": {
   "open": 83,
-  "blocked": 152,
-  "done": 601
+  "blocked": 151,
+  "done": 602
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 83,
-  "blocked": 131,
-  "done": 525
+  "blocked": 130,
+  "done": 526
  },
  "untagged": [],
  "legend": {
@@ -7125,11 +7125,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
     "volume_nonLebesgue_eq_zero",
     "exists_continuous_approx",
-    "localMaximal_potential_le",
     "besselCapacity_maximal_superlevel_le",
     "isNull_limsup_of_summable",
     "proof"
@@ -7143,6 +7142,8 @@
    "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
+    "Bessel.BesselKernel::besselKernel.integrable",
+    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7158,8 +7159,11 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
     "Sobolev.HardyLittlewood",
+    "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le",
     "Sobolev.IsLebesguePoint",
     "Sobolev.LocalMaximalFunction",
+    "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
+    "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable",
     "Sobolev.MemW"
    ],
    "blockers": [
@@ -7169,11 +7173,10 @@
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
-    "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "6 sorry: volume_nonLebesgue_eq_zero, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, proof"
+   "detail": "5 sorry: volume_nonLebesgue_eq_zero, exists_continuous_approx, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7201,7 +7204,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -7216,8 +7219,7 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity",
-    "Bessel.Theorem26",
-    "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
+    "Bessel.Theorem26"
    ],
    "detail": "sorry: theorem_2_9.besselCapacity_maximal_superlevel_le — subgoal of Theorem 2.9, capacitary weak-type estimate (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -7608,10 +7610,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.localMaximal_potential_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7620,11 +7620,10 @@
    "doc": "**Subgoal** (Theorem 2.9, maximal function of a potential): for `u ∈ L^p`, `p > 1`, `M_1(g_k ⋆ u)(x) ≤ (g_k ⋆ M_1|u|)(x)` (Fubini: averages commute with convolution; `M_1|u|` is finite a.e.).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -7634,27 +7633,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
-   ],
-   "detail": "sorry: theorem_2_9.localMaximal_potential_le — subgoal of Theorem 2.9, maximal function of a potential (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "75 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 75,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_9.localMaximal_potential_le — subgoal of Theorem 2.9, maximal function of a potential (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof",
@@ -7715,12 +7695,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 35 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 34 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 35,
+     "deep": 34,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -26996,12 +26976,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 46 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 45 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 46,
+     "deep": 45,
      "heavy": [
       "AM71"
      ],
@@ -39147,6 +39127,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
    "kind": "uses"
   },
@@ -39238,6 +39223,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.nonneg",
+   "to": "Bessel.Theorem29Steps",
    "kind": "uses"
   },
   {
@@ -58007,6 +57997,11 @@
   },
   {
    "from": "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
    "kind": "uses"
   },
@@ -60407,6 +60402,11 @@
   },
   {
    "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
    "to": "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top",
    "kind": "uses"
   },
@@ -60443,6 +60443,11 @@
   {
    "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.lowerSemicontinuous_mul_measure_ball",
    "to": "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable",
+   "to": "Bessel.Theorem29Steps",
    "kind": "uses"
   },
   {
@@ -73986,16 +73991,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 25,
+   "T2": 24,
    "T3": 36,
-   "T4": 20,
+   "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 20,
    "T3": 33,
-   "T4": 44,
+   "T4": 43,
    "T5": 33
   }
  }

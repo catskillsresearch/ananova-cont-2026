@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T18:20:43Z  
-**`sorry` occurrences:** 209 · 83 open · 152 blocked · 601 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 76} · subgoals {'open': 83, 'blocked': 131, 'done': 525} · 12 file(s) with `sorry`.
+**Updated:** 2026-11-28T18:23:29Z  
+**`sorry` occurrences:** 208 · 83 open · 151 blocked · 602 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 76} · subgoals {'open': 83, 'blocked': 130, 'done': 526} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -175,7 +175,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinOperator` | subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` | subgoal of Theorem 2.6, T2.6: weak type `(1,1 | 1 |
-| blocked | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le` | subgoal of Theorem 2.9, capacitary weak-type estimate | 1 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le` | subgoal of Theorem 2.9, capacitary weak-type estimate | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le` | subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7 | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.continuous_potential` | subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous | 0 |
 | open | `Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx` | subgoal of Theorem 2.9, density | 1 |
@@ -184,7 +184,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal` | subgoal of Theorem 2.9, Lebesgue points from maximal convergence | 0 |
 | open | `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable` | subgoal of Theorem 2.9, Borel–Cantelli for capacities | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero` | subgoal of Theorem 2.9, `k = 0` | 0 |
-| open | `Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le` | subgoal of Theorem 2.9, maximal function of a potential | 1 |
+| done | `Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le` | subgoal of Theorem 2.9, maximal function of a potential | 0 |
 | blocked | `Bessel.Theorem29Steps::theorem_2_9.proof` | subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` | 1 |
 | open | `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` | subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation | 1 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval` | subgoal of Section 2.2 Wiener space, measurability of `ω' ↦ x + W(ω' | 0 |
@@ -822,7 +822,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
 | blocked | `Bessel.Theorem26Steps` |  | 37 | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv`, `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.dim_zero`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_potential`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator`, `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff`, `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_potential`, `Bessel.Theorem26Steps::theorem_2_6.potential_injective`, `Bessel.Theorem26Steps::theorem_2_6.potential_potential`, `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq`, `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
 | blocked | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
-| blocked | `Bessel.Theorem29Steps` |  | 6 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
+| blocked | `Bessel.Theorem29Steps` |  | 5 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
 

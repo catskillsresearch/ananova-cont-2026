@@ -1,41 +1,23 @@
 {
- "updated": "2026-11-28T18:20:43Z",
+ "updated": "2026-11-28T18:23:29Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 25,
+   "T2": 24,
    "T3": 36,
-   "T4": 20,
+   "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 20,
    "T3": 33,
-   "T4": 44,
+   "T4": 43,
    "T5": 33
   }
  },
  "open": [
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
-   "score": 24.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "75 tokens; 1 binders; cites 0",
-   "features": {
-    "tokens": 75,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.9, maximal function of a potential"
-  },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
    "score": 25.0,
@@ -1547,6 +1529,26 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|²"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
+   "score": 73.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "100 tokens; 3 binders; cites 3; heavy: Hardy–Littlewood",
+   "features": {
+    "tokens": 100,
+    "binders": 3,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [
+     "Hardy–Littlewood"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
@@ -3075,12 +3077,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 35 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 34 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 35,
+    "deep": 34,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -3327,26 +3329,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5: `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`"
-  },
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-   "score": 73.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "100 tokens; 3 binders; cites 3; heavy: Hardy–Littlewood",
-   "features": {
-    "tokens": 100,
-    "binders": 3,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [
-     "Hardy–Littlewood"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
@@ -3691,12 +3673,12 @@
    "score": 84.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "46 tokens; 0 binders; cites 3; 46 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "reason": "46 tokens; 0 binders; cites 3; 45 more unfinished underneath; heavy: AM71; cites literature/standard",
    "features": {
     "tokens": 46,
     "binders": 0,
     "uses": 3,
-    "deep": 46,
+    "deep": 45,
     "heavy": [
      "AM71"
     ],

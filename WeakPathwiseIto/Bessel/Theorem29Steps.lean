@@ -104,7 +104,106 @@ theorem localMaximal_potential_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
     (hu : MemLp u (ENNReal.ofReal p)) (x : Rd d) :
     localMaximalFunction 1 (BesselSpace.potential d k u) x ≤
       BesselSpace.nonnegPotential d k (fun y => (localMaximalFunction 1 u y).toReal) x := by
-  sorry
+  have hk0 : (k : ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  have hkpos : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
+  set g := besselKernel d (k : ℝ) with hgdef
+  have hg0 : ∀ z, 0 ≤ g z := fun z => besselKernel.nonneg hkpos z
+  have hgm : AEMeasurable (fun z => ENNReal.ofReal (g z)) volume :=
+    (besselKernel.integrable hkpos).aestronglyMeasurable.aemeasurable.ennreal_ofReal
+  -- a Borel representative of `u`
+  set v := hu.aestronglyMeasurable.mk u with hvdef
+  have hv : Measurable v := hu.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have huv : u =ᵐ[volume] v := hu.aestronglyMeasurable.ae_eq_mk
+  have hvL : MemLp v (ENNReal.ofReal p) := hu.ae_eq huv
+  have hPot : BesselSpace.potential d k u = BesselSpace.potential d k v := by
+    funext y
+    simp only [BesselSpace.potential, hk0, ite_false]
+    refine integral_congr_ae ?_
+    filter_upwards [huv] with w hw
+    rw [hw]
+  rw [hPot, localMaximalFunction.congr_ae huv]
+  set M := localMaximalFunction 1 v with hM
+  -- `M_1 v < ∞` a.e. (Hardy–Littlewood)
+  have hMfin : ∀ᵐ y ∂volume, M y < ∞ := by
+    have hp0 : 0 < p := by linarith
+    have hI := hardyLittlewood.lintegral_rpow_le hv hp
+    have hvI : ∫⁻ y, ‖v y‖ₑ ^ p < ∞ := by
+      have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hp0).ne'
+        ENNReal.ofReal_ne_top hvL.eLpNorm_lt_top
+      rwa [ENNReal.toReal_ofReal hp0.le] at this
+    have hC : ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) ≠ ∞ := by
+      refine ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+        (ENNReal.mul_ne_top ENNReal.ofNat_ne_top (ENNReal.pow_ne_top (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)))) ?_
+      exact ENNReal.div_ne_top (ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp))
+        (ENNReal.ofReal_pos.2 (by linarith)).ne'
+    have hlt : ∫⁻ y, M y ^ p ≠ ∞ :=
+      (hI.trans_lt (ENNReal.mul_lt_top hC.lt_top hvI)).ne
+    filter_upwards [ae_lt_top' ((localMaximalFunction.measurable v).pow_const p).aemeasurable hlt]
+      with y hy
+    exact (ENNReal.rpow_lt_top_iff_of_pos hp0).1 hy
+  simp only [BesselSpace.nonnegPotential, hk0, ite_false]
+  have hRHS : ∫⁻ y, ENNReal.ofReal (g (x - y)) * ENNReal.ofReal (M y).toReal =
+      ∫⁻ z, ENNReal.ofReal (g z) * M (x - z) := by
+    rw [lintegral_congr_ae (hMfin.mono fun y hy => by rw [ENNReal.ofReal_toReal hy.ne]),
+      ← lintegral_sub_left_eq_self (fun z => ENNReal.ofReal (g z) * M (x - z)) x]
+    simp only [sub_sub_cancel]
+  rw [hRHS]
+  -- pointwise bound on the potential
+  have hpt : ∀ y, ‖BesselSpace.potential d k v y‖ₑ ≤
+      ∫⁻ z, ENNReal.ofReal (g z) * ‖v (y - z)‖ₑ := by
+    intro y
+    simp only [BesselSpace.potential, hk0, ite_false]
+    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq ?_)
+    rw [← lintegral_sub_left_eq_self (fun z => ENNReal.ofReal (g z) * ‖v (y - z)‖ₑ) y]
+    refine lintegral_congr fun w => ?_
+    simp only [sub_sub_cancel]
+    rw [enorm_mul, Real.enorm_of_nonneg (hg0 _)]
+  unfold localMaximalFunction
+  refine iSup_le fun r => iSup_le fun hr => iSup_le fun hr1 => ?_
+  have hr1' : r < 1 := ENNReal.ofReal_lt_one.1 hr1
+  set V := volume (Metric.ball x r) with hVdef
+  have hV0 : V ≠ 0 := (Metric.measure_ball_pos volume x hr).ne'
+  have hVt : V ≠ ∞ := measure_ball_lt_top.ne
+  -- translated averages are bounded by `M_1 v`
+  have htr : ∀ z, (∫⁻ y in Metric.ball x r, ‖v (y - z)‖ₑ) / V ≤ M (x - z) := by
+    intro z
+    have h1 : ∫⁻ y in Metric.ball x r, ‖v (y - z)‖ₑ =
+        ∫⁻ w in Metric.ball (x - z) r, ‖v w‖ₑ := by
+      rw [← lintegral_indicator measurableSet_ball, ← lintegral_indicator measurableSet_ball,
+        ← lintegral_add_right_eq_self _ z]
+      refine lintegral_congr fun w => ?_
+      have hiff : w + z ∈ Metric.ball x r ↔ w ∈ Metric.ball (x - z) r := by
+        simp only [Metric.mem_ball, dist_eq_norm]
+        rw [show w + z - x = w - (x - z) by abel]
+      by_cases hw : w ∈ Metric.ball (x - z) r
+      · rw [indicator_of_mem (hiff.2 hw), indicator_of_mem hw]; simp
+      · rw [indicator_of_notMem (mt hiff.1 hw), indicator_of_notMem hw]
+    have h2 : V = volume (Metric.ball (x - z) r) := by
+      rw [hVdef, Measure.addHaar_ball_center volume x r,
+        Measure.addHaar_ball_center volume (x - z) r]
+    rw [h1, h2]
+    have := le_iSup_of_le r (le_iSup_of_le hr (le_iSup_of_le hr1 le_rfl)) (f := fun r =>
+      ⨆ (_ : 0 < r) (_ : ENNReal.ofReal r < 1),
+        laverage (volume.restrict (Metric.ball (x - z) r)) (fun y => ‖v y‖ₑ))
+    simpa [hM, localMaximalFunction, laverage_eq, Measure.restrict_apply_univ] using this
+  have hmeas : AEMeasurable (Function.uncurry fun y z => ENNReal.ofReal (g z) * ‖v (y - z)‖ₑ)
+      ((volume.restrict (Metric.ball x r)).prod volume) :=
+    hgm.comp_snd.mul (hv.comp (measurable_fst.sub measurable_snd)).enorm.aemeasurable
+  calc laverage (volume.restrict (Metric.ball x r)) (fun y => ‖BesselSpace.potential d k v y‖ₑ)
+      ≤ (∫⁻ y in Metric.ball x r, ∫⁻ z, ENNReal.ofReal (g z) * ‖v (y - z)‖ₑ) / V := by
+        rw [laverage_eq, Measure.restrict_apply_univ]
+        exact ENNReal.div_le_div_right (lintegral_mono hpt) _
+    _ = (∫⁻ z, ENNReal.ofReal (g z) * ∫⁻ y in Metric.ball x r, ‖v (y - z)‖ₑ) / V := by
+        rw [lintegral_lintegral_swap hmeas]
+        congr 1
+        refine lintegral_congr fun z => ?_
+        exact lintegral_const_mul _ (hv.comp (measurable_id.sub_const z)).enorm
+    _ = ∫⁻ z, ENNReal.ofReal (g z) * ((∫⁻ y in Metric.ball x r, ‖v (y - z)‖ₑ) / V) := by
+        rw [ENNReal.div_eq_inv_mul, ← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hV0)]
+        refine lintegral_congr fun z => ?_
+        rw [ENNReal.div_eq_inv_mul]; ring
+    _ ≤ ∫⁻ z, ENNReal.ofReal (g z) * M (x - z) :=
+        lintegral_mono fun z => by gcongr; exact htr z
 
 /-- **Subgoal** (Theorem 2.9, superlevel sets of potentials, Definition 2.7): for measurable
 `h ≥ 0` and `λ > 0`, `B_{α,p}({g_α ⋆ h > λ}) ≤ λ^{-p} ‖h‖_p^p` (`h/λ` is feasible). -/

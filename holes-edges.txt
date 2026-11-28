@@ -821,6 +821,7 @@ Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theo
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem29Steps
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem29Steps::theorem_2_9.continuous_potential
 Bessel.BesselKernel::besselKernel.integrableOn_profile -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrableOn_profile -uses-> Bessel.BesselKernel::besselKernel.integrable_uncurry
@@ -840,6 +841,7 @@ Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps::lemma_B_
 Bessel.BesselKernel::besselKernel.nonneg -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem29Steps
 Bessel.BesselKernel::besselKernel.tendsto_integral -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.tendsto_integral -uses-> Bessel.BesselKernel::besselKernel.asymptotic_origin
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity
@@ -4593,6 +4595,7 @@ Sobolev.HardyLittlewood -hard-> Main.Theorem52Steps::theorem_5_2.tendsto_mollify
 Sobolev.HardyLittlewood -hard-> Main.Theorem52Steps::theorem_5_2.tendsto_mollify_of_isLebesguePoint
 Sobolev.HardyLittlewood -hard-> Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null
 Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction -hard-> Sobolev.HardyLittlewood
+Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Bessel.Theorem29Steps
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Main.Theorem52Steps::theorem_5_2.ae_localMaximalFunction_ne_top
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Main.Theorem52Steps::theorem_5_2.eLpNorm_maximal_le
@@ -5073,6 +5076,7 @@ Sobolev.LocalMaximalFunction -hard-> Sobolev.Lemma22::lemma_2_2.lintegral_closed
 Sobolev.LocalMaximalFunction -hard-> Sobolev.Lemma22::lemma_2_2.lintegral_shell_le
 Sobolev.LocalMaximalFunction -hard-> Sobolev.Lemma22::lemma_2_2.subset_closedBall
 Sobolev.LocalMaximalFunction -hard-> Sobolev.Theorem23
+Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae -uses-> Bessel.Theorem29Steps
 Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae -uses-> Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top
 Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae -uses-> Main.Theorem52Steps::theorem_5_2.eLpNorm_maximal_le
 Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae -uses-> Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le
@@ -5081,6 +5085,7 @@ Sobolev.LocalMaximalFunction::localMaximalFunction.le_add -uses-> Main.Theorem52
 Sobolev.LocalMaximalFunction::localMaximalFunction.le_add -hard-> Sobolev.LocalMaximalFunction
 Sobolev.LocalMaximalFunction::localMaximalFunction.lowerSemicontinuous_mul_measure_ball -hard-> Sobolev.LocalMaximalFunction
 Sobolev.LocalMaximalFunction::localMaximalFunction.lowerSemicontinuous_mul_measure_ball -uses-> Sobolev.LocalMaximalFunction::localMaximalFunction.measurable
+Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Bessel.Theorem29Steps
 Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Main.Theorem52PathSteps::theorem_5_2.ae_localMaximalFunction_lt_top
 Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Main.Theorem52PathSteps::theorem_5_2.lemma_B_2_hyps_maximal
 Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Main.Theorem52PathSteps::theorem_5_2.memLp_maximal_toReal
