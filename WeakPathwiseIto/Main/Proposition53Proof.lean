@@ -212,7 +212,11 @@ theorem lintegral_path_eq_heatKernel (x₀ : Rd d) (g : Rd d → ℝ≥0∞) (hg
 `∫_{B̄_R} f = ∫_{B_R} f`. -/
 theorem lintegral_closedBall_eq_ball (hd : 1 ≤ d) (R : ℝ) (f : Rd d → ℝ≥0∞) :
     ∫⁻ x in Metric.closedBall (0 : Rd d) R, f x = ∫⁻ x in Metric.ball (0 : Rd d) R, f x := by
-  sorry
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  refine setLIntegral_congr (ae_eq_set.mpr ⟨?_, ?_⟩)
+  · rw [Metric.closedBall_sdiff_ball]
+    exact Measure.addHaar_sphere _ _ _
+  · rw [sdiff_eq_empty.mpr Metric.ball_subset_closedBall, measure_empty]
 
 /-- **Subgoal** (P53.C, stopped energy via the Brownian transition density and eq. (32)
 `∫_0^T p_s(x) ds ≤ C(R) ν(|x|)`; the paper cites it as "estimate (46)", a dangling reference):

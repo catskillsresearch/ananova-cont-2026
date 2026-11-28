@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:28:48Z",
+ "updated": "2026-11-28T16:29:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 289,
+ "sorryCount": 288,
  "counts": {
-  "open": 152,
+  "open": 151,
   "blocked": 161,
-  "done": 501
+  "done": 502
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 152,
+  "open": 151,
   "blocked": 140,
-  "done": 427
+  "done": 428
  },
  "untagged": [],
  "legend": {
@@ -13512,7 +13512,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 34,
+   "sorryCount": 33,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13520,7 +13520,6 @@
     "exists_polar_E1",
     "lintegral_stopped_le_closedBall",
     "lintegral_path_eq_heatKernel",
-    "lintegral_closedBall_eq_ball",
     "lintegral_stopped_le_potential",
     "measurableSet_le_exitTime",
     "isProgressive_stoppedIntegrand",
@@ -13644,7 +13643,6 @@
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
     "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball",
     "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal",
@@ -13656,7 +13654,7 @@
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
    ],
-   "detail": "34 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_closedBall_eq_ball, lintegral_stopped_le_potential, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "33 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -15486,10 +15484,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_closedBall_eq_ball"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15498,11 +15494,10 @@
    "doc": "**Subgoal** (P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1`): `∫_{B̄_R} f = ∫_{B_R} f`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -15517,26 +15512,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_closedBall_eq_ball — subgoal of P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 6.8,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "53 tokens; 2 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 53,
-     "binders": 2,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_closedBall_eq_ball — subgoal of P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
@@ -16032,7 +16009,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall"
    ],
@@ -70915,7 +70891,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 49,
+   "T1": 48,
    "T2": 53,
    "T3": 34,
    "T4": 15,
