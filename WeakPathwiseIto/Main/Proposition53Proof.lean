@@ -72,7 +72,9 @@ theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSp
 theorem ae_tendsto_zero_of_tsum_lintegral_lt_top {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : ℕ → Ω → ℝ≥0∞} (hX : ∀ n, AEMeasurable (X n) μ) (h : ∑' n, ∫⁻ ω, X n ω ∂μ < ∞) :
     ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 0) := by
-  sorry
+  have hsum : ∫⁻ ω, ∑' n, X n ω ∂μ < ∞ := by rwa [lintegral_tsum hX]
+  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum hX) hsum.ne] with ω hω
+  exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
 
 /-- **Subgoal** (P53.D, `τ_R > T` for some `R`): Brownian paths are bounded on `[0, T]`, so every
 path has `τ_R = ∞` for some integer `R ≥ 1`. -/
