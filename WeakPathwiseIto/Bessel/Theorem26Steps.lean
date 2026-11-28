@@ -511,7 +511,27 @@ theorem isWeakDerivative_of_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {α : Fin
     (hu : Tendsto (fun n => eLpNorm (u n - f) (ENNReal.ofReal p) volume) atTop (𝓝 0))
     (hv : Tendsto (fun n => eLpNorm (v n - g) (ENNReal.ofReal p) volume) atTop (𝓝 0)) :
     IsWeakDerivative α f g := by
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp
+  have hfl := hf.locallyIntegrable hp1
+  have hgl := hg.locallyIntegrable hp1
+  refine ⟨hfl, hgl, fun φ hφ hφc => ?_⟩
+  have hcont : Continuous (IsWeakDerivative.testDeriv α φ) := by
+    unfold IsWeakDerivative.testDeriv
+    exact (ContinuousMultilinearMap.apply ℝ (fun _ => Rd d) ℝ
+      (fun k => (IsWeakDerivative.directions α).get k)).continuous.comp
+      (ContDiff.continuous_iteratedFDeriv (by simp) hφ)
+  have hcs : HasCompactSupport (IsWeakDerivative.testDeriv α φ) := by
+    unfold IsWeakDerivative.testDeriv
+    exact (hφc.iteratedFDeriv (𝕜 := ℝ) (IsWeakDerivative.directions α).length).comp_left
+      (g := fun L : ContinuousMultilinearMap ℝ (fun _ : Fin _ => Rd d) ℝ =>
+        L (fun k => (IsWeakDerivative.directions α).get k)) rfl
+  have h1 := tendsto_integral_mul_of_eLpNorm hp1 ENNReal.ofReal_ne_top (fun n => (huv n).1) hfl hu
+    hcont hcs
+  have h2 := tendsto_integral_mul_of_eLpNorm hp1 ENNReal.ofReal_ne_top (fun n => (huv n).2.1)
+    hgl hv hφ.continuous hφc
+  exact tendsto_nhds_unique h1
+    ((h2.const_mul _).congr fun n => ((huv n).2.2 φ hφ hφc).symm)
 
 /-- **Subgoal** (Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f) = -R_j (T f)` weakly (T4.1–
 T4.3, T2.9, T3.4)). -/
