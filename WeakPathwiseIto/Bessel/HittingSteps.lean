@@ -237,6 +237,15 @@ theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g :
   have := @CanonicalWienerSpace.isLaw_P
   sorry
 
+/-- **Subgoal** (Thm 4.2.1 route, M0): a map into `C([0,T'], ℝ^d)` is measurable once every
+evaluation is (Borel = cylinder σ-algebra). -/
+theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α → CanonicalWienerSpace d T'}
+    (hg : ∀ s, Measurable fun a => g a s) : Measurable g := by
+  rw [measurable_iff_comap_le]
+  change MeasurableSpace.comap g (inferInstance : MeasurableSpace (CanonicalWienerSpace d T')) ≤ _
+  rw [CanonicalWienerSpace.measurableSpace_eq_comap_coe, MeasurableSpace.comap_comp]
+  exact (measurable_pi_iff.2 hg).comap_le
+
 /-- **Subgoal** (Thm 4.2.1 route, M3): restricting `ℙ_y` on `C([0,T])` to `[0,T']` gives
 `ℙ_y` on `C([0,T'])` (uniqueness of the law). -/
 theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
@@ -283,8 +292,17 @@ theorem P_eq_map_add (y : Rd d) :
 /-- **Subgoal** (Thm 4.2.1 route, M5): `y ↦ 𝔼_y[F]` is measurable for measurable `F ≥ 0`. -/
 theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf : Measurable f) :
     Measurable fun y : Rd d => ∫⁻ ω, f ω ∂CanonicalWienerSpace.P (T := T) y := by
-  have := @P_eq_map_add
-  sorry
+  have hadd : ∀ y : Rd d, Measurable fun ω : CanonicalWienerSpace d T => ω + ContinuousMap.const _ y :=
+    fun y => measurable_of_eval fun s => (ContinuousMap.measurable_eval s).add_const _
+  have heq : (fun y : Rd d => ∫⁻ ω, f ω ∂CanonicalWienerSpace.P (T := T) y) =
+      fun y => ∫⁻ ω, f (ω + ContinuousMap.const _ y) ∂CanonicalWienerSpace.P (T := T) 0 := by
+    funext y
+    rw [P_eq_map_add y, lintegral_map hf (hadd y)]
+  rw [heq]
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) (0 : Rd d)
+  have hj : Measurable fun p : Rd d × CanonicalWienerSpace d T => p.2 + ContinuousMap.const _ p.1 :=
+    measurable_of_eval fun s => ((ContinuousMap.measurable_eval s).comp measurable_snd).add measurable_fst
+  exact (hf.comp hj).lintegral_prod_right'
 
 /-! ### E: equilibrium potentials are dominated by `1`-excessive functions -/
 
