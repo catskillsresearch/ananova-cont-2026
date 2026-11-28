@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:27:09Z",
+ "updated": "2026-11-28T16:27:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 296,
+ "sorryCount": 295,
  "counts": {
-  "open": 159,
+  "open": 158,
   "blocked": 161,
-  "done": 494
+  "done": 495
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 159,
+  "open": 158,
   "blocked": 140,
-  "done": 420
+  "done": 421
  },
  "untagged": [],
  "legend": {
@@ -13621,7 +13621,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 35,
+   "sorryCount": 34,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13633,7 +13633,6 @@
     "lintegral_stopped_le_potential",
     "measurableSet_le_exitTime",
     "isProgressive_stoppedIntegrand",
-    "stoppedIntegrand_stoppedIntegrand",
     "isL2ItoIntegral_sub",
     "ae_eq_zero_of_eq_zero_before_exitTime",
     "ae_forall_of_continuousOn",
@@ -13764,10 +13763,9 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
    ],
-   "detail": "35 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_closedBall_eq_ball, lintegral_stopped_le_potential, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, stoppedIntegrand_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "34 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_closedBall_eq_ball, lintegral_stopped_le_potential, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -13996,8 +13994,7 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-    "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
+    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16458,10 +16455,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16470,11 +16465,10 @@
    "doc": "**Subgoal** (P53.C, stopping twice): for `R ≤ R'`, stopping at `τ_{R'}` and then at `τ_R` is stopping at `τ_R`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -16483,32 +16477,15 @@
     "Main.ItoL2Theory",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
+    "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
-   ],
-   "detail": "sorry: proposition_5_3.stoppedIntegrand_stoppedIntegrand — subgoal of P53.C, stopping twice (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 1.5,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "39 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 39,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.stoppedIntegrand_stoppedIntegrand — subgoal of P53.C, stopping twice (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
@@ -46198,6 +46175,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
+   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
@@ -62535,10 +62517,6 @@
   },
   {
    "from": "Appendix.HeatKernel",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-  },
-  {
-   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
@@ -62820,10 +62798,6 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
    "from": "Appendix.LemmaB1",
@@ -65323,10 +65297,6 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-  },
-  {
-   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
@@ -65448,10 +65418,6 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Main.ItoL2Theory",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -65911,10 +65877,6 @@
   },
   {
    "from": "Main.ItoRiemannSum",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-  },
-  {
-   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
@@ -66032,10 +65994,6 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Main.PartitionEta",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
    "from": "Main.PartitionEta",
@@ -66267,7 +66225,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent"
+   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
@@ -67584,10 +67542,6 @@
   {
    "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
    "from": "Main.Theorem51Steps",
@@ -69659,10 +69613,6 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
@@ -70511,10 +70461,6 @@
   },
   {
    "from": "Sobolev.MemWLoc",
-   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
-  },
-  {
-   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
@@ -71100,7 +71046,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 56,
+   "T1": 55,
    "T2": 53,
    "T3": 34,
    "T4": 15,

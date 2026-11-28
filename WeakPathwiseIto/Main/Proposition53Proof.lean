@@ -254,7 +254,12 @@ theorem isProgressive_stoppedIntegrand {G : Rd d → Rd d} (hG : Measurable G) (
 is stopping at `τ_R`. -/
 theorem stoppedIntegrand_stoppedIntegrand (H : ℝ → CanonicalWienerSpace d T → Rd d) {R R' : ℝ}
     (h : R ≤ R') : stoppedIntegrand (stoppedIntegrand H R') R = stoppedIntegrand H R := by
-  sorry
+  funext u ω
+  unfold stoppedIntegrand
+  split_ifs with h1 h2
+  · rfl
+  · exact absurd (h1.trans (exitTime_mono h ω)) h2
+  · rfl
 
 /-- **Subgoal** (P53.C, linearity of the `L²` Itô integral): `I - I'` is the integral of
 `H - H'`. -/
