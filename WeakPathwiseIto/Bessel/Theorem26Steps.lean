@@ -347,6 +347,25 @@ theorem memW_one_of_bessel {d : ℕ} {p : ℝ} (hp : 1 < p) :
 
 /-! ### T5. `W^{1,p} ⊂ 𝓛^p_1` -/
 
+/-- **Subgoal** (Theorem 2.6, T5.1a: a locally integrable function times the derivative
+`∂^α φ` of a smooth compactly supported test function is integrable). -/
+theorem integrable_mul_testDeriv {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f)
+    (α : Fin d → ℕ)
+    {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
+    Integrable fun x => f x * IsWeakDerivative.testDeriv α φ x := by
+  have hc : Continuous (IsWeakDerivative.testDeriv α φ) := by
+    unfold IsWeakDerivative.testDeriv
+    exact (ContinuousMultilinearMap.apply ℝ (fun _ => Rd d) ℝ
+      (fun k => (IsWeakDerivative.directions α).get k)).continuous.comp
+      (hφ.continuous_iteratedFDeriv (by simp))
+  have hcs : HasCompactSupport (IsWeakDerivative.testDeriv α φ) := by
+    unfold IsWeakDerivative.testDeriv
+    exact (hφc.iteratedFDeriv (𝕜 := ℝ) (IsWeakDerivative.directions α).length).comp_left
+      (g := fun L : ContinuousMultilinearMap ℝ (fun _ : Fin _ => Rd d) ℝ =>
+        L fun k => (IsWeakDerivative.directions α).get k) rfl
+  exact hf.integrable_smul_right_of_hasCompactSupport hc hcs
+
+
 /-- **Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in
 `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)). -/
 theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

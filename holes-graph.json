@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:14:41Z",
+ "updated": "2026-11-28T21:16:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 71,
   "blocked": 162,
-  "done": 689
+  "done": 690
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 71,
   "blocked": 140,
-  "done": 613
+  "done": 614
  },
  "untagged": [],
  "legend": {
@@ -8005,7 +8005,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 52
+    "theorem": 53
    },
    "paperGoal": false,
    "verified": false,
@@ -8034,6 +8034,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -9149,6 +9150,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "label": "integrable_mul_testDeriv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_mul_testDeriv — subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -43568,6 +43601,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -46660,6 +46698,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -67708,6 +67751,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -70704,6 +70752,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
   {
@@ -74135,6 +74188,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -75024,6 +75081,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -81752,6 +81813,10 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
   },
   {
    "from": "Sobolev.Theorem21First",

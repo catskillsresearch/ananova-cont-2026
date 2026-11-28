@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:14:41Z  
-**`sorry` occurrences:** 206 · 71 open · 162 blocked · 689 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 71, 'blocked': 140, 'done': 613} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:16:03Z  
+**`sorry` occurrences:** 206 · 71 open · 162 blocked · 690 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 71, 'blocked': 140, 'done': 614} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -224,6 +224,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator` | subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|² | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff` | subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1` | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv` | subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul` | subgoal of Theorem 2.6, T6.1 helper, Fubini for Bessel potentials | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 1 |
