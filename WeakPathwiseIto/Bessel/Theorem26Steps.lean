@@ -879,7 +879,68 @@ theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F
     (hF : MemW 1 (ENNReal.ofReal p) F) :
     ∃ G : ℕ → Rd d → ℝ, (∀ n, MemW 1 (ENNReal.ofReal p) (G n) ∧ HasCompactSupport (G n)) ∧
       Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (G n - F)) atTop (𝓝 0) := by
-  sorry
+  obtain ⟨η, hηs, hηc, hη01, hη1, C, hC⟩ := exists_cutoff_seq (d := d)
+  have hp' : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  have hFl : LocallyIntegrable F := hF.1.locallyIntegrable hp'
+  have hbv : ∀ i : Fin d, ‖Rd.basisVec (d := d) i‖ ≤ 1 := fun i => by simp [Rd.basisVec]
+  have hdb : ∀ n x (i : Fin d), |fderiv ℝ (η n) x (Rd.basisVec i)| ≤ C / ((n : ℝ) + 1) :=
+    fun n x i => hC n x _ (hbv i)
+  have hc0 : Tendsto (fun n : ℕ => C / ((n : ℝ) + 1)) atTop (𝓝 0) :=
+    Tendsto.div_atTop tendsto_const_nhds
+      (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+  have hmemη : ∀ {u : Rd d → ℝ}, MemLp u (ENNReal.ofReal p) → ∀ n,
+      MemLp (fun x => η n x * u x) (ENNReal.ofReal p) := fun {u} hu n =>
+    hu.of_le_mul (c := 1) ((hηs n).continuous.aestronglyMeasurable.mul hu.aestronglyMeasurable)
+      (Eventually.of_forall fun x => by
+        rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg (hη01 n x).1]
+        nlinarith [(hη01 n x).2, norm_nonneg (u x)])
+  have hηd : ∀ n (i : Fin d), Continuous fun x => fderiv ℝ (η n) x (Rd.basisVec i) :=
+    fun n i => ((((hηs n).of_le (by exact_mod_cast le_top)) : ContDiff ℝ 1 (η n)).continuous_fderiv
+      one_ne_zero).clm_apply continuous_const
+  have hmemd : ∀ {u : Rd d → ℝ}, MemLp u (ENNReal.ofReal p) → ∀ n (i : Fin d),
+      MemLp (fun x => fderiv ℝ (η n) x (Rd.basisVec i) * u x) (ENNReal.ofReal p) :=
+    fun {u} hu n i => hu.of_le_mul (c := C / ((n : ℝ) + 1))
+      ((hηd n i).aestronglyMeasurable.mul hu.aestronglyMeasurable)
+      (Eventually.of_forall fun x => by
+        rw [norm_mul, Real.norm_eq_abs]
+        exact mul_le_mul_of_nonneg_right (hdb n x i) (norm_nonneg _))
+  choose! g hg hgp using fun α (hα : IsWeakDerivative.order α ≤ 1) => hF.2 α hα
+  have hmi : ∀ α ∈ MemW.multiIndices d 1, IsWeakDerivative.order α ≤ 1 :=
+    fun α hα => (Finset.mem_filter.1 hα).2
+  refine ⟨fun n x => η n x * F x, fun n => ⟨⟨hmemη hF.1 n, fun α hα => ?_⟩, (hηc n).mul_right⟩,
+    ?_⟩
+  · rcases IsWeakDerivative.multiIndex_cases α hα with rfl | ⟨i, rfl⟩
+    · exact ⟨_, isWeakDerivative_zero_self (hFl.continuous_mul (hηs n).continuous),
+        hmemη hF.1 n⟩
+    · exact ⟨_, isWeakDerivative_smooth_mul_single (hg _ hα) (hηs n),
+        (hmemη (hgp _ hα) n).add (hmemd hF.1 n i)⟩
+  · unfold MemW.norm
+    rw [show (0 : ℝ≥0∞) = ∑ _α ∈ MemW.multiIndices d 1, (0 : ℝ≥0∞) by simp]
+    refine tendsto_finsetSum _ fun α hα => ?_
+    rcases IsWeakDerivative.multiIndex_cases α (hmi α hα) with rfl | ⟨i, rfl⟩
+    · refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+        (tendsto_eLpNorm_mul_sub_self hp hF.1 (fun n => (hηs n).continuous) hη01 hη1)
+        (fun n => zero_le) fun n => ?_
+      have hl : LocallyIntegrable ((fun x => η n x * F x) - F) :=
+        (hFl.continuous_mul (hηs n).continuous).sub hFl
+      exact iInf₂_le _ (isWeakDerivative_zero_self hl)
+    · have hα1 : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) ≤ 1 := hmi _ hα
+      have hlim := (tendsto_eLpNorm_mul_sub_self hp (hgp _ hα1) (fun n => (hηs n).continuous)
+        hη01 hη1).add (tendsto_eLpNorm_mul_of_le hF.1 (hηd · i) (fun n x => hdb n x i) hc0)
+      rw [add_zero] at hlim
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+        (fun n => zero_le) fun n => ?_
+      have hd := isWeakDerivative_add (isWeakDerivative_smooth_mul_single (hg _ hα1) (hηs n))
+        (isWeakDerivative_neg (hg _ hα1))
+      rw [← sub_eq_add_neg, ← sub_eq_add_neg] at hd
+      refine (iInf₂_le _ hd).trans ?_
+      have heq : ((fun x => η n x * g (Pi.single i 1) x +
+            fderiv ℝ (η n) x (Rd.basisVec i) * F x) - g (Pi.single i 1)) =
+          ((fun x => η n x * g (Pi.single i 1) x) - g (Pi.single i 1)) +
+            fun x => fderiv ℝ (η n) x (Rd.basisVec i) * F x := by
+        funext x; simp only [Pi.sub_apply, Pi.add_apply]; ring
+      rw [heq]
+      exact eLpNorm_add_le hp'
 
 /-- **Subgoal** (Theorem 2.6, T5.1e: mollification step: a compactly supported `W^{1,p}`
 function is a `W^{1,p}`-limit of smooth compactly supported functions `ρ_ε ⋆ F`, `1 ≤ p < ∞`). -/

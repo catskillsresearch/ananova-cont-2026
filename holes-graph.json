@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:53:43Z",
+ "updated": "2026-11-28T21:54:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 205,
+ "sorryCount": 204,
  "counts": {
-  "open": 71,
-  "blocked": 162,
-  "done": 715
+  "open": 70,
+  "blocked": 161,
+  "done": 717
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 71,
-  "blocked": 140,
-  "done": 639
+  "open": 70,
+  "blocked": 139,
+  "done": 641
  },
  "untagged": [],
  "legend": {
@@ -7966,7 +7966,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 34,
+   "sorryCount": 33,
    "holes": [
     "besselKernel_conv",
     "potential_potential",
@@ -7992,7 +7992,6 @@
     "isWeakDerivative_of_tendsto",
     "isWeakDerivative_potential_one",
     "memW_one_of_bessel",
-    "exists_compactSupport_tendsto_memW",
     "eq_potential_of_smooth",
     "bessel_of_memW_one",
     "memW_norm_succ_equiv",
@@ -8109,8 +8108,6 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
@@ -8136,7 +8133,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "34 sorry: besselKernel_conv, potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_compactSupport_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+   "detail": "33 sorry: besselKernel_conv, potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -8235,7 +8232,6 @@
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
@@ -8245,12 +8241,12 @@
     "score": 58.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "64 tokens; 2 binders; cites 6; 15 more unfinished underneath",
+    "reason": "64 tokens; 2 binders; cites 6; 14 more unfinished underneath",
     "features": {
      "tokens": 64,
      "binders": 2,
      "uses": 6,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -8888,10 +8884,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.exists_compactSupport_tendsto_memW"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -8900,35 +8894,26 @@
    "doc": "**Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
-    "Sobolev.WeakDerivativeBasic"
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.exists_compactSupport_tendsto_memW — subgoal of Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 29.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "90 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 90,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.exists_compactSupport_tendsto_memW — subgoal of Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
@@ -9016,11 +9001,10 @@
    "doc": "**Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
@@ -9030,26 +9014,8 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
-   ],
-   "detail": "proved: theorem_2_6.exists_smooth_tendsto_memW — subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 43.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "99 tokens; 3 binders; cites 3",
-    "features": {
-     "tokens": 99,
-     "binders": 3,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_6.exists_smooth_tendsto_memW — subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
@@ -10655,12 +10621,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 27 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 25 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 27,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10718,12 +10684,12 @@
     "score": 63.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "92 tokens; 2 binders; cites 6; 25 more unfinished underneath",
+    "reason": "92 tokens; 2 binders; cites 6; 23 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 2,
      "uses": 6,
-     "deep": 25,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10845,12 +10811,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 29 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 27 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 29,
+     "deep": 27,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10910,12 +10876,12 @@
     "score": 81.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "209 tokens; 4 binders; cites 6; 25 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6; 23 more unfinished underneath",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 25,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -12048,12 +12014,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 31 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 29 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 31,
+     "deep": 29,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -12324,12 +12290,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 32 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 30 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 32,
+     "deep": 30,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -31228,12 +31194,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 62 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 60 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 62,
+     "deep": 60,
      "heavy": [
       "AM71"
      ],
@@ -47669,6 +47635,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47900,6 +47871,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
    "kind": "uses"
   },
@@ -47932,6 +47908,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
@@ -47999,9 +47980,19 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -48534,9 +48525,19 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -74695,6 +74696,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "uses"
   },
@@ -76185,10 +76191,6 @@
   },
   {
    "from": "Bessel.BesselSpace",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
-  },
-  {
-   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq"
   },
   {
@@ -77097,7 +77099,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -77197,6 +77199,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport"
   },
   {
@@ -77210,6 +77216,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
@@ -77237,7 +77247,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -77417,11 +77431,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -83981,10 +83995,6 @@
   },
   {
    "from": "Sobolev.Theorem21First",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq"
   },
   {
@@ -84493,10 +84503,6 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
-  },
-  {
-   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq"
   },
   {
@@ -84707,7 +84713,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 4,
+   "T2": 3,
    "T3": 40,
    "T4": 25,
    "T5": 2
@@ -84715,7 +84721,7 @@
   "blocked": {
    "T1": 1,
    "T2": 18,
-   "T3": 39,
+   "T3": 38,
    "T4": 47,
    "T5": 35
   }
