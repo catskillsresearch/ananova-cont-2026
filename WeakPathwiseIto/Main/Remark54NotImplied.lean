@@ -93,7 +93,7 @@ theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
 /-- **Subgoal** (Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \ {0}`). -/
 theorem contDiffAt_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
     ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y : Rd d => ‖y‖ ^ (-b)) x := by
-  sorry
+  exact (contDiffAt_norm ℝ hx).rpow_const_of_ne (norm_ne_zero_iff.2 hx)
 
 /-- **Subgoal** (Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x`). -/
 theorem gradient_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
