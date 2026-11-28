@@ -333,6 +333,24 @@ theorem pi_gaussianReal_eq_withDensity {s : ℝ≥0} (hs : s ≠ 0) :
     lintegral_pi_prod_eq_prod fun _ => ProbabilityTheory.measurable_gaussianPDF _ _]
   exact Finset.prod_congr rfl fun i _ => (ProbabilityTheory.gaussianReal_apply 0 hs (t i)).symm
 
+/-- **Subgoal** (Thm 4.2.1 route, M2.5): the product of `d` one-dimensional `N(0,s)` densities is
+the heat kernel `p_s` on `ℝ^d`. -/
+theorem prod_gaussianPDF_eq_heatKernel {s : ℝ≥0} (hs : 0 < s) (x : Fin d → ℝ) :
+    ∏ i, ProbabilityTheory.gaussianPDF 0 s (x i) =
+      ENNReal.ofReal (heatKernel d s (WithLp.toLp 2 x)) := by
+  simp only [ProbabilityTheory.gaussianPDF]
+  rw [← ENNReal.ofReal_prod_of_nonneg fun i _ => ProbabilityTheory.gaussianPDFReal_nonneg _ _ _]
+  congr 1
+  have hs' : (0 : ℝ) < s := hs
+  simp only [ProbabilityTheory.gaussianPDFReal, sub_zero, heatKernel]
+  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+    ← Real.exp_sum, EuclideanSpace.real_norm_sq_eq]
+  congr 1
+  · have h2 : (0 : ℝ) < 2 * Real.pi * s := by positivity
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_neg h2.le, ← Real.rpow_natCast, ← Real.rpow_mul h2.le]
+    congr 1; ring
+  · simp only [neg_div, Finset.sum_div, Finset.sum_neg_distrib]
+
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
 theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}

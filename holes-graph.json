@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:58:37Z",
+ "updated": "2026-11-28T19:59:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 216,
  "counts": {
   "open": 80,
   "blocked": 164,
-  "done": 665
+  "done": 666
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 80,
   "blocked": 142,
-  "done": 589
+  "done": 590
  },
  "untagged": [],
  "legend": {
@@ -4296,7 +4296,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 58
+    "theorem": 59
    },
    "paperGoal": false,
    "verified": false,
@@ -4359,6 +4359,7 @@
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+    "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
     "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
     "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
@@ -6896,6 +6897,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "label": "prod_gaussianPDF_eq_heatKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, M2.5",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, M2.5): the product of `d` one-dimensional `N(0,s)` densities is the heat kernel `p_s` on `ℝ^d`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.prod_gaussianPDF_eq_heatKernel — subgoal of Thm 4.2.1 route, M2.5 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
@@ -38516,6 +38553,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "kind": "hard"
   },
@@ -42296,6 +42338,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "kind": "hard"
   },
@@ -43741,6 +43788,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "kind": "hard"
   },
@@ -44608,6 +44660,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
@@ -45732,6 +45789,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
   {
@@ -47262,6 +47324,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
   {
@@ -49517,6 +49584,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
   {
@@ -64736,6 +64808,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "kind": "hard"
   },
@@ -72029,6 +72106,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one"
   },
   {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel"
+  },
+  {
    "from": "Appendix.HeatKernel::heatKernel.div_scaling",
    "to": "Appendix.HeatKernel::heatKernel.integral_div_le"
   },
@@ -72982,6 +73063,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
   },
   {
@@ -73605,6 +73690,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "to": "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit"
   },
@@ -73971,6 +74060,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -74582,6 +74675,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Main.Proposition53Steps::proposition_5_3.coord_apply"
   },
   {
@@ -75075,6 +75172,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel"
   },
   {
    "from": "Main.IsItoIntegral",
