@@ -14,6 +14,7 @@ public import WeakPathwiseIto.Appendix.LemmaB1
 public import WeakPathwiseIto.Appendix.HeatKernel
 public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
+public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Smooth.FollmerIntegral
 
 /-! # Proof of Proposition 5.3, following the paper step by step
@@ -73,7 +74,7 @@ theorem ae_tendsto_zero_of_tsum_lintegral_lt_top {Ω : Type*} [MeasurableSpace �
     {X : ℕ → Ω → ℝ≥0∞} (hX : ∀ n, AEMeasurable (X n) μ) (h : ∑' n, ∫⁻ ω, X n ω ∂μ < ∞) :
     ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 0) := by
   have hsum : ∫⁻ ω, ∑' n, X n ω ∂μ < ∞ := by rwa [lintegral_tsum hX]
-  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum hX) hsum.ne] with ω hω
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum hX) hsum.ne] with ω hω
   exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
 
 /-- **Subgoal** (P53.D, `τ_R > T` for some `R`): Brownian paths are bounded on `[0, T]`, so every
@@ -110,7 +111,26 @@ theorem lintegral_HR_lt_top (g : ℕ → Rd d → Rd d) (G : Rd d → Rd d) (hg 
 theorem lintegral_GR_lt_top {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F) {G : Rd d → Rd d}
     (hG : IsWeakGradient F G) (R : ℕ) :
     ∫⁻ y in Metric.ball (0 : Rd d) R, ‖G y‖ₑ ^ 2 < ∞ := by
-  sorry
+  classical
+  have hord : ∀ i : Fin d, IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) ≤ 1 := fun i => by
+    simp [IsWeakDerivative.order]
+  choose g hg hgL using fun i => hFloc.2 _ (hord i)
+  have hK := isCompact_closedBall (0 : Rd d) R
+  have hsub : (volume : Measure (Rd d)).restrict (Metric.ball 0 R) ≤
+      volume.restrict (Metric.closedBall 0 R) :=
+    Measure.restrict_mono Metric.ball_subset_closedBall le_rfl
+  have hmem : MemLp (fun y => ∑ i, g i y • Rd.basisVec i) 2
+      ((volume : Measure (Rd d)).restrict (Metric.ball 0 R)) :=
+    memLp_finsetSum _ fun i _ =>
+      ((hgL i _ hK).mono_measure hsub).smul (memLp_top_const (Rd.basisVec i)) (r := 2)
+  have hae : (fun y => ∑ i, g i y • Rd.basisVec i) =ᵐ[(volume : Measure (Rd d)).restrict
+      (Metric.ball 0 R)] G := by
+    have := ae_all_iff.2 fun i => theorem_5_1.isWeakDerivative_ae_unique (hg i) (hG i)
+    filter_upwards [ae_restrict_of_ae this] with y hy
+    ext j
+    simp [hy, Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
+  have hG2 := ((hmem.ae_eq hae).integrable_norm_pow (p := 2) two_ne_zero).hasFiniteIntegral
+  simpa [HasFiniteIntegral, enorm_pow] using hG2
 
 /-- **Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`)
 of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with
