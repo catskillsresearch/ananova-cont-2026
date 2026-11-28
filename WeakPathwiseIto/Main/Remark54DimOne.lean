@@ -250,7 +250,12 @@ bounded interval). -/
 theorem exists_vanish_off_Ioo {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
     (hφc : HasCompactSupport φ) :
     ∃ R : ℝ, 0 < R ∧ ∀ t, t ∉ Ioo (-R) R → φ t = 0 ∧ deriv φ t = 0 := by
-  sorry
+  obtain ⟨R, hR, hRb⟩ := hφc.isCompact.isBounded.exists_pos_norm_lt
+  refine ⟨R, hR, fun t ht => ?_⟩
+  have hts : t ∉ tsupport φ := fun h => ht (by
+    have := hRb t h; rw [Real.norm_eq_abs, abs_lt] at this; exact this)
+  exact ⟨image_eq_zero_of_notMem_tsupport hts,
+    image_eq_zero_of_notMem_tsupport fun h => hts (tsupport_deriv_subset h)⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every
 interval). -/

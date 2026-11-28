@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:00:49Z",
+ "updated": "2026-11-28T18:01:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 232,
+ "sorryCount": 231,
  "counts": {
   "open": 101,
-  "blocked": 157,
-  "done": 578
+  "blocked": 156,
+  "done": 579
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 101,
-  "blocked": 136,
-  "done": 502
+  "blocked": 135,
+  "done": 503
  },
  "untagged": [],
  "legend": {
@@ -17943,14 +17943,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 22,
+   "sorryCount": 21,
    "holes": [
     "memLp_restrict_compact_of_Icc",
     "memLp_Icc_of_restrict_compact",
     "test_comp_single",
     "testDeriv_single_eq_deriv",
     "isWeakDerivative_single_iff",
-    "exists_vanish_off_Ioo",
     "integral_eq_intervalIntegral",
     "integral_mul_deriv_of_ac",
     "memLp_restrict_compact_of_ae_eq",
@@ -18032,7 +18031,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
@@ -18049,7 +18047,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "22 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, exists_vanish_off_Ioo, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "21 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18506,15 +18504,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_ac_of_memWLoc — subgoal of Remark 5.4 dim one, D5.9: (⇒ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.0,
+    "score": 60.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 9; 10 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 9; 9 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 9,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18569,15 +18567,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative — subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 53.7,
+    "score": 52.2,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "43 tokens; 2 binders; cites 8; 9 more unfinished underneath",
+    "reason": "43 tokens; 2 binders; cites 8; 8 more unfinished underneath",
     "features": {
      "tokens": 43,
      "binders": 2,
      "uses": 8,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18677,10 +18675,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.exists_vanish_off_Ioo"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -18689,33 +18685,16 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.exists_vanish_off_Ioo — subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "66 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 66,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.exists_vanish_off_Ioo — subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
@@ -18833,15 +18812,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.integral_eq_intervalIntegral — subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 28.3,
@@ -18895,7 +18872,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral"
    ],
    "detail": "sorry: remark_5_4.dim_one.integral_mul_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19010,15 +18986,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.integral_primitive_mul_deriv — subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.3,
+    "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "83 tokens; 3 binders; cites 3; 2 more unfinished underneath",
+    "reason": "83 tokens; 3 binders; cites 3; 1 more unfinished underneath",
     "features": {
      "tokens": 83,
      "binders": 3,
      "uses": 3,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19063,15 +19039,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero — subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 59.2,
+    "score": 57.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "163 tokens; 8 binders; cites 1; 4 more unfinished underneath",
+    "reason": "163 tokens; 8 binders; cites 1; 3 more unfinished underneath",
     "features": {
      "tokens": 163,
      "binders": 8,
      "uses": 1,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19154,15 +19130,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 55.8,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "83 tokens; 4 binders; cites 7; 4 more unfinished underneath",
+    "score": 54.3,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "83 tokens; 4 binders; cites 7; 3 more unfinished underneath",
     "features": {
      "tokens": 83,
      "binders": 4,
      "uses": 7,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19741,15 +19717,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 56.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 7; 6 more unfinished underneath",
+    "score": 54.5,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "66 tokens; 4 binders; cites 7; 5 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 7,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22380,12 +22356,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 34 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 33 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 34,
+     "deep": 33,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23066,12 +23042,12 @@
     "score": 56.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "77 tokens; 2 binders; cites 4; 16 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4; 15 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23626,12 +23602,12 @@
     "score": 40.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 2; 14 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 2; 13 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 2,
-     "deep": 14,
+     "deep": 13,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23688,12 +23664,12 @@
     "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "86 tokens; 4 binders; cites 3; 24 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 23 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 24,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23746,12 +23722,12 @@
     "score": 37.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "41 tokens; 1 binders; cites 1; 16 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1; 15 more unfinished underneath",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -73896,9 +73872,9 @@
   },
   "blocked": {
    "T1": 2,
-   "T2": 24,
-   "T3": 31,
-   "T4": 47,
+   "T2": 23,
+   "T3": 33,
+   "T4": 45,
    "T5": 32
   }
  }
