@@ -308,7 +308,13 @@ theorem memLp_loc_of_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < 
 `p < d` and `dp/(d - p) ≥ 2`). -/
 theorem exponents_case_a {d : ℕ} (hd : 2 ≤ d) {p : ℝ} (hp : 1 < p) (hp2 : p < 2)
     (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) : p < d ∧ 2 ≤ d * p / (d - p) := by
-  sorry
+  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hpd : p < d := by linarith
+  refine ⟨hpd, ?_⟩
+  rw [le_div_iff₀ (by linarith)]
+  have ha : 1 / p * p = 1 := by field_simp
+  have hb : 1 / (d : ℝ) * d = 1 := by field_simp
+  nlinarith [mul_le_mul_of_nonneg_left hcase (by positivity : (0 : ℝ) ≤ 2 * d * p)]
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.2: case (b) `1/p - 1/2 > 1/d`: `sp < d`). -/
 theorem exponents_case_b_sp {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
