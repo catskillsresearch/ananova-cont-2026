@@ -82,7 +82,12 @@ theorem integral_comp_coord_zero (f : ℝ → ℝ) :
 theorem ae_comp_coord_zero_iff {p : ℝ → Prop} :
     (∀ᵐ v : Rd 1, p (Rd.coord 0 v)) ↔ ∀ᵐ t : ℝ, p t := by
   have := @measurePreserving_coord_zero
-  sorry
+  have hemb : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
+    convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
+      (MeasurableEquiv.funUnique (Fin 1) ℝ)).measurableEmbedding using 1
+    funext v
+    simp [coord_zero_apply, MeasurableEquiv.funUnique]
+  rw [← measurePreserving_coord_zero.map_eq, hemb.ae_map_iff]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`). -/
 theorem locallyIntegrable_comp_coord_zero_iff {u : ℝ → ℝ} :
