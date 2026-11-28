@@ -161,7 +161,174 @@ theorem isLebesguePoint_of_tendsto_maximal {F : Rd d → ℝ} {Fj : ℕ → Rd d
     (hFj : ∀ j, Continuous (Fj j)) {x : Rd d}
     (h : Tendsto (fun j => localMaximalFunction 1 (F - Fj j) x) atTop (𝓝 0)) :
     IsLebesguePoint F x := by
-  sorry
+  set M := fun j => localMaximalFunction 1 (F - Fj j) x with hM
+  set L : ℝ → (Rd d → ℝ) → ℝ≥0∞ := fun r g =>
+    ⨍⁻ y, ‖g y‖ₑ ∂(volume.restrict (Metric.ball x r)) with hL
+  set A : ℝ → ℝ → ℝ := fun c r => ⨍ y in Metric.ball x r, |F y - c| with hA
+  have hV0 : ∀ r, 0 < r → volume (Metric.ball x r) ≠ 0 := fun r hr =>
+    (Metric.measure_ball_pos volume x hr).ne'
+  have hVt : ∀ r, volume (Metric.ball x r) ≠ ∞ := fun r => measure_ball_lt_top.ne
+  -- the maximal function bounds the averages over balls of radius `< 1`
+  have hbnd : ∀ j r, 0 < r → r < 1 → L r (F - Fj j) ≤ M j := fun j r hr hr1 =>
+    le_iSup_of_le r (le_iSup_of_le hr (le_iSup_of_le (ENNReal.ofReal_lt_one.2 hr1) le_rfl))
+  -- averages of bounded functions
+  have hconst : ∀ r (g : Rd d → ℝ) (K : ℝ≥0∞), (∀ y ∈ Metric.ball x r, ‖g y‖ₑ ≤ K) →
+      L r g ≤ K := by
+    intro r g K hK
+    simp only [hL, laverage_eq, Measure.restrict_apply_univ]
+    refine ENNReal.div_le_of_le_mul ?_
+    calc ∫⁻ y in Metric.ball x r, ‖g y‖ₑ ≤ ∫⁻ _ in Metric.ball x r, K :=
+          setLIntegral_mono_ae measurable_const.aemeasurable
+            (Eventually.of_forall fun y hy => hK y hy)
+      _ = K * volume (Metric.ball x r) := setLIntegral_const _ _
+  -- subadditivity when one summand is a.e.-measurable
+  have hsub : ∀ r (f g : Rd d → ℝ),
+      AEMeasurable (fun y => ‖g y‖ₑ) (volume.restrict (Metric.ball x r)) →
+      L r (fun y => f y + g y) ≤ L r f + L r g := by
+    intro r f g hg
+    simp only [hL, laverage_eq, ← ENNReal.add_div]
+    refine ENNReal.div_le_div_right ?_ _
+    rw [← lintegral_add_right' _ hg]
+    exact lintegral_mono fun y => enorm_add_le _ _
+  -- the Bochner average is bounded by the lower average
+  have hAL : ∀ c r, A c r ≤ (L r (fun y => F y - c)).toReal := by
+    intro c r
+    simp only [hA, hL]
+    by_cases hi : Integrable (fun y => |F y - c|) (volume.restrict (Metric.ball x r))
+    · rw [average_eq, integral_eq_lintegral_of_nonneg_ae
+        (Eventually.of_forall fun y => abs_nonneg _) hi.aestronglyMeasurable, laverage_eq,
+        ENNReal.toReal_div, smul_eq_mul, Measure.real, div_eq_inv_mul]
+      refine le_of_eq ?_
+      congr 2
+      exact lintegral_congr fun y => (Real.enorm_eq_ofReal_abs _).symm
+    · rw [average_eq, integral_undef hi, smul_zero]
+      exact ENNReal.toReal_nonneg
+  have hA0 : ∀ c r, 0 ≤ A c r := fun c r => by
+    simp only [hA, average_eq, smul_eq_mul]
+    exact mul_nonneg (inv_nonneg.2 measureReal_nonneg)
+      (integral_nonneg fun _ => abs_nonneg _)
+  -- conclusion from a good constant `c`
+  have hfin : ∀ c : ℝ, (∀ ε > 0, ∃ j, M j < ENNReal.ofReal ε ∧ |Fj j x - c| < ε) →
+      IsLebesguePoint F x := by
+    intro c hc
+    refine ⟨c, Metric.tendsto_nhds.2 fun ε hε => ?_⟩
+    obtain ⟨j, hMj, hcj⟩ := hc (ε / 3) (by positivity)
+    obtain ⟨δ, hδ, hδc⟩ := Metric.continuous_iff.1 (hFj j) x (ε / 3) (by positivity)
+    filter_upwards [Ioo_mem_nhdsGT (lt_min hδ one_pos)] with r hr
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (hA0 c r)]
+    refine (hAL c r).trans_lt (ENNReal.toReal_lt_of_lt_ofReal ?_)
+    have hsplit : (fun y => F y - c) = fun y => (F - Fj j) y + (Fj j y - c) := by
+      funext y; simp
+    rw [hsplit]
+    refine (hsub r _ _ ((((hFj j).sub continuous_const).measurable.enorm).aemeasurable)).trans_lt ?_
+    have h2 : L r (fun y => Fj j y - c) ≤ ENNReal.ofReal (2 * ε / 3) := by
+      refine hconst r _ _ fun y hy => ?_
+      rw [Real.enorm_eq_ofReal_abs]
+      refine ENNReal.ofReal_le_ofReal ?_
+      have hy' : dist (Fj j y) (Fj j x) < ε / 3 :=
+        hδc y (lt_of_lt_of_le (Metric.mem_ball.1 hy) (hr.2.le.trans (min_le_left _ _)))
+      rw [Real.dist_eq] at hy'
+      calc |Fj j y - c| ≤ |Fj j y - Fj j x| + |Fj j x - c| := abs_sub_le _ _ _
+        _ ≤ 2 * ε / 3 := by linarith
+    calc L r (F - Fj j) + L r (fun y => Fj j y - c)
+        < ENNReal.ofReal (ε / 3) + ENNReal.ofReal (2 * ε / 3) :=
+          ENNReal.add_lt_add_of_lt_of_le (h2.trans_lt ENNReal.ofReal_lt_top).ne ((hbnd j r hr.1 (hr.2.trans_le
+            (min_le_right _ _))).trans_lt hMj) h2
+      _ = ENNReal.ofReal ε := by
+          rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
+  by_cases hI : ∃ r0 > 0, IntegrableOn F (Metric.ball x r0)
+  · -- Case I: `F` is integrable near `x`; `F_j(x)` is Cauchy
+    obtain ⟨r0, hr0, hint⟩ := hI
+    have hcauchy : ∀ j k, edist (Fj j x) (Fj k x) ≤ M j + M k := by
+      intro j k
+      refine ENNReal.le_of_forall_pos_le_add fun η hη _ => ?_
+      obtain ⟨δ1, hδ1, h1⟩ := Metric.continuous_iff.1 (hFj j) x (η / 2) (by positivity)
+      obtain ⟨δ2, hδ2, h2⟩ := Metric.continuous_iff.1 (hFj k) x (η / 2) (by positivity)
+      set r := min (min δ1 δ2) (min r0 (1 / 2)) with hr
+      have hrpos : 0 < r := lt_min (lt_min hδ1 hδ2) (lt_min hr0 (by norm_num))
+      have hr1 : r < 1 := (min_le_right _ _).trans_lt
+        ((min_le_right _ _).trans_lt (by norm_num))
+      have hball : Metric.ball x r ⊆ Metric.ball x r0 :=
+        Metric.ball_subset_ball ((min_le_right _ _).trans (min_le_left _ _))
+      -- `F - F_k` is a.e.-measurable on the ball
+      have hmk : AEMeasurable (fun y => ‖(fun y => F y - Fj k y) y‖ₑ)
+          (volume.restrict (Metric.ball x r)) :=
+        (((hint.mono_set hball).aestronglyMeasurable.sub
+          (hFj k).aestronglyMeasurable).aemeasurable).enorm
+      set K := edist (Fj j x) (Fj k x)
+      have hpt : ∀ y ∈ Metric.ball x r, K ≤ ‖(F - Fj j) y‖ₑ + ‖F y - Fj k y‖ₑ +
+          ENNReal.ofReal η := by
+        intro y hy
+        have hy1 : dist (Fj j y) (Fj j x) < η / 2 :=
+          h1 y (lt_of_lt_of_le (Metric.mem_ball.1 hy)
+            ((min_le_left _ _).trans (min_le_left _ _)))
+        have hy2 : dist (Fj k y) (Fj k x) < η / 2 :=
+          h2 y (lt_of_lt_of_le (Metric.mem_ball.1 hy)
+            ((min_le_left _ _).trans (min_le_right _ _)))
+        rw [Real.dist_eq] at hy1 hy2
+        have hreal : |Fj j x - Fj k x| ≤ |F y - Fj j y| + |F y - Fj k y| + η := by
+          rw [abs_le]
+          constructor <;> linarith [abs_lt.1 hy1, abs_lt.1 hy2, le_abs_self (F y - Fj j y),
+            neg_abs_le (F y - Fj j y), le_abs_self (F y - Fj k y), neg_abs_le (F y - Fj k y)]
+        simp only [K, edist_dist, Real.dist_eq, Pi.sub_apply, Real.enorm_eq_ofReal_abs]
+        rw [← ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _),
+          ← ENNReal.ofReal_add (add_nonneg (abs_nonneg _) (abs_nonneg _)) η.coe_nonneg]
+        exact ENNReal.ofReal_le_ofReal hreal
+      have hint2 : K * volume (Metric.ball x r) ≤
+          (∫⁻ y in Metric.ball x r, ‖(F - Fj j) y‖ₑ) +
+            (∫⁻ y in Metric.ball x r, ‖F y - Fj k y‖ₑ) +
+            ENNReal.ofReal η * volume (Metric.ball x r) := by
+        rw [← setLIntegral_const (Metric.ball x r) (ENNReal.ofReal η),
+          ← lintegral_add_right' _ hmk,
+          ← lintegral_add_right' _ measurable_const.aemeasurable,
+          ← setLIntegral_const (Metric.ball x r) K]
+        refine lintegral_mono_ae ?_
+        filter_upwards [ae_restrict_mem measurableSet_ball] with y hy
+        exact hpt y hy
+      have hK : K ≤ L r (F - Fj j) + L r (fun y => F y - Fj k y) + ENNReal.ofReal η := by
+        simp only [hL, laverage_eq, Measure.restrict_apply_univ]
+        rw [← ENNReal.mul_div_cancel_right (a := ENNReal.ofReal η) (hV0 r hrpos) (hVt r),
+          ← ENNReal.add_div, ← ENNReal.add_div, ENNReal.le_div_iff_mul_le (Or.inl (hV0 r hrpos))
+          (Or.inl (hVt r))]
+        exact hint2
+      rw [ENNReal.ofReal_coe_nnreal] at hK
+      refine hK.trans ?_
+      gcongr
+      · exact hbnd j r hrpos hr1
+      · exact hbnd k r hrpos hr1
+    have hC : CauchySeq (fun j => Fj j x) := EMetric.cauchySeq_iff'.2 fun ε hε => by
+      obtain ⟨N, hN⟩ := eventually_atTop.1 (h.eventually (gt_mem_nhds (ENNReal.half_pos hε.ne')))
+      exact ⟨N, fun n hn => (hcauchy n N).trans_lt (by
+        calc M n + M N < ε / 2 + ε / 2 := ENNReal.add_lt_add (hN n hn) (hN N le_rfl)
+          _ = ε := ENNReal.add_halves ε)⟩
+    obtain ⟨c, hc⟩ := cauchySeq_tendsto_of_complete hC
+    refine hfin c fun ε hε => ?_
+    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 hc ε hε
+    obtain ⟨j, hj1, hj2⟩ :=
+      ((h.eventually (gt_mem_nhds (ENNReal.ofReal_pos.2 hε))).and (eventually_ge_atTop N)).exists
+    exact ⟨j, hj1, by simpa [Real.dist_eq] using hN j hj2⟩
+  · -- Case II: `F` is integrable on no ball around `x`
+    push Not at hI
+    have hzero : ∀ c : ℝ, (∀ r > 0, ¬Integrable (fun y => |F y - c|)
+        (volume.restrict (Metric.ball x r))) → IsLebesguePoint F x := fun c hc =>
+      ⟨c, tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun r (hr : 0 < r) => by
+        simp only [average_eq, integral_undef (hc r hr), smul_zero])⟩
+    by_cases h0 : ∃ r1 > 0, Integrable (fun y => |F y - 0|) (volume.restrict (Metric.ball x r1))
+    · obtain ⟨r1, hr1, hi1⟩ := h0
+      refine hzero 1 fun r hr hi2 => hI (min r1 r) (lt_min hr1 hr) ?_
+      have i1 := hi1.mono_measure
+        (Measure.restrict_mono (Metric.ball_subset_ball (min_le_left r1 r)) le_rfl)
+      have i2 := hi2.mono_measure
+        (Measure.restrict_mono (Metric.ball_subset_ball (min_le_right r1 r)) le_rfl)
+      have hmeas : AEStronglyMeasurable F (volume.restrict (Metric.ball x (min r1 r))) := by
+        have hF : F = fun y => ((|F y - 0|) ^ 2 - (|F y - 1|) ^ 2 + 1) / 2 := by
+          funext y; simp only [sq_abs]; ring
+        rw [hF]
+        exact ((((i1.aemeasurable.pow_const 2).sub (i2.aemeasurable.pow_const 2)).add_const
+          1).div_const 2).aestronglyMeasurable
+      exact i1.mono' hmeas (Eventually.of_forall fun y => by simp [Real.norm_eq_abs])
+    · push Not at h0
+      exact hzero 0 h0
 
 /-- **Subgoal** (Theorem 2.9, assembly; same statement as `theorem_2_9`). -/
 theorem proof (d k : ℕ) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}

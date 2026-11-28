@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:16:30Z",
+ "updated": "2026-11-28T18:20:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 210,
+ "sorryCount": 209,
  "counts": {
-  "open": 84,
+  "open": 83,
   "blocked": 152,
-  "done": 600
+  "done": 601
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 84,
+  "open": 83,
   "blocked": 131,
-  "done": 524
+  "done": 525
  },
  "untagged": [],
  "legend": {
@@ -7125,14 +7125,13 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "volume_nonLebesgue_eq_zero",
     "exists_continuous_approx",
     "localMaximal_potential_le",
     "besselCapacity_maximal_superlevel_le",
     "isNull_limsup_of_summable",
-    "isLebesguePoint_of_tendsto_maximal",
     "proof"
    ],
    "declKinds": {
@@ -7169,13 +7168,12 @@
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "7 sorry: volume_nonLebesgue_eq_zero, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
+   "detail": "6 sorry: volume_nonLebesgue_eq_zero, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7477,10 +7475,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.isLebesguePoint_of_tendsto_maximal"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7489,11 +7485,10 @@
    "doc": "**Subgoal** (Theorem 2.9, Lebesgue points from maximal convergence): if continuous `F_j` satisfy `M_1|F - F_j|(x) → 0`, then `x` is a Lebesgue point of `F` (with value `lim F_j(x)`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -7503,27 +7498,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
-   ],
-   "detail": "sorry: theorem_2_9.isLebesguePoint_of_tendsto_maximal — subgoal of Theorem 2.9, Lebesgue points from maximal convergence (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 23.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "65 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 65,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_9.isLebesguePoint_of_tendsto_maximal — subgoal of Theorem 2.9, Lebesgue points from maximal convergence (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
@@ -7731,7 +7707,6 @@
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
@@ -27021,12 +26996,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 47 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 46 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 47,
+     "deep": 46,
      "heavy": [
       "AM71"
      ],
@@ -74011,7 +73986,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 26,
+   "T2": 25,
    "T3": 36,
    "T4": 20,
    "T5": 2
