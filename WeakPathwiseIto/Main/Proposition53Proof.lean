@@ -491,7 +491,22 @@ theorem elementaryValue_eta_ae_eq (π : Partition T) (g : Rd d → Rd d)
     ∀ᵐ u ∂(volume.restrict (Ioc 0 T)), IsItoIntegral.elementaryValue π.t
         (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) u ω =
       g (CanonicalWienerSpace.path ω (π.eta u)) := by
-  sorry
+  have hfin : ∀ᵐ u ∂(volume.restrict (Ioc 0 T)), u ∉ range π.t :=
+    ae_restrict_of_ae ((Set.finite_range π.t).countable.ae_notMem volume)
+  filter_upwards [hfin, ae_restrict_mem measurableSet_Ioc] with u hu huI
+  have huT : u ∈ Ico 0 T := ⟨huI.1.le, lt_of_le_of_ne huI.2 fun h =>
+    hu ⟨Fin.last _, by rw [π.t_last, h]⟩⟩
+  obtain ⟨i, hi⟩ := π.exists_mem_Ico huT
+  have hiu : u ∈ Ioc (π.t i.castSucc) (π.t i.succ) :=
+    ⟨lt_of_le_of_ne hi.1 fun h => hu ⟨_, h⟩, hi.2.le⟩
+  rw [π.eta_of_mem_Ico hi]
+  unfold IsItoIntegral.elementaryValue
+  rw [Finset.sum_eq_single i]
+  · rw [indicator_of_mem hiu]; rfl
+  · intro j _ hji
+    refine indicator_of_notMem (fun hj => π.cells_disjoint hji.symm hi ?_) _
+    exact ⟨hj.1.le, lt_of_le_of_ne hj.2 fun h => hu ⟨_, h.symm⟩⟩
+  · simp
 
 /-- **Subgoal** (P53.D, `g(B(η(u)))` is progressive) for continuous `g` (`η(u) ≤ u`). -/
 theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Continuous g) :
