@@ -46,7 +46,19 @@ theorem volume_nonLebesgue_eq_zero {F : Rd d → ℝ} (hF : LocallyIntegrable F)
 `h = 1` on a Borel null superset). -/
 theorem isNull_zero_of_volume_eq_zero {p : ℝ} (hp : 0 < p) {S : Set (Rd d)}
     (hS : volume S = 0) : besselCapacity.IsNull d 0 (ENNReal.ofReal p) S := by
-  sorry
+  set N := toMeasurable volume S with hN
+  have hNm : MeasurableSet N := measurableSet_toMeasurable _ _
+  have hN0 : volume N = 0 := by rw [hN, measure_toMeasurable, hS]
+  have hcap : besselCapacity d 0 (ENNReal.ofReal p) S ≤
+      eLpNorm (N.indicator (1 : Rd d → ℝ)) (ENNReal.ofReal p) volume ^ (ENNReal.ofReal p).toReal :=
+    iInf_le_of_le (N.indicator (1 : Rd d → ℝ)) (iInf_le_of_le (measurable_const.indicator hNm)
+      (iInf_le_of_le (fun x => Set.indicator_nonneg (fun _ _ => zero_le_one) x)
+        (iInf_le _ fun x hx => by
+          have hxN : x ∈ N := subset_toMeasurable _ _ hx
+          simp [BesselSpace.nonnegPotential, hxN])))
+  rw [eLpNorm_congr_ae (indicator_meas_zero hN0), eLpNorm_zero, ENNReal.toReal_ofReal hp.le,
+    ENNReal.zero_rpow_of_pos hp] at hcap
+  exact le_antisymm hcap bot_le
 
 /-- **Subgoal** (Theorem 2.9, Lebesgue points depend only on the a.e. class). -/
 theorem isLebesguePoint_congr_ae {F F' : Rd d → ℝ} (h : F =ᵐ[volume] F') (x : Rd d) :

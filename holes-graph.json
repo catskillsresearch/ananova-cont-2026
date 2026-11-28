@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:15:23Z",
+ "updated": "2026-11-28T17:15:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 277,
+ "sorryCount": 276,
  "counts": {
-  "open": 136,
+  "open": 135,
   "blocked": 165,
-  "done": 532
+  "done": 533
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 136,
+  "open": 135,
   "blocked": 144,
-  "done": 456
+  "done": 457
  },
  "untagged": [],
  "legend": {
@@ -7192,10 +7192,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "volume_nonLebesgue_eq_zero",
-    "isNull_zero_of_volume_eq_zero",
     "exists_potential_rep",
     "exists_continuous_approx",
     "continuous_potential",
@@ -7242,12 +7241,11 @@
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
-    "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
     "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "10 sorry: volume_nonLebesgue_eq_zero, isNull_zero_of_volume_eq_zero, exists_potential_rep, exists_continuous_approx, continuous_potential, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
+   "detail": "9 sorry: volume_nonLebesgue_eq_zero, exists_potential_rep, exists_continuous_approx, continuous_potential, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7689,10 +7687,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.isNull_zero_of_volume_eq_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7701,11 +7697,10 @@
    "doc": "**Subgoal** (Theorem 2.9, `k = 0`): Lebesgue-null sets are `(0, p)`-null (`g_0 ⋆ h = h`; take `h = 1` on a Borel null superset).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -7715,27 +7710,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
-   ],
-   "detail": "sorry: theorem_2_9.isNull_zero_of_volume_eq_zero — subgoal of Theorem 2.9, `k = 0` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 16.2,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "37 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 37,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_9.isNull_zero_of_volume_eq_zero — subgoal of Theorem 2.9, `k = 0` (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
@@ -7849,7 +7825,6 @@
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
-    "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -73686,7 +73661,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 28,
+   "T1": 27,
    "T2": 54,
    "T3": 32,
    "T4": 20,
