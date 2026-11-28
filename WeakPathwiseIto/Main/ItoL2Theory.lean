@@ -287,6 +287,20 @@ theorem exists_merge_grid {t : ℝ} {k k' : ℕ} {s : Fin (k + 1) → ℝ} {s' :
     rw [show Fin.last (S.card - 1) = ⟨S.card - 1, Nat.lt_succ_self _⟩ from rfl, this]
     exact le_antisymm (hbd _ (Finset.max'_mem _ _)).2 (Finset.le_max' _ _ ht)
 
+/-- **Subgoal** (L2.M, common refinement, step 2a: telescoping
+`∑_i (f(i+1) - f(i)) = f(n) - f(0)` over `Fin n`). -/
+theorem sum_succ_sub_castSucc {M : Type*} [AddCommGroup M] {n : ℕ} (f : Fin (n + 1) → M) :
+    ∑ i : Fin n, (f i.succ - f i.castSucc) = f (Fin.last n) - f 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Fin.sum_univ_castSucc]
+    have := ih (fun i => f i.castSucc)
+    simp only [Fin.succ_castSucc]
+    rw [this, Fin.succ_last]
+    simp only [Fin.castSucc_zero]
+    abel
+
 /-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
 integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
 same values and the same elementary integral (on a cell `(s''_i, s''_{i+1}] ⊂ (s_j, s_{j+1}]` take
