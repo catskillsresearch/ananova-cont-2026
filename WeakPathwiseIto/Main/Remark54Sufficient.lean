@@ -346,7 +346,23 @@ theorem memLp_two_loc_dim_one {f g : Rd 1 → ℝ} (hg : IsWeakDerivative (Pi.si
 /-- **Subgoal** (Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in
 `W^{1,2}_loc`). -/
 theorem memWLoc_dim_zero (F : Rd 0 → ℝ) : MemWLoc 1 2 F := by
-  sorry
+  have hF : F = fun _ => F 0 := funext fun x => congrArg F (Subsingleton.elim x 0)
+  have hli : LocallyIntegrable F := by rw [hF]; exact locallyIntegrable_const _
+  have hK : ∀ K : Set (Rd 0), IsCompact K → MemLp F 2 (volume.restrict K) := fun K hK => by
+    have : IsFiniteMeasure (volume.restrict K) :=
+      ⟨by rw [Measure.restrict_apply_univ]; exact hK.measure_lt_top⟩
+    rw [hF]; exact memLp_const _
+  refine ⟨hK, fun α _ => ⟨F, ⟨hli, hli, fun φ hφ hφc => ?_⟩, hK⟩⟩
+  have hα : α = 0 := Subsingleton.elim _ _
+  subst hα
+  have hdir : IsWeakDerivative.directions (0 : Fin 0 → ℕ) = [] := by
+    simp [IsWeakDerivative.directions, List.flatMap_eq_nil_iff]
+  have ht : ∀ x, IsWeakDerivative.testDeriv 0 φ x = φ x := fun x => by
+    unfold IsWeakDerivative.testDeriv
+    generalize IsWeakDerivative.directions (0 : Fin 0 → ℕ) = l at hdir ⊢
+    subst hdir
+    simp
+  simp only [ht, IsWeakDerivative.order, Pi.zero_apply, Finset.sum_const_zero, pow_zero, one_mul]
 
 /-! ### S7. `∇F ∈ L²_loc` -/
 
