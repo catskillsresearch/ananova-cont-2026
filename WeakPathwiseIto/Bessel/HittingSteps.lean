@@ -571,7 +571,16 @@ theorem exists_isOneExcessive_version {U : Set (Rd d)} (hU : IsOpen U) {w : Rd d
 /-- **Subgoal** (Thm 4.2.1 route, O4): finite energy gives `w ∈ L²`. -/
 theorem memLp_two_of_energyOne_lt_top {w : Rd d → ℝ} {W : Rd d → Rd d}
     (hW : IsWeakGradient w W) (hE : energyOne w W < ⊤) : MemLp w 2 volume := by
-  sorry
+  have hm : AEStronglyMeasurable w volume := by
+    rcases Nat.eq_zero_or_pos d with rfl | hd
+    · exact AEStronglyMeasurable.of_subsingleton_dom
+    · exact (hW ⟨0, hd⟩).1.aestronglyMeasurable
+  have hE' : 2⁻¹ * (∫⁻ x, ‖W x‖ₑ ^ 2) + ∫⁻ x, ‖w x‖ₑ ^ 2 < ⊤ := hE
+  have h2 := (ENNReal.add_lt_top.1 hE').2
+  have := hm
+  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
+  · simpa using h2
+  · exact hm
 
 /-- **Subgoal** (Thm 4.2.1 route, O5): every `u` with `u ≥ 1` a.e. on the open `U` has a
 `1`-excessive majorant `v ≥ 1` on `U` with `∫ v² ≤ 𝓔_1(u,u)`. -/
