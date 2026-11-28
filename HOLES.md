@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T22:52:53Z  
-**`sorry` occurrences:** 190 · 60 open · 157 blocked · 748 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 60, 'blocked': 135, 'done': 672} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:01:26Z  
+**`sorry` occurrences:** 190 · 60 open · 157 blocked · 749 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 60, 'blocked': 135, 'done': 673} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -296,6 +296,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous` | subgoal of Theorem 2.6, T5.1e.9: mollifiers converge in `L^p` on continuous compactly supported functions (uniform continuity on a fixed compact set | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le` | subgoal of Theorem 2.6, T5.1d.5: `‖k_n f‖_p → 0` when `sup |k_n| → 0` (gradient-of-cutoff term | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self` | subgoal of Theorem 2.6, T5.1d.4: convergence of the cutoff: `‖η_n f - f‖_p → 0` (dominated convergence | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm` | subgoal of Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single` | subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` | subgoal of Theorem 2.6, T2.6: weak type `(1,1 | 1 |

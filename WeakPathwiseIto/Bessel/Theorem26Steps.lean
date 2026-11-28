@@ -451,6 +451,59 @@ theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
   have := @fourier_steinOperator
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then
+`∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ`). -/
+theorem tendsto_integral_mul_of_eLpNorm {d : ℕ} {q : ℝ≥0∞} (hq : 1 ≤ q) (hqt : q ≠ ∞)
+    {w : ℕ → Rd d → ℝ} {h : Rd d → ℝ}
+    (hw : ∀ n, LocallyIntegrable (w n)) (hh : LocallyIntegrable h)
+    (hlim : Tendsto (fun n => eLpNorm (w n - h) q volume) atTop (𝓝 0))
+    {ψ : Rd d → ℝ} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) :
+    Tendsto (fun n => ∫ x, w n x * ψ x) atTop (𝓝 (∫ x, h x * ψ x)) := by
+  obtain ⟨C, hC⟩ := hψ.bounded_above_of_compact_support hψc
+  set K := tsupport ψ
+  have hK : IsCompact K := hψc
+  set μK := (volume K) ^ (1 / (1 : ℝ≥0∞).toReal - 1 / q.toReal) with hμK
+  have hμKt : μK ≠ ∞ := by
+    refine ENNReal.rpow_ne_top_of_nonneg ?_ hK.measure_lt_top.ne
+    have h1 : 1 ≤ q.toReal := by
+      have := ENNReal.toReal_mono hqt hq; rwa [ENNReal.toReal_one] at this
+    have : 1 / q.toReal ≤ 1 := by rw [div_le_one (by linarith)]; exact h1
+    simp only [ENNReal.toReal_one, div_one]; linarith
+  have hbound : ∀ n, ∫⁻ x, ‖w n x * ψ x - h x * ψ x‖ₑ ≤
+      ENNReal.ofReal C * (eLpNorm (w n - h) q volume * μK) := fun n => by
+    have hae : AEStronglyMeasurable (w n - h) (volume.restrict K) :=
+      ((hw n).aestronglyMeasurable.sub hh.aestronglyMeasurable).restrict
+    calc ∫⁻ x, ‖w n x * ψ x - h x * ψ x‖ₑ
+        ≤ ∫⁻ x, ENNReal.ofReal C * K.indicator (fun x => ‖(w n - h) x‖ₑ) x := by
+          refine lintegral_mono fun x => ?_
+          by_cases hx : x ∈ K
+          · rw [indicator_of_mem hx, ← sub_mul, enorm_mul, mul_comm]
+            gcongr
+            · rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (hC x)
+            · exact le_rfl
+          · have : ψ x = 0 := image_eq_zero_of_notMem_tsupport hx
+            simp [this]
+      _ = ENNReal.ofReal C * eLpNorm (w n - h) 1 (volume.restrict K) := by
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, eLpNorm_one_eq_lintegral_enorm hae,
+            lintegral_indicator (hK.isClosed.measurableSet)]
+      _ ≤ ENNReal.ofReal C * (eLpNorm (w n - h) q (volume.restrict K) * μK) := by
+          gcongr
+          have := eLpNorm_le_eLpNorm_mul_rpow_measure_univ hq hae
+          simpa [hμK, Measure.restrict_apply_univ] using this
+      _ ≤ ENNReal.ofReal C * (eLpNorm (w n - h) q volume * μK) := by
+          gcongr
+          exact Measure.restrict_le_self
+  have hfi : Integrable fun x => h x * ψ x := hh.integrable_smul_right_of_hasCompactSupport hψ hψc
+  refine tendsto_integral_of_L1 _ hfi.aestronglyMeasurable
+    (Eventually.of_forall fun n => (hw n).integrable_smul_right_of_hasCompactSupport hψ hψc) ?_
+  have hB : Tendsto (fun n => ENNReal.ofReal C * (eLpNorm (w n - h) q volume * μK)) atTop
+      (𝓝 0) := by
+    have := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.mul_const hlim (Or.inr hμKt))
+      (Or.inr ENNReal.ofReal_ne_top) (a := ENNReal.ofReal C)
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hB (fun _ => bot_le)
+    hbound
+
 /-- **Subgoal** (Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits). -/
 theorem isWeakDerivative_of_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {α : Fin d → ℕ}
     {u v : ℕ → Rd d → ℝ} {f g : Rd d → ℝ} (huv : ∀ n, IsWeakDerivative α (u n) (v n))
