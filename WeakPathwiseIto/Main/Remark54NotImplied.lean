@@ -51,7 +51,7 @@ def counterexample (x : Rd 10) : ℝ := bump x * ‖x‖ ^ (-4 : ℝ)
 `2 · 5 ≥ d` for `d = 10`, `p = 3/2`, `s = 1/2`). -/
 theorem exponents : (3 / 2 : ℝ) * (6 + 1 / 2) < 10 ∧ (3 / 2 : ℝ) * 6 < 10 ∧
     (10 : ℝ) ≤ 2 * 5 ∧ (1 : ℝ) < 3 / 2 := by
-  sorry
+  norm_num
 
 /-- **Subgoal** (Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d`). -/
 theorem integrableOn_ball_rpow {d : ℕ} {a : ℝ} (ha : a < d) (r : ℝ) :
