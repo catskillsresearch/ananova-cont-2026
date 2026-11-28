@@ -1607,6 +1607,12 @@ theorem potential_dim_zero {α : ℝ} (hα : 0 < α) (f : Rd 0 → ℝ) : Bessel
         congr 1 with y; rw [Subsingleton.elim (x - y) y, Subsingleton.elim y x]
     _ = f x := by rw [integral_mul_const, integral_besselKernel_dim_zero hα, one_mul]
 
+/-- **Subgoal** (Theorem 2.6, T7.1d: every function on `ℝ⁰` is in `L^p`). -/
+theorem memLp_dim_zero (p : ℝ≥0∞) (F : Rd 0 → ℝ) : MemLp F p := by
+  have := isProbabilityMeasure_volume_dim_zero
+  have : F = fun _ => F 0 := funext fun x => by rw [Subsingleton.elim x 0]
+  rw [this]; exact memLp_const _
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
