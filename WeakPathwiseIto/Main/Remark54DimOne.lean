@@ -189,7 +189,9 @@ theorem multiIndex_cases (α : Fin 1 → ℕ) (h : IsWeakDerivative.order α ≤
 theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
     IsWeakDerivative 0 f f := by
   have := @testDeriv_zero
-  sorry
+  refine ⟨hf, hf, fun φ _ _ => ?_⟩
+  simp only [testDeriv_zero, IsWeakDerivative.order, Pi.zero_apply, Finset.sum_const_zero,
+    pow_zero, one_mul]
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of
 `f`). -/
