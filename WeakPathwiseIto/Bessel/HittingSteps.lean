@@ -323,6 +323,16 @@ theorem lintegral_pi_prod_eq_prod {ι : Type*} [Fintype ι] [DecidableEq ι] {α
   simp_rw [← e.prod_comp, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_apply]
   exact lintegral_fin_prod_eq_prod fun i => hf (e i)
 
+/-- **Subgoal** (Thm 4.2.1 route, M2.4): `N(0, s)^{⊗d}` has density `∏_i φ_s(x_i)` w.r.t.
+Lebesgue measure on `ℝ^{Fin d}`. -/
+theorem pi_gaussianReal_eq_withDensity {s : ℝ≥0} (hs : s ≠ 0) :
+    Measure.pi (fun _ : Fin d => ProbabilityTheory.gaussianReal 0 s) =
+      volume.withDensity fun x => ∏ i, ProbabilityTheory.gaussianPDF 0 s (x i) := by
+  refine Measure.pi_eq fun t ht => ?_
+  rw [withDensity_apply _ (MeasurableSet.univ_pi ht), volume_pi, Measure.restrict_pi_pi,
+    lintegral_pi_prod_eq_prod fun _ => ProbabilityTheory.measurable_gaussianPDF _ _]
+  exact Finset.prod_congr rfl fun i _ => (ProbabilityTheory.gaussianReal_apply 0 hs (t i)).symm
+
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
 theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T19:57:51Z  
-**`sorry` occurrences:** 216 · 80 open · 164 blocked · 664 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 80, 'blocked': 142, 'done': 588} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T19:58:37Z  
+**`sorry` occurrences:** 216 · 80 open · 164 blocked · 665 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 80, 'blocked': 142, 'done': 589} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -177,6 +177,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent` | subgoal of [Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit` | subgoal of Thm 4.2.1 route, E9 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit` | subgoal of [Fuk93, Thm 4.2.1] route, E7 | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity` | subgoal of Thm 4.2.1 route, M2.4 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one` | subgoal of [Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier `(1 + 4π²|ξ|² | 1 |
 | blocked | `Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive` | subgoal of [Fuk93, Thm 4.2.1] route, E6 | 1 |
 | open | `Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit` | subgoal of Thm 4.2.1 route, E8 | 1 |

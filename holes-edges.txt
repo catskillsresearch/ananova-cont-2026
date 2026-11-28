@@ -78,6 +78,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -833,6 +834,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotenti
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -1121,6 +1123,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegP
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -1247,6 +1250,7 @@ Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -hard-> Bessel.Hit
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -uses-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi -hard-> Bessel.HittingSteps
@@ -1292,6 +1296,7 @@ Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -hard-> Bessel.HittingSt
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one -uses-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive -hard-> Bessel.HittingSteps
@@ -1517,6 +1522,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotenti
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -1822,6 +1828,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotent
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -2272,6 +2279,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
@@ -5314,6 +5322,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotent
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
