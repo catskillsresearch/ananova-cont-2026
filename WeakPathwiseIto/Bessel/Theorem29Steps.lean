@@ -75,8 +75,7 @@ theorem exists_potential_rep {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F 
     (hF : MemW k (ENNReal.ofReal p) F) :
     ∃ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) ∧
       F =ᵐ[volume] BesselSpace.potential d k f := by
-  have := @theorem_2_6
-  sorry
+  exact ((theorem_2_6.mem_iff hk hp) F).2 hF
 
 /-- **Subgoal** (Theorem 2.9, density): `f ∈ L^p`, `p < ∞`, is approximated by continuous
 compactly supported `f_j` with `‖f - f_j‖_p ≤ 4^{-j}`. -/

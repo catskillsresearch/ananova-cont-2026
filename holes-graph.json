@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T17:54:58Z",
+ "updated": "2026-11-28T17:55:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 235,
+ "sorryCount": 234,
  "counts": {
-  "open": 104,
-  "blocked": 156,
+  "open": 103,
+  "blocked": 157,
   "done": 576
  },
  "goalCounts": {
@@ -13,8 +13,8 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 104,
-  "blocked": 135,
+  "open": 103,
+  "blocked": 136,
   "done": 500
  },
  "untagged": [],
@@ -7165,10 +7165,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "volume_nonLebesgue_eq_zero",
-    "exists_potential_rep",
     "exists_continuous_approx",
     "localMaximal_potential_le",
     "besselCapacity_maximal_superlevel_le",
@@ -7216,7 +7215,7 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "8 sorry: volume_nonLebesgue_eq_zero, exists_potential_rep, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
+   "detail": "7 sorry: volume_nonLebesgue_eq_zero, exists_continuous_approx, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7424,10 +7423,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.exists_potential_rep"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7440,11 +7437,12 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
+    "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Sobolev.HardyLittlewood",
     "Sobolev.IsLebesguePoint",
     "Sobolev.LocalMaximalFunction",
@@ -7452,19 +7450,20 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
+    "Bessel.Theorem26",
+    "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
    ],
-   "detail": "sorry: theorem_2_9.exists_potential_rep — subgoal of Theorem 2.9, Bessel representation via Theorem 2.6 (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "proved: theorem_2_9.exists_potential_rep — subgoal of Theorem 2.9, Bessel representation via Theorem 2.6 (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 23.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "69 tokens; 1 binders; cites 0",
+    "score": 42.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "69 tokens; 1 binders; cites 1; 35 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
-     "uses": 0,
-     "deep": 0,
+     "uses": 1,
+     "deep": 35,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7778,15 +7777,15 @@
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "54 tokens; 0 binders; cites 9; 1 more unfinished underneath; assembly step",
+    "score": 64.0,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "54 tokens; 0 binders; cites 9; 37 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 1,
+     "deep": 37,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -41468,6 +41467,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -73440,7 +73444,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 45,
+   "T2": 44,
    "T3": 35,
    "T4": 21,
    "T5": 2
@@ -73449,7 +73453,7 @@
    "T1": 2,
    "T2": 25,
    "T3": 31,
-   "T4": 47,
+   "T4": 48,
    "T5": 30
   }
  }
