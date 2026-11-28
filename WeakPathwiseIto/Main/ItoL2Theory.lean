@@ -365,7 +365,70 @@ theorem exists_refine_elementary (x : Rd d) {t : ℝ} {k k'' : ℕ} {s : Fin (k 
       (∀ i, MemLp (ξ'' i) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
       (∀ ω, IsItoIntegral.elementaryIntegral s'' ξ'' ω = IsItoIntegral.elementaryIntegral s ξ ω) ∧
       ∀ u ω, IsItoIntegral.elementaryValue s'' ξ'' u ω = IsItoIntegral.elementaryValue s ξ u ω := by
-  sorry
+  classical
+  -- `C j i`: the `i`-th cell of `s''` lies in the `j`-th cell of `s`
+  let C : Fin k → Fin k'' → Prop := fun j i =>
+    s j.castSucc ≤ s'' i.castSucc ∧ s'' i.succ ≤ s j.succ
+  let c : Fin k → ℝ → ℝ := fun j y => max (s j.castSucc) (min y (s j.succ))
+  have hab : ∀ j : Fin k, s j.castSucc ≤ s j.succ := fun j => hs (Fin.castSucc_le_succ j)
+  have hcmono : ∀ j, Monotone (c j) := fun j a b h => max_le_max le_rfl (min_le_min h le_rfl)
+  have hkey : ∀ j i, C j i ∨ c j (s'' i.castSucc) = c j (s'' i.succ) := fun j i =>
+    clamp_eq_or (hab j) (notMem_between_refinement hs'' hsub j.castSucc i)
+      (notMem_between_refinement hs'' hsub j.succ i)
+  have hcC : ∀ j i, C j i → c j (s'' i.castSucc) = s'' i.castSucc ∧ c j (s'' i.succ) = s'' i.succ :=
+    fun j i h => by
+      have hle : s'' i.castSucc ≤ s'' i.succ := hs'' (Fin.castSucc_le_succ i)
+      exact ⟨by simp only [c]; rw [min_eq_left (hle.trans h.2), max_eq_right h.1],
+        by simp only [c]; rw [min_eq_left h.2, max_eq_right (h.1.trans hle)]⟩
+  have hc0 : ∀ j, c j (s'' 0) = s j.castSucc := fun j => by
+    have h0 : 0 ≤ s j.castSucc := hs0 ▸ hs (Fin.zero_le _)
+    simp only [c, hs0'']; rw [min_eq_left (h0.trans (hab j)), max_eq_left h0]
+  have hcl : ∀ j, c j (s'' (Fin.last k'')) = s j.succ := fun j => by
+    have h1 : s j.succ ≤ t := hst ▸ hs (Fin.le_last _)
+    simp only [c, hst'']; rw [min_eq_right h1, max_eq_right (hab j)]
+  refine ⟨fun i ω => ∑ j, if C j i then ξ j ω else 0, fun i => ?_, fun i => ?_,
+    fun ω => ?_, fun u ω => ?_⟩
+  · refine Finset.measurable_sum _ fun j _ => ?_
+    by_cases h : C j i
+    · simp only [h, ite_true]
+      exact (hξ j).mono (naturalSigma_mono (d := d) (T := T) h.1) le_rfl
+    · simp only [h, ite_false]; exact measurable_const
+  · refine memLp_finsetSum _ fun j _ => ?_
+    by_cases h : C j i
+    · simp only [h, ite_true]; exact hξ2 j
+    · simp only [h, ite_false]; exact MeasureTheory.MemLp.zero
+  · simp only [IsItoIntegral.elementaryIntegral]
+    have hinc : ∀ j, CanonicalWienerSpace.path ω (s j.succ) -
+        CanonicalWienerSpace.path ω (s j.castSucc) = ∑ i, (if C j i then
+          CanonicalWienerSpace.path ω (s'' i.succ) - CanonicalWienerSpace.path ω (s'' i.castSucc)
+          else 0) := fun j => by
+      conv_lhs => rw [← hcl j, ← hc0 j]
+      rw [← sum_succ_sub_castSucc (fun i => CanonicalWienerSpace.path ω (c j (s'' i)))]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      by_cases h : C j i
+      · rw [ite_eq_left_of_eq_true _ _ (eq_true h), (hcC j i h).1, (hcC j i h).2]
+      · rw [ite_eq_right_of_eq_false _ _ (eq_false h), (hkey j i).resolve_left h, sub_self]
+    simp_rw [hinc, inner_sum, sum_inner]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    split_ifs <;> simp
+  · simp only [IsItoIntegral.elementaryValue]
+    have hval : ∀ j, (Ioc (s j.castSucc) (s j.succ)).indicator (fun _ => ξ j ω) u =
+        ∑ i, if C j i then (Ioc (s'' i.castSucc) (s'' i.succ)).indicator (fun _ => ξ j ω) u
+          else 0 := fun j => by
+      conv_lhs => rw [← hcl j, ← hc0 j]
+      rw [← sum_indicator_Ioc_telescope (p := fun i => c j (s'' i)) ((hcmono j).comp hs'')]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      by_cases h : C j i
+      · rw [ite_eq_left_of_eq_true _ _ (eq_true h), (hcC j i h).1, (hcC j i h).2]
+      · rw [ite_eq_right_of_eq_false _ _ (eq_false h), (hkey j i).resolve_left h, Ioc_self,
+          indicator_empty]
+    simp_rw [hval]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    by_cases hu : u ∈ Ioc (s'' i.castSucc) (s'' i.succ)
+    · simp only [indicator_of_mem hu]
+    · simp [indicator_of_notMem hu]
 
 /-- **Subgoal** (L2.M, common refinement, step 3: linearity on a common grid). -/
 theorem elementary_sub_same_grid (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
