@@ -78,7 +78,13 @@ theorem eLpNorm_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) :
     eLpNorm (besselKernel d α) 1 volume = 1 := by
   have := @integral_besselKernel
   have := @besselKernel.nonneg
-  sorry
+  rw [eLpNorm_one_eq_lintegral_enorm]
+  have h := theorem_2_6.integral_besselKernel (d := d) hα
+  rw [show (fun x => ‖besselKernel d α x‖ₑ) = fun x => ENNReal.ofReal (besselKernel d α x) from
+    funext fun x => Real.enorm_of_nonneg (besselKernel.nonneg hα x),
+    ← ofReal_integral_eq_lintegral_ofReal (besselKernel.integrable hα)
+      (Eventually.of_forall fun x => besselKernel.nonneg hα x), h, ENNReal.ofReal_one]
+  exact (besselKernel.integrable hα).aestronglyMeasurable
 
 /-- **Subgoal** (Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e.). -/
 theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
