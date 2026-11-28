@@ -357,7 +357,20 @@ theorem ae_eq_const_of_deriv_zero {u : ℝ → ℝ} (hu : LocallyIntegrable u)
 absolutely continuous on every interval). -/
 theorem ac_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) (a b : ℝ) :
     AbsolutelyContinuousOnInterval (fun t => ∫ s in (0 : ℝ)..t, g s) a b := by
-  sorry
+  set m := min 0 (min a b)
+  set M := max 0 (max a b)
+  have hmM : m ≤ M := (min_le_left _ _).trans (le_max_left _ _)
+  have hmem : ∀ y, m ≤ y → y ≤ M → y ∈ uIcc m M := fun y h1 h2 => by
+    rw [uIcc_of_le hmM]; exact ⟨h1, h2⟩
+  have hII : IntervalIntegrable g volume m M :=
+    (hg.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
+  have hac := hII.absolutelyContinuousOnInterval_intervalIntegral
+    (hmem 0 (min_le_left _ _) (le_max_left _ _))
+  refine hac.mono (uIcc_subset_uIcc (hmem a ?_ ?_) (hmem b ?_ ?_))
+  · exact (min_le_right _ _).trans (min_le_left _ _)
+  · exact (le_max_left _ _).trans (le_max_right _ _)
+  · exact (min_le_right _ _).trans (min_le_right _ _)
+  · exact (le_max_right _ _).trans (le_max_right _ _)
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e.). -/
 theorem ae_deriv_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :

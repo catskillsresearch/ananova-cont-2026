@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:46:45Z",
+ "updated": "2026-11-28T17:47:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 248,
+ "sorryCount": 247,
  "counts": {
   "open": 110,
-  "blocked": 163,
-  "done": 563
+  "blocked": 162,
+  "done": 564
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 110,
-  "blocked": 142,
-  "done": 487
+  "blocked": 141,
+  "done": 488
  },
  "untagged": [],
  "legend": {
@@ -17929,7 +17929,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 24,
+   "sorryCount": 23,
    "holes": [
     "memLp_restrict_compact_of_Icc",
     "memLp_Icc_of_restrict_compact",
@@ -17945,7 +17945,6 @@
     "exists_primitive_test",
     "integral_mul_eq_of_deriv_zero",
     "ae_eq_const_of_deriv_zero",
-    "ac_primitive",
     "ae_deriv_primitive",
     "integral_primitive_mul_deriv",
     "integral_sub_mul_deriv_eq_zero",
@@ -18015,7 +18014,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
@@ -18039,7 +18037,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "24 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, exists_vanish_off_Ioo, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "23 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, isWeakDerivative_single_iff, exists_vanish_off_Ioo, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18132,10 +18130,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.ac_primitive"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -18144,33 +18140,16 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.ac_primitive — subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "44 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 44,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.ac_primitive — subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
@@ -18507,7 +18486,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
@@ -18574,7 +18552,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
@@ -19017,7 +18994,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac"
    ],
@@ -19076,15 +19052,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero — subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.7,
+    "score": 59.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "163 tokens; 8 binders; cites 1; 5 more unfinished underneath",
+    "reason": "163 tokens; 8 binders; cites 1; 4 more unfinished underneath",
     "features": {
      "tokens": 163,
      "binders": 8,
      "uses": 1,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19367,16 +19343,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_primitive — subgoal of Remark 5.4 dim one, D5.5: the primitive is locally integrable (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 27.0,
@@ -22541,12 +22515,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 37 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 36 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 37,
+     "deep": 36,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23273,12 +23247,12 @@
     "score": 56.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "77 tokens; 2 binders; cites 4; 17 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4; 16 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 17,
+     "deep": 16,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23854,12 +23828,12 @@
     "score": 40.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 2; 15 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 2; 14 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 2,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23916,12 +23890,12 @@
     "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "86 tokens; 4 binders; cites 3; 26 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 25 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23974,12 +23948,12 @@
     "score": 37.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "41 tokens; 1 binders; cites 1; 17 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1; 16 more unfinished underneath",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 17,
+     "deep": 16,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -73769,7 +73743,7 @@
   },
   "blocked": {
    "T1": 3,
-   "T2": 24,
+   "T2": 23,
    "T3": 35,
    "T4": 50,
    "T5": 30
