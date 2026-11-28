@@ -392,6 +392,61 @@ theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
   have := @IsBrownianPolar.iUnion
   sorry
 
+/-- **Subgoal** (Lemma B.2, Assumption 1, right endpoints): if `|π| / |π|_ ≤ M_1` then
+`∑ h(ω(t_{i+1})) Δ_i ≤ M_1 ∑ h(ω(t_i)) Δ_i + |π| h(ω(T))` (shift the index; `Δ_i ≤ |π| ≤ M_1 Δ_{i+1}`,
+and the last right endpoint is `T`). -/
+theorem sum_right_le_riemannSum {M₁ : ℝ} (Q : Partition T) (h : Q.mesh / Q.minGap ≤ M₁) (f : Rd d → ℝ≥0∞)
+    (ω : ℝ → Rd d) :
+    ∑ i : Fin Q.m, f (ω (Q.right i)) * ENNReal.ofReal (Q.right i - Q.left i) ≤
+      ENNReal.ofReal M₁ * ∑ i : Fin Q.m, f (ω (Q.left i)) * ENNReal.ofReal (Q.right i - Q.left i) +
+        ENNReal.ofReal Q.mesh * f (ω T) := by
+  rcases Q with ⟨m, t, hmono, h0, hlast⟩
+  cases m with
+  | zero => simp
+  | succ k =>
+    set Q : Partition T := ⟨k + 1, t, hmono, h0, hlast⟩ with hQ
+    have hgap : ∀ i, 0 < Q.right i - Q.left i := fun i => sub_pos.2 (Q.left_lt_right i)
+    have hmin : 0 < Q.minGap := by
+      obtain ⟨i, hi⟩ := exists_eq_ciInf_of_finite (f := fun i : Fin (k + 1) => Q.right i - Q.left i)
+      simp only [Partition.minGap]
+      rw [← hi]; exact hgap i
+    have hmesh : Q.mesh ≤ M₁ * Q.minGap := (div_le_iff₀ hmin).1 h
+    have hM : 0 ≤ M₁ := le_trans (div_nonneg Q.mesh_nonneg hmin.le) h
+    have hstep : ∀ i j, Q.right i - Q.left i ≤ M₁ * (Q.right j - Q.left j) := fun i j =>
+      (Q.gap_le_mesh i).trans (hmesh.trans (mul_le_mul_of_nonneg_left
+        (ciInf_le (Set.finite_range _).bddBelow j) hM))
+    have hrl : ∀ i : Fin k, Q.right i.castSucc = Q.left i.succ := fun i => by
+      simp only [Partition.right, Partition.left, Fin.succ_castSucc]
+    have hlastT : Q.right (Fin.last k) = T := by
+      simp only [Partition.right, Fin.succ_last]; exact hlast
+    rw [Fin.sum_univ_castSucc]
+    set a : Fin (k + 1) → ℝ≥0∞ := fun i => f (ω (Q.left i)) * ENNReal.ofReal (Q.right i - Q.left i)
+      with ha
+    have hA : ∑ i : Fin k, f (ω (Q.right i.castSucc)) *
+        ENNReal.ofReal (Q.right i.castSucc - Q.left i.castSucc) ≤
+        ENNReal.ofReal M₁ * ∑ i : Fin (k + 1), a i := by
+      calc ∑ i : Fin k, f (ω (Q.right i.castSucc)) *
+            ENNReal.ofReal (Q.right i.castSucc - Q.left i.castSucc)
+          ≤ ∑ i : Fin k, ENNReal.ofReal M₁ * a i.succ := by
+            refine Finset.sum_le_sum fun i _ => ?_
+            rw [hrl i, ha]
+            calc f (ω (Q.left i.succ)) * ENNReal.ofReal (Q.right i.castSucc - Q.left i.castSucc)
+                ≤ f (ω (Q.left i.succ)) * ENNReal.ofReal (M₁ * (Q.right i.succ - Q.left i.succ)) := by
+                  gcongr; exact hstep _ _
+              _ = _ := by rw [ENNReal.ofReal_mul hM]; ring
+        _ = ENNReal.ofReal M₁ * ∑ i : Fin k, a i.succ := (Finset.mul_sum _ _ _).symm
+        _ ≤ ENNReal.ofReal M₁ * ∑ i : Fin (k + 1), a i := by
+            rw [Fin.sum_univ_succ (f := a)]; gcongr; exact le_add_self
+    have hB : f (ω (Q.right (Fin.last k))) *
+        ENNReal.ofReal (Q.right (Fin.last k) - Q.left (Fin.last k)) ≤
+        ENNReal.ofReal Q.mesh * f (ω T) := by
+      rw [hlastT, mul_comm]
+      gcongr
+      have := Q.gap_le_mesh (Fin.last k)
+      rw [hlastT] at this
+      exact this
+    exact add_le_add hA hB
+
 /-- **Subgoal** (Lemma B.2, Assumption 1):
 `‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + δ_n h(B(T))` (the right endpoints are the left endpoints of the
 next interval, `Δ_i ≤ M_1 Δ_{i+1}`). -/

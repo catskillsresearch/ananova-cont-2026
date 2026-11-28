@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T22:25:48Z  
-**`sorry` occurrences:** 195 · 63 open · 159 blocked · 734 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 63, 'blocked': 137, 'done': 658} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T22:26:13Z  
+**`sorry` occurrences:** 195 · 63 open · 159 blocked · 735 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 63, 'blocked': 137, 'done': 659} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -84,6 +84,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top` | subgoal of Lemma B.2, B2.5c.2; estimate (45 | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 1 |
 | open | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum` | subgoal of Lemma B.2, Assumption 1, right endpoints | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le` | subgoal of Lemma B.2, geometric decay with estimates (45 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le` | subgoal of Lemma B.2, B2.5b; estimate (34 | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` | subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h | 1 |
