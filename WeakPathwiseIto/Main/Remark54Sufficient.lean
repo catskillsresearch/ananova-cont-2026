@@ -60,7 +60,7 @@ theorem memLp_restrict_mono_exponent {d : ℕ} {q r : ℝ≥0∞} (hqr : q ≤ r
 /-- **Subgoal** (Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable). -/
 theorem locallyIntegrable_of_memLp {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
     (hf : MemLp f p) : LocallyIntegrable f := by
-  sorry
+  exact hf.locallyIntegrable hp
 
 /-- **Subgoal** (Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}`). -/
 theorem memW_one_of_memW_two {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 2 p F) :
