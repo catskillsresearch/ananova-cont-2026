@@ -232,8 +232,24 @@ theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (Canon
 theorem P_eq_map_add (y : Rd d) :
     CanonicalWienerSpace.P (T := T) y =
       (CanonicalWienerSpace.P (T := T) 0).map (fun ω => ω + ContinuousMap.const _ y) := by
-  have := @CanonicalWienerSpace.isLaw_unique
-  sorry
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) (0 : Rd d)
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) (0 : Rd d)
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  have hadd : Measurable fun ω : CanonicalWienerSpace d T => ω + ContinuousMap.const _ y :=
+    (continuous_id.add continuous_const).measurable
+  refine CanonicalWienerSpace.isLaw_unique (CanonicalWienerSpace.isLaw_P y)
+    ⟨Ω', inferInstance, Q, W, hW, hQ, hB, hind, ?_⟩
+  rw [hP, AEMeasurable.map_map_of_aemeasurable hadd.aemeasurable hG]
+  congr 1
+  funext ω'
+  ext s : 1
+  simp only [Function.comp_apply, ContinuousMap.add_apply, ContinuousMap.const_apply,
+    CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk, zero_add]
+  exact add_comm _ _
 
 /-- **Subgoal** (Thm 4.2.1 route, M5): `y ↦ 𝔼_y[F]` is measurable for measurable `F ≥ 0`. -/
 theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf : Measurable f) :
