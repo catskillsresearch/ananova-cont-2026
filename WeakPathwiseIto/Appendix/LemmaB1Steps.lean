@@ -104,7 +104,7 @@ theorem nonnegPotential_const_mul {α : ℝ} (hα : α ≠ 0) {c : ℝ} (hc : 0 
 theorem besselCapacity_le_of_feasible {α : ℝ} {p : ℝ≥0∞} {S : Set (Rd d)} {h : Rd d → ℝ}
     (hm : Measurable h) (h0 : 0 ≤ h) (hS : ∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d α h x) :
     besselCapacity d α p S ≤ eLpNorm h p volume ^ p.toReal := by
-  sorry
+  exact iInf_le_of_le h (iInf_le_of_le hm (iInf_le_of_le h0 (iInf_le _ hS)))
 
 /-- **Subgoal** (Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1)`-null): `E ⊂ E_N = {g_2 ⋆ |h| > N}`
 and `h/N` (a Borel version) is feasible for `E_N`, so `B_{2,1}(E) ≤ ‖h‖_1 / N` for all `N`. -/

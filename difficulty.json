@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T16:29:18Z",
+ "updated": "2026-11-28T16:29:32Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases)\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -10,7 +10,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 9,
+   "T1": 8,
    "T2": 33,
    "T3": 44,
    "T4": 36,
@@ -18,23 +18,6 @@
   }
  },
  "open": [
-  {
-   "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
-   "score": 8.3,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "71 tokens; 1 binders; cites 0; looks like bookkeeping",
-   "features": {
-    "tokens": 71,
-    "binders": 1,
-    "uses": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7"
-  },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
    "score": 8.3,
@@ -204,6 +187,23 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
+   "score": 14.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "38 tokens; 1 binders; cites 3; looks like bookkeeping",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
@@ -2705,23 +2705,6 @@
     "light": true
    },
    "paper": "subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`"
-  },
-  {
-   "id": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
-   "score": 14.8,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "38 tokens; 1 binders; cites 3; looks like bookkeeping",
-   "features": {
-    "tokens": 38,
-    "binders": 1,
-    "uses": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le",
