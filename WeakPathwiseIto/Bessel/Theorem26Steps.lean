@@ -508,6 +508,14 @@ theorem isWeakDerivative_mollify {d : ℕ} {α : Fin d → ℕ}
     exact isWeakDerivative_single_of_contDiff
       ((contDiff_mollify h.1 hψ hψc).of_le (by exact_mod_cast le_top)) i
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.8: `f ⋆ ψ = ψ ⋆ f` (change of variables `y ↦ x - y`)). -/
+theorem mollify_eq_swap {d : ℕ} (h ψ : Rd d → ℝ) (x : Rd d) :
+    ∫ y, h y * ψ (x - y) = (convolution ψ h (ContinuousLinearMap.lsmul ℝ ℝ) volume) x := by
+  rw [convolution_def]
+  simp only [ContinuousLinearMap.lsmul_apply, smul_eq_mul]
+  rw [← integral_sub_left_eq_self (fun y => h y * ψ (x - y)) (μ := volume) x]
+  simp [mul_comm]
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
