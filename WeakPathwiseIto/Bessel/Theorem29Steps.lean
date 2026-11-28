@@ -83,7 +83,10 @@ theorem exists_continuous_approx {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ}
     (hf : MemLp f (ENNReal.ofReal p)) :
     ∃ fj : ℕ → Rd d → ℝ, (∀ j, Continuous (fj j) ∧ HasCompactSupport (fj j)) ∧
       ∀ j, eLpNorm (f - fj j) (ENNReal.ofReal p) volume ≤ (1 / 4 : ℝ≥0∞) ^ j := by
-  sorry
+  have hε : ∀ j : ℕ, (1 / 4 : ℝ≥0∞) ^ j ≠ 0 := fun j => pow_ne_zero _ (by simp)
+  choose g hg₁ hg₂ hg₃ _ using fun j : ℕ =>
+    hf.exists_hasCompactSupport_eLpNorm_sub_le ENNReal.ofReal_ne_top (hε j)
+  exact ⟨g, fun j => ⟨hg₃ j, hg₁ j⟩, hg₂⟩
 
 /-- **Subgoal** (Theorem 2.9, potentials of continuous compactly supported functions are
 continuous): `g_k ∈ L¹` for `k ≥ 1`. -/
