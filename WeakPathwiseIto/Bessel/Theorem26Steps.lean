@@ -105,6 +105,15 @@ theorem ae_eq_zero_of_fourier_eq_zero {d : ℕ} {h : Rd d → ℂ} (hh : Integra
     _ = ∫ x, (𝓕⁻ φ) x • 𝓕 h x := by simp at hflip; simp only [smul_eq_mul]; exact hflip
     _ = 0 := by simp [h0]
 
+/-- **Subgoal** (Theorem 2.6, T1.3b: Definition 2.4 in Mathlib's normalisation)
+`𝓕 g_α(ξ) = (1 + 4π²|ξ|²)^{-α/2}`. -/
+theorem fourier_ofReal_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) (ξ : Rd d) :
+    𝓕 (fun x => (besselKernel d α x : ℂ)) ξ =
+      (((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(α / 2)) : ℝ) : ℂ) := by
+  rw [← besselKernel.fourier_eq hα ξ, Real.fourier_eq']
+  congr 1 with x
+  rw [smul_eq_mul]; push_cast; ring_nf
+
 /-- **Subgoal** (Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e.). -/
 theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
     (fun x => ∫ y, besselKernel d α (x - y) * besselKernel d β y) =ᵐ[volume]
