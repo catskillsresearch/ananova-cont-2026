@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T20:00:10Z",
+ "updated": "2026-11-28T20:01:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 215,
  "counts": {
   "open": 79,
   "blocked": 164,
-  "done": 667
+  "done": 668
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 79,
   "blocked": 142,
-  "done": 591
+  "done": 592
  },
  "untagged": [],
  "legend": {
@@ -4295,7 +4295,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 59
+    "theorem": 60
    },
    "paperGoal": false,
    "verified": false,
@@ -4309,6 +4309,7 @@
     "Bessel.HittingSteps::brownianHitting.ae_B_zero",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+    "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
     "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
@@ -4571,6 +4572,42 @@
      "light": true
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "label": "analyticSet_hitEvent",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, P4.1",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, P4.1): the hitting event of a Borel set is analytic: it is the projection to `Ω` of the Borel set `{(t, ω) : ω(t) ∈ S}` of the Polish space `[0,T] × Ω`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.analyticSet_hitEvent — subgoal of Thm 4.2.1 route, P4.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
@@ -38286,6 +38323,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "kind": "hard"
   },
@@ -42071,6 +42113,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "kind": "hard"
   },
@@ -43521,6 +43568,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "kind": "hard"
   },
@@ -44098,6 +44150,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
@@ -45537,6 +45594,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
   {
@@ -47072,6 +47134,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
   {
@@ -49337,6 +49404,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
   {
@@ -64561,6 +64633,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "kind": "hard"
   },
@@ -71989,6 +72066,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul"
   },
   {
@@ -72941,6 +73022,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul"
   },
   {
@@ -73452,6 +73537,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt"
   },
@@ -73934,6 +74023,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -74545,6 +74638,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul"
   },
   {
@@ -75038,6 +75135,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
   },
   {
    "from": "Main.IsItoIntegral",

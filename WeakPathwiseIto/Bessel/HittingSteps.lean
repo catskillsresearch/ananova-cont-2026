@@ -1063,6 +1063,18 @@ theorem hitAfter_eq_preimage_shift {s : ℝ} (hs : 0 ≤ s) (S : Set (Rd d)) :
   · rintro ⟨u, hu⟩
     exact ⟨⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩, by simp; linarith [u.2.1], hu⟩
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.1): the hitting event of a Borel set is analytic: it is the
+projection to `Ω` of the Borel set `{(t, ω) : ω(t) ∈ S}` of the Polish space `[0,T] × Ω`. -/
+theorem analyticSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) :
+    MeasureTheory.AnalyticSet (hitEvent d T S) := by
+  have hc : Continuous fun p : Icc (0 : ℝ) T × CanonicalWienerSpace d T => p.2 p.1 :=
+    continuous_eval.comp continuous_swap
+  have hE : hitEvent d T S = Prod.snd '' {p : Icc (0 : ℝ) T × CanonicalWienerSpace d T | p.2 p.1 ∈ S} := by
+    ext ω
+    exact ⟨fun ⟨t, ht⟩ => ⟨(t, ω), ht, rfl⟩, fun ⟨p, hp, hpω⟩ => hpω ▸ ⟨p.1, hp⟩⟩
+  rw [hE]
+  exact MeasurableSet.analyticSet_image (hc.measurable hS) measurable_snd
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the
 hitting event of a Borel set is `ℙ_y`-null-measurable. -/
 theorem nullMeasurableSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) (y : Rd d) :

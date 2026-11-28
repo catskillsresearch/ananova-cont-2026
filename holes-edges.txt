@@ -31,6 +31,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -788,6 +789,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -1078,6 +1080,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.P_eq_ma
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -1194,6 +1197,7 @@ Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le -hard-> Bessel.Hitt
 Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
+Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
@@ -1482,6 +1486,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -1789,6 +1794,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -2242,6 +2248,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
@@ -5286,6 +5293,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.P_eq_map_add
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
