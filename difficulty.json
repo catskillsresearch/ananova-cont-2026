@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:13:45Z",
+ "updated": "2026-11-28T18:14:37Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -11,10 +11,10 @@
   },
   "blocked": {
    "T1": 1,
-   "T2": 21,
-   "T3": 32,
-   "T4": 45,
-   "T5": 32
+   "T2": 20,
+   "T3": 33,
+   "T4": 44,
+   "T5": 33
   }
  },
  "open": [
@@ -1987,24 +1987,6 @@
    "paper": "subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10}"
   },
   {
-   "id": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
-   "score": 34.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "77 tokens; 5 binders; cites 1",
-   "features": {
-    "tokens": 77,
-    "binders": 5,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
    "score": 34.7,
    "tier": "T2",
@@ -2583,6 +2565,24 @@
     "light": false
    },
    "paper": "subgoal of P53.C, `G(B"
+  },
+  {
+   "id": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
+   "score": 53.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "77 tokens; 5 binders; cites 2; 10 more unfinished underneath",
+   "features": {
+    "tokens": 77,
+    "binders": 5,
+    "uses": 2,
+    "deep": 10,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -3439,26 +3439,6 @@
    "paper": "subgoal of P53.C, consistency of the stopped integrals"
   },
   {
-   "id": "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
-   "score": 74.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "46 tokens; 0 binders; cites 2; 6 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 46,
-    "binders": 0,
-    "uses": 2,
-    "deep": 6,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93]"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
    "score": 75.2,
    "tier": "T5",
@@ -3741,6 +3721,26 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|²"
+  },
+  {
+   "id": "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
+   "score": 84.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "46 tokens; 0 binders; cites 3; 47 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 46,
+    "binders": 0,
+    "uses": 3,
+    "deep": 47,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93]"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",

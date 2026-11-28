@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:13:45Z",
+ "updated": "2026-11-28T18:14:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 211,
  "counts": {
@@ -25568,6 +25568,7 @@
    "status": "blocked",
    "deps": [
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.PotentialProfile",
     "Basic.ContDiffBounded",
     "Basic.SmoothHessian",
@@ -25584,19 +25585,20 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Main.Theorem52Steps"
    ],
    "detail": "proved: theorem_5_2.exists_polar_forall_potential_lt_top — subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x (in Main.Theorem52PathSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 34.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "77 tokens; 5 binders; cites 1",
+    "score": 53.3,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "77 tokens; 5 binders; cites 2; 10 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 5,
-     "uses": 1,
-     "deep": 0,
+     "uses": 2,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -26935,6 +26937,7 @@
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.Theorem29",
+    "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.WienerLawExists",
     "Main.Theorem51Steps",
     "Main.Theorem52Mollify",
@@ -26950,19 +26953,20 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-    "Bessel.Theorem29"
+    "Bessel.Theorem29",
+    "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
    "detail": "proved: theorem_5_2.isBrownianPolar_nonLebesgue — subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93] (in Main.Theorem52Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 74.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "46 tokens; 0 binders; cites 2; 6 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "score": 84.7,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "46 tokens; 0 binders; cites 3; 47 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
-     "uses": 2,
-     "deep": 6,
+     "uses": 3,
+     "deep": 47,
      "heavy": [
       "AM71"
      ],
@@ -36302,6 +36306,11 @@
    "kind": "uses"
   },
   {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "to": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2",
    "to": "Main.Theorem52",
    "kind": "hard"
@@ -41635,6 +41644,11 @@
    "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
    "to": "Bessel.Theorem29Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -73414,10 +73428,10 @@
   },
   "blocked": {
    "T1": 1,
-   "T2": 21,
-   "T3": 32,
-   "T4": 45,
-   "T5": 32
+   "T2": 20,
+   "T3": 33,
+   "T4": 44,
+   "T5": 33
   }
  }
 }

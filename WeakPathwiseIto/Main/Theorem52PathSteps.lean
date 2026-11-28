@@ -608,7 +608,7 @@ theorem exists_polar_forall_potential_lt_top (T : ℝ) {u : ℕ → Rd d → ℝ
     (hu : ∀ k, Integrable (u k)) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E, ∀ k,
       ∫⁻ x, ‖u k x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤ := by
-  choose E hE hfin using fun k => lemma_B_1 T (hu k)
+  choose E hE hfin using fun k => lemma_B_1.proof T (hu k)
   exact ⟨⋃ k, E k, IsBrownianPolar.iUnion hE, fun x₀ hx₀ k =>
     hfin k x₀ fun hk => hx₀ (mem_iUnion.2 ⟨k, hk⟩)⟩
 
