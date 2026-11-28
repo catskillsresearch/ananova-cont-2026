@@ -318,7 +318,8 @@ theorem memWLoc_of_ac (F : Rd 1 → ℝ) (h : ∃ G : ℝ → ℝ, (∀ᵐ v, F 
 /-- **Subgoal** (Remark 5.4 dim one, D4.1: a test function of integral one). -/
 theorem exists_test_integral_one :
     ∃ ψ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ ∧ HasCompactSupport ψ ∧ ∫ t, ψ t = 1 := by
-  sorry
+  let f : ContDiffBump (0 : ℝ) := ⟨1, 2, one_pos, one_lt_two⟩
+  exact ⟨f.normed volume, f.contDiff_normed, f.hasCompactSupport_normed, f.integral_normed⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of
 a test function, `χ(t) = ∫_{-∞}^t ψ`). -/

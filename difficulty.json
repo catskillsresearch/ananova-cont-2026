@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T17:38:58Z",
+ "updated": "2026-11-28T17:39:11Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 10,
-   "T2": 54,
+   "T1": 9,
+   "T2": 55,
    "T3": 33,
    "T4": 20,
    "T5": 2
@@ -13,7 +13,7 @@
    "T1": 3,
    "T2": 24,
    "T3": 36,
-   "T4": 51,
+   "T4": 50,
    "T5": 30
   }
  },
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
-   "score": 18.8,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "35 tokens; 2 binders; cites 0",
-   "features": {
-    "tokens": 35,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D4.1: a test function of integral one"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
@@ -1025,6 +1007,24 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
+   "score": 30.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 78,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -2563,24 +2563,6 @@
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
-   "score": 30.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "78 tokens; 2 binders; cites 1",
-   "features": {
-    "tokens": 78,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
    "score": 30.3,
    "tier": "T2",
@@ -2671,6 +2653,24 @@
    "paper": "subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
+   "score": 33.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "72 tokens; 4 binders; cites 1; 1 more unfinished underneath",
+   "features": {
+    "tokens": 72,
+    "binders": 4,
+    "uses": 1,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
    "score": 34.3,
    "tier": "T2",
@@ -2725,24 +2725,6 @@
    "paper": "subgoal of L2.E, truncation"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
-   "score": 35.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "72 tokens; 4 binders; cites 1; 2 more unfinished underneath",
-   "features": {
-    "tokens": 72,
-    "binders": 4,
-    "uses": 1,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant"
-  },
-  {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
    "score": 35.2,
    "tier": "T3",
@@ -2783,12 +2765,12 @@
    "score": 37.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 18 more unfinished underneath",
+   "reason": "41 tokens; 1 binders; cites 1; 17 more unfinished underneath",
    "features": {
     "tokens": 41,
     "binders": 1,
     "uses": 1,
-    "deep": 18,
+    "deep": 17,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2963,12 +2945,12 @@
    "score": 40.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 2; 16 more unfinished underneath",
+   "reason": "38 tokens; 1 binders; cites 2; 15 more unfinished underneath",
    "features": {
     "tokens": 38,
     "binders": 1,
     "uses": 2,
-    "deep": 16,
+    "deep": 15,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3017,12 +2999,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 27 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 26 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 27,
+    "deep": 26,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3359,6 +3341,24 @@
    "paper": "subgoal of P53.C, `G(B"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
+   "score": 53.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 2 binders; cites 8; 9 more unfinished underneath",
+   "features": {
+    "tokens": 43,
+    "binders": 2,
+    "uses": 8,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
    "score": 54.7,
    "tier": "T3",
@@ -3411,24 +3411,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, martingale property"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "score": 55.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "43 tokens; 2 binders; cites 8; 10 more unfinished underneath",
-   "features": {
-    "tokens": 43,
-    "binders": 2,
-    "uses": 8,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
@@ -3617,12 +3599,12 @@
    "score": 56.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 18 more unfinished underneath",
+   "reason": "77 tokens; 2 binders; cites 4; 17 more unfinished underneath",
    "features": {
     "tokens": 77,
     "binders": 2,
     "uses": 4,
-    "deep": 18,
+    "deep": 17,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3901,12 +3883,12 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "66 tokens; 4 binders; cites 9; 11 more unfinished underneath",
+   "reason": "66 tokens; 4 binders; cites 9; 10 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 4,
     "uses": 9,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4153,12 +4135,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 40 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 39 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 40,
+    "deep": 39,
     "heavy": [],
     "cite": false,
     "assembly": false,
