@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:40:10Z",
+ "updated": "2026-11-28T21:41:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 700
+  "done": 701
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 624
+  "done": 625
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 63
+    "theorem": 64
    },
    "paperGoal": false,
    "verified": false,
@@ -8032,6 +8032,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+    "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
@@ -8083,6 +8084,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
@@ -8988,6 +8990,40 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "label": "fderiv_mollify_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.6: convolution commutes with weak derivatives: `∂_i (f ⋆ ψ",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.6: convolution commutes with weak derivatives: `∂_i (f ⋆ ψ) = (∂_i f) ⋆ ψ` pointwise).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.fderiv_mollify_single — subgoal of Theorem 2.6, T5.1e.6: convolution commutes with weak derivatives: `∂_i (f ⋆ ψ (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
@@ -44041,6 +44077,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "kind": "hard"
   },
@@ -47125,6 +47166,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47537,6 +47583,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
    "kind": "uses"
   },
   {
@@ -68331,6 +68382,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "kind": "hard"
   },
@@ -71386,6 +71442,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "kind": "hard"
   },
@@ -72221,6 +72282,11 @@
   },
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "uses"
   },
@@ -72992,6 +73058,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
    "kind": "hard"
   },
   {
@@ -76122,6 +76193,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
   },
@@ -76284,6 +76359,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",

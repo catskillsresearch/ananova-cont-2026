@@ -454,6 +454,40 @@ theorem isWeakDerivative_single_of_contDiff {d : ℕ} {u : Rd d → ℝ} (hu : C
   · exact (hu.continuous.mul hφd).integrable_of_hasCompactSupport hφdc.mul_left
   · exact (hu.continuous.mul hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.6: convolution commutes with weak derivatives: `∂_i (f ⋆ ψ) =
+(∂_i f) ⋆ ψ` pointwise). -/
+theorem fderiv_mollify_single {d : ℕ} {i : Fin d} {f g : Rd d → ℝ}
+    (h : IsWeakDerivative (Pi.single i 1) f g) {ψ : Rd d → ℝ}
+    (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) (x : Rd d) :
+    fderiv ℝ (fun x => ∫ y, f y * ψ (x - y)) x (Rd.basisVec i) = ∫ y, g y * ψ (x - y) := by
+  have hfl : LocallyIntegrable f := h.1
+  have hψ1 : ContDiff ℝ 1 ψ := hψ.of_le (by exact_mod_cast le_top)
+  have hD := hψc.hasFDerivAt_convolution_right (L := ContinuousLinearMap.lsmul ℝ ℝ) hfl hψ1 x
+  rw [← mollify_eq_convolution] at hD
+  rw [hD.fderiv, convolution_precompR_apply (𝕜 := ℝ) (L := ContinuousLinearMap.lsmul ℝ ℝ) hfl
+    (hψc.fderiv (𝕜 := ℝ)) (hψ1.continuous_fderiv one_ne_zero)]
+  simp only [convolution_def, ContinuousLinearMap.lsmul_apply, smul_eq_mul]
+  set φ : Rd d → ℝ := fun y => ψ (x - y) with hφdef
+  have hφs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ := hψ.comp (contDiff_const.sub contDiff_id)
+  have hφc : HasCompactSupport φ := hψc.comp_homeomorph (Homeomorph.subLeft x)
+  have hφd : ∀ y, fderiv ℝ φ y (Rd.basisVec i) = -fderiv ℝ ψ (x - y) (Rd.basisVec i) := by
+    intro y
+    have h1 : HasFDerivAt (fun y : Rd d => x - y) (-ContinuousLinearMap.id ℝ (Rd d)) y :=
+      (hasFDerivAt_id y).const_sub x
+    have h2 : HasFDerivAt φ ((fderiv ℝ ψ (x - y)).comp (-ContinuousLinearMap.id ℝ (Rd d))) y :=
+      ((hψ1.differentiable one_ne_zero) (x - y)).hasFDerivAt.comp y h1
+    rw [h2.fderiv]
+    simp
+  have hw := h.2.2 φ hφs hφc
+  simp only [theorem_2_1_first.testDeriv_single, hφd, IsWeakDerivative.order] at hw
+  have hord : ∑ k, (Pi.single i 1 : Fin d → ℕ) k = 1 := by simp
+  rw [hord, pow_one] at hw
+  have : ∫ y, f y * -fderiv ℝ ψ (x - y) (Rd.basisVec i) =
+      -∫ y, f y * fderiv ℝ ψ (x - y) (Rd.basisVec i) := by
+    rw [← integral_neg]; simp [mul_neg]
+  rw [this] at hw
+  linarith
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

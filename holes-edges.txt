@@ -1043,6 +1043,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupp
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
@@ -1660,6 +1661,7 @@ Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW -hard-> Bessel.The
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
+Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.fourier_potential -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
@@ -1743,6 +1745,7 @@ Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::t
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
+Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -hard-> Bessel.Theorem26Steps
@@ -5901,6 +5904,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_te
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
@@ -6512,6 +6516,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compact
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
@@ -6679,6 +6684,7 @@ Sobolev.Theorem21First::theorem_2_1_first.tendsto_convolution -uses-> Sobolev.Th
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_convolution_of_hasCompactSupport -hard-> Sobolev.Theorem21First
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -hard-> Sobolev.Theorem21First
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -uses-> Sobolev.Theorem21Second
+Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Main.Remark54Sufficient
@@ -6834,6 +6840,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_co
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
