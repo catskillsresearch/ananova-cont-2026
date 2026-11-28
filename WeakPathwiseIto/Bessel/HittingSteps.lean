@@ -169,9 +169,8 @@ theorem nonnegPotential_eq_ofReal_of_lt_top {h : Rd d → ℝ} (hm : Measurable 
 theorem nonnegPotential_eq_ofReal_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
     (h2 : MemLp h 2 volume) :
     ∀ᵐ x, BesselSpace.nonnegPotential d 1 h x = ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
-  have := @nonnegPotential_lt_top_ae
-  have := @nonnegPotential_eq_ofReal_of_lt_top
-  sorry
+  filter_upwards [nonnegPotential_lt_top_ae hm h0 h2] with x hx
+  exact nonnegPotential_eq_ofReal_of_lt_top hm h0 hx
 
 /-- **Subgoal** (Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`): `g_1 ⋆ h` has an
 `L²` weak gradient for `h ∈ L²`. -/
