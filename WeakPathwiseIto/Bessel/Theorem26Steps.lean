@@ -516,6 +516,82 @@ theorem mollify_eq_swap {d : ℕ} (h ψ : Rd d → ℝ) (x : Rd d) :
   rw [← integral_sub_left_eq_self (fun y => h y * ψ (x - y)) (μ := volume) x]
   simp [mul_comm]
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.9: mollifiers converge in `L^p` on continuous compactly
+supported functions (uniform continuity on a fixed compact set)). -/
+theorem tendsto_eLpNorm_mollify_of_continuous {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → ℝ}
+    (hh : Continuous h) (hhc : HasCompactSupport h) {ψ : ℕ → Rd d → ℝ}
+    (hψ0 : ∀ n x, 0 ≤ ψ n x) (hψ1 : ∀ n, ∫ x, ψ n x = 1)
+    (hψs : ∀ n, Function.support (ψ n) ⊆ Metric.ball 0 (1 / ((n : ℝ) + 1))) :
+    Tendsto (fun n => eLpNorm ((fun x => ∫ y, h y * ψ n (x - y)) - h) (ENNReal.ofReal p) volume)
+      atTop (𝓝 0) := by
+  set K' := Metric.cthickening 1 (tsupport h) with hK'
+  have hK'c : IsCompact K' := hhc.isCompact.cthickening
+  have hK'm : MeasurableSet K' := Metric.isClosed_cthickening.measurableSet
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp; linarith
+  have hpt : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
+  set V := volume K' ^ (1 / (ENNReal.ofReal p).toReal) with hV
+  have hVt : V ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg (by positivity) hK'c.measure_lt_top.ne
+  -- pointwise bound for small mesh
+  have hpt_bd : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ x,
+      ‖((fun x => ∫ y, h y * ψ n (x - y)) - h) x‖ ≤ K'.indicator (fun _ => ε) x := by
+    intro ε hε
+    obtain ⟨δ, hδ, hδh⟩ := Metric.uniformContinuous_iff.1
+      (hhc.uniformContinuous_of_continuous hh) ε hε
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hδ
+    refine ⟨N, fun n hn x => ?_⟩
+    have hR : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hn 1)
+    have hRpos : 0 < 1 / ((n : ℝ) + 1) := by positivity
+    have hR1 : 1 / ((n : ℝ) + 1) ≤ 1 := by
+      rw [div_le_one (by positivity)]; linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
+    by_cases hx : x ∈ K'
+    · rw [indicator_of_mem hx]
+      have hd := dist_convolution_le (μ := volume) (x₀ := x) (z₀ := h x) hε.le (hψs n)
+        (hψ0 n) (hψ1 n) hh.aestronglyMeasurable fun y hy => by
+          exact (hδh (lt_of_lt_of_le (Metric.mem_ball.1 hy) (hR.trans hN.le))).le
+      rw [← mollify_eq_swap] at hd
+      simpa [Real.dist_eq] using hd
+    · rw [indicator_of_notMem hx]
+      have hx0 : h x = 0 := image_eq_zero_of_notMem_tsupport fun hx' =>
+        hx (Metric.self_subset_cthickening _ hx')
+      have hI : ∫ y, h y * ψ n (x - y) = 0 := by
+        refine integral_eq_zero_of_ae (Eventually.of_forall fun y => ?_)
+        by_cases hy : ψ n (x - y) = 0
+        · simp [hy]
+        · have hxy : dist x y < 1 := by
+            have := hψs n hy
+            rw [Metric.mem_ball, dist_zero_right, ← dist_eq_norm] at this
+            exact this.trans_le hR1
+          have : y ∉ tsupport h := fun hy' => hx
+            (Metric.mem_cthickening_of_dist_le x y 1 _ hy' hxy.le)
+          simp [image_eq_zero_of_notMem_tsupport this]
+      simp [hI, hx0]
+  -- the bound `ε V` tends to `0`
+  have hB : Tendsto (fun ε : ℝ => ENNReal.ofReal ε * V) (𝓝[>] 0) (𝓝 0) := by
+    have : Tendsto (fun ε : ℝ => ENNReal.ofReal ε) (𝓝[>] 0) (𝓝 0) := by
+      simpa using (ENNReal.tendsto_ofReal (tendsto_nhdsWithin_of_tendsto_nhds
+        (tendsto_id (x := 𝓝 (0 : ℝ)))))
+    simpa using ENNReal.Tendsto.mul_const this (Or.inr hVt)
+  have hmeas : ∀ n, AEStronglyMeasurable ((fun x => ∫ y, h y * ψ n (x - y)) - h) volume := by
+    intro n
+    refine (Continuous.sub ?_ hh).aestronglyMeasurable
+    rw [mollify_eq_convolution]
+    exact hhc.continuous_convolution_left _ hh
+      (integrable_of_integral_eq_one (hψ1 n)).locallyIntegrable
+  rw [ENNReal.tendsto_atTop_zero]
+  intro η hη
+  obtain ⟨ε, hεη, hε⟩ := ((hB.eventually (gt_mem_nhds hη)).and self_mem_nhdsWithin).exists
+  obtain ⟨N, hN⟩ := hpt_bd ε hε
+  refine ⟨N, fun n hn => ?_⟩
+  calc eLpNorm ((fun x => ∫ y, h y * ψ n (x - y)) - h) (ENNReal.ofReal p) volume
+      ≤ eLpNorm (K'.indicator fun _ => ε) (ENNReal.ofReal p) volume :=
+        eLpNorm_mono (hmeas n) fun x =>
+          (hN n hn x).trans (le_abs_self _) |>.trans_eq (Real.norm_eq_abs _).symm
+    _ = ENNReal.ofReal ε * V := by
+        rw [eLpNorm_indicator_const hK'm.nullMeasurableSet hp0 hpt, hV,
+          Real.enorm_of_nonneg hε.le]
+    _ ≤ η := hεη.le
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
