@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:31:56Z",
+ "updated": "2026-11-28T17:34:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 266,
+ "sorryCount": 265,
  "counts": {
-  "open": 127,
+  "open": 126,
   "blocked": 163,
-  "done": 545
+  "done": 546
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 127,
+  "open": 126,
   "blocked": 142,
-  "done": 469
+  "done": 470
  },
  "untagged": [],
  "legend": {
@@ -2872,9 +2872,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
-    "exists_isGδ_isNull",
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
     "isNull_one_two_of_hausdorff",
@@ -2914,19 +2913,19 @@
     "Bessel.BesselCapacity::besselCapacity.supFn_props",
     "Bessel.BesselKernel::besselKernel.integrable_uncurry",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "8 sorry: exists_isGδ_isNull, hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, one_two_of_two_one_low, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "7 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, one_two_of_two_one_low, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -2955,7 +2954,8 @@
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.iUnion_le",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.IsNull.iUnion — subgoal of Definition 2.7, countable unions (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -2992,7 +2992,8 @@
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
@@ -3051,7 +3052,8 @@
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
@@ -3104,7 +3106,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.besselKernel_slice_le — subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3135,7 +3138,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.eLpNorm_rpow_eq — subgoal of Definition 2.7, countable subadditivity, step 2 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3166,7 +3170,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.exists_feasible_lt — subgoal of Definition 2.7, countable subadditivity, step 5 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3181,10 +3186,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.exists_isGδ_isNull"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3193,34 +3196,20 @@
    "doc": "**Subgoal** (Definition 2.7, outer regularity of null sets): a `(1,2)`-null set lies in a `(1,2)`-null `G_δ` set (`{g_1 ⋆ h > 1 - ε}` is open for feasible `h`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_isGδ_isNull — subgoal of Definition 2.7, outer regularity of null sets (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 7.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "41 tokens; 1 binders; cites 1; looks like bookkeeping",
-    "features": {
-     "tokens": 41,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: besselCapacity.exists_isGδ_isNull — subgoal of Definition 2.7, outer regularity of null sets (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
@@ -3251,7 +3240,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "sorry: besselCapacity.hausdorff_null_of_two_one — subgoal of [AM71], `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3304,7 +3294,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "sorry: besselCapacity.hausdorff_null_of_two_p — subgoal of [AM71], `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3354,7 +3345,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.iSup_rpow_le_tsum — subgoal of Definition 2.7, countable subadditivity, step 4 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3392,7 +3384,8 @@
     "Bessel.BesselCapacity::besselCapacity.supFn",
     "Bessel.BesselCapacity::besselCapacity.supFn_props",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.iUnion_le — subgoal of Definition 2.7, countable subadditivity [Fuk93] (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3426,7 +3419,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "sorry: besselCapacity.isNull_one_two_of_hausdorff — subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3477,7 +3471,8 @@
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.lowerSemicontinuous_besselKernel — subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3509,7 +3504,8 @@
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.lowerSemicontinuous_nonnegPotential — subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3540,7 +3536,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.nonnegPotential_mono_ae — subgoal of Definition 2.7, countable subadditivity, step 1 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3571,7 +3568,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.one_le_of_toReal_eq_zero — subgoal of Definition 2.7, countable subadditivity, step 3 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3605,7 +3603,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "sorry: besselCapacity.one_two_of_two_one_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3657,7 +3656,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "sorry: besselCapacity.one_two_of_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3706,7 +3706,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.supFn — subgoal of Definition 2.7, countable subadditivity, step 6 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -3739,7 +3740,8 @@
     "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum",
     "Bessel.BesselCapacity::besselCapacity.supFn",
     "Bessel.BesselSpace",
-    "Bessel.NonnegPotential"
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.supFn_props — subgoal of Definition 2.7, countable subadditivity, step 6 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
@@ -39621,6 +39623,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
    "kind": "uses"
   },
@@ -41256,6 +41263,111 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.supFn",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.supFn_props",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.Theorem29Steps",
    "kind": "hard"
   },
@@ -41322,6 +41434,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
    "kind": "uses"
   },
   {
@@ -65744,6 +65861,10 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le"
   },
   {
@@ -66156,123 +66277,55 @@
   },
   {
    "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.supFn"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
    "to": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible"
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log"
+   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos"
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one"
+   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae"
+   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul"
+   "to": "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le"
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
+   "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential"
+   "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx"
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep"
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
+   "to": "Bessel.BesselCapacity::besselCapacity.supFn"
   },
   {
    "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
@@ -73561,7 +73614,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 18,
+   "T1": 17,
    "T2": 54,
    "T3": 33,
    "T4": 20,

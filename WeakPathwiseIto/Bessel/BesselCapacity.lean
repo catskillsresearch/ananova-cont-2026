@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.NonnegPotential
+public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
 
 @[expose] public section
 
@@ -270,7 +271,45 @@ theorem lowerSemicontinuous_nonnegPotential {α : ℝ} (hα : 0 < α) {h : Rd d 
 theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
     ∃ S' : Set (Rd d), S ⊆ S' ∧ IsGδ S' ∧ IsNull d 1 2 S' := by
   have := @lowerSemicontinuous_nonnegPotential
-  sorry
+  have hfeas : ∀ n : ℕ, ∃ hn : Rd d → ℝ, Measurable hn ∧ 0 ≤ hn ∧
+      (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 hn x) ∧
+      eLpNorm hn 2 volume ^ (2 : ℝ≥0∞).toReal < (n : ℝ≥0∞)⁻¹ := fun n =>
+    exists_feasible_lt (by rw [h]; exact ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n))
+  choose hn hnm hn0 hnS hnlt using hfeas
+  set U : ℕ → Set (Rd d) := fun n => {x | 2⁻¹ < BesselSpace.nonnegPotential d 1 (hn n) x}
+  have hUo : ∀ n, IsOpen (U n) := fun n =>
+    (lowerSemicontinuous_nonnegPotential one_pos (hnm n) (hn0 n)).isOpen_preimage _
+  refine ⟨⋂ n, U n, fun x hx => mem_iInter.2 fun n =>
+    lt_of_lt_of_le (ENNReal.inv_lt_one.2 (by norm_num)) (hnS n x hx), IsGδ.iInter_of_isOpen hUo, ?_⟩
+  have hbound : ∀ n : ℕ, besselCapacity d 1 2 (⋂ n, U n) ≤ 4 * (n : ℝ≥0∞)⁻¹ := by
+    intro n
+    have hfe : ∀ x ∈ ⋂ n, U n, 1 ≤ BesselSpace.nonnegPotential d 1 (fun y => 2 * hn n y) x := by
+      intro x hx
+      have hx' : 2⁻¹ < BesselSpace.nonnegPotential d 1 (hn n) x := mem_iInter.1 hx n
+      rw [BesselSpace.nonnegPotential_const_mul one_ne_zero (by norm_num : (0 : ℝ) ≤ 2)]
+      have h2 : ENNReal.ofReal 2 = 2 := by norm_num
+      rw [h2]
+      calc (1 : ℝ≥0∞) = 2 * 2⁻¹ := (ENNReal.mul_inv_cancel (by norm_num) (by norm_num)).symm
+        _ ≤ 2 * BesselSpace.nonnegPotential d 1 (hn n) x := by gcongr
+    have hle : besselCapacity d 1 2 (⋂ n, U n) ≤
+        eLpNorm (fun y => 2 * hn n y) 2 volume ^ (2 : ℝ≥0∞).toReal :=
+      iInf_le_of_le _ (iInf_le_of_le ((hnm n).const_mul 2) (iInf_le_of_le
+        (fun y => mul_nonneg (by norm_num) (hn0 n y)) (iInf_le _ hfe)))
+    refine hle.trans ?_
+    have hsm : eLpNorm (fun y => 2 * hn n y) 2 volume = 2 * eLpNorm (hn n) 2 volume := by
+      rw [show (fun y => 2 * hn n y) = (2 : ℝ) • hn n from rfl, eLpNorm_const_smul]
+      congr 1
+      simp [Real.enorm_eq_ofReal_abs]
+    rw [hsm, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
+    have h4 : (2 : ℝ≥0∞) ^ (2 : ℝ≥0∞).toReal = 4 := by
+      simp only [ENNReal.toReal_ofNat]; rw [ENNReal.rpow_two]; norm_num
+    rw [h4]
+    gcongr
+    exact (hnlt n).le
+  have hlim : Tendsto (fun n : ℕ => 4 * (n : ℝ≥0∞)⁻¹) atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.const_mul ENNReal.tendsto_inv_nat_nhds_zero (Or.inr (by norm_num : (4 : ℝ≥0∞) ≠ ⊤))
+    simpa using this
+  exact le_antisymm (ge_of_tendsto' hlim hbound) bot_le
 
 /-- **Subgoal** ([AM71], `(2,1)`-null sets are `𝓗^{d-2}`-null for `d ≥ 3`: for `p = 1` the
 capacity `B_{2,1}` is comparable to the Hausdorff content `𝓗^{d-2}_∞`). -/
