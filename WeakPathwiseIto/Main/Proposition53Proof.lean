@@ -88,7 +88,11 @@ theorem lintegral_HR_lt_top (g : ℕ → Rd d → Rd d) (G : Rd d → Rd d) (hg 
     (hG : Measurable G) (R : ℕ)
     (h : ∑' m, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g m y - G y‖ₑ ^ 2 < ∞) :
     ∫⁻ y in Metric.ball (0 : Rd d) R, ∑' m, ‖g m y - G y‖ₑ ^ 2 < ∞ := by
-  sorry
+  have hm : ∀ m, AEMeasurable (fun y => ‖g m y - G y‖ₑ ^ 2)
+      ((volume : Measure (Rd d)).restrict (Metric.ball 0 R)) := fun m =>
+    (((hg m).sub hG).enorm.pow_const 2).aemeasurable
+  rw [lintegral_tsum hm]
+  exact h
 
 /-- **Subgoal** (P53.C, `G_R ∈ L¹`): since `∇F ∈ L²_loc` (`F ∈ W^{1,2}_loc`),
 `G_R := 1_{B_R} |∇F|²` has finite integral. -/
