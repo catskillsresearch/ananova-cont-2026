@@ -180,7 +180,10 @@ theorem order_eq_apply_zero (α : Fin 1 → ℕ) : IsWeakDerivative.order α = �
 theorem multiIndex_cases (α : Fin 1 → ℕ) (h : IsWeakDerivative.order α ≤ 1) :
     α = 0 ∨ α = Pi.single 0 1 := by
   have := @order_eq_apply_zero
-  sorry
+  rw [order_eq_apply_zero] at h
+  rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h0 | h1
+  · left; funext i; rw [Fin.eq_zero i]; simpa using h0
+  · right; funext i; rw [Fin.eq_zero i]; simpa using h1
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f`). -/
 theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
