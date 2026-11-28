@@ -171,7 +171,9 @@ theorem integrable_toReal_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Me
 `|f.toReal|`): `∫ f w = ∫ |f.toReal| w`. -/
 theorem lintegral_mul_eq_toReal {f : Rd d → ℝ≥0∞} (hf : ∀ᵐ x, f x < ∞) (w : Rd d → ℝ≥0∞) :
     ∫⁻ x, f x * w x = ∫⁻ x, ‖(f x).toReal‖ₑ * w x := by
-  sorry
+  refine lintegral_congr_ae (hf.mono fun x hx => ?_)
+  show f x * w x = ‖(f x).toReal‖ₑ * w x
+  rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hx.ne]
 
 /-- **Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`)
 of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with
