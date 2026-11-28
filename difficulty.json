@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:51:19Z",
+ "updated": "2026-11-28T18:51:42Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 16,
+   "T2": 15,
    "T3": 37,
    "T4": 21,
    "T5": 2
@@ -53,24 +53,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10`"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
-   "score": 28.5,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "84 tokens; 3 binders; cites 0",
-   "features": {
-    "tokens": 84,
-    "binders": 3,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
@@ -1795,12 +1777,12 @@
    "score": 34.3,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "8 tokens; 0 binders; cites 2; 14 more unfinished underneath",
+   "reason": "8 tokens; 0 binders; cites 2; 13 more unfinished underneath",
    "features": {
     "tokens": 8,
     "binders": 0,
     "uses": 2,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2079,6 +2061,24 @@
    "paper": "subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB`"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
+   "score": 45.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "11 tokens; 0 binders; cites 5; 9 more unfinished underneath",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 5,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
    "score": 45.3,
    "tier": "T3",
@@ -2131,24 +2131,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
-   "score": 46.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "11 tokens; 0 binders; cites 5; 10 more unfinished underneath",
-   "features": {
-    "tokens": 11,
-    "binders": 0,
-    "uses": 5,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",

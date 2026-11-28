@@ -91,7 +91,75 @@ theorem not_integrableOn_ball_rpow {d : ℕ} (hd : 0 < d) {a : ℝ} (ha : (d : �
 theorem lintegral_kernel_tail {d : ℕ} (hd : 0 < d) {σ : ℝ} (hσ : 0 < σ) :
     ∃ C : ℝ≥0, ∀ ρ : ℝ, 0 < ρ →
       ∫⁻ h in {h : Rd d | ρ ≤ ‖h‖}, ‖h‖ₑ ^ (-((d : ℝ) + σ)) ≤ C * ENNReal.ofReal ρ ^ (-σ) := by
-  sorry
+  set r : ℝ := (d : ℝ) + σ with hr
+  have hr0 : 0 < r := by positivity
+  set k : Rd d → ℝ≥0∞ := {y : Rd d | 1 ≤ ‖y‖}.indicator fun y => ‖y‖ₑ ^ (-r) with hkdef
+  have hS : ∀ ρ : ℝ, MeasurableSet {h : Rd d | ρ ≤ ‖h‖} := fun ρ =>
+    measurableSet_le measurable_const measurable_norm
+  -- finiteness of `J = ∫_{|y| ≥ 1} |y|^{-r}`
+  have hJ : ∫⁻ y, k y < ∞ := by
+    have hfin := finite_integral_one_add_norm (E := Rd d) (μ := volume) (r := r)
+      (by rw [finrank_euclideanSpace_fin]; linarith)
+    refine lt_of_le_of_lt (lintegral_mono (g := fun y => ENNReal.ofReal (2 ^ r) *
+      ENNReal.ofReal ((1 + ‖y‖) ^ (-r))) fun y => ?_) ?_
+    swap
+    · rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfin
+    by_cases hy : 1 ≤ ‖y‖
+    · have hy0 : 0 < ‖y‖ := by linarith
+      simp only [hkdef, indicator_of_mem (show y ∈ {y : Rd d | 1 ≤ ‖y‖} from hy)]
+      rw [← ofReal_norm, ENNReal.ofReal_rpow_of_pos hy0, ← ENNReal.ofReal_mul (by positivity)]
+      refine ENNReal.ofReal_le_ofReal ?_
+      have h1 : (1 + ‖y‖) ≤ 2 * ‖y‖ := by linarith
+      have h2 : (2 * ‖y‖) ^ (-r) ≤ (1 + ‖y‖) ^ (-r) :=
+        Real.rpow_le_rpow_of_nonpos (by positivity) h1 (by linarith)
+      rw [Real.mul_rpow (by norm_num) hy0.le] at h2
+      have h3 : (2 : ℝ) ^ r * 2 ^ (-r) = 1 := by
+        rw [← Real.rpow_add (by norm_num)]; simp
+      have h4 : 0 ≤ ‖y‖ ^ (-r) := by positivity
+      nlinarith [Real.rpow_pos_of_pos (show (0:ℝ) < 2 by norm_num) r]
+    · simp only [hkdef, indicator_of_notMem (show y ∉ {y : Rd d | 1 ≤ ‖y‖} from hy)]
+      exact zero_le
+  refine ⟨(∫⁻ y, k y).toNNReal, fun ρ hρ => ?_⟩
+  rw [ENNReal.coe_toNNReal hJ.ne]
+  set g : Rd d → ℝ≥0∞ := {h : Rd d | ρ ≤ ‖h‖}.indicator fun h => ‖h‖ₑ ^ (-r) with hgdef
+  have hgm : Measurable g := (measurable_enorm.pow_const _).indicator (hS ρ)
+  set G : Rd d → ℝ≥0∞ := fun y => g (ρ • y) with hGdef
+  have hGm : Measurable G := hgm.comp (measurable_const_smul ρ)
+  have hρ0 : ρ⁻¹ ≠ 0 := inv_ne_zero hρ.ne'
+  have hρE0 : ENNReal.ofReal ρ ≠ 0 := by simpa using hρ
+  rw [← lintegral_indicator (hS ρ)]
+  calc ∫⁻ h, g h = ∫⁻ h, G (ρ⁻¹ • h) := by
+        refine lintegral_congr fun h => ?_
+        simp only [hGdef, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
+    _ = ∫⁻ y, G y ∂(Measure.map (ρ⁻¹ • ·) volume) :=
+        (lintegral_map hGm (measurable_const_smul _)).symm
+    _ = ENNReal.ofReal (|((ρ⁻¹) ^ d)⁻¹|) * ∫⁻ y, G y := by
+        rw [Measure.map_addHaar_smul volume hρ0, finrank_euclideanSpace_fin,
+          lintegral_smul_measure, smul_eq_mul]
+    _ ≤ ENNReal.ofReal (|((ρ⁻¹) ^ d)⁻¹|) * ∫⁻ y, ENNReal.ofReal ρ ^ (-r) * k y := by
+        gcongr with y
+        by_cases hy : 1 ≤ ‖y‖
+        · have hy0 : ‖y‖ₑ ≠ 0 := by
+            rw [ne_eq, enorm_eq_zero, ← norm_eq_zero]; linarith
+          have hmem : ρ • y ∈ {h : Rd d | ρ ≤ ‖h‖} := by
+            show ρ ≤ ‖ρ • y‖
+            rw [norm_smul, Real.norm_of_nonneg hρ.le]; nlinarith
+          simp only [hGdef, hgdef, hkdef, indicator_of_mem hmem,
+            indicator_of_mem (show y ∈ {y : Rd d | 1 ≤ ‖y‖} from hy)]
+          rw [enorm_smul, Real.enorm_eq_ofReal hρ.le, ENNReal.mul_rpow_of_ne_zero hρE0 hy0]
+        · have hmem : ρ • y ∉ {h : Rd d | ρ ≤ ‖h‖} := by
+            show ¬ ρ ≤ ‖ρ • y‖
+            rw [norm_smul, Real.norm_of_nonneg hρ.le]; push Not at hy ⊢; nlinarith
+          simp only [hGdef, hgdef, indicator_of_notMem hmem]
+          exact zero_le
+    _ = ENNReal.ofReal ρ ^ (-σ) * ∫⁻ y, k y := by
+        rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_ne_zero hρE0 ENNReal.ofReal_ne_top), ← mul_assoc]
+        · congr 1
+          rw [abs_of_pos (by positivity), inv_pow, inv_inv, ENNReal.ofReal_pow hρ.le,
+            ← ENNReal.rpow_natCast, ← ENNReal.rpow_add _ _ hρE0 ENNReal.ofReal_ne_top]
+          congr 1; rw [hr]; ring
+    _ = (∫⁻ y, k y) * ENNReal.ofReal ρ ^ (-σ) := mul_comm _ _
 
 /-- **Subgoal** (Remark 5.4 not implied, N1.5: kernel near the diagonal
 `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0`). -/
