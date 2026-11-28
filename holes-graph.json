@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:41:28Z",
+ "updated": "2026-11-28T17:45:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 253,
+ "sorryCount": 252,
  "counts": {
   "open": 114,
-  "blocked": 164,
-  "done": 558
+  "blocked": 163,
+  "done": 559
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 114,
-  "blocked": 143,
-  "done": 482
+  "blocked": 142,
+  "done": 483
  },
  "untagged": [],
  "legend": {
@@ -1137,9 +1137,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
-    "potentialProfile_le_of_le",
     "potentialProfile_le_besselKernel",
     "lintegral_le_norm_add_potential",
     "proof"
@@ -1172,11 +1171,10 @@
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
-    "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "4 sorry: potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, proof"
+   "detail": "3 sorry: potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, proof"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1353,15 +1351,15 @@
    ],
    "detail": "sorry: lemma_B_1.lintegral_le_norm_add_potential — subgoal of Lemma B.1, the integral bound (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 21.7,
+    "score": 20.2,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "82 tokens; 5 binders; cites 1; 1 more unfinished underneath; looks like bookkeeping",
+    "reason": "82 tokens; 5 binders; cites 1; looks like bookkeeping",
     "features": {
      "tokens": 82,
      "binders": 5,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -1495,7 +1493,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
@@ -1507,7 +1505,6 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_1.potentialProfile_le_besselKernel — subgoal of Lemma B.1, `ν(|z| (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -1538,10 +1535,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.potentialProfile_le_of_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1550,37 +1545,18 @@
    "doc": "**Subgoal** (Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_1.potentialProfile_le_of_le — subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 19.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "40 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 40,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_1.potentialProfile_le_of_le — subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
@@ -1632,12 +1608,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 8 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 7 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "AM71"
      ],
@@ -2220,12 +2196,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 16 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 15 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -73874,16 +73850,16 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 4,
+   "T1": 3,
    "T2": 55,
-   "T3": 33,
+   "T3": 34,
    "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 3,
    "T2": 24,
-   "T3": 36,
+   "T3": 35,
    "T4": 50,
    "T5": 30
   }

@@ -144,7 +144,20 @@ theorem besselKernel_two_ge_log : ∃ c : ℝ, 0 < c ∧
 /-- **Subgoal** (Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1`). -/
 theorem potentialProfile_le_of_le {ε : ℝ} (hd : 1 ≤ d) (hε : 0 < ε) :
     ∃ C : ℝ, ∀ r : ℝ, ε ≤ r → potentialProfile d r ≤ C := by
-  sorry
+  refine ⟨1 + max 0 (Real.log (1 / ε)) + ε ^ (2 - (d : ℝ)), fun r hr => ?_⟩
+  have hr0 : 0 < r := hε.trans_le hr
+  have hm : 0 ≤ max 0 (Real.log (1 / ε)) := le_max_left _ _
+  have hp : 0 ≤ ε ^ (2 - (d : ℝ)) := Real.rpow_nonneg hε.le _
+  unfold potentialProfile
+  split_ifs with h1 h2
+  · linarith
+  · have hlog : Real.log (1 / r) ≤ Real.log (1 / ε) :=
+      Real.log_le_log (by positivity) (one_div_le_one_div_of_le hε hr)
+    have : max 0 (Real.log (1 / r)) ≤ max 0 (Real.log (1 / ε)) := max_le_max le_rfl hlog
+    linarith
+  · have hd3 : (3 : ℝ) ≤ d := by exact_mod_cast (show 3 ≤ d by omega)
+    have := Real.rpow_le_rpow_of_nonpos hε hr (by linarith : 2 - (d : ℝ) ≤ 0)
+    linarith
 
 /-- **Subgoal** (Lemma B.1, `ν(|z|) ≤ C_d (1 + g_2(z))` for `d ≥ 2`): near the origin from the
 asymptotics (4) of `g_2` (`besselKernel.asymptotic_origin` for `d ≥ 3`,
