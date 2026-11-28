@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:10:44Z",
+ "updated": "2026-11-28T22:24:52Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 197,
  "counts": {
   "open": 65,
   "blocked": 159,
-  "done": 731
+  "done": 732
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 65,
   "blocked": 137,
-  "done": 655
+  "done": 656
  },
  "untagged": [],
  "legend": {
@@ -1143,7 +1143,7 @@
     "proof"
    ],
    "declKinds": {
-    "theorem": 11
+    "theorem": 12
    },
    "paperGoal": false,
    "verified": false,
@@ -1151,6 +1151,7 @@
    "status": "blocked",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
+    "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
     "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos",
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
@@ -1206,6 +1207,39 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_1.besselCapacity_le_of_feasible — subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7 (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
+   "label": "besselKernel_sub_comm",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.1, symmetry of the radial kernel",
+   "parentGoal": "Appendix.LemmaB1Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1, symmetry of the radial kernel): `g_α(x - y) = g_α(y - x)`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.PotentialProfile",
+    "Bessel.BesselKernel",
+    "Bessel.IsBrownianPolar",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: lemma_B_1.besselKernel_sub_comm — subgoal of Lemma B.1, symmetry of the radial kernel (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
@@ -40937,6 +40971,11 @@
    "kind": "uses"
   },
   {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
+   "to": "Appendix.LemmaB1Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
    "to": "Appendix.LemmaB1Steps",
    "kind": "subgoal"
@@ -41309,6 +41348,11 @@
   {
    "from": "Appendix.PotentialProfile",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.PotentialProfile",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
    "kind": "hard"
   },
   {
@@ -44093,6 +44137,11 @@
   },
   {
    "from": "Bessel.BesselKernel",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselKernel",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
    "kind": "hard"
   },
@@ -46408,6 +46457,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
    "kind": "hard"
   },
@@ -46909,6 +46963,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
    "kind": "hard"
   },
   {
@@ -75529,6 +75588,10 @@
    "to": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top"
   },
   {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
+   "to": "Appendix.LemmaB1Steps"
+  },
+  {
    "from": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel"
   },
@@ -77035,6 +77098,10 @@
   {
    "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm"
   },
   {
    "from": "Bessel.IsBrownianPolar",

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T22:10:44Z  
-**`sorry` occurrences:** 197 · 65 open · 159 blocked · 731 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 65, 'blocked': 137, 'done': 655} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T22:24:52Z  
+**`sorry` occurrences:** 197 · 65 open · 159 blocked · 732 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 65, 'blocked': 137, 'done': 656} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -60,6 +60,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA1::lemma_A_1.tendsto_ae_of_summable_variance` | subgoal of Lemma A.1 proof, step 4: Chebyshev + Borel–Cantelli | 0 |
 | done | `Appendix.LemmaA1::lemma_A_1.variance_le` | subgoal of Lemma A.1 proof, step 3: variance | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible` | subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7 | 0 |
+| done | `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm` | subgoal of Lemma B.1, symmetry of the radial kernel | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log` | subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4 | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos` | subgoal of Lemma B.1, `T ≤ 0` | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top` | subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 | 0 |

@@ -316,6 +316,7 @@ Appendix.LemmaB1 -hard-> Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maxi
 Appendix.LemmaB1Steps -hard-> Appendix.LemmaB1
 Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible -hard-> Appendix.LemmaB1Steps
 Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible -uses-> Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top
+Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm -hard-> Appendix.LemmaB1Steps
 Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log -hard-> Appendix.LemmaB1Steps
 Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos -hard-> Appendix.LemmaB1Steps
@@ -391,6 +392,7 @@ Appendix.PotentialProfile -hard-> Appendix.HeatKernel::heatKernel.scaling
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
+Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos
 Appendix.PotentialProfile -hard-> Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top
@@ -947,6 +949,7 @@ Bessel.BesselCapacity::besselCapacity.supFn_props -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.supFn_props -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
+Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top
@@ -1410,6 +1413,7 @@ Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous -uses->
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
+Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top
@@ -1511,6 +1515,7 @@ Bessel.NonnegPotential -hard-> Bessel.NonnegPotentialBasic
 Bessel.NonnegPotential -hard-> Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul
 Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps
 Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
+Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm
 Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log
 Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos
 Bessel.NonnegPotentialBasic -hard-> Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top

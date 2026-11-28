@@ -212,6 +212,11 @@ theorem potentialProfile_le_besselKernel (hd : 2 ≤ d) :
         mul_le_mul (le_max_right _ _) h1 zero_le_one
           ((le_max_right _ _).trans (le_max_right _ _))
 
+/-- **Subgoal** (Lemma B.1, symmetry of the radial kernel): `g_α(x - y) = g_α(y - x)`. -/
+theorem besselKernel_sub_comm {α : ℝ} (x y : Rd d) :
+    besselKernel d α (x - y) = besselKernel d α (y - x) := by
+  simp only [besselKernel, norm_sub_rev]
+
 /-- **Subgoal** (Lemma B.1, the integral bound): for `d ≥ 2` and `h ∈ L¹`,
 `∫ |h(x)| ν(|x - x₀|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x₀)` (the point `x = x₀` is null). -/
 theorem lintegral_le_norm_add_potential (hd : 2 ≤ d) : ∃ C : ℝ≥0, ∀ (h : Rd d → ℝ) (x₀ : Rd d),
