@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:05:20Z",
+ "updated": "2026-11-28T22:07:59Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 198,
  "counts": {
   "open": 65,
   "blocked": 160,
-  "done": 727
+  "done": 728
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 65,
   "blocked": 138,
-  "done": 651
+  "done": 652
  },
  "untagged": [],
  "legend": {
@@ -8033,7 +8033,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 77
+    "theorem": 78
    },
    "paperGoal": false,
    "verified": false,
@@ -8042,6 +8042,7 @@
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
@@ -8163,6 +8164,39 @@
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
    "detail": "33 sorry: besselKernel_conv, potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "label": "ae_eq_zero_of_fourier_eq_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹`): an integrable `h` with `ĥ ≡ 0` vanishes a.e. (test against `φ = 𝓕(𝓕⁻ φ)` for smooth compactly supported `φ` and use `∫ 𝓕ψ • h = ∫ ψ • ĥ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ae_eq_zero_of_fourier_eq_zero — subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -44431,6 +44465,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -47488,6 +47527,11 @@
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.Theorem26",
    "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -69121,6 +69165,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -72276,6 +72325,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -73977,6 +74031,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "kind": "hard"
   },
   {
@@ -76384,6 +76443,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
   },
   {
@@ -77249,6 +77312,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.Theorem26"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -84248,6 +84315,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
   },
   {
@@ -84761,6 +84832,10 @@
   {
    "from": "Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint",
    "to": "Sobolev.Theorem23Steps"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

@@ -1030,6 +1030,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.supFn
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.supFn_props
 Bessel.BesselSpace -hard-> Bessel.Theorem26
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -1642,6 +1643,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatS
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.Theorem26Steps -hard-> Bessel.Theorem26
+Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one -hard-> Bessel.Theorem26Steps
@@ -5968,6 +5970,7 @@ Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Main.Theor
 Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -hard-> Sobolev.LocalMaximalFunction
 Sobolev.MemW -hard-> Bessel.Theorem26
 Sobolev.MemW -hard-> Bessel.Theorem26Steps
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -6599,6 +6602,7 @@ Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.lintegral_kernel_l
 Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le
 Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -6940,6 +6944,7 @@ Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le -hard-> Sobolev.The
 Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint -uses-> Sobolev.Theorem23
 Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint -hard-> Sobolev.Theorem23Steps
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff

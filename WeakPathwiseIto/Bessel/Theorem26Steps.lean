@@ -37,7 +37,7 @@ only). -/
 noncomputable section
 
 open MeasureTheory Filter Topology Set
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped ENNReal NNReal RealInnerProductSpace FourierTransform SchwartzMap
 
 namespace WeakPathwiseIto
 
@@ -87,6 +87,23 @@ theorem eLpNorm_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) :
     ← ofReal_integral_eq_lintegral_ofReal (besselKernel.integrable hα)
       (Eventually.of_forall fun x => besselKernel.nonneg hα x), h, ENNReal.ofReal_one]
   exact (besselKernel.integrable hα).aestronglyMeasurable
+
+/-- **Subgoal** (Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹`): an integrable
+`h` with `ĥ ≡ 0` vanishes a.e. (test against `φ = 𝓕(𝓕⁻ φ)` for smooth compactly supported `φ`
+and use `∫ 𝓕ψ • h = ∫ ψ • ĥ`). -/
+theorem ae_eq_zero_of_fourier_eq_zero {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h) (h0 : ∀ ξ, 𝓕 h ξ = 0) :
+    h =ᵐ[volume] 0 := by
+  refine ae_eq_zero_of_integral_contDiff_smul_eq_zero hh.locallyIntegrable fun g hg hgs => ?_
+  let φ : 𝓢(Rd d, ℂ) := (hgs.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp hg)
+  have key : ∀ x, 𝓕 ((𝓕⁻ φ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) x = (g x : ℂ) := fun x => by
+    rw [← SchwartzMap.fourier_coe, FourierTransform.fourier_fourierInv_eq]; rfl
+  have hflip := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ (Rd d))
+    Real.continuous_fourierChar continuous_inner ((𝓕⁻ φ).integrable (μ := volume)) hh
+  calc ∫ x, g x • h x = ∫ x, 𝓕 ((𝓕⁻ φ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) x • h x := by
+        congr with x; rw [key, Complex.real_smul, smul_eq_mul]
+    _ = ∫ x, (𝓕⁻ φ) x • 𝓕 h x := by simp at hflip; simp only [smul_eq_mul]; exact hflip
+    _ = 0 := by simp [h0]
 
 /-- **Subgoal** (Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e.). -/
 theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
