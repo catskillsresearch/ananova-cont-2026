@@ -280,7 +280,16 @@ theorem norm_gradient_counterexample {x : Rd 10} (hx0 : x ≠ 0) (hx : ‖x‖ <
     ‖gradient counterexample x‖ = 4 * ‖x‖ ^ (-5 : ℝ) := by
   have := @counterexample_eq_of_lt_one
   have := @gradient_rpow_norm
-  sorry
+  have hev : counterexample =ᶠ[𝓝 x] fun y : Rd 10 => ‖y‖ ^ (-(4 : ℝ)) := by
+    filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
+    rw [counterexample_eq_of_lt_one hy]
+  have hg : gradient counterexample x = gradient (fun y : Rd 10 => ‖y‖ ^ (-(4 : ℝ))) x := by
+    simp only [gradient, hev.fderiv_eq]
+  rw [hg, gradient_rpow_norm 4 hx0, norm_smul, Real.norm_eq_abs]
+  have hpos : 0 < ‖x‖ := norm_pos_iff.2 hx0
+  rw [abs_of_neg (by have := Real.rpow_pos_of_pos hpos (-4 - 2); linarith)]
+  rw [show (-5 : ℝ) = (-4 - 2) + 1 by norm_num, Real.rpow_add_one hpos.ne']
+  ring
 
 /-! ### N4. Removable singularity: classical derivatives are weak derivatives -/
 
