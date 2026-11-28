@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:30:48Z",
+ "updated": "2026-11-28T22:31:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 193,
  "counts": {
   "open": 62,
   "blocked": 158,
-  "done": 740
+  "done": 741
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 136,
-  "done": 664
+  "done": 665
  },
  "untagged": [],
  "legend": {
@@ -8055,7 +8055,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 83
+    "theorem": 84
    },
    "paperGoal": false,
    "verified": false,
@@ -8099,6 +8099,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -9729,6 +9730,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_besselKernel — subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "label": "integral_besselKernel_dim_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0) = 1`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselKernel::besselKernel.fourier_eq",
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_besselKernel_dim_zero — subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -44318,6 +44353,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselKernel::besselKernel.fourier_eq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselKernel::besselKernel.fourier_fubini",
    "to": "Bessel.BesselKernel",
    "kind": "subgoal"
@@ -44805,6 +44845,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "kind": "hard"
   },
   {
@@ -48196,6 +48241,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -69619,6 +69669,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
    "kind": "hard"
   },
@@ -72804,6 +72859,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
    "kind": "hard"
   },
@@ -74535,6 +74595,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "kind": "hard"
   },
   {
@@ -76869,6 +76934,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul"
   },
   {
@@ -77882,6 +77951,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -84785,6 +84858,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul"
   },
   {
@@ -85322,6 +85399,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

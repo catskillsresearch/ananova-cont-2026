@@ -1589,6 +1589,15 @@ theorem isProbabilityMeasure_volume_dim_zero : IsProbabilityMeasure (volume : Me
   rw [h, MeasureTheory.volume_pi, Measure.pi_univ]
   simp
 
+/-- **Subgoal** (Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0) = 1`). -/
+theorem integral_besselKernel_dim_zero {α : ℝ} (hα : 0 < α) : ∫ x : Rd 0, besselKernel 0 α x = 1 := by
+  have h := besselKernel.fourier_eq (d := 0) hα 0
+  simp only [inner_zero_right, mul_zero, neg_zero, Complex.ofReal_zero, zero_mul,
+    Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+  rw [integral_complex_ofReal] at h
+  exact_mod_cast h
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
