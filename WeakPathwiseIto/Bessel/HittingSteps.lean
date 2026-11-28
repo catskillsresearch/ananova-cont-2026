@@ -756,9 +756,42 @@ compactly supported `φ` (Brownian scaling and dominated convergence). -/
 theorem tendsto_heatSemigroup_of_continuous {f : Rd d → ℝ} (hf : Continuous f) (hfc : HasCompactSupport f) (x : Rd d) :
     Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
       (𝓝 (ENNReal.ofReal (f x))) := by
-  have := @heatSemigroup_eq_lintegral_scaled
-  have := @lintegral_heatKernel_one
-  sorry
+  have hk : Continuous fun v : Rd d => heatKernel d 1 v := by
+    unfold heatKernel
+    exact continuous_const.mul (((continuous_norm.pow 2).neg.div_const _).rexp)
+  obtain ⟨C, hC⟩ := hf.bounded_above_of_compact_support hfc
+  have heq : ∀ᶠ t in 𝓝[>] (0 : ℝ), heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x =
+      ∫⁻ v, ENNReal.ofReal (heatKernel d 1 v) * ENNReal.ofReal (f (x + Real.sqrt t • v)) :=
+    eventually_mem_nhdsWithin.mono fun t ht => heatSemigroup_eq_lintegral_scaled ht _ x
+  have hlimval : ∫⁻ v : Rd d, ENNReal.ofReal (heatKernel d 1 v) * ENNReal.ofReal (f x) =
+      ENNReal.ofReal (f x) := by
+    rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top,
+      lintegral_heatKernel_one, one_mul]
+  rw [tendsto_congr' heq, ← hlimval]
+  have hlim : ∀ v : Rd d, Tendsto (fun t => ENNReal.ofReal (heatKernel d 1 v) *
+      ENNReal.ofReal (f (x + Real.sqrt t • v))) (𝓝[>] 0)
+      (𝓝 (ENNReal.ofReal (heatKernel d 1 v) * ENNReal.ofReal (f x))) := by
+    intro v
+    have hc : Tendsto (fun t : ℝ => x + Real.sqrt t • v) (𝓝[>] 0) (𝓝 x) := by
+      have : Tendsto (fun t : ℝ => x + Real.sqrt t • v) (𝓝 0) (𝓝 (x + Real.sqrt 0 • v)) :=
+        (tendsto_const_nhds.add ((Real.continuous_sqrt.tendsto 0).smul_const v))
+      rw [Real.sqrt_zero, zero_smul, add_zero] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    exact ENNReal.Tendsto.const_mul
+      ((ENNReal.continuous_ofReal.tendsto _).comp ((hf.tendsto x).comp hc))
+      (Or.inr ENNReal.ofReal_ne_top)
+  refine tendsto_lintegral_filter_of_dominated_convergence
+    (fun v => ENNReal.ofReal (heatKernel d 1 v) * ENNReal.ofReal C)
+    (Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ae_of_all _ fun v => ?_)
+    ?_ (ae_of_all _ hlim)
+  · exact ((ENNReal.continuous_ofReal.comp hk).measurable).mul
+      ((ENNReal.continuous_ofReal.comp hf).measurable.comp
+        (measurable_const.add (measurable_const_smul (Real.sqrt t))))
+  · gcongr
+    exact (le_abs_self _).trans (hC _)
+  · rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top,
+      lintegral_heatKernel_one, one_mul]
+    exact ENNReal.ofReal_ne_top
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel): the heat
 semigroup is dominated by the centred maximal function, `P_t g ≤ C · M g`. -/
