@@ -1043,7 +1043,79 @@ theorem heatSemigroup_le_maximal : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t : ℝ
     ∀ g : Rd d → ℝ≥0∞, Measurable g → ∀ x,
       heatSemigroup d t g x ≤ C * ⨆ r : ℝ, ⨆ (_ : 0 < r),
         (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z := by
-  sorry
+  refine ⟨1, ENNReal.one_ne_top, fun t ht g hg x => ?_⟩
+  have hbd := fun ρ => lintegral_ball_le_maximal g x ρ
+  generalize (⨆ r : ℝ, ⨆ (_ : 0 < r),
+    (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z) = M at hbd ⊢
+  obtain ⟨K, hK⟩ : ∃ K : Rd d → ℝ, K = fun w => heatKernel d t w := ⟨_, rfl⟩
+  have hKc : Continuous K := by
+    rw [hK]; unfold heatKernel; fun_prop
+  have hPt : heatSemigroup d t g x = ∫⁻ z, ENNReal.ofReal (K (z - x)) * g z := by
+    simp only [heatSemigroup, hK]
+  have hlc : ∀ a : ℝ, ENNReal.ofReal a = ∫⁻ s, (Ioo 0 a).indicator 1 s := fun a => by
+    rw [lintegral_indicator_one measurableSet_Ioo, Real.volume_Ioo, sub_zero]
+  obtain ⟨I, hI⟩ : ∃ I : Rd d → ℝ → ℝ≥0∞, I = fun z s => (Ioo 0 (K (z - x))).indicator 1 s :=
+    ⟨_, rfl⟩
+  have hIm : Measurable (Function.uncurry I) := by
+    have hset : MeasurableSet {q : Rd d × ℝ | q.2 ∈ Ioo 0 (K (q.1 - x))} :=
+      (measurableSet_lt measurable_const measurable_snd).inter
+        (measurableSet_lt measurable_snd (hKc.measurable.comp (measurable_fst.sub_const x)))
+    have : Function.uncurry I = {q : Rd d × ℝ | q.2 ∈ Ioo 0 (K (q.1 - x))}.indicator 1 := by
+      funext q; rcases q with ⟨z, s⟩
+      simp only [hI, Function.uncurry_apply_pair, indicator, mem_ofPred_eq, Pi.one_apply]
+    rw [this]; exact measurable_const.indicator hset
+  have hper : ∀ s, ∫⁻ z, I z s * g z ≤ ∫⁻ z, I z s * M := by
+    intro s
+    rcases le_or_gt s 0 with hs | hs
+    · have : ∀ z, I z s = 0 := fun z => by
+        simp only [hI]; exact indicator_of_notMem (fun h => by linarith [h.1]) _
+      simp [this]
+    obtain ⟨ρ, hρ⟩ := setOf_lt_heatKernel_eq_ball (d := d) ht hs
+    have hIb : ∀ z, I z s = (Metric.ball x ρ).indicator 1 z := by
+      intro z
+      have hiff : s ∈ Ioo 0 (K (z - x)) ↔ z ∈ Metric.ball x ρ := by
+        have := congrArg (fun S : Set (Rd d) => z - x ∈ S) hρ
+        simp only [mem_ofPred_eq, eq_iff_iff] at this
+        rw [Metric.mem_ball, dist_eq_norm, ← dist_zero_right, ← Metric.mem_ball, ← this]
+        simp [hK, hs]
+      by_cases hz : z ∈ Metric.ball x ρ
+      · simp [hI, indicator_of_mem (hiff.2 hz), indicator_of_mem hz]
+      · simp [hI, indicator_of_notMem (mt hiff.1 hz), indicator_of_notMem hz]
+    simp only [hIb]
+    have e1 : ∀ z, (Metric.ball x ρ).indicator (1 : Rd d → ℝ≥0∞) z * g z =
+        (Metric.ball x ρ).indicator g z := fun z => by
+      by_cases hz : z ∈ Metric.ball x ρ <;> simp [hz]
+    have e2 : ∀ z, (Metric.ball x ρ).indicator (1 : Rd d → ℝ≥0∞) z * M =
+        (Metric.ball x ρ).indicator (fun _ => M) z := fun z => by
+      by_cases hz : z ∈ Metric.ball x ρ <;> simp [hz]
+    simp only [e1, e2]
+    rw [lintegral_indicator Metric.isOpen_ball.measurableSet,
+      lintegral_indicator Metric.isOpen_ball.measurableSet, setLIntegral_const, mul_comm]
+    exact hbd ρ
+  have hone : ∫⁻ z, ENNReal.ofReal (K (z - x)) = 1 := by
+    have := heatSemigroup_eq_lintegral_scaled (d := d) ht (fun _ => 1) x
+    simp only [heatSemigroup, mul_one] at this
+    rw [hK]; simp only
+    rw [this, lintegral_heatKernel_one]
+  rw [hPt]
+  calc ∫⁻ z, ENNReal.ofReal (K (z - x)) * g z = ∫⁻ z, ∫⁻ s, I z s * g z := by
+        refine lintegral_congr fun z => ?_
+        simp only [hI]
+        rw [hlc (K (z - x))]
+        exact (lintegral_mul_const _ (measurable_one.indicator measurableSet_Ioo)).symm
+    _ = ∫⁻ s, ∫⁻ z, I z s * g z :=
+        lintegral_lintegral_swap ((hIm.mul (hg.comp measurable_fst)).aemeasurable)
+    _ ≤ ∫⁻ s, ∫⁻ z, I z s * M := lintegral_mono fun s => hper s
+    _ = ∫⁻ z, ∫⁻ s, I z s * M :=
+        (lintegral_lintegral_swap ((hIm.mul measurable_const).aemeasurable)).symm
+    _ = ∫⁻ z, ENNReal.ofReal (K (z - x)) * M := by
+        refine lintegral_congr fun z => ?_
+        simp only [hI]
+        rw [hlc (K (z - x))]
+        exact lintegral_mul_const _ (measurable_one.indicator measurableSet_Ioo)
+    _ = 1 * M := by
+        rw [lintegral_mul_const M (f := fun z => ENNReal.ofReal (K (z - x)))
+          (hKc.comp (continuous_id.sub continuous_const)).measurable.ennreal_ofReal, hone]
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form):
 `|{M g > c}| ≤ C ‖g‖²_{L²} / c²`. -/

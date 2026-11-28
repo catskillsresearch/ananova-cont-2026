@@ -1295,6 +1295,7 @@ Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq -uses-> Bessel.HittingSte
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal
 Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
 Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal -hard-> Bessel.HittingSteps
@@ -1320,6 +1321,7 @@ Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal
 Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le -uses-> Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt
 Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod -hard-> Bessel.HittingSteps
@@ -1329,6 +1331,7 @@ Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub -uses-> Bessel.Hitti
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_add
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -hard-> Bessel.HittingSteps
@@ -1392,6 +1395,7 @@ Bessel.HittingSteps::brownianHitting.plancherel_potential_one -uses-> Bessel.Hit
 Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal
 Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive -uses-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit -hard-> Bessel.HittingSteps
