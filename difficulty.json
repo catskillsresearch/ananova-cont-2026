@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T16:46:28Z",
+ "updated": "2026-11-28T16:46:41Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases)\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 37,
+   "T1": 36,
    "T2": 55,
    "T3": 34,
    "T4": 15,
@@ -51,23 +51,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, the stopped integrand is progressive"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
-   "score": 15.5,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "24 tokens; 1 binders; cites 0",
-   "features": {
-    "tokens": 24,
-    "binders": 1,
-    "uses": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",

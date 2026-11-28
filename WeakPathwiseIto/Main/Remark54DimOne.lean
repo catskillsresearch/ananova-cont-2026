@@ -205,7 +205,10 @@ theorem isWeakDerivative_single_iff {u w : ℝ → ℝ} :
 continuous). -/
 theorem continuous_of_ac {G : ℝ → ℝ} (hG : ∀ a b, AbsolutelyContinuousOnInterval G a b) :
     Continuous G := by
-  sorry
+  refine continuous_iff_continuousAt.2 fun x => ?_
+  have h := (hG (x - 1) (x + 1)).continuousOn
+  rw [uIcc_of_le (by linarith)] at h
+  exact h.continuousAt (Icc_mem_nhds (by linarith) (by linarith))
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals). -/
 theorem memLp_two_Icc_of_continuous {G : ℝ → ℝ} (hG : Continuous G) (a b : ℝ) :
