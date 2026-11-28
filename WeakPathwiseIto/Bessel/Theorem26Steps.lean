@@ -1550,8 +1550,25 @@ theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
 theorem bessel_succ_iff {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ} :
     F ∈ BesselSpace d (k + 1 : ℕ) (ENNReal.ofReal p) ↔
       ∃ G ∈ BesselSpace d k (ENNReal.ofReal p), F =ᵐ[volume] BesselSpace.potential d 1 G := by
-  have := @potential_potential
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hcast : ((k + 1 : ℕ) : ℝ) = 1 + k := by push_cast; ring
+  have hcongr : ∀ {G G' : Rd d → ℝ}, G =ᵐ[volume] G' →
+      BesselSpace.potential d 1 G = BesselSpace.potential d 1 G' := fun {G G'} h => by
+    funext x
+    simp only [BesselSpace.potential, one_ne_zero, ite_false]
+    exact integral_congr_ae (h.mono fun y hy => by simp only [hy])
+  constructor
+  · rintro ⟨f, hf, hF⟩
+    refine ⟨BesselSpace.potential d k f, ⟨f, hf, EventuallyEq.rfl⟩, ?_⟩
+    rw [hcast] at hF
+    exact hF.trans (potential_potential one_pos hk0 hp1 hf).symm
+  · rintro ⟨G, ⟨f, hf, hG⟩, hF⟩
+    refine ⟨f, hf, ?_⟩
+    rw [hcast]
+    rw [hcongr hG] at hF
+    exact hF.trans (potential_potential one_pos hk0 hp1 hf)
 
 /-- **Subgoal** (Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies
 `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3)). -/

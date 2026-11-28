@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:51:55Z",
+ "updated": "2026-11-28T22:52:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 191,
+ "sorryCount": 190,
  "counts": {
-  "open": 61,
+  "open": 60,
   "blocked": 157,
-  "done": 747
+  "done": 748
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 61,
+  "open": 60,
   "blocked": 135,
-  "done": 671
+  "done": 672
  },
  "untagged": [],
  "legend": {
@@ -8019,7 +8019,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 29,
+   "sorryCount": 28,
    "holes": [
     "fourier_potential",
     "potential_injective",
@@ -8045,7 +8045,6 @@
     "eq_potential_of_smooth",
     "bessel_of_memW_one",
     "memW_norm_succ_equiv",
-    "bessel_succ_iff",
     "mem_iff_succ",
     "norm_equiv_succ",
     "mem_iff",
@@ -8161,7 +8160,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -8190,7 +8188,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "29 sorry: fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "28 sorry: fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -8366,10 +8364,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.bessel_succ_iff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -8378,11 +8374,10 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
@@ -8391,23 +8386,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.bessel_succ_iff — subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "73 tokens; 1 binders; cites 1",
-    "features": {
-     "tokens": 73,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.bessel_succ_iff — subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
@@ -10868,12 +10847,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 22 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 21 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 22,
+     "deep": 21,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10922,7 +10901,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
    ],
@@ -11090,12 +11068,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 24 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 23 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 24,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -11144,7 +11122,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
@@ -12353,12 +12330,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 25 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 24 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -12629,12 +12606,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 26 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 25 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -31491,12 +31468,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 55 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 54 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 55,
+     "deep": 54,
      "heavy": [
       "AM71"
      ],
@@ -85837,7 +85814,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 32,
    "T4": 25,
    "T5": 2
