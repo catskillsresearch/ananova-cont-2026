@@ -488,6 +488,26 @@ theorem fderiv_mollify_single {d : ℕ} {i : Fin d} {f g : Rd d → ℝ}
   rw [this] at hw
   linarith
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.7: for `|α| ≤ 1`, `D^α (f ⋆ ψ) = (D^α f) ⋆ ψ` weakly). -/
+theorem isWeakDerivative_mollify {d : ℕ} {α : Fin d → ℕ}
+    (hα : IsWeakDerivative.order α ≤ 1) {f g : Rd d → ℝ} (h : IsWeakDerivative α f g)
+    {ψ : Rd d → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) :
+    IsWeakDerivative α (fun x => ∫ y, f y * ψ (x - y)) (fun x => ∫ y, g y * ψ (x - y)) := by
+  rcases IsWeakDerivative.multiIndex_cases α hα with rfl | ⟨i, rfl⟩
+  · have hfg : g =ᵐ[volume] f :=
+      IsWeakDerivative.ae_unique h (isWeakDerivative_zero_self h.1)
+    have heq : (fun x => ∫ y, g y * ψ (x - y)) = fun x => ∫ y, f y * ψ (x - y) := by
+      funext x
+      exact integral_congr_ae (hfg.mono fun y hy => by simp [hy])
+    rw [heq]
+    exact isWeakDerivative_zero_self (contDiff_mollify h.1 hψ hψc).continuous.locallyIntegrable
+  · have heq : (fun x => ∫ y, g y * ψ (x - y)) =
+        fun x => fderiv ℝ (fun x => ∫ y, f y * ψ (x - y)) x (Rd.basisVec i) := by
+      funext x; rw [fderiv_mollify_single h hψ hψc x]
+    rw [heq]
+    exact isWeakDerivative_single_of_contDiff
+      ((contDiff_mollify h.1 hψ hψc).of_le (by exact_mod_cast le_top)) i
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
