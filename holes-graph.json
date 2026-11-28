@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:09:49Z",
+ "updated": "2026-11-28T22:10:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 198,
+ "sorryCount": 197,
  "counts": {
   "open": 65,
-  "blocked": 160,
-  "done": 730
+  "blocked": 159,
+  "done": 731
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 65,
-  "blocked": 138,
-  "done": 654
+  "blocked": 137,
+  "done": 655
  },
  "untagged": [],
  "legend": {
@@ -7995,9 +7995,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 33,
+   "sorryCount": 32,
    "holes": [
-    "besselKernel_conv",
     "potential_potential",
     "fourier_potential",
     "potential_injective",
@@ -8131,7 +8130,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -8165,7 +8163,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "33 sorry: besselKernel_conv, potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+   "detail": "32 sorry: potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
@@ -8210,10 +8208,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.besselKernel_conv"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -8222,38 +8218,18 @@
    "doc": "**Subgoal** (Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e.).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Bessel.BesselKernel::besselKernel.fourier_eq",
-    "Bessel.BesselKernel::besselKernel.integrable",
-    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.besselKernel_conv — subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 35.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "62 tokens; 2 binders; cites 3",
-    "features": {
-     "tokens": 62,
-     "binders": 2,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.besselKernel_conv — subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -8358,15 +8334,15 @@
    ],
    "detail": "sorry: theorem_2_6.bessel_succ_iff — subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 29.2,
+    "score": 27.7,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "73 tokens; 1 binders; cites 1; 1 more unfinished underneath",
+    "reason": "73 tokens; 1 binders; cites 1",
     "features": {
      "tokens": 73,
      "binders": 1,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10720,12 +10696,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 25 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 24 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10783,12 +10759,12 @@
     "score": 63.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "92 tokens; 2 binders; cites 6; 23 more unfinished underneath",
+    "reason": "92 tokens; 2 binders; cites 6; 22 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 2,
      "uses": 6,
-     "deep": 23,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10910,12 +10886,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 27 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 26 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 27,
+     "deep": 26,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10975,12 +10951,12 @@
     "score": 81.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "209 tokens; 4 binders; cites 6; 23 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6; 22 more unfinished underneath",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 23,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -11193,7 +11169,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
@@ -11202,9 +11178,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.potential_potential — subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 31.0,
@@ -12146,12 +12120,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 29 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 28 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -12422,12 +12396,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 30 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 29 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 30,
+     "deep": 29,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -31307,12 +31281,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 59 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 58 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 59,
+     "deep": 58,
      "heavy": [
       "AM71"
      ],
@@ -44209,11 +44183,6 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.fourier_eq",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.BesselKernel::besselKernel.fourier_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "uses"
   },
@@ -44270,11 +44239,6 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Bessel.Theorem26Steps",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.BesselKernel::besselKernel.integrable",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "uses"
   },
   {
@@ -44395,11 +44359,6 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.BesselKernel::besselKernel.nonneg",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "uses"
   },
   {
@@ -85225,14 +85184,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
-   "T3": 37,
+   "T2": 2,
+   "T3": 36,
    "T4": 25,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
-   "T2": 17,
+   "T2": 16,
    "T3": 39,
    "T4": 46,
    "T5": 35

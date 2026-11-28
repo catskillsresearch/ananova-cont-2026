@@ -129,10 +129,25 @@ theorem ofReal_besselKernel_conv_eq {d : ℕ} {α β : ℝ} :
 theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
     (fun x => ∫ y, besselKernel d α (x - y) * besselKernel d β y) =ᵐ[volume]
       besselKernel d (α + β) := by
-  have := @besselKernel.fourier_eq
-  have := @besselKernel.integrable
-  have := @besselKernel.nonneg
-  sorry
+  set F := convolution (fun x => (besselKernel d β x : ℂ)) (fun x => (besselKernel d α x : ℂ))
+    (ContinuousLinearMap.mul ℂ ℂ) volume with hF_def
+  have hiα : Integrable (fun x => (besselKernel d α x : ℂ)) := (besselKernel.integrable hα).ofReal
+  have hiβ : Integrable (fun x => (besselKernel d β x : ℂ)) := (besselKernel.integrable hβ).ofReal
+  have hiαβ : Integrable (fun x => (besselKernel d (α + β) x : ℂ)) :=
+    (besselKernel.integrable (add_pos hα hβ)).ofReal
+  have hF : Integrable F := hiβ.integrable_convolution (ContinuousLinearMap.mul ℂ ℂ) hiα
+  have h0 : ∀ ξ, 𝓕 (F - fun x => (besselKernel d (α + β) x : ℂ)) ξ = 0 := fun ξ => by
+    rw [Real.fourier_eq]
+    simp only [Pi.sub_apply, smul_sub]
+    rw [integral_sub ((Real.fourierIntegral_convergent_iff ξ).2 hF)
+      ((Real.fourierIntegral_convergent_iff ξ).2 hiαβ), ← Real.fourier_eq, ← Real.fourier_eq,
+      hF_def, Real.fourier_mul_convolution_eq hiβ hiα, fourier_ofReal_besselKernel hβ, fourier_ofReal_besselKernel hα, fourier_ofReal_besselKernel (add_pos hα hβ),
+      ← Complex.ofReal_mul, ← Real.rpow_add (by positivity), sub_eq_zero]
+    congr 2; ring
+  filter_upwards [ae_eq_zero_of_fourier_eq_zero (hF.sub hiαβ) h0] with x hx
+  have h1 : F x = (besselKernel d (α + β) x : ℂ) := sub_eq_zero.1 hx
+  rw [hF_def, ← ofReal_besselKernel_conv_eq] at h1
+  exact Complex.ofReal_injective h1
 
 /-- **Subgoal** (Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f) = g_{α+β} ⋆ f` for `f ∈ L^p`, `p ≥ 1`). -/
 theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {p : ℝ≥0∞}
