@@ -885,7 +885,27 @@ functions of arbitrarily small `L²` norm vanishes a.e. -/
 theorem ae_eq_zero_of_forall_le {f : Rd d → ℝ≥0∞}
     (h : ∀ ε : ℝ≥0∞, 0 < ε → ∃ g : Rd d → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ y, g y ^ 2 < ε) :
     ∀ᵐ y, f y = 0 := by
-  sorry
+  have hset : {y | f y ≠ 0} ⊆ ⋃ k : ℕ, {y | ((k : ℝ≥0∞) + 1)⁻¹ < f y} := by
+    intro y hy
+    obtain ⟨k, hk⟩ := ENNReal.exists_inv_nat_lt (pos_iff_ne_zero.2 hy).ne'
+    refine mem_iUnion.2 ⟨k, ?_⟩
+    exact lt_of_le_of_lt (ENNReal.inv_le_inv.2 le_self_add) hk
+  rw [ae_iff]
+  refine measure_mono_null (fun y hy => hset hy) (measure_iUnion_null fun k => ?_)
+  set c : ℝ≥0∞ := ((k : ℝ≥0∞) + 1)⁻¹ with hc
+  have hc0 : c ≠ 0 := ENNReal.inv_ne_zero.2 (by simp)
+  have hct : c ≠ ⊤ := ENNReal.inv_ne_top.2 (by simp)
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero _ hc0
+  have hc2t : c ^ 2 ≠ ⊤ := ENNReal.pow_ne_top hct
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun δ hδ _ => ?_) zero_le
+  rw [zero_add]
+  obtain ⟨g, hg, hfg, hgε⟩ := h (δ * c ^ 2) (ENNReal.mul_pos (by simpa using hδ.ne') hc2)
+  calc volume {y | c < f y} ≤ volume {y | c ^ 2 ≤ g y ^ 2} := by
+        refine measure_mono fun y (hy : c < f y) => ?_
+        exact pow_le_pow_left₀ zero_le (hy.le.trans (hfg y)) 2
+    _ ≤ (∫⁻ y, g y ^ 2) / c ^ 2 := meas_ge_le_lintegral_div (hg.pow_const 2).aemeasurable hc2 hc2t
+    _ ≤ (δ * c ^ 2) / c ^ 2 := by gcongr
+    _ = δ := ENNReal.mul_div_cancel_right hc2 hc2t
 
 /-- **Subgoal** (Thm 4.2.1 route, G4): hitting events are monotone in the target set. -/
 theorem hitEvent_mono {S U : Set (Rd d)} (h : S ⊆ U) : hitEvent d T S ⊆ hitEvent d T U := by
