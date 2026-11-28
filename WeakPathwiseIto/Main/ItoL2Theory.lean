@@ -320,6 +320,23 @@ theorem sum_indicator_Ioc_telescope {M : Type*} [AddCommMonoid M] {n : ℕ} {p :
     have h2 : p (Fin.last n).castSucc ≤ p (Fin.last (n + 1)) := hp (Fin.le_last _)
     rw [← Ioc_union_Ioc_eq_Ioc h1 h2, indicator_union_of_disjoint (Ioc_disjoint_Ioc_of_le le_rfl)]
 
+/-- **Subgoal** (L2.M, common refinement, step 2c: if neither `a` nor `b` lies strictly
+inside `(x, y)`, then `[x, y] ⊂ [a, b]` or the clamp `max a (min · b)` takes the same value at
+`x` and `y`). -/
+theorem clamp_eq_or {a b x y : ℝ} (hab : a ≤ b) (ha : ¬(x < a ∧ a < y))
+    (hb : ¬(x < b ∧ b < y)) :
+    (a ≤ x ∧ y ≤ b) ∨ max a (min x b) = max a (min y b) := by
+  by_cases h1 : a ≤ x <;> by_cases h2 : y ≤ b
+  · exact Or.inl ⟨h1, h2⟩
+  · right; push Not at h2
+    have : b ≤ x := by by_contra h; push Not at h; exact hb ⟨h, h2⟩
+    rw [min_eq_right this, min_eq_right h2.le]
+  · right; push Not at h1
+    have : y ≤ a := by by_contra h; push Not at h; exact ha ⟨h1, h⟩
+    rw [max_eq_left (min_le_left _ _ |>.trans (h1.le)), max_eq_left (min_le_left _ _ |>.trans this)]
+  · right; push Not at h1 h2
+    exact absurd ⟨h1, lt_of_le_of_lt hab h2⟩ ha
+
 /-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
 integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
 same values and the same elementary integral (on a cell `(s''_i, s''_{i+1}] ⊂ (s_j, s_{j+1}]` take

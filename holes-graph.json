@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:57:45Z",
+ "updated": "2026-11-28T23:58:11Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 186,
  "counts": {
   "open": 57,
   "blocked": 142,
   "provisional": 14,
-  "done": 761
+  "done": 762
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 129,
   "provisional": 5,
-  "done": 685
+  "done": 686
  },
  "untagged": [],
  "legend": {
@@ -13960,7 +13960,7 @@
     "exists_continuous_isL2ItoIntegral"
    ],
    "declKinds": {
-    "theorem": 63,
+    "theorem": 64,
     "def": 3
    },
    "paperGoal": false,
@@ -13975,6 +13975,7 @@
     "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
     "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
     "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+    "Main.ItoL2Theory::itoL2.clamp_eq_or",
     "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.condExp_inner_increment",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
@@ -14281,6 +14282,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.clamp_eq_or",
+   "label": "clamp_eq_or",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, common refinement, step 2c: if neither `a` nor `b` lies strictly inside `(x, y",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, common refinement, step 2c: if neither `a` nor `b` lies strictly inside `(x, y)`, then `[x, y] ⊂ [a, b]` or the clamp `max a (min · b)` takes the same value at `x` and `y`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.clamp_eq_or — subgoal of L2.M, common refinement, step 2c: if neither `a` nor `b` lies strictly inside `(x, y (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
@@ -51058,6 +51092,11 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
    "kind": "hard"
   },
@@ -52658,6 +52697,11 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
    "kind": "hard"
   },
@@ -53640,6 +53684,11 @@
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
    "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.clamp_eq_or",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
@@ -56114,6 +56163,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or",
    "kind": "hard"
   },
   {
@@ -60614,6 +60668,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or",
    "kind": "hard"
   },
   {
@@ -79387,6 +79446,10 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min"
   },
   {
@@ -79823,6 +79886,10 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min"
   },
   {
@@ -80200,6 +80267,10 @@
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.clamp_eq_or",
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
@@ -81212,6 +81283,10 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -82748,6 +82823,10 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.clamp_eq_or"
   },
   {
    "from": "Main.Theorem52PathSteps",

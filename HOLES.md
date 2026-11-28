@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T23:57:45Z  
-**`sorry` occurrences:** 186 · 57 open · 142 blocked · 761 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 57, 'blocked': 129, 'provisional': 5, 'done': 685} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:58:11Z  
+**`sorry` occurrences:** 186 · 57 open · 142 blocked · 762 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 57, 'blocked': 129, 'provisional': 5, 'done': 686} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -348,6 +348,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm` | subgoal of L2.M, uniqueness of `L²` limits | 1 |
 | done | `Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive` | subgoal of L2.M, measurability of the integrand errors | 0 |
 | open | `Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive` | subgoal of L2.M, joint measurability of a progressive process on `Ω × (0, t]` | 1 |
+| done | `Main.ItoL2Theory::itoL2.clamp_eq_or` | subgoal of L2.M, common refinement, step 2c: if neither `a` nor `b` lies strictly inside `(x, y | 0 |
 | done | `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral` | subgoal of L2.M, conditional expectation of an elementary integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.condExp_inner_increment` | subgoal of L2.M, helper | 0 |
 | blocked | `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral` | subgoal of L2.M, martingale property | 1 |
