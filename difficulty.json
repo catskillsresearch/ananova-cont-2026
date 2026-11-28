@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:47:42Z",
+ "updated": "2026-11-28T17:47:56Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -11,7 +11,7 @@
   },
   "blocked": {
    "T1": 3,
-   "T2": 23,
+   "T2": 22,
    "T3": 35,
    "T4": 50,
    "T5": 30
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
-   "score": 20.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "64 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 64,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.norm_truncate_le",
@@ -791,6 +773,24 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
+   "score": 28.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "39 tokens; 0 binders; cites 3",
+   "features": {
+    "tokens": 39,
+    "binders": 0,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
@@ -2293,24 +2293,6 @@
    "paper": "subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
-   "score": 28.5,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "39 tokens; 0 binders; cites 3",
-   "features": {
-    "tokens": 39,
-    "binders": 0,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
    "score": 29.2,
    "tier": "T2",
@@ -2837,12 +2819,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 25 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 24 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 25,
+    "deep": 24,
     "heavy": [],
     "cite": false,
     "assembly": false,

@@ -56,7 +56,9 @@ theorem memLp_restrict_of_memLp {d : ℕ} {q : ℝ≥0∞} {f : Rd d → ℝ} (h
 theorem memLp_restrict_mono_exponent {d : ℕ} {q r : ℝ≥0∞} (hqr : q ≤ r) {K : Set (Rd d)}
     (hK : IsCompact K) {f : Rd d → ℝ} (hf : MemLp f r (volume.restrict K)) :
     MemLp f q (volume.restrict K) := by
-  sorry
+  have : IsFiniteMeasure (volume.restrict K) :=
+    ⟨by rw [Measure.restrict_apply_univ]; exact hK.measure_lt_top⟩
+  exact hf.mono_exponent hqr
 
 /-- **Subgoal** (Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable). -/
 theorem locallyIntegrable_of_memLp {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
