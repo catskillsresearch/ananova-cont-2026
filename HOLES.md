@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T23:24:06Z  
-**`sorry` occurrences:** 189 · 59 open · 143 blocked · 750 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 130, 'provisional': 5, 'done': 674} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:25:02Z  
+**`sorry` occurrences:** 189 · 59 open · 143 blocked · 751 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 130, 'provisional': 5, 'done': 675} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -286,6 +286,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.potential_injective` | subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_potential` | subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds` | subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul` | subgoal of Theorem 2.6, T2.1a: `y_j / |y|^r = y_j · (|y|² | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform` | subgoal of Theorem 2.6, T2.0: the Riesz transform ([Ste70, Ch. II §4.2] | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add` | subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p` | 1 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq` | subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t | 1 |

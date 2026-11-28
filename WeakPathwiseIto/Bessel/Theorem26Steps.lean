@@ -294,6 +294,16 @@ theorem norm_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p
 
 /-! ### T2. Riesz transforms -/
 
+/-- **Subgoal** (Theorem 2.6, T2.1a: `y_j / |y|^r = y_j · (|y|²)^{-r/2}`, a form that is
+differentiable away from `0`). -/
+theorem rieszKernel_eq_mul {d : ℕ} (j : Fin d) (r : ℝ) :
+    (fun z : Rd d => Rd.coord j z / ‖z‖ ^ r) =
+      fun z => Rd.coord j z * (‖z‖ ^ 2) ^ (-r / 2) := by
+  funext z
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _),
+    show ((2 : ℕ) : ℝ) * (-r / 2) = -r by push_cast; ring, Real.rpow_neg (norm_nonneg _),
+    div_eq_mul_inv]
+
 /-- **Subgoal** (Theorem 2.6, T2.1: the Riesz kernel `K_j(y) = c_d y_j/|y|^{d+1}` is a
 Calderón–Zygmund kernel: `|K_j(y)| ≤ C |y|^{-d}`, `|∇K_j(y)| ≤ C |y|^{-d-1}`). -/
 theorem rieszKernel_bounds {d : ℕ} (hd : 0 < d) (j : Fin d) :
