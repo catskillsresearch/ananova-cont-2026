@@ -1673,6 +1673,17 @@ theorem memW_succ_iff {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {F : R
     obtain ⟨g, hg, hgp⟩ := hDk.2 α' hord
     exact ⟨g, hαeq ▸ isWeakDerivative_add_single hDj hg, hgp⟩
 
+/-- **Subgoal** (Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k`). -/
+theorem mem_multiIndices_iff {d k : ℕ} {α : Fin d → ℕ} :
+    α ∈ MemW.multiIndices d k ↔ IsWeakDerivative.order α ≤ k := by
+  unfold MemW.multiIndices
+  rw [Finset.mem_filter]
+  refine ⟨fun h => h.2, fun h => ⟨Finset.mem_image.2 ⟨fun i => ⟨α i, ?_⟩, Finset.mem_univ _, rfl⟩,
+    h⟩⟩
+  have : α i ≤ IsWeakDerivative.order α :=
+    Finset.single_le_sum (f := α) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+  omega
+
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/
 theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :

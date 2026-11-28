@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T23:26:51Z  
-**`sorry` occurrences:** 188 · 59 open · 142 blocked · 753 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 129, 'provisional': 5, 'done': 677} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:38:37Z  
+**`sorry` occurrences:** 188 · 59 open · 142 blocked · 754 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 129, 'provisional': 5, 'done': 678} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -274,6 +274,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff` | subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.mem_iff` | subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ` | subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff` | subgoal of Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution` | subgoal of Theorem 2.6, T5.1e.1: `x ↦ ∫ f(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap` | subgoal of Theorem 2.6, T5.1e.8: `f ⋆ ψ = ψ ⋆ f` (change of variables `y ↦ x - y` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero` | subgoal of Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}` | 0 |

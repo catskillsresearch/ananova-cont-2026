@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:26:51Z",
+ "updated": "2026-11-28T23:38:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 188,
  "counts": {
   "open": 59,
   "blocked": 142,
   "provisional": 14,
-  "done": 753
+  "done": 754
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 129,
   "provisional": 5,
-  "done": 677
+  "done": 678
  },
  "untagged": [],
  "legend": {
@@ -8038,7 +8038,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 91
+    "theorem": 92
    },
    "paperGoal": false,
    "verified": false,
@@ -8113,6 +8113,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+    "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap",
     "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
@@ -10922,6 +10923,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "label": "mem_multiIndices_iff",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.mem_multiIndices_iff — subgoal of Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
@@ -45047,6 +45081,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "kind": "hard"
   },
@@ -48704,6 +48743,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
@@ -69967,6 +70011,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "kind": "hard"
   },
@@ -73192,6 +73241,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "kind": "hard"
   },
@@ -74963,6 +75017,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
    "kind": "hard"
   },
   {
@@ -77231,6 +77290,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution"
   },
   {
@@ -78360,6 +78423,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
@@ -85191,6 +85258,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution"
   },
   {
@@ -85736,6 +85807,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
