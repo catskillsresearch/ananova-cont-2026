@@ -154,7 +154,10 @@ theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyInt
 `f`). -/
 theorem isWeakDerivative_congr_ae {d : ℕ} {α : Fin d → ℕ} {f f' g : Rd d → ℝ}
     (hff : f =ᵐ[volume] f') (h : IsWeakDerivative α f g) : IsWeakDerivative α f' g := by
-  sorry
+  obtain ⟨hf, hg, hI⟩ := h
+  refine ⟨hf.congr hff, hg, fun φ hφ hφc => ?_⟩
+  rw [← hI φ hφ hφc]
+  exact integral_congr_ae (hff.mono fun y hy => by simp only [hy])
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the
 one-variable weak derivative on `ℝ`). -/
