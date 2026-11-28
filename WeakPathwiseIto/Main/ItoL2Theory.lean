@@ -897,7 +897,38 @@ theorem tendsto_lintegral_truncate (x : Rd d) {t : ℝ} {H : ℝ → CanonicalWi
     (hE : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x < ∞) :
     Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖truncate H n u ω - H u ω‖ₑ ^ 2)
       ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  sorry
+  have := @aemeasurable_lintegral_sub_of_isProgressive
+  have := @isProgressive_truncate
+  set P := CanonicalWienerSpace.P (T := T) x
+  have hmeas : ∀ n : ℕ, _ := fun n =>
+    aemeasurable_lintegral_sub_of_isProgressive x t (isProgressive_truncate hH n) hH
+  have h0 : IsProgressive (fun (_ : ℝ) (_ : CanonicalWienerSpace d T) => (0 : Rd d)) :=
+    fun r _ => measurable_const
+  have hbm := aemeasurable_lintegral_sub_of_isProgressive x t hH h0
+  simp only [sub_zero] at hbm
+  have hle : ∀ n u ω, ‖truncate H n u ω - H u ω‖ₑ ^ 2 ≤ ‖H u ω‖ₑ ^ 2 := by
+    intro n u ω
+    unfold truncate
+    split_ifs
+    · simp
+    · simp
+  have hlim : ∀ u ω, Tendsto (fun n : ℕ => ‖truncate H n u ω - H u ω‖ₑ ^ 2) atTop (𝓝 0) := by
+    intro u ω
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop ⌈‖H u ω‖⌉₊] with n hn
+    have : ‖H u ω‖ ≤ n := (Nat.le_ceil _).trans (by exact_mod_cast hn)
+    simp [truncate, this]
+  have key := tendsto_lintegral_of_dominated_convergence'
+    (fun ω => ∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) (fun n => (hmeas n).1)
+    (fun n => Eventually.of_forall fun ω => lintegral_mono fun u => hle n u ω) hE.ne
+    (f := fun _ => 0) ?_
+  · simpa using key
+  filter_upwards [ae_lt_top' hbm.1 hE.ne] with ω hω
+  have k2 := tendsto_lintegral_of_dominated_convergence'
+    (fun u => ‖H u ω‖ₑ ^ 2) (fun n => (hmeas n).2 ω)
+    (fun n => Eventually.of_forall fun u => hle n u ω) hω.ne (f := fun _ => 0)
+    (Eventually.of_forall fun u => hlim u ω)
+  simpa using k2
 
 /-- **Subgoal** (L2.E, completeness of `L²`): an `L²`-Cauchy sequence has an `L²` limit. -/
 theorem exists_eLpNorm_tendsto_of_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

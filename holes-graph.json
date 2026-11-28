@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:37:12Z",
+ "updated": "2026-11-28T18:42:00Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 206,
+ "sorryCount": 204,
  "counts": {
-  "open": 82,
-  "blocked": 150,
-  "done": 617
+  "open": 81,
+  "blocked": 149,
+  "done": 620
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 82,
-  "blocked": 129,
-  "done": 541
+  "open": 81,
+  "blocked": 128,
+  "done": 544
  },
  "untagged": [],
  "legend": {
@@ -9316,7 +9316,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 37,
+   "sorryCount": 36,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
@@ -9344,7 +9344,6 @@
     "tendsto_lintegral_of_bounded",
     "continuous_movingAverage",
     "tendsto_movingAverage",
-    "tendsto_lintegral_truncate",
     "exists_eLpNorm_tendsto_of_cauchy",
     "exists_elementary_approx_of_continuous",
     "exists_continuous_approx_of_bounded",
@@ -9470,11 +9469,10 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
-    "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "37 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, continuous_movingAverage, tendsto_movingAverage, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "36 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, continuous_movingAverage, tendsto_movingAverage, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -10133,7 +10131,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -10144,7 +10142,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_bounded_approx — subgoal of L2.E, truncation (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -10285,12 +10282,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 29 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 28 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 29,
+     "deep": 28,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -10403,15 +10400,15 @@
    ],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 51.5,
+    "score": 50.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 2 binders; cites 6; 5 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 6; 4 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 6,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10595,12 +10592,12 @@
     "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 2 binders; cites 8; 11 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 8; 10 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 8,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -12424,10 +12421,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.tendsto_lintegral_truncate"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -12436,38 +12431,21 @@
    "doc": "**Subgoal** (L2.E, truncations converge in `L²(dℙ ⊗ ds)` (dominated convergence by `|H|²`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
+    "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+    "Main.ItoL2Theory::itoL2.isProgressive_truncate",
     "Main.ItoL2Theory::itoL2.truncate",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.tendsto_lintegral_truncate — subgoal of L2.E, truncations converge in `L²(dℙ ⊗ ds (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "58 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 58,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.tendsto_lintegral_truncate — subgoal of L2.E, truncations converge in `L²(dℙ ⊗ ds (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
@@ -13143,12 +13121,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 51 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 50 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 51,
+     "deep": 50,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13388,12 +13366,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 81 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 79 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 81,
+     "deep": 79,
      "heavy": [
       "Itô integral"
      ],
@@ -13770,7 +13748,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 33,
+   "sorryCount": 32,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -13796,7 +13774,6 @@
     "memLp_comp_path_of_lipschitz",
     "isL2ItoIntegral_itoRiemannSum",
     "isProgressive_comp_path",
-    "lintegral_comp_path_sq_lt_top",
     "exists_isL2ItoIntegral_of_lipschitz",
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_lipschitz_comp_sub_le",
@@ -13807,7 +13784,7 @@
     "ae_stopped_eq_sub"
    ],
    "declKinds": {
-    "theorem": 58
+    "theorem": 59
    },
    "paperGoal": false,
    "verified": false,
@@ -13821,6 +13798,7 @@
     "Main.ItoL2Theory",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
+    "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
@@ -13909,7 +13887,6 @@
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
@@ -13924,7 +13901,52 @@
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "33 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "32 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "label": "ae_B_zero_eq",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each `W^i_0 = 0` a.s.).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoL2Theory",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Proposition53Steps::proposition_5_3.measurable_B",
+    "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.ae_B_zero_eq — subgoal of P53.D, helper (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -14799,7 +14821,6 @@
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -14807,12 +14828,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 39 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 38 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 39,
+     "deep": 38,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14880,12 +14901,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 49 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 48 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 49,
+     "deep": 48,
      "heavy": [
       "Itô integral"
      ],
@@ -15988,10 +16009,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_comp_path_sq_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16000,19 +16019,20 @@
    "doc": "**Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and `E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
+    "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
     "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
@@ -16021,28 +16041,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_comp_path_sq_lt_top — subgoal of P53.D, finite energy of `g(B (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "58 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 58,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_comp_path_sq_lt_top — subgoal of P53.D, finite energy of `g(B (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
@@ -35605,6 +35605,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -36211,6 +36216,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -42865,6 +42875,11 @@
   },
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
    "to": "Main.Proposition53Steps",
    "kind": "uses"
   },
@@ -42925,6 +42940,11 @@
   },
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
    "to": "Main.Proposition53Steps::proposition_5_3.exists_rep_increment",
    "kind": "uses"
   },
@@ -42981,6 +43001,11 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
    "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
    "kind": "uses"
   },
   {
@@ -43861,6 +43886,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -44785,6 +44815,11 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -45081,6 +45116,11 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -45426,6 +45466,11 @@
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
    "kind": "uses"
   },
   {
@@ -45846,6 +45891,11 @@
   {
    "from": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
    "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
    "kind": "uses"
   },
   {
@@ -46300,6 +46350,11 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -46591,6 +46646,11 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -47132,6 +47192,16 @@
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
    "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
+   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -48170,6 +48240,11 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -48656,6 +48731,11 @@
   {
    "from": "Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue",
    "to": "Main.Proposition53Steps::proposition_5_3.elementary_isometry",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.measurable_B",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "uses"
   },
   {
@@ -51085,6 +51165,11 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -52601,6 +52686,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -56885,6 +56975,11 @@
   },
   {
    "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -59171,6 +59266,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "hard"
   },
   {
@@ -62860,6 +62960,11 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "kind": "hard"
   },
@@ -66319,6 +66424,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
   },
   {
@@ -69071,6 +69180,10 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
   },
   {
@@ -69188,6 +69301,10 @@
   {
    "from": "Main.IsProgressive",
    "to": "Main.IsL2ItoIntegral"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -69319,11 +69436,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-   "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx"
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique"
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
@@ -69475,7 +69592,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
-   "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx"
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
@@ -69658,8 +69775,8 @@
    "to": "Main.ItoL2Theory::itoL2.norm_truncate_le"
   },
   {
-   "from": "Main.ItoL2Theory::itoL2.truncate",
-   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
   },
   {
    "from": "Main.ItoRiemannSum",
@@ -69776,6 +69893,10 @@
   {
    "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
   },
   {
    "from": "Main.PartitionEta",
@@ -70016,6 +70137,10 @@
   {
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -74243,6 +74368,10 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
   },
   {
@@ -75117,14 +75246,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 22,
+   "T2": 21,
    "T3": 37,
    "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
-   "T2": 20,
+   "T2": 19,
    "T3": 32,
    "T4": 43,
    "T5": 33

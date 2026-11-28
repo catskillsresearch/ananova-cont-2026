@@ -27,6 +27,7 @@ Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_p
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le
 Appendix.HeatKernel -hard-> Main.Proposition53Proof
+Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -149,6 +150,7 @@ Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_pote
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof
+Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -1479,6 +1481,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Bessel.WienerLawExists::CanonicalWienerSpace.map_restrict_eq
+Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Main.Proposition53Steps
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Main.Proposition53Steps::proposition_5_3.exists_rep_increment
 Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval -uses-> Main.Theorem52PathSteps::theorem_5_2.ae_path_zero
@@ -1491,6 +1494,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Appendix.LemmaA1::l
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Appendix.LemmaA1::lemma_A_1.iIndepFun_increments
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P
+Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Main.Proposition53Steps::proposition_5_3.exists_rep_increment
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Main.Proposition53Steps::proposition_5_3.indepFun_past_increment
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P -uses-> Main.Theorem52PathSteps::theorem_5_2.ae_path_zero
@@ -1503,6 +1507,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.memLp_two_of_bounded
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_sq
@@ -1679,6 +1684,7 @@ Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof
+Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -1863,6 +1869,7 @@ Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.tendsto_movingAverage
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.truncate
 Main.IsLocalItoIntegral -hard-> Main.Proposition53
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof
+Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -1923,6 +1930,7 @@ Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.summabl
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
 Main.IsProgressive -hard-> Main.IsL2ItoIntegral
 Main.ItoL2Theory -hard-> Main.Proposition53Proof
+Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -1992,6 +2000,7 @@ Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -hard-> Main
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
+Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
 Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.condExp_elementaryIntegral -hard-> Main.ItoL2Theory
@@ -2076,6 +2085,7 @@ Main.ItoL2Theory::itoL2.isProgressive_movingAverage -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isProgressive_movingAverage -uses-> Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded
 Main.ItoL2Theory::itoL2.isProgressive_truncate -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isProgressive_truncate -uses-> Main.ItoL2Theory::itoL2.exists_bounded_approx
+Main.ItoL2Theory::itoL2.isProgressive_truncate -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -uses-> Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral
@@ -2166,6 +2176,7 @@ Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.isProgressive_t
 Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.norm_truncate_le
 Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof
+Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -2225,6 +2236,7 @@ Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.stoppedInteg
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
 Main.PartitionEta -hard-> Main.Proposition53Proof
+Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -2333,6 +2345,8 @@ Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.theo
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit
+Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq -hard-> Main.Proposition53Proof
+Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub
@@ -2540,6 +2554,7 @@ Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.tendsto_lintegral_trunca
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.tendsto_movingAverage
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.truncate
 Main.Proposition53Steps -hard-> Main.Proposition53Proof
+Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -2638,6 +2653,7 @@ Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral -hard-> 
 Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral -uses-> Main.Proposition53Steps::proposition_5_3.elementary_isometry
 Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue -uses-> Main.Proposition53Steps::proposition_5_3.elementary_isometry
+Main.Proposition53Steps::proposition_5_3.measurable_B -uses-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.Proposition53Steps::proposition_5_3.measurable_B -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.measurable_B -uses-> Main.Proposition53Steps::proposition_5_3.increment_moments
 Main.Proposition53Steps::proposition_5_3.measurable_coord -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
@@ -3123,6 +3139,7 @@ Main.Theorem51 -hard-> Occupation.Remark45::remark_4_5.weakLpTendsto_half_add
 Main.Theorem51 -hard-> Occupation.Remark45::remark_4_5.weakLpTendsto_posPart
 Main.Theorem51 -hard-> Occupation.Remark45::remark_4_5_term_eq
 Main.Theorem51Steps -hard-> Main.Proposition53Proof
+Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -3427,6 +3444,7 @@ Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.tendsto_lintegral_trunca
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.tendsto_movingAverage
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.truncate
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof
+Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -4283,6 +4301,7 @@ Smooth.DiscreteQuadraticVariation -hard-> Smooth.HasScalarQuadraticVariation
 Smooth.DiscreteQuadraticVariation -hard-> Smooth.HasScalarQuadraticVariation::HasScalarQuadraticVariation.qvExt
 Smooth.DiscreteQuadraticVariation -hard-> Smooth.HasScalarQuadraticVariation::HasScalarQuadraticVariation.qvExt_monotone
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof
+Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -4741,6 +4760,7 @@ Sobolev.IsWeakDerivative -hard-> Sobolev.WeakDerivativeBasic::IsWeakDerivative.a
 Sobolev.IsWeakDerivative -hard-> Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero
 Sobolev.IsWeakGradient -hard-> Main.Proposition53
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof
+Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
@@ -5478,6 +5498,7 @@ Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_l
 Sobolev.MemW2PlusS -hard-> Sobolev.MemW2Plus
 Sobolev.MemWLoc -hard-> Main.Proposition53
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof
+Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn
