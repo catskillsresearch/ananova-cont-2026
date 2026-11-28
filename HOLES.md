@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:45:33Z  
-**`sorry` occurrences:** 206 · 72 open · 162 blocked · 706 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 630} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:46:27Z  
+**`sorry` occurrences:** 206 · 72 open · 162 blocked · 707 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 631} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -249,6 +249,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr` | subgoal of Theorem 2.6, T6.2 helper, test-derivative commutation | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap` | subgoal of Theorem 2.6, T6.2 helper, Schwarz symmetry | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm` | subgoal of Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift` | subgoal of Theorem 2.6, T5.1e.12: Tonelli: `∫∫ F(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.list_get_cons` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform` | subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |

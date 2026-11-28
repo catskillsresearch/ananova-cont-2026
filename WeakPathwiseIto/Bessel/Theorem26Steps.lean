@@ -634,6 +634,29 @@ theorem enorm_mollify_rpow_le {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → �
         rw [← ENNReal.rpow_mul, inv_mul_cancel₀ (by linarith), ENNReal.rpow_one]
     _ = _ := by rw [hν]; exact lintegral_congr fun y => mul_comm _ _
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.12: Tonelli: `∫∫ F(y) ψ(x - y) dy dx = ∫ F` when `∫ ψ = 1`). -/
+theorem lintegral_lintegral_mul_shift {d : ℕ} {F : Rd d → ℝ≥0∞} (hF : AEMeasurable F volume)
+    {ψ : Rd d → ℝ} (hψ0 : ∀ x, 0 ≤ ψ x) (hψc : Continuous ψ) (hψi : Integrable ψ)
+    (hψ1 : ∫ x, ψ x = 1) :
+    ∫⁻ x, ∫⁻ y, F y * ENNReal.ofReal (ψ (x - y)) = ∫⁻ y, F y := by
+  have hψm : Measurable fun z : Rd d => ENNReal.ofReal (ψ z) :=
+    ENNReal.measurable_ofReal.comp hψc.measurable
+  have hm : AEMeasurable (Function.uncurry fun x y : Rd d => F y * ENNReal.ofReal (ψ (x - y)))
+      (volume.prod volume) := by
+    have h1 : AEMeasurable (fun q : Rd d × Rd d => F q.2) (volume.prod volume) :=
+      hF.comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_snd
+    have h2 : Measurable fun q : Rd d × Rd d => ENNReal.ofReal (ψ (q.1 - q.2)) :=
+      hψm.comp (measurable_fst.sub measurable_snd)
+    exact h1.mul h2.aemeasurable
+  rw [lintegral_lintegral_swap hm]
+  have hone : ∫⁻ z, ENNReal.ofReal (ψ z) = 1 := by
+    rw [← ofReal_integral_eq_lintegral_ofReal hψi (Eventually.of_forall hψ0), hψ1,
+      ENNReal.ofReal_one]
+  refine lintegral_congr fun y => ?_
+  rw [lintegral_const_mul (F y) (f := fun x => ENNReal.ofReal (ψ (x - y)))
+      (hψm.comp (measurable_id.sub_const y)),
+    lintegral_sub_right_eq_self (fun z => ENNReal.ofReal (ψ z)) y, hone, mul_one]
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
