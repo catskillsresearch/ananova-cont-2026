@@ -888,7 +888,29 @@ theorem exists_smooth_tendsto_memW_of_hasCompactSupport {d : ℕ} {p : ℝ} (hp 
     ∃ φ : ℕ → Rd d → ℝ, (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (φ n) ∧
         HasCompactSupport (φ n)) ∧
       Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (φ n - F)) atTop (𝓝 0) := by
-  sorry
+  obtain ⟨ψ, hψs, hψc, hψ0, hψ1, hψb⟩ := theorem_2_1_first.exists_mollifier (d := d)
+  have hp' : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  have hFl : LocallyIntegrable F := hF.1.locallyIntegrable hp'
+  refine ⟨fun n x => ∫ y, F y * ψ n (x - y),
+    fun n => ⟨contDiff_mollify hFl (hψs n) (hψc n), hasCompactSupport_mollify hFc (hψc n)⟩, ?_⟩
+  have hmi : ∀ α ∈ MemW.multiIndices d 1, IsWeakDerivative.order α ≤ 1 :=
+    fun α hα => (Finset.mem_filter.1 hα).2
+  choose! g hg hgp using fun α (hα : IsWeakDerivative.order α ≤ 1) => hF.2 α hα
+  have hbound : ∀ n, MemW.norm 1 (ENNReal.ofReal p) ((fun x => ∫ y, F y * ψ n (x - y)) - F) ≤
+      ∑ α ∈ MemW.multiIndices d 1,
+        eLpNorm ((fun x => ∫ y, g α y * ψ n (x - y)) - g α) (ENNReal.ofReal p) volume := by
+    intro n
+    unfold MemW.norm
+    refine Finset.sum_le_sum fun α hα => ?_
+    have hd := isWeakDerivative_add
+      (isWeakDerivative_mollify (hmi α hα) (hg α (hmi α hα)) (hψs n) (hψc n))
+      (isWeakDerivative_neg (hg α (hmi α hα)))
+    rw [← sub_eq_add_neg, ← sub_eq_add_neg] at hd
+    exact iInf₂_le _ hd
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => zero_le) hbound
+  rw [show (0 : ℝ≥0∞) = ∑ _α ∈ MemW.multiIndices d 1, (0 : ℝ≥0∞) by simp]
+  exact tendsto_finsetSum _ fun α hα => tendsto_eLpNorm_mollify hp (hgp α (hmi α hα)) hψ0
+    (fun n => (hψs n).continuous) hψc hψ1 hψb
 
 /-- **Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in
 `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)). -/
