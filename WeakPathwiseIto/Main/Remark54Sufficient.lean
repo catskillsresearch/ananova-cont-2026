@@ -118,7 +118,14 @@ theorem memWLoc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
 components). -/
 theorem exists_weakGradient {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 1 p F) :
     ∃ G : Rd d → Rd d, IsWeakGradient F G ∧ ∀ i, MemLp (fun x => Rd.coord i (G x)) p := by
-  sorry
+  have h1 : ∀ i : Fin d, ∃ g : Rd d → ℝ, IsWeakDerivative (Pi.single i 1) F g ∧ MemLp g p :=
+    fun i => hF.2 _ (by simp [IsWeakDerivative.order, Pi.single_apply])
+  choose g hg using h1
+  have hc : ∀ x i, Rd.coord i (∑ j, g j x • Rd.basisVec j) = g i x := fun x i => by
+    simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
+  refine ⟨fun x => ∑ j, g j x • Rd.basisVec j, fun i => ?_, fun i => ?_⟩
+  · simp only [hc]; exact (hg i).1
+  · simp only [hc]; exact (hg i).2
 
 /-- **Subgoal** (Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the
 gradient components, `∂_j (∂_i F) = (∇²F)_{ij}`). -/

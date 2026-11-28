@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:09:41Z",
+ "updated": "2026-11-28T18:10:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 219,
+ "sorryCount": 218,
  "counts": {
-  "open": 90,
-  "blocked": 155,
-  "done": 591
+  "open": 89,
+  "blocked": 154,
+  "done": 593
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 90,
-  "blocked": 134,
-  "done": 515
+  "open": 89,
+  "blocked": 133,
+  "done": 517
  },
  "untagged": [],
  "legend": {
@@ -9063,7 +9063,6 @@
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
-    "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp",
     "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
@@ -9804,7 +9803,6 @@
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.continuous_movingAverage",
-    "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
@@ -9885,12 +9883,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 30 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 29 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 30,
+     "deep": 29,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -10003,15 +10001,15 @@
    ],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 53.0,
+    "score": 51.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 2 binders; cites 6; 6 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 6; 5 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 6,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10195,12 +10193,12 @@
     "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 2 binders; cites 8; 12 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 8; 11 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 8,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -11659,11 +11657,10 @@
    "doc": "**Subgoal** (L2.E, the moving average keeps the bound `C`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -11671,26 +11668,8 @@
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.norm_movingAverage_le — subgoal of L2.E, the moving average keeps the bound `C` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "67 tokens; 1 binders; cites 1",
-    "features": {
-     "tokens": 67,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "sorry: itoL2.norm_movingAverage_le — subgoal of L2.E, the moving average keeps the bound `C` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.norm_truncate_le",
@@ -12764,12 +12743,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 53 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 52 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 53,
+     "deep": 52,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13009,12 +12988,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 83 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 82 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 83,
+     "deep": 82,
      "heavy": [
       "Itô integral"
      ],
@@ -14432,12 +14411,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 40 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 39 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 40,
+     "deep": 39,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14505,12 +14484,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 50 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 49 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 50,
+     "deep": 49,
      "heavy": [
       "Itô integral"
      ],
@@ -21648,11 +21627,10 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 26,
+   "sorryCount": 25,
    "holes": [
     "memWLoc_of_two_le",
     "memWLoc_of_grad",
-    "exists_weakGradient",
     "isWeakDerivative_gradient_coord",
     "gagliardo_hessian_coord_le",
     "lintegral_compl_kernel_ge",
@@ -21740,7 +21718,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
@@ -21763,7 +21740,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "26 sorry: memWLoc_of_two_le, memWLoc_of_grad, exists_weakGradient, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_b_two_le, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "25 sorry: memWLoc_of_two_le, memWLoc_of_grad, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_b_two_le, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -22059,7 +22036,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one"
@@ -22148,10 +22124,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.exists_weakGradient"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22160,11 +22134,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Sobolev.IsWeakGradient",
@@ -22173,26 +22146,8 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne"
-   ],
-   "detail": "sorry: remark_5_4.sufficient.exists_weakGradient — subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "60 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 60,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.exists_weakGradient — subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a",
@@ -22609,7 +22564,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient"
    ],
@@ -22680,7 +22634,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
@@ -22746,7 +22699,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
    ],
@@ -22794,7 +22746,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -22805,8 +22757,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
+    "Main.Remark54DimOne"
    ],
    "detail": "sorry: remark_5_4.sufficient.isWeakDerivative_gradient_coord — subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -73578,14 +73529,14 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 33,
+   "T1": 1,
+   "T2": 31,
    "T3": 35,
    "T4": 20,
    "T5": 2
   },
   "blocked": {
-   "T1": 2,
+   "T1": 1,
    "T2": 22,
    "T3": 33,
    "T4": 45,

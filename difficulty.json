@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-28T18:09:41Z",
+ "updated": "2026-11-28T18:10:47Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 33,
+   "T1": 1,
+   "T2": 31,
    "T3": 35,
    "T4": 20,
    "T5": 2
   },
   "blocked": {
-   "T1": 2,
+   "T1": 1,
    "T2": 22,
    "T3": 33,
    "T4": 45,
@@ -18,6 +18,24 @@
   }
  },
  "open": [
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
+   "score": 18.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "97 tokens; 2 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 97,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F"
+  },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "score": 23.8,
@@ -55,24 +73,6 @@
    "paper": "subgoal of Theorem 2.9, maximal function of a potential"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
-   "score": 24.5,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "60 tokens; 3 binders; cites 0",
-   "features": {
-    "tokens": 60,
-    "binders": 3,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
    "score": 25.0,
    "tier": "T2",
@@ -107,24 +107,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
-   "score": 26.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "67 tokens; 1 binders; cites 1",
-   "features": {
-    "tokens": 67,
-    "binders": 1,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, the moving average keeps the bound `C`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
@@ -1735,24 +1717,6 @@
    "paper": "subgoal of P53.C, the stopped clock is adapted"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
-   "score": 18.2,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "97 tokens; 2 binders; cites 1; looks like bookkeeping",
-   "features": {
-    "tokens": 97,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F"
-  },
-  {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
    "score": 20.2,
    "tier": "T2",
@@ -2563,6 +2527,24 @@
    "paper": "subgoal of L2.M, martingale property"
   },
   {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "score": 51.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 2 binders; cites 6; 5 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 6,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
    "score": 51.7,
    "tier": "T3",
@@ -2635,24 +2617,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1`"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-   "score": 53.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 2 binders; cites 6; 6 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 2,
-    "uses": 6,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, density"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
@@ -2843,12 +2807,12 @@
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 40 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 39 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 40,
+    "deep": 39,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2987,12 +2951,12 @@
    "score": 59.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "66 tokens; 2 binders; cites 8; 12 more unfinished underneath",
+   "reason": "66 tokens; 2 binders; cites 8; 11 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 2,
     "uses": 8,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3551,12 +3515,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 53 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 52 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 53,
+    "deep": 52,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3972,12 +3936,12 @@
    "score": 86.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "53 tokens; 2 binders; cites 10; 30 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+   "reason": "53 tokens; 2 binders; cites 10; 29 more unfinished underneath; heavy: Doob, Borel–Cantelli",
    "features": {
     "tokens": 53,
     "binders": 2,
     "uses": 10,
-    "deep": 30,
+    "deep": 29,
     "heavy": [
      "Doob",
      "Borel–Cantelli"
@@ -4073,12 +4037,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 50 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 49 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 50,
+    "deep": 49,
     "heavy": [
      "Itô integral"
     ],
@@ -4211,12 +4175,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 83 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 82 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 83,
+    "deep": 82,
     "heavy": [
      "Itô integral"
     ],
