@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Sobolev.MemW
+public import WeakPathwiseIto.Sobolev.Theorem21First
 
 /-! # Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition
 
@@ -506,11 +507,236 @@ theorem isWeakDerivative_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ}
   rw [key]
   ring
 
+section
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, test-derivative commutation): if two direction tuples give the same `n`-th derivative everywhere, prepending a direction preserves equality of the `(n+1)`-th derivative. -/
+theorem iteratedFDeriv_cons_congr {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f) {n : ℕ} (x a : E)
+    (u u' : Fin n → E) (h : ∀ y, iteratedFDeriv ℝ n f y u' = iteratedFDeriv ℝ n f y u) :
+    iteratedFDeriv ℝ (n + 1) f x (Fin.cons a u') = iteratedFDeriv ℝ (n + 1) f x (Fin.cons a u) := by
+  have hd : DifferentiableAt ℝ (iteratedFDeriv ℝ n f) x :=
+    (hf.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)) x
+  rw [iteratedFDeriv_succ_apply_left, iteratedFDeriv_succ_apply_left]
+  simp only [Fin.cons_zero, Fin.tail_cons]
+  rw [← fderiv_continuousMultilinear_apply_const_apply hd,
+    ← fderiv_continuousMultilinear_apply_const_apply hd]
+  congr 2
+  funext y
+  exact h y
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, Schwarz symmetry): for a smooth `f` the first two directions of `D^{n+2} f` can be swapped. -/
+theorem iteratedFDeriv_cons_cons_swap {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f) {n : ℕ} (x a b : E)
+    (r : Fin n → E) :
+    iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b r)) =
+      iteratedFDeriv ℝ (n + 2) f x (Fin.cons b (Fin.cons a r)) := by
+  set g := iteratedFDeriv ℝ n f with hg_def
+  have hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g := hf.iteratedFDeriv_right (by simp)
+  have hg1 : Differentiable ℝ g := hg.differentiable (by simp)
+  have hg2 : Differentiable ℝ (fderiv ℝ g) := (hg.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).differentiable (by simp)
+  have hd1 : Differentiable ℝ (iteratedFDeriv ℝ (n + 1) f) :=
+    hf.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)
+  have hsymm : IsSymmSndFDerivAt ℝ g x :=
+    hg.contDiffAt.isSymmSndFDerivAt (by simp)
+  have key : ∀ a b, iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b r)) =
+      fderiv ℝ (fderiv ℝ g) x a b r := by
+    intro a b
+    rw [iteratedFDeriv_succ_apply_left]
+    simp only [Fin.cons_zero, Fin.tail_cons]
+    rw [← fderiv_continuousMultilinear_apply_const_apply (hd1 x)]
+    have h1 : (fun y => iteratedFDeriv ℝ (n + 1) f y (Fin.cons b r)) = fun y => fderiv ℝ g y b r := by
+      funext y; rw [iteratedFDeriv_succ_apply_left]; simp [g]
+    rw [h1]
+    have h2 : DifferentiableAt ℝ (fun y => fderiv ℝ g y b) x := by
+      exact ((hg2 x).clm_apply (differentiableAt_const b))
+    rw [fderiv_continuousMultilinear_apply_const_apply h2]
+    rw [fderiv_clm_apply (hg2 x) (differentiableAt_const b)]
+    simp
+  rw [key, key, hsymm]
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): transport of `iteratedFDeriv` along an equality of orders. -/
+theorem iteratedFDeriv_cast {f : E → F} {n n' : ℕ} (h : n = n') (x : E) (v : Fin n → E)
+    (v' : Fin n' → E) (hv : ∀ k, v k = v' (Fin.cast h k)) :
+    iteratedFDeriv ℝ n f x v = iteratedFDeriv ℝ n' f x v' := by
+  subst h; congr 1; funext k; simpa using hv k
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): `(a :: l).get = Fin.cons a l.get`. -/
+theorem list_get_cons {α : Type*} (a : α) (l : List α) :
+    (fun k : Fin (l.length + 1) => (a :: l).get k) = Fin.cons a (fun k => l.get k) := by
+  funext k; refine Fin.cases ?_ (fun k => ?_) k <;> simp
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions): `D^n f x` evaluated along a list of directions only depends on the list up to permutation. -/
+theorem iteratedFDeriv_list_perm {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f)
+    {l l' : List E} (h : l.Perm l') (x : E) :
+    iteratedFDeriv ℝ l.length f x (fun k => l.get k) =
+      iteratedFDeriv ℝ l'.length f x (fun k => l'.get k) := by
+  have := @iteratedFDeriv_cons_congr.{0, 0}
+  have := @iteratedFDeriv_cons_cons_swap.{0, 0}
+  have := @iteratedFDeriv_cast.{0, 0}
+  have := @list_get_cons.{0}
+  induction h generalizing x with
+  | nil => rfl
+  | @cons a l l' h ih =>
+    have hlen : l.length = l'.length := h.length_eq
+    show iteratedFDeriv ℝ (l.length + 1) f x (fun k => (a :: l).get k) =
+      iteratedFDeriv ℝ (l'.length + 1) f x (fun k => (a :: l').get k)
+    rw [list_get_cons, list_get_cons]
+    set w : Fin l.length → E := fun k => l'.get (Fin.cast hlen k)
+    have hw : ∀ y, iteratedFDeriv ℝ l.length f y w = iteratedFDeriv ℝ l.length f y (fun k => l.get k) := by
+      intro y; rw [ih y]; exact iteratedFDeriv_cast (f := f) hlen y _ _ (fun k => rfl)
+    rw [← iteratedFDeriv_cons_congr hf x a _ _ hw]
+    apply iteratedFDeriv_cast (by omega)
+    intro k
+    refine Fin.cases ?_ (fun k => ?_) k
+    · simp
+    · simp [w]
+  | swap a b l =>
+    show iteratedFDeriv ℝ (l.length + 2) f x (fun k => (b :: a :: l).get k) =
+      iteratedFDeriv ℝ (l.length + 2) f x (fun k => (a :: b :: l).get k)
+    have e : ∀ c d : E, (fun k : Fin (l.length + 2) => (c :: d :: l).get k) =
+        Fin.cons c (Fin.cons d (fun k => l.get k)) := by
+      intro c d; funext k
+      refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => ?_) k) k <;> simp
+    rw [e, e, iteratedFDeriv_cons_cons_swap hf]
+  | trans _ _ ih1 ih2 => rw [ih1, ih2]
+end
+
+variable {d : ℕ}
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): the direction list of `α + e_j` is a permutation of `e_j :: directions α`. -/
+theorem directions_add_single_perm (α : Fin d → ℕ) (j : Fin d) :
+    (IsWeakDerivative.directions (α + Pi.single j 1)).Perm
+      (Rd.basisVec j :: IsWeakDerivative.directions α) := by
+  classical
+  rw [List.perm_iff_count]
+  intro c
+  simp only [IsWeakDerivative.directions, List.count_cons, List.count_flatMap]
+  rw [← List.ofFn_eq_map, ← List.ofFn_eq_map, List.sum_ofFn, List.sum_ofFn]
+  simp only [Function.comp_apply, Pi.add_apply, List.replicate_add, List.count_append]
+  rw [Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_eq_single j]
+  · simp [List.count_singleton]
+  · intro i _ hij; simp [hij]
+  · simp
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): `|α + e_j| = |α| + 1`. -/
+theorem order_add_single (α : Fin d → ℕ) (j : Fin d) :
+    IsWeakDerivative.order (α + Pi.single j 1) = IsWeakDerivative.order α + 1 := by
+  simp [IsWeakDerivative.order, Finset.sum_add_distrib]
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): `D^α φ` is smooth for smooth `φ`. -/
+theorem contDiff_testDeriv {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+    (α : Fin d → ℕ) :
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (IsWeakDerivative.testDeriv α φ) := by
+  unfold IsWeakDerivative.testDeriv
+  have h := hφ.iteratedFDeriv_right (m := ((⊤ : ℕ∞) : WithTop ℕ∞))
+    (i := (IsWeakDerivative.directions α).length) (by simp)
+  exact (ContinuousMultilinearMap.apply ℝ (fun _ => Rd d) ℝ
+    (fun k => (IsWeakDerivative.directions α).get k)).contDiff.comp h
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): `D^α φ` has compact support when `φ` does. -/
+theorem hasCompactSupport_testDeriv {φ : Rd d → ℝ} (hφc : HasCompactSupport φ)
+    (α : Fin d → ℕ) : HasCompactSupport (IsWeakDerivative.testDeriv α φ) := by
+  unfold IsWeakDerivative.testDeriv
+  set v : Fin (IsWeakDerivative.directions α).length → Rd d :=
+    fun k => (IsWeakDerivative.directions α).get k
+  exact (hφc.iteratedFDeriv (𝕜 := ℝ) (IsWeakDerivative.directions α).length).comp_left
+    (g := fun L : ContinuousMultilinearMap ℝ (fun _ : Fin _ => Rd d) ℝ => L v) rfl
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, commuting test derivatives): `D^{α+e_j} φ = ∂_j (D^α φ)` for smooth `φ`. -/
+theorem testDeriv_add_single {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+    (α : Fin d → ℕ) (j : Fin d) (x : Rd d) :
+    IsWeakDerivative.testDeriv (α + Pi.single j 1) φ x =
+      IsWeakDerivative.testDeriv (Pi.single j 1) (IsWeakDerivative.testDeriv α φ) x := by
+  have := @iteratedFDeriv_list_perm.{0, 0}
+  have := @directions_add_single_perm
+  have := @list_get_cons.{0}
+  rw [theorem_2_1_first.testDeriv_single]
+  unfold IsWeakDerivative.testDeriv
+  rw [iteratedFDeriv_list_perm hφ (directions_add_single_perm α j) x]
+  show iteratedFDeriv ℝ ((IsWeakDerivative.directions α).length + 1) φ x
+    (fun k : Fin ((IsWeakDerivative.directions α).length + 1) =>
+      (Rd.basisVec j :: IsWeakDerivative.directions α).get k) = _
+  rw [list_get_cons, iteratedFDeriv_succ_apply_left]
+  simp only [Fin.cons_zero, Fin.tail_cons]
+  rw [fderiv_continuousMultilinear_apply_const_apply
+    ((hφ.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)) x)]
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^α D` weakly, then `g = D^{α+e_j} F` weakly. -/
+theorem isWeakDerivative_add_single {α : Fin d → ℕ} {j : Fin d} {F D g : Rd d → ℝ}
+    (hD : IsWeakDerivative (Pi.single j 1) F D) (hg : IsWeakDerivative α D g) :
+    IsWeakDerivative (α + Pi.single j 1) F g := by
+  have := @testDeriv_add_single
+  have := @contDiff_testDeriv
+  have := @hasCompactSupport_testDeriv
+  have := @order_add_single
+  refine ⟨hD.1, hg.2.1, fun φ hφ hφc => ?_⟩
+  have e : (fun x => F x * IsWeakDerivative.testDeriv (α + Pi.single j 1) φ x) =
+      fun x => F x * IsWeakDerivative.testDeriv (Pi.single j 1)
+        (IsWeakDerivative.testDeriv α φ) x := by
+    funext x; rw [testDeriv_add_single hφ]
+  rw [e, hD.2.2 _ (contDiff_testDeriv hφ α) (hasCompactSupport_testDeriv hφc α),
+    hg.2.2 φ hφ hφc, order_add_single]
+  have h1 : IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  rw [h1]; ring
+
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^{α+e_j} F` weakly, then `g = D^α D` weakly. -/
+theorem isWeakDerivative_of_add_single {α : Fin d → ℕ} {j : Fin d} {F D g : Rd d → ℝ}
+    (hD : IsWeakDerivative (Pi.single j 1) F D) (hg : IsWeakDerivative (α + Pi.single j 1) F g) :
+    IsWeakDerivative α D g := by
+  have := @testDeriv_add_single
+  have := @contDiff_testDeriv
+  have := @hasCompactSupport_testDeriv
+  have := @order_add_single
+  refine ⟨hD.2.1, hg.2.1, fun φ hφ hφc => ?_⟩
+  have h1 : IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  have hD' := hD.2.2 _ (contDiff_testDeriv hφ α) (hasCompactSupport_testDeriv hφc α)
+  have hg' := hg.2.2 φ hφ hφc
+  have e : (fun x => F x * IsWeakDerivative.testDeriv (α + Pi.single j 1) φ x) =
+      fun x => F x * IsWeakDerivative.testDeriv (Pi.single j 1)
+        (IsWeakDerivative.testDeriv α φ) x := by
+    funext x; rw [testDeriv_add_single hφ]
+  rw [e, hD', h1, order_add_single] at hg'
+  have : ∫ x, D x * IsWeakDerivative.testDeriv α φ x =
+      (-1) * ((-1) ^ 1 * ∫ x, D x * IsWeakDerivative.testDeriv α φ x) := by ring
+  rw [this, hg']; ring
+
 /-- **Subgoal** (Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`). -/
 theorem memW_succ_iff {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {F : Rd d → ℝ} :
     MemW (k + 1) p F ↔ MemW 1 p F ∧ ∀ j : Fin d, ∃ D : Rd d → ℝ,
       IsWeakDerivative (Pi.single j 1) F D ∧ MemW k p D := by
-  sorry
+  have := @isWeakDerivative_add_single
+  have := @isWeakDerivative_of_add_single
+  have := @order_add_single
+  have h1 : ∀ j : Fin d, IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := fun j => by
+    simp [IsWeakDerivative.order]
+  constructor
+  · intro h
+    refine ⟨⟨h.1, fun α hα => h.2 α (by omega)⟩, fun j => ?_⟩
+    obtain ⟨D, hD, hDp⟩ := h.2 (Pi.single j 1) (by rw [h1]; omega)
+    refine ⟨D, hD, hDp, fun α hα => ?_⟩
+    obtain ⟨g, hg, hgp⟩ := h.2 (α + Pi.single j 1) (by rw [order_add_single]; omega)
+    exact ⟨g, isWeakDerivative_of_add_single hD hg, hgp⟩
+  · rintro ⟨hF, hD⟩
+    refine ⟨hF.1, fun α hα => ?_⟩
+    by_cases hα0 : α = 0
+    · subst hα0
+      exact hF.2 0 (by simp [IsWeakDerivative.order])
+    obtain ⟨j, hj⟩ := Function.ne_iff.1 hα0
+    set α' : Fin d → ℕ := α - Pi.single j 1 with hα'
+    have hαeq : α = α' + Pi.single j 1 := by
+      funext i
+      by_cases hij : i = j
+      · subst hij; simp [hα']; simp at hj; omega
+      · simp [hα', hij]
+    obtain ⟨D, hDj, hDk⟩ := hD j
+    have hord : IsWeakDerivative.order α' ≤ k := by
+      have := order_add_single α' j; rw [← hαeq] at this; omega
+    obtain ⟨g, hg, hgp⟩ := hDk.2 α' hord
+    exact ⟨g, hαeq ▸ isWeakDerivative_add_single hDj hg, hgp⟩
 
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/

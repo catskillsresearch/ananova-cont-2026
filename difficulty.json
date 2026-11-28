@@ -1,41 +1,23 @@
 {
- "updated": "2026-11-28T18:28:10Z",
+ "updated": "2026-11-28T18:37:12Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 23,
-   "T3": 36,
+   "T2": 22,
+   "T3": 37,
    "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 20,
-   "T3": 33,
+   "T3": 32,
    "T4": 43,
    "T5": 33
   }
  },
  "open": [
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
-   "score": 25.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "72 tokens; 2 binders; cites 0",
-   "features": {
-    "tokens": 72,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`"
-  },
   {
    "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
    "score": 26.7,
@@ -737,6 +719,24 @@
     "light": false
    },
    "paper": "subgoal of L2.M, common refinement, step 2: refining the grid"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "score": 42.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "125 tokens; 5 binders; cites 1",
+   "features": {
+    "tokens": 125,
+    "binders": 5,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
@@ -2137,36 +2137,18 @@
    "score": 42.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "69 tokens; 1 binders; cites 1; 32 more unfinished underneath",
+   "reason": "69 tokens; 1 binders; cites 1; 31 more unfinished underneath",
    "features": {
     "tokens": 69,
     "binders": 1,
     "uses": 1,
-    "deep": 32,
+    "deep": 31,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Theorem 2.9, Bessel representation via Theorem 2.6"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
-   "score": 42.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "125 tokens; 5 binders; cites 1",
-   "features": {
-    "tokens": 125,
-    "binders": 5,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
@@ -2389,12 +2371,12 @@
    "score": 51.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "55 tokens; 1 binders; cites 4; 28 more unfinished underneath",
+   "reason": "55 tokens; 1 binders; cites 4; 27 more unfinished underneath",
    "features": {
     "tokens": 55,
     "binders": 1,
     "uses": 4,
-    "deep": 28,
+    "deep": 27,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2983,12 +2965,12 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "108 tokens; 2 binders; cites 4; 30 more unfinished underneath",
+   "reason": "108 tokens; 2 binders; cites 4; 29 more unfinished underneath",
    "features": {
     "tokens": 108,
     "binders": 2,
     "uses": 4,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3059,12 +3041,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 33 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 32 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 33,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -3576,12 +3558,12 @@
    "score": 81.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "209 tokens; 4 binders; cites 6; 26 more unfinished underneath",
+   "reason": "209 tokens; 4 binders; cites 6; 25 more unfinished underneath",
    "features": {
     "tokens": 209,
     "binders": 4,
     "uses": 6,
-    "deep": 26,
+    "deep": 25,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3655,12 +3637,12 @@
    "score": 84.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "46 tokens; 0 binders; cites 3; 44 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "reason": "46 tokens; 0 binders; cites 3; 43 more unfinished underneath; heavy: AM71; cites literature/standard",
    "features": {
     "tokens": 46,
     "binders": 0,
     "uses": 3,
-    "deep": 44,
+    "deep": 43,
     "heavy": [
      "AM71"
     ],

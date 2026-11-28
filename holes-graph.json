@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:28:10Z",
+ "updated": "2026-11-28T18:37:12Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 207,
+ "sorryCount": 206,
  "counts": {
   "open": 82,
-  "blocked": 151,
-  "done": 604
+  "blocked": 150,
+  "done": 617
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 82,
-  "blocked": 130,
-  "done": 528
+  "blocked": 129,
+  "done": 541
  },
  "untagged": [],
  "legend": {
@@ -4696,7 +4696,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 36,
+   "sorryCount": 35,
    "holes": [
     "besselKernel_conv",
     "potential_potential",
@@ -4726,7 +4726,6 @@
     "exists_smooth_tendsto_memW",
     "eq_potential_of_smooth",
     "bessel_of_memW_one",
-    "memW_succ_iff",
     "memW_norm_succ_equiv",
     "bessel_succ_iff",
     "mem_iff_succ",
@@ -4737,7 +4736,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 40
+    "theorem": 52
    },
    "paperGoal": false,
    "verified": false,
@@ -4749,7 +4748,9 @@
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
@@ -4762,13 +4763,21 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+    "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+    "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -4778,6 +4787,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -4788,8 +4798,10 @@
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -4814,7 +4826,6 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
@@ -4829,7 +4840,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "36 sorry: besselKernel_conv, potential_potential, fourier_potential, exists_schwartz_tendsto, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, memW_succ_iff, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+   "detail": "35 sorry: besselKernel_conv, potential_potential, fourier_potential, exists_schwartz_tendsto, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -4863,7 +4874,8 @@
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.besselKernel_conv — subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -4919,7 +4931,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -4977,7 +4990,8 @@
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential"
@@ -4999,6 +5013,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "label": "contDiff_testDeriv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): `D^α φ` is smooth for smooth `φ`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.contDiff_testDeriv — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -5029,7 +5075,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.dim_zero — subgoal of Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with equal norms (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -5049,6 +5096,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+   "label": "directions_add_single_perm",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): the direction list of `α + e_j` is a permutation of `e_j :: directions α`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.directions_add_single_perm — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
@@ -5079,7 +5158,8 @@
     "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_besselKernel — subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -5116,7 +5196,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -5176,7 +5257,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -5237,7 +5319,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
@@ -5294,7 +5377,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform"
@@ -5354,7 +5438,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
@@ -5411,7 +5496,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.exists_schwartz_tendsto — subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -5461,7 +5547,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.exists_smooth_tendsto_memW — subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -5516,7 +5603,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
@@ -5574,7 +5662,8 @@
     "Bessel.BesselKernel::besselKernel.fourier_eq",
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.fourier_potential — subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -5628,7 +5717,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
@@ -5689,7 +5779,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
@@ -5718,6 +5809,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "label": "hasCompactSupport_testDeriv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): `D^α φ` has compact support when `φ` does.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.hasCompactSupport_testDeriv — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
@@ -5751,7 +5874,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -5805,7 +5929,8 @@
     "Bessel.BesselKernel::besselKernel.fourier_eq",
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_besselKernel — subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -5836,7 +5961,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_potential_mul — subgoal of Theorem 2.6, T6.1 helper, Fubini for Bessel potentials (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -5872,7 +5998,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
@@ -5896,6 +6023,78 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "label": "isWeakDerivative_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^α D` weakly, then `g = D^{α+e_j} F` weakly.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_add_single — subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "label": "isWeakDerivative_of_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^{α+e_j} F` weakly, then `g = D^α D` weakly.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_of_add_single — subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
@@ -5926,7 +6125,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.isWeakDerivative_of_tendsto — subgoal of Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -5976,7 +6176,8 @@
     "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.isWeakDerivative_potential — subgoal of Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials: `∂_j (g_α ⋆ F (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -6018,7 +6219,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -6045,6 +6247,169 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "label": "iteratedFDeriv_cast",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): transport of `iteratedFDeriv` along an equality of orders.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iteratedFDeriv_cast — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "label": "iteratedFDeriv_cons_congr",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, test-derivative commutation",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, test-derivative commutation): if two direction tuples give the same `n`-th derivative everywhere, prepending a direction preserves equality of the `(n+1)`-th derivative.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iteratedFDeriv_cons_congr — subgoal of Theorem 2.6, T6.2 helper, test-derivative commutation (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "label": "iteratedFDeriv_cons_cons_swap",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, Schwarz symmetry",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, Schwarz symmetry): for a smooth `f` the first two directions of `D^{n+2} f` can be swapped.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iteratedFDeriv_cons_cons_swap — subgoal of Theorem 2.6, T6.2 helper, Schwarz symmetry (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "label": "iteratedFDeriv_list_perm",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions): `D^n f x` evaluated along a list of directions only depends on the list up to permutation.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+    "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iteratedFDeriv_list_perm — subgoal of Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "label": "list_get_cons",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): `(a :: l).get = Fin.cons a l.get`.",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.list_get_cons — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
@@ -6080,7 +6445,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -6134,15 +6500,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.memW_norm_succ_equiv — subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 42.3,
@@ -6194,7 +6559,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -6230,10 +6596,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.memW_succ_iff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -6242,33 +6606,20 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.memW_succ_iff — subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 25.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "72 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 72,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.memW_succ_iff — subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
@@ -6303,7 +6654,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -6316,12 +6668,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 28 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 27 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 28,
+     "deep": 27,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6364,14 +6716,14 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
+    "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
    ],
    "detail": "sorry: theorem_2_6.mem_iff_succ — subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -6424,7 +6776,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -6437,12 +6790,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 30 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 29 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 30,
+     "deep": 29,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6485,7 +6838,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -6500,12 +6854,12 @@
     "score": 81.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "209 tokens; 4 binders; cites 6; 26 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6; 25 more unfinished underneath",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6543,7 +6897,8 @@
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective"
@@ -6565,6 +6920,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "label": "order_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper): `|α + e_j| = |α| + 1`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.order_add_single — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -6597,7 +6984,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -6654,7 +7042,8 @@
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
@@ -6706,7 +7095,8 @@
    "status": "open",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.rieszKernel_bounds — subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6756,7 +7146,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszTransform — subgoal of Theorem 2.6, T2.0: the Riesz transform ([Ste70, Ch. II §4.2] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -6792,7 +7183,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform"
@@ -6848,7 +7240,8 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg"
@@ -6897,7 +7290,8 @@
    "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.steinCoeff — subgoal of Theorem 2.6, T3.0: Stein's coefficients `A_m` of `√(1 - t (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -6932,7 +7326,8 @@
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "sorry: theorem_2_6.steinCoeff_nonneg — subgoal of Theorem 2.6, T3.1: `A_m ≥ 0` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6982,7 +7377,8 @@
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.steinOperator — subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
@@ -7017,7 +7413,8 @@
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
@@ -7041,6 +7438,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "label": "testDeriv_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.2 helper, commuting test derivatives): `D^{α+e_j} φ = ∂_j (D^α φ)` for smooth `φ`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+    "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+    "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.testDeriv_add_single — subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -7074,7 +7507,8 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
-    "Sobolev.MemW"
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -7432,12 +7866,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 32 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 31 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 32,
+     "deep": 31,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7709,12 +8143,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 33 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 32 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 33,
+     "deep": 32,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -26990,12 +27424,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 44 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 43 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 44,
+     "deep": 43,
      "heavy": [
       "AM71"
      ],
@@ -39391,7 +39825,17 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
    "kind": "hard"
   },
   {
@@ -39456,6 +39900,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "hard"
   },
@@ -39476,6 +39925,16 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
    "kind": "hard"
   },
@@ -39487,6 +39946,31 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "kind": "hard"
   },
   {
@@ -39532,6 +40016,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
   {
@@ -39582,6 +40071,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "hard"
   },
   {
@@ -40785,6 +41279,21 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -40797,6 +41306,16 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "uses"
   },
   {
@@ -40985,6 +41504,21 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -41030,6 +41564,26 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -41062,6 +41616,61 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "uses"
   },
   {
@@ -41207,6 +41816,26 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "kind": "uses"
   },
   {
@@ -41437,6 +42066,21 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
    "kind": "uses"
   },
   {
@@ -60561,7 +61205,17 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
    "kind": "hard"
   },
   {
@@ -60626,6 +61280,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "hard"
   },
@@ -60646,6 +61305,16 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
    "kind": "hard"
   },
@@ -60657,6 +61326,31 @@
   {
    "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "kind": "hard"
   },
   {
@@ -60702,6 +61396,11 @@
   {
    "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
   {
@@ -60752,6 +61451,11 @@
   {
    "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "hard"
   },
   {
@@ -63476,6 +64180,286 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient",
    "kind": "hard"
   },
@@ -64062,6 +65046,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient",
    "to": "Sobolev.Theorem21Second",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "uses"
   },
   {
@@ -66566,7 +67555,15 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -66582,6 +67579,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -66594,7 +67595,23 @@
   },
   {
    "from": "Bessel.BesselSpace",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -66905,12 +67922,24 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
@@ -66989,6 +68018,14 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
   },
@@ -67009,6 +68046,14 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
   },
@@ -67019,6 +68064,26 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
@@ -67067,6 +68132,14 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -67131,6 +68204,14 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -72494,46 +73575,6 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
-  },
-  {
-   "from": "Sobolev.IsLebesguePoint",
    "to": "Sobolev.Theorem21First::theorem_2_1_first.abs_sub_le_lintegral_segment"
   },
   {
@@ -72911,54 +73952,6 @@
   {
    "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable",
    "to": "Sobolev.LocalMaximalFunction"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform"
-  },
-  {
-   "from": "Sobolev.MemW",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
   },
   {
    "from": "Sobolev.MemW",
@@ -73566,6 +74559,82 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff"
   },
   {
@@ -74048,15 +75117,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 23,
-   "T3": 36,
+   "T2": 22,
+   "T3": 37,
    "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 20,
-   "T3": 33,
+   "T3": 32,
    "T4": 43,
    "T5": 33
   }
