@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:12:24Z",
+ "updated": "2026-11-28T18:12:42Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
-   "T2": 29,
+   "T2": 28,
    "T3": 35,
    "T4": 20,
    "T5": 2
@@ -161,24 +161,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
-   "score": 27.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "103 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 103,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S6.4: case (b"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -3323,12 +3305,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 30 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 29 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": false,
     "assembly": false,

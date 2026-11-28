@@ -375,7 +375,33 @@ theorem exponents_case_b_two_le {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈
     (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2)
     (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) :
     2 ≤ d * (d * p / (d - s * p)) / (d - d * p / (d - s * p)) := by
-  sorry
+  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hp0 : 0 < p := by linarith
+  have hd0 : (0 : ℝ) < d := by linarith
+  -- `1/p > 1/2 + 1/d` gives `2 d < p (2 + d)`... rather `d > (1 + s) p`
+  have h1 : (d : ℝ) * 2 > p * (d + 2) := by
+    have := hcase
+    rw [div_sub_div _ _ hp0.ne' two_ne_zero, div_lt_div_iff₀ hd0 (by positivity)] at this
+    nlinarith
+  have hE : 0 < (d : ℝ) - (1 + s) * p := by nlinarith [hs.1, hs.2]
+  have hD : 0 < (d : ℝ) - s * p := by nlinarith [hs.1, hs.2]
+  have h2 : 2 * d < p * (2 + 2 * s + d) := by
+    have hq : (d : ℝ) / p < 1 + s + d / 2 := by
+      have : (d : ℝ) * (1 / p - 1 / 2) = d / p - d / 2 := by ring
+      linarith
+    rw [div_lt_iff₀ hp0] at hq
+    nlinarith
+  have hD' : (d : ℝ) - s * p ≠ 0 := hD.ne'
+  have hE' : (d : ℝ) - (1 + s) * p ≠ 0 := hE.ne'
+  have hr : (d : ℝ) - d * p / (d - s * p) = d * (d - (1 + s) * p) / (d - s * p) := by
+    rw [eq_div_iff hD', sub_mul, div_mul_cancel₀ _ hD']; ring
+  have heq : (d : ℝ) * (d * p / (d - s * p)) / (d - d * p / (d - s * p)) =
+      d * p / (d - (1 + s) * p) := by
+    rw [hr, mul_div_assoc', div_div_div_cancel_right₀ hD', mul_comm (d : ℝ) (d * p),
+      mul_assoc, mul_div_mul_left _ _ hd0.ne']
+    ring
+  rw [heq, le_div_iff₀ hE]
+  nlinarith
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.5: case (b): `r = dp/(d - sp) ≤ dp/(d - p)`, so the
 gradient, in `L^{dp/(d-p)}_loc`, is in `L^r_loc`). -/
