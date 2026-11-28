@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T23:39:31Z  
-**`sorry` occurrences:** 188 · 59 open · 142 blocked · 755 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 129, 'provisional': 5, 'done': 679} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:40:24Z  
+**`sorry` occurrences:** 188 · 59 open · 142 blocked · 756 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 129, 'provisional': 5, 'done': 680} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -242,6 +242,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel` | subgoal of Theorem 2.6, T2.1b: the derivative of `y_j / |y|^r` at `y ≠ 0`, by the product and chain rules (T2.1a | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff` | subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1` | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single` | subgoal of Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero` | subgoal of Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport` | subgoal of Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift` | subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv` | subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable | 0 |

@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:39:31Z",
+ "updated": "2026-11-28T23:40:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 188,
  "counts": {
   "open": 59,
   "blocked": 142,
   "provisional": 14,
-  "done": 755
+  "done": 756
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 129,
   "provisional": 5,
-  "done": 679
+  "done": 680
  },
  "untagged": [],
  "legend": {
@@ -8038,7 +8038,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 93
+    "theorem": 94
    },
    "paperGoal": false,
    "verified": false,
@@ -8081,6 +8081,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -9646,6 +9647,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.iInf_isWeakDerivative_add_single — subgoal of Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "label": "iInf_isWeakDerivative_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iInf_isWeakDerivative_zero — subgoal of Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -44957,6 +44993,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -48381,6 +48422,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48603,6 +48649,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
    "kind": "uses"
   },
   {
@@ -69907,6 +69958,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -73142,6 +73198,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -74927,6 +74988,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -75734,6 +75800,11 @@
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Theorem51Steps::theorem_5_1.tendsto_integral",
    "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "uses"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
@@ -78340,6 +78411,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single"
   },
@@ -78438,6 +78513,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",

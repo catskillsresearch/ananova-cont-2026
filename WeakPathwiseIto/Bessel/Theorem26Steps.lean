@@ -1693,6 +1693,14 @@ theorem iInf_isWeakDerivative_add_single {d : ℕ} {p : ℝ≥0∞} {j : Fin d} 
   refine le_antisymm (le_iInf₂ fun g hg => iInf₂_le g (isWeakDerivative_add_single hD hg))
     (le_iInf₂ fun g hg => iInf₂_le g (isWeakDerivative_of_add_single hD hg))
 
+/-- **Subgoal** (Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p`). -/
+theorem iInf_isWeakDerivative_zero {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : LocallyIntegrable F) :
+    (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative 0 F g), eLpNorm g p volume) =
+      eLpNorm F p volume := by
+  have h0 := isWeakDerivative_zero_self hF
+  refine le_antisymm (iInf₂_le F h0) (le_iInf₂ fun g hg => ?_)
+  rw [eLpNorm_congr_ae (IsWeakDerivative.ae_unique h0 hg)]
+
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/
 theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
