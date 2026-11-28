@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T13:25:33Z  
-**`sorry` occurrences:** 43 · 38 open · 14 blocked · 452 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 35, 'blocked': 3, 'done': 379} · 10 file(s) with `sorry`.
+**Updated:** 2026-11-28T13:28:39Z  
+**`sorry` occurrences:** 40 · 35 open · 14 blocked · 455 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 32, 'blocked': 3, 'done': 382} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -136,7 +136,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.ItoL2Theory::itoL2.exists_elementary_sub` | subgoal of L2.M, common refinement | 1 |
 | open | `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral` | subgoal of L2.E, existence at a fixed time | 1 |
 | open | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique` | subgoal of L2.M, uniqueness | 1 |
-| open | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq` | subgoal of L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]` | 1 |
+| done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq` | subgoal of L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]` | 0 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 1 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 1 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 1 |
@@ -145,7 +145,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub` | subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub` | subgoal of P53.D, Tonelli for `S_n^m` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped` | subgoal of P53.D, `D_m^R → 0` | 1 |
-| open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of P53.D, Tonelli step | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of P53.D, Tonelli step | 0 |
 | open | `Main.Proposition53Proof::proposition_5_3.bdg_two` | subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top` | subgoal of P53.D, `τ_R > T` for some `R` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz` | subgoal of P53.D, existence of `J_m` | 1 |
@@ -154,7 +154,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball` | subgoal of P53.C, deterministic subsequence | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum` | subgoal of P53.D, `S_n^m` is an elementary integral | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top` | subgoal of P53.C, `G_R ∈ L¹` | 1 |
-| open | `Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top` | subgoal of P53.C, `H_R ∈ L¹` | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top` | subgoal of P53.C, `H_R ∈ L¹` | 0 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le` | subgoal of P53.D, the last step of the BDG bound | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential` | subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` | subgoal of P53.D, BDG bound for `S_n^m - J_m` | 1 |
@@ -549,11 +549,11 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 15 | `Main.DoobL2`, `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral`, `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_bounded_approx`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_elementary_sub`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 14 | `Main.DoobL2`, `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral`, `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_bounded_approx`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_elementary_sub`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | blocked | `Main.Proposition53` | Proposition 5.3 | 1 | `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 17 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top`, `Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top`, `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 15 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top`, `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | open | `Main.Remark54` | Remark 5.4 | 3 |  |
 | done | `Main.SmoothItoAt` |  | 0 |  |

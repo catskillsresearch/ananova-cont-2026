@@ -33,6 +33,8 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
+open proposition_5_3
+
 namespace itoL2
 
 variable {d : ℕ} {T : ℝ}
@@ -90,7 +92,96 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
     ∫⁻ ω, ‖IsItoIntegral.elementaryIntegral s ξ ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω, (∫⁻ u in Ioc 0 (s (Fin.last k)), ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x := by
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have h0 : 0 ≤ s (Fin.last k) := hs0 ▸ hs (Fin.zero_le _)
+  have hjj : ∀ j : Fin k, s j.castSucc ≤ s j.succ := fun j => hs (Fin.castSucc_le_succ j)
+  have hj0 : ∀ j : Fin k, 0 ≤ s j.castSucc := fun j => hs0 ▸ hs (Fin.zero_le _)
+  have hjl : ∀ j : Fin k, s j.succ ≤ s (Fin.last k) := fun j => hs (Fin.le_last _)
+  have hsqe : ∀ (r : ℝ), ‖r‖ₑ ^ 2 = ENNReal.ofReal (r ^ 2) := fun r => by
+    rw [← ofReal_norm, Real.norm_eq_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
+  have hsqn : ∀ (v : Rd d), ‖v‖ₑ ^ 2 = ENNReal.ofReal (‖v‖ ^ 2) := fun v => by
+    rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+  -- LHS = ofReal (E I^2)
+  have hI2 : Integrable (fun ω => IsItoIntegral.elementaryIntegral s ξ ω ^ 2) P := by
+    -- each increment inner product is in L2, product of L2 is integrable; finite sum
+    set X : Fin k → CanonicalWienerSpace d T → ℝ := fun j ω =>
+      ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
+        CanonicalWienerSpace.B (s j.castSucc) ω⟫
+    have hjT : ∀ j : Fin k, s j.succ ≤ T := fun j => (hjl j).trans hsT
+    have hX2 : ∀ j, MemLp (X j) 2 P := fun j =>
+      memLp_inner_increment x (hj0 j) (hjj j) (hjT j) (hξ j) (hξ2 j)
+    have hI : (fun ω => IsItoIntegral.elementaryIntegral s ξ ω ^ 2) =
+        fun ω => (∑ j, X j ω) ^ 2 := rfl
+    rw [hI]
+    simp_rw [sq, Finset.sum_mul_sum]
+    exact integrable_finsetSum _ fun j _ => integrable_finsetSum _ fun l _ =>
+      (hX2 j).integrable_mul (hX2 l)
+  have hL : ∫⁻ ω, ‖IsItoIntegral.elementaryIntegral s ξ ω‖ₑ ^ 2 ∂P =
+      ENNReal.ofReal (∫ ω, IsItoIntegral.elementaryIntegral s ξ ω ^ 2 ∂P) := by
+    simp_rw [hsqe]
+    exact (ofReal_integral_eq_lintegral_ofReal hI2
+      (Eventually.of_forall fun _ => sq_nonneg _)).symm
+  -- expand the time lintegral for each ω
+  have htime : ∀ ω, ∫⁻ u in Ioc 0 (s (Fin.last k)),
+      ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2 =
+      ∑ j : Fin k, ENNReal.ofReal (s j.succ - s j.castSucc) * ‖ξ j ω‖ₑ ^ 2 := by
+    intro ω
+    have hms : ∀ j : Fin k, MeasurableSet (Ioc (s j.castSucc) (s j.succ)) :=
+      fun _ => measurableSet_Ioc
+    have h1 : (fun u => ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2) =
+        fun u => ENNReal.ofReal (‖IsItoIntegral.elementaryValue s ξ u ω‖ ^ 2) :=
+      funext fun u => hsqn _
+    rw [h1]
+    have h2 : (fun u => ENNReal.ofReal (‖IsItoIntegral.elementaryValue s ξ u ω‖ ^ 2)) =
+        fun u => ENNReal.ofReal (∑ j : Fin k,
+          (Ioc (s j.castSucc) (s j.succ)).indicator (fun _ => ‖ξ j ω‖ ^ 2) u) :=
+      funext fun u => by rw [norm_sq_elementaryValue hs]
+    rw [h2]
+    have h3 : (fun u => ENNReal.ofReal (∑ j : Fin k,
+          (Ioc (s j.castSucc) (s j.succ)).indicator (fun _ => ‖ξ j ω‖ ^ 2) u)) =
+        fun u => ∑ j : Fin k, (Ioc (s j.castSucc) (s j.succ)).indicator
+          (fun _ => ENNReal.ofReal (‖ξ j ω‖ ^ 2)) u := by
+      funext u
+      rw [ENNReal.ofReal_sum_of_nonneg (fun j _ =>
+        indicator_nonneg (fun _ _ => sq_nonneg _) _)]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      by_cases hu : u ∈ Ioc (s j.castSucc) (s j.succ) <;> simp [hu]
+    rw [h3, lintegral_finsetSum _ fun j _ =>
+      (measurable_const (a := ENNReal.ofReal (‖ξ j ω‖ ^ 2))).indicator (hms j)]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [lintegral_indicator (hms j), Measure.restrict_restrict (hms j),
+      Ioc_inter_Ioc, max_eq_left (hj0 j), min_eq_left (hjl j), setLIntegral_const,
+      Real.volume_Ioc, hsqn, mul_comm]
+  -- assemble
+  have hR : ∫⁻ ω, (∫⁻ u in Ioc 0 (s (Fin.last k)),
+        ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2) ∂P =
+      ∑ j : Fin k, ENNReal.ofReal (s j.succ - s j.castSucc) *
+        ∫⁻ ω, ‖ξ j ω‖ₑ ^ 2 ∂P := by
+    simp_rw [htime]
+    rw [lintegral_finsetSum' _ fun j _ =>
+      (AEMeasurable.const_mul ((hξ2 j).aestronglyMeasurable.aemeasurable.enorm.pow_const 2) _)]
+    exact Finset.sum_congr rfl fun j _ =>
+      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+  -- connect to the Bochner isometry
+  have hBoch : ∫ ω, IsItoIntegral.elementaryIntegral s ξ ω ^ 2 ∂P =
+      ∑ j : Fin k, (s j.succ - s j.castSucc) * ∫ ω, ‖ξ j ω‖ ^ 2 ∂P :=
+    integral_sq_elementaryIntegral x hs hs0 hsT hξ hξ2
+  have hξint : ∀ j, Integrable (fun ω => ‖ξ j ω‖ ^ 2) P := fun j => (hξ2 j).norm.integrable_sq
+  have hξnn : ∀ j, 0 ≤ᵐ[P] fun ω => ‖ξ j ω‖ ^ 2 := fun j =>
+    Eventually.of_forall fun _ => sq_nonneg _
+  have hconv : ENNReal.ofReal (∑ j : Fin k, (s j.succ - s j.castSucc) * ∫ ω, ‖ξ j ω‖ ^ 2 ∂P) =
+      ∑ j : Fin k, ENNReal.ofReal (s j.succ - s j.castSucc) * ∫⁻ ω, ‖ξ j ω‖ₑ ^ 2 ∂P := by
+    rw [ENNReal.ofReal_sum_of_nonneg (fun j _ => mul_nonneg (sub_nonneg.2 (hjj j))
+      (integral_nonneg fun _ => sq_nonneg _))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [ENNReal.ofReal_mul (sub_nonneg.2 (hjj j))]
+    congr 1
+    trans ∫⁻ ω, ENNReal.ofReal (‖ξ j ω‖ ^ 2) ∂P
+    · exact ofReal_integral_eq_lintegral_ofReal (hξint j) (hξnn j)
+    · exact lintegral_congr fun ω => (hsqn (ξ j ω)).symm
+  rw [hL, hBoch, hconv, hR]
+
 
 /-- **Subgoal** (L2.M, uniqueness): the `L²` stochastic integral at a time `t ∈ [0, T]` is unique
 up to `ℙ_x`-null sets. -/
