@@ -1102,10 +1102,8 @@ theorem exists_bounded_approx (x : Rd d) {t : ℝ} {H : ℝ → CanonicalWienerS
       (∀ n, ∃ C, ∀ u ω, ‖Hn n u ω‖ ≤ C) ∧
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖Hn n u ω - H u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  have := @isProgressive_truncate
-  have := @norm_truncate_le
-  have := @tendsto_lintegral_truncate
-  sorry
+  exact ⟨truncate H, isProgressive_truncate hH, fun n => ⟨n, norm_truncate_le H n⟩,
+    tendsto_lintegral_truncate x hH hE⟩
 
 /-- **Subgoal** (L2.E, density): elementary predictable integrands are dense in the progressive
 `L²(dℙ ⊗ ds)` on `(0, t]`. -/

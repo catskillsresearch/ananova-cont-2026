@@ -2888,6 +2888,7 @@ Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate -uses-> Main.ItoL2Theory::ito
 Main.ItoL2Theory::itoL2.tendsto_movingAverage -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.tendsto_movingAverage -uses-> Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded
 Main.ItoL2Theory::itoL2.truncate -hard-> Main.ItoL2Theory
+Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.exists_bounded_approx
 Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.isProgressive_truncate
 Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.norm_truncate_le
 Main.ItoL2Theory::itoL2.truncate -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
