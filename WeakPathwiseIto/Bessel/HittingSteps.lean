@@ -442,12 +442,93 @@ theorem heatSemigroup_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {f : Rd d → �
     (hf : Measurable f) : heatSemigroup d s (heatSemigroup d t f) = heatSemigroup d (s + t) f := by
   sorry
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.3a): the Gaussian `p_1` has total mass `1`. -/
+theorem lintegral_heatKernel_one : ∫⁻ v : Rd d, ENNReal.ofReal (heatKernel d 1 v) = 1 := by
+  have h := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := Rd d) (b := 1 / 2) (by norm_num)
+  have h' : (fun v : Rd d => heatKernel d 1 v) =
+      fun v => (2 * Real.pi * 1) ^ (-(d : ℝ) / 2) * Real.exp (-(1 / 2) * ‖v‖ ^ 2) := by
+    funext v; unfold heatKernel; congr 2; ring
+  have hpos : (0 : ℝ) < (Real.pi / (1 / 2)) ^ (Module.finrank ℝ (Rd d) / 2 : ℝ) := by positivity
+  have hint0 : Integrable (fun v : Rd d => Real.exp (-(1 / 2) * ‖v‖ ^ 2)) :=
+    Integrable.of_integral_ne_zero (by rw [h]; exact hpos.ne')
+  have hint : Integrable (fun v : Rd d => heatKernel d 1 v) := by
+    rw [h']; exact hint0.const_mul _
+  rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun v => by
+    unfold heatKernel; positivity), h', integral_const_mul, h, finrank_euclideanSpace,
+    Fintype.card_fin, show Real.pi / (1 / 2) = 2 * Real.pi * 1 by ring,
+    ← Real.rpow_add (by positivity), show -(d : ℝ) / 2 + d / 2 = 0 by ring, Real.rpow_zero,
+    ENNReal.ofReal_one]
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.3b; translation and Brownian scaling `z = y + √t v`):
+`P_t g(y) = ∫ p_1(v) g(y + √t v) dv`. -/
+theorem heatSemigroup_eq_lintegral_scaled {t : ℝ} (ht : 0 < t) (g : Rd d → ℝ≥0∞) (x : Rd d) :
+    heatSemigroup d t g x = ∫⁻ v, ENNReal.ofReal (heatKernel d 1 v) * g (x + Real.sqrt t • v) := by
+  set r := Real.sqrt t with hr
+  have hr0 : 0 < r := Real.sqrt_pos.2 ht
+  set F : Rd d → ℝ≥0∞ := fun w => ENNReal.ofReal (heatKernel d t w) * g (x + w) with hF
+  have ha : heatSemigroup d t g x = ∫⁻ w, F w := by
+    unfold heatSemigroup
+    rw [← lintegral_add_left_eq_self _ x]
+    simp only [hF, add_sub_cancel_left]
+  have hb : ∫⁻ w, F w = ENNReal.ofReal (r ^ d) * ∫⁻ v, F (r • v) := by
+    have hmap := Measure.map_addHaar_smul (volume : Measure (Rd d)) hr0.ne'
+    have : ∫⁻ v, F (r • v) = ∫⁻ w, F w ∂(Measure.map (r • ·) volume) :=
+      (lintegral_map_equiv F (MeasurableEquiv.smul₀ r hr0.ne')).symm
+    rw [this, hmap, lintegral_smul_measure, finrank_euclideanSpace, Fintype.card_fin, smul_eq_mul, ← mul_assoc,
+      ← ENNReal.ofReal_mul (by positivity), abs_of_pos (by positivity),
+      mul_inv_cancel₀ (by positivity), ENNReal.ofReal_one, one_mul]
+  have hc : ∀ v : Rd d, ENNReal.ofReal (r ^ d) * F (r • v) =
+      ENNReal.ofReal (heatKernel d 1 v) * g (x + r • v) := by
+    intro v
+    simp only [hF, ← mul_assoc]
+    rw [← ENNReal.ofReal_mul (by positivity)]
+    congr 2
+    unfold heatKernel
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr0, mul_pow, hr, Real.sq_sqrt ht.le]
+    rw [show -(t * ‖v‖ ^ 2) / (2 * t) = -‖v‖ ^ 2 / (2 * 1) by field_simp]
+    rw [← mul_assoc]
+    congr 1
+    rw [show 2 * Real.pi * t = (2 * Real.pi * 1) * t by ring,
+      Real.mul_rpow (by positivity) ht.le, ← mul_assoc, mul_comm _ ((2 * Real.pi * 1) ^ _),
+      mul_assoc]
+    rw [show Real.sqrt t ^ d = t ^ ((d : ℝ) / 2) by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul ht.le]; ring_nf]
+    rw [← Real.rpow_add ht, show (d : ℝ) / 2 + -(d : ℝ) / 2 = 0 by ring, Real.rpow_zero, mul_one]
+  rw [ha, hb, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  exact lintegral_congr fun v => hc v
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.3): `P_t 1_U(x) → 1` as `t ↓ 0` for `x` in the open
 set `U`. -/
 theorem tendsto_heatSemigroup_indicator {U : Set (Rd d)} (hU : IsOpen U) {x : Rd d}
     (hx : x ∈ U) :
     Tendsto (fun t => heatSemigroup d t (U.indicator 1) x) (𝓝[>] 0) (𝓝 1) := by
-  sorry
+  have hk : Continuous fun v : Rd d => heatKernel d 1 v := by
+    unfold heatKernel
+    exact continuous_const.mul (((continuous_norm.pow 2).neg.div_const _).rexp)
+  have heq : ∀ᶠ t in 𝓝[>] (0 : ℝ), heatSemigroup d t (U.indicator 1) x =
+      ∫⁻ v, ENNReal.ofReal (heatKernel d 1 v) * U.indicator 1 (x + Real.sqrt t • v) :=
+    eventually_mem_nhdsWithin.mono fun t ht => heatSemigroup_eq_lintegral_scaled ht _ x
+  rw [tendsto_congr' heq, ← lintegral_heatKernel_one (d := d)]
+  have hlim : ∀ v : Rd d, Tendsto (fun t => ENNReal.ofReal (heatKernel d 1 v) *
+      U.indicator 1 (x + Real.sqrt t • v)) (𝓝[>] 0) (𝓝 (ENNReal.ofReal (heatKernel d 1 v))) := by
+    intro v
+    have hc : Tendsto (fun t : ℝ => x + Real.sqrt t • v) (𝓝[>] 0) (𝓝 x) := by
+      have : Tendsto (fun t : ℝ => x + Real.sqrt t • v) (𝓝 0) (𝓝 (x + Real.sqrt 0 • v)) :=
+        (tendsto_const_nhds.add ((Real.continuous_sqrt.tendsto 0).smul_const v))
+      rw [Real.sqrt_zero, zero_smul, add_zero] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), x + Real.sqrt t • v ∈ U := hc (hU.mem_nhds hx)
+    refine tendsto_const_nhds.congr' (hev.mono fun t ht => ?_)
+    simp [indicator_of_mem ht]
+  refine tendsto_lintegral_filter_of_dominated_convergence (fun v => ENNReal.ofReal (heatKernel d 1 v))
+    (Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ae_of_all _ fun v => ?_)
+    (by rw [lintegral_heatKernel_one]; exact ENNReal.one_ne_top) (ae_of_all _ hlim)
+  · exact ((ENNReal.continuous_ofReal.comp hk).measurable).mul
+      ((measurable_one.indicator hU.measurableSet).comp (measurable_const.add (measurable_const_smul (Real.sqrt t))))
+  · calc ENNReal.ofReal (heatKernel d 1 v) * U.indicator 1 (x + Real.sqrt t • v)
+        ≤ ENNReal.ofReal (heatKernel d 1 v) * 1 := by
+          gcongr; exact indicator_le_self' (fun _ _ => zero_le_one) _
+      _ = _ := mul_one _
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
 `t ↓ 0` for `f ∈ L²`. -/
