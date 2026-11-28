@@ -675,7 +675,8 @@ theorem dyadicGrid_props {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :
 /-- **Subgoal** (L2.E, a progressive process at a fixed time `r ≥ 0` is `𝓕_r`-measurable). -/
 theorem measurable_sample {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
     {r : ℝ} (hr : 0 ≤ r) : Measurable[IsItoIntegral.naturalSigma d T r] (H r) := by
-  sorry
+  exact (hH r hr).comp (measurable_prodMk_left (mβ := IsItoIntegral.naturalSigma d T r)
+    (x := (⟨r, hr, le_rfl⟩ : Icc (0 : ℝ) r)))
 
 /-- **Subgoal** (L2.E, bounded measurable random vectors are `L²`). -/
 theorem memLp_two_of_bounded (x : Rd d) {ξ : CanonicalWienerSpace d T → Rd d}
