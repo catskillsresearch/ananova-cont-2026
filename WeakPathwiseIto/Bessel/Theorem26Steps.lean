@@ -114,6 +114,17 @@ theorem fourier_ofReal_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) (ξ : Rd
   congr 1 with x
   rw [smul_eq_mul]; push_cast; ring_nf
 
+/-- **Subgoal** (Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y) g_β(y) dy` is the
+Mathlib convolution `g_β ⋆ g_α`). -/
+theorem ofReal_besselKernel_conv_eq {d : ℕ} {α β : ℝ} :
+    (fun x => (((∫ y, besselKernel d α (x - y) * besselKernel d β y) : ℝ) : ℂ)) =
+      convolution (fun x => (besselKernel d β x : ℂ)) (fun x => (besselKernel d α x : ℂ))
+        (ContinuousLinearMap.mul ℂ ℂ) volume := by
+  ext x
+  rw [convolution_def, ← integral_complex_ofReal]
+  congr 1 with y
+  simp [mul_comm]
+
 /-- **Subgoal** (Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e.). -/
 theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
     (fun x => ∫ y, besselKernel d α (x - y) * besselKernel d β y) =ᵐ[volume]

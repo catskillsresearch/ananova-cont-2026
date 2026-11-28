@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:08:54Z",
+ "updated": "2026-11-28T22:09:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 198,
  "counts": {
   "open": 65,
   "blocked": 160,
-  "done": 729
+  "done": 730
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 65,
   "blocked": 138,
-  "done": 653
+  "done": 654
  },
  "untagged": [],
  "legend": {
@@ -8033,7 +8033,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 79
+    "theorem": 80
    },
    "paperGoal": false,
    "verified": false,
@@ -8107,6 +8107,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
@@ -11041,6 +11042,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "label": "ofReal_besselKernel_conv_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y) g_β(y) dy` is the Mathlib convolution `g_β ⋆ g_α`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_besselKernel_conv_eq — subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -44830,6 +44864,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -48437,6 +48476,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -69540,6 +69584,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -72705,6 +72754,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -74416,6 +74470,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
   {
@@ -76616,6 +76675,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -77729,6 +77792,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -84496,6 +84563,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -85017,6 +85088,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
