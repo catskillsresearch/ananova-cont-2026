@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:45:41Z",
+ "updated": "2026-11-28T17:46:02Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 252,
+ "sorryCount": 251,
  "counts": {
-  "open": 114,
+  "open": 113,
   "blocked": 163,
-  "done": 559
+  "done": 560
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 114,
+  "open": 113,
   "blocked": 142,
-  "done": 483
+  "done": 484
  },
  "untagged": [],
  "legend": {
@@ -13106,12 +13106,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 85 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 84 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 85,
+     "deep": 84,
      "heavy": [
       "Itô integral"
      ],
@@ -13488,7 +13488,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 39,
+   "sorryCount": 38,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13511,7 +13511,6 @@
     "ae_eq_zero_of_eq_zero_before_exitTime",
     "ae_forall_of_continuousOn",
     "ae_stopped_consistent",
-    "exists_glued",
     "exists_isLocalItoIntegral",
     "elementaryValue_eta_ae_eq",
     "isProgressive_comp_eta",
@@ -13622,7 +13621,6 @@
     "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
     "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
-    "Main.Proposition53Proof::proposition_5_3.exists_glued",
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
@@ -13654,7 +13652,7 @@
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "39 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "38 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -14472,10 +14470,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_glued"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14484,11 +14480,10 @@
    "doc": "**Subgoal** (P53.C, gluing): consistent, almost surely continuous `J^R` with `τ_R = ∞` for some `R` define a continuous `J` with `J = J^R` on `{t ≤ τ_R}` (take `J := J^{R(ω)}` for the least such `R(ω)`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -14504,28 +14499,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.exists_glued — subgoal of P53.C, gluing (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 19.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "40 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 40,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exists_glued — subgoal of P53.C, gluing (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
@@ -14650,7 +14625,6 @@
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-    "Main.Proposition53Proof::proposition_5_3.exists_glued",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
     "Main.Theorem52PathSteps"
    ],
@@ -73850,7 +73824,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 3,
+   "T1": 2,
    "T2": 55,
    "T3": 34,
    "T4": 20,

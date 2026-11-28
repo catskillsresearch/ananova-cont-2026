@@ -437,7 +437,34 @@ theorem exists_glued (x₀ : Rd d) (JR : ℕ → ℝ → CanonicalWienerSpace d 
       (∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => J t ω) (Icc 0 T)) ∧
       ∀ R : ℕ, 1 ≤ R → ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ t ∈ Icc 0 T,
         ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → J t ω = JR R t ω := by
-  sorry
+  classical
+  let J : ℝ → CanonicalWienerSpace d T → ℝ := fun t ω =>
+    if h : ∃ R : ℕ, 1 ≤ R ∧ CanonicalWienerSpace.exitTime R ω = ⊤ then JR (Nat.find h) t ω else 0
+  have hc' : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ R : ℕ, 1 ≤ R →
+      ContinuousOn (fun t => JR R t ω) (Icc 0 T) := by
+    refine ae_all_iff.2 fun R => ?_
+    by_cases hR : 1 ≤ R
+    · filter_upwards [hc R hR] with ω hω _ using hω
+    · exact Eventually.of_forall fun ω h => absurd h hR
+  have hcons' : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ R R' : ℕ, 1 ≤ R → R ≤ R' →
+      ∀ t ∈ Icc 0 T, ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω →
+        JR R t ω = JR R' t ω := by
+    refine ae_all_iff.2 fun R => ae_all_iff.2 fun R' => ?_
+    by_cases hR : 1 ≤ R ∧ R ≤ R'
+    · filter_upwards [hcons R R' hR.1 hR.2] with ω hω _ _ using hω
+    · exact Eventually.of_forall fun ω h1 h2 => absurd ⟨h1, h2⟩ hR
+  refine ⟨J, ?_, fun R hR => ?_⟩
+  · filter_upwards [hc', htop] with ω hω hex
+    have hJ : (fun t => J t ω) = fun t => JR (Nat.find hex) t ω := by
+      funext t; simp only [J, dif_pos hex]
+    rw [hJ]
+    exact hω _ (Nat.find_spec hex).1
+  · filter_upwards [hcons', htop] with ω hω hex t ht htR
+    simp only [J, dif_pos hex]
+    have h0 := (Nat.find_spec hex)
+    rcases le_total R (Nat.find hex) with hle | hle
+    · exact (hω R _ hR hle t ht htR).symm
+    · exact hω _ R h0.1 hle t ht (by rw [h0.2]; exact le_top)
 
 /-- **Subgoal** (P53.C, the local Itô integral `J`): if `E ∫_0^{T∧τ_R} |G(B(s))|² ds < ∞` for
 every `R ≥ 1`, the stopped stochastic integrals `J^R(t) := ∫_0^{t∧τ_R} G(B(s)) dB(s)` are well
