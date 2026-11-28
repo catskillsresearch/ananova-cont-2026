@@ -307,7 +307,10 @@ theorem measurableSet_le_exitTime_prod (R : ℝ) {r : ℝ} (hr : 0 ≤ r) :
 `B(u) = ω(proj_{[0,T]} u)` when `u ≤ T`, and `B(u) = 0` otherwise. -/
 theorem path_eq_ite (hT : 0 ≤ T) {u : ℝ} (hu : 0 ≤ u) (ω : CanonicalWienerSpace d T) :
     CanonicalWienerSpace.path ω u = if u ≤ T then ω (Set.projIcc 0 T hT u) else 0 := by
-  sorry
+  unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
+  by_cases h : u ≤ T
+  · rw [dif_pos ⟨hu, h⟩, if_pos h, Set.projIcc_of_mem hT ⟨hu, h⟩]
+  · rw [dif_neg fun h' => h h'.2, if_neg h]
 
 /-- **Subgoal** (P53.C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`,
 `(u, ω) ↦ ω(proj_{[0,T]} u)` on `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: it is continuous in

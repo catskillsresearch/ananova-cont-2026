@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:28:47Z",
+ "updated": "2026-11-28T17:29:01Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 268,
+ "sorryCount": 267,
  "counts": {
-  "open": 128,
+  "open": 127,
   "blocked": 164,
-  "done": 541
+  "done": 542
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 128,
+  "open": 127,
   "blocked": 143,
-  "done": 465
+  "done": 466
  },
  "untagged": [],
  "legend": {
@@ -12910,12 +12910,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 63 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 62 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 63,
+     "deep": 62,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13155,12 +13155,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 88 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 88,
+     "deep": 87,
      "heavy": [
       "Itô integral"
      ],
@@ -13537,7 +13537,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 41,
+   "sorryCount": 40,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13551,7 +13551,6 @@
     "measurableSet_le_exitTime_of_nonneg",
     "measurable_min_exitTime",
     "measurableSet_le_exitTime_prod",
-    "path_eq_ite",
     "measurable_projIcc_eval_prod",
     "measurable_path_prod",
     "isProgressive_comp_path_of_measurable",
@@ -13702,10 +13701,9 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
     "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.path_eq_ite",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
    ],
-   "detail": "41 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, path_eq_ite, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "40 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -14632,12 +14630,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 50 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 49 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 50,
+     "deep": 49,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14704,12 +14702,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 60 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 59 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 60,
+     "deep": 59,
      "heavy": [
       "Itô integral"
      ],
@@ -15301,15 +15299,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path — subgoal of P53.D, `g(B(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 26.3,
+    "score": 24.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "38 tokens; 1 binders; cites 1; 3 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 1; 2 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 1,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -15366,15 +15364,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path_of_measurable — subgoal of P53.C, `G(B (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 54.8,
+    "score": 53.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 1; 2 more unfinished underneath; heavy: jointly measurable",
+    "reason": "38 tokens; 1 binders; cites 1; 1 more unfinished underneath; heavy: jointly measurable",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "jointly measurable"
      ],
@@ -15437,15 +15435,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand — subgoal of P53.C, the stopped integrand is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.7,
+    "score": 67.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "28 tokens; 0 binders; cites 3; 8 more unfinished underneath; heavy: stopping time, first exit, exit time",
+    "reason": "28 tokens; 0 binders; cites 3; 7 more unfinished underneath; heavy: stopping time, first exit, exit time",
     "features": {
      "tokens": 28,
      "binders": 0,
      "uses": 3,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "stopping time",
       "first exit",
@@ -16739,8 +16737,7 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
-    "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
+    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
    ],
    "detail": "sorry: proposition_5_3.measurable_path_prod — subgoal of P53.C, joint measurability of `B`, piecewise (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16944,10 +16941,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.path_eq_ite"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16956,11 +16951,10 @@
    "doc": "**Subgoal** (P53.C, the path through the clamp to `[0, T]`): for `u ≥ 0`, `B(u) = ω(proj_{[0,T]} u)` when `u ≤ T`, and `B(u) = 0` otherwise.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -16975,27 +16969,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
-   ],
-   "detail": "sorry: proposition_5_3.path_eq_ite — subgoal of P53.C, the path through the clamp to `[0, T]` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "44 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 44,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.path_eq_ite — subgoal of P53.C, the path through the clamp to `[0, T]` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
@@ -73489,7 +73464,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 19,
+   "T1": 18,
    "T2": 54,
    "T3": 33,
    "T4": 20,
