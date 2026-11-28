@@ -997,6 +997,31 @@ theorem tendsto_heatSemigroup_of_continuous {f : Rd d → ℝ} (hf : Continuous 
       lintegral_heatKernel_one, one_mul]
     exact ENNReal.ofReal_ne_top
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.4b.1; the heat kernel is radially decreasing): every superlevel
+set `{w | s < p_t(w)}`, `s > 0`, is a ball centred at `0`. -/
+theorem setOf_lt_heatKernel_eq_ball {t : ℝ} (ht : 0 < t) {s : ℝ} (hs : 0 < s) :
+    ∃ ρ : ℝ, {w : Rd d | s < heatKernel d t w} = Metric.ball 0 ρ := by
+  set c : ℝ := (2 * Real.pi * t) ^ (-(d : ℝ) / 2) with hc
+  have hc0 : 0 < c := by positivity
+  refine ⟨Real.sqrt (2 * t * Real.log (c / s)), Set.ext fun w => ?_⟩
+  simp only [mem_ofPred_eq, Metric.mem_ball, dist_zero_right]
+  unfold heatKernel
+  rw [← hc]
+  have h1 : s < c * Real.exp (-‖w‖ ^ 2 / (2 * t)) ↔ ‖w‖ ^ 2 / (2 * t) < Real.log (c / s) := by
+    rw [← Real.log_lt_log_iff hs (by positivity), Real.log_mul hc0.ne' (Real.exp_pos _).ne',
+      Real.log_exp, Real.log_div hc0.ne' hs.ne']
+    constructor <;> intro h <;> linarith [neg_div (2 * t) (‖w‖ ^ 2)]
+  rw [h1]
+  constructor
+  · intro h
+    rw [Real.lt_sqrt (norm_nonneg _)]
+    rw [div_lt_iff₀ (by positivity)] at h
+    linarith
+  · intro h
+    rw [Real.lt_sqrt (norm_nonneg _)] at h
+    rw [div_lt_iff₀ (by positivity)]
+    linarith
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel): the heat
 semigroup is dominated by the centred maximal function, `P_t g ≤ C · M g`. -/
 theorem heatSemigroup_le_maximal : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t : ℝ, 0 < t →
