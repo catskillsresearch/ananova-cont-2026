@@ -33,7 +33,13 @@ variable {d : ℕ}
 /-- **Subgoal** (Lemma B.1, `T ≤ 0`): with no times `t ∈ (0, T]`, every set is polar. -/
 theorem isBrownianPolar_of_nonpos {T : ℝ} (hT : T ≤ 0) (S : Set (Rd d)) :
     IsBrownianPolar d T S := by
-  sorry
+  intro x
+  have : {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ S} = ∅ := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists, not_and]
+    intro t ht
+    exact absurd (ht.trans_le (t.2.2.trans hT)) (lt_irrefl 0)
+  rw [this, measure_empty]
 
 /-- **Subgoal** (Lemma B.1, `d ≤ 1`): "the case `d = 1` is trivial since `ν ≡ 1`" (and `ℝ⁰` is a
 point, where `ν(0) = 0`), so `E = ∅` works. -/

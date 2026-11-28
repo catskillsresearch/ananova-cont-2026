@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T15:54:22Z  
-**`sorry` occurrences:** 305 · 163 open · 166 blocked · 485 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 74} · subgoals {'open': 163, 'blocked': 145, 'done': 411} · 12 file(s) with `sorry`.
+**Updated:** 2026-11-28T16:20:18Z  
+**`sorry` occurrences:** 304 · 162 open · 166 blocked · 486 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 74} · subgoals {'open': 162, 'blocked': 145, 'done': 412} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -61,7 +61,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA1::lemma_A_1.variance_le` | subgoal of Lemma A.1 proof, step 3: variance | 0 |
 | open | `Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible` | subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7 | 1 |
 | open | `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log` | subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4 | 1 |
-| open | `Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos` | subgoal of Lemma B.1, `T ≤ 0` | 1 |
+| done | `Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos` | subgoal of Lemma B.1, `T ≤ 0` | 0 |
 | blocked | `Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top` | subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 | 1 |
 | blocked | `Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential` | subgoal of Lemma B.1, the integral bound | 1 |
 | open | `Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one` | subgoal of Lemma B.1, `d ≤ 1` | 1 |
@@ -878,7 +878,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
 | blocked | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
-| blocked | `Appendix.LemmaB1Steps` |  | 11 | `Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible`, `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log`, `Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos`, `Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top`, `Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential`, `Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one`, `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae`, `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul`, `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel`, `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
+| blocked | `Appendix.LemmaB1Steps` |  | 10 | `Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible`, `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log`, `Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top`, `Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential`, `Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one`, `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae`, `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul`, `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel`, `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
 | blocked | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Bessel.IsBrownianPolar` |
 | blocked | `Appendix.LemmaB2Steps` |  | 11 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Bessel.IsBrownianPolar` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
