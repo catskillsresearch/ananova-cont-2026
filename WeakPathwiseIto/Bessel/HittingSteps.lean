@@ -1022,6 +1022,21 @@ theorem setOf_lt_heatKernel_eq_ball {t : ℝ} (ht : 0 < t) {s : ℝ} (hs : 0 < s
     rw [div_lt_iff₀ (by positivity)]
     linarith
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.4b.2): `∫_{B(x,r)} g ≤ |B(x,r)| · M g(x)` for the centred
+maximal function `M`. -/
+theorem lintegral_ball_le_maximal (g : Rd d → ℝ≥0∞) (x : Rd d) (r : ℝ) :
+    ∫⁻ z in Metric.ball x r, g z ≤ volume (Metric.ball x r) * ⨆ r : ℝ, ⨆ (_ : 0 < r),
+        (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z := by
+  rcases le_or_gt r 0 with hr | hr
+  · simp [Metric.ball_eq_empty.2 hr]
+  have h0 : volume (Metric.ball x r) ≠ 0 := (Metric.measure_ball_pos volume x hr).ne'
+  have ht : volume (Metric.ball x r) ≠ ⊤ := measure_ball_lt_top.ne
+  calc ∫⁻ z in Metric.ball x r, g z
+      = volume (Metric.ball x r) * ((volume (Metric.ball x r))⁻¹ *
+          ∫⁻ z in Metric.ball x r, g z) := by
+        rw [← mul_assoc, ENNReal.mul_inv_cancel h0 ht, one_mul]
+    _ ≤ _ := by gcongr; exact le_iSup₂_of_le r hr le_rfl
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel): the heat
 semigroup is dominated by the centred maximal function, `P_t g ≤ C · M g`. -/
 theorem heatSemigroup_le_maximal : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t : ℝ, 0 < t →

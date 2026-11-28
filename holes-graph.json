@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:55:31Z",
+ "updated": "2026-11-28T21:56:17Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 204,
  "counts": {
   "open": 70,
   "blocked": 161,
-  "done": 718
+  "done": 719
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 70,
   "blocked": 139,
-  "done": 642
+  "done": 643
  },
  "untagged": [],
  "legend": {
@@ -4413,7 +4413,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 68
+    "theorem": 69
    },
    "paperGoal": false,
    "verified": false,
@@ -4454,6 +4454,7 @@
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+    "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
     "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
     "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
@@ -5920,6 +5921,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.lintegral_B_eq_heatSemigroup — subgoal of Thm 4.2.1 route, M2 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "label": "lintegral_ball_le_maximal",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, O3.4b.2",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, O3.4b.2): `∫_{B(x,r)} g ≤ |B(x,r)| · M g(x)` for the centred maximal function `M`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_ball_le_maximal — subgoal of Thm 4.2.1 route, O3.4b.2 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
@@ -39618,6 +39655,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "kind": "hard"
   },
@@ -43493,6 +43535,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "kind": "hard"
   },
@@ -45113,6 +45160,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "kind": "hard"
   },
@@ -45885,6 +45937,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
@@ -47279,6 +47336,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
   {
@@ -49154,6 +49216,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
   {
@@ -51524,6 +51591,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
   {
@@ -66828,6 +66900,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "kind": "hard"
   },
@@ -74932,6 +75009,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
   },
   {
@@ -75932,6 +76013,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
   },
   {
@@ -76571,6 +76656,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt"
   },
@@ -77025,6 +77114,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -77788,6 +77881,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod"
   },
   {
@@ -78301,6 +78398,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
   },
   {
    "from": "Main.IsItoIntegral",
