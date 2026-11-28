@@ -846,7 +846,63 @@ theorem tendsto_elementaryValue_dyadic {t : ℝ} (ht : 0 ≤ t)
     (hc : Continuous fun u => H u ω) {u : ℝ} (hu : u ∈ Ioc 0 t) :
     Tendsto (fun n => IsItoIntegral.elementaryValue (dyadicGrid t n)
       (fun j ω' => H (dyadicGrid t n j.castSucc) ω') u ω) atTop (𝓝 (H u ω)) := by
-  sorry
+  have ht0 : 0 < t := hu.1.trans_le hu.2
+  have hcpos : ∀ n : ℕ, 0 < t / 2 ^ n := fun n => by positivity
+  have hs : ∀ n (i : Fin (2 ^ n + 1)), dyadicGrid t n i = (i : ℕ) * (t / 2 ^ n) :=
+    fun n i => by simp only [dyadicGrid]; ring
+  have hex : ∀ n : ℕ, ∃ j : Fin (2 ^ n), IsItoIntegral.elementaryValue (dyadicGrid t n)
+      (fun j ω' => H (dyadicGrid t n j.castSucc) ω') u ω = H (dyadicGrid t n j.castSucc) ω ∧
+      u - t / 2 ^ n ≤ dyadicGrid t n j.castSucc ∧ dyadicGrid t n j.castSucc ≤ u := by
+    intro n
+    set c := t / 2 ^ n with hc_def
+    have hc0 := hcpos n
+    set k := ⌈u / c⌉₊ with hk
+    have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.2 (by
+      rw [hk, Ne, Nat.ceil_eq_zero, not_le]; exact div_pos hu.1 hc0)
+    have hk2 : k ≤ 2 ^ n := Nat.ceil_le.2 (by
+      rw [div_le_iff₀ hc0, Nat.cast_pow, Nat.cast_two,
+        mul_div_cancel₀ _ (by positivity)]; exact hu.2)
+    have hlt : ((k - 1 : ℕ) : ℝ) < u / c := by
+      rw [Nat.cast_sub hk1, Nat.cast_one, sub_lt_iff_lt_add]
+      exact Nat.ceil_lt_add_one (div_pos hu.1 hc0).le
+    have hle : u / c ≤ k := Nat.le_ceil _
+    let j : Fin (2 ^ n) := ⟨k - 1, by omega⟩
+    have hjs : ((j.succ : ℕ) : ℝ) = k := by
+      simp only [Fin.val_succ, j]; rw [Nat.sub_add_cancel hk1]
+    have hjc : ((j.castSucc : ℕ) : ℝ) = ((k - 1 : ℕ) : ℝ) := rfl
+    have hmem : u ∈ Ioc (dyadicGrid t n j.castSucc) (dyadicGrid t n j.succ) := by
+      rw [hs, hs, hjs, hjc]
+      exact ⟨(lt_div_iff₀ hc0).1 hlt, (div_le_iff₀ hc0).1 hle⟩
+    refine ⟨j, ?_, ?_, hmem.1.le⟩
+    · unfold IsItoIntegral.elementaryValue
+      rw [Finset.sum_eq_single j (fun i _ hij => ?_) (by simp)]
+      · exact indicator_of_mem hmem _
+      · apply indicator_of_notMem
+        intro hi
+        rw [hs, hs] at hi
+        rw [hs, hs] at hmem
+        have h1 : ((i.castSucc : ℕ) : ℝ) < (j.succ : ℕ) :=
+          (mul_lt_mul_iff_of_pos_right hc0).1 (hi.1.trans_le hmem.2)
+        have h2 : ((j.castSucc : ℕ) : ℝ) < (i.succ : ℕ) :=
+          (mul_lt_mul_iff_of_pos_right hc0).1 (hmem.1.trans_le hi.2)
+        simp only [Fin.val_succ, Fin.val_castSucc] at h1 h2
+        have h1' : (i : ℕ) < (j : ℕ) + 1 := by exact_mod_cast h1
+        have h2' : (j : ℕ) < (i : ℕ) + 1 := by exact_mod_cast h2
+        exact hij (Fin.ext (by omega))
+    · rw [hs, hjc, Nat.cast_sub hk1, Nat.cast_one, sub_mul, one_mul]
+      have := (div_le_iff₀ hc0).1 hle
+      linarith
+  choose j hj using hex
+  have hlim : Tendsto (fun n : ℕ => u - t / 2 ^ n) atTop (𝓝 u) := by
+    have h0 : Tendsto (fun n : ℕ => t / 2 ^ n) atTop (𝓝 0) := by
+      simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp
+        (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))).const_mul t
+    simpa using tendsto_const_nhds.sub h0
+  have ha : Tendsto (fun n => dyadicGrid t n (j n).castSucc) atTop (𝓝 u) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds
+      (fun n => (hj n).2.1) (fun n => (hj n).2.2)
+  simp_rw [fun n => (hj n).1]
+  exact (hc.tendsto u).comp ha
 
 /-- **Subgoal** (L2.E, dominated convergence in `L²(dℙ ⊗ ds)`): uniformly bounded progressive
 integrands converging `ds`-a.e. on `(0, t]` along every path converge in `L²(dℙ ⊗ ds)`. -/
