@@ -766,7 +766,38 @@ def movingAverage (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u :
 theorem isProgressive_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) :
     IsProgressive (movingAverage H n) := by
-  sorry
+  intro r hr
+  let _ : MeasurableSpace (Icc (0:ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  have hHr := hH r hr
+  -- `g v ω = H (projIcc v) ω`, jointly measurable in `(ω, v)` for the natural σ-algebra
+  have hg : Measurable (fun q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ =>
+      H (projIcc 0 r hr q.2) q.1.2) :=
+    hHr.comp (f := fun q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ =>
+      (projIcc 0 r hr q.2, q.1.2))
+      (((continuous_projIcc (h := hr)).measurable.comp measurable_snd).prodMk
+        (measurable_snd.comp measurable_fst))
+  have hS : MeasurableSet {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
+      max ((q.1.1 : ℝ) - 1 / n) 0 < q.2 ∧ q.2 ≤ q.1.1} := by
+    have h1 : Measurable fun q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ => (q.1.1 : ℝ) :=
+      measurable_subtype_coe.comp (measurable_fst.comp measurable_fst)
+    exact (measurableSet_lt ((h1.sub_const _).max measurable_const) measurable_snd).inter
+      (measurableSet_le measurable_snd h1)
+  have hF := ((hg.indicator hS).stronglyMeasurable).integral_prod_right' (ν := volume)
+  convert hF.measurable.const_smul (n : ℝ) using 1
+  funext p
+  simp only [movingAverage, Pi.smul_apply]
+  congr 1
+  rw [← integral_indicator measurableSet_Ioc]
+  refine integral_congr_ae (Eventually.of_forall fun v => ?_)
+  beta_reduce
+  by_cases hv : v ∈ Ioc (max ((p.1 : ℝ) - 1 / n) 0) p.1
+  · have hvI : v ∈ Icc 0 r := ⟨(le_max_right _ _).trans hv.1.le, hv.2.trans p.1.2.2⟩
+    rw [indicator_of_mem hv, indicator_of_mem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
+      max ((q.1.1 : ℝ) - 1 / n) 0 < q.2 ∧ q.2 ≤ q.1.1}) (show (p, v) ∈ _ from hv)]
+    simp [projIcc_of_mem hr hvI]
+  · rw [indicator_of_notMem hv, indicator_of_notMem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
+      max ((q.1.1 : ℝ) - 1 / n) 0 < q.2 ∧ q.2 ≤ q.1.1}) (show (p, v) ∉ _ from hv)]
 
 /-- **Subgoal** (L2.E, the moving average keeps the bound `C`). -/
 theorem norm_movingAverage_le {H : ℝ → CanonicalWienerSpace d T → Rd d} {C : ℝ} (hC0 : 0 ≤ C)
