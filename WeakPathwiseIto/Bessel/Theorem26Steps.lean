@@ -1598,6 +1598,15 @@ theorem integral_besselKernel_dim_zero {α : ℝ} (hα : 0 < α) : ∫ x : Rd 0,
   rw [integral_complex_ofReal] at h
   exact_mod_cast h
 
+/-- **Subgoal** (Theorem 2.6, T7.1c: in dimension `0`, `g_α = δ`, i.e. `g_α ⋆ f = f` for `α > 0`).
+-/
+theorem potential_dim_zero {α : ℝ} (hα : 0 < α) (f : Rd 0 → ℝ) : BesselSpace.potential 0 α f = f := by
+  funext x
+  simp only [BesselSpace.potential, hα.ne', ite_false]
+  calc ∫ y, besselKernel 0 α (x - y) * f y = ∫ y, besselKernel 0 α y * f x := by
+        congr 1 with y; rw [Subsingleton.elim (x - y) y, Subsingleton.elim y x]
+    _ = f x := by rw [integral_mul_const, integral_besselKernel_dim_zero hα, one_mul]
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
