@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T14:16:59Z  
-**`sorry` occurrences:** 33 · 27 open · 14 blocked · 477 done (goals + subgoals) · goals {'open': 2, 'blocked': 11, 'done': 74} · subgoals {'open': 25, 'blocked': 3, 'done': 403} · 10 file(s) with `sorry`.
+**Updated:** 2026-11-28T14:27:11Z  
+**`sorry` occurrences:** 184 · 180 open · 20 blocked · 482 done (goals + subgoals) · goals {'open': 0, 'blocked': 17, 'done': 74} · subgoals {'open': 180, 'blocked': 3, 'done': 408} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,10 +23,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-| Module | Paper | `sorry` | Holes |
-|---|---|---|---|
-| `Bessel.Theorem26` | Theorem 2.6 | 1 | `theorem_2_6` |
-| `Main.Remark54` | Remark 5.4 | 3 | `remark_5_4_dim_one`, `remark_5_4_not_implied`, `remark_5_4_sufficient` |
+_None._
 
 ## Subgoals (helper lemmas/defs)
 
@@ -100,6 +97,48 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace::BesselSpace.enorm_potential_le` | subgoal of Definition 2.5, Young: pointwise bound `|g_α ⋆ f(x | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.iUnion` | subgoal of Definition 2.8, countable unions | 0 |
 | open | `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull` | subgoal of Definition 2.8, [Fuk93, p. 25] | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv` | subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one` | subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff` | subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.dim_zero` | subgoal of Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with equal norms | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel` | subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two` | subgoal of Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5: `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le` | subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le` | subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le` | subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth` | subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto` | subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW` | subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz` | subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.fourier_potential` | subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|² | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform` | subgoal of Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with `f̂(ξ | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator` | subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|² | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff` | subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto` | subgoal of Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential` | subgoal of Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials: `∂_j (g_α ⋆ F | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one` | subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform` | subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv` | subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel` | subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff` | subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.mem_iff` | subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ` | subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` | subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` | subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.norm_potential` | subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6 | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.potential_injective` | subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.potential_potential` | subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds` | subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform` | subgoal of Theorem 2.6, T2.0: the Riesz transform ([Ste70, Ch. II §4.2] | 0 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add` | subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p` | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq` | subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff` | subgoal of Theorem 2.6, T3.0: Stein's coefficients `A_m` of `√(1 - t | 0 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg` | subgoal of Theorem 2.6, T3.1: `A_m ≥ 0` | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.steinOperator` | subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² | 0 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` | subgoal of Theorem 2.6, T2.6: weak type `(1,1 | 1 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval` | subgoal of Section 2.2 Wiener space, measurability of `ω' ↦ x + W(ω' | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.exists_isLaw` | subgoal of Section 2.2 Wiener space | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.ext_of_map_coe` | subgoal of Section 2.2 Wiener space, uniqueness step 2 | 0 |
@@ -195,6 +234,124 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Steps::proposition_5_3.memLp_inner_increment` | subgoal of P53.A, helper | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue` | subgoal of P53.B, helper | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord` | subgoal of P53.A, helper | 0 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const` | subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test` | subgoal of Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every interval | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive` | subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff` | subgoal of Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive` | subgoal of Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e. | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero` | subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac` | subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply` | subgoal of Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single` | subgoal of Remark 5.4 dim one, D1.2: `(t e_0 | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc` | subgoal of Remark 5.4 dim one, D5.9: (⇒ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test` | subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one` | subgoal of Remark 5.4 dim one, D4.1: a test function of integral one | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo` | subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real` | subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero` | subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral` | subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac` | subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero` | subgoal of Remark 5.4 dim one, D4.3: zero weak derivative gives `∫ u φ = (∫ φ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv` | subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero` | subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae` | subgoal of Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of `f` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac` | subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff` | subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self` | subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff` | subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc` | subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive` | subgoal of Remark 5.4 dim one, D5.5: the primitive is locally integrable | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero` | subgoal of Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero` | subgoal of Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue measure on `ℝ` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq` | subgoal of Remark 5.4 dim one, D5.7: `L²` on intervals passes to an a.e. equal function | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact` | subgoal of Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of `ℝ¹` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc` | subgoal of Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq` | subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous` | subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac` | subgoal of Remark 5.4 dim one, D3.10: (⇐ | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases` | subgoal of Remark 5.4 dim one, D2.6: the multi-indices of order `≤ 1` in `ℕ¹` are `0` and `e_0` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero` | subgoal of Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero` | subgoal of Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv` | subgoal of Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero` | subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero` | subgoal of Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on `ℝ¹` | 1 |
+| open | `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single` | subgoal of Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative` | subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives | 1 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.bump` | subgoal of Remark 5.4 not implied, N0.1: the cutoff `χ`, `χ = 1` on `B_1`, `χ = 0` off `B_2` | 0 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm` | subgoal of Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \ {0}` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample` | subgoal of Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}` | 1 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample` | subgoal of Remark 5.4 not implied, N0.2: the counterexample `F(x | 0 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one` | subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero` | subgoal of Remark 5.4 not implied, N3.2: `F = 0` off `B_2` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff` | subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.exponents` | subgoal of Remark 5.4 not implied, N1.1: the exponents: `p(6 + s | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top` | subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top` | subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm` | subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero` | subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero` | subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample` | subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample` | subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near` | subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail` | subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample` | subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample` | subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample` | subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample` | subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` | subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample` | subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample` | subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two` | subgoal of Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`, `e_i + e_j` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample` | subgoal of Remark 5.4 not implied, N3.5: `|∇F(x | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le` | subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near` | subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le` | subgoal of Remark 5.4 not implied, N3.4: `|D^k F(x | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le` | subgoal of Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq` | subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` | 1 |
+| open | `Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample` | subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff` | subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf` | subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded` | subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx` | subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff` | subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` | subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx` | subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient` | subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a` | subgoal of Remark 5.4 sufficient, S6.1: case (a | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le` | subgoal of Remark 5.4 sufficient, S6.5: case (b | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r` | subgoal of Remark 5.4 sufficient, S6.3: case (b | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp` | subgoal of Remark 5.4 sufficient, S6.2: case (b | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le` | subgoal of Remark 5.4 sufficient, S6.4: case (b | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b` | subgoal of Remark 5.4 sufficient, S7.2: case (b | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord` | subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff` | subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge` | subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp` | subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord` | subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient` | subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient` | subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` | subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent` | subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp` | subgoal of Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad` | subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one` | subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two` | subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` | subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2 | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero` | subgoal of Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in `W^{1,2}_loc` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad` | subgoal of Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in `W^{1,2}_loc` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le` | subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two` | subgoal of Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases` | subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient` | subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone` | subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp | 1 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at` | subgoal of Theorem 5.1 proof, eq. (21 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.abs_trapezoid_le` | subgoal of Theorem 5.1 proof, (21 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.stopped_sum_eq` | subgoal of Theorem 5.1 proof, (21 | 0 |
@@ -512,7 +669,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 1 | `Bessel.BesselCapacity`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
-| open | `Bessel.Theorem26` | Theorem 2.6 | 1 |  |
+| blocked | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps` |
+| blocked | `Bessel.Theorem26Steps` |  | 39 | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv`, `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.dim_zero`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_potential`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator`, `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff`, `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel`, `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_potential`, `Bessel.Theorem26Steps::theorem_2_6.potential_injective`, `Bessel.Theorem26Steps::theorem_2_6.potential_potential`, `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq`, `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
 | blocked | `Bessel.Theorem29` | Theorem 2.9 | 1 | `Bessel.BesselCapacity` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
@@ -568,7 +726,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Main.Proposition53` | Proposition 5.3 | 1 | `Main.Theorem52` |
 | blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 10 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
-| open | `Main.Remark54` | Remark 5.4 | 3 |  |
+| blocked | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54DimOne`, `Main.Remark54NotImplied`, `Main.Remark54Sufficient` |
+| blocked | `Main.Remark54DimOne` |  | 42 | `Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const`, `Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test`, `Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive`, `Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff`, `Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive`, `Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac`, `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply`, `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single`, `Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc`, `Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test`, `Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one`, `Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo`, `Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv`, `Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae`, `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac`, `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff`, `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self`, `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff`, `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc`, `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive`, `Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq`, `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact`, `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc`, `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq`, `Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous`, `Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac`, `Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases`, `Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv`, `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero`, `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single` |
+| blocked | `Main.Remark54NotImplied` |  | 33 | `Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative`, `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm`, `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one`, `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero`, `Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff`, `Main.Remark54NotImplied::remark_5_4.not_implied.exponents`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm`, `Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow`, `Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero`, `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero`, `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near`, `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail`, `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two`, `Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le`, `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near`, `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le`, `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le`, `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow`, `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq`, `Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample` |
+| blocked | `Main.Remark54Sufficient` |  | 41 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff`, `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf`, `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r`, `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp`, `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one`, `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord`, `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff`, `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge`, `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero`, `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases`, `Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient`, `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |

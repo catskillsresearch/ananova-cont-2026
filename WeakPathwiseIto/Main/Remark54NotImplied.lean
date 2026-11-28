@@ -1,0 +1,265 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Sobolev.MemWLoc
+public import WeakPathwiseIto.Sobolev.MemW
+public import WeakPathwiseIto.Sobolev.MemW2Plus
+public import WeakPathwiseIto.Sobolev.IsWeakGradient
+public import WeakPathwiseIto.Sobolev.IsWeakHessian
+
+/-! # Remark 5.4, no automatic implication: subgoal decomposition
+
+Paper (Remark 5.4): "This assumption does not automatically imply `F ∈ W^{1,2}_loc(ℝ^d)` for
+every `p > 1` and every dimension `d`."
+
+Counterexample (the paper gives none; this is the standard one): `d = 10`, `p = 3/2`, `s = 1/2`,
+`F(x) = χ(x) |x|^{-4}` with `χ` a smooth bump, `χ = 1` on `B_1`, `χ = 0` off `B_2`. Near `0`:
+`|∇F| ~ |x|^{-5}` (`∫_{B_1} |x|^{-10} = ∞`, so `∇F ∉ L²_loc`), `|∇²F| ≲ |x|^{-6}` (`L¹` and
+`L^{3/2}`: `9 < 10`), `|∇³F| ≲ |x|^{-7}`, and the Gagliardo seminorm of `∇²F` with
+`sp + d = 10.75` is finite because `p(6 + s) = 9.75 < 10`.
+
+All bodies are `sorry` (decomposition only). -/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace remark_5_4
+
+namespace not_implied
+
+/-- **Subgoal** (Remark 5.4 not implied, N0.1: the cutoff `χ`, `χ = 1` on `B_1`, `χ = 0` off
+`B_2`). -/
+def bump : ContDiffBump (0 : Rd 10) := ⟨1, 2, one_pos, one_lt_two⟩
+
+/-- **Subgoal** (Remark 5.4 not implied, N0.2: the counterexample `F(x) = χ(x) |x|^{-4}` on
+`ℝ^{10}`). -/
+def counterexample (x : Rd 10) : ℝ := bump x * ‖x‖ ^ (-4 : ℝ)
+
+/-! ### N1. Radial integrals -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N1.1: the exponents: `p(6 + s) < d`, `p · 6 < d`,
+`2 · 5 ≥ d` for `d = 10`, `p = 3/2`, `s = 1/2`). -/
+theorem exponents : (3 / 2 : ℝ) * (6 + 1 / 2) < 10 ∧ (3 / 2 : ℝ) * 6 < 10 ∧
+    (10 : ℝ) ≤ 2 * 5 ∧ (1 : ℝ) < 3 / 2 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d`). -/
+theorem integrableOn_ball_rpow {d : ℕ} {a : ℝ} (ha : a < d) (r : ℝ) :
+    IntegrableOn (fun x : Rd d => ‖x‖ ^ (-a)) (Metric.ball 0 r) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for
+`a ≥ d ≥ 1`). -/
+theorem not_integrableOn_ball_rpow {d : ℕ} (hd : 0 < d) {a : ℝ} (ha : (d : ℝ) ≤ a) {r : ℝ}
+    (hr : 0 < r) : ¬ IntegrableOn (fun x : Rd d => ‖x‖ ^ (-a)) (Metric.ball 0 r) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N1.4: kernel tail
+`∫_{|h| ≥ ρ} |h|^{-(d+σ)} dh ≤ C ρ^{-σ}`, `σ > 0`). -/
+theorem lintegral_kernel_tail {d : ℕ} (hd : 0 < d) {σ : ℝ} (hσ : 0 < σ) :
+    ∃ C : ℝ≥0, ∀ ρ : ℝ, 0 < ρ →
+      ∫⁻ h in {h : Rd d | ρ ≤ ‖h‖}, ‖h‖ₑ ^ (-((d : ℝ) + σ)) ≤ C * ENNReal.ofReal ρ ^ (-σ) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N1.5: kernel near the diagonal
+`∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0`). -/
+theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
+    ∃ C : ℝ≥0, ∀ ρ : ℝ, 0 < ρ →
+      ∫⁻ h in Metric.ball (0 : Rd d) ρ, ‖h‖ₑ ^ (β - d) ≤ C * ENNReal.ofReal ρ ^ β := by
+  sorry
+
+/-! ### N2. Classical derivatives of `|x|^{-b}` away from `0` -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \ {0}`). -/
+theorem contDiffAt_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
+    ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y : Rd d => ‖y‖ ^ (-b)) x := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x`). -/
+theorem gradient_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
+    gradient (fun y : Rd d => ‖y‖ ^ (-b)) x = (-b * ‖x‖ ^ (-b - 2)) • x := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}`). -/
+theorem norm_iteratedFDeriv_rpow_norm_le {d : ℕ} (b : ℝ) (k : ℕ) :
+    ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 →
+      ‖iteratedFDeriv ℝ k (fun y : Rd d => ‖y‖ ^ (-b)) x‖ ≤ C * ‖x‖ ^ (-b - k) := by
+  sorry
+
+/-! ### N3. The counterexample away from `0` -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1`). -/
+theorem counterexample_eq_of_lt_one {x : Rd 10} (hx : ‖x‖ < 1) :
+    counterexample x = ‖x‖ ^ (-4 : ℝ) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N3.2: `F = 0` off `B_2`). -/
+theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample x = 0 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}`). -/
+theorem contDiffOn_counterexample :
+    ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) counterexample {0}ᶜ := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N3.4: `|D^k F(x)| ≤ C |x|^{-4-k}` for `x ≠ 0`,
+`k ≤ 3`). -/
+theorem norm_iteratedFDeriv_counterexample_le (k : ℕ) (hk : k ≤ 3) :
+    ∃ C : ℝ, ∀ x : Rd 10, x ≠ 0 →
+      ‖iteratedFDeriv ℝ k counterexample x‖ ≤ C * ‖x‖ ^ (-4 - (k : ℝ)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N3.5: `|∇F(x)| = 4 |x|^{-5}` on `B_1 \ {0}`). -/
+theorem norm_gradient_counterexample {x : Rd 10} (hx0 : x ≠ 0) (hx : ‖x‖ < 1) :
+    ‖gradient counterexample x‖ = 4 * ‖x‖ ^ (-5 : ℝ) := by
+  sorry
+
+/-! ### N4. Removable singularity: classical derivatives are weak derivatives -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off
+`B_{2ε}`, `|∇η_ε| ≤ C/ε`). -/
+theorem exists_shrinking_cutoff (d : ℕ) :
+    ∃ C : ℝ, ∀ ε : ℝ, 0 < ε → ∃ η : Rd d → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η ∧
+      (∀ x, ‖x‖ ≤ ε → η x = 1) ∧ (∀ x, 2 * ε ≤ ‖x‖ → η x = 0) ∧
+      (∀ x, 0 ≤ η x ∧ η x ≤ 1) ∧ ∀ x, ‖fderiv ℝ η x‖ ≤ C / ε := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c`). -/
+theorem integral_fderiv_eq_zero {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 1 u)
+    (huc : HasCompactSupport u) (i : Fin d) : ∫ x, fderiv ℝ u x (Rd.basisVec i) = 0 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`,
+`f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with
+`a + 1 < d`, the classical partial `∂_i f` is the weak derivative). -/
+theorem isWeakDerivative_of_smooth_off_zero {d : ℕ} {f : Rd d → ℝ} {a : ℝ} (ha : a + 1 < d)
+    (hf : ContDiffOn ℝ 1 f {0}ᶜ) (hfl : LocallyIntegrable f)
+    (hC : ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 → ‖x‖ ≤ 1 → |f x| ≤ C * ‖x‖ ^ (-a)) (i : Fin d)
+    (hgl : LocallyIntegrable (fun x => fderiv ℝ f x (Rd.basisVec i))) :
+    IsWeakDerivative (Pi.single i 1) f (fun x => fderiv ℝ f x (Rd.basisVec i)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak
+gradient (N4.3 with `a = 4`)). -/
+theorem isWeakGradient_counterexample :
+    IsWeakGradient counterexample (gradient counterexample) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian
+(N4.3 applied to `∂_j F` with `a = 5`)). -/
+theorem isWeakHessian_counterexample :
+    IsWeakHessian counterexample (fun x => fderiv ℝ (gradient counterexample) x) := by
+  sorry
+
+/-! ### N5. Integrability: `F ∈ W^{2,1} ∩ W^{2,3/2}` -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near
+`0`)). -/
+theorem memLp_counterexample :
+    MemLp counterexample 1 ∧ MemLp counterexample (ENNReal.ofReal (3 / 2)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`)). -/
+theorem memLp_gradient_counterexample (i : Fin 10) :
+    MemLp (fun x => Rd.coord i (gradient counterexample x)) 1 ∧
+      MemLp (fun x => Rd.coord i (gradient counterexample x)) (ENNReal.ofReal (3 / 2)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`)). -/
+theorem memLp_hessian_counterexample (i j : Fin 10) :
+    MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))) 1 ∧
+      MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)))
+        (ENNReal.ofReal (3 / 2)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`,
+`e_i + e_j`). -/
+theorem multiIndex_cases_two {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivative.order α ≤ 2) :
+    α = 0 ∨ (∃ i, α = Pi.single i 1) ∨ ∃ i j, α = Pi.single i 1 + Pi.single j 1 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`). -/
+theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10})`). -/
+theorem memW_two_three_halves_counterexample :
+    MemW 2 (ENNReal.ofReal (3 / 2)) counterexample := by
+  sorry
+
+/-! ### N6. The Gagliardo seminorm of `∇²F` (`s = 1/2`, `p = 3/2`) -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.1: `|∇²F(x)| ≤ C |x|^{-6}` and `∇²F = 0` off
+`B_2`). -/
+theorem norm_hessian_counterexample_le :
+    ∃ C : ℝ, ∀ x : Rd 10, (x ≠ 0 → ‖fderiv ℝ (gradient counterexample) x‖ ≤ C * ‖x‖ ^ (-6 : ℝ)) ∧
+      (2 < ‖x‖ → fderiv ℝ (gradient counterexample) x = 0) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean
+value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives
+`|∇²F(x) - ∇²F(y)| ≤ C |x|^{-7} |x - y|`). -/
+theorem norm_hessian_sub_le_near :
+    ∃ C : ℝ, ∀ x y : Rd 10, x ≠ 0 → ‖y - x‖ < ‖x‖ / 2 →
+      ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ ≤
+        C * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is
+finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2)). -/
+theorem gagliardo_near_lt_top :
+    (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2},
+      ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite
+(`|A - B|^p ≤ 2^p (|A|^p + |B|^p)`, N1.4 with `σ = sp = 3/4`, N6.1, `|x|^{-9 - 0.75}` integrable)). -/
+theorem gagliardo_far_lt_top :
+    (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖},
+      ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10})`). -/
+theorem memW2PlusS_counterexample : MemW2PlusS (1 / 2) (3 / 2) counterexample := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10})`). -/
+theorem memW2Plus_counterexample : MemW2Plus (3 / 2) counterexample := by
+  sorry
+
+/-! ### N7. `∇F ∉ L²_loc` -/
+
+/-- **Subgoal** (Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the
+classical one a.e. (uniqueness of weak derivatives)). -/
+theorem ae_eq_of_isWeakDerivative {g : Rd 10 → ℝ} (i : Fin 10)
+    (hg : IsWeakDerivative (Pi.single i 1) counterexample g) :
+    g =ᵐ[volume] fun x => Rd.coord i (gradient counterexample x) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on
+`B_1` (N3.5, N1.3 with `a = d = 10`)). -/
+theorem not_integrableOn_norm_gradient_sq :
+    ¬ IntegrableOn (fun x => ‖gradient counterexample x‖ ^ 2) (Metric.ball (0 : Rd 10) 1) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10})`). -/
+theorem not_memWLoc_counterexample : ¬ MemWLoc 1 2 counterexample := by
+  sorry
+
+end not_implied
+
+end remark_5_4
+
+end WeakPathwiseIto

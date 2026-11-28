@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Sobolev.MemW
+public import WeakPathwiseIto.Bessel.Theorem26Steps
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ theorem theorem_2_6 (d : ℕ) {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     (∀ F : Rd d → ℝ, F ∈ BesselSpace d k (ENNReal.ofReal p) ↔ MemW k (ENNReal.ofReal p) F) ∧
     ∃ C₁ C₂ : ℝ≥0, 0 < C₁ ∧ 0 < C₂ ∧ ∀ F : Rd d → ℝ, MemW k (ENNReal.ofReal p) F →
       BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F ≤ C₁ * MemW.norm k (ENNReal.ofReal p) F ∧
-      MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F := by
-  sorry
+      MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F :=
+  ⟨theorem_2_6.mem_iff hk hp, theorem_2_6.norm_equiv hk hp⟩
 
 end WeakPathwiseIto

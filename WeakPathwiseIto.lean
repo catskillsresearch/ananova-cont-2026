@@ -23,6 +23,7 @@ public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
 public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Bessel.Theorem26
+public import WeakPathwiseIto.Bessel.Theorem26Steps
 public import WeakPathwiseIto.Bessel.Theorem29
 public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Bessel.Young
@@ -41,6 +42,9 @@ public import WeakPathwiseIto.Main.DoobL2
 public import WeakPathwiseIto.Main.ItoL2Theory
 public import WeakPathwiseIto.Main.Proposition53Proof
 public import WeakPathwiseIto.Main.Remark54
+public import WeakPathwiseIto.Main.Remark54DimOne
+public import WeakPathwiseIto.Main.Remark54Sufficient
+public import WeakPathwiseIto.Main.Remark54NotImplied
 public import WeakPathwiseIto.Main.Eq18
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Main.Theorem51Steps

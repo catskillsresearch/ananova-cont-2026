@@ -1,0 +1,381 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Sobolev.MemWLoc
+public import WeakPathwiseIto.Sobolev.MemW
+public import WeakPathwiseIto.Sobolev.MemW2PlusS
+public import WeakPathwiseIto.Sobolev.IsWeakGradient
+
+/-! # Remark 5.4, sufficient Sobolev embedding condition: subgoal decomposition
+
+Paper (Remark 5.4): "A sufficient Sobolev embedding condition is `1 + s > d (1/p - 1/2)` for some
+`s ∈ (0, 1)` such that `F ∈ W^{2+s,p}(ℝ^d)`. In particular, the implication holds automatically
+when `p ≥ 2`."
+
+Route (`F ∈ W^{2+s,p}`, so `∂_i F ∈ W^{1,p}` and `∂_j ∂_i F ∈ W^{s,p}`):
+* S1 `p ≥ 2`: Hölder on compact sets.
+* S4 fractional Sobolev embedding `W^{s,p} ⊂ L^{dp/(d - sp)}` (Di Nezza–Palatucci–Valdinoci,
+  *Hitchhiker's guide*, Lemmas 5.3, 6.1–6.3, Theorem 6.5).
+* S5 Gagliardo–Nirenberg–Sobolev `W^{1,r}_loc ⊂ L^{dr/(d - r)}_loc` (Mathlib's GNS inequality
+  for `C¹_c`, mollification, cutoff).
+* S6 exponent bookkeeping for `1 < p < 2`, `d ≥ 2`: case (a) `1/p - 1/2 ≤ 1/d` (GNS once);
+  case (b) `1/p - 1/2 > 1/d` (fractional embedding then GNS with `r = dp/(d - sp)`);
+  `d = 1` (absolutely continuous representative); `d = 0` (trivial).
+* S7–S8 `∇F ∈ L²_loc` and `F ∈ L²_loc`; S2 assembly into `W^{1,2}_loc`.
+
+All bodies are `sorry` (decomposition only). -/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace remark_5_4
+
+namespace sufficient
+
+/-! ### S1. Local `L^q` bookkeeping and the case `p ≥ 2` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set). -/
+theorem memLp_restrict_of_memLp {d : ℕ} {q : ℝ≥0∞} {f : Rd d → ℝ} (hf : MemLp f q)
+    (K : Set (Rd d)) : MemLp f q (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K) ⊂ L^q(K)` for
+`q ≤ r`). -/
+theorem memLp_restrict_mono_exponent {d : ℕ} {q r : ℝ≥0∞} (hqr : q ≤ r) {K : Set (Rd d)}
+    (hK : IsCompact K) {f : Rd d → ℝ} (hf : MemLp f r (volume.restrict K)) :
+    MemLp f q (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable). -/
+theorem locallyIntegrable_of_memLp {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
+    (hf : MemLp f p) : LocallyIntegrable f := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}`). -/
+theorem memW_one_of_memW_two {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 2 p F) :
+    MemW 1 p F := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by
+Hölder on compact sets). -/
+theorem memWLoc_of_two_le {d : ℕ} {p : ℝ} (hp : 2 ≤ p) {F : Rd d → ℝ}
+    (hF : MemW 1 (ENNReal.ofReal p) F) : MemWLoc 1 2 F := by
+  sorry
+
+/-! ### S2. Assembly of `W^{1,2}_loc` from `F, ∇F ∈ L²_loc` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the
+`e_i`). -/
+theorem multiIndex_cases {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivative.order α ≤ 1) :
+    α = 0 ∨ ∃ i, α = Pi.single i 1 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in
+`W^{1,2}_loc`). -/
+theorem memWLoc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
+    (hF : ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K))
+    (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
+    MemWLoc 1 2 F := by
+  sorry
+
+/-! ### S3. Gradient and Hessian of `F ∈ W^{2+s,p}` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p`
+components). -/
+theorem exists_weakGradient {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 1 p F) :
+    ∃ G : Rd d → Rd d, IsWeakGradient F G ∧ ∀ i, MemLp (fun x => Rd.coord i (G x)) p := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the
+gradient components, `∂_j (∂_i F) = (∇²F)_{ij}`). -/
+theorem isWeakDerivative_gradient_coord {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hG : IsWeakGradient F G) (hH : IsWeakHessian F H)
+    (i j : Fin d) :
+    IsWeakDerivative (Pi.single j 1) (fun x => Rd.coord i (G x))
+      (fun x => Rd.coord i (H x (Rd.basisVec j))) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p`
+entries). -/
+theorem memLp_hessian_coord {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 2 p F)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (i j : Fin d) :
+    MemLp (fun x => Rd.coord i (H x (Rd.basisVec j))) p := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most
+that of `∇²F`, `|(A)_{ij}| ≤ ‖A‖`). -/
+theorem gagliardo_hessian_coord_le {d : ℕ} {s p : ℝ} (hp : 0 < p)
+    (H : Rd d → (Rd d →L[ℝ] Rd d)) (i j : Fin d) :
+    (∫⁻ x, ∫⁻ y, ‖Rd.coord i (H x (Rd.basisVec j)) - Rd.coord i (H y (Rd.basisVec j))‖ₑ ^ p /
+        edist x y ^ (s * p + d)) ≤
+      ∫⁻ x, ∫⁻ y, ‖H x - H y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+  sorry
+
+/-! ### S4. Fractional Sobolev embedding (DNPV, Section 6) -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure,
+`∫_{Eᶜ} |x - y|^{-(d+sp)} dy ≥ C |E|^{-sp/d}`). -/
+theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 ≤ p) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ (x : Rd d) (E : Set (Rd d)), MeasurableSet E → volume E < ⊤ →
+      (C : ℝ≥0∞) * volume E ^ (-(s * p / d)) ≤
+        ∫⁻ y in Eᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing
+`a_k ≥ 0` vanishing for `k ≥ N`,
+`∑_k a_k^{(d-sp)/d} T^k ≤ C ∑_{a_k ≠ 0} a_{k+1} a_k^{-sp/d} T^k`, `C` independent of `N`). -/
+theorem tsum_le_of_antitone {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 ≤ p) (hsp : s * p < d) {T : ℝ} (hT : 1 < T) :
+    ∃ C : ℝ≥0, ∀ (N : ℤ) (a : ℤ → ℝ≥0), Antitone a → (∃ M : ℝ≥0, ∀ k, a k ≤ M) →
+      (∀ k, N ≤ k → a k = 0) →
+      ∑' k : ℤ, (a k : ℝ≥0∞) ^ (((d : ℝ) - s * p) / d) * ENNReal.ofReal T ^ k ≤
+        C * ∑' k : ℤ, (if a k = 0 then 0 else
+          (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-(s * p / d)) * ENNReal.ofReal T ^ k) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
+`f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/
+theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}
+    (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 ≤ p) (hsp : s * p < d) :
+    ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, Measurable f → HasCompactSupport f → (∃ M, ∀ x, |f x| ≤ M) →
+      eLpNorm f (ENNReal.ofReal (d * p / (d - s * p))) volume ^ p ≤
+        C * ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.4: truncation `max (min u M) (-M)` does not increase
+the Gagliardo seminorm). -/
+theorem gagliardo_clamp_le {d : ℕ} {s p : ℝ} (hp : 0 < p) (u : Rd d → ℝ) (M : ℝ) :
+    (∫⁻ x, ∫⁻ y, ‖max (min (u x) M) (-M) - max (min (u y) M) (-M)‖ₑ ^ p /
+        edist x y ^ (s * p + d)) ≤
+      ∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz
+cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}`). -/
+theorem gagliardo_mul_cutoff_le {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 ≤ p)
+    (K : ℝ≥0) :
+    ∃ C : ℝ≥0, ∀ (ψ : Rd d → ℝ), LipschitzWith K ψ → (∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1) →
+      ∀ u : Rd d → ℝ, MemLp u (ENNReal.ofReal p) →
+        (∫⁻ x, ∫⁻ y, ‖ψ x * u x - ψ y * u y‖ₑ ^ p / edist x y ^ (s * p + d)) ≤
+          C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+            eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence). -/
+theorem eLpNorm_le_liminf {d : ℕ} {q : ℝ≥0∞} {u : Rd d → ℝ} {v : ℕ → Rd d → ℝ}
+    (hv : ∀ n, AEStronglyMeasurable (v n)) (h : ∀ᵐ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) :
+    eLpNorm u q volume ≤ liminf (fun n => eLpNorm (v n) q volume) atTop := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported
+functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5)). -/
+theorem exists_bounded_approx {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 ≤ p) :
+    ∃ C : ℝ≥0, ∀ u : Rd d → ℝ, MemLp u (ENNReal.ofReal p) →
+      ∃ v : ℕ → Rd d → ℝ, (∀ n, Measurable (v n) ∧ HasCompactSupport (v n) ∧
+          ∃ M, ∀ x, |v n x| ≤ M) ∧
+        (∀ᵐ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) ∧
+        ∀ n, (∫⁻ x, ∫⁻ y, ‖v n x - v n y‖ₑ ^ p / edist x y ^ (s * p + d)) ≤
+          C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+            eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding
+`W^{s,p}(ℝ^d) ⊂ L^{dp/(d - sp)}(ℝ^d)` for `sp < d`). -/
+theorem memLp_of_gagliardo {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 ≤ p) (hsp : s * p < d) {u : Rd d → ℝ} (hu : MemLp u (ENNReal.ofReal p))
+    (hgag : (∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) < ⊤) :
+    MemLp u (ENNReal.ofReal (d * p / (d - s * p))) := by
+  sorry
+
+/-! ### S5. Gagliardo–Nirenberg–Sobolev for `W^{1,r}`, local form -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's
+`eLpNorm_le_eLpNorm_fderiv_of_eq`), `1 ≤ r < d`). -/
+theorem eLpNorm_le_fderiv_of_contDiff {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < d) :
+    ∃ C : ℝ≥0, ∀ u : Rd d → ℝ, ContDiff ℝ 1 u → HasCompactSupport u →
+      eLpNorm u (ENNReal.ofReal (d * r / (d - r))) volume ≤
+        C * eLpNorm (fderiv ℝ u) (ENNReal.ofReal r) volume := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.2: `‖Du(x)‖ = |∇u(x)|`). -/
+theorem norm_fderiv_eq_norm_gradient {d : ℕ} (u : Rd d → ℝ) (x : Rd d) :
+    ‖fderiv ℝ u x‖ = ‖gradient u x‖ := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}`
+function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`). -/
+theorem exists_smooth_approx {d : ℕ} {r : ℝ} (hr : 1 ≤ r) {u : Rd d → ℝ} {G : Rd d → Rd d}
+    (hu : MemLp u (ENNReal.ofReal r)) (hG : IsWeakGradient u G)
+    (hG2 : MemLp G (ENNReal.ofReal r)) (hc : HasCompactSupport u) :
+    ∃ v : ℕ → Rd d → ℝ, (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (v n) ∧
+        HasCompactSupport (v n)) ∧
+      Tendsto (fun n => eLpNorm (v n - u) (ENNReal.ofReal r) volume) atTop (𝓝 0) ∧
+      (∀ᵐ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) ∧
+      Tendsto (fun n => eLpNorm (fun x => gradient (v n) x - G x) (ENNReal.ofReal r) volume)
+        atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`,
+`1 ≤ r < d`). -/
+theorem memLp_of_compact_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < d)
+    {u : Rd d → ℝ} {G : Rd d → Rd d} (hu : MemLp u (ENNReal.ofReal r)) (hG : IsWeakGradient u G)
+    (hG2 : MemLp G (ENNReal.ofReal r)) (hc : HasCompactSupport u) :
+    MemLp u (ENNReal.ofReal (d * r / (d - r))) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set). -/
+theorem exists_cutoff {d : ℕ} {K : Set (Rd d)} (hK : IsCompact K) :
+    ∃ χ : Rd d → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ ∧ HasCompactSupport χ ∧
+      (∀ x ∈ K, χ x = 1) ∧ ∀ x, 0 ≤ χ x ∧ χ x ≤ 1 := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.6: product rule `∇(χ f) = χ ∇f + f ∇χ` for a smooth
+compactly supported `χ`). -/
+theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
+    (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ) (hχc : HasCompactSupport χ) {f : Rd d → ℝ}
+    {G : Rd d → Rd d} (hG : IsWeakGradient f G) :
+    IsWeakGradient (fun x => χ x * f x) (fun x => χ x • G x + f x • gradient χ x) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives
+`f ∈ L^{dr/(d-r)}_loc`). -/
+theorem memLp_loc_of_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < d) {f : Rd d → ℝ}
+    {G : Rd d → Rd d}
+    (hf : ∀ K : Set (Rd d), IsCompact K → MemLp f (ENNReal.ofReal r) (volume.restrict K))
+    (hG : IsWeakGradient f G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) (ENNReal.ofReal r) (volume.restrict K)) :
+    ∀ K : Set (Rd d), IsCompact K →
+      MemLp f (ENNReal.ofReal (d * r / (d - r))) (volume.restrict K) := by
+  sorry
+
+/-! ### S6. Exponents, and the dimensions `0` and `1` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.1: case (a) `1/p - 1/2 ≤ 1/d`, `d ≥ 2`, `p < 2`:
+`p < d` and `dp/(d - p) ≥ 2`). -/
+theorem exponents_case_a {d : ℕ} (hd : 2 ≤ d) {p : ℝ} (hp : 1 < p) (hp2 : p < 2)
+    (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) : p < d ∧ 2 ≤ d * p / (d - p) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.2: case (b) `1/p - 1/2 > 1/d`: `sp < d`). -/
+theorem exponents_case_b_sp {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) : s * p < d := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.3: case (b): `r := dp/(d - sp)` satisfies
+`1 ≤ r < d`). -/
+theorem exponents_case_b_r {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) :
+    1 ≤ d * p / (d - s * p) ∧ d * p / (d - s * p) < d := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.4: case (b): the condition `d(1/p - 1/2) < 1 + s`
+gives `dr/(d - r) ≥ 2` for `r = dp/(d - sp)`). -/
+theorem exponents_case_b_two_le {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2)
+    (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) :
+    2 ≤ d * (d * p / (d - s * p)) / (d - d * p / (d - s * p)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.5: case (b): `r = dp/(d - sp) ≤ dp/(d - p)`, so the
+gradient, in `L^{dp/(d-p)}_loc`, is in `L^r_loc`). -/
+theorem exponents_case_b_le {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) :
+    p < d ∧ d * p / (d - s * p) ≤ d * p / (d - p) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative
+is `L²` on compact sets (continuous representative)). -/
+theorem memLp_two_loc_dim_one {f g : Rd 1 → ℝ} (hg : IsWeakDerivative (Pi.single 0 1) f g) :
+    ∀ K : Set (Rd 1), IsCompact K → MemLp f 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in
+`W^{1,2}_loc`). -/
+theorem memWLoc_dim_zero (F : Rd 0 → ℝ) : MemWLoc 1 2 F := by
+  sorry
+
+/-! ### S7. `∇F ∈ L²_loc` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S7.1: case (a), `d ≥ 2`: `∂_i F ∈ W^{1,p}` lies in
+`L^{dp/(d-p)}_loc ⊂ L²_loc`). -/
+theorem grad_memLp_two_loc_case_a {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hp2 : p < 2) (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) {F : Rd d → ℝ}
+    (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
+    ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S7.2: case (b), `d ≥ 2`: `∂_j ∂_i F ∈ W^{s,p} ⊂ L^r`
+(S4.8), `∂_i F ∈ L^r_loc`, then GNS (S5.7) gives `∂_i F ∈ L^{dr/(d-r)}_loc ⊂ L²_loc`). -/
+theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2)
+    (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) {F : Rd d → ℝ}
+    (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
+    ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ)` is `L²_loc`
+(S6.6)). -/
+theorem grad_memLp_two_loc_dim_one {s p : ℝ} (hp : 1 < p) {F : Rd 1 → ℝ}
+    (hF : MemW2PlusS s p F) {G : Rd 1 → Rd 1} (hG : IsWeakGradient F G) (i : Fin 1) :
+    ∀ K : Set (Rd 1), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3)). -/
+theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 < p)
+    {F : Rd d → ℝ} (hF : MemW2PlusS s p F) (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) :
+    ∃ G : Rd d → Rd d, IsWeakGradient F G ∧ ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  sorry
+
+/-! ### S8. `F ∈ L²_loc` -/
+
+/-- **Subgoal** (Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`). -/
+theorem memLp_two_loc_of_grad_dim_one {F : Rd 1 → ℝ} {G : Rd 1 → Rd 1}
+    (hG : IsWeakGradient F G) : ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
+theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
+    (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd 2), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
+    ∀ K : Set (Rd 2), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`,
+`L^{2d/(d-2)}_loc ⊂ L²_loc`). -/
+theorem memLp_two_loc_of_grad_three_le {d : ℕ} (hd : 3 ≤ d) {F : Rd d → ℝ} {G : Rd d → Rd d}
+    (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
+    ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc`
+(S8.1–S8.3; `d = 0` trivially)). -/
+theorem memLp_two_loc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
+    (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
+    ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  sorry
+
+end sufficient
+
+end remark_5_4
+
+end WeakPathwiseIto
