@@ -113,7 +113,31 @@ theorem isNull_potential_eq_top {h : Rd d → ℝ} (hh : Integrable h) :
   have := @nonnegPotential_congr_ae
   have := @nonnegPotential_const_mul
   have := @besselCapacity_le_of_feasible
-  sorry
+  set g : Rd d → ℝ := fun y => |hh.1.mk h y| with hg
+  have hgm : Measurable g := hh.1.stronglyMeasurable_mk.measurable.abs
+  have hpot : BesselSpace.nonnegPotential d 2 (fun y => |h y|) = BesselSpace.nonnegPotential d 2 g :=
+    nonnegPotential_congr_ae two_ne_zero (hh.1.ae_eq_mk.mono fun y hy => by simp [hg, hy])
+  have hgi : eLpNorm g 1 volume ≠ ⊤ := by
+    have : Integrable g := (hh.congr hh.1.ae_eq_mk).abs
+    exact (memLp_one_iff_integrable.2 this).eLpNorm_lt_top.ne
+  have key : ∀ ε : ℝ, 0 < ε →
+      besselCapacity d 2 1 {x | BesselSpace.nonnegPotential d 2 (fun y => |h y|) x = ⊤} ≤
+        ENNReal.ofReal ε * eLpNorm g 1 volume := by
+    intro ε hε
+    refine (besselCapacity_le_of_feasible (h := fun x => ε * g x) (hgm.const_mul _)
+      (fun x => mul_nonneg hε.le (abs_nonneg _)) fun x hx => ?_).trans_eq ?_
+    · rw [nonnegPotential_const_mul two_ne_zero hε.le]
+      simp only [mem_setOf_eq, hpot] at hx
+      simp [hx, ENNReal.ofReal_pos.2 hε |>.ne']
+    · have hsm : (fun x => ε * g x) = ε • g := rfl
+      rw [hsm, eLpNorm_const_smul, ENNReal.toReal_one, ENNReal.rpow_one,
+        Real.enorm_eq_ofReal hε.le]
+  have ht : Tendsto (fun n : ℕ => ENNReal.ofReal (1 / ((n : ℝ) + 1)) * eLpNorm g 1 volume)
+      atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.mul_const
+      (ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat) (Or.inr hgi)
+    simpa using this
+  exact le_antisymm (ge_of_tendsto' ht fun n => key _ Nat.one_div_pos_of_nat) bot_le
 
 /-- **Subgoal** (Lemma B.1, assembly; same statement as `lemma_B_1`): `E := {g_2 ⋆ |h| = ∞}` is
 `(2,1)`-null, hence `(1,2)`-null [AM71], hence polar [Fuk93]; off `E` the integral bound is
