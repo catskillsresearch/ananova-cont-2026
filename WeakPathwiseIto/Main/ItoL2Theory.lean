@@ -538,7 +538,14 @@ theorem memLp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} 
     (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
     (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
     MemLp (IsItoIntegral.elementaryIntegral s ξ) 2 (CanonicalWienerSpace.P (T := T) x) := by
-  sorry
+  have := @memLp_inner_increment
+  have h : IsItoIntegral.elementaryIntegral s ξ = fun ω => ∑ j : Fin k,
+      ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω - CanonicalWienerSpace.B (s j.castSucc) ω⟫ := rfl
+  rw [h]
+  refine memLp_finsetSum _ fun j _ => ?_
+  have h0 : 0 ≤ s j.castSucc := hs0 ▸ hs (Fin.zero_le _)
+  exact memLp_inner_increment x h0 (hs (Fin.castSucc_le_succ j))
+    ((hs (Fin.le_last _)).trans hsT) (hξ j) (hξ2 j)
 
 /-- **Subgoal** (L2.E, the canonical process is adapted): `B(u)` is `𝓕_t`-measurable for
 `0 ≤ u ≤ t` (it is `0` for `u > T`); extends `measurable_B_naturalSigma` past `T`. -/
