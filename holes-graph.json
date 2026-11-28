@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:38:31Z",
+ "updated": "2026-11-28T17:38:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 261,
+ "sorryCount": 260,
  "counts": {
-  "open": 121,
+  "open": 120,
   "blocked": 165,
-  "done": 550
+  "done": 551
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 121,
+  "open": 120,
   "blocked": 144,
-  "done": 474
+  "done": 475
  },
  "untagged": [],
  "legend": {
@@ -20249,7 +20249,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 31,
+   "sorryCount": 30,
    "holes": [
     "integrableOn_ball_rpow",
     "not_integrableOn_ball_rpow",
@@ -20258,7 +20258,6 @@
     "contDiffAt_rpow_norm",
     "gradient_rpow_norm",
     "norm_iteratedFDeriv_rpow_norm_le",
-    "counterexample_eq_of_lt_one",
     "contDiffOn_counterexample",
     "norm_iteratedFDeriv_counterexample_le",
     "norm_gradient_counterexample",
@@ -20337,7 +20336,6 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
     "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm",
     "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
     "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
@@ -20366,7 +20364,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "31 sorry: integrableOn_ball_rpow, not_integrableOn_ball_rpow, lintegral_kernel_tail, lintegral_kernel_near, contDiffAt_rpow_norm, gradient_rpow_norm, norm_iteratedFDeriv_rpow_norm_le, counterexample_eq_of_lt_one, contDiffOn_counterexample, norm_iteratedFDeriv_counterexample_le, norm_gradient_counterexample, exists_shrinking_cutoff, integral_fderiv_eq_zero, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, multiIndex_cases_two, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_integrableOn_norm_gradient_sq, not_memWLoc_counterexample"
+   "detail": "30 sorry: integrableOn_ball_rpow, not_integrableOn_ball_rpow, lintegral_kernel_tail, lintegral_kernel_near, contDiffAt_rpow_norm, gradient_rpow_norm, norm_iteratedFDeriv_rpow_norm_le, contDiffOn_counterexample, norm_iteratedFDeriv_counterexample_le, norm_gradient_counterexample, exists_shrinking_cutoff, integral_fderiv_eq_zero, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, multiIndex_cases_two, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_integrableOn_norm_gradient_sq, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -20614,10 +20612,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.counterexample_eq_of_lt_one"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20626,12 +20622,12 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Main.Remark54NotImplied::remark_5_4.not_implied.bump",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -20640,23 +20636,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.counterexample_eq_of_lt_one — subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "28 tokens; 0 binders; cites 1",
-    "features": {
-     "tokens": 28,
-     "binders": 0,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.counterexample_eq_of_lt_one — subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
@@ -21896,7 +21876,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm"
    ],
    "detail": "sorry: remark_5_4.not_implied.norm_gradient_counterexample — subgoal of Remark 5.4 not implied, N3.5: `|∇F(x (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22246,15 +22225,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.not_integrableOn_norm_gradient_sq — subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 32.0,
+    "score": 30.5,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "24 tokens; 1 binders; cites 3; 3 more unfinished underneath",
+    "reason": "24 tokens; 1 binders; cites 3; 2 more unfinished underneath",
     "features": {
      "tokens": 24,
      "binders": 1,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22308,12 +22287,12 @@
     "score": 38.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "6 tokens; 0 binders; cites 3; 13 more unfinished underneath",
+    "reason": "6 tokens; 0 binders; cites 3; 12 more unfinished underneath",
     "features": {
      "tokens": 6,
      "binders": 0,
      "uses": 3,
-     "deep": 13,
+     "deep": 12,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -49922,6 +49901,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.bump",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.bump",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
    "kind": "uses"
   },
@@ -74055,7 +74039,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 12,
+   "T1": 11,
    "T2": 54,
    "T3": 33,
    "T4": 20,

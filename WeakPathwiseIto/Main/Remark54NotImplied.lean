@@ -103,7 +103,9 @@ theorem norm_iteratedFDeriv_rpow_norm_le {d : ℕ} (b : ℝ) (k : ℕ) :
 /-- **Subgoal** (Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1`). -/
 theorem counterexample_eq_of_lt_one {x : Rd 10} (hx : ‖x‖ < 1) :
     counterexample x = ‖x‖ ^ (-4 : ℝ) := by
-  sorry
+  unfold remark_5_4.not_implied.counterexample
+  rw [remark_5_4.not_implied.bump.one_of_mem_closedBall (by
+    simpa [remark_5_4.not_implied.bump] using hx.le), one_mul]
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.2: `F = 0` off `B_2`). -/
 theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample x = 0 := by
