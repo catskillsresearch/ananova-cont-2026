@@ -728,6 +728,56 @@ theorem integrable_mul_of_hasCompactSupport {d : ℕ} {f k : Rd d → ℝ} (hf :
     (hk : Continuous k) (hkc : HasCompactSupport k) : Integrable fun x => f x * k x :=
   hf.integrable_smul_right_of_hasCompactSupport hk hkc
 
+/-- **Subgoal** (Theorem 2.6, T5.1d.2: Leibniz rule for weak derivatives times a smooth function:
+`∂_i (η f) = η ∂_i f + (∂_i η) f`). -/
+theorem isWeakDerivative_smooth_mul_single {d : ℕ} {i : Fin d} {f g : Rd d → ℝ}
+    (h : IsWeakDerivative (Pi.single i 1) f g) {η : Rd d → ℝ}
+    (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η) :
+    IsWeakDerivative (Pi.single i 1) (fun x => η x * f x)
+      (fun x => η x * g x + fderiv ℝ η x (Rd.basisVec i) * f x) := by
+  have hη1 : ContDiff ℝ 1 η := hη.of_le (by exact_mod_cast le_top)
+  have hηd : Continuous fun x => fderiv ℝ η x (Rd.basisVec i) :=
+    (hη1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  refine ⟨h.1.continuous_mul hη.continuous,
+    (h.2.1.continuous_mul hη.continuous).add (h.1.continuous_mul hηd), fun φ hφ hφc => ?_⟩
+  have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by exact_mod_cast le_top)
+  have hφd : Continuous fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hφdc : HasCompactSupport fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
+  have hord : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  have hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x => η x * φ x) := hη.mul hφ
+  have hψc : HasCompactSupport (fun x => η x * φ x) := hφc.mul_left
+  have hw := h.2.2 _ hψ hψc
+  have hder : ∀ x, fderiv ℝ (fun x => η x * φ x) x (Rd.basisVec i) =
+      fderiv ℝ η x (Rd.basisVec i) * φ x + η x * fderiv ℝ φ x (Rd.basisVec i) := by
+    intro x
+    rw [fderiv_fun_mul (hη1.differentiable one_ne_zero x) (hφ1.differentiable one_ne_zero x)]
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    ring
+  rw [hord, pow_one, neg_one_mul] at hw ⊢
+  simp only [theorem_2_1_first.testDeriv_single, hder] at hw ⊢
+  have i1 : Integrable fun x => f x * (fderiv ℝ η x (Rd.basisVec i) * φ x) :=
+    integrable_mul_of_hasCompactSupport h.1 (hηd.mul hφ.continuous) hφc.mul_left
+  have i2 : Integrable fun x => f x * (η x * fderiv ℝ φ x (Rd.basisVec i)) :=
+    integrable_mul_of_hasCompactSupport h.1 (hη.continuous.mul hφd) hφdc.mul_left
+  have i3 : Integrable fun x => g x * (η x * φ x) :=
+    integrable_mul_of_hasCompactSupport h.2.1 (hη.continuous.mul hφ.continuous) hφc.mul_left
+  simp only [mul_add] at hw
+  rw [integral_add i1 i2] at hw
+  have e1 : ∫ x, η x * f x * fderiv ℝ φ x (Rd.basisVec i) =
+      ∫ x, f x * (η x * fderiv ℝ φ x (Rd.basisVec i)) :=
+    integral_congr_ae (Eventually.of_forall fun x => by simp only; ring)
+  have e2 : ∫ x, (η x * g x + fderiv ℝ η x (Rd.basisVec i) * f x) * φ x =
+      (∫ x, g x * (η x * φ x)) + ∫ x, f x * (fderiv ℝ η x (Rd.basisVec i) * φ x) := by
+    calc ∫ x, (η x * g x + fderiv ℝ η x (Rd.basisVec i) * f x) * φ x
+        = ∫ x, (g x * (η x * φ x) + f x * (fderiv ℝ η x (Rd.basisVec i) * φ x)) :=
+          integral_congr_ae (Eventually.of_forall fun x => by simp only; ring)
+      _ = _ := integral_add i3 i1
+  rw [e1, e2]
+  linarith
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

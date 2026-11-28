@@ -1068,6 +1068,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_o
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr
@@ -1700,6 +1701,7 @@ Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -hard-> Bessel.Theorem26Steps
@@ -1727,6 +1729,7 @@ Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
 Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast -hard-> Bessel.Theorem26Steps
@@ -5959,6 +5962,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tend
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr
@@ -6580,6 +6584,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivati
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr
@@ -6734,6 +6739,7 @@ Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -hard-> Sob
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -uses-> Sobolev.Theorem21Second
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
+Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Main.Remark54Sufficient
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
@@ -6913,6 +6919,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDer
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr

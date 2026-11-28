@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:49:09Z",
+ "updated": "2026-11-28T21:50:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 710
+  "done": 711
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 634
+  "done": 635
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 73
+    "theorem": 74
    },
    "paperGoal": false,
    "verified": false,
@@ -8057,6 +8057,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
@@ -10067,6 +10068,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.isWeakDerivative_single_of_contDiff — subgoal of Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "label": "isWeakDerivative_smooth_mul_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1d.2: Leibniz rule for weak derivatives times a smooth function: `∂_i (η f",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1d.2: Leibniz rule for weak derivatives times a smooth function: `∂_i (η f) = η ∂_i f + (∂_i η) f`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_smooth_mul_single — subgoal of Theorem 2.6, T5.1d.2: Leibniz rule for weak derivatives times a smooth function: `∂_i (η f (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -44522,6 +44558,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -47681,6 +47722,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47814,6 +47860,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -68977,6 +69028,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -72082,6 +72138,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
    "kind": "hard"
   },
@@ -72848,6 +72909,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
    "kind": "uses"
   },
   {
@@ -73743,6 +73809,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
    "kind": "hard"
   },
   {
@@ -76893,7 +76964,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
@@ -76950,6 +77021,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
