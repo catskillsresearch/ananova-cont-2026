@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:58:11Z",
+ "updated": "2026-11-28T23:58:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 186,
  "counts": {
   "open": 57,
   "blocked": 142,
   "provisional": 14,
-  "done": 762
+  "done": 763
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 129,
   "provisional": 5,
-  "done": 686
+  "done": 687
  },
  "untagged": [],
  "legend": {
@@ -13960,7 +13960,7 @@
     "exists_continuous_isL2ItoIntegral"
    ],
    "declKinds": {
-    "theorem": 64,
+    "theorem": 65,
     "def": 3
    },
    "paperGoal": false,
@@ -14026,6 +14026,7 @@
     "Main.ItoL2Theory::itoL2.naturalSigma_mono",
     "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.norm_truncate_le",
+    "Main.ItoL2Theory::itoL2.notMem_between_refinement",
     "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
     "Main.ItoL2Theory::itoL2.sum_indicator_Ioc_telescope",
     "Main.ItoL2Theory::itoL2.sum_succ_sub_castSucc",
@@ -16596,6 +16597,39 @@
    ],
    "blockers": [],
    "detail": "proved: itoL2.norm_truncate_le — subgoal of L2.E, the truncation is bounded by `n` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "label": "notMem_between_refinement",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, common refinement, step 2d: no point of `s` lies strictly inside a cell of a refinement `s` that contains every point of `s`",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, common refinement, step 2d: no point of `s` lies strictly inside a cell of a refinement `s` that contains every point of `s`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.notMem_between_refinement — subgoal of L2.M, common refinement, step 2d: no point of `s` lies strictly inside a cell of a refinement `s` that contains every point of `s` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
@@ -51347,6 +51381,11 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
    "kind": "hard"
   },
@@ -52952,6 +52991,11 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
    "kind": "hard"
   },
@@ -54444,6 +54488,11 @@
    "from": "Main.ItoL2Theory::itoL2.norm_truncate_le",
    "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
    "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
@@ -56418,6 +56467,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.norm_truncate_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
    "kind": "hard"
   },
   {
@@ -60923,6 +60977,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.norm_truncate_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
    "kind": "hard"
   },
   {
@@ -79538,6 +79597,10 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero"
   },
   {
@@ -79975,6 +80038,10 @@
   {
    "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement"
   },
   {
    "from": "Main.IsL2ItoIntegral",
@@ -80555,6 +80622,10 @@
   {
    "from": "Main.ItoL2Theory::itoL2.norm_truncate_le",
    "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
@@ -81375,6 +81446,10 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -82915,6 +82990,10 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.notMem_between_refinement"
   },
   {
    "from": "Main.Theorem52PathSteps",

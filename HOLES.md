@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T23:58:11Z  
-**`sorry` occurrences:** 186 · 57 open · 142 blocked · 762 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 57, 'blocked': 129, 'provisional': 5, 'done': 686} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T23:58:38Z  
+**`sorry` occurrences:** 186 · 57 open · 142 blocked · 763 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 57, 'blocked': 129, 'provisional': 5, 'done': 687} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -399,6 +399,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.naturalSigma_mono` | subgoal of L2.M, helper | 0 |
 | done | `Main.ItoL2Theory::itoL2.norm_movingAverage_le` | subgoal of L2.E, the moving average keeps the bound `C` | 0 |
 | done | `Main.ItoL2Theory::itoL2.norm_truncate_le` | subgoal of L2.E, the truncation is bounded by `n` | 0 |
+| done | `Main.ItoL2Theory::itoL2.notMem_between_refinement` | subgoal of L2.M, common refinement, step 2d: no point of `s` lies strictly inside a cell of a refinement `s` that contains every point of `s` | 0 |
 | done | `Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero` | subgoal of L2.M, increments are orthogonal to the past | 0 |
 | done | `Main.ItoL2Theory::itoL2.sum_indicator_Ioc_telescope` | subgoal of L2.M, common refinement, step 2b: for a monotone grid `p`, the indicators of the cells `(p_i, p_{i+1}]` add up to the indicator of `(p_0, p_n]` | 0 |
 | done | `Main.ItoL2Theory::itoL2.sum_succ_sub_castSucc` | subgoal of L2.M, common refinement, step 2a: telescoping `∑_i (f(i+1 | 0 |

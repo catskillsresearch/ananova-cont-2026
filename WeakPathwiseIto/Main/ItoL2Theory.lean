@@ -337,6 +337,19 @@ theorem clamp_eq_or {a b x y : ℝ} (hab : a ≤ b) (ha : ¬(x < a ∧ a < y))
   · right; push Not at h1 h2
     exact absurd ⟨h1, lt_of_le_of_lt hab h2⟩ ha
 
+/-- **Subgoal** (L2.M, common refinement, step 2d: no point of `s` lies strictly inside a
+cell of a refinement `s` that contains every point of `s`). -/
+theorem notMem_between_refinement {k k'' : ℕ} {s : Fin (k + 1) → ℝ} {s'' : Fin (k'' + 1) → ℝ}
+    (hs'' : Monotone s'')
+    (hsub : ∀ j, ∃ i, s'' i = s j) (j : Fin (k + 1)) (i : Fin k'') :
+    ¬(s'' i.castSucc < s j ∧ s j < s'' i.succ) := by
+  rintro ⟨h1, h2⟩
+  obtain ⟨m, hm⟩ := hsub j
+  rw [← hm] at h1 h2
+  have a : i.castSucc < m := lt_of_not_ge fun h => absurd (hs'' h) (not_le.2 h1)
+  have b : m < i.succ := lt_of_not_ge fun h => absurd (hs'' h) (not_le.2 h2)
+  rw [Fin.lt_def] at a b; simp at a b; omega
+
 /-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
 integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
 same values and the same elementary integral (on a cell `(s''_i, s''_{i+1}] ⊂ (s_j, s_{j+1}]` take
