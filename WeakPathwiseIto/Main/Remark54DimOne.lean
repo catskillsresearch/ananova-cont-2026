@@ -417,7 +417,7 @@ theorem ac_add_const {P : ℝ → ℝ} (hP : ∀ a b, AbsolutelyContinuousOnInte
 theorem memLp_Icc_of_ae_eq {h h' : ℝ → ℝ} (hh : h =ᵐ[volume] h')
     (h2 : ∀ a b, MemLp h' 2 (volume.restrict (Icc a b))) :
     ∀ a b, MemLp h 2 (volume.restrict (Icc a b)) := by
-  sorry
+  exact fun a b => (h2 a b).ae_eq (ae_restrict_of_ae hh.symm)
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹)` read on
 `ℝ`: `u := F(t e_0)` has weak derivative `g := D^{e_0}F(t e_0)`, `g ∈ L²` on intervals). -/
