@@ -250,8 +250,18 @@ theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α 
 `ℙ_y` on `C([0,T'])` (uniqueness of the law). -/
 theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
     (CanonicalWienerSpace.P (T := T) y).map (restrictPath h) = CanonicalWienerSpace.P (T := T') y := by
-  have := @CanonicalWienerSpace.isLaw_unique
-  sorry
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) y
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  have hr : Measurable (restrictPath (d := d) h) := measurable_of_eval fun s => ContinuousMap.measurable_eval _
+  refine CanonicalWienerSpace.isLaw_unique ?_ (CanonicalWienerSpace.isLaw_P y)
+  refine ⟨Ω', inferInstance, Q, W, hW, hQ, hB, hind, ?_⟩
+  rw [hP, AEMeasurable.map_map_of_aemeasurable hr.aemeasurable hG]
+  rfl
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
