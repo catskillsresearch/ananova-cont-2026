@@ -111,7 +111,25 @@ theorem contDiffAt_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
 theorem gradient_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
     gradient (fun y : Rd d => ‖y‖ ^ (-b)) x = (-b * ‖x‖ ^ (-b - 2)) • x := by
   have := @contDiffAt_rpow_norm
-  sorry
+  have hx0 : 0 < ‖x‖ := norm_pos_iff.2 hx
+  have h1 := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.rpow_const (p := -b / 2)
+    (Or.inl (by positivity))
+  have hfun : (fun y : Rd d => (‖y‖ ^ 2) ^ (-b / 2)) = fun y : Rd d => ‖y‖ ^ (-b) := by
+    funext y
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg y)]
+    congr 1; push_cast; ring
+  rw [hfun] at h1
+  have hg : HasGradientAt (fun y : Rd d => ‖y‖ ^ (-b)) ((-b * ‖x‖ ^ (-b - 2)) • x) x := by
+    rw [hasGradientAt_iff_hasFDerivAt]
+    convert h1 using 1
+    ext w
+    have : (‖x‖ ^ 2) ^ (-b / 2 - 1) = ‖x‖ ^ (-b - 2) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; congr 1; push_cast; ring
+    simp only [InnerProductSpace.toDual_apply_apply, ContinuousLinearMap.smul_apply,
+      innerSL_apply_apply, inner_smul_left, smul_eq_mul, this]
+    simp
+    ring
+  exact hg.gradient
 
 /-- **Subgoal** (Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}`). -/
 theorem norm_iteratedFDeriv_rpow_norm_le {d : ℕ} (b : ℝ) (k : ℕ) :
