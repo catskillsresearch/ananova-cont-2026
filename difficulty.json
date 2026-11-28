@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T16:45:33Z",
+ "updated": "2026-11-28T16:45:47Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases)\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -10,7 +10,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 5,
+   "T1": 4,
    "T2": 31,
    "T3": 44,
    "T4": 36,
@@ -51,23 +51,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, the stopped integrand is progressive"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
-   "score": 14.7,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "28 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 28,
-    "binders": 0,
-    "uses": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
@@ -442,6 +425,23 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
+   "score": 18.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "25 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 25,
+    "binders": 0,
+    "uses": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f`"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
@@ -2586,23 +2586,6 @@
     "light": true
    },
    "paper": "subgoal of Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
-   "score": 18.2,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "25 tokens; 0 binders; cites 1",
-   "features": {
-    "tokens": 25,
-    "binders": 0,
-    "uses": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f`"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",

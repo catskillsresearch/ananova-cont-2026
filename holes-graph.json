@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:45:33Z",
+ "updated": "2026-11-28T16:45:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 276,
+ "sorryCount": 275,
  "counts": {
   "open": 145,
-  "blocked": 155,
-  "done": 514
+  "blocked": 154,
+  "done": 515
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 145,
-  "blocked": 134,
-  "done": 440
+  "blocked": 133,
+  "done": 441
  },
  "untagged": [],
  "legend": {
@@ -17108,7 +17108,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 33,
+   "sorryCount": 32,
    "holes": [
     "locallyIntegrable_comp_coord_zero_iff",
     "memLp_restrict_compact_of_Icc",
@@ -17116,7 +17116,6 @@
     "test_comp_single",
     "test_comp_coord_zero",
     "testDeriv_single_eq_deriv",
-    "testDeriv_zero",
     "multiIndex_cases",
     "isWeakDerivative_zero_self",
     "isWeakDerivative_single_iff",
@@ -17227,11 +17226,10 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
-    "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "33 sorry: locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, testDeriv_zero, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, memLp_two_Icc_of_continuous, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
+   "detail": "32 sorry: locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, memLp_two_Icc_of_continuous, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18360,14 +18358,12 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_zero_self — subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 18.2,
@@ -19078,10 +19074,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.testDeriv_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -19090,31 +19084,15 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D2.4: the zeroth test derivative is the function).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.testDeriv_zero — subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 14.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "28 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 28,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.testDeriv_zero — subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
@@ -70639,7 +70617,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 5,
+   "T1": 4,
    "T2": 31,
    "T3": 44,
    "T4": 36,
