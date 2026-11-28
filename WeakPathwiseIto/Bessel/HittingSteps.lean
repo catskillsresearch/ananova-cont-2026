@@ -751,11 +751,41 @@ theorem tendsto_heatSemigroup_indicator {U : Set (Rd d)} (hU : IsOpen U) {x : Rd
           gcongr; exact indicator_le_self' (fun _ _ => zero_le_one) _
       _ = _ := mul_one _
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.4a): `P_t φ → φ` pointwise as `t ↓ 0` for continuous
+compactly supported `φ` (Brownian scaling and dominated convergence). -/
+theorem tendsto_heatSemigroup_of_continuous {f : Rd d → ℝ} (hf : Continuous f) (hfc : HasCompactSupport f) (x : Rd d) :
+    Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
+      (𝓝 (ENNReal.ofReal (f x))) := by
+  have := @heatSemigroup_eq_lintegral_scaled
+  have := @lintegral_heatKernel_one
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel): the heat
+semigroup is dominated by the centred maximal function, `P_t g ≤ C · M g`. -/
+theorem heatSemigroup_le_maximal : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t : ℝ, 0 < t →
+    ∀ g : Rd d → ℝ≥0∞, Measurable g → ∀ x,
+      heatSemigroup d t g x ≤ C * ⨆ r : ℝ, ⨆ (_ : 0 < r),
+        (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form):
+`|{M g > c}| ≤ C ‖g‖²_{L²} / c²`. -/
+theorem meas_maximal_gt_le : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g : Rd d → ℝ≥0∞, Measurable g →
+    ∀ c : ℝ≥0∞, c ≠ 0 →
+      volume {x | c < ⨆ r : ℝ, ⨆ (_ : 0 < r),
+        (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z} ≤
+        C * (∫⁻ z, g z ^ 2) / c ^ 2 := by
+  sorry
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
-`t ↓ 0` for `f ∈ L²`. -/
+`t ↓ 0` for `f ∈ L²` (true for continuous compactly supported `φ` (O3.4a); density of such `φ`
+in `L²` with the maximal bounds O3.4b, O3.4c controls `limsup |P_t f - f|`). -/
 theorem tendsto_heatSemigroup_ae {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
     ∀ᵐ x, Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
       (𝓝 (ENNReal.ofReal (f x))) := by
+  have := @tendsto_heatSemigroup_of_continuous
+  have := @heatSemigroup_le_maximal
+  have := @meas_maximal_gt_le
   sorry
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O3; excessive regularization
