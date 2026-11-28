@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:15:51Z",
+ "updated": "2026-11-28T17:16:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 275,
+ "sorryCount": 274,
  "counts": {
-  "open": 134,
+  "open": 133,
   "blocked": 165,
-  "done": 534
+  "done": 535
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 134,
+  "open": 133,
   "blocked": 144,
-  "done": 458
+  "done": 459
  },
  "untagged": [],
  "legend": {
@@ -12624,12 +12624,11 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 14,
+   "sorryCount": 13,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
-    "lipschitz_gradient_of_contDiffBounded",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
     "lintegral_discreteQV_sub_sq_le",
@@ -12678,7 +12677,6 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
@@ -12689,7 +12687,7 @@
     "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
-   "detail": "14 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lipschitz_gradient_of_contDiffBounded, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "13 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -13079,10 +13077,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lipschitz_gradient_of_contDiffBounded"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -13091,41 +13087,22 @@
    "doc": "**Subgoal** (P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
     "Main.Theorem52",
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
+    "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Proof",
-    "Main.Theorem52"
-   ],
-   "detail": "sorry: proposition_5_3.lipschitz_gradient_of_contDiffBounded — subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 16.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "29 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 29,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lipschitz_gradient_of_contDiffBounded — subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
@@ -13186,7 +13163,6 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -56342,6 +56318,11 @@
   },
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "uses"
+  },
+  {
+   "from": "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
    "to": "Main.SmoothItoAt",
    "kind": "uses"
   },
@@ -73639,7 +73620,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 26,
+   "T1": 25,
    "T2": 54,
    "T3": 32,
    "T4": 20,

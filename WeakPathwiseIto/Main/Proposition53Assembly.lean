@@ -101,7 +101,12 @@ theorem theorem52_subseq {π : ℕ → Partition T} {F : Rd d → ℝ}
 `F_m ∈ C²_b`). -/
 theorem lipschitz_gradient_of_contDiffBounded {f : Rd d → ℝ} (hf : ContDiffBounded 2 f) :
     ∃ K : ℝ≥0, LipschitzWith K (gradient f) := by
-  sorry
+  obtain ⟨hg1, hgb⟩ := follmer_ito_formula.contDiffBounded_gradient hf
+  obtain ⟨C, hC⟩ := hgb 1 le_rfl
+  refine ⟨C.toNNReal, lipschitzWith_of_nnnorm_fderiv_le
+    (hg1.differentiable (by norm_num)) fun x => ?_⟩
+  rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal', ← norm_iteratedFDeriv_one]
+  exact (hC x).trans (le_max_left _ _)
 
 /-- **Subgoal** (P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s))|² ds < ∞`): from the potential bound
 (`lintegral_stopped_le_potential`, `d ≥ 1`; trivial for `d = 0`) and
