@@ -396,7 +396,12 @@ theorem rieszTransform_add {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 
 
 /-- **Subgoal** (Theorem 2.6, T3.1: `A_m ≥ 0`). -/
 theorem steinCoeff_nonneg (m : ℕ) : 0 ≤ steinCoeff m := by
-  sorry
+  unfold steinCoeff
+  split_ifs with h
+  · exact le_rfl
+  · have : (1 : ℝ) ≤ m := by exact_mod_cast Nat.one_le_iff_ne_zero.2 h
+    exact div_nonneg (by positivity) (mul_nonneg (mul_nonneg (by linarith) (by positivity))
+      (by positivity))
 
 /-- **Subgoal** (Theorem 2.6, T3.3: binomial series `√(1 - t) = 1 - ∑ A_m t^m` on `[0, 1]`). -/
 theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
