@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:42:47Z",
+ "updated": "2026-11-28T19:43:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 218,
+ "sorryCount": 217,
  "counts": {
-  "open": 83,
+  "open": 82,
   "blocked": 163,
-  "done": 656
+  "done": 657
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 83,
+  "open": 82,
   "blocked": 141,
-  "done": 580
+  "done": 581
  },
  "untagged": [],
  "legend": {
@@ -1608,12 +1608,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 56 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 55 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 56,
+     "deep": 55,
      "heavy": [
       "AM71"
      ],
@@ -1912,12 +1912,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 59 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 58 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 59,
+     "deep": 58,
      "heavy": [
       "estimate (3"
      ],
@@ -1977,12 +1977,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 62 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 61 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 62,
+     "deep": 61,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2200,12 +2200,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 64 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 63 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 64,
+     "deep": 63,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -4267,7 +4267,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 26,
+   "sorryCount": 25,
    "holes": [
     "nonnegPotential_eq_ofReal_ae",
     "exists_weakGradient_potential_one",
@@ -4282,7 +4282,6 @@
     "supermartingale_of_isOneExcessive",
     "optional_stopping_dyadicHit",
     "tendsto_dyadicHit",
-    "one_le_v_dyadicHit",
     "eqPotT_le_of_isOneExcessive",
     "exists_energy_minimizer",
     "minimizer_supermedian",
@@ -4387,7 +4386,6 @@
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
     "Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae",
     "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent",
-    "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
     "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
@@ -4395,7 +4393,7 @@
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
     "Bessel.Theorem26Steps"
    ],
-   "detail": "26 sorry: nonnegPotential_eq_ofReal_ae, exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, lintegral_B_eq_heatSemigroup, markov_property, hitProb_le_eqPotT, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, tendsto_dyadicHit, one_le_v_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, ae_eq_zero_of_forall_le, hitPos_eq_iUnion, nullMeasurableSet_hitEvent, measure_shift_preimage_eq_zero"
+   "detail": "25 sorry: nonnegPotential_eq_ofReal_ae, exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, lintegral_B_eq_heatSemigroup, markov_property, hitProb_le_eqPotT, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, tendsto_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, ae_eq_zero_of_forall_le, hitPos_eq_iUnion, nullMeasurableSet_hitEvent, measure_shift_preimage_eq_zero"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -4797,7 +4795,6 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity",
-    "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit",
     "Bessel.Theorem26Steps"
@@ -5119,12 +5116,12 @@
     "score": 76.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "60 tokens; 2 binders; cites 2; 39 more unfinished underneath; heavy: equilibrium",
+    "reason": "60 tokens; 2 binders; cites 2; 38 more unfinished underneath; heavy: equilibrium",
     "features": {
      "tokens": 60,
      "binders": 2,
      "uses": 2,
-     "deep": 39,
+     "deep": 38,
      "heavy": [
       "equilibrium"
      ],
@@ -5708,15 +5705,15 @@
    ],
    "detail": "sorry: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 40.5,
+    "score": 39.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "36 tokens; 1 binders; cites 2; 10 more unfinished underneath",
+    "reason": "36 tokens; 1 binders; cites 2; 9 more unfinished underneath",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6548,10 +6545,8 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.one_le_v_dyadicHit"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -6560,11 +6555,10 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, E9): at the dyadic first-entrance time the path is in `U`, so `v(B) ≥ 1` there.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -6574,27 +6568,8 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26Steps"
-   ],
-   "detail": "sorry: brownianHitting.one_le_v_dyadicHit — subgoal of Thm 4.2.1 route, E9 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 23.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "70 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 70,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: brownianHitting.one_le_v_dyadicHit — subgoal of Thm 4.2.1 route, E9 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
@@ -7033,12 +7008,12 @@
     "score": 61.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "32 tokens; 1 binders; cites 5; 41 more unfinished underneath; cites literature/standard",
+    "reason": "32 tokens; 1 binders; cites 5; 40 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 32,
      "binders": 1,
      "uses": 5,
-     "deep": 41,
+     "deep": 40,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -7127,12 +7102,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 49 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 48 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 49,
+     "deep": 48,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -15975,12 +15950,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 126 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 125 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 126,
+     "deep": 125,
      "heavy": [
       "Itô integral"
      ],
@@ -17582,12 +17557,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 59 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 58 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 59,
+     "deep": 58,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28485,12 +28460,12 @@
     "score": 53.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 5 binders; cites 2; 59 more unfinished underneath",
+    "reason": "77 tokens; 5 binders; cites 2; 58 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 5,
      "uses": 2,
-     "deep": 59,
+     "deep": 58,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29853,12 +29828,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 68 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 67 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 68,
+     "deep": 67,
      "heavy": [
       "AM71"
      ],
@@ -80705,7 +80680,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 19,
+   "T2": 18,
    "T3": 38,
    "T4": 24,
    "T5": 2

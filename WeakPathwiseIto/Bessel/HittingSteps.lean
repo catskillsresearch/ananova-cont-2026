@@ -486,7 +486,15 @@ so `v(B) ≥ 1` there. -/
 theorem one_le_v_dyadicHit {v : Rd d → ℝ≥0∞} {U : Set (Rd d)} (hvU : ∀ x ∈ U, 1 ≤ v x)
     {n : ℕ} {ω : CanonicalWienerSpace d T} (hω : ω ∈ dyadicHitEvent d T n U) :
     1 ≤ v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) := by
-  sorry
+  obtain ⟨k, hk, hkU⟩ := hω
+  set A := {k : ℕ | k ≤ 2 ^ n ∧ CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U}
+  have hne : ((fun k : ℕ => (k : ℝ) * T / 2 ^ n) '' A).Nonempty := ⟨_, k, ⟨hk, hkU⟩, rfl⟩
+  have hfin : ((fun k : ℕ => (k : ℝ) * T / 2 ^ n) '' A).Finite :=
+    ((Set.finite_Iic (2 ^ n)).subset fun k (hk : k ∈ A) => hk.1).image _
+  obtain ⟨j, hj, hjeq⟩ := hne.csInf_mem hfin
+  unfold dyadicHit
+  rw [← hjeq]
+  exact hvU _ hj.2
 
 /-- **Subgoal** (Thm 4.2.1 route, E10; minimality of the equilibrium potential): every
 `1`-excessive `v ≥ 1` on the open set `U` dominates `e_U` (E7, E8, E9 and Fatou). -/
