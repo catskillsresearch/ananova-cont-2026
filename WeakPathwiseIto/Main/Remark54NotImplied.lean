@@ -118,7 +118,62 @@ theorem norm_iteratedFDeriv_rpow_norm_le {d : ℕ} (b : ℝ) (k : ℕ) :
     ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 →
       ‖iteratedFDeriv ℝ k (fun y : Rd d => ‖y‖ ^ (-b)) x‖ ≤ C * ‖x‖ ^ (-b - k) := by
   have := @contDiffAt_rpow_norm
-  sorry
+  set f : Rd d → ℝ := fun y => ‖y‖ ^ (-b) with hf
+  have hopen : IsOpen ({0}ᶜ : Set (Rd d)) := isOpen_compl_singleton
+  have hsm : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f {0}ᶜ := fun x hx =>
+    (contDiffAt_rpow_norm b hx).contDiffWithinAt
+  have hcont : ContinuousOn (fun y => ‖iteratedFDeriv ℝ k f y‖) {0}ᶜ := by
+    have h1 := hsm.continuousOn_iteratedFDerivWithin (m := k) (by exact_mod_cast le_top)
+      hopen.uniqueDiffOn
+    refine (h1.congr fun y hy => ?_).norm
+    exact (iteratedFDerivWithin_of_isOpen k hopen hy).symm
+  have hsph : Metric.sphere (0 : Rd d) 1 ⊆ {0}ᶜ := fun y hy h => by
+    rw [mem_singleton_iff] at h; simp [h] at hy
+  obtain ⟨C0, hC0⟩ := (isCompact_sphere (0 : Rd d) 1).exists_bound_of_continuousOn (hcont.mono hsph)
+  refine ⟨max C0 0, fun x hx => ?_⟩
+  set t := ‖x‖ with ht
+  have ht0 : 0 < t := norm_pos_iff.2 hx
+  let g : Rd d ≃L[ℝ] Rd d :=
+    (LinearEquiv.smulOfNeZero ℝ (Rd d) t⁻¹ (inv_ne_zero ht0.ne')).toContinuousLinearEquiv
+  have hg : ∀ y, g y = t⁻¹ • y := fun y => rfl
+  have hid : f = fun y => t ^ (-b) • (f ∘ g) y := by
+    funext y
+    simp only [hf, Function.comp, hg, smul_eq_mul, norm_smul, Real.norm_eq_abs,
+      abs_inv, abs_of_pos ht0]
+    rw [Real.mul_rpow (inv_nonneg.2 ht0.le) (norm_nonneg _), Real.inv_rpow ht0.le]
+    have : 0 < t ^ (-b) := Real.rpow_pos_of_pos ht0 _
+    field_simp
+  have hcd : ContDiffAt ℝ k (f ∘ g) x := by
+    have hgx : g x ≠ 0 := by rw [hg]; exact smul_ne_zero (inv_ne_zero ht0.ne') hx
+    exact ((contDiffAt_rpow_norm b hgx).of_le (by exact_mod_cast le_top)).comp x
+      g.contDiff.contDiffAt
+  have hcomp : iteratedFDeriv ℝ k (f ∘ g) x =
+      (iteratedFDeriv ℝ k f (g x)).compContinuousLinearMap fun _ => (g : Rd d →L[ℝ] Rd d) := by
+    have := g.iteratedFDerivWithin_comp_right f uniqueDiffOn_univ (mem_univ (g x)) k
+    simpa [iteratedFDerivWithin_univ] using this
+  have hgx1 : g x ∈ Metric.sphere (0 : Rd d) 1 := by
+    simp [hg, norm_smul, ← ht, abs_of_pos ht0, inv_mul_cancel₀ ht0.ne']
+  have hgn : ‖(g : Rd d →L[ℝ] Rd d)‖ ≤ t⁻¹ :=
+    ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.2 ht0.le) fun y => by
+      simp [hg, norm_smul, abs_of_pos ht0]
+  have heq : iteratedFDeriv ℝ k f x = t ^ (-b) • iteratedFDeriv ℝ k (f ∘ g) x := by
+    conv_lhs => rw [hid]
+    exact iteratedFDeriv_const_smul_apply' hcd
+  rw [heq, hcomp, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg ht0.le _)]
+  have hb1 : ‖iteratedFDeriv ℝ k f (g x)‖ ≤ max C0 0 := by
+    have := hC0 _ hgx1; rw [norm_norm] at this; exact this.trans (le_max_left _ _)
+  have hprod : ∏ _i : Fin k, ‖(g : Rd d →L[ℝ] Rd d)‖ ≤ t⁻¹ ^ k := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    exact pow_le_pow_left₀ (norm_nonneg _) hgn k
+  calc t ^ (-b) * ‖(iteratedFDeriv ℝ k f (g x)).compContinuousLinearMap
+        fun _ => (g : Rd d →L[ℝ] Rd d)‖
+      ≤ t ^ (-b) * (‖iteratedFDeriv ℝ k f (g x)‖ * ∏ _i : Fin k, ‖(g : Rd d →L[ℝ] Rd d)‖) :=
+        mul_le_mul_of_nonneg_left (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _)
+          (Real.rpow_nonneg ht0.le _)
+    _ ≤ t ^ (-b) * (max C0 0 * t⁻¹ ^ k) := by
+        gcongr
+    _ = max C0 0 * t ^ (-b - k) := by
+        rw [Real.rpow_sub ht0, Real.rpow_natCast, inv_pow]; ring
 
 /-! ### N3. The counterexample away from `0` -/
 
