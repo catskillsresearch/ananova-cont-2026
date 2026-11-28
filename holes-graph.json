@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T13:41:05Z",
+ "updated": "2026-11-28T13:53:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 36,
+ "sorryCount": 35,
  "counts": {
-  "open": 31,
+  "open": 30,
   "blocked": 14,
-  "done": 459
+  "done": 469
  },
  "goalCounts": {
   "open": 3,
@@ -13,9 +13,9 @@
   "done": 73
  },
  "subgoalCounts": {
-  "open": 28,
+  "open": 27,
   "blocked": 3,
-  "done": 386
+  "done": 396
  },
  "untagged": [],
  "legend": {
@@ -4413,17 +4413,204 @@
    "sorryCount": 0,
    "holes": [],
    "declKinds": {
-    "def": 1
+    "def": 1,
+    "theorem": 6
    },
    "paperGoal": false,
    "verified": true,
    "kind": "goal",
    "status": "done",
    "deps": [
-    "Basic.Partition"
+    "Basic.Partition",
+    "Main.PartitionEta::Partition.cells_disjoint",
+    "Main.PartitionEta::Partition.eta_le_of_mem_Ico",
+    "Main.PartitionEta::Partition.eta_mem_Icc",
+    "Main.PartitionEta::Partition.eta_of_mem_Ico",
+    "Main.PartitionEta::Partition.exists_mem_Ico",
+    "Main.PartitionEta::Partition.measurable_eta"
    ],
    "blockers": [],
    "detail": "Verified (builds, no sorry)."
+  },
+  {
+   "id": "Main.PartitionEta::Partition.cells_disjoint",
+   "label": "cells_disjoint",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): distinct cells `[t_i, t_{i+1})` are disjoint.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.cells_disjoint — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.PartitionEta::Partition.eta_le_of_mem_Ico",
+   "label": "eta_le_of_mem_Ico",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): for `s` in the `i`-th cell, `0 ≤ s - η(s) ≤ |π|`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.eta_le_of_mem_Ico — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.PartitionEta::Partition.eta_mem_Icc",
+   "label": "eta_mem_Icc",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): `η(s) ∈ [0, T]` for every `s`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.eta_mem_Icc — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.PartitionEta::Partition.eta_of_mem_Ico",
+   "label": "eta_of_mem_Ico",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): on the `i`-th cell, `η(s) = t_i`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.eta_of_mem_Ico — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.PartitionEta::Partition.exists_mem_Ico",
+   "label": "exists_mem_Ico",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): the cells cover `[0, T)`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.exists_mem_Ico — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.PartitionEta::Partition.measurable_eta",
+   "label": "measurable_eta",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.PartitionEta",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/PartitionEta.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): `η` is measurable.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Basic.Partition"
+   ],
+   "blockers": [],
+   "detail": "proved: Partition.measurable_eta — subgoal of P53.D, helper (in Main.PartitionEta) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53",
@@ -4465,14 +4652,13 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 12,
+   "sorryCount": 11,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
     "exists_isLocalItoIntegral",
     "isL2ItoIntegral_itoRiemannSum",
-    "lintegral_path_eta_sub_le",
     "exists_isL2ItoIntegral_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub",
@@ -4481,7 +4667,7 @@
     "ae_stopped_eq_sub"
    ],
    "declKinds": {
-    "theorem": 19
+    "theorem": 22
    },
    "paperGoal": false,
    "verified": false,
@@ -4508,9 +4694,12 @@
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
     "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
+    "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+    "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+    "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
     "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.summable_mesh",
     "Main.Proposition53Steps",
@@ -4530,11 +4719,10 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
    ],
-   "detail": "12 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, lintegral_path_eta_sub_le, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "11 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -5142,32 +5330,29 @@
    "detail": "proved: proposition_5_3.lintegral_HR_lt_top — subgoal of P53.C, `H_R ∈ L¹` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
-   "label": "lintegral_path_eta_sub_le",
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "label": "lintegral_eta_sub_sq_le",
    "kind": "subgoal",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "subgoal of P53.D, the last step of the BDG bound",
+   "paper": "subgoal of P53.D, helper",
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_path_eta_sub_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (P53.D, the last step of the BDG bound): `E ∫_0^T |B(η(s)) - B(s)|² ds ≤ d T |π|` (the source of `C_{d,T} |π_n|`).",
+   "doc": "**Subgoal** (P53.D, helper): the pathwise bound `E |B(η(u)) - B(u)|² ≤ d |π|` for `u ∈ [0, T)`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -5181,10 +5366,88 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_eta_sub_sq_le — subgoal of P53.D, helper (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "label": "lintegral_increment_sq",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): `E |B(t) - B(s)|² = d (t - s)` for `0 ≤ s ≤ t ≤ T` (`∫⁻` form; the second moment of a Brownian increment).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
-   "detail": "sorry: proposition_5_3.lintegral_path_eta_sub_le — subgoal of P53.D, the last step of the BDG bound (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_increment_sq — subgoal of P53.D, helper (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
+   "label": "lintegral_path_eta_sub_le",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, the last step of the BDG bound",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, the last step of the BDG bound): `E ∫_0^T |B(η(s)) - B(s)|² ds ≤ d T |π|` (the source of `C_{d,T} |π_n|`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_path_eta_sub_le — subgoal of P53.D, the last step of the BDG bound (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -5275,6 +5538,46 @@
     "Appendix.LemmaB1"
    ],
    "detail": "sorry: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
+   "label": "measurable_sq_sub_proj",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.D, helper",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.D, helper): for measurable `η : ℝ → ℝ`, the process `(u, ω) ↦ |ω(proj η(u)) - ω(proj u)|²` is jointly measurable on `ℝ × Ω` (`ω(proj u)` is continuous in `u` and measurable in `ω`; `proj` is the projection onto `[0, T]`, which agrees with `B(u)` on `[0, T]`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.measurable_sq_sub_proj — subgoal of P53.D, helper (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
@@ -17091,6 +17394,16 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -17102,6 +17415,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -17336,6 +17654,16 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -17347,6 +17675,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -18472,6 +18805,36 @@
   {
    "from": "Basic.Partition",
    "to": "Main.PartitionEta",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.cells_disjoint",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_le_of_mem_Ico",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_mem_Icc",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_of_mem_Ico",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.exists_mem_Ico",
+   "kind": "hard"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.measurable_eta",
    "kind": "hard"
   },
   {
@@ -21476,6 +21839,16 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -21487,6 +21860,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -21941,6 +22319,16 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -21952,6 +22340,11 @@
   {
    "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -22121,6 +22514,16 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -22132,6 +22535,11 @@
   {
    "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -22221,6 +22629,16 @@
   },
   {
    "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -22236,6 +22654,11 @@
   },
   {
    "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
    "kind": "hard"
   },
@@ -22243,6 +22666,36 @@
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
    "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.cells_disjoint",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_le_of_mem_Ico",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_mem_Icc",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_of_mem_Ico",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.exists_mem_Ico",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.measurable_eta",
+   "to": "Main.PartitionEta",
+   "kind": "subgoal"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -22315,6 +22768,16 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
@@ -22326,6 +22789,11 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
   },
@@ -22496,6 +22964,16 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -22507,6 +22985,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -22871,6 +23354,16 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -22882,6 +23375,11 @@
   {
    "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -26151,6 +26649,16 @@
   },
   {
    "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -26162,6 +26670,11 @@
   {
    "from": "Smooth.FollmerIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -27806,6 +28319,16 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -27817,6 +28340,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -29461,6 +29989,16 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "kind": "hard"
   },
@@ -29472,6 +30010,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "kind": "hard"
   },
   {
@@ -30660,6 +31203,14 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -30669,6 +31220,10 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Appendix.HeatKernel",
@@ -30852,6 +31407,14 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -30861,6 +31424,10 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Appendix.LemmaB1",
@@ -31128,7 +31695,27 @@
   },
   {
    "from": "Basic.Partition",
-   "to": "Main.PartitionEta"
+   "to": "Main.PartitionEta::Partition.cells_disjoint"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_le_of_mem_Ico"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_mem_Icc"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.eta_of_mem_Ico"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.exists_mem_Ico"
+  },
+  {
+   "from": "Basic.Partition",
+   "to": "Main.PartitionEta::Partition.measurable_eta"
   },
   {
    "from": "Basic.Partition",
@@ -33084,6 +33671,14 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -33093,6 +33688,10 @@
   {
    "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Main.IsLocalItoIntegral",
@@ -33224,6 +33823,14 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -33233,6 +33840,10 @@
   {
    "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Main.ItoRiemannSum",
@@ -33300,6 +33911,14 @@
   },
   {
    "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -33312,11 +33931,39 @@
   },
   {
    "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
+  },
+  {
+   "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
   },
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.cells_disjoint",
+   "to": "Main.PartitionEta"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_le_of_mem_Ico",
+   "to": "Main.PartitionEta"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_mem_Icc",
+   "to": "Main.PartitionEta"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.eta_of_mem_Ico",
+   "to": "Main.PartitionEta"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.exists_mem_Ico",
+   "to": "Main.PartitionEta"
+  },
+  {
+   "from": "Main.PartitionEta::Partition.measurable_eta",
+   "to": "Main.PartitionEta"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -33375,6 +34022,14 @@
    "to": "Main.Proposition53Proof"
   },
   {
+   "from": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "to": "Main.Proposition53Proof"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "to": "Main.Proposition53Proof"
+  },
+  {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
    "to": "Main.Proposition53Proof"
   },
@@ -33384,6 +34039,10 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "to": "Main.Proposition53Proof"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
    "to": "Main.Proposition53Proof"
   },
   {
@@ -33512,6 +34171,14 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -33521,6 +34188,10 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -33800,6 +34471,14 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -33809,6 +34488,10 @@
   {
    "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Main.Theorem51Steps",
@@ -36268,6 +36951,14 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -36277,6 +36968,10 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Sobolev.IsWeakGradient",
@@ -36916,6 +37611,14 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
   },
   {
@@ -36925,6 +37628,10 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
   },
   {
    "from": "Sobolev.MemWLoc",

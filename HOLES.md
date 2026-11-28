@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T13:41:05Z  
-**`sorry` occurrences:** 36 · 31 open · 14 blocked · 459 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 28, 'blocked': 3, 'done': 386} · 10 file(s) with `sorry`.
+**Updated:** 2026-11-28T13:53:27Z  
+**`sorry` occurrences:** 35 · 30 open · 14 blocked · 469 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 27, 'blocked': 3, 'done': 396} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -141,6 +141,12 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 1 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 1 |
 | done | `Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero` | subgoal of L2.M, increments are orthogonal to the past | 0 |
+| done | `Main.PartitionEta::Partition.cells_disjoint` | subgoal of P53.D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_le_of_mem_Ico` | subgoal of P53.D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_mem_Icc` | subgoal of P53.D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_of_mem_Ico` | subgoal of P53.D, helper | 0 |
+| done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of P53.D, helper | 0 |
+| done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of P53.D, helper | 0 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq` | subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub` | subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub` | subgoal of P53.D, Tonelli for `S_n^m` | 1 |
@@ -155,9 +161,12 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum` | subgoal of P53.D, `S_n^m` is an elementary integral | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top` | subgoal of P53.C, `G_R ∈ L¹` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top` | subgoal of P53.C, `H_R ∈ L¹` | 0 |
-| open | `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le` | subgoal of P53.D, the last step of the BDG bound | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le` | subgoal of P53.D, helper | 0 |
+| done | `Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq` | subgoal of P53.D, helper | 0 |
+| done | `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le` | subgoal of P53.D, the last step of the BDG bound | 0 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential` | subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` | subgoal of P53.D, BDG bound for `S_n^m - J_m` | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj` | subgoal of P53.D, helper | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum` | subgoal of P53.D, `S_n^m` is the Föllmer Riemann sum along `B` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.summable_mesh` | subgoal of P53.D, Assumption 2 ⇒ summable mesh | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.coord_apply` | subgoal of P53.A, helper | 0 |
@@ -553,7 +562,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | blocked | `Main.Proposition53` | Proposition 5.3 | 1 | `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 12 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 11 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | open | `Main.Remark54` | Remark 5.4 | 3 |  |
 | done | `Main.SmoothItoAt` |  | 0 |  |
