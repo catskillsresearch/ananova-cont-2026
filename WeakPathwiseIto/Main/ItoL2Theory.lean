@@ -771,7 +771,11 @@ def truncate (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
 /-- **Subgoal** (L2.E, truncations of a progressive process are progressive). -/
 theorem isProgressive_truncate {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) (n : ℕ) : IsProgressive (truncate H n) := by
-  sorry
+  intro r hr
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  have h := hH r hr
+  exact Measurable.ite (measurableSet_le h.norm measurable_const) h measurable_const
 
 /-- **Subgoal** (L2.E, the truncation is bounded by `n`). -/
 theorem norm_truncate_le (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)

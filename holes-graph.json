@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:39:11Z",
+ "updated": "2026-11-28T17:40:07Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 258,
+ "sorryCount": 257,
  "counts": {
-  "open": 119,
+  "open": 118,
   "blocked": 164,
-  "done": 553
+  "done": 554
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 119,
+  "open": 118,
   "blocked": 143,
-  "done": 477
+  "done": 478
  },
  "untagged": [],
  "legend": {
@@ -9001,7 +9001,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 47,
+   "sorryCount": 46,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
@@ -9035,7 +9035,6 @@
     "norm_movingAverage_le",
     "continuous_movingAverage",
     "tendsto_movingAverage",
-    "isProgressive_truncate",
     "norm_truncate_le",
     "tendsto_lintegral_truncate",
     "exists_eLpNorm_tendsto_of_cauchy",
@@ -9157,7 +9156,6 @@
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
     "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
-    "Main.ItoL2Theory::itoL2.isProgressive_truncate",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
@@ -9177,7 +9175,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage"
    ],
-   "detail": "47 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, isProgressive_truncate, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, exists_continuous_isL2ItoIntegral"
+   "detail": "46 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -9897,7 +9895,6 @@
     "Main.Proposition53Steps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.isProgressive_truncate",
     "Main.ItoL2Theory::itoL2.norm_truncate_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
    ],
@@ -10039,12 +10036,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 37 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 36 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 37,
+     "deep": 36,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -10154,15 +10151,15 @@
    ],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 59.0,
+    "score": 57.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 2 binders; cites 6; 10 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 6; 9 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 6,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10345,12 +10342,12 @@
     "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 2 binders; cites 8; 16 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 8; 15 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 8,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10999,10 +10996,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.isProgressive_truncate"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -11011,11 +11006,10 @@
    "doc": "**Subgoal** (L2.E, truncations of a progressive process are progressive).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -11023,23 +11017,7 @@
     "Main.Proposition53Steps"
    ],
    "blockers": [],
-   "detail": "sorry: itoL2.isProgressive_truncate — subgoal of L2.E, truncations of a progressive process are progressive (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 19.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "32 tokens; 0 binders; cites 1",
-    "features": {
-     "tokens": 32,
-     "binders": 0,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: itoL2.isProgressive_truncate — subgoal of L2.E, truncations of a progressive process are progressive (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
@@ -12930,12 +12908,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 62 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 61 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 62,
+     "deep": 61,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13175,12 +13153,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 85 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 86,
+     "deep": 85,
      "heavy": [
       "Itô integral"
      ],
@@ -14654,12 +14632,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 49 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 48 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 49,
+     "deep": 48,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14728,12 +14706,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 59 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 58 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 59,
+     "deep": 58,
      "heavy": [
       "Itô integral"
      ],
@@ -73989,7 +73967,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 9,
+   "T1": 8,
    "T2": 55,
    "T3": 33,
    "T4": 20,
