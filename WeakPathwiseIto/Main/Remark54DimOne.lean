@@ -51,10 +51,27 @@ theorem single_coord_zero (v : Rd 1) : EuclideanSpace.single (0 : Fin 1) (Rd.coo
   fin_cases i
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable). -/
-theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) := by
+/-- **Subgoal** (Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous). -/
+theorem continuous_coord_zero : Continuous (Rd.coord (d := 1) 0) := by
   unfold Rd.coord
-  exact (continuous_id.inner continuous_const).measurable
+  exact continuous_id.inner continuous_const
+
+/-- **Subgoal** (Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous). -/
+theorem continuous_single_zero : Continuous fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t :=
+  (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
+    (continuous_pi fun j => by rw [Fin.eq_zero j]; simpa using continuous_id')
+
+/-- **Subgoal** (Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite
+of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ) ≃ ℝ`). -/
+theorem measurableEmbedding_coord_zero : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
+  convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
+    (MeasurableEquiv.funUnique (Fin 1) ℝ)).measurableEmbedding using 1
+  funext v
+  simp [coord_zero_apply, MeasurableEquiv.funUnique]
+
+/-- **Subgoal** (Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable). -/
+theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) :=
+  continuous_coord_zero.measurable
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue
 measure on `ℝ`). -/
@@ -72,22 +89,14 @@ theorem measurePreserving_coord_zero :
 theorem integral_comp_coord_zero (f : ℝ → ℝ) :
     ∫ v : Rd 1, f (Rd.coord 0 v) = ∫ t, f t := by
   have := @measurePreserving_coord_zero
-  have hemb : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
-    convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
-      (MeasurableEquiv.funUnique (Fin 1) ℝ)).measurableEmbedding using 1
-    funext v
-    simp [coord_zero_apply, MeasurableEquiv.funUnique]
+  have hemb := measurableEmbedding_coord_zero
   exact measurePreserving_coord_zero.integral_comp hemb f
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰`). -/
 theorem ae_comp_coord_zero_iff {p : ℝ → Prop} :
     (∀ᵐ v : Rd 1, p (Rd.coord 0 v)) ↔ ∀ᵐ t : ℝ, p t := by
   have := @measurePreserving_coord_zero
-  have hemb : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
-    convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
-      (MeasurableEquiv.funUnique (Fin 1) ℝ)).measurableEmbedding using 1
-    funext v
-    simp [coord_zero_apply, MeasurableEquiv.funUnique]
+  have hemb := measurableEmbedding_coord_zero
   rw [← measurePreserving_coord_zero.map_eq, hemb.ae_map_iff]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`). -/
@@ -95,7 +104,18 @@ theorem locallyIntegrable_comp_coord_zero_iff {u : ℝ → ℝ} :
     LocallyIntegrable (fun v : Rd 1 => u (Rd.coord 0 v)) ↔ LocallyIntegrable u := by
   have := @measurePreserving_coord_zero
   have := @integral_comp_coord_zero
-  sorry
+  have hemb := measurableEmbedding_coord_zero
+  have hmp := measurePreserving_coord_zero
+  rw [locallyIntegrable_iff, locallyIntegrable_iff]
+  constructor
+  · intro h K hK
+    have hK' : IsCompact (Rd.coord (d := 1) 0 ⁻¹' K) :=
+      (hK.image continuous_single_zero).of_isClosed_subset
+        (hK.isClosed.preimage continuous_coord_zero) fun v hv => ⟨_, hv, single_coord_zero v⟩
+    exact (hmp.integrableOn_comp_preimage hemb).1 (h _ hK')
+  · intro h K hK
+    have hK' := h _ (hK.image continuous_coord_zero)
+    exact ((hmp.integrableOn_comp_preimage hemb).2 hK').mono_set (subset_preimage_image _ _)
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals). -/
 theorem memLp_restrict_compact_of_Icc {h : ℝ → ℝ}
@@ -134,10 +154,7 @@ theorem test_comp_coord_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ�
   refine ⟨?_, ?_⟩
   · unfold Rd.coord
     exact hφ.comp (contDiff_id.inner ℝ contDiff_const)
-  · have hcont : Continuous fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t :=
-      (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
-        (continuous_pi fun j => by rw [Fin.eq_zero j]; simpa using continuous_id')
-    refine HasCompactSupport.intro (hφc.image hcont) fun v hv => ?_
+  · refine HasCompactSupport.intro (hφc.image continuous_single_zero) fun v hv => ?_
     exact image_eq_zero_of_notMem_tsupport fun hmem => hv ⟨_, hmem, single_coord_zero v⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary

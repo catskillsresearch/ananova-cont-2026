@@ -2580,13 +2580,17 @@ Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive -uses-> Main.Remark54
 Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive -uses-> Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv
 Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
+Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
 Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive
 Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac -uses-> Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac
+Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
+Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -hard-> Main.Remark54DimOne
-Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -uses-> Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff
-Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -uses-> Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero
+Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -uses-> Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -uses-> Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply -uses-> Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv
 Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single -hard-> Main.Remark54DimOne
@@ -2636,6 +2640,10 @@ Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc -hard
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
+Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff
+Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero
+Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
 Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero -hard-> Main.Remark54DimOne
@@ -2664,6 +2672,7 @@ Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases -uses-> Main.Remark54Di
 Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero
 Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv -hard-> Main.Remark54DimOne
@@ -5196,7 +5205,9 @@ Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero
+Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac
+Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
@@ -5217,6 +5228,7 @@ Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive
+Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq
@@ -5606,7 +5618,9 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ac_p
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
@@ -5627,6 +5641,7 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.isWe
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:03:02Z",
+ "updated": "2026-11-28T17:14:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 281,
+ "sorryCount": 280,
  "counts": {
-  "open": 140,
+  "open": 139,
   "blocked": 165,
-  "done": 525
+  "done": 529
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 140,
+  "open": 139,
   "blocked": 144,
-  "done": 449
+  "done": 453
  },
  "untagged": [],
  "legend": {
@@ -18094,9 +18094,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 29,
+   "sorryCount": 28,
    "holes": [
-    "locallyIntegrable_comp_coord_zero_iff",
     "memLp_restrict_compact_of_Icc",
     "memLp_Icc_of_restrict_compact",
     "test_comp_single",
@@ -18127,7 +18126,7 @@
     "exists_ac_of_memWLoc"
    ],
    "declKinds": {
-    "theorem": 42
+    "theorem": 45
    },
    "paperGoal": false,
    "verified": false,
@@ -18140,7 +18139,9 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+    "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
     "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
@@ -18161,6 +18162,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+    "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
@@ -18198,7 +18200,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
@@ -18210,7 +18211,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "29 sorry: locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
+   "detail": "28 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18387,7 +18388,7 @@
    ],
    "status": "done",
    "deps": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+    "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
@@ -18501,6 +18502,37 @@
    }
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "label": "continuous_coord_zero",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous",
+   "parentGoal": "Main.Remark54DimOne",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.dim_one.continuous_coord_zero — subgoal of Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
    "label": "continuous_of_ac",
    "kind": "subgoal",
@@ -18530,6 +18562,37 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.dim_one.continuous_of_ac — subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "label": "continuous_single_zero",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous",
+   "parentGoal": "Main.Remark54DimOne",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.dim_one.continuous_single_zero — subgoal of Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
@@ -18648,12 +18711,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 9; 14 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 9; 13 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 9,
-     "deep": 14,
+     "deep": 13,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18851,7 +18914,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases"
    ],
@@ -18898,7 +18960,7 @@
    ],
    "status": "done",
    "deps": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+    "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
@@ -19257,15 +19319,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 58.8,
+    "score": 57.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "83 tokens; 4 binders; cites 7; 6 more unfinished underneath",
+    "reason": "83 tokens; 4 binders; cites 7; 5 more unfinished underneath",
     "features": {
      "tokens": 83,
      "binders": 4,
      "uses": 7,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19310,7 +19372,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
@@ -19393,10 +19454,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -19405,35 +19464,22 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff — subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 9.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "27 tokens; 1 binders; cites 2; looks like bookkeeping",
-    "features": {
-     "tokens": 27,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff — subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
@@ -19538,6 +19584,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "label": "measurableEmbedding_coord_zero",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ",
+   "parentGoal": "Main.Remark54DimOne",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ) ≃ ℝ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+    "Sobolev.MemWLoc",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.dim_one.measurableEmbedding_coord_zero — subgoal of Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
@@ -19889,15 +19967,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.5,
+    "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 7; 9 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 7; 8 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 7,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20127,6 +20205,7 @@
    ],
    "status": "done",
    "deps": [
+    "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
@@ -48960,6 +49039,16 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "to": "Main.Remark54DimOne",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -48980,18 +49069,28 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "to": "Main.Remark54DimOne",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
    "kind": "uses"
   },
   {
@@ -49240,6 +49339,26 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -49378,6 +49497,11 @@
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
@@ -62041,7 +62165,17 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
    "kind": "hard"
   },
   {
@@ -62142,6 +62276,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
    "kind": "hard"
   },
   {
@@ -64091,7 +64230,17 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
    "kind": "hard"
   },
   {
@@ -64192,6 +64341,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
    "kind": "hard"
   },
   {
@@ -68981,12 +69135,28 @@
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc"
   },
   {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff"
+  },
+  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
@@ -69087,6 +69257,14 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero",
@@ -72814,7 +72992,15 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero"
   },
   {
    "from": "Sobolev.MemWLoc",
@@ -73390,7 +73576,15 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
@@ -73563,7 +73757,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 32,
+   "T1": 31,
    "T2": 54,
    "T3": 32,
    "T4": 20,
