@@ -229,7 +229,8 @@ theorem eLpNorm_le_fderiv_of_contDiff {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.2: `‖Du(x)‖ = |∇u(x)|`). -/
 theorem norm_fderiv_eq_norm_gradient {d : ℕ} (u : Rd d → ℝ) (x : Rd d) :
     ‖fderiv ℝ u x‖ = ‖gradient u x‖ := by
-  sorry
+  rw [gradient]
+  exact ((InnerProductSpace.toDual ℝ (Rd d)).symm.norm_map _).symm
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}`
 function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`). -/
