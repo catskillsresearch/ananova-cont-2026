@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:57:04Z",
+ "updated": "2026-11-28T21:57:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 203,
  "counts": {
   "open": 69,
   "blocked": 161,
-  "done": 720
+  "done": 721
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 69,
   "blocked": 139,
-  "done": 644
+  "done": 645
  },
  "untagged": [],
  "legend": {
@@ -25830,7 +25830,7 @@
     "memLp_two_loc_of_grad"
    ],
    "declKinds": {
-    "theorem": 41
+    "theorem": 42
    },
    "paperGoal": false,
    "verified": false,
@@ -25859,6 +25859,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
     "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
@@ -26960,6 +26961,43 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.isWeakGradient_mul_cutoff — subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "label": "lintegral_compl_ball_le_compl",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement): if `|E| ≤ |B(x,ρ)|` then `∫_{B(x,ρ)ᶜ} |x - y|^{-a} dy ≤ ∫_{Eᶜ} |x - y|^{-a} dy`, `a ≥ 0`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.lintegral_compl_ball_le_compl — subgoal of Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
@@ -56404,6 +56442,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "kind": "hard"
   },
@@ -58081,6 +58124,11 @@
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
    "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
@@ -63444,6 +63492,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "kind": "hard"
   },
@@ -67684,6 +67737,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "kind": "hard"
   },
@@ -69879,6 +69937,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "kind": "hard"
   },
@@ -70795,6 +70858,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
    "kind": "hard"
   },
   {
@@ -71735,6 +71803,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
    "kind": "hard"
   },
   {
@@ -72750,6 +72823,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
    "kind": "hard"
   },
   {
@@ -74680,6 +74758,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
    "kind": "hard"
   },
   {
@@ -80188,6 +80271,10 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
   },
   {
@@ -80853,6 +80940,10 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "to": "Main.Remark54Sufficient"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
@@ -82568,6 +82659,10 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
   },
   {
@@ -83796,6 +83891,10 @@
   },
   {
    "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
   },
   {
@@ -84341,6 +84440,10 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
   },
   {
    "from": "Sobolev.Theorem21First",

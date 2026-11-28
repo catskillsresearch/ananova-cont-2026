@@ -174,6 +174,53 @@ theorem gagliardo_hessian_coord_le {d : ℕ} {s p : ℝ} (hp : 0 < p)
 
 /-! ### S4. Fractional Sobolev embedding (DNPV, Section 6) -/
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement): if `|E| ≤ |B(x,ρ)|`
+then `∫_{B(x,ρ)ᶜ} |x - y|^{-a} dy ≤ ∫_{Eᶜ} |x - y|^{-a} dy`, `a ≥ 0`. -/
+theorem lintegral_compl_ball_le_compl {d : ℕ} {a : ℝ} (ha : 0 ≤ a) (x : Rd d)
+    {E : Set (Rd d)} (hE : MeasurableSet E) {ρ : ℝ}
+    (hρ : volume E ≤ volume (Metric.ball x ρ)) :
+    ∫⁻ y in (Metric.ball x ρ)ᶜ, 1 / edist x y ^ a ≤ ∫⁻ y in Eᶜ, 1 / edist x y ^ a := by
+  have hB : MeasurableSet (Metric.ball x ρ) := Metric.isOpen_ball.measurableSet
+  have hk : Measurable fun y : Rd d => 1 / edist x y ^ a := by fun_prop
+  have hin : ∀ y ∈ Metric.ball x ρ, 1 / ENNReal.ofReal ρ ^ a ≤ 1 / edist x y ^ a := by
+    intro y hy
+    have : edist x y ≤ ENNReal.ofReal ρ := by
+      rw [edist_dist, dist_comm]; exact ENNReal.ofReal_le_ofReal (Metric.mem_ball.1 hy).le
+    exact ENNReal.div_le_div_left (ENNReal.rpow_le_rpow this ha) 1
+  have hout : ∀ y ∈ (Metric.ball x ρ)ᶜ, 1 / edist x y ^ a ≤ 1 / ENNReal.ofReal ρ ^ a := by
+    intro y hy
+    have : ENNReal.ofReal ρ ≤ edist x y := by
+      rw [edist_dist, dist_comm]
+      exact ENNReal.ofReal_le_ofReal (not_lt.1 (by simpa [Metric.mem_ball] using hy))
+    exact ENNReal.div_le_div_left (ENNReal.rpow_le_rpow this ha) 1
+  have hfin : volume (E ∩ Metric.ball x ρ) ≠ ⊤ :=
+    ((measure_mono inter_subset_right).trans_lt measure_ball_lt_top).ne
+  have hmeas : volume (E \ Metric.ball x ρ) ≤ volume (Metric.ball x ρ \ E) := by
+    have h1 := measure_inter_add_sdiff (μ := volume) E hB
+    have h2 := measure_inter_add_sdiff (μ := volume) (Metric.ball x ρ) hE
+    rw [inter_comm] at h2
+    have : volume (E ∩ Metric.ball x ρ) + volume (E \ Metric.ball x ρ) ≤
+        volume (E ∩ Metric.ball x ρ) + volume (Metric.ball x ρ \ E) := by
+      rw [h1, h2]; exact hρ
+    exact (ENNReal.add_le_add_iff_left hfin).1 this
+  have s1 := lintegral_inter_add_sdiff (μ := volume) (fun y => 1 / edist x y ^ a)
+    (Metric.ball x ρ)ᶜ hE
+  have s2 := lintegral_inter_add_sdiff (μ := volume) (fun y => 1 / edist x y ^ a) Eᶜ hB
+  rw [← s1, ← s2]
+  have e1 : (Metric.ball x ρ)ᶜ ∩ E = E \ Metric.ball x ρ := by ext; simp [and_comm]
+  have e2 : (Metric.ball x ρ)ᶜ \ E = Eᶜ \ Metric.ball x ρ := by ext; simp [and_comm]
+  have e3 : Eᶜ ∩ Metric.ball x ρ = Metric.ball x ρ \ E := by ext; simp [and_comm]
+  rw [e1, e2, e3]
+  refine add_le_add ?_ le_rfl
+  calc ∫⁻ y in E \ Metric.ball x ρ, 1 / edist x y ^ a
+      ≤ ∫⁻ y in E \ Metric.ball x ρ, 1 / ENNReal.ofReal ρ ^ a :=
+        setLIntegral_mono measurable_const (fun y hy => hout y hy.2)
+    _ = 1 / ENNReal.ofReal ρ ^ a * volume (E \ Metric.ball x ρ) := setLIntegral_const _ _
+    _ ≤ 1 / ENNReal.ofReal ρ ^ a * volume (Metric.ball x ρ \ E) := by gcongr
+    _ = ∫⁻ y in Metric.ball x ρ \ E, 1 / ENNReal.ofReal ρ ^ a := (setLIntegral_const _ _).symm
+    _ ≤ ∫⁻ y in Metric.ball x ρ \ E, 1 / edist x y ^ a :=
+        setLIntegral_mono hk (fun y hy => hin y hy.1)
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure,
 `∫_{Eᶜ} |x - y|^{-(d+sp)} dy ≥ C |E|^{-sp/d}`). -/
 theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
