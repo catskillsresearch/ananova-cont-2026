@@ -48,7 +48,65 @@ theorem setIntegral_inner_increment_eq_zero (x : Rd d) {a b c : ℝ} (ha : 0 ≤
     (hA : MeasurableSet[IsItoIntegral.naturalSigma d T c] A) :
     ∫ ω in A, ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫
       ∂CanonicalWienerSpace.P (T := T) x = 0 := by
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hle : IsItoIntegral.naturalSigma d T a ≤ IsItoIntegral.naturalSigma d T c := by
+    have hr : Measurable fun (g : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ c} → Rd d)
+        (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ a}) => g ⟨v.1, v.2.trans hac⟩ :=
+      measurable_pi_iff.2 fun _ => measurable_pi_apply _
+    exact (hr.comp (comap_measurable (m := (inferInstance : MeasurableSpace
+      ({v : Icc (0 : ℝ) T // (v : ℝ) ≤ c} → Rd d)))
+      (fun (ω : CanonicalWienerSpace d T) (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ c}) =>
+        ω v))).comap_le
+  have hξc : Measurable[IsItoIntegral.naturalSigma d T c] ξ := fun s hs => hle _ (hξ hs)
+  have hAmb : IsItoIntegral.naturalSigma d T c ≤
+      (inferInstance : MeasurableSpace (CanonicalWienerSpace d T)) := by
+    have hpm : Measurable (fun (ω : CanonicalWienerSpace d T)
+        (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ c}) => ω v) :=
+      measurable_pi_iff.2 fun v => ContinuousMap.measurable_eval v.1
+    exact hpm.comap_le
+  have hA' : MeasurableSet A := hAmb _ hA
+  set η : CanonicalWienerSpace d T → Rd d := A.indicator ξ
+  have hη : Measurable[IsItoIntegral.naturalSigma d T c] η := hξc.indicator hA
+  have hη2 : MemLp η 2 P := hξ2.indicator hA'.nullMeasurableSet
+  have hD2 := (increment_moments x (ha.trans hac) hcb hb).1
+  have hmean := (increment_moments x (ha.trans hac) hcb hb).2.1
+  have hηi : ∀ i, MemLp (fun ω => Rd.coord i (η ω)) 2 P := fun i => hη2.inner_const _
+  have hDi : ∀ i, MemLp (fun ω => Rd.coord i
+      (CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω)) 2 P := fun i => hD2.inner_const _
+  have hinti : ∀ i, Integrable (fun ω => Rd.coord i (η ω) *
+      Rd.coord i (CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω)) P :=
+    fun i => (hηi i).integrable_mul (hDi i)
+  have hint : Integrable (fun ω =>
+      ⟪η ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫) P := by
+    have hex : (fun ω => ⟪η ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫) =
+        fun ω => ∑ i, Rd.coord i (η ω) *
+          Rd.coord i (CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω) :=
+      funext fun ω => inner_eq_sum_coord _ _
+    rw [hex]
+    exact integrable_finsetSum _ fun i _ => hinti i
+  have hset : ∫ ω in A, ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫ ∂P =
+      ∫ ω, ⟪η ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫ ∂P := by
+    rw [← integral_indicator hA']
+    refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
+    by_cases h : ω ∈ A <;> simp [η, h, inner_zero_left]
+  rw [hset]
+  have hexp : (fun ω => ⟪η ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫) =
+      fun ω => ∑ i, Rd.coord i (η ω) *
+        Rd.coord i (CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω) :=
+    funext fun ω => inner_eq_sum_coord _ _
+  have hexpint : ∫ ω, ⟪η ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω⟫ ∂P =
+      ∑ i, ∫ ω, Rd.coord i (η ω) *
+        Rd.coord i (CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B c ω) ∂P := by
+    rw [hexp]
+    exact integral_finsetSum _ fun i _ => hinti i
+  rw [hexpint]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have hf : Measurable[IsItoIntegral.naturalSigma d T c]
+      (fun ω => Rd.coord i (η ω)) := (measurable_coord i).comp hη
+  have hind := indepFun_naturalSigma_increment x (ha.trans hac) hcb hb hf (measurable_coord i)
+  rw [hind.integral_fun_mul_eq_mul_integral (hηi i).aestronglyMeasurable
+      (hDi i).aestronglyMeasurable, hmean i, mul_zero]
 
 /-- **Subgoal** (L2.M, conditional expectation of an elementary integral): for `0 ≤ r ≤ T`,
 `E[∫_0^{s_k} H dB | 𝓕_r] = ∫_0^{s_k ∧ r} H dB` for an elementary predictable `H`. -/
