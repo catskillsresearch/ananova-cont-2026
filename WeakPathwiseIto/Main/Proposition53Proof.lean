@@ -44,13 +44,38 @@ variable {d : ℕ} {T : ℝ}
 
 /-- **Subgoal** (P53.C, deterministic subsequence): if `g_m → G` in `L²_loc`, a subsequence
 satisfies `∑_m ‖g_m - G‖²_{L²(B_R)} < ∞` for every integer `R ≥ 1` (chosen inductively with
-`‖g_m - G‖²_{L²(B_j)} ≤ 2^{-m}`, `1 ≤ j ≤ m`). -/
+`‖g_m - G‖²_{L²(B_j)} ≤ 2^{-m}`, `1 ≤ j ≤ m`). Convergence in `L²_loc` includes that each
+`‖g_m - G‖_{L²(B_R)}` is finite (`hfin`; in the paper `g_m = ∇F_m` with `F_m` smooth and
+`G = ∇F ∈ L²_loc`); without it the statement fails. -/
 theorem exists_subseq_summable_L2_ball (g : ℕ → Rd d → Rd d) (G : Rd d → Rd d)
+    (hfin : ∀ (m R : ℕ), ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g m y - G y‖ₑ ^ 2 < ∞)
     (h : ∀ R : ℕ, Tendsto (fun m => ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g m y - G y‖ₑ ^ 2)
       atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ R : ℕ, 1 ≤ R →
       ∑' m, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g (φ m) y - G y‖ₑ ^ 2 < ∞ := by
-  sorry
+  classical
+  obtain ⟨φ, hφ, hP⟩ := Filter.extraction_forall_of_eventually
+    (P := fun n k => ∫⁻ y in Metric.ball (0 : Rd d) n, ‖g k y - G y‖ₑ ^ 2 ≤ (1 / 2 : ℝ≥0∞) ^ n)
+    fun n => h n (Iic_mem_nhds (ENNReal.pow_pos (by norm_num) n))
+  refine ⟨φ, hφ, fun R _ => ?_⟩
+  have hle : ∀ m, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g (φ m) y - G y‖ₑ ^ 2 ≤
+      (if m < R then ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g (φ m) y - G y‖ₑ ^ 2 else 0) +
+        (1 / 2 : ℝ≥0∞) ^ m := by
+    intro m
+    split_ifs with hm
+    · exact le_self_add
+    · rw [zero_add]
+      exact (lintegral_mono_set (Metric.ball_subset_ball (by exact_mod_cast not_lt.1 hm))).trans
+        (hP m)
+  refine (ENNReal.tsum_le_tsum hle).trans_lt ?_
+  rw [ENNReal.tsum_add]
+  refine ENNReal.add_lt_top.2 ⟨?_, ?_⟩
+  · rw [tsum_eq_sum (s := Finset.range R) fun m hm => by simp_all]
+    exact ENNReal.sum_lt_top.2 fun m _ => by
+      split_ifs
+      exacts [hfin _ _, ENNReal.zero_lt_top]
+  · rw [ENNReal.tsum_geometric]
+    norm_num
 
 /-- **Subgoal** (P53.D, Assumption 2 ⇒ summable mesh): `∑_n |π_n| < ∞` (eq. (30)). -/
 theorem summable_mesh {π : ℕ → Partition T} (hT : 0 < T) (h2 : GeometricMeshDecay π) :
