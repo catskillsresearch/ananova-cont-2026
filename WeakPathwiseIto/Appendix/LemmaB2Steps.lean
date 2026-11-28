@@ -456,7 +456,19 @@ theorem discreteSeminorm_le_riemannSum {π : ℕ → Partition T} (h1 : Balanced
         (1 + M) * ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
             ENNReal.ofReal ((π n).right i - (π n).left i) +
           ENNReal.ofReal (π n).mesh * f (ω T) := by
-  sorry
+  obtain ⟨M₁, hM₁⟩ := h1
+  refine ⟨M₁.toNNReal, fun n hn f ω => ?_⟩
+  have hR := sum_right_le_riemannSum (π n) (hM₁ n hn) f ω
+  have hM : ((M₁.toNNReal : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal M₁ := rfl
+  simp only [discreteSeminorm, ENNReal.rpow_one, div_one, add_mul, Finset.sum_add_distrib]
+  rw [hM]
+  set L := ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
+    ENNReal.ofReal ((π n).right i - (π n).left i)
+  set R := ∑ i : Fin (π n).m, f (ω ((π n).right i)) *
+    ENNReal.ofReal ((π n).right i - (π n).left i)
+  calc L + R ≤ L + (ENNReal.ofReal M₁ * L + ENNReal.ofReal (π n).mesh * f (ω T)) :=
+        add_le_add le_rfl hR
+    _ = 1 * L + ENNReal.ofReal M₁ * L + ENNReal.ofReal (π n).mesh * f (ω T) := by ring
 
 /-- **Subgoal** (Lemma B.2, assembly; same statement as `lemma_B_2`): `E := E⁰ ∪ ⋃_k E_{h_{m_k}}`;
 `limsup_n ‖h_{m_k}‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h_{m_k}(B)`, and `∑_k ∫_0^T h_{m_k}(B) =

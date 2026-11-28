@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:26:13Z",
+ "updated": "2026-11-28T22:26:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 195,
+ "sorryCount": 194,
  "counts": {
-  "open": 63,
+  "open": 62,
   "blocked": 159,
-  "done": 735
+  "done": 736
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 62,
   "blocked": 137,
-  "done": 659
+  "done": 660
  },
  "untagged": [],
  "legend": {
@@ -1705,7 +1705,7 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "lintegral_path_indicator_le_potential",
     "exists_polar_lintegral_path_lt_top",
@@ -1713,7 +1713,6 @@
     "sum_heatKernel_le_potential",
     "tsum_lintegral_An_le",
     "exists_polar_tendsto_riemannSum",
-    "discreteSeminorm_le_riemannSum",
     "proof"
    ],
    "declKinds": {
@@ -1749,7 +1748,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -1759,7 +1757,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "8 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, discreteSeminorm_le_riemannSum, proof"
+   "detail": "7 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1771,10 +1769,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.discreteSeminorm_le_riemannSum"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1783,40 +1779,21 @@
    "doc": "**Subgoal** (Lemma B.2, Assumption 1): `‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + δ_n h(B(T))` (the right endpoints are the left endpoints of the next interval, `Δ_i ≤ M_1 Δ_{i+1}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_2.discreteSeminorm_le_riemannSum — subgoal of Lemma B.2, Assumption 1 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 35.8,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "119 tokens; 4 binders; cites 0",
-    "features": {
-     "tokens": 119,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_2.discreteSeminorm_le_riemannSum — subgoal of Lemma B.2, Assumption 1 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
@@ -2287,7 +2264,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Bessel.IsBrownianPolar"
@@ -41242,6 +41218,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -75518,10 +75499,6 @@
   },
   {
    "from": "Appendix.LemmaB1",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum"
-  },
-  {
-   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path"
   },
   {
@@ -75742,7 +75719,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
-   "to": "Appendix.LemmaB2Steps"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -82358,10 +82335,6 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum"
-  },
-  {
-   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path"
   },
   {
@@ -85305,7 +85278,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 35,
+   "T3": 34,
    "T4": 25,
    "T5": 2
   },
