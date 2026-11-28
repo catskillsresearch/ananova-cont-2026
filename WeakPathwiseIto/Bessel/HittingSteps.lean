@@ -223,7 +223,12 @@ theorem isWeakGradient_const_smul {u : Rd d → ℝ} {G : Rd d → Rd d} (hG : I
 /-- **Subgoal** (Thm 4.2.1 route, C4.2): `𝓔_1(c u) = c² 𝓔_1(u)`. -/
 theorem energyOne_const_smul (u : Rd d → ℝ) (G : Rd d → Rd d) (c : ℝ) :
     energyOne (fun x => c * u x) (fun x => c • G x) = ENNReal.ofReal (c ^ 2) * energyOne u G := by
-  sorry
+  have hc : ‖c‖ₑ ^ 2 = ENNReal.ofReal (c ^ 2) := by
+    rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), Real.norm_eq_abs, sq_abs]
+  unfold energyOne
+  simp_rw [enorm_smul, enorm_mul, mul_pow, hc]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  ring
 
 /-- **Subgoal** (Thm 4.2.1 route, C4): the open superlevel set `{g_1 ⋆ h > 1 - δ}` has
 `Cap_1 ≤ (1 - δ)^{-2} ‖h‖²_{L²}` (test function `(1-δ)^{-1} g_1 ⋆ h`). -/
