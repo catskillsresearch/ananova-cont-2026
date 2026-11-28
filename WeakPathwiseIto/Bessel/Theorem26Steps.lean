@@ -66,7 +66,12 @@ def steinOperator (d : ℕ) (f : Rd d → ℝ) (x : Rd d) : ℝ :=
 theorem integral_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) : ∫ x, besselKernel d α x = 1 := by
   have := @besselKernel.fourier_eq
   have := @besselKernel.integrable
-  sorry
+  have h := besselKernel.fourier_eq (d := d) hα 0
+  simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, neg_zero, zero_mul,
+    Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+  rw [integral_complex_ofReal] at h
+  exact_mod_cast h
 
 /-- **Subgoal** (Theorem 2.6, T1.2: `‖g_α‖_1 = 1`). -/
 theorem eLpNorm_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) :

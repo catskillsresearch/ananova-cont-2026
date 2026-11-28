@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:59:28Z",
+ "updated": "2026-11-28T18:00:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 233,
+ "sorryCount": 232,
  "counts": {
   "open": 101,
-  "blocked": 158,
-  "done": 577
+  "blocked": 157,
+  "done": 578
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 101,
-  "blocked": 137,
-  "done": 501
+  "blocked": 136,
+  "done": 502
  },
  "untagged": [],
  "legend": {
@@ -4696,9 +4696,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 39,
+   "sorryCount": 38,
    "holes": [
-    "integral_besselKernel",
     "eLpNorm_besselKernel",
     "besselKernel_conv",
     "potential_potential",
@@ -4810,7 +4809,6 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
-    "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
@@ -4833,7 +4831,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "39 sorry: integral_besselKernel, eLpNorm_besselKernel, besselKernel_conv, potential_potential, fourier_potential, exists_schwartz_tendsto, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, isWeakDerivative_potential, memW_succ_iff, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+   "detail": "38 sorry: eLpNorm_besselKernel, besselKernel_conv, potential_potential, fourier_potential, exists_schwartz_tendsto, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, isWeakDerivative_potential, memW_succ_iff, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -4938,12 +4936,12 @@
     "score": 58.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "64 tokens; 2 binders; cites 6; 17 more unfinished underneath",
+    "reason": "64 tokens; 2 binders; cites 6; 16 more unfinished underneath",
     "features": {
      "tokens": 64,
      "binders": 2,
      "uses": 6,
-     "deep": 17,
+     "deep": 16,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -5080,16 +5078,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.eLpNorm_besselKernel — subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 22.7,
@@ -5270,15 +5266,15 @@
    ],
    "detail": "sorry: theorem_2_6.eLpNorm_steinOperator_le — subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 72.7,
+    "score": 71.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "58 tokens; 0 binders; cites 5; 2 more unfinished underneath; heavy: Stein",
+    "reason": "58 tokens; 0 binders; cites 5; 1 more unfinished underneath; heavy: Stein",
     "features": {
      "tokens": 58,
      "binders": 0,
      "uses": 5,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "Stein"
      ],
@@ -5812,10 +5808,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.integral_besselKernel"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5824,11 +5818,10 @@
    "doc": "**Subgoal** (Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0) = 1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselKernel::besselKernel.fourier_eq",
     "Bessel.BesselKernel::besselKernel.integrable",
@@ -5836,23 +5829,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.integral_besselKernel — subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "28 tokens; 1 binders; cites 2",
-    "features": {
-     "tokens": 28,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.integral_besselKernel — subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -6062,12 +6039,12 @@
     "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "75 tokens; 1 binders; cites 8; 15 more unfinished underneath",
+    "reason": "75 tokens; 1 binders; cites 8; 14 more unfinished underneath",
     "features": {
      "tokens": 75,
      "binders": 1,
      "uses": 8,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6236,12 +6213,12 @@
     "score": 54.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "64 tokens; 2 binders; cites 4; 20 more unfinished underneath",
+    "reason": "64 tokens; 2 binders; cites 4; 19 more unfinished underneath",
     "features": {
      "tokens": 64,
      "binders": 2,
      "uses": 4,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6345,12 +6322,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 31 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 30 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 31,
+     "deep": 30,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6408,12 +6385,12 @@
     "score": 63.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "92 tokens; 2 binders; cites 6; 27 more unfinished underneath",
+    "reason": "92 tokens; 2 binders; cites 6; 26 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 2,
      "uses": 6,
-     "deep": 27,
+     "deep": 26,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6467,12 +6444,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 33 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 32 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 33,
+     "deep": 32,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6530,12 +6507,12 @@
     "score": 81.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "209 tokens; 4 binders; cites 6; 29 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6; 28 more unfinished underneath",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7462,12 +7439,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 35 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 34 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 35,
+     "deep": 34,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7784,12 +7761,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 37 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 36 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 37,
+     "deep": 36,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -9077,7 +9054,8 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.ItoL2Theory::itoL2.truncate",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
@@ -9121,7 +9099,8 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
-    "Main.ItoL2Theory::itoL2.tendsto_movingAverage"
+    "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "42 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
@@ -9152,7 +9131,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.ae_eq_condExp_of_add — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9184,7 +9164,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.ae_eq_of_tendsto_ae_of_eLpNorm — subgoal of L2.E, almost sure and `L²` limits agree (a subsequence converges a.s. (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9219,9 +9200,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.ae_eq_of_tendsto_eLpNorm — subgoal of L2.M, uniqueness of `L²` limits (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 43.2,
@@ -9270,9 +9254,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.aemeasurable_lintegral_sub_of_isProgressive — subgoal of L2.M, measurability of the integrand errors (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 24.3,
@@ -9321,9 +9308,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.aemeasurable_uncurry_of_isProgressive — subgoal of L2.M, joint measurability of a progressive process on `Ω × (0, t]` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 49.7,
@@ -9374,7 +9364,8 @@
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.condExp_inner_increment",
     "Main.Proposition53Steps",
-    "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment"
+    "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.condExp_elementaryIntegral — subgoal of L2.M, conditional expectation of an elementary integral (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9413,7 +9404,8 @@
     "Main.ItoL2Theory::itoL2.naturalSigma_mono",
     "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
     "Main.Proposition53Steps",
-    "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment"
+    "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.condExp_inner_increment — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9455,14 +9447,16 @@
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.naturalSigma_le",
     "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-    "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp"
+    "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.condExp_isL2ItoIntegral — subgoal of L2.M, martingale property (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -9514,10 +9508,12 @@
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
+    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.condExp_self_isL2ItoIntegral — subgoal of L2.M, `I(t (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -9567,9 +9563,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.continuousOn_elementaryIntegral_min — subgoal of L2.E, elementary integral processes `t ↦ ∫_0^{s ∧ t} H dB` have continuous paths on `[0, T]` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 23.8,
@@ -9619,9 +9618,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.movingAverage",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.continuous_movingAverage — subgoal of L2.E, the moving average has continuous paths (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 27.5,
@@ -9667,7 +9669,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.dyadicGrid — subgoal of L2.E, the `n`-th dyadic grid of `[0, t]`, `s_j = j t / 2^n` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9700,7 +9703,8 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.dyadicGrid",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.dyadicGrid_props — subgoal of L2.E, the dyadic grid is a grid of `[0, t]` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9735,9 +9739,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.eLpNorm_two_sq — subgoal of L2.M, the `L²` norm squared (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 18.7,
@@ -9783,7 +9790,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.elementary_sub_same_grid — subgoal of L2.M, common refinement, step 3: linearity on a common grid (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -9821,10 +9829,12 @@
     "Main.ItoL2Theory::itoL2.isProgressive_truncate",
     "Main.ItoL2Theory::itoL2.norm_truncate_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
+    "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_bounded_approx — subgoal of L2.E, truncation (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -9879,14 +9889,16 @@
     "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.continuous_movingAverage",
     "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
     "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
-    "Main.ItoL2Theory::itoL2.tendsto_movingAverage"
+    "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_continuous_approx_of_bounded — subgoal of L2.E, bounded progressive ⇒ continuous in time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -9946,7 +9958,8 @@
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
@@ -9956,7 +9969,8 @@
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le"
+    "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10009,9 +10023,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.exists_eLpNorm_tendsto_of_cauchy — subgoal of L2.E, completeness of `L²` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 38.7,
@@ -10066,14 +10083,16 @@
     "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
     "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
-    "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul"
+    "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10130,11 +10149,13 @@
     "Main.ItoL2Theory::itoL2.naturalSigma_le",
     "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
-    "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded"
+    "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_elementary_approx_of_continuous — subgoal of L2.E, density for bounded integrands continuous in time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10187,11 +10208,13 @@
     "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
     "Main.ItoL2Theory::itoL2.exists_merge_grid",
     "Main.ItoL2Theory::itoL2.exists_refine_elementary",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.exists_merge_grid",
-    "Main.ItoL2Theory::itoL2.exists_refine_elementary"
+    "Main.ItoL2Theory::itoL2.exists_refine_elementary",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_elementary_sub — subgoal of L2.M, common refinement (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10249,7 +10272,8 @@
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
@@ -10258,7 +10282,8 @@
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
-    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
+    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10312,11 +10337,13 @@
     "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.naturalSigma_le",
     "Main.ItoL2Theory::itoL2.naturalSigma_mono",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral"
+    "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_martingale_sample — subgoal of L2.BDG, the sampled process is a discrete martingale (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10368,9 +10395,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.exists_merge_grid — subgoal of L2.M, common refinement, step 1: the merged grid (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 40.7,
@@ -10419,9 +10449,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.exists_refine_elementary — subgoal of L2.M, common refinement, step 2: refining the grid (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 41.5,
@@ -10470,9 +10503,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.exists_tendstoUniformlyOn_of_fast — subgoal of L2.E, Borel–Cantelli along a fast subsequence (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 80.0,
@@ -10523,9 +10559,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.exists_truncated_elementary — subgoal of L2.M, truncating an elementary integrand at `r` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 32.5,
@@ -10574,9 +10613,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.iSup_Icc_eq_iSup_dyadic — subgoal of L2.BDG, the supremum over `[0, T]` along dyadic times (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 57.3,
@@ -10627,9 +10669,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.iSup_sq_eq — subgoal of L2.BDG, `(max_j a_j (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 49.0,
@@ -10677,7 +10722,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.isL2ItoIntegral_congr_ae — subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -10715,11 +10761,13 @@
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
     "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
-    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
+    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.isL2ItoIntegral_elementary — subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10776,7 +10824,8 @@
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
@@ -10784,7 +10833,8 @@
     "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
-    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
+    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.isL2ItoIntegral_unique — subgoal of L2.M, uniqueness (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -10832,7 +10882,8 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.naturalSigma_mono",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.isProgressive_elementaryValue — subgoal of L2.M, elementary integrands are progressive (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -10868,9 +10919,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.movingAverage",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.isProgressive_movingAverage — subgoal of L2.E, the moving average of a bounded progressive process is progressive (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 24.2,
@@ -10917,7 +10971,8 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.truncate",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.isProgressive_truncate — subgoal of L2.E, truncations of a progressive process are progressive (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -10953,7 +11008,8 @@
     "Main.Proposition53Steps",
     "Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral",
     "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment",
-    "Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue"
+    "Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.lintegral_elementaryIntegral_sq — subgoal of L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -10990,10 +11046,12 @@
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_elementary_sub",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_elementary_sub"
+    "Main.ItoL2Theory::itoL2.exists_elementary_sub",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.lintegral_elementaryIntegral_sub_sq — subgoal of L2.M, the isometry for differences (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -11049,13 +11107,15 @@
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
-    "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm"
+    "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.lintegral_sq_isL2ItoIntegral — subgoal of L2.M, the isometry for the `L²` integral (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -11105,9 +11165,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.lintegral_sub_sq_le_two_mul — subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 53.5,
@@ -11159,12 +11222,14 @@
     "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
+    "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.lintegral_sup_elementary_le — subgoal of L2.E, Doob for elementary processes (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -11218,10 +11283,12 @@
     "Main.DoobL2::DoobL2.lintegral_sup_sq_le",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_martingale_sample",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_martingale_sample"
+    "Main.ItoL2Theory::itoL2.exists_martingale_sample",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.lintegral_sup_sq_finite_le — subgoal of L2.BDG, finite time sets (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -11280,14 +11347,16 @@
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
     "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
     "Main.ItoL2Theory::itoL2.iSup_sq_eq",
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
-    "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic"
+    "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.lintegral_sup_sq_le — subgoal of L2.BDG, `p = 2` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -11336,7 +11405,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.measurable_B_naturalSigma — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11370,7 +11440,8 @@
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.measurable_path_naturalSigma",
     "Main.ItoL2Theory::itoL2.naturalSigma_mono",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.measurable_elementaryIntegral_naturalSigma — subgoal of L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11403,7 +11474,8 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.measurable_path_naturalSigma — subgoal of L2.E, the canonical process is adapted (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11435,7 +11507,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.measurable_sample — subgoal of L2.E, a progressive process at a fixed time `r ≥ 0` is `𝓕_r`-measurable (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11470,9 +11543,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.memLp_elementaryIntegral — subgoal of L2.M, elementary integrals are `L²` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 29.3,
@@ -11519,7 +11595,8 @@
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.memLp_two_of_bounded — subgoal of L2.E, bounded measurable random vectors are `L²` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11554,9 +11631,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.monotone_iSup_dyadic — subgoal of L2.BDG, the dyadic maxima increase with `n`; the grids are nested (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 51.0,
@@ -11604,7 +11684,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.movingAverage — subgoal of L2.E, the moving average `H_n(u (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11636,7 +11717,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.naturalSigma_le — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11668,7 +11750,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.naturalSigma_mono — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11704,9 +11787,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.movingAverage",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.norm_movingAverage_le — subgoal of L2.E, the moving average keeps the bound `C` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 26.7,
@@ -11753,7 +11839,8 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.truncate",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.norm_truncate_le — subgoal of L2.E, the truncation is bounded by `n` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11790,7 +11877,8 @@
     "Main.Proposition53Steps::proposition_5_3.increment_moments",
     "Main.Proposition53Steps::proposition_5_3.indepFun_naturalSigma_increment",
     "Main.Proposition53Steps::proposition_5_3.inner_eq_sum_coord",
-    "Main.Proposition53Steps::proposition_5_3.measurable_coord"
+    "Main.Proposition53Steps::proposition_5_3.measurable_coord",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.setIntegral_inner_increment_eq_zero — subgoal of L2.M, increments are orthogonal to the past (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -11825,9 +11913,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_eLpNorm_condExp — subgoal of L2.M, conditional expectation is continuous on `L²` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 35.0,
@@ -11877,9 +11968,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.dyadicGrid",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_elementaryValue_dyadic — subgoal of L2.E, left-endpoint sampling of a continuous path converges (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 35.0,
@@ -11928,9 +12022,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_lintegral_energy — subgoal of L2.M, energies converge (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 55.0,
@@ -11979,9 +12076,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_lintegral_of_bounded — subgoal of L2.E, dominated convergence in `L²(dℙ ⊗ ds (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 51.7,
@@ -12030,9 +12130,12 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_lintegral_sq_of_eLpNorm — subgoal of L2.M, second moments converge along `L²` limits (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 36.8,
@@ -12082,9 +12185,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.truncate",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_lintegral_truncate — subgoal of L2.E, truncations converge in `L²(dℙ ⊗ ds (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 26.7,
@@ -12134,9 +12240,12 @@
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.movingAverage",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Theorem52PathSteps"
+   ],
    "detail": "sorry: itoL2.tendsto_movingAverage — subgoal of L2.E, Lebesgue differentiation: `H_n(u (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 62.8,
@@ -12184,7 +12293,8 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.Proposition53Steps"
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
    ],
    "blockers": [],
    "detail": "proved: itoL2.truncate — subgoal of L2.E, the truncation `H_n = H 1_{|H| ≤ n}` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
@@ -51917,6 +52027,331 @@
   },
   {
    "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.continuous_movingAverage",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.dyadicGrid_props",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_elementary_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_merge_grid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_refine_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.iSup_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_path_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_sample",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.memLp_two_of_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.movingAverage",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.norm_truncate_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.truncate",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
    "to": "Main.Proposition53Proof",
    "kind": "hard"
   },
@@ -70248,119 +70683,135 @@
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc"
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+   "to": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
+   "to": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq"
+   "to": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
+   "to": "Main.ItoL2Theory::itoL2.dyadicGrid"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
+   "to": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
+   "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono"
+   "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
+   "to": "Main.ItoL2Theory::itoL2.exists_merge_grid"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand"
+   "to": "Main.ItoL2Theory::itoL2.exists_refine_elementary"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
+   "to": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta"
+   "to": "Main.ItoL2Theory::itoL2.exists_truncated_elementary"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
+   "to": "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
+   "to": "Main.ItoL2Theory::itoL2.iSup_sq_eq"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
+   "to": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball"
+   "to": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal"
+   "to": "Main.ItoL2Theory::itoL2.measurable_sample"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel"
+   "to": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
+   "to": "Main.ItoL2Theory::itoL2.memLp_two_of_bounded"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
+   "to": "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
+   "to": "Main.ItoL2Theory::itoL2.movingAverage"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
+   "to": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero"
   },
   {
    "from": "Main.Theorem52PathSteps",
-   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+   "to": "Main.ItoL2Theory::itoL2.tendsto_eLpNorm_condExp"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_energy"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.truncate"
   },
   {
    "from": "Main.Theorem52PathSteps",
@@ -73445,7 +73896,7 @@
   },
   "blocked": {
    "T1": 2,
-   "T2": 25,
+   "T2": 24,
    "T3": 31,
    "T4": 47,
    "T5": 32

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:59:28Z",
+ "updated": "2026-11-28T18:00:49Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -11,7 +11,7 @@
   },
   "blocked": {
    "T1": 2,
-   "T2": 25,
+   "T2": 24,
    "T3": 31,
    "T4": 47,
    "T5": 32
@@ -35,6 +35,24 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "score": 22.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "28 tokens; 0 binders; cites 2",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1`"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
@@ -107,24 +125,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
-   "score": 24.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "28 tokens; 1 binders; cites 2",
-   "features": {
-    "tokens": 28,
-    "binders": 1,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
@@ -1969,24 +1969,6 @@
    "paper": "subgoal of Lemma B.1, the integral bound"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
-   "score": 22.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "28 tokens; 0 binders; cites 2",
-   "features": {
-    "tokens": 28,
-    "binders": 0,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1`"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
    "score": 24.8,
    "tier": "T2",
@@ -2585,12 +2567,12 @@
    "score": 42.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "69 tokens; 1 binders; cites 1; 35 more unfinished underneath",
+   "reason": "69 tokens; 1 binders; cites 1; 34 more unfinished underneath",
    "features": {
     "tokens": 69,
     "binders": 1,
     "uses": 1,
-    "deep": 35,
+    "deep": 34,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2801,12 +2783,12 @@
    "score": 51.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "55 tokens; 1 binders; cites 4; 31 more unfinished underneath",
+   "reason": "55 tokens; 1 binders; cites 4; 30 more unfinished underneath",
    "features": {
     "tokens": 55,
     "binders": 1,
     "uses": 4,
-    "deep": 31,
+    "deep": 30,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2949,12 +2931,12 @@
    "score": 54.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "64 tokens; 2 binders; cites 4; 20 more unfinished underneath",
+   "reason": "64 tokens; 2 binders; cites 4; 19 more unfinished underneath",
    "features": {
     "tokens": 64,
     "binders": 2,
     "uses": 4,
-    "deep": 20,
+    "deep": 19,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3185,12 +3167,12 @@
    "score": 58.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "64 tokens; 2 binders; cites 6; 17 more unfinished underneath",
+   "reason": "64 tokens; 2 binders; cites 6; 16 more unfinished underneath",
    "features": {
     "tokens": 64,
     "binders": 2,
     "uses": 6,
-    "deep": 17,
+    "deep": 16,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3203,12 +3185,12 @@
    "score": 59.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "75 tokens; 1 binders; cites 8; 15 more unfinished underneath",
+   "reason": "75 tokens; 1 binders; cites 8; 14 more unfinished underneath",
    "features": {
     "tokens": 75,
     "binders": 1,
     "uses": 8,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3377,12 +3359,12 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "108 tokens; 2 binders; cites 4; 33 more unfinished underneath",
+   "reason": "108 tokens; 2 binders; cites 4; 32 more unfinished underneath",
    "features": {
     "tokens": 108,
     "binders": 2,
     "uses": 4,
-    "deep": 33,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3469,12 +3451,12 @@
    "score": 63.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "92 tokens; 2 binders; cites 6; 27 more unfinished underneath",
+   "reason": "92 tokens; 2 binders; cites 6; 26 more unfinished underneath",
    "features": {
     "tokens": 92,
     "binders": 2,
     "uses": 6,
-    "deep": 27,
+    "deep": 26,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3507,12 +3489,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 37 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 36 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 37,
+    "deep": 36,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -3720,15 +3702,15 @@
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
-   "score": 72.7,
+   "score": 71.2,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "58 tokens; 0 binders; cites 5; 2 more unfinished underneath; heavy: Stein",
+   "reason": "58 tokens; 0 binders; cites 5; 1 more unfinished underneath; heavy: Stein",
    "features": {
     "tokens": 58,
     "binders": 0,
     "uses": 5,
-    "deep": 2,
+    "deep": 1,
     "heavy": [
      "Stein"
     ],
@@ -4064,12 +4046,12 @@
    "score": 81.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "209 tokens; 4 binders; cites 6; 29 more unfinished underneath",
+   "reason": "209 tokens; 4 binders; cites 6; 28 more unfinished underneath",
    "features": {
     "tokens": 209,
     "binders": 4,
     "uses": 6,
-    "deep": 29,
+    "deep": 28,
     "heavy": [],
     "cite": false,
     "assembly": false,
