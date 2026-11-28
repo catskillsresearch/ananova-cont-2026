@@ -122,7 +122,14 @@ theorem memLp_restrict_compact_of_Icc {h : ℝ → ℝ}
     (h2 : ∀ a b, MemLp h 2 (volume.restrict (Icc a b))) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp (fun v => h (Rd.coord 0 v)) 2 (volume.restrict K) := by
   have := @measurePreserving_coord_zero
-  sorry
+  intro K hK
+  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn continuous_coord_zero.continuousOn
+  have hsub : K ⊆ Rd.coord 0 ⁻¹' Icc (-C) C := fun v hv => abs_le.1 (hC v hv)
+  have hmap : Measure.map (Rd.coord 0) (volume.restrict (Rd.coord (d := 1) 0 ⁻¹' Icc (-C) C)) =
+      volume.restrict (Icc (-C) C) := by
+    rw [← measurableEmbedding_coord_zero.restrict_map, measurePreserving_coord_zero.map_eq]
+  have := measurableEmbedding_coord_zero.memLp_map_measure_iff.1 (hmap ▸ h2 (-C) C)
+  exact this.mono_measure (Measure.restrict_mono hsub le_rfl)
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of
 `ℝ¹`). -/

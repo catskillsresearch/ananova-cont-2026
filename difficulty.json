@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:13:18Z",
+ "updated": "2026-11-28T18:13:32Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -11,7 +11,7 @@
   },
   "blocked": {
    "T1": 1,
-   "T2": 22,
+   "T2": 21,
    "T3": 32,
    "T4": 45,
    "T5": 32
@@ -217,24 +217,6 @@
    "paper": "subgoal of Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of `ℝ¹`"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
-   "score": 27.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "55 tokens; 3 binders; cites 1",
-   "features": {
-    "tokens": 55,
-    "binders": 3,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
    "score": 27.8,
    "tier": "T2",
@@ -377,6 +359,24 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
+   "score": 30.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "56 tokens; 2 binders; cites 2",
+   "features": {
+    "tokens": 56,
+    "binders": 2,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -1825,24 +1825,6 @@
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
-   "score": 30.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "56 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 56,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰"
-  },
-  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
    "score": 30.5,
    "tier": "T2",
@@ -2135,12 +2117,12 @@
    "score": 37.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 13 more unfinished underneath",
+   "reason": "41 tokens; 1 binders; cites 1; 12 more unfinished underneath",
    "features": {
     "tokens": 41,
     "binders": 1,
     "uses": 1,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2207,12 +2189,12 @@
    "score": 40.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 2; 11 more unfinished underneath",
+   "reason": "38 tokens; 1 binders; cites 2; 10 more unfinished underneath",
    "features": {
     "tokens": 38,
     "binders": 1,
     "uses": 2,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2279,12 +2261,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 19 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 18 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 19,
+    "deep": 18,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2807,12 +2789,12 @@
    "score": 56.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 13 more unfinished underneath",
+   "reason": "77 tokens; 2 binders; cites 4; 12 more unfinished underneath",
    "features": {
     "tokens": 77,
     "binders": 2,
     "uses": 4,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3287,12 +3269,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 28 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 27 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 28,
+    "deep": 27,
     "heavy": [],
     "cite": false,
     "assembly": false,
