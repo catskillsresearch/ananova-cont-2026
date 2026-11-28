@@ -370,13 +370,141 @@ theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
 
 /-! ### T6. Induction on `k` -/
 
+/-- **Subgoal** (Theorem 2.6, T6.1 helper, Fubini for Bessel potentials): for `f ∈ L^p`, `p ≥ 1`,
+and a continuous compactly supported `χ`,
+`∫ (g_α ⋆ f) χ = ∫ g_α(z) ∫ f(w) χ(w + z) dw dz`. -/
+theorem integral_potential_mul {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 ≤ p)
+    {f : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) {χ : Rd d → ℝ} (hχ : Continuous χ)
+    (hχc : HasCompactSupport χ) :
+    ∫ x, BesselSpace.potential d α f x * χ x =
+      ∫ z, besselKernel d α z * ∫ w, f w * χ (w + z) := by
+  set g := besselKernel d α with hgdef
+  have hgi : Integrable g := besselKernel.integrable hα
+  set G : Rd d → Rd d → ℝ := fun x z => g z * f (x - z) * χ x with hGdef
+  have hrow : ∀ x, BesselSpace.potential d α f x * χ x = ∫ z, G x z := by
+    intro x
+    simp only [BesselSpace.potential, hα.ne', ite_false, hGdef]
+    rw [← integral_mul_const]
+    rw [← integral_sub_left_eq_self (fun z => g z * f (x - z) * χ x) (μ := volume) x]
+    simp only [sub_sub_cancel]
+    rfl
+  -- integrability of `G` on the product
+  have hp0 : 0 < p := by linarith
+  obtain ⟨Cχ, hCχ⟩ := hχ.norm.bddAbove_range_of_hasCompactSupport hχc.norm
+  set K := tsupport χ with hK
+  have hKc : IsCompact K := hχc
+  have hχK : ∀ x, ‖χ x‖ₑ ≤ K.indicator (fun _ => ENNReal.ofReal Cχ) x := by
+    intro x
+    by_cases hx : x ∈ K
+    · rw [indicator_of_mem hx, ← ofReal_norm]
+      exact ENNReal.ofReal_le_ofReal (hCχ ⟨x, rfl⟩)
+    · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport hx, enorm_zero]
+  have hfI : ∫⁻ y, ‖f y‖ₑ ^ p < ∞ := by
+    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hp0).ne'
+      ENNReal.ofReal_ne_top hf.eLpNorm_lt_top
+    rwa [ENNReal.toReal_ofReal hp0.le] at this
+  have hone : ∀ a : ℝ≥0∞, a ≤ 1 + a ^ p := by
+    intro a
+    rcases le_total a 1 with ha | ha
+    · exact ha.trans le_self_add
+    · calc a = a ^ (1 : ℝ) := (ENNReal.rpow_one a).symm
+        _ ≤ a ^ p := ENNReal.rpow_le_rpow_of_exponent_le ha hp
+        _ ≤ 1 + a ^ p := le_add_self
+  set C : ℝ≥0∞ := ENNReal.ofReal Cχ * (volume K + ∫⁻ y, ‖f y‖ₑ ^ p) with hCdef
+  have hCt : C ≠ ∞ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+    (ENNReal.add_ne_top.2 ⟨hKc.measure_lt_top.ne, hfI.ne⟩)
+  have hinner : ∀ z, ∫⁻ x, ‖f (x - z)‖ₑ * ‖χ x‖ₑ ≤ C := by
+    intro z
+    calc ∫⁻ x, ‖f (x - z)‖ₑ * ‖χ x‖ₑ
+        ≤ ∫⁻ x, K.indicator (fun _ => ENNReal.ofReal Cχ) x * (1 + ‖f (x - z)‖ₑ ^ p) :=
+          lintegral_mono fun x => by
+            rw [mul_comm]; exact mul_le_mul' (hχK x) (hone _)
+      _ = ENNReal.ofReal Cχ * ∫⁻ x in K, (1 + ‖f (x - z)‖ₑ ^ p) := by
+          rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            ← lintegral_indicator hKc.isClosed.measurableSet]
+          refine lintegral_congr fun x => ?_
+          by_cases hx : x ∈ K
+          · simp [indicator_of_mem hx]
+          · simp [indicator_of_notMem hx]
+      _ ≤ C := by
+          refine mul_le_mul_of_nonneg_left ?_ zero_le
+          rw [lintegral_add_left measurable_const, setLIntegral_const, one_mul]
+          refine add_le_add_right ?_ _
+          calc ∫⁻ x in K, ‖f (x - z)‖ₑ ^ p ≤ ∫⁻ x, ‖f (x - z)‖ₑ ^ p := setLIntegral_le_lintegral _ _
+            _ = ∫⁻ x, ‖f x‖ₑ ^ p := by
+                simp_rw [sub_eq_add_neg]
+                exact lintegral_add_right_eq_self (fun x => ‖f x‖ₑ ^ p) (-z)
+  have hGm : AEStronglyMeasurable (Function.uncurry G) (volume.prod volume) :=
+    ((hgi.aestronglyMeasurable.comp_snd).mul (hf.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (quasiMeasurePreserving_sub_of_right_invariant volume volume))).mul
+      (hχ.aestronglyMeasurable.comp_fst)
+  have hGi : Integrable (Function.uncurry G) (volume.prod volume) := by
+    refine ⟨hGm, ?_⟩
+    rw [HasFiniteIntegral, lintegral_prod_symm _ hGm.enorm]
+    calc ∫⁻ z, ∫⁻ x, ‖Function.uncurry G (x, z)‖ₑ ≤ ∫⁻ z, ‖g z‖ₑ * C := by
+          refine lintegral_mono fun z => ?_
+          simp only [Function.uncurry_apply_pair, hGdef, enorm_mul]
+          rw [show (fun x => ‖g z‖ₑ * ‖f (x - z)‖ₑ * ‖χ x‖ₑ) =
+            fun x => ‖g z‖ₑ * (‖f (x - z)‖ₑ * ‖χ x‖ₑ) from funext fun x => mul_assoc _ _ _,
+            lintegral_const_mul' _ _ enorm_ne_top]
+          exact mul_le_mul_of_nonneg_left (hinner z) zero_le
+      _ < ∞ := by
+          rw [lintegral_mul_const' _ _ hCt]
+          exact ENNReal.mul_lt_top hgi.2 hCt.lt_top
+  simp_rw [hrow]
+  rw [integral_integral_swap hGi]
+  refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+  simp only [hGdef]
+  simp_rw [mul_assoc]
+  rw [integral_const_mul]
+  congr 1
+  rw [← integral_add_right_eq_self (fun x => f (x - z) * χ x) z]
+  simp only [add_sub_cancel_right]
+
 /-- **Subgoal** (Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials:
 `∂_j (g_α ⋆ F) = g_α ⋆ ∂_j F`). -/
 theorem isWeakDerivative_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)
     {β : Fin d → ℕ} {F D : Rd d → ℝ} (hF : MemLp F (ENNReal.ofReal p))
     (hD : MemLp D (ENNReal.ofReal p)) (h : IsWeakDerivative β F D) :
     IsWeakDerivative β (BesselSpace.potential d α F) (BesselSpace.potential d α D) := by
-  sorry
+  have := @integral_potential_mul
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hmem : ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (BesselSpace.potential d α f) (ENNReal.ofReal p) := by
+    intro f hf
+    refine (BesselSpace.eLpNorm_potential_le hα hp1 hf).trans_lt ?_
+    rw [eLpNorm_besselKernel hα, one_mul]
+    exact hf.eLpNorm_lt_top
+  refine ⟨(hmem F hF).locallyIntegrable hp1, (hmem D hD).locallyIntegrable hp1,
+    fun φ hφ hφc => ?_⟩
+  set n := (IsWeakDerivative.directions β).length
+  have hψ : Continuous (IsWeakDerivative.testDeriv β φ) := by
+    unfold IsWeakDerivative.testDeriv
+    exact (continuous_eval_const _).comp
+      (hφ.continuous_iteratedFDeriv (by exact_mod_cast le_top))
+  have hψc : HasCompactSupport (IsWeakDerivative.testDeriv β φ) := by
+    refine (hφc.iteratedFDeriv (𝕜 := ℝ) n).mono' fun x hx => subset_tsupport _ ?_
+    intro h0
+    apply hx
+    simp only [IsWeakDerivative.testDeriv]
+    rw [show iteratedFDeriv ℝ n φ x = 0 from h0]
+    rfl
+  rw [integral_potential_mul hα hp.le hF hψ hψc,
+    integral_potential_mul hα hp.le hD hφ.continuous hφc, ← integral_const_mul]
+  refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+  have hφz : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun w => φ (w + z)) :=
+    hφ.comp (contDiff_id.add contDiff_const)
+  have hφzc : HasCompactSupport (fun w => φ (w + z)) :=
+    hφc.comp_homeomorph (Homeomorph.addRight z)
+  have key := h.2.2 _ hφz hφzc
+  have htd : ∀ w, IsWeakDerivative.testDeriv β (fun w => φ (w + z)) w =
+      IsWeakDerivative.testDeriv β φ (w + z) := fun w => by
+    simp only [IsWeakDerivative.testDeriv, iteratedFDeriv_comp_add_right]
+  simp only [htd] at key
+  simp only
+  rw [key]
+  ring
 
 /-- **Subgoal** (Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`). -/
 theorem memW_succ_iff {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {F : Rd d → ℝ} :
