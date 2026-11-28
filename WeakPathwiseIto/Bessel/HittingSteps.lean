@@ -1252,6 +1252,60 @@ theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X]
   obtain ⟨w, hwV, hwU⟩ := this
   exact hUV.ne_of_mem (hsub hwU) hwV rfl
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2d): for finite `μ` and `ε > 0` there are bounds `k_i`
+with `μ(range f) ≤ μ(f({x_i ≤ k_i, i < m})) + ε` for every `m`. -/
+theorem exists_bounds_measure_image_ge {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    (f : (ℕ → ℕ) → X) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ k : ℕ → ℕ, ∀ m, μ (range f) ≤ μ (f '' {x | ∀ i < m, x i ≤ k i}) + ε := by
+  obtain ⟨ε', hε'0, hε'⟩ := ENNReal.exists_pos_sum_of_countable hε ℕ
+  -- one step: for any `S` and level `m`, some bound `k` loses at most `ε' m`
+  have step : ∀ (m : ℕ) (S : Set (ℕ → ℕ)), ∃ k : ℕ,
+      μ (f '' S) ≤ μ (f '' (S ∩ {x | x m ≤ k})) + ε' m := by
+    intro m S
+    by_cases h0 : μ (f '' S) = 0
+    · exact ⟨0, by rw [h0]; exact zero_le⟩
+    have hlt : μ (f '' S) - ε' m < μ (f '' S) :=
+      ENNReal.sub_lt_self (measure_ne_top _ _) h0 (by simpa using (hε'0 m).ne')
+    obtain ⟨k, hk⟩ := lt_iSup_iff.1 (hlt.trans_eq (measure_image_eq_iSup_bounded μ f S m))
+    exact ⟨k, (tsub_le_iff_right.1 hk.le)⟩
+  choose c hc using step
+  let S : ℕ → Set (ℕ → ℕ) := fun m => Nat.rec univ (fun m Sm => Sm ∩ {x | x m ≤ c m Sm}) m
+  have hS0 : S 0 = univ := rfl
+  have hSs : ∀ m, S (m + 1) = S m ∩ {x | x m ≤ c m (S m)} := fun m => rfl
+  refine ⟨fun m => c m (S m), fun m => ?_⟩
+  have hSeq : ∀ m, S m = {x | ∀ i < m, x i ≤ c i (S i)} := by
+    intro m
+    induction m with
+    | zero => simp [hS0]
+    | succ m ih =>
+      rw [hSs]
+      ext x
+      have hx : x ∈ S m ↔ ∀ i < m, x i ≤ c i (S i) := by rw [ih]; rfl
+      rw [mem_inter_iff, hx]
+      simp only [mem_ofPred_eq]
+      constructor
+      · rintro ⟨h1, h2⟩ i hi
+        rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi | rfl
+        · exact h1 i hi
+        · exact h2
+      · intro h
+        exact ⟨fun i hi => h i (Nat.lt_succ_of_lt hi), h m (Nat.lt_succ_self m)⟩
+  have key : ∀ m, μ (range f) ≤ μ (f '' S m) + ∑ i ∈ Finset.range m, (ε' i : ℝ≥0∞) := by
+    intro m
+    induction m with
+    | zero => simp [hS0, image_univ]
+    | succ m ih =>
+      rw [Finset.sum_range_succ, hSs]
+      calc μ (range f) ≤ μ (f '' S m) + ∑ i ∈ Finset.range m, (ε' i : ℝ≥0∞) := ih
+        _ ≤ μ (f '' (S m ∩ {x | x m ≤ c m (S m)})) + ε' m +
+            ∑ i ∈ Finset.range m, (ε' i : ℝ≥0∞) := by gcongr; exact hc m (S m)
+        _ = _ := by ring
+  rw [← hSeq]
+  calc μ (range f) ≤ μ (f '' S m) + ∑ i ∈ Finset.range m, (ε' i : ℝ≥0∞) := key m
+    _ ≤ μ (f '' S m) + ε := by
+        gcongr
+        exact (ENNReal.sum_le_tsum _).trans hε'.le
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has

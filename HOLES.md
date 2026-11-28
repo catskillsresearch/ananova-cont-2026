@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:05:38Z  
-**`sorry` occurrences:** 211 · 75 open · 165 blocked · 680 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 75, 'blocked': 143, 'done': 604} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:06:25Z  
+**`sorry` occurrences:** 211 · 75 open · 165 blocked · 681 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 75, 'blocked': 143, 'done': 605} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -139,6 +139,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.energyOne_const_smul` | subgoal of Thm 4.2.1 route, C4.2 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.energyOne_potential_le` | subgoal of Thm 4.2.1 route, C3 | 1 |
 | blocked | `Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive` | subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge` | subgoal of Thm 4.2.1 route, P4.2d | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.exists_energy_minimizer` | subgoal of [Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹` | 1 |
 | blocked | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant` | subgoal of Thm 4.2.1 route, O5 | 1 |
 | blocked | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version` | subgoal of [Fuk93, Thm 4.2.1] route, O3; excessive regularization `v = sup_{t > 0} e^{-t} P_t w` | 1 |

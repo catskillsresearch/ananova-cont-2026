@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:05:38Z",
+ "updated": "2026-11-28T21:06:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 211,
  "counts": {
   "open": 75,
   "blocked": 165,
-  "done": 680
+  "done": 681
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 75,
   "blocked": 143,
-  "done": 604
+  "done": 605
  },
  "untagged": [],
  "legend": {
@@ -4414,7 +4414,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 65
+    "theorem": 66
    },
    "paperGoal": false,
    "verified": false,
@@ -4433,6 +4433,7 @@
     "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
     "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
+    "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
     "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
     "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
     "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
@@ -4958,6 +4959,43 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "label": "exists_bounds_measure_image_ge",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, P4.2d",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, P4.2d): for finite `μ` and `ε > 0` there are bounds `k_i` with `μ(range f) ≤ μ(f({x_i ≤ k_i, i < m})) + ε` for every `m`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.exists_bounds_measure_image_ge — subgoal of Thm 4.2.1 route, P4.2d (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
@@ -38626,6 +38664,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "kind": "hard"
   },
@@ -42486,6 +42529,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "kind": "hard"
   },
@@ -43966,6 +44014,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "kind": "hard"
   },
@@ -44600,6 +44653,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -45008,6 +45066,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
@@ -46072,6 +46135,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
    "kind": "hard"
   },
   {
@@ -47637,6 +47705,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
    "kind": "hard"
   },
   {
@@ -49987,6 +50060,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
    "kind": "hard"
   },
   {
@@ -65261,6 +65339,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "kind": "hard"
   },
@@ -74245,6 +74328,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant"
   },
@@ -74418,7 +74505,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",

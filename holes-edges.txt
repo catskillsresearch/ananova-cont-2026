@@ -40,6 +40,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_supe
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -812,6 +813,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_su
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -1108,6 +1110,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.capOneO
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -1235,6 +1238,7 @@ Bessel.HittingSteps::brownianHitting.energyOne_potential_le -hard-> Bessel.Hitti
 Bessel.HittingSteps::brownianHitting.energyOne_potential_le -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -uses-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
+Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.exists_energy_minimizer -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.exists_energy_minimizer -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant -hard-> Bessel.HittingSteps
@@ -1317,6 +1321,7 @@ Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSt
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded -uses-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top -hard-> Bessel.HittingSteps
@@ -1530,6 +1535,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_su
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -1843,6 +1849,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_s
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -2313,6 +2320,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_super
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
@@ -5367,6 +5375,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_s
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_energy_minimizer
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
