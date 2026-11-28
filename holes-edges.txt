@@ -77,6 +77,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -835,6 +836,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotenti
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -1126,6 +1128,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegP
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -1198,6 +1201,7 @@ Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le -uses-> Bessel.IsBr
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
@@ -1300,6 +1304,8 @@ Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae -uses-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
+Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit -hard-> Bessel.HittingSteps
@@ -1532,6 +1538,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotenti
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -1840,6 +1847,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotent
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -1966,6 +1974,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.Hitting
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaA1
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_elementaryIntegral
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
@@ -2294,6 +2303,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
@@ -5339,6 +5349,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotent
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity

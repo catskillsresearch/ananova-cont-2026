@@ -1075,11 +1075,21 @@ theorem analyticSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) :
   rw [hE]
   exact MeasurableSet.analyticSet_image (hc.measurable hS) measurable_snd
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
+Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
+null-measurable for every finite Borel measure. Not in Mathlib (which only has
+`AnalyticSet.measurableSet_of_compl`). -/
+theorem nullMeasurableSet_of_analyticSet {X : Type*} [TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
+    (hs : MeasureTheory.AnalyticSet s) : NullMeasurableSet s μ := by
+  sorry
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the
 hitting event of a Borel set is `ℙ_y`-null-measurable. -/
 theorem nullMeasurableSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) (y : Rd d) :
     NullMeasurableSet (hitEvent d T S) (CanonicalWienerSpace.P (T := T) y) := by
-  sorry
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) y
+  exact nullMeasurableSet_of_analyticSet _ (analyticSet_hitEvent hS)
 
 /-- **Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on
 `[0,T']`, `0 ≤ T' ≤ T` (M3). -/
