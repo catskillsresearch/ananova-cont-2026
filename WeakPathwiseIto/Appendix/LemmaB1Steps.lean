@@ -56,7 +56,90 @@ theorem lintegral_lt_top_of_le_one (hd : d ≤ 1) {h : Rd d → ℝ} (hh : Integ
 `g_2(x) ≥ c log(1/|x|)` near `0` for some `c > 0`. -/
 theorem besselKernel_two_ge_log : ∃ c : ℝ, 0 < c ∧
     ∀ᶠ x in 𝓝[≠] (0 : Rd 2), c * Real.log (1 / ‖x‖) ≤ besselKernel 2 2 x := by
-  sorry
+  refine ⟨Real.exp (-(5 / 4)) / (2 * Real.pi), by positivity, ?_⟩
+  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : Rd 2) one_pos)]
+    with x hx0 hx1
+  have hx0' : x ≠ 0 := hx0
+  have hr : 0 < ‖x‖ := norm_pos_iff.2 hx0'
+  have hr1 : ‖x‖ < 1 := by simpa using hx1
+  set r := ‖x‖ with hr_def
+  have hmeq := besselKernel.mul_eq_integral (d := 2) (α := 2) hx0'
+  have e1 : (((2 : ℕ) : ℝ) - 2) / 2 - 1 = -1 := by norm_num
+  have e2 : ((2 : ℕ) : ℝ) - 2 = 0 := by norm_num
+  have e3 : ((2 : ℝ) - ((2 : ℕ) : ℝ)) / 2 = 0 := by norm_num
+  rw [e1, e2, e3, Real.rpow_zero, Real.rpow_zero, one_mul, mul_one,
+    show (2 : ℝ) / 2 = 1 by norm_num, Real.rpow_one, Real.Gamma_one, mul_one] at hmeq
+  rw [← hr_def] at hmeq
+  set F : ℝ → ℝ := fun u => Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ (-1 : ℝ) with hF
+  -- integrability on `(0, ∞)`
+  have hFnn : ∀ u, 0 < u → 0 ≤ F u := fun u hu => by
+    simp only [hF]; exact mul_nonneg (by positivity) (Real.rpow_nonneg hu.le _)
+  have hbound : ∀ u, 0 < u → F u ≤ 4 / r ^ 2 * Real.exp (-u) := by
+    intro u hu
+    have ha : 0 < r ^ 2 / (4 * u) := by positivity
+    have h1 : r ^ 2 / (4 * u) ≤ Real.exp (r ^ 2 / (4 * u)) := by
+      linarith [Real.add_one_le_exp (r ^ 2 / (4 * u))]
+    have key : Real.exp (-r ^ 2 / (4 * u)) * u ^ (-1 : ℝ) ≤ 4 / r ^ 2 := by
+      rw [Real.rpow_neg_one, show -r ^ 2 / (4 * u) = -(r ^ 2 / (4 * u)) by ring, Real.exp_neg]
+      calc (Real.exp (r ^ 2 / (4 * u)))⁻¹ * u⁻¹ ≤ (r ^ 2 / (4 * u))⁻¹ * u⁻¹ :=
+            mul_le_mul_of_nonneg_right (inv_anti₀ ha h1) (inv_nonneg.2 hu.le)
+        _ = 4 / r ^ 2 := by field_simp
+    simp only [hF]
+    calc Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ (-1 : ℝ)
+        = Real.exp (-u) * (Real.exp (-r ^ 2 / (4 * u)) * u ^ (-1 : ℝ)) := by ring
+      _ ≤ Real.exp (-u) * (4 / r ^ 2) := mul_le_mul_of_nonneg_left key (Real.exp_pos _).le
+      _ = 4 / r ^ 2 * Real.exp (-u) := by ring
+  have hFm : Measurable F := by simp only [hF]; fun_prop
+  have hexpint : IntegrableOn (fun u : ℝ => 4 / r ^ 2 * Real.exp (-u)) (Ioi 0) := by
+    have := (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (4 / r ^ 2)
+    simp only [neg_mul, one_mul] at this
+    exact this
+  have hInt : IntegrableOn F (Ioi 0) := by
+    refine Integrable.mono' hexpint hFm.aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    rw [Real.norm_of_nonneg (hFnn u hu)]
+    exact hbound u hu
+  -- restrict to `[r², 1]`
+  have hr2 : 0 < r ^ 2 := by positivity
+  have hr21 : r ^ 2 ≤ 1 := by nlinarith
+  have hsub : Icc (r ^ 2) 1 ⊆ Ioi 0 := fun u hu => lt_of_lt_of_le hr2 hu.1
+  have hstep1 : ∫ u in Icc (r ^ 2) 1, F u ≤ ∫ u in Ioi 0, F u :=
+    setIntegral_mono_set hInt
+      (by filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu; exact hFnn u hu)
+      (Eventually.of_forall hsub)
+  have hlow : ∀ u ∈ Icc (r ^ 2) 1, Real.exp (-(5 / 4)) * u⁻¹ ≤ F u := by
+    intro u hu
+    have hu0 : 0 < u := hsub hu
+    simp only [hF, Real.rpow_neg_one]
+    have h1 : Real.exp (-1) ≤ Real.exp (-u) := Real.exp_le_exp.2 (by linarith [hu.2])
+    have h2 : Real.exp (-(1 / 4)) ≤ Real.exp (-r ^ 2 / (4 * u)) := by
+      apply Real.exp_le_exp.2
+      rw [neg_div, neg_le_neg_iff, div_le_iff₀ (by positivity)]
+      linarith [hu.1]
+    have h3 : Real.exp (-(5 / 4)) = Real.exp (-1) * Real.exp (-(1 / 4)) := by
+      rw [← Real.exp_add]; norm_num
+    rw [h3]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul h1 h2 (Real.exp_pos _).le (Real.exp_pos _).le)
+      (inv_nonneg.2 hu0.le)
+  have hcont : ContinuousOn (fun u : ℝ => Real.exp (-(5 / 4)) * u⁻¹) (Icc (r ^ 2) 1) :=
+    continuousOn_const.mul (continuousOn_inv₀.mono fun u hu => (hsub hu).ne')
+  have hstep2 : ∫ u in Icc (r ^ 2) 1, Real.exp (-(5 / 4)) * u⁻¹ ≤ ∫ u in Icc (r ^ 2) 1, F u :=
+    setIntegral_mono_on (hcont.integrableOn_compact isCompact_Icc) (hInt.mono_set hsub)
+      measurableSet_Icc hlow
+  have hval : ∫ u in Icc (r ^ 2) 1, Real.exp (-(5 / 4)) * u⁻¹ =
+      2 * Real.exp (-(5 / 4)) * Real.log (1 / r) := by
+    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hr21,
+      intervalIntegral.integral_const_mul, integral_inv_of_pos hr2 one_pos,
+      show (1 : ℝ) / r ^ 2 = (1 / r) ^ 2 by ring, Real.log_pow]
+    push_cast; ring
+  have htot : 2 * Real.exp (-(5 / 4)) * Real.log (1 / r) ≤ ∫ u in Ioi 0, F u := by
+    rw [← hval]; exact hstep2.trans hstep1
+  rw [show besselKernel 2 2 x = (4 * Real.pi)⁻¹ * ∫ u in Ioi 0, F u from hmeq]
+  calc Real.exp (-(5 / 4)) / (2 * Real.pi) * Real.log (1 / r)
+      = (4 * Real.pi)⁻¹ * (2 * Real.exp (-(5 / 4)) * Real.log (1 / r)) := by
+        field_simp; ring
+    _ ≤ (4 * Real.pi)⁻¹ * ∫ u in Ioi 0, F u :=
+        mul_le_mul_of_nonneg_left htot (by positivity)
 
 /-- **Subgoal** (Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1`). -/
 theorem potentialProfile_le_of_le {ε : ℝ} (hd : 1 ≤ d) (hε : 0 < ε) :

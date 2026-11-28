@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T17:40:49Z",
+ "updated": "2026-11-28T17:41:28Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 5,
+   "T1": 4,
    "T2": 55,
    "T3": 33,
    "T4": 20,
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
-  },
-  {
-   "id": "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
-   "score": 19.0,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "36 tokens; 2 binders; cites 0",
-   "features": {
-    "tokens": 36,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
@@ -2239,6 +2221,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \\ {0}`"
   },
   {
+   "id": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
+   "score": 21.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "82 tokens; 5 binders; cites 1; 1 more unfinished underneath; looks like bookkeeping",
+   "features": {
+    "tokens": 82,
+    "binders": 5,
+    "uses": 1,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1, the integral bound"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "score": 22.7,
    "tier": "T2",
@@ -2255,24 +2255,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1`"
-  },
-  {
-   "id": "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
-   "score": 23.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "82 tokens; 5 binders; cites 1; 2 more unfinished underneath; looks like bookkeeping",
-   "features": {
-    "tokens": 82,
-    "binders": 5,
-    "uses": 1,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Lemma B.1, the integral bound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
@@ -4785,12 +4767,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 9 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 8 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 9,
+    "deep": 8,
     "heavy": [
      "AM71"
     ],
@@ -4805,12 +4787,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 17 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 16 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 17,
+    "deep": 16,
     "heavy": [],
     "cite": false,
     "assembly": true,
