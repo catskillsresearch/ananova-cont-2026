@@ -233,7 +233,12 @@ theorem memLp_two_Icc_of_continuous {G : ℝ → ℝ} (hG : Continuous G) (a b :
 /-- **Subgoal** (Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable). -/
 theorem locallyIntegrable_of_memLp_two_Icc {h : ℝ → ℝ}
     (h2 : ∀ a b, MemLp h 2 (volume.restrict (Icc a b))) : LocallyIntegrable h := by
-  sorry
+  rw [locallyIntegrable_iff]
+  intro K hK
+  obtain ⟨a, ha⟩ := hK.bddBelow
+  obtain ⟨b, hb⟩ := hK.bddAbove
+  exact IntegrableOn.mono_set (t := Icc a b) ((h2 a b).integrable (by norm_num))
+    fun x hx => ⟨ha hx, hb hx⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a
 bounded interval). -/

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:16:37Z",
+ "updated": "2026-11-28T17:16:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 273,
+ "sorryCount": 272,
  "counts": {
-  "open": 132,
+  "open": 131,
   "blocked": 165,
-  "done": 536
+  "done": 537
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 132,
+  "open": 131,
   "blocked": 144,
-  "done": 460
+  "done": 461
  },
  "untagged": [],
  "legend": {
@@ -18023,7 +18023,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 28,
+   "sorryCount": 27,
    "holes": [
     "memLp_restrict_compact_of_Icc",
     "memLp_Icc_of_restrict_compact",
@@ -18032,7 +18032,6 @@
     "multiIndex_cases",
     "isWeakDerivative_zero_self",
     "isWeakDerivative_single_iff",
-    "locallyIntegrable_of_memLp_two_Icc",
     "exists_vanish_off_Ioo",
     "ac_of_test",
     "integral_eq_intervalIntegral",
@@ -18129,7 +18128,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
@@ -18140,7 +18138,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "28 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
+   "detail": "27 sorry: memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -19243,8 +19241,7 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc"
+    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
    ],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -19420,10 +19417,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -19432,33 +19427,16 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc — subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 16.5,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "30 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 30,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc — subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
@@ -19896,15 +19874,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 59.0,
+    "score": 57.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 7; 8 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 7; 7 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 7,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -73597,7 +73575,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 24,
+   "T1": 23,
    "T2": 54,
    "T3": 32,
    "T4": 20,
