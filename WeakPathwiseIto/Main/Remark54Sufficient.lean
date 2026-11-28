@@ -331,7 +331,19 @@ theorem exponents_case_b_sp {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo
 theorem exponents_case_b_r {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
     (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) :
     1 ≤ d * p / (d - s * p) ∧ d * p / (d - s * p) < d := by
-  sorry
+  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hd0 : (0 : ℝ) < d := by linarith
+  have hp0 : 0 < p := by linarith
+  have ha : 1 / p * p = 1 := by field_simp
+  have hb : 1 / (d : ℝ) * d = 1 := by field_simp
+  -- `p (d + 2) < 2 d`
+  have key : p * (d + 2) < 2 * d := by
+    nlinarith [mul_lt_mul_of_pos_left hcase (by positivity : (0 : ℝ) < 2 * d * p)]
+  have hsp : s * p < p := by nlinarith [hs.2]
+  have hpos : 0 < (d : ℝ) - s * p := by nlinarith [hs.1, hs.2]
+  constructor
+  · rw [le_div_iff₀ hpos]; nlinarith [hs.1]
+  · rw [div_lt_iff₀ hpos]; nlinarith [hs.1, hs.2]
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.4: case (b): the condition `d(1/p - 1/2) < 1 + s`
 gives `dr/(d - r) ≥ 2` for `r = dp/(d - sp)`). -/
