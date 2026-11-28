@@ -108,9 +108,8 @@ def dyadicHit (n : ℕ) (S : Set (Rd d)) (ω : CanonicalWienerSpace d T) : ℝ :
 /-- **Subgoal** (Thm 4.2.1 route, C1): superlevel sets of the potential `g_1 ⋆ h`, `h ≥ 0`,
 are open (lower semicontinuity). -/
 theorem isOpen_superlevel_nonnegPotential {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
-    (c : ℝ≥0∞) : IsOpen {x | c < BesselSpace.nonnegPotential d 1 h x} := by
-  have := @besselCapacity.lowerSemicontinuous_nonnegPotential
-  sorry
+    (c : ℝ≥0∞) : IsOpen {x | c < BesselSpace.nonnegPotential d 1 h x} :=
+  (besselCapacity.lowerSemicontinuous_nonnegPotential one_pos hm h0).isOpen_preimage c
 
 /-- **Subgoal** (Thm 4.2.1 route, C2.1): for `0 ≤ h ∈ L²` the potential `g_1 ⋆ h` is finite
 a.e. (Young: `g_1 ∈ L¹`). -/
