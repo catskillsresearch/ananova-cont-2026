@@ -29,7 +29,10 @@ variable {d : ℕ} {T : ℝ}
 /-- **Subgoal** (Definition 2.8, monotonicity): subsets of polar sets are polar. -/
 theorem mono {S S' : Set (Rd d)} (h : S ⊆ S') (hS' : IsBrownianPolar d T S') :
     IsBrownianPolar d T S := by
-  sorry
+  intro x
+  refine measure_mono_null (fun ω hω => ?_) (hS' x)
+  obtain ⟨t, ht, hS⟩ := hω
+  exact ⟨t, ht, h hS⟩
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel
 `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability

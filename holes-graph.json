@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:21:55Z",
+ "updated": "2026-11-28T16:22:13Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 298,
+ "sorryCount": 297,
  "counts": {
-  "open": 161,
+  "open": 160,
   "blocked": 161,
-  "done": 492
+  "done": 493
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 161,
+  "open": 160,
   "blocked": 140,
-  "done": 418
+  "done": 419
  },
  "untagged": [],
  "legend": {
@@ -4391,9 +4391,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
-    "mono",
     "ae_hitting_eq_zero_of_isNull",
     "of_ae_hitting_eq_zero",
     "isNull_of_isBrownianPolar",
@@ -4422,10 +4421,9 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
-   "detail": "5 sorry: mono, ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, isNull_of_isBrownianPolar, iff_isNull"
+   "detail": "4 sorry: ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, isNull_of_isBrownianPolar, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -4549,7 +4547,6 @@
     "Bessel.BesselCapacity",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -4633,10 +4630,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.mono"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4645,34 +4640,16 @@
    "doc": "**Subgoal** (Definition 2.8, monotonicity): subsets of polar sets are polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
-   "detail": "sorry: IsBrownianPolar.mono — subgoal of Definition 2.8, monotonicity (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 0.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "32 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 32,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.mono — subgoal of Definition 2.8, monotonicity (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
@@ -71147,7 +71124,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 58,
+   "T1": 57,
    "T2": 53,
    "T3": 34,
    "T4": 15,
