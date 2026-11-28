@@ -853,6 +853,26 @@ theorem tendsto_eLpNorm_mul_sub_self {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {f : Rd 
   have := ((ENNReal.continuous_rpow_const (y := 1 / p)).tendsto 0).comp hlim
   rwa [ENNReal.zero_rpow_of_pos hp1] at this
 
+/-- **Subgoal** (Theorem 2.6, T5.1d.5: `‖k_n f‖_p → 0` when `sup |k_n| → 0` (gradient-of-cutoff
+term)). -/
+theorem tendsto_eLpNorm_mul_of_le {d : ℕ} {p : ℝ} {f : Rd d → ℝ}
+    (hf : MemLp f (ENNReal.ofReal p)) {k : ℕ → Rd d → ℝ} (hk : ∀ n, Continuous (k n))
+    {c : ℕ → ℝ} (hkc : ∀ n x, |k n x| ≤ c n) (hc : Tendsto c atTop (𝓝 0)) :
+    Tendsto (fun n => eLpNorm (fun x => k n x * f x) (ENNReal.ofReal p) volume) atTop (𝓝 0) := by
+  have hb : ∀ n, eLpNorm (fun x => k n x * f x) (ENNReal.ofReal p) volume ≤
+      ENNReal.ofReal (c n) * eLpNorm f (ENNReal.ofReal p) volume := fun n =>
+    eLpNorm_le_mul_eLpNorm_of_ae_le_mul
+      ((hk n).aestronglyMeasurable.mul hf.aestronglyMeasurable)
+      (Eventually.of_forall fun x => by
+        show ‖k n x * f x‖ ≤ _
+        rw [norm_mul, Real.norm_eq_abs]
+        exact mul_le_mul_of_nonneg_right (hkc n x) (norm_nonneg _)) _
+  have hlim : Tendsto (fun n => ENNReal.ofReal (c n) * eLpNorm f (ENNReal.ofReal p) volume)
+      atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal hc) (Or.inr hf.eLpNorm_lt_top.ne)
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun n => zero_le) hb
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
