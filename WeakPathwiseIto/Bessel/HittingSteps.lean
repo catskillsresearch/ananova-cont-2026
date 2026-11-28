@@ -482,10 +482,104 @@ theorem lowerSemicontinuous_heatSemigroup {t : ℝ} (ht : 0 < t) {f : Rd d → �
     Filter.liminf_le_of_frequently_le' (Frequently.of_forall hle)
   exact absurd (h1.trans h2) (not_le.2 hc)
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.2a): `∫ e^{-c|a-m|²} da = (π/c)^{d/2}`. -/
+theorem lintegral_gaussian_sub {c : ℝ} (hc : 0 < c) (m : Rd d) :
+    ∫⁻ a : Rd d, ENNReal.ofReal (Real.exp (-c * ‖a - m‖ ^ 2)) =
+      ENNReal.ofReal ((Real.pi / c) ^ ((d : ℝ) / 2)) := by
+  rw [lintegral_sub_right_eq_self (fun a : Rd d => ENNReal.ofReal (Real.exp (-c * ‖a‖ ^ 2))) m]
+  have h := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := Rd d) hc
+  rw [finrank_euclideanSpace, Fintype.card_fin] at h
+  have hint : Integrable (fun a : Rd d => Real.exp (-c * ‖a‖ ^ 2)) :=
+    Integrable.of_integral_ne_zero (by rw [h]; positivity)
+  rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun _ => (Real.exp_pos _).le), h]
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.2b; completing the square):
+`p_s(a) p_t(b-a) = K(b) e^{-((s+t)/(2st))|a - (s/(s+t)) b|²}`. -/
+theorem heatKernel_mul_eq {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (a b : Rd d) :
+    heatKernel d s a * heatKernel d t (b - a) =
+      ((2 * Real.pi * s) ^ (-(d : ℝ) / 2) * (2 * Real.pi * t) ^ (-(d : ℝ) / 2) *
+        Real.exp (-‖b‖ ^ 2 / (2 * (s + t)))) *
+        Real.exp (-((s + t) / (2 * s * t)) * ‖a - (s / (s + t)) • b‖ ^ 2) := by
+  unfold heatKernel
+  have hexp : -‖a‖ ^ 2 / (2 * s) + -‖b - a‖ ^ 2 / (2 * t) =
+      -‖b‖ ^ 2 / (2 * (s + t)) + -((s + t) / (2 * s * t)) * ‖a - (s / (s + t)) • b‖ ^ 2 := by
+    rw [norm_sub_sq_real, norm_sub_sq_real, norm_smul, inner_smul_right, Real.norm_eq_abs,
+      abs_of_pos (div_pos hs (add_pos hs ht)), real_inner_comm b a]
+    field_simp
+    ring
+  calc (2 * Real.pi * s) ^ (-(d : ℝ) / 2) * Real.exp (-‖a‖ ^ 2 / (2 * s)) *
+        ((2 * Real.pi * t) ^ (-(d : ℝ) / 2) * Real.exp (-‖b - a‖ ^ 2 / (2 * t)))
+      = (2 * Real.pi * s) ^ (-(d : ℝ) / 2) * (2 * Real.pi * t) ^ (-(d : ℝ) / 2) *
+          Real.exp (-‖a‖ ^ 2 / (2 * s) + -‖b - a‖ ^ 2 / (2 * t)) := by
+        rw [Real.exp_add]; ring
+    _ = _ := by rw [hexp, Real.exp_add]; ring
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.2c; Chapman–Kolmogorov):
+`∫ p_s(z-y) p_t(w-z) dz = p_{s+t}(w-y)`. -/
+theorem lintegral_heatKernel_mul_heatKernel {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (y w : Rd d) :
+    ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) * ENNReal.ofReal (heatKernel d t (w - z)) =
+      ENNReal.ofReal (heatKernel d (s + t) (w - y)) := by
+  set b := w - y
+  have htr : ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) * ENNReal.ofReal (heatKernel d t (w - z)) =
+      ∫⁻ a, ENNReal.ofReal (heatKernel d s a) * ENNReal.ofReal (heatKernel d t (b - a)) := by
+    rw [← lintegral_add_left_eq_self _ y]
+    congr 1; funext a
+    simp only [b, add_sub_cancel_left]
+    congr 3; abel
+  have hst : 0 < s + t := add_pos hs ht
+  have hc : 0 < (s + t) / (2 * s * t) := by positivity
+  set K := (2 * Real.pi * s) ^ (-(d : ℝ) / 2) * (2 * Real.pi * t) ^ (-(d : ℝ) / 2) *
+        Real.exp (-‖b‖ ^ 2 / (2 * (s + t))) with hK
+  have hK0 : 0 ≤ K := by positivity
+  have hpt : ∀ a : Rd d, ENNReal.ofReal (heatKernel d s a) * ENNReal.ofReal (heatKernel d t (b - a)) =
+      ENNReal.ofReal K * ENNReal.ofReal (Real.exp (-((s + t) / (2 * s * t)) * ‖a - (s / (s + t)) • b‖ ^ 2)) := by
+    intro a
+    rw [← ENNReal.ofReal_mul (by unfold heatKernel; positivity), heatKernel_mul_eq hs ht, ENNReal.ofReal_mul hK0]
+  rw [htr, lintegral_congr hpt, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_gaussian_sub hc,
+    ← ENNReal.ofReal_mul hK0]
+  congr 1
+  unfold heatKernel
+  rw [hK, mul_comm _ (Real.exp _), mul_assoc, mul_comm (Real.exp _)]
+  congr 1
+  have hpc : Real.pi / ((s + t) / (2 * s * t)) = ((2 * Real.pi * (s + t)) / ((2 * Real.pi * s) * (2 * Real.pi * t)))⁻¹ := by
+    field_simp
+  rw [hpc, Real.inv_rpow (by positivity), ← Real.rpow_neg (by positivity), neg_div,
+    ← Real.mul_rpow (by positivity) (by positivity), ← Real.mul_rpow (by positivity) (by positivity)]
+  congr 1
+  field_simp
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.2): semigroup property `P_s P_t = P_{s+t}`. -/
 theorem heatSemigroup_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {f : Rd d → ℝ≥0∞}
     (hf : Measurable f) : heatSemigroup d s (heatSemigroup d t f) = heatSemigroup d (s + t) f := by
-  sorry
+  have hk : ∀ r : ℝ, Measurable fun x : Rd d => ENNReal.ofReal (heatKernel d r x) := fun r => by
+    unfold heatKernel
+    exact (ENNReal.continuous_ofReal.comp
+      (continuous_const.mul ((continuous_norm.pow 2).neg.div_const _).rexp)).measurable
+  funext y
+  unfold heatSemigroup
+  have hprod : AEMeasurable (Function.uncurry fun (z w : Rd d) =>
+      ENNReal.ofReal (heatKernel d s (z - y)) * (ENNReal.ofReal (heatKernel d t (w - z)) * f w))
+      (volume.prod volume) :=
+    (((hk s).comp (measurable_fst.sub_const y)).mul
+      (((hk t).comp (measurable_snd.sub measurable_fst)).mul (hf.comp measurable_snd))).aemeasurable
+  calc ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) *
+        ∫⁻ w, ENNReal.ofReal (heatKernel d t (w - z)) * f w
+      = ∫⁻ z, ∫⁻ w, ENNReal.ofReal (heatKernel d s (z - y)) *
+          (ENNReal.ofReal (heatKernel d t (w - z)) * f w) :=
+        lintegral_congr fun z => (lintegral_const_mul _
+          (((hk t).comp (measurable_id.sub_const z)).mul hf)).symm
+    _ = ∫⁻ w, ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) *
+          (ENNReal.ofReal (heatKernel d t (w - z)) * f w) := lintegral_lintegral_swap hprod
+    _ = ∫⁻ w, (∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) *
+          ENNReal.ofReal (heatKernel d t (w - z))) * f w := by
+        refine lintegral_congr fun w => ?_
+        have hm : Measurable fun z : Rd d => ENNReal.ofReal (heatKernel d s (z - y)) *
+            ENNReal.ofReal (heatKernel d t (w - z)) :=
+          ((hk s).comp (measurable_id.sub_const y)).mul ((hk t).comp (measurable_const.sub measurable_id))
+        rw [← lintegral_mul_const _ hm]
+        exact lintegral_congr fun z => by ring
+    _ = ∫⁻ w, ENNReal.ofReal (heatKernel d (s + t) (w - y)) * f w := by
+        simp_rw [lintegral_heatKernel_mul_heatKernel hs ht]
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.3a): the Gaussian `p_1` has total mass `1`. -/
 theorem lintegral_heatKernel_one : ∫⁻ v : Rd d, ENNReal.ofReal (heatKernel d 1 v) = 1 := by
