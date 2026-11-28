@@ -1977,6 +1977,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bess
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_elementaryIntegral
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.memLp_two_of_bounded
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
@@ -2659,7 +2660,6 @@ Main.ItoL2Theory::itoL2.measurable_sample -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.measurable_sample -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
-Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
@@ -2678,6 +2678,7 @@ Main.ItoL2Theory::itoL2.naturalSigma_le -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive
 Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
 Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
+Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.naturalSigma_le -uses-> Main.ItoL2Theory::itoL2.exists_martingale_sample
 Main.ItoL2Theory::itoL2.naturalSigma_mono -hard-> Main.ItoL2Theory

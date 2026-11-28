@@ -644,9 +644,23 @@ theorem condExp_self_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpac
     (hI : IsL2ItoIntegral x H t I) :
     (CanonicalWienerSpace.P (T := T) x)[I | IsItoIntegral.naturalSigma d T t] =ᵐ[
       CanonicalWienerSpace.P (T := T) x] I := by
-  have := @measurable_elementaryIntegral_naturalSigma
-  have := @memLp_elementaryIntegral
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  obtain ⟨-, hI2, -, k, s, ξ, hs, hξ, -, -, hconv⟩ := hI
+  set E := fun n => IsItoIntegral.elementaryIntegral (s n) (ξ n)
+  have hEm : ∀ n, Measurable[IsItoIntegral.naturalSigma d T t] (E n) := fun n =>
+    measurable_elementaryIntegral_naturalSigma (hs n).1 (hs n).2.1 (hs n).2.2.le ht.2 (hξ n)
+  obtain ⟨φ, -, hφ⟩ := (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num) hconv).exists_seq_tendsto_ae
+  set g := fun ω => liminf (fun i => E (φ i) ω) atTop
+  have hgm : Measurable[IsItoIntegral.naturalSigma d T t] g :=
+    Measurable.liminf (mδ := IsItoIntegral.naturalSigma d T t) fun i => hEm (φ i)
+  have hae : I =ᵐ[P] g := by
+    filter_upwards [hφ] with ω hω
+    exact hω.liminf_eq.symm
+  have hm := naturalSigma_le (d := d) (T := T) t
+  have hIm : AEStronglyMeasurable[IsItoIntegral.naturalSigma d T t] I P :=
+    ⟨g, hgm.stronglyMeasurable, hae⟩
+  exact condExp_of_aestronglyMeasurable' hm hIm (hI2.integrable (by norm_num))
 
 /-- **Subgoal** (L2.M, uniqueness): the `L²` stochastic integral at a time `t ∈ [0, T]` is unique
 up to `ℙ_x`-null sets. -/
