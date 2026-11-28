@@ -1158,6 +1158,20 @@ theorem analyticSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) :
   rw [hE]
   exact MeasurableSet.analyticSet_image (hc.measurable hS) measurable_snd
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2a; Lusin via inner compact approximation): for any
+`f : ℕ^ℕ → X`, `μ(f(S)) = sup_k μ(f(S ∩ {x_m ≤ k}))` (continuity of the outer measure from below). -/
+theorem measure_image_eq_iSup_bounded {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : (ℕ → ℕ) → X)
+    (S : Set (ℕ → ℕ)) (m : ℕ) :
+    μ (f '' S) = ⨆ k : ℕ, μ (f '' (S ∩ {x | x m ≤ k})) := by
+  have hU : f '' S = ⋃ k : ℕ, f '' (S ∩ {x | x m ≤ k}) := by
+    rw [← image_iUnion, ← inter_iUnion]
+    congr 1
+    ext x; simp only [mem_inter_iff, mem_iUnion, mem_ofPred_eq]
+    exact ⟨fun h => ⟨h, x m, le_rfl⟩, fun h => h.1⟩
+  rw [hU]
+  refine Monotone.measure_iUnion fun a b hab => image_mono (inter_subset_inter_right _ ?_)
+  intro x (hx : x m ≤ a); exact (show x m ≤ b from hx.trans hab)
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has

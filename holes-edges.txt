@@ -74,6 +74,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measurable_eqPo
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -842,6 +843,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measurable_eq
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -1134,6 +1136,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measura
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -1301,6 +1304,7 @@ Bessel.HittingSteps::brownianHitting.measurable_of_eval -hard-> Bessel.HittingSt
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
+Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top -hard-> Bessel.HittingSteps
@@ -1547,6 +1551,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measurable_eq
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -1856,6 +1861,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measurable_e
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -2322,6 +2328,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measurable_eqPot
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
@@ -5372,6 +5379,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measurable_e
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measurable_firstHit
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measurable_of_eval
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
