@@ -1029,6 +1029,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -1620,6 +1621,7 @@ Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
+Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
@@ -1734,6 +1736,7 @@ Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -hard-> Bessel.Theorem26Steps
@@ -5877,6 +5880,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -6484,6 +6488,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -6801,6 +6806,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm

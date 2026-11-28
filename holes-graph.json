@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:36:41Z",
+ "updated": "2026-11-28T21:37:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 696
+  "done": 697
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 620
+  "done": 621
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 59
+    "theorem": 60
    },
    "paperGoal": false,
    "verified": false,
@@ -8018,6 +8018,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
@@ -8295,6 +8296,40 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "label": "contDiff_mollify",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.contDiff_mollify — subgoal of Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
@@ -43831,6 +43866,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -46785,6 +46825,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47353,6 +47398,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
@@ -68071,6 +68121,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -71106,6 +71161,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -72687,6 +72747,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "kind": "hard"
   },
   {
@@ -75778,6 +75843,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
   },
@@ -75999,7 +76068,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
