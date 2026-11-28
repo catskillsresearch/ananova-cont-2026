@@ -553,7 +553,7 @@ theorem itoRiemannSum_eq_elementaryIntegral (π : Partition T) (g : Rd d → Rd 
     (ω : CanonicalWienerSpace d T) :
     itoRiemannSum π g t ω = IsItoIntegral.elementaryIntegral (fun j => min (π.t j) t)
       (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) ω := by
-  sorry
+  rfl
 
 /-- **Subgoal** (P53.D, the `L²` integral only sees the integrand a.e. in time): if `H = H'` for
 a.e. `u ∈ (0, t]` on every path and `H'` is progressive, an integral of `H` is one of `H'`. -/
