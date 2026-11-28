@@ -357,8 +357,48 @@ theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g :
     (hg : Measurable g) (y : Rd d) :
     ∫⁻ ω, g (CanonicalWienerSpace.B s ω) ∂CanonicalWienerSpace.P (T := T) y =
       heatSemigroup d s g y := by
-  have := @CanonicalWienerSpace.isLaw_P
-  sorry
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
+  have hsI : s ∈ Icc 0 T := ⟨hs.le, hsT⟩
+  have hBm : Measurable (CanonicalWienerSpace.B (d := d) (T := T) s) := by
+    unfold CanonicalWienerSpace.B
+    simp only [hsI, dite_true]
+    exact ContinuousMap.measurable_eval _
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) y
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  set φ : (Fin d → ℝ) → Rd d := fun v => y + WithLp.toLp 2 v with hφ
+  have hφm : Measurable φ := measurable_const.add (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurable
+  have hV : AEMeasurable (fun ω' i => W i s.toNNReal ω') Q :=
+    AEMeasurable.of_eval fun i => (hB i).toIsPreBrownianReal.aemeasurable _
+  have hcomp : ∀ ω', CanonicalWienerSpace.B s (CanonicalWienerSpace.ofCoords (T := T) y
+      (fun i t => W i t ω') fun i => hW i ω') = φ (fun i => W i s.toNNReal ω') := by
+    intro ω'
+    simp only [CanonicalWienerSpace.B, hsI, dite_true, CanonicalWienerSpace.ofCoords,
+      ContinuousMap.coe_mk, hφ]
+    congr 1
+    ext j
+    simp [Rd.basisVec, Pi.single_apply]
+  have hs0 : s.toNNReal ≠ 0 := by simpa using hs
+  have hsr : ((s.toNNReal : ℝ)) = s := Real.coe_toNNReal _ hs.le
+  rw [hP, lintegral_map' (f := fun ω => g (CanonicalWienerSpace.B s ω)) (hg.comp hBm).aemeasurable hG]
+  simp_rw [hcomp]
+  rw [← lintegral_map' (f := fun v => g (φ v)) (hg.comp hφm).aemeasurable hV, map_W_eval_eq_pi hB hind,
+    pi_gaussianReal_eq_withDensity hs0,
+    lintegral_withDensity_eq_lintegral_mul _ (f := fun x : Fin d → ℝ => ∏ i, ProbabilityTheory.gaussianPDF 0 s.toNNReal (x i))
+      (Finset.measurable_prod _ fun i _ => (ProbabilityTheory.measurable_gaussianPDF _ _).comp (measurable_pi_apply i))
+      (show Measurable fun a => g (φ a) from hg.comp hφm)]
+  simp only [Pi.mul_apply, prod_gaussianPDF_eq_heatKernel (pos_iff_ne_zero.2 hs0), hsr, hφ]
+  have hmp := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin d)).symm
+  rw [show (∫⁻ a : Fin d → ℝ, ENNReal.ofReal (heatKernel d s (WithLp.toLp 2 a)) * g (y + WithLp.toLp 2 a))
+      = ∫⁻ z : Rd d, ENNReal.ofReal (heatKernel d s z) * g (y + z) from
+    hmp.lintegral_comp_emb (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurableEmbedding
+      (fun z : Rd d => ENNReal.ofReal (heatKernel d s z) * g (y + z))]
+  unfold heatSemigroup
+  rw [← lintegral_add_right_eq_self (fun z : Rd d => ENNReal.ofReal (heatKernel d s (z - y)) * g z) y]
+  simp only [add_sub_cancel_right, add_comm y]
 
 /-- **Subgoal** (Thm 4.2.1 route, M0): a map into `C([0,T'], ℝ^d)` is measurable once every
 evaluation is (Borel = cylinder σ-algebra). -/
