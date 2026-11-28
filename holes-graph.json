@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:29:04Z",
+ "updated": "2026-11-28T16:29:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 288,
+ "sorryCount": 287,
  "counts": {
-  "open": 151,
+  "open": 150,
   "blocked": 161,
-  "done": 502
+  "done": 503
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 151,
+  "open": 150,
   "blocked": 140,
-  "done": 428
+  "done": 429
  },
  "untagged": [],
  "legend": {
@@ -1137,13 +1137,12 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "besselKernel_two_ge_log",
     "potentialProfile_le_of_le",
     "potentialProfile_le_besselKernel",
     "lintegral_le_norm_add_potential",
-    "nonnegPotential_const_mul",
     "besselCapacity_le_of_feasible",
     "isNull_potential_eq_top",
     "proof"
@@ -1176,13 +1175,12 @@
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
-    "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "8 sorry: besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, nonnegPotential_const_mul, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
+   "detail": "7 sorry: besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1357,7 +1355,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
-    "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_1.isNull_potential_eq_top — subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -1505,10 +1502,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.nonnegPotential_const_mul"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1517,35 +1512,17 @@
    "doc": "**Subgoal** (Lemma B.1, homogeneity of the potential): `g_α ⋆ (c h) = c (g_α ⋆ h)` for `c ≥ 0`, `α ≠ 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_1.nonnegPotential_const_mul — subgoal of Lemma B.1, homogeneity of the potential (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 8.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "60 tokens; 2 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 60,
-     "binders": 2,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_1.nonnegPotential_const_mul — subgoal of Lemma B.1, homogeneity of the potential (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
@@ -70891,7 +70868,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 48,
+   "T1": 47,
    "T2": 53,
    "T3": 34,
    "T4": 15,

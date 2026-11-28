@@ -93,7 +93,12 @@ theorem nonnegPotential_congr_ae {α : ℝ} (hα : α ≠ 0) {h h' : Rd d → �
 theorem nonnegPotential_const_mul {α : ℝ} (hα : α ≠ 0) {c : ℝ} (hc : 0 ≤ c) (h : Rd d → ℝ) :
     BesselSpace.nonnegPotential d α (fun x => c * h x) =
       fun x => ENNReal.ofReal c * BesselSpace.nonnegPotential d α h x := by
-  sorry
+  funext x
+  simp only [BesselSpace.nonnegPotential, hα, ite_false, ENNReal.ofReal_mul hc]
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  congr 1
+  funext y
+  ring
 
 /-- **Subgoal** (Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7). -/
 theorem besselCapacity_le_of_feasible {α : ℝ} {p : ℝ≥0∞} {S : Set (Rd d)} {h : Rd d → ℝ}
