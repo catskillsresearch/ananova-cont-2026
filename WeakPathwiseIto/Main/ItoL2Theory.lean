@@ -8,6 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Main.Proposition53Steps
 public import WeakPathwiseIto.Main.IsL2ItoIntegral
 public import WeakPathwiseIto.Main.DoobL2
+public import WeakPathwiseIto.Main.Theorem52PathSteps
 
 /-! # The standard `L²` Itô integral used in the proof of Proposition 5.3
 
@@ -922,7 +923,17 @@ theorem continuousOn_elementaryIntegral_min {k : ℕ} {s : Fin (k + 1) → ℝ}
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω)
       (Icc 0 T) := by
-  sorry
+  have hp := theorem_5_2.continuousOn_path ω
+  have hmin : ∀ c : ℝ, ContinuousOn (fun t => CanonicalWienerSpace.path ω (min c t)) (Icc 0 T) := by
+    intro c
+    by_cases hc : c < 0
+    · exact (continuousOn_const (c := CanonicalWienerSpace.path ω c)).congr fun t ht => by
+        simp only [min_eq_left (hc.le.trans ht.1)]
+    · replace hc := not_lt.1 hc
+      exact hp.comp (continuous_const.min continuous_id).continuousOn fun t ht =>
+        ⟨le_min hc ht.1, (min_le_right _ _).trans ht.2⟩
+  unfold IsItoIntegral.elementaryIntegral
+  exact continuousOn_finsetSum _ fun j _ => continuousOn_const.inner ((hmin _).sub (hmin _))
 
 /-- **Subgoal** (L2.E, an adapted elementary integrand is `L²`-integrable at every time, with
 integral `∫_0^{s ∧ t} H dB`). -/
