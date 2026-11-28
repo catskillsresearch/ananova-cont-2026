@@ -48,7 +48,7 @@ namespace sufficient
 /-- **Subgoal** (Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set). -/
 theorem memLp_restrict_of_memLp {d : ℕ} {q : ℝ≥0∞} {f : Rd d → ℝ} (hf : MemLp f q)
     (K : Set (Rd d)) : MemLp f q (volume.restrict K) := by
-  sorry
+  exact hf.restrict K
 
 /-- **Subgoal** (Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K) ⊂ L^q(K)` for
 `q ≤ r`). -/
