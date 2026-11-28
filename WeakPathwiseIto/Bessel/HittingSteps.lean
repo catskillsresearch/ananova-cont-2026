@@ -436,10 +436,21 @@ theorem firstHit_mem_Icc {S : Set (Rd d)} {ω : CanonicalWienerSpace d T}
 theorem hitProb_le_eqPotT {U : Set (Rd d)} (hU : IsOpen U) (y : Rd d) :
     CanonicalWienerSpace.P (T := T) y (hitEvent d T U) ≤
       ENNReal.ofReal (Real.exp T) * eqPotT T U y := by
-  have := @measurableSet_hitEvent
-  have := @measurable_firstHit
-  have := @firstHit_mem_Icc
-  sorry
+  have hm : Measurable fun ω : CanonicalWienerSpace d T =>
+      ENNReal.ofReal (Real.exp (-firstHit U ω)) :=
+    ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp (measurable_firstHit hU).neg)
+  have hle : ENNReal.ofReal (Real.exp (-T)) * CanonicalWienerSpace.P (T := T) y (hitEvent d T U) ≤
+      eqPotT T U y := by
+    unfold eqPotT
+    rw [← setLIntegral_const]
+    refine setLIntegral_mono hm fun ω hω => ENNReal.ofReal_le_ofReal ?_
+    exact Real.exp_le_exp.2 (neg_le_neg (firstHit_mem_Icc hω).2)
+  calc CanonicalWienerSpace.P (T := T) y (hitEvent d T U)
+      = ENNReal.ofReal (Real.exp T) * (ENNReal.ofReal (Real.exp (-T)) *
+          CanonicalWienerSpace.P (T := T) y (hitEvent d T U)) := by
+        rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add, add_neg_cancel,
+          Real.exp_zero, ENNReal.ofReal_one, one_mul]
+    _ ≤ _ := by gcongr
 
 /-- **Subgoal** (Thm 4.2.1 route, E5): the equilibrium potential of an open set is
 measurable in the starting point. -/
