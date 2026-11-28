@@ -945,7 +945,11 @@ theorem ae_eq_of_tendsto_ae_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : M
     (hI : AEStronglyMeasurable I μ)
     (hae : ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 (Y ω)))
     (hL2 : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0)) : Y =ᵐ[μ] I := by
-  sorry
+  have hm : TendstoInMeasure μ X atTop I :=
+    tendstoInMeasure_of_tendsto_eLpNorm two_ne_zero hL2
+  obtain ⟨ns, hns, hns'⟩ := hm.exists_seq_tendsto_ae
+  filter_upwards [hae, hns'] with ω h1 h2
+  exact tendsto_nhds_unique (h1.comp hns.tendsto_atTop) h2
 
 /-- **Subgoal** (L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral). -/
 theorem isL2ItoIntegral_congr_ae (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
