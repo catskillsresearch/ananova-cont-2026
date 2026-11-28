@@ -289,7 +289,12 @@ theorem elementary_sub_same_grid (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
         IsItoIntegral.elementaryIntegral s ξ ω - IsItoIntegral.elementaryIntegral s ξ' ω) ∧
       ∀ u ω, IsItoIntegral.elementaryValue s (ξ - ξ') u ω =
         IsItoIntegral.elementaryValue s ξ u ω - IsItoIntegral.elementaryValue s ξ' u ω := by
-  sorry
+  refine ⟨fun j => (hξ j).sub (hξ' j), fun j => (hξ2 j).sub (hξ2' j), fun ω => ?_, fun u ω => ?_⟩
+  · simp only [IsItoIntegral.elementaryIntegral, Pi.sub_apply, inner_sub_left,
+      Finset.sum_sub_distrib]
+  · simp only [IsItoIntegral.elementaryValue, Pi.sub_apply, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases h : u ∈ Ioc (s j.castSucc) (s j.succ) <;> simp [h]
 
 /-- **Subgoal** (L2.M, common refinement): the difference of two elementary integrands on grids
 of `[0, t]` is an elementary integrand on the merged grid, and the elementary integrals
