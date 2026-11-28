@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:12:52Z",
+ "updated": "2026-11-28T21:13:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 208,
+ "sorryCount": 207,
  "counts": {
-  "open": 73,
+  "open": 72,
   "blocked": 162,
-  "done": 687
+  "done": 688
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 73,
+  "open": 72,
   "blocked": 140,
-  "done": 611
+  "done": 612
  },
  "untagged": [],
  "legend": {
@@ -16267,12 +16267,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 47 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 46 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 47,
+     "deep": 46,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -16512,12 +16512,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 118 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 117 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 118,
+     "deep": 117,
      "heavy": [
       "Itô integral"
      ],
@@ -16894,7 +16894,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 32,
+   "sorryCount": 31,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -16924,7 +16924,6 @@
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_lipschitz_comp_sub_le",
     "lintegral_sup_itoRiemannSum_sub_le",
-    "aemeasurable_iSup_Icc",
     "ae_tendsto_sup_itoRiemannSum_sub",
     "ae_tendsto_sup_stopped",
     "ae_stopped_eq_sub"
@@ -17019,7 +17018,6 @@
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-    "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
@@ -17047,7 +17045,7 @@
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "32 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "31 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -17473,7 +17471,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
@@ -17547,7 +17544,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
     "Main.Theorem52PathSteps"
    ],
@@ -17623,10 +17619,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.aemeasurable_iSup_Icc"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17635,11 +17629,10 @@
    "doc": "**Subgoal** (P53.D, measurability of the running supremum): for a.s. continuous processes with measurable time slices, `sup_{t ∈ [0, T]} |X(t)|²` is a.e.-measurable (a countable supremum over rational times a.s.).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -17655,28 +17648,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.aemeasurable_iSup_Icc — subgoal of P53.D, measurability of the running supremum (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 31.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "86 tokens; 5 binders; cites 0",
-    "features": {
-     "tokens": 86,
-     "binders": 5,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.aemeasurable_iSup_Icc — subgoal of P53.D, measurability of the running supremum (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
@@ -82330,7 +82303,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 7,
+   "T2": 6,
    "T3": 39,
    "T4": 25,
    "T5": 2

@@ -914,7 +914,23 @@ over rational times a.s.). -/
 theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℝ → Ω → ℝ}
     (hX : ∀ t, AEMeasurable (X t) μ) (hc : ∀ᵐ ω ∂μ, ContinuousOn (fun t => X t ω) (Icc 0 T)) :
     AEMeasurable (fun ω => ⨆ t ∈ Icc 0 T, ‖X t ω‖ₑ ^ 2) μ := by
-  sorry
+  obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (Icc (0 : ℝ) T)
+  have hm : AEMeasurable (fun ω => ⨆ t ∈ D, ‖X t ω‖ₑ ^ 2) μ :=
+    AEMeasurable.biSup D hDc fun t _ => ((hX t).enorm).pow_const 2
+  refine hm.congr ?_
+  filter_upwards [hc] with ω hω
+  have hcont : Continuous fun t : Icc (0 : ℝ) T => ‖X t ω‖ₑ ^ 2 :=
+    (ENNReal.continuous_pow 2).comp (continuousOn_iff_continuous_domRestrict.1 hω).enorm
+  apply le_antisymm
+  · exact iSup₂_le fun t _ => le_iSup₂ (f := fun t (_ : t ∈ Icc (0:ℝ) T) => ‖X t ω‖ₑ ^ 2) t t.2
+  · refine iSup₂_le fun t ht => ?_
+    set c := ⨆ t ∈ D, ‖X t ω‖ₑ ^ 2
+    have hclosed : IsClosed {s : Icc (0 : ℝ) T | ‖X s ω‖ₑ ^ 2 ≤ c} :=
+      isClosed_le hcont continuous_const
+    have hsub : D ⊆ {s : Icc (0 : ℝ) T | ‖X s ω‖ₑ ^ 2 ≤ c} := fun s hs =>
+      le_iSup₂ (f := fun s (_ : s ∈ D) => ‖X s ω‖ₑ ^ 2) s hs
+    have := hclosed.closure_subset_iff.2 hsub (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
+    exact this
 
 /-- **Subgoal** (P53.D, Tonelli for `S_n^m`): by the BDG bound and `∑_n |π_n| < ∞`,
 `∑_n E sup_{t ≤ T} |S_n^m(t) - J_m(t)|² < ∞`, so by Tonelli
