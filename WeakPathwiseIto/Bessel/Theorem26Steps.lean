@@ -426,6 +426,12 @@ theorem hasCompactSupport_mollify {d : ℕ} {f : Rd d → ℝ} (hfc : HasCompact
   rw [mollify_eq_convolution]
   exact hfc.convolution _ hψc
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f`). -/
+theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
+    IsWeakDerivative 0 f f := by
+  refine ⟨hf, hf, fun φ _ _ => ?_⟩
+  simp [IsWeakDerivative.testDeriv_zero, IsWeakDerivative.order]
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:38:26Z",
+ "updated": "2026-11-28T21:39:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 698
+  "done": 699
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 622
+  "done": 623
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 61
+    "theorem": 62
    },
    "paperGoal": false,
    "verified": false,
@@ -8050,6 +8050,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr",
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap",
@@ -9812,6 +9813,40 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "label": "isWeakDerivative_zero_self",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_zero_self — subgoal of Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
@@ -44061,6 +44096,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
    "kind": "hard"
   },
@@ -47263,6 +47303,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
@@ -68331,6 +68376,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
    "kind": "hard"
   },
@@ -71376,6 +71426,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
    "kind": "hard"
   },
@@ -72971,6 +73026,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
    "kind": "hard"
   },
@@ -73633,6 +73693,11 @@
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
    "to": "Sobolev.WeakDerivativeBasic",
    "kind": "subgoal"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "kind": "uses"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
@@ -75137,6 +75202,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast"
   },
   {
@@ -76078,6 +76147,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast",
@@ -82817,6 +82890,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cast"
   },
   {
@@ -83290,6 +83367,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
