@@ -778,6 +778,40 @@ theorem isWeakDerivative_smooth_mul_single {d : ℕ} {i : Fin d} {f g : Rd d →
   rw [e1, e2]
   linarith
 
+/-- **Subgoal** (Theorem 2.6, T5.1d.3: smooth cutoffs `η_n = χ(·/(n+1))`, `0 ≤ η_n ≤ 1`, `η_n = 1`
+on `B(0, n+1)`, `|∇η_n| ≤ C/(n+1)`). -/
+theorem exists_cutoff_seq {d : ℕ} : ∃ η : ℕ → Rd d → ℝ,
+    (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (η n)) ∧ (∀ n, HasCompactSupport (η n)) ∧
+      (∀ n x, 0 ≤ η n x ∧ η n x ≤ 1) ∧ (∀ x, ∀ᶠ n in atTop, η n x = 1) ∧
+        ∃ C : ℝ, ∀ n x (v : Rd d), ‖v‖ ≤ 1 → |fderiv ℝ (η n) x v| ≤ C / ((n : ℝ) + 1) := by
+  let χ : ContDiffBump (0 : Rd d) := ⟨1, 2, one_pos, one_lt_two⟩
+  have hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ := χ.contDiff
+  have hχ1 : ContDiff ℝ 1 χ := χ.contDiff
+  obtain ⟨C, hC⟩ := (hχ1.continuous_fderiv one_ne_zero).bounded_above_of_compact_support
+    (χ.hasCompactSupport.fderiv (𝕜 := ℝ))
+  refine ⟨fun n x => χ (((n : ℝ) + 1)⁻¹ • x), fun n => hχ.comp (contDiff_const_smul _),
+    fun n => ?_, fun n x => ⟨χ.nonneg, χ.le_one⟩, fun x => ?_, C, fun n x v hv => ?_⟩
+  · have hpos : ((n : ℝ) + 1)⁻¹ ≠ 0 := by positivity
+    exact χ.hasCompactSupport.comp_homeomorph (Homeomorph.smulOfNeZero _ hpos)
+  · obtain ⟨N, hN⟩ := exists_nat_ge ‖x‖
+    filter_upwards [eventually_ge_atTop N] with n hn
+    apply χ.one_of_mem_closedBall
+    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by positivity), inv_mul_le_iff₀ (by positivity)]
+    show ‖x‖ ≤ ((n : ℝ) + 1) * 1
+    have : (N : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  · have hpos : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := by positivity
+    show |fderiv ℝ (fun x => χ (((n : ℝ) + 1)⁻¹ • x)) x v| ≤ _
+    rw [fderiv_comp_smul]
+    rw [ContinuousLinearMap.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hpos, div_eq_inv_mul]
+    refine mul_le_mul_of_nonneg_left ?_ hpos.le
+    calc |fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) v| = ‖fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) v‖ :=
+          (Real.norm_eq_abs _).symm
+      _ ≤ ‖fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x)‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ C * 1 := mul_le_mul (hC _) hv (norm_nonneg _) ((norm_nonneg _).trans (hC 0))
+      _ = C := mul_one C
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
