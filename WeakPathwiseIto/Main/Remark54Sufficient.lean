@@ -99,7 +99,12 @@ theorem memWLoc_of_two_le {d : ℕ} {p : ℝ} (hp : 2 ≤ p) {F : Rd d → ℝ}
   have := @memLp_restrict_of_memLp
   have := @memLp_restrict_mono_exponent
   have := @multiIndex_cases
-  sorry
+  have h2 : (2 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp]; exact ENNReal.ofReal_le_ofReal hp
+  refine ⟨fun K hK => memLp_restrict_mono_exponent h2 hK (memLp_restrict_of_memLp hF.1 K),
+    fun α hα => ?_⟩
+  obtain ⟨g, hg, hgp⟩ := hF.2 α hα
+  exact ⟨g, hg, fun K hK => memLp_restrict_mono_exponent h2 hK (memLp_restrict_of_memLp hgp K)⟩
 
 /-! ### S2. Assembly of `W^{1,2}_loc` from `F, ∇F ∈ L²_loc` -/
 
