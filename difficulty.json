@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T21:17:47Z",
+ "updated": "2026-11-28T21:18:57Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 5,
+   "T2": 6,
    "T3": 39,
    "T4": 25,
    "T5": 2
@@ -12,20 +12,20 @@
   "blocked": {
    "T1": 1,
    "T2": 18,
-   "T3": 39,
+   "T3": 40,
    "T4": 46,
    "T5": 36
   }
  },
  "open": [
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
-   "score": 31.0,
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
+   "score": 29.5,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "99 tokens; 3 binders; cites 0",
+   "reason": "90 tokens; 3 binders; cites 0",
    "features": {
-    "tokens": 99,
+    "tokens": 90,
     "binders": 3,
     "uses": 0,
     "deep": 0,
@@ -34,7 +34,25 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification"
+   "paper": "subgoal of Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+   "score": 32.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "105 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 105,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T5.1e: mollification step: a compactly supported `W^{1,p}` function is a `W^{1,p}`-limit of smooth compactly supported functions `ρ_ε ⋆ F`, `1 ≤ p < ∞`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
@@ -1925,12 +1943,12 @@
    "score": 42.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "69 tokens; 1 binders; cites 1; 30 more unfinished underneath",
+   "reason": "69 tokens; 1 binders; cites 1; 32 more unfinished underneath",
    "features": {
     "tokens": 69,
     "binders": 1,
     "uses": 1,
-    "deep": 30,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1991,6 +2009,24 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the isometry for the `L²` integral"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
+   "score": 43.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "99 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 99,
+    "binders": 3,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
@@ -2267,12 +2303,12 @@
    "score": 51.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "55 tokens; 1 binders; cites 4; 26 more unfinished underneath",
+   "reason": "55 tokens; 1 binders; cites 4; 28 more unfinished underneath",
    "features": {
     "tokens": 55,
     "binders": 1,
     "uses": 4,
-    "deep": 26,
+    "deep": 28,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2653,12 +2689,12 @@
    "score": 58.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "64 tokens; 2 binders; cites 6; 14 more unfinished underneath",
+   "reason": "64 tokens; 2 binders; cites 6; 16 more unfinished underneath",
    "features": {
     "tokens": 64,
     "binders": 2,
     "uses": 6,
-    "deep": 14,
+    "deep": 16,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2845,12 +2881,12 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "108 tokens; 2 binders; cites 4; 28 more unfinished underneath",
+   "reason": "108 tokens; 2 binders; cites 4; 30 more unfinished underneath",
    "features": {
     "tokens": 108,
     "binders": 2,
     "uses": 4,
-    "deep": 28,
+    "deep": 30,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2883,12 +2919,12 @@
    "score": 63.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "92 tokens; 2 binders; cites 6; 24 more unfinished underneath",
+   "reason": "92 tokens; 2 binders; cites 6; 26 more unfinished underneath",
    "features": {
     "tokens": 92,
     "binders": 2,
     "uses": 6,
-    "deep": 24,
+    "deep": 26,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2921,12 +2957,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 31 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 33 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 31,
+    "deep": 33,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -3576,12 +3612,12 @@
    "score": 81.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "209 tokens; 4 binders; cites 6; 24 more unfinished underneath",
+   "reason": "209 tokens; 4 binders; cites 6; 26 more unfinished underneath",
    "features": {
     "tokens": 209,
     "binders": 4,
     "uses": 6,
-    "deep": 24,
+    "deep": 26,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3655,12 +3691,12 @@
    "score": 84.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "46 tokens; 0 binders; cites 3; 61 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "reason": "46 tokens; 0 binders; cites 3; 63 more unfinished underneath; heavy: AM71; cites literature/standard",
    "features": {
     "tokens": 46,
     "binders": 0,
     "uses": 3,
-    "deep": 61,
+    "deep": 63,
     "heavy": [
      "AM71"
     ],

@@ -397,6 +397,23 @@ theorem memW_norm_sub_le {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (f 
         exact eLpNorm_add_le hp
 
 
+/-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
+dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
+theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
+    (hF : MemW 1 (ENNReal.ofReal p) F) :
+    ∃ G : ℕ → Rd d → ℝ, (∀ n, MemW 1 (ENNReal.ofReal p) (G n) ∧ HasCompactSupport (G n)) ∧
+      Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (G n - F)) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T5.1e: mollification step: a compactly supported `W^{1,p}`
+function is a `W^{1,p}`-limit of smooth compactly supported functions `ρ_ε ⋆ F`, `1 ≤ p < ∞`). -/
+theorem exists_smooth_tendsto_memW_of_hasCompactSupport {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
+    {F : Rd d → ℝ} (hF : MemW 1 (ENNReal.ofReal p) F) (hFc : HasCompactSupport F) :
+    ∃ φ : ℕ → Rd d → ℝ, (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (φ n) ∧
+        HasCompactSupport (φ n)) ∧
+      Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (φ n - F)) atTop (𝓝 0) := by
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in
 `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)). -/
 theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
@@ -404,7 +421,25 @@ theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d 
     ∃ φ : ℕ → Rd d → ℝ, (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (φ n) ∧
         HasCompactSupport (φ n)) ∧
       Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (φ n - F)) atTop (𝓝 0) := by
-  sorry
+  have hp' : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  obtain ⟨G, hG, hGF⟩ := exists_compactSupport_tendsto_memW hp hF
+  have hstep : ∀ n : ℕ, ∃ ψ : Rd d → ℝ, (ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ ∧
+      HasCompactSupport ψ) ∧ MemW.norm 1 (ENNReal.ofReal p) (ψ - G n) ≤ ((n : ℝ≥0∞) + 1)⁻¹ := by
+    intro n
+    obtain ⟨φ, hφ, hφG⟩ := exists_smooth_tendsto_memW_of_hasCompactSupport hp (hG n).1 (hG n).2
+    obtain ⟨N, hN⟩ := (ENNReal.tendsto_atTop_zero.1 hφG) ((n : ℝ≥0∞) + 1)⁻¹ (by simp)
+    exact ⟨φ N, hφ N, hN N le_rfl⟩
+  choose ψ hψ hψG using hstep
+  refine ⟨ψ, hψ, ?_⟩
+  have hlim : Tendsto (fun n : ℕ => ((n : ℝ≥0∞) + 1)⁻¹ + MemW.norm 1 (ENNReal.ofReal p) (G n - F))
+      atTop (𝓝 0) := by
+    simpa using (ENNReal.tendsto_inv_nat_nhds_zero.comp (tendsto_add_atTop_nat 1)).add hGF
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun n => zero_le) ?_
+  intro n
+  calc MemW.norm 1 (ENNReal.ofReal p) (ψ n - F)
+      ≤ MemW.norm 1 (ENNReal.ofReal p) (ψ n - G n) + MemW.norm 1 (ENNReal.ofReal p) (G n - F) :=
+        memW_norm_sub_le 1 hp' _ _ _
+    _ ≤ _ := add_le_add_left (hψG n) _
 
 /-- **Subgoal** (Theorem 2.6, T5.2: for smooth compactly supported `F`,
 `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F))` (Fourier: `(1 + 4π²|ξ|²)^{1/2} = (1 + 4π²|ξ|²)^{-1/2}
