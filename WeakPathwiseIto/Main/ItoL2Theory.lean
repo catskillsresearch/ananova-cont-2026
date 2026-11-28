@@ -452,7 +452,30 @@ theorem isProgressive_elementaryValue {k : ℕ} {s : Fin (k + 1) → ℝ}
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
     (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) :
     IsProgressive (IsItoIntegral.elementaryValue s ξ) := by
-  sorry
+  intro r hr
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  unfold IsItoIntegral.elementaryValue
+  refine Finset.measurable_fun_sum _ fun j _ => ?_
+  by_cases hj : s j.castSucc ≤ r
+  · have hs : MeasurableSet {p : Icc (0 : ℝ) r × CanonicalWienerSpace d T |
+        (p.1 : ℝ) ∈ Ioc (s j.castSucc) (s j.succ)} :=
+      measurableSet_Ioc.preimage (measurable_subtype_coe.comp measurable_fst)
+    have hξr : Measurable fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => ξ j p.2 :=
+      ((hξ j).mono (naturalSigma_mono hj) le_rfl).comp measurable_snd
+    have heq : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+        (Ioc (s j.castSucc) (s j.succ)).indicator (fun _ => ξ j p.2) (p.1 : ℝ)) =
+        fun p => if (p.1 : ℝ) ∈ Ioc (s j.castSucc) (s j.succ) then ξ j p.2 else 0 := by
+      funext p; simp only [indicator]
+    rw [heq]
+    exact Measurable.ite hs hξr measurable_const
+  · have heq : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+        (Ioc (s j.castSucc) (s j.succ)).indicator (fun _ => ξ j p.2) (p.1 : ℝ)) = fun _ => 0 := by
+      funext p
+      refine indicator_of_notMem (fun hp => ?_) _
+      exact hj (le_of_lt (lt_of_lt_of_le hp.1 p.1.2.2))
+    rw [heq]
+    exact measurable_const
 
 /-- **Subgoal** (L2.M, measurability of the integrand errors): for progressive `H`, `H'`,
 `u ↦ |H(u) - H'(u)|²` is measurable on `(0, t]` for each path and `ω ↦ ∫_0^t |H - H'|²` is
