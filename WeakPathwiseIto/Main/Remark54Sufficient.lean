@@ -340,7 +340,71 @@ theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
     (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ) (hχc : HasCompactSupport χ) {f : Rd d → ℝ}
     {G : Rd d → Rd d} (hG : IsWeakGradient f G) :
     IsWeakGradient (fun x => χ x * f x) (fun x => χ x • G x + f x • gradient χ x) := by
-  sorry
+  intro i
+  have hf : LocallyIntegrable f := (hG i).1
+  have hGi : LocallyIntegrable fun x => Rd.coord i (G x) := (hG i).2.1
+  have hint : ∀ {u : Rd d → ℝ}, LocallyIntegrable u → ∀ {w : Rd d → ℝ}, Continuous w →
+      HasCompactSupport w → Integrable (fun x => u x * w x) := fun {u} hu {w} hw hwc => by
+    simpa [mul_comm] using hu.integrable_smul_left_of_hasCompactSupport hw hwc
+  have hχcont : Continuous χ := hχ.continuous
+  have hdχc : Continuous fun x => fderiv ℝ χ x (Rd.basisVec i) := (hχ.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hdχs : HasCompactSupport fun x => fderiv ℝ χ x (Rd.basisVec i) :=
+    (hχc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
+  have hcoord : ∀ x, Rd.coord i (χ x • G x + f x • gradient χ x) =
+      χ x * Rd.coord i (G x) + f x * fderiv ℝ χ x (Rd.basisVec i) := by
+    intro x
+    simp only [Rd.coord, inner_add_left, inner_smul_left, gradient, 
+      InnerProductSpace.toDual_symm_apply]
+    simp
+  have hord : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  refine ⟨?_, ?_, fun φ hφ hφc => ?_⟩
+  · simpa [mul_comm] using (hint hf hχcont hχc).locallyIntegrable
+  · simp_rw [hcoord]
+    exact ((hint hGi hχcont hχc).locallyIntegrable.add (hint hf hdχc hdχs).locallyIntegrable)
+      |>.congr (Eventually.of_forall fun x => by simp only [Pi.add_apply]; ring)
+  simp_rw [theorem_2_1_first.testDeriv_single, hcoord, hord]
+  set ψ : Rd d → ℝ := fun x => χ x * φ x with hψ
+  have hψs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ := hχ.mul hφ
+  have hψc : HasCompactSupport ψ := hφc.mul_left
+  have hw := (hG i).2.2 ψ hψs hψc
+  simp_rw [theorem_2_1_first.testDeriv_single, hord] at hw
+  have hφc' : Continuous φ := hφ.continuous
+  have hdφc : Continuous fun x => fderiv ℝ φ x (Rd.basisVec i) := (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hdφs : HasCompactSupport fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
+  have hDψ : ∀ x, fderiv ℝ ψ x (Rd.basisVec i) = χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i) := by
+    intro x
+    have h1 : DifferentiableAt ℝ χ x := hχ.differentiable (by simp) x
+    have h2 : DifferentiableAt ℝ φ x := hφ.differentiable (by simp) x
+    rw [show ψ = fun y => χ y * φ y from rfl, fderiv_fun_mul h1 h2]
+    simp
+  simp_rw [hDψ] at hw
+  -- integrability
+  have I1 : Integrable fun x => f x * (χ x * fderiv ℝ φ x (Rd.basisVec i)) :=
+    hint hf (hχcont.mul hdφc) (hdφs.mul_left)
+  have I2 : Integrable fun x => f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) :=
+    hint hf (hφc'.mul hdχc) (hdχs.mul_left)
+  have I3 : Integrable fun x => Rd.coord i (G x) * (χ x * φ x) :=
+    hint hGi (hχcont.mul hφc') hψc
+  have I4 : Integrable fun x => f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) :=
+    hint hf (hdχc.mul hφc') (hφc.mul_left)
+  have hL : ∫ x, χ x * f x * fderiv ℝ φ x (Rd.basisVec i) =
+      (∫ x, f x * (χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i))) - ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) := by
+    have I12 : Integrable fun x => f x * (χ x * fderiv ℝ φ x (Rd.basisVec i) +
+        φ x * fderiv ℝ χ x (Rd.basisVec i)) := by
+      refine (I1.add I2).congr (Eventually.of_forall fun x => ?_)
+      simp only [Pi.add_apply]; ring
+    rw [← integral_sub I12 I2]
+    congr 1; funext x; ring
+  have hR : ∫ x, (χ x * Rd.coord i (G x) + f x * fderiv ℝ χ x (Rd.basisVec i)) * φ x =
+      (∫ x, Rd.coord i (G x) * (χ x * φ x)) + ∫ x, f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) := by
+    rw [← integral_add I3 I4]
+    congr 1; funext x; ring
+  rw [hL, hR, hw]
+  have : ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) = ∫ x, f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) := by
+    congr 1; funext x; ring
+  rw [this]; ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives
 `f ∈ L^{dr/(d-r)}_loc`). -/
