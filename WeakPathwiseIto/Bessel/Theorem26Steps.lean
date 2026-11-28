@@ -404,6 +404,13 @@ theorem isWeakDerivative_neg {d : ℕ} {α : Fin d → ℕ} {f g : Rd d → ℝ}
   refine ⟨h.1.neg, h.2.1.neg, fun φ hφ hφc => ?_⟩
   simp only [Pi.neg_apply, neg_mul, integral_neg, h.2.2 φ hφ hφc, mul_neg]
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.1: `x ↦ ∫ f(y) ψ(x - y) dy` is Mathlib's convolution `f ⋆ ψ`).
+-/
+theorem mollify_eq_convolution {d : ℕ} (f ψ : Rd d → ℝ) :
+    (fun x => ∫ y, f y * ψ (x - y)) =
+      convolution f ψ (ContinuousLinearMap.lsmul ℝ ℝ) volume := by
+  funext x; simp [convolution_def, smul_eq_mul]
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
