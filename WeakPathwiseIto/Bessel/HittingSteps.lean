@@ -124,7 +124,21 @@ the real potential `g_1 ⋆ h`. -/
 theorem nonnegPotential_eq_ofReal_of_lt_top {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
     {x : Rd d} (hx : BesselSpace.nonnegPotential d 1 h x < ⊤) :
     BesselSpace.nonnegPotential d 1 h x = ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
-  sorry
+  have hGm : Measurable fun z : Rd d => besselKernel d 1 z := by
+    have := (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable.ennreal_toReal
+    convert this using 1
+    funext z
+    simp [ENNReal.toReal_ofReal (besselKernel.nonneg one_pos z)]
+  simp only [BesselSpace.nonnegPotential, BesselSpace.potential, one_ne_zero, ite_false] at hx ⊢
+  have hnn : 0 ≤ᵐ[volume] fun y => besselKernel d 1 (x - y) * h y :=
+    ae_of_all _ fun y => mul_nonneg (besselKernel.nonneg one_pos _) (h0 y)
+  have hsm : AEStronglyMeasurable (fun y => besselKernel d 1 (x - y) * h y) volume :=
+    ((hGm.comp (measurable_const.sub measurable_id)).mul hm).aestronglyMeasurable
+  rw [integral_eq_lintegral_of_nonneg_ae hnn hsm]
+  have hcongr : ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y) * h y) =
+      ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (h y) :=
+    lintegral_congr fun y => ENNReal.ofReal_mul (besselKernel.nonneg one_pos _)
+  rw [hcongr, ENNReal.ofReal_toReal hx.ne]
 
 /-- **Subgoal** (Thm 4.2.1 route, C2): for `0 ≤ h ∈ L²`, `g_1 ⋆ h` agrees a.e. with its
 `[0,∞]`-valued version. -/
