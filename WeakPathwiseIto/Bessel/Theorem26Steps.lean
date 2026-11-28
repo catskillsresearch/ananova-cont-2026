@@ -682,6 +682,46 @@ theorem eLpNorm_mollify_le {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → ℝ}
         lintegral_lintegral_mul_shift (hh.aestronglyMeasurable.aemeasurable.enorm.pow_const p)
           hψ0 hψc hψi hψ1
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.14: `L^p` convergence of mollifiers: `‖f ⋆ ψ_n - f‖_p → 0`, `1 ≤
+p < ∞` (T5.1e.9, T5.1e.13 and density of `C_c` in `L^p`)). -/
+theorem tendsto_eLpNorm_mollify {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → ℝ}
+    (hh : MemLp h (ENNReal.ofReal p)) {ψ : ℕ → Rd d → ℝ} (hψ0 : ∀ n x, 0 ≤ ψ n x)
+    (hψc : ∀ n, Continuous (ψ n)) (hψcs : ∀ n, HasCompactSupport (ψ n))
+    (hψ1 : ∀ n, ∫ x, ψ n x = 1)
+    (hψs : ∀ n, Function.support (ψ n) ⊆ Metric.ball 0 (1 / ((n : ℝ) + 1))) :
+    Tendsto (fun n => eLpNorm ((fun x => ∫ y, h y * ψ n (x - y)) - h) (ENNReal.ofReal p) volume)
+      atTop (𝓝 0) := by
+  have hp' : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  rw [ENNReal.tendsto_atTop_zero]
+  intro ε hε
+  have hε3 : ε / 3 ≠ 0 := ENNReal.div_ne_zero.2 ⟨hε.ne', by norm_num⟩
+  obtain ⟨c, hcc, hhc, hcont, hcm⟩ :=
+    hh.exists_hasCompactSupport_eLpNorm_sub_le ENNReal.ofReal_ne_top hε3
+  obtain ⟨N, hN⟩ := ENNReal.tendsto_atTop_zero.1
+    (tendsto_eLpNorm_mollify_of_continuous hp hcont hcc hψ0 hψ1 hψs) (ε / 3)
+    (pos_iff_ne_zero.2 hε3)
+  refine ⟨N, fun n hn => ?_⟩
+  have hhl := hh.locallyIntegrable hp'
+  have hcl := hcm.locallyIntegrable hp'
+  have hdec : (fun x => ∫ y, h y * ψ n (x - y)) - h =
+      (fun x => ∫ y, (h - c) y * ψ n (x - y)) +
+        ((fun x => ∫ y, c y * ψ n (x - y)) - c) + (c - h) := by
+    funext x
+    simp only [Pi.add_apply, Pi.sub_apply, sub_mul]
+    rw [integral_sub (integrable_mul_shift hhl (hψc n) (hψcs n) x)
+      (integrable_mul_shift hcl (hψc n) (hψcs n) x)]
+    ring
+  rw [hdec]
+  calc _ ≤ eLpNorm (fun x => ∫ y, (h - c) y * ψ n (x - y)) (ENNReal.ofReal p) volume +
+          eLpNorm ((fun x => ∫ y, c y * ψ n (x - y)) - c) (ENNReal.ofReal p) volume +
+          eLpNorm (c - h) (ENNReal.ofReal p) volume :=
+        (eLpNorm_add_le hp').trans (add_le_add (eLpNorm_add_le hp') le_rfl)
+    _ ≤ ε / 3 + ε / 3 + ε / 3 := by
+        refine add_le_add (add_le_add ?_ (hN n hn)) ?_
+        · exact (eLpNorm_mollify_le hp (hh.sub hcm) (hψ0 n) (hψc n) (hψcs n) (hψ1 n)).trans hhc
+        · rw [eLpNorm_sub_comm]; exact hhc
+    _ = ε := ENNReal.add_thirds ε
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

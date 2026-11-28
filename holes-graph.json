@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:47:21Z",
+ "updated": "2026-11-28T21:48:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 708
+  "done": 709
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 632
+  "done": 633
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 71
+    "theorem": 72
    },
    "paperGoal": false,
    "verified": false,
@@ -8085,6 +8085,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
@@ -11356,6 +11357,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.steinOperator — subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "label": "tendsto_eLpNorm_mollify",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.14: `L^p` convergence of mollifiers: `‖f ⋆ ψ_n - f‖_p → 0`, `1 ≤ p < ∞` (T5.1e.9, T5.1e.13 and density of `C_c` in `L^p`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.14: `L^p` convergence of mollifiers: `‖f ⋆ ψ_n - f‖_p → 0`, `1 ≤ p < ∞` (T5.1e.9, T5.1e.13 and density of `C_c` in `L^p`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.tendsto_eLpNorm_mollify — subgoal of Theorem 2.6, T5.1e.14: `L^p` convergence of mollifiers: `‖f ⋆ ψ_n - f‖_p → 0`, `1 ≤ p < ∞` (T5.1e.9, T5.1e.13 and density of `C_c` in `L^p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
@@ -44591,6 +44628,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
    "kind": "hard"
   },
@@ -47340,6 +47382,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47593,6 +47640,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -48230,9 +48282,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -69011,6 +69073,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
    "kind": "hard"
   },
@@ -72106,6 +72173,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
    "kind": "hard"
   },
@@ -73757,6 +73829,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "hard"
   },
   {
@@ -76645,7 +76722,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -76753,7 +76830,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -76976,8 +77053,12 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",

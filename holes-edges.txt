@@ -1096,6 +1096,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
@@ -1646,6 +1647,7 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
@@ -1697,6 +1699,7 @@ Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add
 Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel -hard-> Bessel.Theorem26Steps
@@ -1824,7 +1827,9 @@ Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
+Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul
@@ -5980,6 +5985,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
@@ -6599,6 +6605,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_e
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
@@ -6930,6 +6937,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
