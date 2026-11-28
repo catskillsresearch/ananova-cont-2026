@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:36:37Z",
+ "updated": "2026-11-28T17:38:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 262,
+ "sorryCount": 261,
  "counts": {
-  "open": 122,
+  "open": 121,
   "blocked": 165,
-  "done": 549
+  "done": 550
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 122,
+  "open": 121,
   "blocked": 144,
-  "done": 473
+  "done": 474
  },
  "untagged": [],
  "legend": {
@@ -13201,12 +13201,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 87,
+     "deep": 86,
      "heavy": [
       "Itô integral"
      ],
@@ -13583,7 +13583,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 40,
+   "sorryCount": 39,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13617,7 +13617,6 @@
     "lintegral_comp_path_sq_lt_top",
     "exists_isL2ItoIntegral_of_lipschitz",
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-    "continuousOn_itoRiemannSum",
     "lintegral_lipschitz_comp_sub_le",
     "lintegral_sup_itoRiemannSum_sub_le",
     "tendsto_iSup_of_tendsto_iSup_sq",
@@ -13701,6 +13700,7 @@
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -13716,7 +13716,6 @@
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
-    "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
     "Main.Proposition53Proof::proposition_5_3.exists_glued",
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
@@ -13747,9 +13746,10 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
     "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+    "Main.Theorem52PathSteps"
    ],
-   "detail": "40 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "39 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -13792,6 +13792,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -13802,7 +13803,8 @@
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime"
+    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime — subgoal of P53.C, local property of the `L²` integral at `τ_R` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -13859,6 +13861,7 @@
     "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -13903,13 +13906,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_forall_of_continuousOn — subgoal of P53.C/D, indistinguishability from fixed times (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -13971,6 +13976,7 @@
     "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -13980,7 +13986,8 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
+    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14040,6 +14047,7 @@
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14049,7 +14057,8 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
+    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14113,6 +14122,7 @@
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14121,10 +14131,10 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
-    "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
-    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub — subgoal of P53.D, Tonelli for `S_n^m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14187,6 +14197,7 @@
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14196,7 +14207,8 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
-    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_stopped — subgoal of P53.D, `D_m^R → 0` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14252,6 +14264,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14296,13 +14309,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.aemeasurable_iSup_Icc — subgoal of P53.D, measurability of the running supremum (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14360,6 +14375,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14367,7 +14383,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
+    "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.bdg_two — subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14400,10 +14417,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.continuousOn_itoRiemannSum"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14412,11 +14427,10 @@
    "doc": "**Subgoal** (P53.D, `S` has continuous paths on `[0, T]`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -14427,31 +14441,14 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
+    "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
-   ],
-   "detail": "sorry: proposition_5_3.continuousOn_itoRiemannSum — subgoal of P53.D, `S` has continuous paths on `[0, T]` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "41 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 41,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.continuousOn_itoRiemannSum — subgoal of P53.D, `S` has continuous paths on `[0, T]` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
@@ -14490,13 +14487,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.elementaryValue_eta_ae_eq — subgoal of P53.D, the integrand `g(B(η(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14550,6 +14549,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14594,13 +14594,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_glued — subgoal of P53.C, gluing (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14660,6 +14662,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14669,7 +14672,8 @@
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top"
+    "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14731,6 +14735,7 @@
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14741,7 +14746,8 @@
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
     "Main.Proposition53Proof::proposition_5_3.exists_glued",
-    "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand"
+    "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14803,6 +14809,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14810,7 +14817,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
+    "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -14864,6 +14872,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14905,6 +14914,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -14949,13 +14959,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.integrable_toReal_of_lintegral_lt_top — subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15009,6 +15021,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15060,6 +15073,7 @@
     "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15071,7 +15085,8 @@
     "Main.ItoL2Theory::itoL2.memLp_two_of_bounded",
     "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
-    "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
+    "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum — subgoal of P53.D, `S_n^m` is an elementary integral (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15134,6 +15149,7 @@
     "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15145,7 +15161,8 @@
     "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
     "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
-    "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
+    "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz — subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15204,13 +15221,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_sub — subgoal of P53.C, linearity of the `L²` Itô integral (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15270,13 +15289,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_eta — subgoal of P53.D, `g(B(η(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15334,6 +15355,7 @@
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15341,7 +15363,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable"
+    "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path — subgoal of P53.D, `g(B(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15399,6 +15422,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15406,7 +15430,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurable_path_prod"
+    "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path_of_measurable — subgoal of P53.C, `G(B (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15468,6 +15493,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15477,7 +15503,8 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime"
+    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand — subgoal of P53.C, the stopped integrand is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15540,6 +15567,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15547,7 +15575,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod"
+    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand_of — subgoal of P53.C, stopping at `τ_R` preserves progressivity (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15604,13 +15633,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.itoRiemannSum_eq_elementaryIntegral — subgoal of P53.D, `S` as an elementary integral (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15667,13 +15698,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.le_exitTime_iff — subgoal of P53.C, `τ_R` is a first exit time (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15734,6 +15767,7 @@
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15741,7 +15775,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
+    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.le_exitTime_iff_rat — subgoal of P53.C, first exit of a continuous path from an open ball, countable form (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15800,6 +15835,7 @@
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15841,6 +15877,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15882,6 +15919,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -15927,13 +15965,15 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_comp_path_sq_lt_top — subgoal of P53.D, finite energy of `g(B (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -15988,6 +16028,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16031,6 +16072,7 @@
     "Main.Proposition53Steps::proposition_5_3.increment_moments",
     "Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16076,13 +16118,15 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_lipschitz_comp_sub_le — subgoal of P53.D, Lipschitz step of the BDG bound (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16138,6 +16182,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16182,13 +16227,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_path_eq_heatKernel — subgoal of P53.C, Tonelli and the Gaussian law of `B(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16248,6 +16295,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16293,6 +16341,7 @@
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16300,7 +16349,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
+    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_le_closedBall — subgoal of P53.C, before `τ_R` the path stays in `B̄_R` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16361,6 +16411,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16369,7 +16420,8 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall"
+    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_le_potential — subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16434,6 +16486,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16442,10 +16495,10 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
-    "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le"
+    "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16506,6 +16559,7 @@
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16513,7 +16567,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat"
+    "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurableSet_le_exitTime — subgoal of P53.C, `τ_R` is a stopping time (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16576,6 +16631,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16584,7 +16640,8 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime"
+    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurableSet_le_exitTime_of_nonneg — subgoal of P53.C, the stopping time past `T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16644,6 +16701,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16651,7 +16709,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime"
+    "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurableSet_le_exitTime_prod — subgoal of P53.C, `1_{u ≤ τ_R}` is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16710,6 +16769,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16717,7 +16777,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg"
+    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurable_min_exitTime — subgoal of P53.C, the stopped clock is adapted (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16776,6 +16837,7 @@
     "Main.Proposition53Proof::proposition_5_3.path_eq_ite",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16783,7 +16845,8 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
+    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurable_path_prod — subgoal of P53.C, joint measurability of `B`, piecewise (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16843,13 +16906,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurable_projIcc_eval_prod — subgoal of P53.C, joint measurability of the clamped path, Carathéodory (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -16906,6 +16971,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -16951,13 +17017,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.memLp_comp_path_of_lipschitz — subgoal of P53.D, the coefficients `g(B(t_j (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -17011,6 +17079,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -17052,6 +17121,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -17094,6 +17164,7 @@
     "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -17136,6 +17207,7 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -17180,13 +17252,15 @@
     "Main.PartitionEta",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
+    "Main.ItoL2Theory",
+    "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq — subgoal of P53.D, `sup |·|² → 0` gives `sup |·| → 0` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -52453,6 +52527,301 @@
   },
   {
    "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
    "to": "Main.Theorem52",
    "kind": "hard"
   },
@@ -52499,6 +52868,11 @@
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
+   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "uses"
   },
   {
@@ -65352,122 +65726,6 @@
   },
   {
    "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
-  },
-  {
-   "from": "Appendix.LemmaB1",
-   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
-  },
-  {
-   "from": "Appendix.LemmaB1",
    "to": "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem"
   },
   {
@@ -70300,122 +70558,6 @@
   },
   {
    "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
-  },
-  {
-   "from": "Main.Theorem51Steps",
-   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
-  },
-  {
-   "from": "Main.Theorem51Steps",
    "to": "Main.Theorem51"
   },
   {
@@ -70721,6 +70863,122 @@
   {
    "from": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub",
    "to": "Main.Theorem52Mollify"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
   },
   {
    "from": "Main.Theorem52PathSteps",
@@ -72372,122 +72630,6 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.exitTime_mono"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
-   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
-  },
-  {
-   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.bump"
   },
   {
@@ -73913,7 +74055,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 13,
+   "T1": 12,
    "T2": 54,
    "T3": 33,
    "T4": 20,

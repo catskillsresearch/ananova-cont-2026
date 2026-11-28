@@ -17,6 +17,7 @@ public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Smooth.FollmerIntegral
+public import WeakPathwiseIto.Main.Theorem52PathSteps
 
 /-! # Proof of Proposition 5.3, following the paper step by step
 
@@ -672,7 +673,14 @@ theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
 theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
     (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => itoRiemannSum π g t ω) (Icc 0 T) := by
-  sorry
+  have hp := theorem_5_2.continuousOn_path ω
+  have hT : 0 ≤ T := π.nonneg
+  have hmin : ∀ r ∈ Icc 0 T, ContinuousOn (fun t => CanonicalWienerSpace.path ω (min r t)) (Icc 0 T) :=
+    fun r hr => hp.comp (continuous_const.min continuous_id).continuousOn fun t ht =>
+      ⟨le_min hr.1 ht.1, (min_le_right _ _).trans ht.2⟩
+  unfold itoRiemannSum
+  refine continuousOn_finsetSum _ fun i _ => continuousOn_const.inner ?_
+  exact (hmin _ (π.t_mem _)).sub (hmin _ (π.t_mem _))
 
 /-- **Subgoal** (P53.D, Lipschitz step of the BDG bound):
 `E ∫_0^T |g(B(η(u))) - g(B(u))|² du ≤ K² d T |π|`. -/
