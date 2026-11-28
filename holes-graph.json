@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:26:38Z",
+ "updated": "2026-11-28T22:27:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 194,
  "counts": {
   "open": 62,
   "blocked": 159,
-  "done": 736
+  "done": 737
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 137,
-  "done": 660
+  "done": 661
  },
  "untagged": [],
  "legend": {
@@ -8056,7 +8056,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 80
+    "theorem": 81
    },
    "paperGoal": false,
    "verified": false,
@@ -8132,6 +8132,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -11108,6 +11109,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.order_add_single — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "label": "potential_eq_convolution",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.4a: for `α ≠ 0` the potential `g_α ⋆ f` is Mathlib's convolution `g_α ⋆[mul] f`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.4a: for `α ≠ 0` the potential `g_α ⋆ f` is Mathlib's convolution `g_α ⋆[mul] f`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.potential_eq_convolution — subgoal of Theorem 2.6, T1.4a: for `α ≠ 0` the potential `g_α ⋆ f` is Mathlib's convolution `g_α ⋆[mul] f` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -44879,6 +44913,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
    "kind": "hard"
   },
@@ -48521,6 +48560,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -69634,6 +69678,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
    "kind": "hard"
   },
@@ -72804,6 +72853,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
    "kind": "hard"
   },
@@ -74520,6 +74574,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
    "kind": "hard"
   },
   {
@@ -76731,6 +76790,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
   },
   {
@@ -77856,6 +77919,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -84623,6 +84690,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
   },
   {
@@ -85148,6 +85219,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

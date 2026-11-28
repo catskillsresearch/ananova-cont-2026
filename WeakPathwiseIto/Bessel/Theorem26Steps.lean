@@ -149,6 +149,15 @@ theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) 
   rw [hF_def, ← ofReal_besselKernel_conv_eq] at h1
   exact Complex.ofReal_injective h1
 
+/-- **Subgoal** (Theorem 2.6, T1.4a: for `α ≠ 0` the potential `g_α ⋆ f` is Mathlib's convolution
+`g_α ⋆[mul] f`). -/
+theorem potential_eq_convolution {d : ℕ} {α : ℝ} (hα : α ≠ 0) (f : Rd d → ℝ) :
+    BesselSpace.potential d α f =
+      convolution (besselKernel d α) f (ContinuousLinearMap.mul ℝ ℝ) volume := by
+  funext x
+  rw [convolution_mul_swap]
+  simp only [BesselSpace.potential, hα, ite_false]
+
 /-- **Subgoal** (Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f) = g_{α+β} ⋆ f` for `f ∈ L^p`, `p ≥ 1`). -/
 theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {p : ℝ≥0∞}
     (hp : 1 ≤ p) {f : Rd d → ℝ} (hf : MemLp f p) :
