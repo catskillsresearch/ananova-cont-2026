@@ -53,7 +53,13 @@ theorem exists_subseq_summable {h : ℕ → Rd d → ℝ}
 path on `[0, T]` stays in some ball `K_R = B(0, R)`, `R ≥ 1` an integer. -/
 theorem exists_ball_path (ω : CanonicalWienerSpace d T) :
     ∃ R : ℕ, 1 ≤ R ∧ ∀ t ∈ Icc 0 T, CanonicalWienerSpace.path ω t ∈ Metric.ball (0 : Rd d) R := by
-  sorry
+  refine ⟨⌈‖ω‖⌉₊ + 1, by omega, fun t ht => ?_⟩
+  have hp : CanonicalWienerSpace.path ω t = ω ⟨t, ht⟩ := by
+    simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, ht]
+  rw [hp, mem_ball_zero_iff]
+  calc ‖ω ⟨t, ht⟩‖ ≤ ‖ω‖ := ω.norm_coe_le_norm _
+    _ ≤ ⌈‖ω‖⌉₊ := Nat.le_ceil _
+    _ < (⌈‖ω‖⌉₊ + 1 : ℕ) := by push_cast; linarith
 
 /-- **Subgoal** (Lemma B.2, estimate (36)): for `d ≥ 1`,
 `E_{x₀} ∫_0^T f(B(t)) 1_{K_R}(B(t)) dt = ∫_{K_R} f(x) ∫_0^T p_t(x - x₀) dt dx

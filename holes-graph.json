@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:38:44Z",
+ "updated": "2026-11-28T17:38:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 260,
+ "sorryCount": 259,
  "counts": {
-  "open": 120,
+  "open": 119,
   "blocked": 165,
-  "done": 551
+  "done": 552
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 120,
+  "open": 119,
   "blocked": 144,
-  "done": 475
+  "done": 476
  },
  "untagged": [],
  "legend": {
@@ -1764,9 +1764,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
-    "exists_ball_path",
     "lintegral_path_indicator_le_potential",
     "exists_polar_lintegral_path_lt_top",
     "lintegral_indicator_increment_le",
@@ -1806,7 +1805,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -1817,7 +1815,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "10 sorry: exists_ball_path, lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_avg_heatKernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, discreteSeminorm_le_riemannSum, proof"
+   "detail": "9 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_avg_heatKernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, discreteSeminorm_le_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1886,10 +1884,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.exists_ball_path"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1898,11 +1894,10 @@
    "doc": "**Subgoal** (Lemma B.2, \"every Brownian path belongs to `Ω_R` for some `R`\"): a continuous path on `[0, T]` stays in some ball `K_R = B(0, R)`, `R ≥ 1` an integer.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -1911,27 +1906,8 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_2.exists_ball_path — subgoal of Lemma B.2, \"every Brownian path belongs to `Ω_R` for some `R`\" (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.8,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "35 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 35,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_2.exists_ball_path — subgoal of Lemma B.2, \"every Brownian path belongs to `Ω_R` for some `R`\" (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
@@ -1973,7 +1949,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Bessel.IsBrownianPolar"
    ],
@@ -2037,7 +2012,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar"
    ],
@@ -2269,12 +2243,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 18 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 17 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -74039,7 +74013,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 11,
+   "T1": 10,
    "T2": 54,
    "T3": 33,
    "T4": 20,
