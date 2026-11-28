@@ -8,11 +8,15 @@ and docstring, and a tier T1 (trivial) … T5 (major theorem):
         + length   min(30, tokens / 6)          statement size
         + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load
         + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles
-        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),
+        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited
+                   subgoals)  how much unfinished theory sits underneath it
+        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,
+                   stopping times / first exit times, joint measurability, …),
                    +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says
                    "standard"; +10 for an assembly step ("assembly", "proof")
         − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.
-                   transfer, linearity, monotonicity, subsequence, trivial cases)
+                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no
+                   heavy theory
   clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.
 
 It is a guess for ordering work, not a measure of proof length.  No `exact?` probe is run
@@ -41,6 +45,8 @@ HEAVY = [
     "Borel–Cantelli", "Borel-Cantelli", "weak (1,1)", "weak type", "duality", "Theorem 5.2's construction",
     "Kolmogorov", "Lévy", "transition density", "Gaussian law", "estimate (3", "estimate (4",
     "joint density", "Tonelli and the Gaussian",
+    "stopping time", "first exit", "exit time", "joint measurab", "jointly measurable",
+    "Carathéodory",
 ]
 CITE_RE = re.compile(r"\[(AM71|Fuk93|BH93|Ste70|Boj06|FPS95|FP00|DNPV|AH)[^\]]*\]|standard", re.I)
 ASSEMBLY_RE = re.compile(r"assembly|same statement as", re.I)
@@ -76,7 +82,7 @@ def tier(score: float) -> str:
 TIER_NAME = {"T1": "trivial", "T2": "easy", "T3": "medium", "T4": "hard", "T5": "major theorem"}
 
 
-def score_node(n, n_uses: int):
+def score_node(n, n_uses: int, n_deep: int = 0):
     name = n["id"].split("::", 1)[1]
     st = statement(ROOT / n["file"], name)
     doc = n.get("doc", "") or ""
@@ -85,6 +91,7 @@ def score_node(n, n_uses: int):
     length = min(30.0, toks / 6)
     bind = min(15.0, 1.5 * binders)
     uses = min(20.0, 4.0 * n_uses)
+    deep = min(15.0, 1.5 * n_deep)
     text = doc + " " + name
     heavy_hits = [k for k in HEAVY if k.lower() in text.lower()]
     heavy = 30.0 if heavy_hits else 0.0
@@ -94,9 +101,12 @@ def score_node(n, n_uses: int):
     assembly = bool(ASSEMBLY_RE.search(doc)) or name.split(".")[-1] in ("proof",) or name.endswith("_proof")
     if assembly:
         heavy += 10
-    light = 15.0 if (LIGHT_NAME_RE.search(name.split(".")[-1]) or LIGHT_DOC_RE.search(doc)) else 0.0
-    sc = max(0.0, min(100.0, 10 + length + bind + uses + heavy - light))
+    light = 15.0 if (not heavy_hits and (LIGHT_NAME_RE.search(name.split(".")[-1])
+                                         or LIGHT_DOC_RE.search(doc))) else 0.0
+    sc = max(0.0, min(100.0, 10 + length + bind + uses + deep + heavy - light))
     why = [f"{toks} tokens", f"{binders} binders", f"cites {n_uses}"]
+    if n_deep:
+        why.append(f"{n_deep} more unfinished underneath")
     if heavy_hits:
         why.append("heavy: " + ", ".join(heavy_hits[:3]))
     if cite:
@@ -107,7 +117,7 @@ def score_node(n, n_uses: int):
         why.append("looks like bookkeeping")
     t = tier(sc)
     return {"score": round(sc, 1), "tier": t, "tierName": TIER_NAME[t], "reason": "; ".join(why),
-            "features": {"tokens": toks, "binders": binders, "uses": n_uses,
+            "features": {"tokens": toks, "binders": binders, "uses": n_uses, "deep": n_deep,
                          "heavy": heavy_hits, "cite": cite, "assembly": assembly, "light": bool(light)}}
 
 
@@ -116,11 +126,22 @@ def annotate(data) -> dict:
     for e in data["edges"]:
         if e.get("kind") == "uses":
             uses_in.setdefault(e["to"], set()).add(e["from"])
+    status = {n["id"]: n["status"] for n in data["nodes"]}
     ranked = {"open": [], "blocked": []}
     for n in data["nodes"]:
         if n["kind"] != "subgoal" or n["status"] == "done":
             continue
-        d = score_node(n, len(uses_in.get(n["id"], ())))
+        direct = uses_in.get(n["id"], set())
+        seen: set = set()
+        stack = list(direct)
+        while stack:
+            a = stack.pop()
+            if a in seen:
+                continue
+            seen.add(a)
+            stack.extend(uses_in.get(a, ()))
+        deep = sum(1 for a in seen - direct if status.get(a) not in (None, "done"))
+        d = score_node(n, len(direct), deep)
         n["difficulty"] = d
         ranked[n["status"]].append({"id": n["id"], **d, "paper": n.get("paper", "")})
     for k in ranked:
@@ -143,8 +164,11 @@ def write_md(out):
          "(20–35), **T3** medium (35–55), **T4** hard (55–75), **T5** major theorem (≥75). "
          "*Open* items can be proved now (everything they cite is done); *blocked* items wait on "
          "subgoals they cite.", "",
-         "**Score** = 10 + size (≤30, tokens/6) + binders (≤15) + cited subgoals (≤20, 4 each) + heavy "
-         "theory (30, +10 literature/standard, +10 assembly) − bookkeeping (15), clamped to 0–100.", ""]
+         "**Score** = 10 + size (≤30, tokens/6) + binders (≤15) + cited subgoals (≤20, 4 each) + depth "
+         "(≤15, 1.5 per unfinished subgoal reachable only through cited ones) + heavy theory (30, "
+         "+10 literature/standard, +10 assembly; includes stopping/first-exit times and joint "
+         "measurability) − bookkeeping (15, only when no heavy theory is named), clamped to 0–100. "
+         "No per-item overrides.", ""]
     for k in ("open", "blocked"):
         c = out["counts"][k]
         L += [f"## {k.capitalize()} subgoals, easiest first ({len(out[k])}; "
