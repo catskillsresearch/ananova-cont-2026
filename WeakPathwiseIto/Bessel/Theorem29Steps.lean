@@ -94,7 +94,33 @@ theorem besselCapacity_superlevel_le {α : ℝ} (hα : α ≠ 0) {p : ℝ} (hp :
     {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h) {c : ℝ} (hc : 0 < c) :
     besselCapacity d α (ENNReal.ofReal p) {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x} ≤
       ENNReal.ofReal (c ^ (-p)) * eLpNorm h (ENNReal.ofReal p) volume ^ p := by
-  sorry
+  have hp0 : 0 < p := zero_lt_one.trans hp
+  have hci : 0 ≤ c⁻¹ := inv_nonneg.2 hc.le
+  have hpot : BesselSpace.nonnegPotential d α (fun x => c⁻¹ * h x) =
+      fun x => ENNReal.ofReal c⁻¹ * BesselSpace.nonnegPotential d α h x := by
+    funext x
+    simp only [BesselSpace.nonnegPotential, hα, ite_false, ENNReal.ofReal_mul hci]
+    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    congr 1
+    funext y
+    ring
+  have hfeas : ∀ x ∈ {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x},
+      1 ≤ BesselSpace.nonnegPotential d α (fun x => c⁻¹ * h x) x := by
+    intro x hx
+    rw [hpot]
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal c⁻¹ * ENNReal.ofReal c := by
+          rw [← ENNReal.ofReal_mul hci, inv_mul_cancel₀ hc.ne', ENNReal.ofReal_one]
+      _ ≤ _ := mul_le_mul_right hx.le _
+  have hcap : besselCapacity d α (ENNReal.ofReal p)
+      {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x} ≤
+      eLpNorm (fun x => c⁻¹ * h x) (ENNReal.ofReal p) volume ^ (ENNReal.ofReal p).toReal :=
+    iInf_le_of_le (fun x => c⁻¹ * h x) (iInf_le_of_le (hm.const_mul _)
+      (iInf_le_of_le (fun x => mul_nonneg hci (h0 x)) (iInf_le _ hfeas)))
+  refine hcap.trans_eq ?_
+  have hsm : (fun x => c⁻¹ * h x) = c⁻¹ • h := rfl
+  rw [hsm, eLpNorm_const_smul, ENNReal.toReal_ofReal hp0.le,
+    ENNReal.mul_rpow_of_nonneg _ _ hp0.le, Real.enorm_eq_ofReal hci,
+    ENNReal.ofReal_rpow_of_nonneg hci hp0.le, Real.inv_rpow hc.le, Real.rpow_neg hc.le]
 
 /-- **Subgoal** (Theorem 2.9, capacitary weak-type estimate): for `k ≥ 1` and `u ∈ L^p`,
 `B_{k,p}({M_1(g_k ⋆ u) > λ}) ≤ C λ^{-p} ‖u‖_p^p` (the two previous steps and Hardy–Littlewood). -/

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:44:22Z",
+ "updated": "2026-11-28T16:44:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 281,
+ "sorryCount": 280,
  "counts": {
-  "open": 150,
+  "open": 149,
   "blocked": 155,
-  "done": 509
+  "done": 510
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 150,
+  "open": 149,
   "blocked": 134,
-  "done": 435
+  "done": 436
  },
  "untagged": [],
  "legend": {
@@ -7105,7 +7105,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "volume_nonLebesgue_eq_zero",
     "isNull_zero_of_volume_eq_zero",
@@ -7113,7 +7113,6 @@
     "exists_continuous_approx",
     "continuous_potential",
     "localMaximal_potential_le",
-    "besselCapacity_superlevel_le",
     "besselCapacity_maximal_superlevel_le",
     "isNull_limsup_of_summable",
     "isLebesguePoint_of_tendsto_maximal",
@@ -7150,7 +7149,6 @@
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
@@ -7161,7 +7159,7 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
-   "detail": "11 sorry: volume_nonLebesgue_eq_zero, isNull_zero_of_volume_eq_zero, exists_potential_rep, exists_continuous_approx, continuous_potential, localMaximal_potential_le, besselCapacity_superlevel_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
+   "detail": "10 sorry: volume_nonLebesgue_eq_zero, isNull_zero_of_volume_eq_zero, exists_potential_rep, exists_continuous_approx, continuous_potential, localMaximal_potential_le, besselCapacity_maximal_superlevel_le, isNull_limsup_of_summable, isLebesguePoint_of_tendsto_maximal, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -7204,7 +7202,6 @@
    "blockers": [
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
-    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
    ],
    "detail": "sorry: theorem_2_9.besselCapacity_maximal_superlevel_le — subgoal of Theorem 2.9, capacitary weak-type estimate (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -7236,10 +7233,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.besselCapacity_superlevel_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7248,11 +7243,10 @@
    "doc": "**Subgoal** (Theorem 2.9, superlevel sets of potentials, Definition 2.7): for measurable `h ≥ 0` and `λ > 0`, `B_{α,p}({g_α ⋆ h > λ}) ≤ λ^{-p} ‖h‖_p^p` (`h/λ` is feasible).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
@@ -7261,26 +7255,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26"
-   ],
-   "detail": "sorry: theorem_2_9.besselCapacity_superlevel_le — subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7 (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 11.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "96 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 96,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: theorem_2_9.besselCapacity_superlevel_le — subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7 (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
@@ -70746,7 +70722,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 45,
+   "T1": 44,
    "T2": 55,
    "T3": 34,
    "T4": 15,
