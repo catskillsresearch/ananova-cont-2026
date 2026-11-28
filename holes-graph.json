@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T13:31:34Z",
+ "updated": "2026-11-28T13:39:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 38,
+ "sorryCount": 37,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 14,
-  "done": 457
+  "done": 458
  },
  "goalCounts": {
   "open": 3,
@@ -13,9 +13,9 @@
   "done": 73
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 29,
   "blocked": 3,
-  "done": 384
+  "done": 385
  },
  "untagged": [],
  "legend": {
@@ -4465,11 +4465,10 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 14,
+   "sorryCount": 13,
    "holes": [
     "exists_subseq_summable_L2_ball",
     "bdg_two",
-    "lintegral_GR_lt_top",
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
     "exists_isLocalItoIntegral",
@@ -4516,6 +4515,7 @@
     "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.summable_mesh",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4532,12 +4532,11 @@
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
    ],
-   "detail": "14 sorry: exists_subseq_summable_L2_ball, bdg_two, lintegral_GR_lt_top, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, lintegral_path_eta_sub_le, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "13 sorry: exists_subseq_summable_L2_ball, bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, lintegral_path_eta_sub_le, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -4574,6 +4573,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4618,6 +4618,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4662,6 +4663,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4706,6 +4708,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4747,6 +4750,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4789,6 +4793,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4830,6 +4835,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4872,6 +4878,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4916,6 +4923,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -4960,6 +4968,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5004,6 +5013,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5048,6 +5058,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5067,10 +5078,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_GR_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5079,11 +5088,10 @@
    "doc": "**Subgoal** (P53.C, `G_R ∈ L¹`): since `∇F ∈ L²_loc` (`F ∈ W^{1,2}_loc`), `G_R := 1_{B_R} |∇F|²` has finite integral.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -5092,14 +5100,13 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_GR_lt_top — subgoal of P53.C, `G_R ∈ L¹` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_GR_lt_top — subgoal of P53.C, `G_R ∈ L¹` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
@@ -5133,6 +5140,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5175,6 +5183,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5219,6 +5228,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5263,6 +5273,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5304,6 +5315,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -5343,6 +5355,7 @@
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
@@ -22790,6 +22803,106 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Theorem51",
    "kind": "hard"
   },
@@ -33638,6 +33751,82 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
+  },
+  {
+   "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Theorem51"
   },
   {
@@ -35427,82 +35616,6 @@
   {
    "from": "Smooth.DiscreteQuadraticVariation",
    "to": "Smooth.HasScalarQuadraticVariation::HasScalarQuadraticVariation.qvExt_monotone"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum"
-  },
-  {
-   "from": "Smooth.FollmerIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.summable_mesh"
   },
   {
    "from": "Smooth.FollmerIntegral",
