@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:07:12Z",
+ "updated": "2026-11-28T21:07:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 211,
+ "sorryCount": 210,
  "counts": {
-  "open": 75,
-  "blocked": 165,
-  "done": 682
+  "open": 74,
+  "blocked": 163,
+  "done": 685
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 75,
-  "blocked": 143,
-  "done": 606
+  "open": 74,
+  "blocked": 141,
+  "done": 609
  },
  "untagged": [],
  "legend": {
@@ -1608,12 +1608,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 52 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 49 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 52,
+     "deep": 49,
      "heavy": [
       "AM71"
      ],
@@ -1950,12 +1950,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 55 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 52 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 55,
+     "deep": 52,
      "heavy": [
       "estimate (3"
      ],
@@ -2015,12 +2015,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 57 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 54 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 57,
+     "deep": 54,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2308,12 +2308,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 59 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 56 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 59,
+     "deep": 56,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -4388,7 +4388,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 21,
+   "sorryCount": 20,
    "holes": [
     "exists_weakGradient_potential_one",
     "plancherel_potential_one",
@@ -4409,7 +4409,6 @@
     "exists_isOneExcessive_majorant",
     "lintegral_eqPotT_sq_le",
     "exists_open_lintegral_eqPotT_lt",
-    "nullMeasurableSet_of_analyticSet",
     "measure_shift_preimage_eq_zero"
    ],
    "declKinds": {
@@ -4498,7 +4497,6 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity",
-    "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
     "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
@@ -4515,15 +4513,13 @@
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
-    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent",
-    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
     "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
     "Bessel.Theorem26Steps"
    ],
-   "detail": "21 sorry: exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, markov_property, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, heatSemigroup_le_maximal, meas_maximal_gt_le, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, nullMeasurableSet_of_analyticSet, measure_shift_preimage_eq_zero"
+   "detail": "20 sorry: exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, markov_property, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, heatSemigroup_le_maximal, meas_maximal_gt_le, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, measure_shift_preimage_eq_zero"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -4658,11 +4654,10 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on `[0,T']`, `0 ≤ T' ≤ T` (M3).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -4675,28 +4670,8 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent",
-    "Bessel.Theorem26Steps"
-   ],
-   "detail": "proved: brownianHitting.ae_hitting_horizon_mono — subgoal of Thm 4.2.1 route, P3 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.5,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "45 tokens; 1 binders; cites 3; 1 more unfinished underneath; looks like bookkeeping",
-    "features": {
-     "tokens": 45,
-     "binders": 1,
-     "uses": 3,
-     "deep": 1,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: brownianHitting.ae_hitting_horizon_mono — subgoal of Thm 4.2.1 route, P3 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
@@ -6965,11 +6940,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the hitting event of a Borel set is `ℙ_y`-null-measurable.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -6982,28 +6956,8 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
-    "Bessel.Theorem26Steps"
-   ],
-   "detail": "proved: brownianHitting.nullMeasurableSet_hitEvent — subgoal of [Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 37.8,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 3; cites literature/standard",
-    "features": {
-     "tokens": 35,
-     "binders": 0,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: brownianHitting.nullMeasurableSet_hitEvent — subgoal of [Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
@@ -7015,10 +6969,8 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.nullMeasurableSet_of_analyticSet"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7027,41 +6979,23 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular null-measurable for every finite Borel measure. Not in Mathlib (which only has `AnalyticSet.measurableSet_of_compl`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge",
+    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26Steps"
-   ],
-   "detail": "sorry: brownianHitting.nullMeasurableSet_of_analyticSet — subgoal of Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set Theory*, Thm 21.10] (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "50 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 50,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: brownianHitting.nullMeasurableSet_of_analyticSet — subgoal of Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set Theory*, Thm 21.10] (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
@@ -7756,12 +7690,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 45 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 42 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 45,
+     "deep": 42,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -7898,21 +7832,19 @@
    "blockers": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
-    "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
-    "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
-    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent"
+    "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero"
    ],
    "detail": "sorry: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 69.0,
+    "score": 67.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "27 tokens; 1 binders; cites 5; 2 more unfinished underneath; heavy: Markov property",
+    "reason": "27 tokens; 1 binders; cites 5; 1 more unfinished underneath; heavy: Markov property",
     "features": {
      "tokens": 27,
      "binders": 1,
      "uses": 5,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "Markov property"
      ],
@@ -16580,12 +16512,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 121 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 118 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 121,
+     "deep": 118,
      "heavy": [
       "Itô integral"
      ],
@@ -18187,12 +18119,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 55 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 52 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 55,
+     "deep": 52,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29090,12 +29022,12 @@
     "score": 53.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 5 binders; cites 2; 55 more unfinished underneath",
+    "reason": "77 tokens; 5 binders; cites 2; 52 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 5,
      "uses": 2,
-     "deep": 55,
+     "deep": 52,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -30458,12 +30390,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 64 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 61 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 64,
+     "deep": 61,
      "heavy": [
       "AM71"
      ],
@@ -44723,6 +44655,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -45236,6 +45173,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
@@ -72984,10 +72926,6 @@
   },
   {
    "from": "Appendix.HeatKernel",
-   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
-  },
-  {
-   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
   },
   {
@@ -73984,10 +73922,6 @@
   },
   {
    "from": "Bessel.BesselCapacity",
-   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
-  },
-  {
-   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
   },
   {
@@ -74428,7 +74362,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
@@ -74640,7 +74574,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
@@ -75025,10 +74959,6 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae"
-  },
-  {
-   "from": "Bessel.Theorem26Steps",
-   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -75656,10 +75586,6 @@
   },
   {
    "from": "Bessel.WienerLawExists",
-   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
-  },
-  {
-   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
   },
   {
@@ -76169,10 +76095,6 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae"
-  },
-  {
-   "from": "Main.IsItoIntegral",
-   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
   },
   {
    "from": "Main.IsItoIntegral",
@@ -82457,16 +82379,16 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 9,
    "T3": 38,
    "T4": 25,
    "T5": 2
   },
   "blocked": {
-   "T1": 2,
+   "T1": 1,
    "T2": 17,
-   "T3": 40,
+   "T3": 39,
    "T4": 48,
    "T5": 36
   }

@@ -1337,7 +1337,7 @@ null-measurable for every finite Borel measure. Not in Mathlib (which only has
 theorem nullMeasurableSet_of_analyticSet {X : Type*} [TopologicalSpace X] [PolishSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
     (hs : MeasureTheory.AnalyticSet s) : NullMeasurableSet s μ := by
-  sorry
+  exact nullMeasurableSet_of_forall_compact μ fun _ hε => exists_compact_subset_measure_ge μ hs hε
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the
 hitting event of a Borel set is `ℙ_y`-null-measurable. -/

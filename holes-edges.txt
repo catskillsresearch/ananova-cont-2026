@@ -1244,6 +1244,7 @@ Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -uses-> Bessel.
 Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge -uses-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
 Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.HittingSteps::brownianHitting.exists_energy_minimizer -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.exists_energy_minimizer -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant -hard-> Bessel.HittingSteps
@@ -1347,6 +1348,7 @@ Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.I
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit -hard-> Bessel.HittingSteps
