@@ -858,7 +858,60 @@ theorem norm_movingAverage_le {H : ℝ → CanonicalWienerSpace d T → Rd d} {C
 theorem continuous_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ)
     (ω : CanonicalWienerSpace d T) : Continuous fun u => movingAverage H n u ω := by
-  sorry
+  rw [continuous_iff_continuousAt]
+  intro u₀
+  set R : ℝ := |u₀| + 2 with hRdef
+  have hR : 0 < R := by positivity
+  set k : ℝ → Rd d := fun v => H (projIcc 0 R hR.le v) ω with hkdef
+  have hk : Measurable k := by
+    have hHR := hH R hR.le
+    let _ : MeasurableSpace (Icc (0:ℝ) R × CanonicalWienerSpace d T) :=
+      MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T R)
+    exact hHR.comp (f := fun v : ℝ => (projIcc 0 R hR.le v, ω))
+      ((continuous_projIcc (h := hR.le)).measurable.prodMk measurable_const)
+  have hkC : ∀ v, ‖k v‖ ≤ C := fun v => hC _ _
+  have hkI : ∀ a b, IntervalIntegrable k volume a b := by
+    intro a b
+    refine (Measure.integrableOn_of_bounded (M := C) ?_ hk.aestronglyMeasurable
+      (Eventually.of_forall hkC)).intervalIntegrable
+    simp
+  set a : ℝ → ℝ := fun u => max (u - 1 / n) 0 with hadef
+  set G : ℝ → Rd d := fun u => (n : ℝ) • ∫ v in a u..max u 0, k v with hGdef
+  have hG : Continuous G := by
+    have hprim := intervalIntegral.continuous_primitive hkI 0
+    have : G = fun u => (n : ℝ) • ((∫ v in (0 : ℝ)..max u 0, k v) - ∫ v in (0 : ℝ)..a u, k v) := by
+      funext u
+      simp only [hGdef]
+      rw [intervalIntegral.integral_interval_sub_left (hkI _ _) (hkI _ _)]
+    rw [this]
+    exact (continuous_const (y := (n : ℝ))).smul ((hprim.comp (continuous_id.max continuous_const)).sub
+      (hprim.comp ((continuous_id.sub continuous_const).max continuous_const)))
+  refine hG.continuousAt.congr ?_
+  have hnb : ∀ᶠ u in 𝓝 u₀, u < |u₀| + 1 := by
+    have : u₀ < |u₀| + 1 := by linarith [le_abs_self u₀]
+    exact eventually_lt_nhds this
+  filter_upwards [hnb] with u hu
+  simp only [hGdef, movingAverage]
+  congr 1
+  have hau : a u ≤ max u 0 := max_le_max (by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · have : (0:ℝ) ≤ 1 / n := by positivity
+      linarith) le_rfl
+  rw [intervalIntegral.integral_of_le hau]
+  rcases le_or_gt u 0 with hu0 | hu0
+  · have h1 : Ioc (max (u - 1 / n) 0) u = ∅ := Ioc_eq_empty (by
+      push Not; exact hu0.trans (le_max_right _ _))
+    have h2 : max u 0 = 0 := max_eq_right hu0
+    have h3 : a u = 0 := max_eq_right (by
+      have : (0:ℝ) ≤ 1 / n := by positivity
+      linarith)
+    rw [h1, h2, h3]; simp
+  · rw [max_eq_left hu0.le]
+    refine (setIntegral_congr_fun measurableSet_Ioc fun v hv => ?_)
+    have hvI : v ∈ Icc 0 R := ⟨(le_max_right _ _).trans hv.1.le, by
+      have := hv.2; linarith⟩
+    simp [hkdef, projIcc_of_mem hR.le hvI]
 
 /-- **Subgoal** (L2.E, Lebesgue differentiation: `H_n(u) → H(u)` for a.e. `u ∈ (0, t]`). -/
 theorem tendsto_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
