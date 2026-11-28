@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T20:07:50Z  
-**`sorry` occurrences:** 212 · 76 open · 165 blocked · 671 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 76, 'blocked': 143, 'done': 595} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:00:06Z  
+**`sorry` occurrences:** 212 · 76 open · 165 blocked · 672 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 76, 'blocked': 143, 'done': 596} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -73,6 +73,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
 | open | `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum` | subgoal of Lemma B.2, Assumption 1 | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path` | subgoal of Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`" | 0 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh` | subgoal of Lemma B.2, B2.5a; Assumption 2 | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top` | subgoal of Lemma B.2, first claim | 1 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum` | subgoal of Lemma B.2, convergence of the Riemann sums | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable` | subgoal of Lemma B.2, the subsequence | 0 |

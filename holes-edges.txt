@@ -17,6 +17,7 @@ Appendix.GaussianMoment -hard-> Appendix.LemmaA1::lemma_A_1.variance_le
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
@@ -202,6 +203,7 @@ Appendix.LemmaA1::lemma_A_1.variance_le -hard-> Appendix.LemmaA1
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
@@ -334,6 +336,7 @@ Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum -uses-> Appendix
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
+Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top -uses-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum -hard-> Appendix.LemmaB2Steps
@@ -1343,6 +1346,7 @@ Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
@@ -2026,6 +2030,7 @@ Main.BalancedPartitions -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
@@ -2150,6 +2155,7 @@ Main.GeometricMeshDecay -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable
@@ -2246,6 +2252,7 @@ Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps::theorem_5_2.tendsto_lin
 Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal
 Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps::theorem_5_2.vanishes_path
 Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top
+Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ -hard-> Main.GeometricMeshDecay
 Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ -uses-> Main.GeometricMeshDecay::GeometricMeshDecay.sum_inv_mesh_le
 Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ -uses-> Main.GeometricMeshDecay::GeometricMeshDecay.summable_mesh
@@ -4335,6 +4342,7 @@ Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path
+Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable

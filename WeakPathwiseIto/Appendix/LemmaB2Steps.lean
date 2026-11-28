@@ -113,6 +113,18 @@ theorem sum_heatKernel_le_potential {π : ℕ → Partition T} (hT : 0 < T)
         C * potentialProfile d ‖x - x₀‖ := by
   sorry
 
+/-- **Subgoal** (Lemma B.2, B2.5a; Assumption 2): the meshes `δ_n = |π_{n+1}|` are positive and
+decay geometrically, `M δ_{n+1} ≤ δ_n` with `M > 1`. -/
+theorem exists_geom_mesh {π : ℕ → Partition T} (h2 : GeometricMeshDecay π) :
+    ∃ M : ℝ, 1 < M ∧ ∀ n, 0 < (π (n + 1)).mesh ∧ M * (π (n + 2)).mesh ≤ (π (n + 1)).mesh := by
+  obtain ⟨M, hM, hM'⟩ := h2
+  refine ⟨M, hM, fun n => ⟨?_, (GeometricMeshDecay.mesh_succ hM hM' (n := n + 1) (by omega)).2⟩⟩
+  rcases n with _ | n
+  · obtain ⟨hp, hle⟩ := GeometricMeshDecay.mesh_succ hM hM' (n := 1) le_rfl
+    have : 0 < M * (π 2).mesh := mul_pos (by linarith) hp
+    simpa using this.trans_le hle
+  · exact (GeometricMeshDecay.mesh_succ hM hM' (n := n + 1) (by omega)).1
+
 /-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
 `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
 theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)

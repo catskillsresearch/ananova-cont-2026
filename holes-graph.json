@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T20:07:50Z",
+ "updated": "2026-11-28T21:00:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 212,
  "counts": {
   "open": 76,
   "blocked": 165,
-  "done": 671
+  "done": 672
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 76,
   "blocked": 143,
-  "done": 595
+  "done": 596
  },
  "untagged": [],
  "legend": {
@@ -1730,7 +1730,7 @@
     "proof"
    ],
    "declKinds": {
-    "theorem": 11
+    "theorem": 12
    },
    "paperGoal": false,
    "verified": false,
@@ -1741,6 +1741,7 @@
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
@@ -1861,6 +1862,42 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.exists_ball_path — subgoal of Lemma B.2, \"every Brownian path belongs to `Ω_R` for some `R`\" (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "label": "exists_geom_mesh",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, B2.5a; Assumption 2",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, B2.5a; Assumption 2): the meshes `δ_n = |π_{n+1}|` are positive and decay geometrically, `M δ_{n+1} ≤ δ_n` with `M > 1`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "proved: lemma_B_2.exists_geom_mesh — subgoal of Lemma B.2, B2.5a; Assumption 2 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
@@ -38241,6 +38278,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "hard"
   },
@@ -39166,6 +39208,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "hard"
   },
@@ -39823,6 +39870,11 @@
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
@@ -44871,6 +44923,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "hard"
   },
@@ -48286,6 +48343,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "hard"
   },
@@ -48906,6 +48968,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "hard"
   },
@@ -49383,6 +49450,11 @@
    "from": "Main.GeometricMeshDecay",
    "to": "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top",
    "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "uses"
   },
   {
    "from": "Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ",
@@ -59827,6 +59899,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
    "kind": "hard"
   },
   {
@@ -72377,6 +72454,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable"
   },
   {
@@ -72530,6 +72611,10 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "to": "Appendix.LemmaB2Steps"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
@@ -78878,6 +78963,10 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh"
   },
   {
    "from": "Occupation.DiscreteSeminorm",
