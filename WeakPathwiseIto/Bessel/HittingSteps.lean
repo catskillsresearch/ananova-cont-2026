@@ -176,7 +176,24 @@ theorem energyOne_potential_le {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemL
 /-- **Subgoal** (Thm 4.2.1 route, C4.1): weak gradients scale: `∇(c u) = c ∇u`. -/
 theorem isWeakGradient_const_smul {u : Rd d → ℝ} {G : Rd d → Rd d} (hG : IsWeakGradient u G)
     (c : ℝ) : IsWeakGradient (fun x => c * u x) (fun x => c • G x) := by
-  sorry
+  intro i
+  obtain ⟨hu, hg, hint⟩ := hG i
+  refine ⟨?_, ?_, fun φ hφ hφc => ?_⟩
+  · have := hu.smul c
+    convert this using 1
+  · have := hg.smul c
+    convert this using 1
+    funext x
+    simp [Rd.coord, inner_smul_left]
+  · have h1 := hint φ hφ hφc
+    have e1 : (fun x => c * u x * IsWeakDerivative.testDeriv (Pi.single i 1) φ x) =
+        fun x => c * (u x * IsWeakDerivative.testDeriv (Pi.single i 1) φ x) := by
+      funext x; ring
+    have e2 : (fun x => Rd.coord i (c • G x) * φ x) = fun x => c * (Rd.coord i (G x) * φ x) := by
+      funext x; simp [Rd.coord, inner_smul_left]; ring
+    simp only at e1 e2 ⊢
+    rw [e1, e2, integral_const_mul, integral_const_mul, h1]
+    ring
 
 /-- **Subgoal** (Thm 4.2.1 route, C4.2): `𝓔_1(c u) = c² 𝓔_1(u)`. -/
 theorem energyOne_const_smul (u : Rd d → ℝ) (G : Rd d → Rd d) (c : ℝ) :
