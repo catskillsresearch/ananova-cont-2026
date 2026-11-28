@@ -210,8 +210,23 @@ theorem exists_open_capOneOpen_lt {S : Set (Rd d)} (h : besselCapacity.IsNull d 
 /-- **Subgoal** (Thm 4.2.1 route, M1): `B(0) = y` `ℙ_y`-a.s. -/
 theorem ae_B_zero (hT : 0 ≤ T) (y : Rd d) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) y, CanonicalWienerSpace.B 0 ω = y := by
-  have := @CanonicalWienerSpace.isLaw_P
-  sorry
+  have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT⟩
+  have hBm : Measurable (CanonicalWienerSpace.B (d := d) (T := T) 0) := by
+    unfold CanonicalWienerSpace.B
+    simp only [h0I, dite_true]
+    exact ContinuousMap.measurable_eval _
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) y
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  rw [hP, ae_map_iff hG (measurableSet_eq_fun hBm measurable_const)]
+  have h0 : ∀ᵐ ω' ∂Q, ∀ i, W i 0 ω' = 0 :=
+    ae_all_iff.2 fun i => (hB i).toIsPreBrownianReal.eval_zero_ae_eq_zero
+  filter_upwards [h0] with ω' hω'
+  simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
 
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
