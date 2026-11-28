@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
 public import WeakPathwiseIto.Bessel.BesselCapacity
+public import WeakPathwiseIto.Bessel.HittingSteps
 
 @[expose] public section
 
@@ -41,6 +42,11 @@ theorem mono {S S' : Set (Rd d)} (h : S ⊆ S') (hS' : IsBrownianPolar d T S') :
 theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : besselCapacity.IsNull d 1 2 S) :
     ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0 := by
+  have := @brownianHitting.exists_open_lintegral_eqPotT_lt
+  have := @brownianHitting.hitProb_le_eqPotT
+  have := @brownianHitting.measurable_eqPotT
+  have := @brownianHitting.ae_eq_zero_of_forall_le
+  have := @brownianHitting.hitEvent_mono
   sorry
 
 /-- **Subgoal** (Markov property at a small time `s` and absolute continuity of the law of
@@ -48,6 +54,11 @@ theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
 theorem of_ae_hitting_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0) :
     IsBrownianPolar d T S := by
+  have := @brownianHitting.hitPos_eq_iUnion
+  have := @brownianHitting.hitAfter_eq_preimage_shift
+  have := @brownianHitting.ae_hitting_horizon_mono
+  have := @brownianHitting.nullMeasurableSet_hitEvent
+  have := @brownianHitting.measure_shift_preimage_eq_zero
   sorry
 
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar

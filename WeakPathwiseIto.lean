@@ -24,6 +24,7 @@ public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
 public import WeakPathwiseIto.Bessel.BesselKernel
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
+public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Bessel.Theorem26
 public import WeakPathwiseIto.Bessel.Theorem26Steps

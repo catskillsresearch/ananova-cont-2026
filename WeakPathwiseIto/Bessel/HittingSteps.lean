@@ -1,0 +1,481 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
+public import WeakPathwiseIto.Bessel.WienerLawExists
+public import WeakPathwiseIto.Bessel.BesselCapacity
+public import WeakPathwiseIto.Bessel.Theorem26Steps
+public import WeakPathwiseIto.Sobolev.IsWeakGradient
+public import WeakPathwiseIto.Appendix.HeatKernel
+public import WeakPathwiseIto.Main.IsItoIntegral
+
+/-!
+# Breakdown of [Fuk93, Thm 4.2.1] for Brownian motion
+
+The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar
+[Fuk93, p. 25]". The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is
+`IsBrownianPolar.ae_hitting_eq_zero_of_isNull`; the passage to every starting point is
+`IsBrownianPolar.of_ae_hitting_eq_zero`. This file follows the Dirichlet-form proof for
+Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = 𝓔 + (·,·)_{L²}`):
+
+* **C** capacity side: `B_{1,2}(S) = 0` gives open `U ⊇ S` of arbitrarily small `1`-capacity
+  `Cap_1(U)` (`‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`, superlevel sets of the
+  lower-semicontinuous potential are open);
+* **M** Markov property of the canonical process and the Gaussian law of `B(s)`;
+* **E** the (finite-horizon) `1`-equilibrium potential `e_U(y) = 𝔼_y[e^{-σ_U}; σ_U ≤ T]` is
+  dominated by every `1`-excessive `v ≥ 1` on `U` (supermartingale `e^{-t} v(B_t)`, optional
+  stopping at dyadic first-entrance times, Fatou);
+* **O** the obstacle problem: every `u ∈ H¹` with `u ≥ 1` a.e. on `U` has a `1`-excessive
+  majorant `v ≥ 1` on `U` with `‖v‖²_{L²} ≤ 𝓔_1(u,u)`;
+* **G** assembly: `∫ e_U² ≤ Cap_1(U)`, so capacity zero makes the equilibrium potentials tend to
+  `0` in `L²`, and `ℙ_y(hit S) ≤ e^T e_U(y)`;
+* **P** passage from Lebesgue-a.e. starting points to every starting point.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace brownianHitting
+
+variable {d : ℕ} {T : ℝ}
+
+/-! ### Auxiliary objects of [Fuk93] (not paper definitions) -/
+
+/-- The event that the canonical path visits `S` during `[0, T]`. -/
+def hitEvent (d : ℕ) (T : ℝ) (S : Set (Rd d)) : Set (CanonicalWienerSpace d T) :=
+  {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S}
+
+/-- The first hitting time `σ_S = inf {t ∈ [0, T] : ω(t) ∈ S}`. -/
+def firstHit (S : Set (Rd d)) (ω : CanonicalWienerSpace d T) : ℝ :=
+  sInf {t : ℝ | ∃ h : t ∈ Icc (0 : ℝ) T, ω ⟨t, h⟩ ∈ S}
+
+/-- The finite-horizon `1`-equilibrium potential `e_S(y) = 𝔼_y[e^{-σ_S}; σ_S ≤ T]`. -/
+def eqPotT (T : ℝ) (S : Set (Rd d)) (y : Rd d) : ℝ≥0∞ :=
+  ∫⁻ ω in hitEvent d T S, ENNReal.ofReal (Real.exp (-firstHit S ω))
+    ∂CanonicalWienerSpace.P (T := T) y
+
+/-- The Brownian (heat) semigroup `P_t v(y) = ∫ p_t(z - y) v(z) dz` on `[0, ∞]`-valued
+functions. -/
+def heatSemigroup (d : ℕ) (t : ℝ) (v : Rd d → ℝ≥0∞) (y : Rd d) : ℝ≥0∞ :=
+  ∫⁻ z, ENNReal.ofReal (heatKernel d t (z - y)) * v z
+
+/-- `v` is `1`-excessive for Brownian motion: lower semicontinuous and `e^{-t} P_t v ≤ v`. -/
+def IsOneExcessive (v : Rd d → ℝ≥0∞) : Prop :=
+  LowerSemicontinuous v ∧ ∀ t : ℝ, 0 < t → ∀ y, ENNReal.ofReal (Real.exp (-t)) * heatSemigroup d t v y ≤ v y
+
+/-- The `1`-order energy `𝓔_1(u,u) = ½ ∫ |∇u|² + ∫ u²` of the Dirichlet form of Brownian
+motion, for `u` with weak gradient `G`. -/
+def energyOne (u : Rd d → ℝ) (G : Rd d → Rd d) : ℝ≥0∞ :=
+  2⁻¹ * ∫⁻ x, ‖G x‖ₑ ^ 2 + ∫⁻ x, ‖u x‖ₑ ^ 2
+
+/-- Fukushima's `1`-capacity of an open set: `Cap_1(U) = inf {𝓔_1(u,u) : u ≥ 1 a.e. on U}`. -/
+def capOneOpen (U : Set (Rd d)) : ℝ≥0∞ :=
+  ⨅ (u : Rd d → ℝ) (G : Rd d → Rd d) (_ : IsWeakGradient u G)
+    (_ : ∀ᵐ x ∂volume.restrict U, 1 ≤ u x), energyOne u G
+
+/-- The shifted path `θ_s ω = ω(s + ·)` on `[0, T - s]`. -/
+def shiftPath (s : ℝ) (hs : 0 ≤ s) (ω : CanonicalWienerSpace d T) :
+    CanonicalWienerSpace d (T - s) :=
+  ⟨fun u => ω ⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩,
+    ω.continuous.comp (by fun_prop)⟩
+
+/-- The restriction of a path on `[0, T]` to `[0, T']`, `T' ≤ T`. -/
+def restrictPath {T' : ℝ} (h : T' ≤ T) (ω : CanonicalWienerSpace d T) :
+    CanonicalWienerSpace d T' :=
+  ⟨fun u => ω ⟨u, u.2.1, u.2.2.trans h⟩, ω.continuous.comp (by fun_prop)⟩
+
+/-- The event that some dyadic time `k T / 2^n`, `k ≤ 2^n`, lies in `S`. -/
+def dyadicHitEvent (d : ℕ) (T : ℝ) (n : ℕ) (S : Set (Rd d)) : Set (CanonicalWienerSpace d T) :=
+  {ω | ∃ k : ℕ, k ≤ 2 ^ n ∧ CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ S}
+
+/-- The dyadic first-entrance time `min {k T / 2^n : k ≤ 2^n, B(k T / 2^n) ∈ S}`. -/
+def dyadicHit (n : ℕ) (S : Set (Rd d)) (ω : CanonicalWienerSpace d T) : ℝ :=
+  sInf ((fun k : ℕ => (k : ℝ) * T / 2 ^ n) ''
+    {k | k ≤ 2 ^ n ∧ CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ S})
+
+/-! ### C: capacity zero gives open sets of small `1`-capacity -/
+
+/-- **Subgoal** (Thm 4.2.1 route, C1): superlevel sets of the potential `g_1 ⋆ h`, `h ≥ 0`,
+are open (lower semicontinuity). -/
+theorem isOpen_superlevel_nonnegPotential {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    (c : ℝ≥0∞) : IsOpen {x | c < BesselSpace.nonnegPotential d 1 h x} := by
+  have := @besselCapacity.lowerSemicontinuous_nonnegPotential
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C2.1): for `0 ≤ h ∈ L²` the potential `g_1 ⋆ h` is finite
+a.e. (Young: `g_1 ∈ L¹`). -/
+theorem nonnegPotential_lt_top_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    (h2 : MemLp h 2 volume) : ∀ᵐ x, BesselSpace.nonnegPotential d 1 h x < ⊤ := by
+  have := @BesselSpace.eLpNorm_potential_le
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C2.2): where it is finite, the `[0,∞]`-valued potential is
+the real potential `g_1 ⋆ h`. -/
+theorem nonnegPotential_eq_ofReal_of_lt_top {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    {x : Rd d} (hx : BesselSpace.nonnegPotential d 1 h x < ⊤) :
+    BesselSpace.nonnegPotential d 1 h x = ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C2): for `0 ≤ h ∈ L²`, `g_1 ⋆ h` agrees a.e. with its
+`[0,∞]`-valued version. -/
+theorem nonnegPotential_eq_ofReal_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    (h2 : MemLp h 2 volume) :
+    ∀ᵐ x, BesselSpace.nonnegPotential d 1 h x = ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
+  have := @nonnegPotential_lt_top_ae
+  have := @nonnegPotential_eq_ofReal_of_lt_top
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`): `g_1 ⋆ h` has an
+`L²` weak gradient for `h ∈ L²`. -/
+theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (hm : Measurable h)
+    (h2 : MemLp h 2 volume) :
+    ∃ G : Rd d → Rd d, IsWeakGradient (BesselSpace.potential d 1 h) G ∧ MemLp G 2 volume := by
+  have := @theorem_2_6.memW_one_of_bessel
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
+`(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
+theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)
+    {G : Rd d → Rd d} (hG : IsWeakGradient (BesselSpace.potential d 1 h) G) :
+    ∫⁻ x, ‖BesselSpace.potential d 1 h x‖ₑ ^ 2 + ∫⁻ x, ‖G x‖ₑ ^ 2 = eLpNorm h 2 volume ^ 2 := by
+  have := @theorem_2_6.fourier_potential
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C3): `𝓔_1(g_1 ⋆ h) ≤ ‖h‖²_{L²}` (the factor `½` only
+helps). -/
+theorem energyOne_potential_le {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume) :
+    ∃ G : Rd d → Rd d, IsWeakGradient (BesselSpace.potential d 1 h) G ∧
+      energyOne (BesselSpace.potential d 1 h) G ≤ eLpNorm h 2 volume ^ 2 := by
+  have := @exists_weakGradient_potential_one
+  have := @plancherel_potential_one
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C4.1): weak gradients scale: `∇(c u) = c ∇u`. -/
+theorem isWeakGradient_const_smul {u : Rd d → ℝ} {G : Rd d → Rd d} (hG : IsWeakGradient u G)
+    (c : ℝ) : IsWeakGradient (fun x => c * u x) (fun x => c • G x) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C4.2): `𝓔_1(c u) = c² 𝓔_1(u)`. -/
+theorem energyOne_const_smul (u : Rd d → ℝ) (G : Rd d → Rd d) (c : ℝ) :
+    energyOne (fun x => c * u x) (fun x => c • G x) = ENNReal.ofReal (c ^ 2) * energyOne u G := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C4): the open superlevel set `{g_1 ⋆ h > 1 - δ}` has
+`Cap_1 ≤ (1 - δ)^{-2} ‖h‖²_{L²}` (test function `(1-δ)^{-1} g_1 ⋆ h`). -/
+theorem capOneOpen_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    (h2 : MemLp h 2 volume) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
+    capOneOpen {x | ENNReal.ofReal (1 - δ) < BesselSpace.nonnegPotential d 1 h x} ≤
+      ENNReal.ofReal (((1 - δ)⁻¹) ^ 2) * eLpNorm h 2 volume ^ 2 := by
+  have := @nonnegPotential_eq_ofReal_ae
+  have := @energyOne_potential_le
+  have := @isWeakGradient_const_smul
+  have := @energyOne_const_smul
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, C5): a `(1,2)`-null set (Definition 2.7) lies in open sets
+of arbitrarily small `1`-capacity. -/
+theorem exists_open_capOneOpen_lt {S : Set (Rd d)} (h : besselCapacity.IsNull d 1 2 S)
+    {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ U, IsOpen U ∧ S ⊆ U ∧ capOneOpen U < ε := by
+  have := @besselCapacity.exists_feasible_lt
+  have := @isOpen_superlevel_nonnegPotential
+  have := @capOneOpen_superlevel_le
+  sorry
+
+/-! ### M: Markov property of the canonical process -/
+
+/-- **Subgoal** (Thm 4.2.1 route, M1): `B(0) = y` `ℙ_y`-a.s. -/
+theorem ae_B_zero (hT : 0 ≤ T) (y : Rd d) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) y, CanonicalWienerSpace.B 0 ω = y := by
+  have := @CanonicalWienerSpace.isLaw_P
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
+`p_s(· - y)`. -/
+theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}
+    (hg : Measurable g) (y : Rd d) :
+    ∫⁻ ω, g (CanonicalWienerSpace.B s ω) ∂CanonicalWienerSpace.P (T := T) y =
+      heatSemigroup d s g y := by
+  have := @CanonicalWienerSpace.isLaw_P
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, M3): restricting `ℙ_y` on `C([0,T])` to `[0,T']` gives
+`ℙ_y` on `C([0,T'])` (uniqueness of the law). -/
+theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
+    (CanonicalWienerSpace.P (T := T) y).map (restrictPath h) = CanonicalWienerSpace.P (T := T') y := by
+  have := @CanonicalWienerSpace.isLaw_unique
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
+filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
+theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
+    (hA : MeasurableSet[IsItoIntegral.naturalSigma d T s] A)
+    {f : CanonicalWienerSpace d (T - s) → ℝ≥0∞} (hf : Measurable f) (y : Rd d) :
+    ∫⁻ ω in A, f (shiftPath s hs ω) ∂CanonicalWienerSpace.P (T := T) y =
+      ∫⁻ ω in A, (∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) (CanonicalWienerSpace.B s ω))
+        ∂CanonicalWienerSpace.P (T := T) y := by
+  have := @CanonicalWienerSpace.isLaw_P
+  have := @CanonicalWienerSpace.isLaw_unique
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, M5.1): translation invariance,
+`ℙ_y = (ω ↦ ω + y)_* ℙ_0`. -/
+theorem P_eq_map_add (y : Rd d) :
+    CanonicalWienerSpace.P (T := T) y =
+      (CanonicalWienerSpace.P (T := T) 0).map (fun ω => ω + ContinuousMap.const _ y) := by
+  have := @CanonicalWienerSpace.isLaw_unique
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, M5): `y ↦ 𝔼_y[F]` is measurable for measurable `F ≥ 0`. -/
+theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf : Measurable f) :
+    Measurable fun y : Rd d => ∫⁻ ω, f ω ∂CanonicalWienerSpace.P (T := T) y := by
+  have := @P_eq_map_add
+  sorry
+
+/-! ### E: equilibrium potentials are dominated by `1`-excessive functions -/
+
+/-- **Subgoal** (Thm 4.2.1 route, E1): hitting an open set is an event (rational times). -/
+theorem measurableSet_hitEvent {U : Set (Rd d)} (hU : IsOpen U) :
+    MeasurableSet (hitEvent d T U) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E2): the first hitting time of an open set is measurable. -/
+theorem measurable_firstHit {U : Set (Rd d)} (hU : IsOpen U) :
+    Measurable (firstHit (T := T) U) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E3): on the hitting event, `σ_U ∈ [0, T]`. -/
+theorem firstHit_mem_Icc {S : Set (Rd d)} {ω : CanonicalWienerSpace d T}
+    (hω : ω ∈ hitEvent d T S) : firstHit S ω ∈ Icc 0 T := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E4): `ℙ_y(σ_U ≤ T) ≤ e^T e_U(y)`. -/
+theorem hitProb_le_eqPotT {U : Set (Rd d)} (hU : IsOpen U) (y : Rd d) :
+    CanonicalWienerSpace.P (T := T) y (hitEvent d T U) ≤
+      ENNReal.ofReal (Real.exp T) * eqPotT T U y := by
+  have := @measurableSet_hitEvent
+  have := @measurable_firstHit
+  have := @firstHit_mem_Icc
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E5): the equilibrium potential of an open set is
+measurable in the starting point. -/
+theorem measurable_eqPotT {U : Set (Rd d)} (hU : IsOpen U) : Measurable (eqPotT (d := d) T U) := by
+  have := @measurable_lintegral_P
+  have := @measurableSet_hitEvent
+  have := @measurable_firstHit
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E6): for `1`-excessive `v`, `e^{-t} v(B_t)` is a
+`ℙ_y`-supermartingale for the natural filtration (Markov property). -/
+theorem supermartingale_of_isOneExcessive {v : Rd d → ℝ≥0∞} (hv : IsOneExcessive v)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (htT : t ≤ T) {A : Set (CanonicalWienerSpace d T)}
+    (hA : MeasurableSet[IsItoIntegral.naturalSigma d T s] A) (y : Rd d) :
+    ∫⁻ ω in A, ENNReal.ofReal (Real.exp (-t)) * v (CanonicalWienerSpace.B t ω)
+        ∂CanonicalWienerSpace.P (T := T) y ≤
+      ∫⁻ ω in A, ENNReal.ofReal (Real.exp (-s)) * v (CanonicalWienerSpace.B s ω)
+        ∂CanonicalWienerSpace.P (T := T) y := by
+  have := @markov_property
+  have := @lintegral_B_eq_heatSemigroup
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E7): optional stopping at a stopping time for the supermartingale
+`e^{-t} v(B_t)` at the dyadic first-entrance time (a stopping time with finitely many values). -/
+theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv : IsOneExcessive v)
+    (n : ℕ) (U : Set (Rd d)) (hU : IsOpen U) (y : Rd d) :
+    ∫⁻ ω in dyadicHitEvent d T n U, ENNReal.ofReal (Real.exp (-dyadicHit n U ω)) *
+        v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) ∂CanonicalWienerSpace.P (T := T) y ≤ v y := by
+  have := @supermartingale_of_isOneExcessive
+  have := @ae_B_zero
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E8): on the hitting event of an open set the dyadic
+first-entrance times eventually exist and converge to `σ_U`. -/
+theorem tendsto_dyadicHit (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
+    {ω : CanonicalWienerSpace d T} (hω : ω ∈ hitEvent d T U) :
+    (∀ᶠ n in atTop, ω ∈ dyadicHitEvent d T n U) ∧
+      Tendsto (fun n => dyadicHit n U ω) atTop (𝓝 (firstHit U ω)) := by
+  have := @firstHit_mem_Icc
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E9): at the dyadic first-entrance time the path is in `U`,
+so `v(B) ≥ 1` there. -/
+theorem one_le_v_dyadicHit {v : Rd d → ℝ≥0∞} {U : Set (Rd d)} (hvU : ∀ x ∈ U, 1 ≤ v x)
+    {n : ℕ} {ω : CanonicalWienerSpace d T} (hω : ω ∈ dyadicHitEvent d T n U) :
+    1 ≤ v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, E10; minimality of the equilibrium potential): every
+`1`-excessive `v ≥ 1` on the open set `U` dominates `e_U` (E7, E8, E9 and Fatou). -/
+theorem eqPotT_le_of_isOneExcessive (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
+    {v : Rd d → ℝ≥0∞} (hv : IsOneExcessive v) (hvU : ∀ x ∈ U, 1 ≤ v x) (y : Rd d) :
+    eqPotT T U y ≤ v y := by
+  have := @optional_stopping_dyadicHit
+  have := @tendsto_dyadicHit
+  have := @one_le_v_dyadicHit
+  have := @measurableSet_hitEvent
+  have := @measurable_firstHit
+  sorry
+
+/-! ### O: the obstacle problem gives a `1`-excessive majorant of small `L²` norm -/
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
+obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
+theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}
+    (hG : IsWeakGradient u G) (hu : ∀ᵐ x ∂volume.restrict U, 1 ≤ u x)
+    (hE : energyOne u G < ⊤) :
+    ∃ w W, IsWeakGradient w W ∧ (∀ᵐ x ∂volume.restrict U, 1 ≤ w x) ∧
+      ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+        energyOne w W ≤ energyOne w' W' := by
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
+a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
+theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
+    (hW : IsWeakGradient w W) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) {t : ℝ} (ht : 0 < t) :
+    ∀ᵐ y, ENNReal.ofReal (Real.exp (-t)) *
+      heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y ≤ ENNReal.ofReal (w y) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.1): `P_t f` is lower semicontinuous for `t > 0`
+(Fatou, continuity of `p_t`). -/
+theorem lowerSemicontinuous_heatSemigroup {t : ℝ} (ht : 0 < t) (f : Rd d → ℝ≥0∞) :
+    LowerSemicontinuous (heatSemigroup d t f) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.2): semigroup property `P_s P_t = P_{s+t}`. -/
+theorem heatSemigroup_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {f : Rd d → ℝ≥0∞}
+    (hf : Measurable f) : heatSemigroup d s (heatSemigroup d t f) = heatSemigroup d (s + t) f := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.3): `P_t 1_U(x) → 1` as `t ↓ 0` for `x` in the open
+set `U`. -/
+theorem tendsto_heatSemigroup_indicator {U : Set (Rd d)} (hU : IsOpen U) {x : Rd d}
+    (hx : x ∈ U) :
+    Tendsto (fun t => heatSemigroup d t (U.indicator 1) x) (𝓝[>] 0) (𝓝 1) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
+`t ↓ 0` for `f ∈ L²`. -/
+theorem tendsto_heatSemigroup_ae {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
+    ∀ᵐ x, Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
+      (𝓝 (ENNReal.ofReal (f x))) := by
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O3; excessive regularization
+`v = sup_{t > 0} e^{-t} P_t w`): an a.e. `1`-supermedian `w ∈ L²` with `w ≥ 1` a.e. on the open
+`U` has a `1`-excessive version `v ≥ 1` everywhere on `U`. -/
+theorem exists_isOneExcessive_version {U : Set (Rd d)} (hU : IsOpen U) {w : Rd d → ℝ}
+    (hw2 : MemLp w 2 volume) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hsup : ∀ t : ℝ, 0 < t → ∀ᵐ y, ENNReal.ofReal (Real.exp (-t)) *
+      heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y ≤ ENNReal.ofReal (w y)) :
+    ∃ v : Rd d → ℝ≥0∞, IsOneExcessive v ∧ (v =ᵐ[volume] fun x => ENNReal.ofReal (w x)) ∧
+      ∀ x ∈ U, 1 ≤ v x := by
+  have := @lowerSemicontinuous_heatSemigroup
+  have := @heatSemigroup_add
+  have := @tendsto_heatSemigroup_indicator
+  have := @tendsto_heatSemigroup_ae
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O4): finite energy gives `w ∈ L²`. -/
+theorem memLp_two_of_energyOne_lt_top {w : Rd d → ℝ} {W : Rd d → Rd d}
+    (hW : IsWeakGradient w W) (hE : energyOne w W < ⊤) : MemLp w 2 volume := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O5): every `u` with `u ≥ 1` a.e. on the open `U` has a
+`1`-excessive majorant `v ≥ 1` on `U` with `∫ v² ≤ 𝓔_1(u,u)`. -/
+theorem exists_isOneExcessive_majorant {U : Set (Rd d)} (hU : IsOpen U) {u : Rd d → ℝ}
+    {G : Rd d → Rd d} (hG : IsWeakGradient u G) (hu : ∀ᵐ x ∂volume.restrict U, 1 ≤ u x) :
+    ∃ v : Rd d → ℝ≥0∞, IsOneExcessive v ∧ (∀ x ∈ U, 1 ≤ v x) ∧
+      ∫⁻ x, v x ^ 2 ≤ energyOne u G := by
+  have := @exists_energy_minimizer
+  have := @minimizer_supermedian
+  have := @exists_isOneExcessive_version
+  have := @memLp_two_of_energyOne_lt_top
+  sorry
+
+/-! ### G: assembly -/
+
+/-- **Subgoal** (Thm 4.2.1 route, G1): `‖e_U‖²_{L²} ≤ Cap_1(U)` for open `U`. -/
+theorem lintegral_eqPotT_sq_le (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U) :
+    ∫⁻ y, eqPotT T U y ^ 2 ≤ capOneOpen U := by
+  have := @eqPotT_le_of_isOneExcessive
+  have := @exists_isOneExcessive_majorant
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to
+`0`): a `(1,2)`-null `S` lies in open `U` with `‖e_U‖²_{L²} < ε`. -/
+theorem exists_open_lintegral_eqPotT_lt (hT : 0 ≤ T) {S : Set (Rd d)}
+    (h : besselCapacity.IsNull d 1 2 S) {ε : ℝ≥0∞} (hε : 0 < ε) :
+    ∃ U, IsOpen U ∧ S ⊆ U ∧ ∫⁻ y, eqPotT T U y ^ 2 < ε := by
+  have := @exists_open_capOneOpen_lt
+  have := @lintegral_eqPotT_sq_le
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, G3; Chebyshev): a function dominated by measurable
+functions of arbitrarily small `L²` norm vanishes a.e. -/
+theorem ae_eq_zero_of_forall_le {f : Rd d → ℝ≥0∞}
+    (h : ∀ ε : ℝ≥0∞, 0 < ε → ∃ g : Rd d → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ y, g y ^ 2 < ε) :
+    ∀ᵐ y, f y = 0 := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, G4): hitting events are monotone in the target set. -/
+theorem hitEvent_mono {S U : Set (Rd d)} (h : S ⊆ U) : hitEvent d T S ⊆ hitEvent d T U := by
+  sorry
+
+/-! ### P: from Lebesgue-a.e. starting points to every starting point -/
+
+/-- **Subgoal** (Thm 4.2.1 route, P1): visiting `S` at a positive time means visiting it
+during some `[1/(n+1), T]`. -/
+theorem hitPos_eq_iUnion (S : Set (Rd d)) :
+    {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ S} =
+      ⋃ n : ℕ, {ω | ∃ t : Icc (0 : ℝ) T, 1 / ((n : ℝ) + 1) ≤ t ∧ ω t ∈ S} := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, P2): visiting `S` during `[s, T]` is visiting it with the
+shifted path during `[0, T - s]`. -/
+theorem hitAfter_eq_preimage_shift {s : ℝ} (hs : 0 ≤ s) (S : Set (Rd d)) :
+    {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} =
+      shiftPath s hs ⁻¹' hitEvent d (T - s) S := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on
+`[0,T']`, `0 ≤ T' ≤ T` (M3). -/
+theorem ae_hitting_horizon_mono {T' : ℝ} (hT' : 0 ≤ T') (h' : T' ≤ T) {S : Set (Rd d)}
+    (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y (hitEvent d T S) = 0) :
+    ∀ᵐ y, CanonicalWienerSpace.P (T := T') y (hitEvent d T' S) = 0 := by
+  have := @map_restrictPath
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the
+hitting event of a Borel set is `ℙ_y`-null-measurable. -/
+theorem nullMeasurableSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) (y : Rd d) :
+    NullMeasurableSet (hitEvent d T S) (CanonicalWienerSpace.P (T := T) y) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute
+continuity of the law of `B(s)`): if `A` is `ℙ_z`-null for a.e. `z`, then `θ_s^{-1} A` is
+`ℙ_x`-null for every `x`. -/
+theorem measure_shift_preimage_eq_zero {s : ℝ} (hs : 0 < s) (hsT : s ≤ T)
+    {A : Set (CanonicalWienerSpace d (T - s))}
+    (hA : ∀ z, NullMeasurableSet A (CanonicalWienerSpace.P (T := T - s) z))
+    (h0 : ∀ᵐ z, CanonicalWienerSpace.P (T := T - s) z A = 0) (x : Rd d) :
+    CanonicalWienerSpace.P (T := T) x (shiftPath s hs.le ⁻¹' A) = 0 := by
+  have := @markov_property
+  have := @lintegral_B_eq_heatSemigroup
+  sorry
+
+end brownianHitting
+
+end WeakPathwiseIto
