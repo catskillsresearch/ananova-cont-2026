@@ -313,7 +313,10 @@ theorem exponents_case_a {d : ℕ} (hd : 2 ≤ d) {p : ℝ} (hp : 1 < p) (hp2 : 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.2: case (b) `1/p - 1/2 > 1/d`: `sp < d`). -/
 theorem exponents_case_b_sp {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
     (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) : s * p < d := by
-  sorry
+  have hd0 : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
+  have h1 : 1 / (d : ℝ) < 1 / p := by linarith
+  have hpd : p < d := (one_div_lt_one_div hd0 (by linarith)).1 h1
+  nlinarith [hs.1, hs.2]
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.3: case (b): `r := dp/(d - sp)` satisfies
 `1 ≤ r < d`). -/

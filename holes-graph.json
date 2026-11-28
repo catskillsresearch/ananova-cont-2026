@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:40:35Z",
+ "updated": "2026-11-28T17:40:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 255,
+ "sorryCount": 254,
  "counts": {
-  "open": 116,
+  "open": 115,
   "blocked": 164,
-  "done": 556
+  "done": 557
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 116,
+  "open": 115,
   "blocked": 143,
-  "done": 480
+  "done": 481
  },
  "untagged": [],
  "legend": {
@@ -22184,7 +22184,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 33,
+   "sorryCount": 32,
    "holes": [
     "memLp_restrict_mono_exponent",
     "memWLoc_of_two_le",
@@ -22207,7 +22207,6 @@
     "isWeakGradient_mul_cutoff",
     "memLp_loc_of_weakGradient",
     "exponents_case_a",
-    "exponents_case_b_sp",
     "exponents_case_b_r",
     "exponents_case_b_two_le",
     "exponents_case_b_le",
@@ -22289,7 +22288,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
@@ -22313,7 +22311,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "33 sorry: memLp_restrict_mono_exponent, memWLoc_of_two_le, memWLoc_of_grad, exists_weakGradient, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, eLpNorm_le_fderiv_of_contDiff, exists_smooth_approx, memLp_of_compact_weakGradient, exists_cutoff, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_a, exponents_case_b_sp, exponents_case_b_r, exponents_case_b_two_le, exponents_case_b_le, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "32 sorry: memLp_restrict_mono_exponent, memWLoc_of_two_le, memWLoc_of_grad, exists_weakGradient, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, eLpNorm_le_fderiv_of_contDiff, exists_smooth_approx, memLp_of_compact_weakGradient, exists_cutoff, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_a, exponents_case_b_r, exponents_case_b_two_le, exponents_case_b_le, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -22662,12 +22660,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 39 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 38 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 39,
+     "deep": 38,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22965,10 +22963,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.exponents_case_b_sp"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22977,11 +22973,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S6.2: case (b) `1/p - 1/2 > 1/d`: `sp < d`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Sobolev.IsWeakGradient",
@@ -22990,26 +22985,8 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne"
-   ],
-   "detail": "sorry: remark_5_4.sufficient.exponents_case_b_sp — subgoal of Remark 5.4 sufficient, S6.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 19.5,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "57 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 57,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.exponents_case_b_sp — subgoal of Remark 5.4 sufficient, S6.2: case (b (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
@@ -23362,7 +23339,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
@@ -73916,7 +73892,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 6,
+   "T1": 5,
    "T2": 55,
    "T3": 33,
    "T4": 20,
