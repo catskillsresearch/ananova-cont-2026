@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:00:06Z",
+ "updated": "2026-11-28T21:00:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 212,
  "counts": {
   "open": 76,
   "blocked": 165,
-  "done": 672
+  "done": 673
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 76,
   "blocked": 143,
-  "done": 596
+  "done": 597
  },
  "untagged": [],
  "legend": {
@@ -1730,7 +1730,7 @@
     "proof"
    ],
    "declKinds": {
-    "theorem": 12
+    "theorem": 13
    },
    "paperGoal": false,
    "verified": false,
@@ -1750,6 +1750,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
@@ -2365,6 +2366,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "label": "tsum_inv_indicator_le",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, B2.5b; estimate (34",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, B2.5b; estimate (34)): for geometrically decaying `δ_n`, `∑_{n : δ_n ≥ s} δ_n⁻¹ ≤ (M/(M-1)) / s`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "proved: lemma_B_2.tsum_inv_indicator_le — subgoal of Lemma B.2, B2.5b; estimate (34 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -38323,6 +38359,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "kind": "hard"
   },
@@ -39253,6 +39294,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "kind": "hard"
   },
@@ -39955,6 +40001,11 @@
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -44968,6 +45019,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "kind": "hard"
   },
@@ -48388,6 +48444,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "kind": "hard"
   },
@@ -49009,6 +49070,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
    "kind": "hard"
   },
   {
@@ -59944,6 +60010,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
    "kind": "hard"
   },
   {
@@ -72478,6 +72549,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem"
   },
   {
@@ -72647,6 +72722,10 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "to": "Appendix.LemmaB2Steps"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -78987,6 +79066,10 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le"
   },
   {
    "from": "Occupation.DiscreteSeminorm",

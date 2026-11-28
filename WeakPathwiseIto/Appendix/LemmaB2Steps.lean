@@ -125,6 +125,50 @@ theorem exists_geom_mesh {π : ℕ → Partition T} (h2 : GeometricMeshDecay π)
     simpa using this.trans_le hle
   · exact (GeometricMeshDecay.mesh_succ hM hM' (n := n + 1) (by omega)).1
 
+/-- **Subgoal** (Lemma B.2, B2.5b; estimate (34)): for geometrically decaying `δ_n`,
+`∑_{n : δ_n ≥ s} δ_n⁻¹ ≤ (M/(M-1)) / s`. -/
+theorem tsum_inv_indicator_le {δ : ℕ → ℝ} {M : ℝ} (hM : 1 < M) (hδ : ∀ n, 0 < δ n)
+    (hdec : ∀ n, M * δ (n + 1) ≤ δ n) {s : ℝ} (hs : 0 < s) :
+    ∑' n, ENNReal.ofReal (if s ≤ δ n then (δ n)⁻¹ else 0) ≤ ENNReal.ofReal (M / (M - 1) / s) := by
+  have hM1 : 0 < M - 1 := by linarith
+  set a : ℕ → ℝ := fun n => if s ≤ δ n then (δ n)⁻¹ else 0 with ha
+  have ha0 : ∀ n, 0 ≤ a n := fun n => by
+    simp only [ha]; split_ifs
+    · exact inv_nonneg.2 (hδ n).le
+    · exact le_rfl
+  have key : ∀ N, ∑ n ∈ Finset.range N, a n ≤ (M - 1)⁻¹ / δ N ∧
+      ∑ n ∈ Finset.range N, a n ≤ M / (M - 1) / s := by
+    intro N
+    induction N with
+    | zero => simp; exact ⟨by have := hδ 0; positivity, by positivity⟩
+    | succ N ih =>
+      rw [Finset.sum_range_succ]
+      have hN := hδ N
+      have hN1 := hδ (N + 1)
+      by_cases hsN : s ≤ δ N
+      · have haN : a N = (δ N)⁻¹ := by simp [ha, hsN]
+        rw [haN]
+        have hK : (M - 1)⁻¹ / δ N + (δ N)⁻¹ = M / (M - 1) / δ N := by
+          field_simp; ring
+        constructor
+        · calc _ ≤ (M - 1)⁻¹ / δ N + (δ N)⁻¹ := by linarith [ih.1]
+            _ = M / (M - 1) / δ N := hK
+            _ ≤ M / (M - 1) / (M * δ (N + 1)) := by
+                gcongr; exact hdec N
+            _ = (M - 1)⁻¹ / δ (N + 1) := by
+                field_simp
+        · calc _ ≤ (M - 1)⁻¹ / δ N + (δ N)⁻¹ := by linarith [ih.1]
+            _ = M / (M - 1) / δ N := hK
+            _ ≤ M / (M - 1) / s := by gcongr
+      · have haN : a N = 0 := by simp [ha, hsN]
+        rw [haN, add_zero]
+        refine ⟨ih.1.trans ?_, ih.2⟩
+        have : δ (N + 1) ≤ δ N := by nlinarith [hdec N]
+        gcongr
+  refine ENNReal.tsum_le_of_sum_range_le fun N => ?_
+  rw [← ENNReal.ofReal_sum_of_nonneg fun n _ => ha0 n]
+  exact ENNReal.ofReal_le_ofReal (key N).2
+
 /-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
 `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
 theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
