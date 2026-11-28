@@ -405,9 +405,37 @@ theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → 
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.1): `P_t f` is lower semicontinuous for `t > 0`
 (Fatou, continuity of `p_t`). -/
-theorem lowerSemicontinuous_heatSemigroup {t : ℝ} (ht : 0 < t) (f : Rd d → ℝ≥0∞) :
+theorem lowerSemicontinuous_heatSemigroup {t : ℝ} (ht : 0 < t) {f : Rd d → ℝ≥0∞}
+    (hf : AEMeasurable f) :
     LowerSemicontinuous (heatSemigroup d t f) := by
-  sorry
+  have hk : Continuous fun x : Rd d => heatKernel d t x := by
+    unfold heatKernel
+    exact continuous_const.mul (((continuous_norm.pow 2).neg.div_const _).rexp)
+  have hpos : ∀ x : Rd d, 0 < heatKernel d t x := fun x => by
+    unfold heatKernel; exact mul_pos (Real.rpow_pos_of_pos (by positivity) _) (Real.exp_pos _)
+  intro y c hc
+  by_contra hcon
+  rw [Filter.not_eventually] at hcon
+  obtain ⟨ys, hys, hle⟩ := exists_seq_forall_of_frequently hcon
+  simp only [not_lt] at hle
+  have hpt : ∀ z, ENNReal.ofReal (heatKernel d t (z - y)) * f z =
+      liminf (fun n => ENNReal.ofReal (heatKernel d t (z - ys n)) * f z) atTop := by
+    intro z
+    have : Tendsto (fun n => ENNReal.ofReal (heatKernel d t (z - ys n)) * f z) atTop
+        (𝓝 (ENNReal.ofReal (heatKernel d t (z - y)) * f z)) :=
+      ENNReal.Tendsto.mul_const ((ENNReal.continuous_ofReal.comp hk).continuousAt.tendsto.comp
+        (tendsto_const_nhds.sub hys)) (Or.inl (ENNReal.ofReal_pos.2 (hpos _)).ne')
+    exact this.liminf_eq.symm
+  have hmeas : ∀ n, AEMeasurable (fun z => ENNReal.ofReal (heatKernel d t (z - ys n)) * f z) :=
+    fun n => ((ENNReal.continuous_ofReal.comp hk).measurable.comp
+      (measurable_id.sub_const _)).aemeasurable.mul hf
+  have h1 : heatSemigroup d t f y ≤ liminf (fun n => heatSemigroup d t f (ys n)) atTop := by
+    unfold heatSemigroup
+    simp_rw [hpt]
+    exact lintegral_liminf_le' hmeas
+  have h2 : liminf (fun n => heatSemigroup d t f (ys n)) atTop ≤ c :=
+    Filter.liminf_le_of_frequently_le' (Frequently.of_forall hle)
+  exact absurd (h1.trans h2) (not_le.2 hc)
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.2): semigroup property `P_s P_t = P_{s+t}`. -/
 theorem heatSemigroup_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {f : Rd d → ℝ≥0∞}
