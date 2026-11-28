@@ -239,7 +239,39 @@ theorem memLp_hessian_counterexample (i j : Fin 10) :
 `e_i + e_j`). -/
 theorem multiIndex_cases_two {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivative.order α ≤ 2) :
     α = 0 ∨ (∃ i, α = Pi.single i 1) ∨ ∃ i j, α = Pi.single i 1 + Pi.single j 1 := by
-  sorry
+  have h1 : ∀ β : Fin d → ℕ, ∑ k, β k ≤ 1 → β = 0 ∨ ∃ i, β = Pi.single i 1 := by
+    intro β hβ
+    by_cases h0 : β = 0
+    · exact Or.inl h0
+    · right
+      obtain ⟨i, hi⟩ := Function.ne_iff.1 h0
+      refine ⟨i, funext fun j => ?_⟩
+      have hle : ∀ j, β j ≤ 1 := fun j =>
+        (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans hβ
+      by_cases hj : j = i
+      · subst hj; simp only [Pi.single_eq_same]; have := hle j; simp at hi; omega
+      · simp only [Pi.single_eq_of_ne hj]
+        have h2 : β i + β j ≤ ∑ k, β k := by
+          rw [← Finset.sum_pair (Ne.symm hj)]
+          exact Finset.sum_le_sum_of_subset (by simp)
+        simp at hi; omega
+  unfold IsWeakDerivative.order at h
+  by_cases h0 : α = 0
+  · exact Or.inl h0
+  obtain ⟨i, hi⟩ := Function.ne_iff.1 h0
+  simp only [Pi.zero_apply] at hi
+  set β : Fin d → ℕ := α - Pi.single i 1 with hβ
+  have hαβ : α = β + Pi.single i 1 := by
+    funext k
+    by_cases hk : k = i
+    · subst hk; simp [hβ]; omega
+    · simp [hβ, Pi.single_eq_of_ne hk]
+  have hsum : ∑ k, α k = ∑ k, β k + 1 := by
+    conv_lhs => rw [hαβ]
+    simp [Finset.sum_add_distrib]
+  rcases h1 β (by omega) with hb | ⟨j, hj⟩
+  · right; left; exact ⟨i, by rw [hαβ, hb, zero_add]⟩
+  · right; right; exact ⟨j, i, by rw [hαβ, hj]⟩
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`). -/
 theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
