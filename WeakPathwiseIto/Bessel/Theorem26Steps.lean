@@ -91,7 +91,8 @@ theorem eLpNorm_besselKernel {d : ℕ} {α : ℝ} (hα : 0 < α) :
 /-- **Subgoal** (Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹`): an integrable
 `h` with `ĥ ≡ 0` vanishes a.e. (test against `φ = 𝓕(𝓕⁻ φ)` for smooth compactly supported `φ`
 and use `∫ 𝓕ψ • h = ∫ ψ • ĥ`). -/
-theorem ae_eq_zero_of_fourier_eq_zero {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h) (h0 : ∀ ξ, 𝓕 h ξ = 0) :
+theorem ae_eq_zero_of_fourier_eq_zero {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h)
+    (h0 : ∀ ξ, 𝓕 h ξ = 0) :
     h =ᵐ[volume] 0 := by
   refine ae_eq_zero_of_integral_contDiff_smul_eq_zero hh.locallyIntegrable fun g hg hgs => ?_
   let φ : 𝓢(Rd d, ℂ) := (hgs.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
@@ -141,7 +142,8 @@ theorem besselKernel_conv {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) 
     simp only [Pi.sub_apply, smul_sub]
     rw [integral_sub ((Real.fourierIntegral_convergent_iff ξ).2 hF)
       ((Real.fourierIntegral_convergent_iff ξ).2 hiαβ), ← Real.fourier_eq, ← Real.fourier_eq,
-      hF_def, Real.fourier_mul_convolution_eq hiβ hiα, fourier_ofReal_besselKernel hβ, fourier_ofReal_besselKernel hα, fourier_ofReal_besselKernel (add_pos hα hβ),
+      hF_def, Real.fourier_mul_convolution_eq hiβ hiα, fourier_ofReal_besselKernel hβ,
+      fourier_ofReal_besselKernel hα, fourier_ofReal_besselKernel (add_pos hα hβ),
       ← Complex.ofReal_mul, ← Real.rpow_add (by positivity), sub_eq_zero]
     congr 2; ring
   filter_upwards [ae_eq_zero_of_fourier_eq_zero (hF.sub hiαβ) h0] with x hx
@@ -158,8 +160,8 @@ theorem potential_eq_convolution {d : ℕ} {α : ℝ} (hα : α ≠ 0) (f : Rd d
   rw [convolution_mul_swap]
   simp only [BesselSpace.potential, hα, ite_false]
 
-/-- **Subgoal** (Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's
-inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p`). -/
+/-- **Subgoal** (Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by
+Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p`). -/
 theorem ae_convolutionExistsAt_of_memLp {d : ℕ} {K F : Rd d → ℝ} (hK : Integrable K)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hF : MemLp F p) :
     ∀ᵐ x, ConvolutionExistsAt K F x (ContinuousLinearMap.mul ℝ ℝ) volume := by
@@ -172,7 +174,8 @@ theorem ae_convolutionExistsAt_of_memLp {d : ℕ} {K F : Rd d → ℝ} (hK : Int
       have hC : eLpNormEssSup F volume < ∞ := by
         have := memLp_iff.1 hF; rwa [eLpNorm_exponent_top hF.aestronglyMeasurable] at this
       exact Eventually.of_forall fun x => lt_of_le_of_lt
-        (BesselSpace.young.lintegral_conv_le_of_ae_le hKm ae_le_eLpNormEssSup x) (ENNReal.mul_lt_top hKi hC)
+        (BesselSpace.young.lintegral_conv_le_of_ae_le hKm ae_le_eLpNormEssSup x)
+        (ENNReal.mul_lt_top hKi hC)
     · have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
       set q := p.toReal with hq_def
       have hq : 1 ≤ q := by
@@ -225,7 +228,8 @@ theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
         fun x => ∫ y, besselKernel d α (x - y) * besselKernel d β y := by
       funext x; exact convolution_mul_swap
     rw [this]; exact besselKernel_conv hα hβ
-  have hcongr : convolution (convolution (besselKernel d α) (besselKernel d β) M volume) f M volume =
+  have hcongr :
+      convolution (convolution (besselKernel d α) (besselKernel d β) M volume) f M volume =
       convolution (besselKernel d (α + β)) f M volume :=
     convolution_congr M hconv (EventuallyEq.refl _ _)
   rw [potential_eq_convolution hβ.ne', potential_eq_convolution hα.ne',
@@ -1590,7 +1594,8 @@ theorem isProbabilityMeasure_volume_dim_zero : IsProbabilityMeasure (volume : Me
   simp
 
 /-- **Subgoal** (Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0) = 1`). -/
-theorem integral_besselKernel_dim_zero {α : ℝ} (hα : 0 < α) : ∫ x : Rd 0, besselKernel 0 α x = 1 := by
+theorem integral_besselKernel_dim_zero {α : ℝ} (hα : 0 < α) :
+    ∫ x : Rd 0, besselKernel 0 α x = 1 := by
   have h := besselKernel.fourier_eq (d := 0) hα 0
   simp only [inner_zero_right, mul_zero, neg_zero, Complex.ofReal_zero, zero_mul,
     Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
@@ -1600,7 +1605,8 @@ theorem integral_besselKernel_dim_zero {α : ℝ} (hα : 0 < α) : ∫ x : Rd 0,
 
 /-- **Subgoal** (Theorem 2.6, T7.1c: in dimension `0`, `g_α = δ`, i.e. `g_α ⋆ f = f` for `α > 0`).
 -/
-theorem potential_dim_zero {α : ℝ} (hα : 0 < α) (f : Rd 0 → ℝ) : BesselSpace.potential 0 α f = f := by
+theorem potential_dim_zero {α : ℝ} (hα : 0 < α) (f : Rd 0 → ℝ) :
+    BesselSpace.potential 0 α f = f := by
   funext x
   simp only [BesselSpace.potential, hα.ne', ite_false]
   calc ∫ y, besselKernel 0 α (x - y) * f y = ∫ y, besselKernel 0 α y * f x := by
@@ -1654,7 +1660,8 @@ theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     rw [potential_dim_zero hk0]
   have hbes : ∀ F : Rd 0 → ℝ, F ∈ BesselSpace 0 k q := fun F => ⟨F, memLp_dim_zero q F, hpot F⟩
   have hmemW : ∀ F : Rd 0 → ℝ, MemW k q F := fun F =>
-    ⟨memLp_dim_zero q F, fun α _ => ⟨F, by rw [Subsingleton.elim α 0]; exact hself F, memLp_dim_zero q F⟩⟩
+    ⟨memLp_dim_zero q F, fun α _ =>
+      ⟨F, by rw [Subsingleton.elim α 0]; exact hself F, memLp_dim_zero q F⟩⟩
   have hbnorm : ∀ F : Rd 0 → ℝ, BesselSpace.norm (k : ℝ) q F = eLpNorm F q volume := fun F => by
     apply le_antisymm
     · exact iInf₂_le_of_le F (memLp_dim_zero q F) (iInf_le_of_le (hpot F) le_rfl)

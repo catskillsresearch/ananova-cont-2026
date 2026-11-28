@@ -393,9 +393,10 @@ theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
   sorry
 
 /-- **Subgoal** (Lemma B.2, Assumption 1, right endpoints): if `|π| / |π|_ ≤ M_1` then
-`∑ h(ω(t_{i+1})) Δ_i ≤ M_1 ∑ h(ω(t_i)) Δ_i + |π| h(ω(T))` (shift the index; `Δ_i ≤ |π| ≤ M_1 Δ_{i+1}`,
-and the last right endpoint is `T`). -/
-theorem sum_right_le_riemannSum {M₁ : ℝ} (Q : Partition T) (h : Q.mesh / Q.minGap ≤ M₁) (f : Rd d → ℝ≥0∞)
+`∑ h(ω(t_{i+1})) Δ_i ≤ M_1 ∑ h(ω(t_i)) Δ_i + |π| h(ω(T))` (shift the index;
+`Δ_i ≤ |π| ≤ M_1 Δ_{i+1}`, and the last right endpoint is `T`). -/
+theorem sum_right_le_riemannSum {M₁ : ℝ} (Q : Partition T) (h : Q.mesh / Q.minGap ≤ M₁)
+    (f : Rd d → ℝ≥0∞)
     (ω : ℝ → Rd d) :
     ∑ i : Fin Q.m, f (ω (Q.right i)) * ENNReal.ofReal (Q.right i - Q.left i) ≤
       ENNReal.ofReal M₁ * ∑ i : Fin Q.m, f (ω (Q.left i)) * ENNReal.ofReal (Q.right i - Q.left i) +
@@ -431,7 +432,8 @@ theorem sum_right_le_riemannSum {M₁ : ℝ} (Q : Partition T) (h : Q.mesh / Q.m
             refine Finset.sum_le_sum fun i _ => ?_
             rw [hrl i, ha]
             calc f (ω (Q.left i.succ)) * ENNReal.ofReal (Q.right i.castSucc - Q.left i.castSucc)
-                ≤ f (ω (Q.left i.succ)) * ENNReal.ofReal (M₁ * (Q.right i.succ - Q.left i.succ)) := by
+                ≤ f (ω (Q.left i.succ)) *
+                    ENNReal.ofReal (M₁ * (Q.right i.succ - Q.left i.succ)) := by
                   gcongr; exact hstep _ _
               _ = _ := by rw [ENNReal.ofReal_mul hM]; ring
         _ = ENNReal.ofReal M₁ * ∑ i : Fin k, a i.succ := (Finset.mul_sum _ _ _).symm

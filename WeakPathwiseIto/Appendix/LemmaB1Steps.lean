@@ -234,7 +234,8 @@ theorem lintegral_le_norm_add_potential (hd : 2 ≤ d) : ∃ C : ℝ≥0, ∀ (h
     ((besselKernel.integrable (d := d) (α := 2) two_pos).aestronglyMeasurable.comp_measurePreserving
       (measurePreserving_sub_right volume x₀)).aemeasurable.ennreal_ofReal
   have : Nontrivial (Rd d) :=
-    Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace, Fintype.card_fin]; omega)
+    Module.nontrivial_of_finrank_pos (R := ℝ)
+      (by rw [finrank_euclideanSpace, Fintype.card_fin]; omega)
   have hne : ∀ᵐ x ∂(volume : Measure (Rd d)), x ≠ x₀ := by
     rw [ae_iff]; simp
   have hpt : ∀ᵐ x ∂(volume : Measure (Rd d)),
