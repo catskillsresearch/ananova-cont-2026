@@ -107,7 +107,8 @@ theorem counterexample_eq_of_lt_one {x : Rd 10} (hx : ‖x‖ < 1) :
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.2: `F = 0` off `B_2`). -/
 theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample x = 0 := by
-  sorry
+  unfold remark_5_4.not_implied.counterexample
+  rw [remark_5_4.not_implied.bump.zero_of_le_dist (by simpa [remark_5_4.not_implied.bump] using hx), zero_mul]
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}`). -/
 theorem contDiffOn_counterexample :
