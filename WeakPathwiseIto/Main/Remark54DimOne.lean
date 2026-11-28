@@ -138,7 +138,20 @@ theorem memLp_Icc_of_restrict_compact {h : ℝ → ℝ}
       MemLp (fun v => h (Rd.coord 0 v)) 2 (volume.restrict K)) :
     ∀ a b, MemLp h 2 (volume.restrict (Icc a b)) := by
   have := @measurePreserving_coord_zero
-  sorry
+  intro a b
+  have hpre : Rd.coord (d := 1) 0 ⁻¹' Icc a b =
+      (fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t) '' Icc a b := by
+    ext v
+    refine ⟨fun hv => ⟨_, hv, single_coord_zero v⟩, ?_⟩
+    rintro ⟨t, ht, rfl⟩
+    simpa [mem_preimage, coord_zero_single] using ht
+  have hK : IsCompact (Rd.coord (d := 1) 0 ⁻¹' Icc a b) := by
+    rw [hpre]; exact isCompact_Icc.image continuous_single_zero
+  have hmap : Measure.map (Rd.coord 0) (volume.restrict (Rd.coord (d := 1) 0 ⁻¹' Icc a b)) =
+      volume.restrict (Icc a b) := by
+    rw [← measurableEmbedding_coord_zero.restrict_map, measurePreserving_coord_zero.map_eq]
+  rw [← hmap]
+  exact measurableEmbedding_coord_zero.memLp_map_measure_iff.2 (h2 _ hK)
 
 /-! ### D2. Test functions and multi-indices in dimension one -/
 
