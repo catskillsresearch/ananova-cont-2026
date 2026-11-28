@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T13:53:27Z  
-**`sorry` occurrences:** 35 · 30 open · 14 blocked · 469 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 27, 'blocked': 3, 'done': 396} · 10 file(s) with `sorry`.
+**Updated:** 2026-11-28T13:57:13Z  
+**`sorry` occurrences:** 34 · 29 open · 14 blocked · 470 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 26, 'blocked': 3, 'done': 397} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -147,7 +147,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta::Partition.eta_of_mem_Ico` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of P53.D, helper | 0 |
-| open | `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq` | subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq` | subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` | 0 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub` | subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub` | subgoal of P53.D, Tonelli for `S_n^m` | 1 |
 | open | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped` | subgoal of P53.D, `D_m^R → 0` | 1 |
@@ -562,7 +562,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | blocked | `Main.Proposition53` | Proposition 5.3 | 1 | `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 11 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 10 | `Appendix.LemmaB1`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | open | `Main.Remark54` | Remark 5.4 | 3 |  |
 | done | `Main.SmoothItoAt` |  | 0 |  |

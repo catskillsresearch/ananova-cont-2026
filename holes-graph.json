@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T13:53:27Z",
+ "updated": "2026-11-28T13:57:13Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 35,
+ "sorryCount": 34,
  "counts": {
-  "open": 30,
+  "open": 29,
   "blocked": 14,
-  "done": 469
+  "done": 470
  },
  "goalCounts": {
   "open": 3,
@@ -13,9 +13,9 @@
   "done": 73
  },
  "subgoalCounts": {
-  "open": 27,
+  "open": 26,
   "blocked": 3,
-  "done": 396
+  "done": 397
  },
  "untagged": [],
  "legend": {
@@ -4652,7 +4652,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -4662,7 +4662,6 @@
     "exists_isL2ItoIntegral_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub",
-    "ae_follmerIntegral_eq",
     "ae_tendsto_sup_stopped",
     "ae_stopped_eq_sub"
    ],
@@ -4710,7 +4709,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
@@ -4722,7 +4720,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
    ],
-   "detail": "11 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_follmerIntegral_eq, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "10 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, exists_isL2ItoIntegral_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
@@ -4734,10 +4732,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_follmerIntegral_eq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4746,11 +4742,10 @@
    "doc": "**Subgoal** (P53.D, pathwise integral of `∇F_m` is `J_m`): if for every `m`, `sup_{t ≤ T} |S_n^m(t) - J_m(t)| → 0` almost surely, then outside one null set (countably many `m`), `∫_0^t ∇F_m(B(s)) d^π B(s) = J_m(t)` for every `m` and every `t ∈ [0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -4764,10 +4759,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
-   "detail": "sorry: proposition_5_3.ae_follmerIntegral_eq — subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: proposition_5_3.ae_follmerIntegral_eq — subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",

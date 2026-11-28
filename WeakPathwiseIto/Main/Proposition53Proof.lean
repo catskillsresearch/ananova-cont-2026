@@ -345,6 +345,19 @@ theorem ae_tendsto_sup_itoRiemannSum_sub (hT : 0 < T) {π : ℕ → Partition T}
       Tendsto (fun n => ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ) atTop (𝓝 0) := by
   sorry
 
+/-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
+the pathwise integral (Theorem 5.1) along `B` equals the paper's `S_n^m(t)`; for `t_i > t` both
+increments vanish. -/
+theorem riemannSum_path_eq_itoRiemannSum (π : Partition T) (g : Rd d → Rd d) (t : ℝ)
+    (ω : CanonicalWienerSpace d T) :
+    follmerIntegral.riemannSum π g (CanonicalWienerSpace.path ω) t = itoRiemannSum π g t ω := by
+  simp only [follmerIntegral.riemannSum, itoRiemannSum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rcases le_total (π.left i) t with h | h
+  · rw [min_eq_left h]
+  · rw [min_eq_right h, min_eq_right (h.trans (π.left_lt_right i).le)]
+    simp
+
 /-- **Subgoal** (P53.D, pathwise integral of `∇F_m` is `J_m`): if for every `m`,
 `sup_{t ≤ T} |S_n^m(t) - J_m(t)| → 0` almost surely, then outside one null set (countably many
 `m`), `∫_0^t ∇F_m(B(s)) d^π B(s) = J_m(t)` for every `m` and every `t ∈ [0, T]`. -/
@@ -355,7 +368,17 @@ theorem ae_follmerIntegral_eq {π : ℕ → Partition T} (x : Rd d) (g : ℕ →
         (𝓝 0)) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ m, ∀ t ∈ Icc 0 T,
       follmerIntegral π (g m) (CanonicalWienerSpace.path ω) t = J m t ω := by
-  sorry
+  filter_upwards [ae_all_iff.2 h] with ω hω m t ht
+  have hlim : Tendsto (fun n => follmerIntegral.riemannSum (π n) (g m)
+      (CanonicalWienerSpace.path ω) t) atTop (𝓝 (J m t ω)) := by
+    simp_rw [riemannSum_path_eq_itoRiemannSum]
+    rw [tendsto_iff_edist_tendsto_0]
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (hω m) (fun _ => zero_le)
+      fun n => ?_
+    rw [edist_eq_enorm_sub]
+    exact le_iSup₂ (f := fun t (_ : t ∈ Icc 0 T) =>
+      ‖itoRiemannSum (π n) (g m) t ω - J m t ω‖ₑ) t ht
+  exact hlim.limUnder_eq
 
 /-- **Subgoal** (P53.D, `D_m^R → 0`): for `D_m^R(t) := ∫_0^{t∧τ_R} (g_m(B) - G(B)) dB`, BDG and
 Tonelli with `∑_m E ∫_0^{T∧τ_R} |g_m(B(s)) - G(B(s))|² ds < ∞` (bounded through `H_R`) give
@@ -389,19 +412,6 @@ theorem ae_stopped_eq_sub (x₀ : Rd d) {R : ℕ} (hR : 1 ≤ R) (g G : Rd d →
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, CanonicalWienerSpace.exitTime R ω = ⊤ →
       ∀ t ∈ Icc 0 T, D t ω = Jm t ω - J t ω := by
   sorry
-
-/-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
-the pathwise integral (Theorem 5.1) along `B` equals the paper's `S_n^m(t)`; for `t_i > t` both
-increments vanish. -/
-theorem riemannSum_path_eq_itoRiemannSum (π : Partition T) (g : Rd d → Rd d) (t : ℝ)
-    (ω : CanonicalWienerSpace d T) :
-    follmerIntegral.riemannSum π g (CanonicalWienerSpace.path ω) t = itoRiemannSum π g t ω := by
-  simp only [follmerIntegral.riemannSum, itoRiemannSum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rcases le_total (π.left i) t with h | h
-  · rw [min_eq_left h]
-  · rw [min_eq_right h, min_eq_right (h.trans (π.left_lt_right i).le)]
-    simp
 
 end proposition_5_3
 
