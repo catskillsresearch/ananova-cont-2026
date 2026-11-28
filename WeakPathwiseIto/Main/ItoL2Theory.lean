@@ -258,7 +258,34 @@ theorem exists_merge_grid {t : ℝ} {k k' : ℕ} {s : Fin (k + 1) → ℝ} {s' :
     (hs' : Monotone s') (hs0' : s' 0 = 0) (hst' : s' (Fin.last k') = t) :
     ∃ (k'' : ℕ) (s'' : Fin (k'' + 1) → ℝ), Monotone s'' ∧ s'' 0 = 0 ∧ s'' (Fin.last k'') = t ∧
       (∀ j, ∃ i, s'' i = s j) ∧ ∀ j, ∃ i, s'' i = s' j := by
-  sorry
+  classical
+  set S : Finset ℝ := Finset.univ.image s ∪ Finset.univ.image s' with hS
+  have h0 : (0 : ℝ) ∈ S := Finset.mem_union_left _ (Finset.mem_image.2 ⟨0, Finset.mem_univ _, hs0⟩)
+  have hmem : ∀ j, s j ∈ S := fun j =>
+    Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
+  have hmem' : ∀ j, s' j ∈ S := fun j =>
+    Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
+  have hbd : ∀ y ∈ S, 0 ≤ y ∧ y ≤ t := by
+    intro y hy
+    rcases Finset.mem_union.1 hy with h | h <;> obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 h
+    · exact ⟨hs0 ▸ hs (Fin.zero_le j), hst ▸ hs (Fin.le_last j)⟩
+    · exact ⟨hs0' ▸ hs' (Fin.zero_le j), hst' ▸ hs' (Fin.le_last j)⟩
+  have hne : S.Nonempty := ⟨0, h0⟩
+  have hcard : S.card = (S.card - 1) + 1 := (Nat.succ_pred_eq_of_pos (Finset.card_pos.2 hne)).symm
+  set e := S.orderEmbOfFin hcard
+  have hrange : Set.range e = S := Finset.range_orderEmbOfFin S hcard
+  have hin : ∀ y ∈ S, ∃ i, e i = y := fun y hy => by
+    have : y ∈ Set.range e := by rw [hrange]; exact hy
+    exact this
+  have ht : t ∈ S := hst ▸ hmem _
+  refine ⟨S.card - 1, e, e.monotone, ?_, ?_, fun j => hin _ (hmem j), fun j => hin _ (hmem' j)⟩
+  · rw [show (0 : Fin (S.card - 1 + 1)) = ⟨0, Nat.succ_pos _⟩ from rfl,
+      Finset.orderEmbOfFin_zero hcard (Nat.succ_pos _)]
+    exact le_antisymm (Finset.min'_le _ _ h0) ((hbd _ (Finset.min'_mem _ _)).1)
+  · have := Finset.orderEmbOfFin_last hcard (Nat.succ_pos (S.card - 1))
+    simp only [Nat.add_sub_cancel] at this
+    rw [show Fin.last (S.card - 1) = ⟨S.card - 1, Nat.lt_succ_self _⟩ from rfl, this]
+    exact le_antisymm (hbd _ (Finset.max'_mem _ _)).2 (Finset.le_max' _ _ ht)
 
 /-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
 integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
