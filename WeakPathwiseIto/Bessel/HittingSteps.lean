@@ -804,7 +804,15 @@ shifted path during `[0, T - s]`. -/
 theorem hitAfter_eq_preimage_shift {s : ℝ} (hs : 0 ≤ s) (S : Set (Rd d)) :
     {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} =
       shiftPath s hs ⁻¹' hitEvent d (T - s) S := by
-  sorry
+  ext ω
+  simp only [mem_ofPred_eq, mem_preimage, hitEvent, shiftPath, ContinuousMap.coe_mk]
+  constructor
+  · rintro ⟨t, hst, ht⟩
+    refine ⟨⟨(t : ℝ) - s, by linarith, by linarith [t.2.2]⟩, ?_⟩
+    convert ht using 2
+    ext; simp
+  · rintro ⟨u, hu⟩
+    exact ⟨⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩, by simp; linarith [u.2.1], hu⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on
 `[0,T']`, `0 ≤ T' ≤ T` (M3). -/
