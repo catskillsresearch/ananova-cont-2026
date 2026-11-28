@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:33:34Z",
+ "updated": "2026-11-28T22:34:29Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 193,
  "counts": {
   "open": 62,
   "blocked": 158,
-  "done": 743
+  "done": 744
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 136,
-  "done": 667
+  "done": 668
  },
  "untagged": [],
  "legend": {
@@ -8055,7 +8055,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 86
+    "theorem": 87
    },
    "paperGoal": false,
    "verified": false,
@@ -8080,6 +8080,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
@@ -8910,6 +8911,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.enorm_mollify_rpow_le — subgoal of Theorem 2.6, T5.1e.11: Jensen: `|(f ⋆ ψ (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "label": "eq_of_isWeakDerivative_dim_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eq_of_isWeakDerivative_dim_zero — subgoal of Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -44824,6 +44860,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -48083,6 +48124,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48356,6 +48402,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -69674,6 +69725,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -72874,6 +72930,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -74624,6 +74685,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -75531,6 +75597,11 @@
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
    "to": "Sobolev.WeakDerivativeBasic",
    "kind": "subgoal"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "kind": "uses"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
@@ -77979,6 +78050,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
   },
@@ -78093,6 +78168,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",

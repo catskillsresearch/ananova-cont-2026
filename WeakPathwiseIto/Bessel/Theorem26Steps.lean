@@ -1613,6 +1613,25 @@ theorem memLp_dim_zero (p : ℝ≥0∞) (F : Rd 0 → ℝ) : MemLp F p := by
   have : F = fun _ => F 0 := funext fun x => by rw [Subsingleton.elim x 0]
   rw [this]; exact memLp_const _
 
+/-- **Subgoal** (Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak
+derivative of `F` equals `F`). -/
+theorem eq_of_isWeakDerivative_dim_zero {α : Fin 0 → ℕ} {F g : Rd 0 → ℝ}
+    (h : IsWeakDerivative α F g) : g = F := by
+  obtain ⟨-, -, h⟩ := h
+  have hα : α = 0 := Subsingleton.elim _ _
+  subst hα
+  have : Finite (Rd 0) := Finite.of_subsingleton
+  have h1 := h (fun _ => 1) contDiff_const (Set.toFinite _).isCompact
+  have hc : ∀ G : Rd 0 → ℝ, G = fun _ => G 0 := fun G => funext fun x => by
+    rw [Subsingleton.elim x 0]
+  simp only [IsWeakDerivative.testDeriv_zero, IsWeakDerivative.order, Finset.univ_eq_empty,
+    Finset.sum_empty, pow_zero, one_mul, mul_one] at h1
+  rw [hc F, hc g] at h1
+  have := isProbabilityMeasure_volume_dim_zero
+  have hr : (volume : Measure (Rd 0)).real univ = 1 := by simp [Measure.real]
+  simp only [integral_const, hr, one_smul] at h1
+  rw [hc F, hc g, h1]
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :

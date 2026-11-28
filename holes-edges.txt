@@ -1055,6 +1055,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTrans
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq
@@ -1707,6 +1708,7 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -uses-> Bessel.
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
+Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW -hard-> Bessel.Theorem26Steps
@@ -1762,6 +1764,7 @@ Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
@@ -6025,6 +6028,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_l
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq
@@ -6665,6 +6669,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszT
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq
@@ -7015,6 +7020,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_r
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq
@@ -7197,6 +7203,7 @@ Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Bessel.Th
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -hard-> Sobolev.WeakDerivativeBasic
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero
