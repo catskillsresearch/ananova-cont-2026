@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:44:39Z  
-**`sorry` occurrences:** 206 · 72 open · 162 blocked · 705 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 629} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:45:33Z  
+**`sorry` occurrences:** 206 · 72 open · 162 blocked · 706 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 630} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -216,6 +216,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le` | subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le` | subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le` | subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1` | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le` | subgoal of Theorem 2.6, T5.1e.11: Jensen: `|(f ⋆ ψ | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth` | subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F | 1 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW` | subgoal of Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto` | subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` | 0 |

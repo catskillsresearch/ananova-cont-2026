@@ -601,6 +601,39 @@ theorem integrable_mul_shift {d : ℕ} {h : Rd d → ℝ} (hh : LocallyIntegrabl
     (hψc.comp (continuous_const.sub continuous_id)) (hψcs.comp_homeomorph (Homeomorph.subLeft x))
   simpa [smul_eq_mul] using this
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.11: Jensen: `|(f ⋆ ψ)(x)|^p ≤ (|f|^p ⋆ ψ)(x)` for a continuous
+probability density `ψ`, `p ≥ 1`). -/
+theorem enorm_mollify_rpow_le {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → ℝ}
+    (hh : AEStronglyMeasurable h volume) {ψ : Rd d → ℝ} (hψ0 : ∀ x, 0 ≤ ψ x)
+    (hψc : Continuous ψ) (hψi : Integrable ψ) (hψ1 : ∫ x, ψ x = 1) (x : Rd d) :
+    ‖∫ y, h y * ψ (x - y)‖ₑ ^ p ≤ ∫⁻ y, ‖h y‖ₑ ^ p * ENNReal.ofReal (ψ (x - y)) := by
+  set w : Rd d → ℝ≥0∞ := fun y => ENNReal.ofReal (ψ (x - y)) with hw
+  have hwm : Measurable w :=
+    ENNReal.measurable_ofReal.comp (hψc.comp (continuous_const.sub continuous_id)).measurable
+  have hw1 : ∫⁻ y, w y = 1 := by
+    have hi : Integrable fun y => ψ (x - y) := hψi.comp_sub_left x
+    rw [hw, ← ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun y => hψ0 _),
+      integral_sub_left_eq_self (fun y => ψ y) (μ := volume) x, hψ1, ENNReal.ofReal_one]
+  set ν := volume.withDensity w with hνdef
+  have : IsProbabilityMeasure ν := ⟨by simp [ν, withDensity_apply _ MeasurableSet.univ, hw1]⟩
+  have hν : ∀ g : Rd d → ℝ≥0∞, ∫⁻ y, g y ∂ν = ∫⁻ y, w y * g y := fun g => by
+    rw [hνdef, lintegral_withDensity_eq_lintegral_mul_non_measurable _ hwm
+      (Eventually.of_forall fun y => ENNReal.ofReal_lt_top)]
+    rfl
+  have hJ := eLpNorm'_le_eLpNorm'_of_exponent_le one_pos hp ν
+    (hh.mono_ac (withDensity_absolutelyContinuous _ _))
+  simp only [eLpNorm', ENNReal.rpow_one, one_div, inv_one] at hJ
+  have h1 : ‖∫ y, h y * ψ (x - y)‖ₑ ≤ ∫⁻ y, ‖h y‖ₑ ∂ν := by
+    rw [hν]
+    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq (lintegral_congr fun y => ?_))
+    rw [enorm_mul, Real.enorm_of_nonneg (hψ0 _), mul_comm]
+  calc ‖∫ y, h y * ψ (x - y)‖ₑ ^ p ≤ (∫⁻ y, ‖h y‖ₑ ∂ν) ^ p :=
+        ENNReal.rpow_le_rpow h1 (by linarith)
+    _ ≤ ((∫⁻ y, ‖h y‖ₑ ^ p ∂ν) ^ p⁻¹) ^ p := ENNReal.rpow_le_rpow hJ (by linarith)
+    _ = ∫⁻ y, ‖h y‖ₑ ^ p ∂ν := by
+        rw [← ENNReal.rpow_mul, inv_mul_cancel₀ (by linarith), ENNReal.rpow_one]
+    _ = _ := by rw [hν]; exact lintegral_congr fun y => mul_comm _ _
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
