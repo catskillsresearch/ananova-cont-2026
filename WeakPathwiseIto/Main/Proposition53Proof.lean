@@ -723,6 +723,24 @@ theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
   have := @isProgressive_comp_path_of_measurable
   sorry
 
+/-- **Subgoal** (P53.D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each
+`W^i_0 = 0` a.s.). -/
+theorem ae_B_zero_eq (x : Rd d) (hT : 0 ≤ T) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, CanonicalWienerSpace.B 0 ω = x := by
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) x
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) x
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  rw [hP, ae_map_iff hG (measurableSet_eq_fun (measurable_B 0) measurable_const)]
+  have h0 : ∀ᵐ ω' ∂Q, ∀ i, W i 0 ω' = 0 :=
+    ae_all_iff.2 fun i => (hB i).toIsPreBrownianReal.eval_zero_ae_eq_zero
+  filter_upwards [h0] with ω' hω'
+  have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT⟩
+  simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
+
 /-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
 `E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`. -/
 theorem lintegral_comp_path_sq_lt_top (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
@@ -730,7 +748,84 @@ theorem lintegral_comp_path_sq_lt_top (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥
     ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2)
       ∂CanonicalWienerSpace.P (T := T) x < ∞ := by
   have := @lintegral_increment_sq
-  sorry
+  have := @ae_B_zero_eq
+  rcases le_or_gt T 0 with hT | hT
+  · simp [Ioc_eq_empty_of_le hT]
+  set P := CanonicalWienerSpace.P (T := T) x
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  set c : ℝ := ‖g x‖ with hc
+  set A : ℝ≥0∞ := ENNReal.ofReal (2 * c ^ 2) with hA
+  set C : ℝ≥0∞ := ENNReal.ofReal (2 * (K : ℝ) ^ 2) with hC
+  have hpt : ∀ y : Rd d, ‖g y‖ₑ ^ 2 ≤ A + C * ‖y - x‖ₑ ^ 2 := by
+    intro y
+    have h1 : ‖g y‖ ≤ c + K * ‖y - x‖ := by
+      have h := hg.dist_le_mul y x
+      rw [dist_eq_norm, dist_eq_norm] at h
+      linarith [norm_sub_norm_le (g y) (g x)]
+    have h2 : ‖g y‖ ^ 2 ≤ 2 * c ^ 2 + 2 * (K : ℝ) ^ 2 * ‖y - x‖ ^ 2 := by
+      have h3 : ‖g y‖ ^ 2 ≤ (c + K * ‖y - x‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+      nlinarith [sq_nonneg (c - K * ‖y - x‖)]
+    rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _),
+      ← ENNReal.ofReal_pow (norm_nonneg _), hA, hC, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    exact ENNReal.ofReal_le_ofReal h2
+  set Φ : CanonicalWienerSpace d T × ℝ → ℝ≥0∞ := fun q =>
+    ‖q.1 (projIcc 0 T hT.le q.2) - q.1 (projIcc 0 T hT.le 0)‖ₑ ^ 2 with hΦdef
+  have hΦ : Measurable Φ := by
+    have hc1 : Continuous fun q : CanonicalWienerSpace d T × ℝ => q.1 (projIcc 0 T hT.le q.2) :=
+      continuous_fst.eval ((continuous_projIcc).comp continuous_snd)
+    have hc2 : Continuous fun q : CanonicalWienerSpace d T × ℝ => q.1 (projIcc 0 T hT.le 0) :=
+      continuous_fst.eval continuous_const
+    exact ((hc1.sub hc2).measurable.enorm).pow_const 2
+  have hBΦ : ∀ ω, ∀ u ∈ Ioc 0 T,
+      ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2 = Φ (ω, u) := by
+    intro ω u hu
+    have huI : u ∈ Icc 0 T := Ioc_subset_Icc_self hu
+    have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
+    simp only [hΦdef, CanonicalWienerSpace.B, huI, h0I, dite_true, projIcc_of_mem hT.le huI,
+      projIcc_of_mem hT.le h0I]
+  have hI : ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+      ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2) ∂P ≤
+        ENNReal.ofReal (d * T) * volume (Ioc 0 T) := by
+    calc ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+          ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2) ∂P
+        = ∫⁻ ω, (∫⁻ u in Ioc 0 T, Φ (ω, u)) ∂P :=
+          lintegral_congr fun ω => setLIntegral_congr_fun measurableSet_Ioc
+            fun u hu => hBΦ ω u hu
+      _ = ∫⁻ u in Ioc 0 T, ∫⁻ ω, Φ (ω, u) ∂P :=
+          lintegral_lintegral_swap (f := fun ω u => Φ (ω, u)) hΦ.aemeasurable
+      _ = ∫⁻ u in Ioc 0 T, ENNReal.ofReal (d * u) := by
+          refine setLIntegral_congr_fun measurableSet_Ioc fun u hu => ?_
+          rw [← sub_zero u, ← lintegral_increment_sq x le_rfl hu.1.le hu.2, sub_zero]
+          exact lintegral_congr fun ω => (hBΦ ω u hu).symm
+      _ ≤ ∫⁻ u in Ioc 0 T, ENNReal.ofReal (d * T) :=
+          setLIntegral_mono' measurableSet_Ioc fun u hu =>
+            ENNReal.ofReal_le_ofReal (by gcongr; exact hu.2)
+      _ = ENNReal.ofReal (d * T) * volume (Ioc 0 T) := setLIntegral_const _ _
+  calc ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2) ∂P
+      ≤ ∫⁻ ω, (∫⁻ u in Ioc 0 T, (A + C *
+          ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2)) ∂P := by
+        refine lintegral_mono_ae ?_
+        filter_upwards [ae_B_zero_eq x hT.le] with ω hω
+        refine lintegral_mono fun u => ?_
+        rw [hω]
+        exact hpt _
+    _ = A * volume (Ioc 0 T) + C * ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+          ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2) ∂P := by
+        rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        have : ∀ ω : CanonicalWienerSpace d T, (∫⁻ u in Ioc 0 T, (A + C *
+            ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2)) =
+            A * volume (Ioc 0 T) + C * ∫⁻ u in Ioc 0 T,
+              ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B 0 ω‖ₑ ^ 2 := fun ω => by
+          rw [lintegral_add_left measurable_const, setLIntegral_const,
+            lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        simp_rw [this]
+        rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
+    _ < ∞ := by
+        refine ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_,
+          ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hI.trans_lt
+            (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_))⟩ <;>
+        simp
 
 /-- **Subgoal** (P53.D, existence of `J_m`): for globally Lipschitz `g` (the paper's `∇F_m`,
 `F_m ∈ C^2_b`), `J_m(t) = ∫_0^t g(B(s)) dB(s)` exists as an `L²` stochastic integral with
