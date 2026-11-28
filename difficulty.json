@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T17:46:02Z",
+ "updated": "2026-11-28T17:46:17Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 55,
    "T3": 34,
    "T4": 20,
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.memLp_two_of_bounded",
-   "score": 19.8,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "50 tokens; 1 binders; cites 0",
-   "features": {
-    "tokens": 50,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, bounded measurable random vectors are `L²`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
@@ -3379,16 +3361,34 @@
    "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
   },
   {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "score": 56.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "66 tokens; 2 binders; cites 6; 8 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 6,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 48 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 47 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 48,
+    "deep": 47,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3505,24 +3505,6 @@
    "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-   "score": 57.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "66 tokens; 2 binders; cites 6; 9 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 2,
-    "uses": 6,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, density"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
    "score": 58.7,
    "tier": "T4",
@@ -3563,12 +3545,12 @@
    "score": 59.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "66 tokens; 2 binders; cites 8; 15 more unfinished underneath",
+   "reason": "66 tokens; 2 binders; cites 8; 14 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 2,
     "uses": 8,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4147,12 +4129,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 61 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 60 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 61,
+    "deep": 60,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4530,12 +4512,12 @@
    "score": 86.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "53 tokens; 2 binders; cites 10; 36 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+   "reason": "53 tokens; 2 binders; cites 10; 35 more unfinished underneath; heavy: Doob, Borel–Cantelli",
    "features": {
     "tokens": 53,
     "binders": 2,
     "uses": 10,
-    "deep": 36,
+    "deep": 35,
     "heavy": [
      "Doob",
      "Borel–Cantelli"
@@ -4631,12 +4613,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 58 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 57 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 58,
+    "deep": 57,
     "heavy": [
      "Itô integral"
     ],
@@ -4769,12 +4751,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 84 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 83 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 84,
+    "deep": 83,
     "heavy": [
      "Itô integral"
     ],

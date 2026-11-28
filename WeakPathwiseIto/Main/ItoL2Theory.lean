@@ -709,7 +709,8 @@ theorem measurable_sample {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : 
 theorem memLp_two_of_bounded (x : Rd d) {ξ : CanonicalWienerSpace d T → Rd d}
     (hξ : Measurable ξ) {C : ℝ} (hC : ∀ ω, ‖ξ ω‖ ≤ C) :
     MemLp ξ 2 (CanonicalWienerSpace.P (T := T) x) := by
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  exact MemLp.of_bound hξ.aestronglyMeasurable C (ae_of_all _ hC)
 
 /-- **Subgoal** (L2.E, left-endpoint sampling of a continuous path converges): for `H(·, ω)`
 continuous and `u ∈ (0, t]`, `H(η_n(u)) → H(u)` along the dyadic grids of `[0, t]`. -/
