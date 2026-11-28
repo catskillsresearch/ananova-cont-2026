@@ -80,7 +80,16 @@ theorem ae_tendsto_zero_of_tsum_lintegral_lt_top {Ω : Type*} [MeasurableSpace �
 path has `τ_R = ∞` for some integer `R ≥ 1`. -/
 theorem exists_exitTime_eq_top (ω : CanonicalWienerSpace d T) :
     ∃ R : ℕ, 1 ≤ R ∧ CanonicalWienerSpace.exitTime R ω = ⊤ := by
-  sorry
+  refine ⟨⌈‖ω‖⌉₊ + 1, by omega, ?_⟩
+  unfold CanonicalWienerSpace.exitTime
+  refine iInf_eq_top.2 fun t => iInf_eq_top.2 fun h => absurd h (not_le.2 ?_)
+  have hB : ‖CanonicalWienerSpace.B (t : ℝ) ω‖ ≤ ‖ω‖ := by
+    unfold CanonicalWienerSpace.B
+    split_ifs with ht
+    · exact ω.norm_coe_le_norm _
+    · simp
+  push_cast
+  linarith [Nat.le_ceil ‖ω‖]
 
 /-- **Subgoal** (P53.C, `H_R ∈ L¹`): for Borel `g_m`, `G` with
 `∑_m ‖g_m - G‖²_{L²(B_R)} < ∞`, the function `H_R := 1_{B_R} ∑_m |g_m - G|²` has finite
