@@ -56,7 +56,17 @@ theorem exponents : (3 / 2 : ℝ) * (6 + 1 / 2) < 10 ∧ (3 / 2 : ℝ) * 6 < 10 
 /-- **Subgoal** (Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d`). -/
 theorem integrableOn_ball_rpow {d : ℕ} {a : ℝ} (ha : a < d) (r : ℝ) :
     IntegrableOn (fun x : Rd d => ‖x‖ ^ (-a)) (Metric.ball 0 r) := by
-  sorry
+  rcases Nat.eq_zero_or_pos d with hd | hd
+  · subst hd
+    have hc : (fun x : Rd 0 => ‖x‖ ^ (-a)) = fun _ => (0 : ℝ) ^ (-a) := by
+      funext x; rw [Subsingleton.elim x 0, norm_zero]
+    rw [hc]
+    exact integrableOn_const measure_ball_lt_top.ne
+  · have hfr : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+    refine integrableOn_ball_of_norm_le_rpow (μ := volume) (C := 1) (by rw [hfr]; exact hd)
+      (by rw [hfr]; exact ha) (Eventually.of_forall fun x => ?_)
+      ((measurable_norm.pow_const _).aestronglyMeasurable)
+    rw [one_mul, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
 
 /-- **Subgoal** (Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for
 `a ≥ d ≥ 1`). -/

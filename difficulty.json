@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T17:40:07Z",
+ "updated": "2026-11-28T17:40:21Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 8,
+   "T1": 7,
    "T2": 55,
    "T3": 33,
    "T4": 20,
@@ -53,24 +53,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "score": 19.3,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "47 tokens; 1 binders; cites 0",
-   "features": {
-    "tokens": 47,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
@@ -2657,12 +2639,12 @@
    "score": 34.3,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "8 tokens; 0 binders; cites 2; 21 more unfinished underneath",
+   "reason": "8 tokens; 0 binders; cites 2; 20 more unfinished underneath",
    "features": {
     "tokens": 8,
     "binders": 0,
     "uses": 2,
-    "deep": 21,
+    "deep": 20,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2743,6 +2725,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0`"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
+   "score": 37.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 1 binders; cites 2; 7 more unfinished underneath",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 2,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
    "score": 37.3,
    "tier": "T3",
@@ -2783,12 +2783,12 @@
    "score": 38.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "6 tokens; 0 binders; cites 3; 12 more unfinished underneath",
+   "reason": "6 tokens; 0 binders; cites 3; 11 more unfinished underneath",
    "features": {
     "tokens": 6,
     "binders": 0,
     "uses": 3,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2813,24 +2813,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
-   "score": 38.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "43 tokens; 1 binders; cites 2; 8 more unfinished underneath",
-   "features": {
-    "tokens": 43,
-    "binders": 1,
-    "uses": 2,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
@@ -2941,6 +2923,24 @@
    "paper": "subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "score": 41.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "5 tokens; 0 binders; cites 7; 7 more unfinished underneath",
+   "features": {
+    "tokens": 5,
+    "binders": 0,
+    "uses": 7,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
    "score": 41.3,
    "tier": "T3",
@@ -2975,6 +2975,24 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
+   "score": 42.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "11 tokens; 0 binders; cites 7; 7 more unfinished underneath",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 7,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
@@ -3013,24 +3031,6 @@
    "paper": "subgoal of L2.M, the isometry for the `L²` integral"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
-   "score": 42.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "5 tokens; 0 binders; cites 7; 8 more unfinished underneath",
-   "features": {
-    "tokens": 5,
-    "binders": 0,
-    "uses": 7,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
    "score": 43.3,
    "tier": "T3",
@@ -3047,24 +3047,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
-   "score": 43.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "11 tokens; 0 binders; cites 7; 8 more unfinished underneath",
-   "features": {
-    "tokens": 11,
-    "binders": 0,
-    "uses": 7,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
@@ -3125,12 +3107,12 @@
    "score": 46.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "11 tokens; 0 binders; cites 5; 17 more unfinished underneath",
+   "reason": "11 tokens; 0 binders; cites 5; 16 more unfinished underneath",
    "features": {
     "tokens": 11,
     "binders": 0,
     "uses": 5,
-    "deep": 17,
+    "deep": 16,
     "heavy": [],
     "cite": false,
     "assembly": false,
