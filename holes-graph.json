@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:51:00Z",
+ "updated": "2026-11-28T17:51:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 241,
+ "sorryCount": 240,
  "counts": {
-  "open": 108,
+  "open": 107,
   "blocked": 158,
-  "done": 570
+  "done": 571
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 108,
+  "open": 107,
   "blocked": 137,
-  "done": 494
+  "done": 495
  },
  "untagged": [],
  "legend": {
@@ -19964,9 +19964,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 26,
+   "sorryCount": 25,
    "holes": [
-    "not_integrableOn_ball_rpow",
     "lintegral_kernel_tail",
     "lintegral_kernel_near",
     "gradient_rpow_norm",
@@ -20067,11 +20066,10 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "26 sorry: not_integrableOn_ball_rpow, lintegral_kernel_tail, lintegral_kernel_near, gradient_rpow_norm, norm_iteratedFDeriv_rpow_norm_le, contDiffOn_counterexample, norm_iteratedFDeriv_counterexample_le, norm_gradient_counterexample, exists_shrinking_cutoff, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_integrableOn_norm_gradient_sq, not_memWLoc_counterexample"
+   "detail": "25 sorry: lintegral_kernel_tail, lintegral_kernel_near, gradient_rpow_norm, norm_iteratedFDeriv_rpow_norm_le, contDiffOn_counterexample, norm_iteratedFDeriv_counterexample_le, norm_gradient_counterexample, exists_shrinking_cutoff, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_integrableOn_norm_gradient_sq, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -21753,10 +21751,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.not_integrableOn_ball_rpow"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21765,11 +21761,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -21778,23 +21773,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.not_integrableOn_ball_rpow — subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 22.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "64 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 64,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.not_integrableOn_ball_rpow — subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
@@ -21834,8 +21813,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow"
+    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample"
    ],
    "detail": "sorry: remark_5_4.not_implied.not_integrableOn_norm_gradient_sq — subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -21898,15 +21876,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 36.5,
+    "score": 35.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "6 tokens; 0 binders; cites 3; 9 more unfinished underneath",
+    "reason": "6 tokens; 0 binders; cites 3; 8 more unfinished underneath",
     "features": {
      "tokens": 6,
      "binders": 0,
      "uses": 3,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -73584,7 +73562,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 2,
-   "T2": 50,
+   "T2": 49,
    "T3": 34,
    "T4": 20,
    "T5": 2

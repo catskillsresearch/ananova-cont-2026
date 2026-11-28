@@ -72,7 +72,19 @@ theorem integrableOn_ball_rpow {d : ℕ} {a : ℝ} (ha : a < d) (r : ℝ) :
 `a ≥ d ≥ 1`). -/
 theorem not_integrableOn_ball_rpow {d : ℕ} (hd : 0 < d) {a : ℝ} (ha : (d : ℝ) ≤ a) {r : ℝ}
     (hr : 0 < r) : ¬ IntegrableOn (fun x : Rd d => ‖x‖ ^ (-a)) (Metric.ball 0 r) := by
-  sorry
+  have hfr : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+  have : Nontrivial (Rd d) := Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [hfr]; exact hd)
+  rw [integrableOn_fun_norm_addHaar (μ := volume) (f := fun y : ℝ => y ^ (-a)), hfr]
+  intro hint
+  have hint' : IntegrableOn (fun y : ℝ => y ^ ((d : ℝ) - 1 - a)) (Ioo 0 r) := by
+    refine hint.congr_fun (fun y hy => ?_) measurableSet_Ioo
+    have hy0 : 0 < y := hy.1
+    simp only [smul_eq_mul]
+    rw [← Real.rpow_natCast y (d - 1), ← Real.rpow_add hy0]
+    congr 1
+    rw [Nat.cast_sub (by omega)]; push_cast; ring
+  rw [intervalIntegral.integrableOn_Ioo_rpow_iff hr] at hint'
+  linarith
 
 /-- **Subgoal** (Remark 5.4 not implied, N1.4: kernel tail
 `∫_{|h| ≥ ρ} |h|^{-(d+σ)} dh ≤ C ρ^{-σ}`, `σ > 0`). -/
