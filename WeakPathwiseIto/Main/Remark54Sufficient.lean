@@ -65,7 +65,7 @@ theorem locallyIntegrable_of_memLp {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f 
 /-- **Subgoal** (Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}`). -/
 theorem memW_one_of_memW_two {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW 2 p F) :
     MemW 1 p F := by
-  sorry
+  exact ⟨hF.1, fun α hα => hF.2 α (hα.trans (by norm_num))⟩
 
 /-- **Subgoal** (Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the
 `e_i`). -/
