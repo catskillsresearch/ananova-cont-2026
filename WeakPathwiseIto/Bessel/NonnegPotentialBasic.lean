@@ -26,7 +26,7 @@ namespace WeakPathwiseIto
 
 namespace BesselSpace
 
-/-- Positive homogeneity of the potential: `g_α ⋆ (c h) = c (g_α ⋆ h)` for `c ≥ 0`, `α ≠ 0`. -/
+/-- **Subgoal** (Definition 2.7, homogeneity of `g_α ⋆ h`). Positive homogeneity of the potential: `g_α ⋆ (c h) = c (g_α ⋆ h)` for `c ≥ 0`, `α ≠ 0`. -/
 theorem nonnegPotential_const_mul {d : ℕ} {α : ℝ} (hα : α ≠ 0) {c : ℝ} (hc : 0 ≤ c)
     (h : Rd d → ℝ) :
     nonnegPotential d α (fun x => c * h x) =

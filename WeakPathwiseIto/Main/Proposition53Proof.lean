@@ -191,6 +191,13 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
   have := @IsBrownianPolar.iUnion
   sorry
 
+/-- **Subgoal** (P53.C, `τ_R` is a first exit time): for `t ≥ 0`, `t ≤ τ_R` iff the path stays in the
+open ball `B_R` on `[0, t)`. -/
+theorem le_exitTime_iff (R : ℝ) {t : ℝ} (ht : 0 ≤ t) (ω : CanonicalWienerSpace d T) :
+    ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
+      ∀ s : ℝ, 0 ≤ s → s < t → ‖CanonicalWienerSpace.B s ω‖ < R := by
+  sorry
+
 /-- **Subgoal** (P53.C, before `τ_R` the path stays in `B̄_R`): pathwise, the stopped integral of
 `f(B)` over `(0, T]` is at most the integral of `1_{B̄_R} f` along the path (for `0 < u ≤ T` with
 `u ≤ τ_R`, continuity of the path gives `|B(u)| ≤ R`). -/
@@ -200,6 +207,7 @@ theorem lintegral_stopped_le_closedBall (R : ℝ) (f : Rd d → ℝ≥0∞)
         then f (CanonicalWienerSpace.path ω u) else 0) ≤
       ∫⁻ u in Ioc 0 T, (Metric.closedBall (0 : Rd d) R).indicator f
         (CanonicalWienerSpace.path ω u) := by
+  have := @le_exitTime_iff
   sorry
 
 /-- **Subgoal** (P53.C, Tonelli and the Gaussian law of `B(u)` under `ℙ_{x₀}`, density
@@ -243,17 +251,108 @@ theorem exitTime_mono {R R' : ℝ} (h : R ≤ R') (ω : CanonicalWienerSpace d T
   unfold CanonicalWienerSpace.exitTime
   exact iInf_mono fun t => iInf_mono' fun ht => ⟨h.trans ht, le_rfl⟩
 
+/-- **Subgoal** (P53.C, first exit of a continuous path from an open ball, countable form): for
+`t ∈ [0, T]`, `t ≤ τ_R` iff for every `n` there is `m` with `|B(q)| ≤ R - 1/(m+1)` at every rational
+`q ∈ [0, t - 1/(n+1)]` (continuity of the path and compactness of `[0, t - 1/(n+1)]`); this is
+what makes the first exit time a stopping time of the raw natural filtration. -/
+theorem le_exitTime_iff_rat (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) (ω : CanonicalWienerSpace d T) :
+    ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
+      ∀ n : ℕ, ∃ m : ℕ, ∀ q : ℚ, 0 ≤ (q : ℝ) → (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
+        ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1) := by
+  have := @le_exitTime_iff
+  sorry
+
 /-- **Subgoal** (P53.C, `τ_R` is a stopping time): `{t ≤ τ_R} ∈ 𝓕_t` for `t ∈ [0, T]` (it is
 `⋂_{s < t rational} {|B(s)| < R}` up to the path's continuity). -/
 theorem measurableSet_le_exitTime (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) :
     MeasurableSet[IsItoIntegral.naturalSigma d T t]
       {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
+  have := @le_exitTime_iff_rat
+  have := @itoL2.measurable_path_naturalSigma
+  sorry
+
+/-- **Subgoal** (P53.C, the stopping time past `T`): `{t ≤ τ_R} ∈ 𝓕_t` for every `t ≥ 0`. For
+`t ≤ T` this is `measurableSet_le_exitTime`; for `t > T` the path is `0` on `(T, t)`, so the event
+is "the path stays in `B_R` on `[0, T]`, and `0 < R`", which lies in `𝓕_T ⊆ 𝓕_t`. -/
+theorem measurableSet_le_exitTime_of_nonneg (R : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    MeasurableSet[IsItoIntegral.naturalSigma d T t]
+      {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
+  have := @measurableSet_le_exitTime
+  have := @le_exitTime_iff
+  have := @itoL2.naturalSigma_mono
+  have := @itoL2.measurable_path_naturalSigma
+  sorry
+
+/-- **Subgoal** (P53.C, the stopped clock is adapted): for `r ≥ 0`, `ω ↦ τ_R(ω) ∧ r` is
+`𝓕_r`-measurable (its sets `{c ≤ τ_R ∧ r}`, `c ≤ r`, lie in `𝓕_c ⊆ 𝓕_r`). -/
+theorem measurable_min_exitTime (R : ℝ) {r : ℝ} (hr : 0 ≤ r) :
+    Measurable[IsItoIntegral.naturalSigma d T r] (fun ω : CanonicalWienerSpace d T =>
+      min (CanonicalWienerSpace.exitTime R ω) (ENNReal.ofReal r)) := by
+  have := @measurableSet_le_exitTime_of_nonneg
+  have := @itoL2.naturalSigma_mono
+  sorry
+
+/-- **Subgoal** (P53.C, `1_{u ≤ τ_R}` is progressive): for `r ≥ 0`, the set
+`{(u, ω) ∈ [0, r] × Ω : u ≤ τ_R(ω)}` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable (for `u ≤ r`, `u ≤ τ_R` iff
+`u ≤ τ_R ∧ r`, a comparison of two measurable functions of `(u, ω)`). -/
+theorem measurableSet_le_exitTime_prod (R : ℝ) {r : ℝ} (hr : 0 ≤ r) :
+    MeasurableSet[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))
+      (IsItoIntegral.naturalSigma d T r)]
+      {p : Icc (0 : ℝ) r × CanonicalWienerSpace d T |
+        ENNReal.ofReal (p.1 : ℝ) ≤ CanonicalWienerSpace.exitTime R p.2} := by
+  have := @measurable_min_exitTime
+  sorry
+
+/-- **Subgoal** (P53.C, the path through the clamp to `[0, T]`): for `u ≥ 0`,
+`B(u) = ω(proj_{[0,T]} u)` when `u ≤ T`, and `B(u) = 0` otherwise. -/
+theorem path_eq_ite (hT : 0 ≤ T) {u : ℝ} (hu : 0 ≤ u) (ω : CanonicalWienerSpace d T) :
+    CanonicalWienerSpace.path ω u = if u ≤ T then ω (Set.projIcc 0 T hT u) else 0 := by
+  sorry
+
+/-- **Subgoal** (P53.C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`,
+`(u, ω) ↦ ω(proj_{[0,T]} u)` on `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: it is continuous in
+`u` and `𝓕_r`-measurable in `ω` (`measurable_uncurry_of_continuous_of_measurable`). -/
+theorem measurable_projIcc_eval_prod (hT : 0 ≤ T) {r : ℝ} (hr : 0 ≤ r) :
+    Measurable[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))
+      (IsItoIntegral.naturalSigma d T r)]
+      (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => p.2 (Set.projIcc 0 T hT (p.1 : ℝ))) := by
+  have := @itoL2.measurable_path_naturalSigma
+  sorry
+
+/-- **Subgoal** (P53.C, joint measurability of `B`, piecewise): for `r ≥ 0`, `(u, ω) ↦ B(u)(ω)` on
+`[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: glue `ω(proj u)` on `{u ≤ T}` with `0` on
+`{u > T}` (and `B ≡ 0` when `T < 0`). -/
+theorem measurable_path_prod {r : ℝ} (hr : 0 ≤ r) :
+    Measurable[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))
+      (IsItoIntegral.naturalSigma d T r)]
+      (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => CanonicalWienerSpace.path p.2 p.1) := by
+  have := @path_eq_ite
+  have := @measurable_projIcc_eval_prod
+  sorry
+
+/-- **Subgoal** (P53.C, `G(B)` is progressive): for Borel `G`, `(u, ω) ↦ G(B(u)(ω))` is
+progressive (compose the jointly measurable `measurable_path_prod` with `G`). -/
+theorem isProgressive_comp_path_of_measurable {G : Rd d → Rd d} (hG : Measurable G) :
+    IsProgressive (fun u (ω : CanonicalWienerSpace d T) => G (CanonicalWienerSpace.path ω u)) := by
+  have := @measurable_path_prod
+  sorry
+
+/-- **Subgoal** (P53.C, stopping at `τ_R` preserves progressivity): if `H` is progressive, so is
+`1_{u ≤ τ_R} H(u)`, a piecewise function on the set of `measurableSet_le_exitTime_prod`. -/
+theorem isProgressive_stoppedIntegrand_of {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H) (R : ℝ) : IsProgressive (stoppedIntegrand H R) := by
+  have := @measurableSet_le_exitTime_prod
   sorry
 
 /-- **Subgoal** (P53.C, the stopped integrand is progressive): for Borel `G`,
-`(u, ω) ↦ 1_{u ≤ τ_R} G(B(u))` is progressive (`1_{u ≤ τ_R}` is left-continuous and adapted). -/
+`(u, ω) ↦ 1_{u ≤ τ_R} G(B(u))` is progressive. Needs the stopping time property of the first exit
+time `τ_R` for the raw natural filtration (`measurableSet_le_exitTime`, extended to all `t ≥ 0`)
+and joint measurability of the path in `(u, ω)`. -/
 theorem isProgressive_stoppedIntegrand {G : Rd d → Rd d} (hG : Measurable G) (R : ℝ) :
     IsProgressive (stoppedIntegrand (T := T) (fun u ω => G (CanonicalWienerSpace.path ω u)) R) := by
+  have := @measurableSet_le_exitTime
+  have := @isProgressive_comp_path_of_measurable
+  have := @isProgressive_stoppedIntegrand_of
   sorry
 
 /-- **Subgoal** (P53.C, stopping twice): for `R ≤ R'`, stopping at `τ_{R'}` and then at `τ_R`
@@ -367,6 +466,7 @@ theorem elementaryValue_eta_ae_eq (π : Partition T) (g : Rd d → Rd d)
 theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) =>
       g (CanonicalWienerSpace.path ω (π.eta u))) := by
+  have := @itoL2.measurable_path_naturalSigma
   sorry
 
 /-- **Subgoal** (P53.D, `S` as an elementary integral): the Itô Riemann sum is the elementary
@@ -398,6 +498,7 @@ theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0
         (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) ∧
       MemLp (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) 2
         (CanonicalWienerSpace.P (T := T) x) := by
+  have := @itoL2.measurable_path_naturalSigma
   sorry
 
 /-- **Subgoal** (P53.D, `S_n^m` is an elementary integral): since the integrand is a
@@ -522,9 +623,11 @@ theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
         congr 1
         ring
 
-/-- **Subgoal** (P53.D, `g(B(u))` is progressive) for continuous `g`. -/
+/-- **Subgoal** (P53.D, `g(B(u))` is progressive) for continuous `g` (a special case of
+`isProgressive_comp_path_of_measurable`). -/
 theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => g (CanonicalWienerSpace.path ω u)) := by
+  have := @isProgressive_comp_path_of_measurable
   sorry
 
 /-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and

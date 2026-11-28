@@ -475,43 +475,31 @@ theorem memLp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} 
     MemLp (IsItoIntegral.elementaryIntegral s ξ) 2 (CanonicalWienerSpace.P (T := T) x) := by
   sorry
 
+/-- **Subgoal** (L2.E, the canonical process is adapted): `B(u)` is `𝓕_t`-measurable for
+`0 ≤ u ≤ t` (it is `0` for `u > T`); extends `measurable_B_naturalSigma` past `T`. -/
+theorem measurable_path_naturalSigma {u t : ℝ} (hu0 : 0 ≤ u) (hut : u ≤ t) :
+    Measurable[IsItoIntegral.naturalSigma d T t]
+      (fun ω : CanonicalWienerSpace d T => CanonicalWienerSpace.path ω u) := by
+  by_cases huT : u ≤ T
+  · exact measurable_B_naturalSigma ⟨hu0, huT⟩ hut
+  · have : (fun ω : CanonicalWienerSpace d T => CanonicalWienerSpace.path ω u) = fun _ => 0 := by
+      funext ω
+      simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, huT]
+    rw [this]
+    exact measurable_const
+
 /-- **Subgoal** (L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable). -/
 theorem measurable_elementaryIntegral_naturalSigma {k : ℕ} {s : Fin (k + 1) → ℝ}
     (hs : Monotone s) (hs0 : s 0 = 0) {t : ℝ} (hst : s (Fin.last k) ≤ t) (htT : t ≤ T)
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
     (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) :
     Measurable[IsItoIntegral.naturalSigma d T t] (IsItoIntegral.elementaryIntegral s ξ) := by
-  have hres : Measurable[IsItoIntegral.naturalSigma d T t]
-      (fun ω : CanonicalWienerSpace d T => fun (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t}) => ω v) :=
-    comap_measurable _
-  have hpath : ∀ u, 0 ≤ u → u ≤ t →
-      Measurable[IsItoIntegral.naturalSigma d T t] (fun ω => CanonicalWienerSpace.path ω u) := by
-    intro u hu0 hut
-    by_cases huT : u ≤ T
-    · have : (fun ω : CanonicalWienerSpace d T => CanonicalWienerSpace.path ω u) =
-          (fun f : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t} → Rd d => f ⟨⟨u, hu0, huT⟩, hut⟩) ∘
-            (fun ω : CanonicalWienerSpace d T => fun (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t}) => ω v) := by
-        funext ω
-        simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, hu0, huT]
-      rw [this]
-      exact (measurable_pi_apply _).comp hres
-    · have : (fun ω : CanonicalWienerSpace d T => CanonicalWienerSpace.path ω u) = fun _ => 0 := by
-        funext ω
-        simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, huT]
-      rw [this]
-      exact measurable_const
-  have hle : ∀ u, u ≤ t → IsItoIntegral.naturalSigma d T u ≤ IsItoIntegral.naturalSigma d T t := by
-    intro u hut
-    have hproj : Measurable (fun (f : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t} → Rd d)
-        (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ u}) => f ⟨v.1, v.2.trans hut⟩) :=
-      measurable_pi_iff.mpr fun v => measurable_pi_apply _
-    exact Measurable.comap_le (hproj.comp hres)
   have hnn : ∀ j, 0 ≤ s j := fun j => hs0 ▸ hs (Fin.zero_le _)
   have hlt : ∀ j, s j ≤ t := fun j => (hs (Fin.le_last _)).trans hst
   unfold IsItoIntegral.elementaryIntegral
   refine Finset.measurable_sum _ fun j _ => ?_
-  exact ((hξ j).mono (hle _ (hlt _)) le_rfl).inner
-    ((hpath _ (hnn _) (hlt _)).sub (hpath _ (hnn _) (hlt _)))
+  exact ((hξ j).mono (naturalSigma_mono (hlt _)) le_rfl).inner
+    ((measurable_path_naturalSigma (hnn _) (hlt _)).sub (measurable_path_naturalSigma (hnn _) (hlt _)))
 
 /-- **Subgoal** (L2.M, the isometry for differences): for two adapted elementary integrands on
 grids of `[0, t]`, `E |I_n - I'_n|² = E ∫_0^t |H_n - H'_n|²` (common refinement and the

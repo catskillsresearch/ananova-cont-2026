@@ -27,7 +27,7 @@ namespace WeakPathwiseIto
 
 namespace IsWeakDerivative
 
-/-- Weak derivatives are unique almost everywhere (fundamental lemma of the calculus of
+/-- **Subgoal** (Section 2.1, uniqueness of weak derivatives). Weak derivatives are unique almost everywhere (fundamental lemma of the calculus of
 variations). -/
 theorem ae_unique {d : ℕ} {α : Fin d → ℕ} {f g g' : Rd d → ℝ}
     (hg : IsWeakDerivative α f g) (hg' : IsWeakDerivative α f g') : g =ᵐ[volume] g' := by
@@ -48,7 +48,7 @@ theorem ae_unique {d : ℕ} {α : Fin d → ℕ} {f g g' : Rd d → ℝ}
   filter_upwards [h0] with x hx
   exact sub_eq_zero.1 hx
 
-/-- The order-`0` test derivative is the function itself: `D^0 ψ = ψ`. -/
+/-- **Subgoal** (Section 2.1, `D^0 φ = φ`). The order-`0` test derivative is the function itself: `D^0 ψ = ψ`. -/
 theorem testDeriv_zero {d : ℕ} (ψ : Rd d → ℝ) (v : Rd d) :
     IsWeakDerivative.testDeriv 0 ψ v = ψ v := by
   have hdir : IsWeakDerivative.directions (0 : Fin d → ℕ) = [] := by
