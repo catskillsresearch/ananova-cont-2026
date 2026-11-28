@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:46:27Z",
+ "updated": "2026-11-28T21:47:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 707
+  "done": 708
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 631
+  "done": 632
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 70
+    "theorem": 71
    },
    "paperGoal": false,
    "verified": false,
@@ -8023,6 +8023,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -8495,6 +8496,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_besselKernel — subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "label": "eLpNorm_mollify_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤ ‖f‖_p`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤ ‖f‖_p`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
+    "Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift",
+    "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_mollify_le — subgoal of Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤ ‖f‖_p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -44244,6 +44281,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -47293,6 +47335,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47356,6 +47403,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -47723,6 +47775,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -47865,6 +47922,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
    "kind": "uses"
   },
   {
@@ -68639,6 +68701,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -71729,6 +71796,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -73375,6 +73447,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
    "kind": "hard"
   },
   {
@@ -76567,6 +76644,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le"
   },
@@ -76588,7 +76669,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -76748,7 +76829,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
@@ -76793,6 +76874,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",

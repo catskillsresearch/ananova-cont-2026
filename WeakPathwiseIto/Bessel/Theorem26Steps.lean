@@ -657,6 +657,31 @@ theorem lintegral_lintegral_mul_shift {d : ℕ} {F : Rd d → ℝ≥0∞} (hF : 
       (hψm.comp (measurable_id.sub_const y)),
     lintegral_sub_right_eq_self (fun z => ENNReal.ofReal (ψ z)) y, hone, mul_one]
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤
+‖f‖_p`). -/
+theorem eLpNorm_mollify_le {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d → ℝ}
+    (hh : MemLp h (ENNReal.ofReal p)) {ψ : Rd d → ℝ} (hψ0 : ∀ x, 0 ≤ ψ x)
+    (hψc : Continuous ψ) (hψcs : HasCompactSupport ψ) (hψ1 : ∫ x, ψ x = 1) :
+    eLpNorm (fun x => ∫ y, h y * ψ (x - y)) (ENNReal.ofReal p) volume ≤
+      eLpNorm h (ENNReal.ofReal p) volume := by
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp; linarith
+  have hpr : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal (by linarith)
+  have hψi : Integrable ψ := hψc.integrable_of_hasCompactSupport hψcs
+  have hp' : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  have hcm : AEStronglyMeasurable (fun x => ∫ y, h y * ψ (x - y)) volume := by
+    rw [mollify_eq_convolution]
+    exact (hψcs.continuous_convolution_right _ (hh.locallyIntegrable hp') hψc).aestronglyMeasurable
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 ENNReal.ofReal_ne_top hcm,
+    eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 ENNReal.ofReal_ne_top hh.aestronglyMeasurable, hpr]
+  refine ENNReal.rpow_le_rpow ?_ (by have : 0 < p := by linarith
+                                     positivity)
+  calc ∫⁻ x, ‖∫ y, h y * ψ (x - y)‖ₑ ^ p
+      ≤ ∫⁻ x, ∫⁻ y, ‖h y‖ₑ ^ p * ENNReal.ofReal (ψ (x - y)) :=
+        lintegral_mono fun x => enorm_mollify_rpow_le hp hh.aestronglyMeasurable hψ0 hψc hψi hψ1 x
+    _ = ∫⁻ y, ‖h y‖ₑ ^ p :=
+        lintegral_lintegral_mul_shift (hh.aestronglyMeasurable.aemeasurable.enorm.pow_const p)
+          hψ0 hψc hψi hψ1
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
