@@ -628,7 +628,49 @@ theorem exists_truncated_elementary (x : Rd d) {t r : ℝ} (hr : 0 ≤ r) (hrt :
         IsItoIntegral.elementaryIntegral (fun j => min (s j) r) ξ ω) ∧
       ∀ u ω, IsItoIntegral.elementaryValue (fun j => min (s j) r) ξ' u ω =
         if u ≤ r then IsItoIntegral.elementaryValue s ξ u ω else 0 := by
-  sorry
+  classical
+  refine ⟨fun j => if s j.castSucc < r then ξ j else 0,
+    fun a b hab => min_le_min_right r (hs hab), by simp [hs0, hr], by simp [hst, hrt],
+    ?_, ?_, ?_, ?_⟩
+  · intro j
+    by_cases h : s j.castSucc < r
+    · simp only [h, ite_true]; rw [min_eq_left h.le]; exact hξ j
+    · simp only [h, ite_false]; exact measurable_const
+  · intro j
+    by_cases h : s j.castSucc < r
+    · simp only [h, ite_true]; exact hξ2 j
+    · simp only [h, ite_false]; exact MemLp.zero
+  · intro ω
+    unfold IsItoIntegral.elementaryIntegral
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases h : s j.castSucc < r
+    · simp [h]
+    · have h1 : min (s j.castSucc) r = r := min_eq_right (not_lt.1 h)
+      have h2 : min (s j.succ) r = r :=
+        min_eq_right ((not_lt.1 h).trans (hs (Fin.castSucc_le_succ j)))
+      simp [h1, h2]
+  · intro u ω
+    unfold IsItoIntegral.elementaryValue
+    split_ifs with hu
+    · refine Finset.sum_congr rfl fun j _ => ?_
+      by_cases h : s j.castSucc < r
+      · simp only [h, ite_true]
+        rw [min_eq_left h.le]
+        by_cases hm : u ∈ Ioc (s j.castSucc) (s j.succ)
+        · have hm' : u ∈ Ioc (s j.castSucc) (min (s j.succ) r) := ⟨hm.1, le_min hm.2 hu⟩
+          rw [indicator_of_mem hm, indicator_of_mem hm']
+        · have hm' : u ∉ Ioc (s j.castSucc) (min (s j.succ) r) :=
+            fun h' => hm ⟨h'.1, h'.2.trans (min_le_left _ _)⟩
+          rw [indicator_of_notMem hm, indicator_of_notMem hm']
+      · have h1 : min (s j.castSucc) r = r := min_eq_right (not_lt.1 h)
+        have h2 : min (s j.succ) r = r :=
+          min_eq_right ((not_lt.1 h).trans (hs (Fin.castSucc_le_succ j)))
+        have hm : u ∉ Ioc (s j.castSucc) (s j.succ) := fun h' => h (h'.1.trans_le hu)
+        simp only [h, ite_false]
+        rw [h1, h2, indicator_of_notMem hm]
+        simp
+    · refine (Finset.sum_eq_zero fun j _ => ?_)
+      exact indicator_of_notMem (fun h' : u ∈ Ioc _ _ => hu (h'.2.trans (min_le_right _ _))) _
 
 /-- **Subgoal** (L2.M, conditional expectation is continuous on `L²`). -/
 theorem tendsto_eLpNorm_condExp {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
