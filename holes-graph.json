@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:43:45Z",
+ "updated": "2026-11-28T21:44:39Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 704
+  "done": 705
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 628
+  "done": 629
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 67
+    "theorem": 68
    },
    "paperGoal": false,
    "verified": false,
@@ -8040,6 +8040,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -9399,6 +9400,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "label": "integrable_mul_shift",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1e.10: `y ↦ f(y) ψ(x - y)` is integrable for locally integrable `f` and continuous compactly supported `ψ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_mul_shift — subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -44227,6 +44261,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -47414,6 +47453,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -68592,6 +68636,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -71667,6 +71716,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -73298,6 +73352,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "kind": "hard"
   },
   {
@@ -75543,6 +75602,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
   },
   {
@@ -76476,6 +76539,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -83267,6 +83334,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
   },
   {
@@ -83752,6 +83823,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

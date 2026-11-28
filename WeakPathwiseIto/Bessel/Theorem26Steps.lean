@@ -592,6 +592,15 @@ theorem tendsto_eLpNorm_mollify_of_continuous {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
           Real.enorm_of_nonneg hε.le]
     _ ≤ η := hεη.le
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.10: `y ↦ f(y) ψ(x - y)` is integrable for locally integrable `f`
+and continuous compactly supported `ψ`). -/
+theorem integrable_mul_shift {d : ℕ} {h : Rd d → ℝ} (hh : LocallyIntegrable h) {ψ : Rd d → ℝ}
+    (hψc : Continuous ψ) (hψcs : HasCompactSupport ψ) (x : Rd d) :
+    Integrable fun y => h y * ψ (x - y) := by
+  have := hh.integrable_smul_right_of_hasCompactSupport
+    (hψc.comp (continuous_const.sub continuous_id)) (hψcs.comp_homeomorph (Homeomorph.subLeft x))
+  simpa [smul_eq_mul] using this
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
