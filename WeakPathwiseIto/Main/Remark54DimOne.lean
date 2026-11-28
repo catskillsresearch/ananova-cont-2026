@@ -251,7 +251,7 @@ theorem exists_vanish_off_Ioo {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ
 interval). -/
 theorem ac_of_test {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (a b : ℝ) :
     AbsolutelyContinuousOnInterval φ a b := by
-  sorry
+  exact ((hφ.of_le (by exact_mod_cast le_top)).contDiffOn).absolutelyContinuousOnInterval
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R)` is
 the interval integral over `[-R, R]`). -/

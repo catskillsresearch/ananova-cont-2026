@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T17:16:50Z",
+ "updated": "2026-11-28T17:17:04Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 23,
+   "T1": 22,
    "T2": 54,
    "T3": 32,
    "T4": 20,
@@ -18,24 +18,6 @@
   }
  },
  "open": [
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
-   "score": 16.7,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "40 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 40,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every interval"
-  },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
    "score": 16.8,
@@ -3301,6 +3283,24 @@
    "paper": "subgoal of L2.M, the isometry for the `L²` integral"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
+   "score": 43.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 3 binders; cites 3; 2 more unfinished underneath",
+   "features": {
+    "tokens": 83,
+    "binders": 3,
+    "uses": 3,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "score": 44.3,
    "tier": "T3",
@@ -3335,24 +3335,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
-   "score": 44.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "83 tokens; 3 binders; cites 3; 3 more unfinished underneath",
-   "features": {
-    "tokens": 83,
-    "binders": 3,
-    "uses": 3,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
@@ -3739,6 +3721,24 @@
    "paper": "subgoal of L2.M, common refinement"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
+   "score": 55.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "83 tokens; 4 binders; cites 7; 4 more unfinished underneath",
+   "features": {
+    "tokens": 83,
+    "binders": 4,
+    "uses": 7,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
    "score": 56.0,
    "tier": "T4",
@@ -3755,6 +3755,24 @@
     "light": false
    },
    "paper": "subgoal of P53.D, existence of `J_m`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "score": 56.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "66 tokens; 4 binders; cites 7; 6 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 7,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
@@ -3827,42 +3845,6 @@
     "light": false
    },
    "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-   "score": 57.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "83 tokens; 4 binders; cites 7; 5 more unfinished underneath",
-   "features": {
-    "tokens": 83,
-    "binders": 4,
-    "uses": 7,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
-   "score": 57.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "66 tokens; 4 binders; cites 7; 7 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 7,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -3997,6 +3979,24 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
+   "score": 60.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "163 tokens; 8 binders; cites 1; 5 more unfinished underneath",
+   "features": {
+    "tokens": 163,
+    "binders": 8,
+    "uses": 1,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "score": 61.7,
    "tier": "T4",
@@ -4099,36 +4099,18 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "66 tokens; 4 binders; cites 9; 13 more unfinished underneath",
+   "reason": "66 tokens; 4 binders; cites 9; 12 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 4,
     "uses": 9,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-   "score": 62.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "163 tokens; 8 binders; cites 1; 6 more unfinished underneath",
-   "features": {
-    "tokens": 163,
-    "binders": 8,
-    "uses": 1,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
