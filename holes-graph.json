@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:57:31Z",
+ "updated": "2026-11-28T18:57:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 194,
+ "sorryCount": 193,
  "counts": {
   "open": 73,
-  "blocked": 147,
-  "done": 630
+  "blocked": 146,
+  "done": 631
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 73,
-  "blocked": 126,
-  "done": 554
+  "blocked": 125,
+  "done": 555
  },
  "untagged": [],
  "legend": {
@@ -18021,7 +18021,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 15,
+   "sorryCount": 14,
    "holes": [
     "test_comp_single",
     "isWeakDerivative_single_iff",
@@ -18029,7 +18029,6 @@
     "memLp_restrict_compact_of_ae_eq",
     "isWeakDerivative_deriv_of_ac",
     "memWLoc_of_ac",
-    "exists_primitive_test",
     "integral_mul_eq_of_deriv_zero",
     "ae_eq_const_of_deriv_zero",
     "ae_deriv_primitive",
@@ -18101,7 +18100,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
@@ -18113,7 +18111,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "15 sorry: test_comp_single, isWeakDerivative_single_iff, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "14 sorry: test_comp_single, isWeakDerivative_single_iff, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18330,15 +18328,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.ae_eq_const_of_deriv_zero — subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.5,
+    "score": 32.0,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "72 tokens; 4 binders; cites 1; 1 more unfinished underneath",
+    "reason": "72 tokens; 4 binders; cites 1",
     "features": {
      "tokens": 72,
      "binders": 4,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18549,15 +18547,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_ac_of_memWLoc — subgoal of Remark 5.4 dim one, D5.9: (⇒ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 56.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "66 tokens; 4 binders; cites 9; 6 more unfinished underneath",
+    "score": 54.5,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "66 tokens; 4 binders; cites 9; 5 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 9,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18611,15 +18609,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative — subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.2,
+    "score": 47.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "43 tokens; 2 binders; cites 8; 6 more unfinished underneath",
+    "reason": "43 tokens; 2 binders; cites 8; 5 more unfinished underneath",
     "features": {
      "tokens": 43,
      "binders": 2,
      "uses": 8,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -18637,10 +18635,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.exists_primitive_test"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -18649,34 +18645,17 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t) = ∫_{-∞}^t ψ`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.exists_primitive_test — subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 30.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "78 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 78,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.exists_primitive_test — subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
@@ -18940,16 +18919,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.integral_mul_eq_of_deriv_zero — subgoal of Remark 5.4 dim one, D4.3: zero weak derivative gives `∫ u φ = (∫ φ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 55.3,
@@ -22149,12 +22126,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 24 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 23 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 24,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22812,12 +22789,12 @@
     "score": 56.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "77 tokens; 2 binders; cites 4; 11 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4; 10 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23346,15 +23323,15 @@
    ],
    "detail": "proved: remark_5_4.sufficient.memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 39.3,
+    "score": 37.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 2; 9 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 2; 8 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 2,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23413,12 +23390,12 @@
     "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "86 tokens; 4 binders; cites 3; 16 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 15 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -23473,12 +23450,12 @@
     "score": 37.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "41 tokens; 1 binders; cites 1; 11 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1; 10 more unfinished underneath",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -75030,16 +75007,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 13,
+   "T2": 12,
    "T3": 37,
-   "T4": 21,
+   "T4": 22,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 17,
-   "T3": 32,
-   "T4": 44,
+   "T3": 33,
+   "T4": 42,
    "T5": 32
   }
  }

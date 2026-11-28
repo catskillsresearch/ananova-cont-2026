@@ -375,7 +375,42 @@ theorem exists_primitive_test {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ
     (hψc : HasCompactSupport ψ) (h0 : ∫ t, ψ t = 0) :
     ∃ χ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ ∧ HasCompactSupport χ ∧ deriv χ = ψ := by
   have := @exists_test_integral_one
-  sorry
+  obtain ⟨R, hR⟩ := hψc.isCompact.isBounded.subset_closedBall 0
+  have hsupp : ∀ s, R < |s| → ψ s = 0 := by
+    intro s hs
+    by_contra h
+    have := hR (subset_tsupport _ h)
+    rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at this
+    linarith
+  set a : ℝ := -(|R| + 1) with ha
+  have hcont := hψ.continuous
+  refine ⟨fun t => ∫ s in a..t, ψ s, ?_, ?_, ?_⟩
+  · have hd : ∀ t, HasDerivAt (fun t => ∫ s in a..t, ψ s) (ψ t) t := fun t =>
+      (hcont.integral_hasStrictDerivAt a t).hasDerivAt
+    have hderiv : deriv (fun t => ∫ s in a..t, ψ s) = ψ := funext fun t => (hd t).deriv
+    rw [contDiff_infty_iff_deriv]
+    refine ⟨fun t => (hd t).differentiableAt, ?_⟩
+    rw [hderiv]; exact hψ
+  · refine HasCompactSupport.intro (K := Icc a (|R| + 1)) isCompact_Icc fun t ht => ?_
+    simp only [mem_Icc, not_and_or, not_le] at ht
+    rcases ht with ht | ht
+    · rw [intervalIntegral.integral_symm, neg_eq_zero]
+      refine (intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) fun s hs => ?_).trans
+        (by simp)
+      rw [uIcc_of_le ht.le] at hs
+      apply hsupp
+      have : |s| ≥ -s := neg_le_abs s
+      have hRa : R ≤ |R| := le_abs_self R
+      linarith [hs.2]
+    · rw [intervalIntegral.integral_eq_integral_of_support_subset, h0]
+      intro s hs
+      by_contra hn
+      have hs' : |s| ≤ R := by
+        by_contra h; exact hs (hsupp s (not_le.1 h))
+      have hRa : R ≤ |R| := le_abs_self R
+      rw [abs_le] at hs'
+      exact hn ⟨by linarith, by linarith⟩
+  · exact funext fun t => ((hcont.integral_hasStrictDerivAt a t).hasDerivAt).deriv
 
 /-- **Subgoal** (Remark 5.4 dim one, D4.3: zero weak derivative gives
 `∫ u φ = (∫ φ)(∫ u ψ₀)` for every test `φ`). -/
