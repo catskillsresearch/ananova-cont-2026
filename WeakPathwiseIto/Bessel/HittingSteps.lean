@@ -606,8 +606,84 @@ theorem tendsto_dyadicHit (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
     {ω : CanonicalWienerSpace d T} (hω : ω ∈ hitEvent d T U) :
     (∀ᶠ n in atTop, ω ∈ dyadicHitEvent d T n U) ∧
       Tendsto (fun n => dyadicHit n U ω) atTop (𝓝 (firstHit U ω)) := by
-  have := @firstHit_mem_Icc
-  sorry
+  set H := {t : ℝ | ∃ h : t ∈ Icc (0 : ℝ) T, ω ⟨t, h⟩ ∈ U} with hH
+  have hHne : H.Nonempty := by obtain ⟨t0, ht0⟩ := hω; exact ⟨t0, t0.2, ht0⟩
+  have hHbdd : BddBelow H := ⟨0, fun t ⟨h, _⟩ => h.1⟩
+  have hσ : firstHit U ω = sInf H := rfl
+  -- dyadic times in `U`
+  have hdy : ∀ (n k : ℕ), k ≤ 2 ^ n → CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U →
+      (k : ℝ) * T / 2 ^ n ∈ H := by
+    intro n k hk hkU
+    have hmem : (k : ℝ) * T / 2 ^ n ∈ Icc (0 : ℝ) T := by
+      refine ⟨by positivity, ?_⟩
+      rw [div_le_iff₀ (by positivity)]
+      have : (k : ℝ) ≤ 2 ^ n := by exact_mod_cast hk
+      nlinarith
+    refine ⟨hmem, ?_⟩
+    simpa [CanonicalWienerSpace.B, hmem] using hkU
+  -- key claim
+  have hclaim : ∀ ε > 0, ∀ᶠ n in atTop, ∃ k : ℕ, k ≤ 2 ^ n ∧
+      CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U ∧ (k : ℝ) * T / 2 ^ n < sInf H + ε := by
+    intro ε hε
+    obtain ⟨t, ⟨htI, htU⟩, htlt⟩ := exists_lt_of_csInf_lt hHne (lt_add_of_pos_right (sInf H) hε)
+    have hcont : Continuous fun r : ℝ => ω (projIcc 0 T hT r) := ω.continuous.comp continuous_projIcc
+    have hopen : IsOpen ((fun r : ℝ => ω (projIcc 0 T hT r)) ⁻¹' U) := hU.preimage hcont
+    have htmem : t ∈ (fun r : ℝ => ω (projIcc 0 T hT r)) ⁻¹' U := by
+      simp only [mem_preimage, projIcc_of_mem hT htI]; exact htU
+    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 hopen t htmem
+    have hsmall : Tendsto (fun n : ℕ => T * (1 / 2) ^ n) atTop (𝓝 0) := by
+      simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
+        (by norm_num)).const_mul T
+    filter_upwards [hsmall.eventually (gt_mem_nhds hδ)] with n hn
+    have h2 : (0 : ℝ) < 2 ^ n := by positivity
+    have hTn : T / 2 ^ n < δ := by
+      rw [one_div, inv_pow, ← div_eq_mul_inv] at hn; exact hn
+    rcases hT.eq_or_lt with h0 | hTpos
+    · subst h0
+      have ht0 : t = 0 := le_antisymm htI.2 htI.1
+      refine ⟨0, by simp, ?_, ?_⟩
+      · have h00 : (0 : ℝ) ∈ Icc (0:ℝ) 0 := ⟨le_rfl, le_rfl⟩
+        subst ht0
+        simpa [CanonicalWienerSpace.B, h00] using htU
+      · simpa [ht0] using htlt
+    · set k := ⌊t * 2 ^ n / T⌋₊ with hk
+      have hx0 : 0 ≤ t * 2 ^ n / T := by have := htI.1; positivity
+      have hkle : (k : ℝ) ≤ t * 2 ^ n / T := Nat.floor_le hx0
+      have hklt : t * 2 ^ n / T < k + 1 := Nat.lt_floor_add_one _
+      have hr_le : (k : ℝ) * T / 2 ^ n ≤ t := by
+        rw [div_le_iff₀ h2]; rw [le_div_iff₀ hTpos] at hkle; linarith
+      have hr_gt : t - T / 2 ^ n < (k : ℝ) * T / 2 ^ n := by
+        rw [div_lt_iff₀ hTpos] at hklt
+        rw [sub_lt_iff_lt_add, ← add_div, lt_div_iff₀ h2]; nlinarith
+      have hk2 : k ≤ 2 ^ n := by
+        refine Nat.floor_le_of_le ?_
+        rw [div_le_iff₀ hTpos]
+        push_cast
+        have := htI.2; nlinarith
+      have hr0 : (0 : ℝ) ≤ (k : ℝ) * T / 2 ^ n := by positivity
+      have hrI : (k : ℝ) * T / 2 ^ n ∈ Icc (0 : ℝ) T := ⟨hr0, hr_le.trans htI.2⟩
+      have hdist : dist ((k : ℝ) * T / 2 ^ n) t < δ := by
+        rw [Real.dist_eq, abs_sub_lt_iff]; constructor <;> linarith
+      have := hball hdist
+      simp only [mem_preimage, projIcc_of_mem hT hrI] at this
+      exact ⟨k, hk2, by simpa [CanonicalWienerSpace.B, hrI] using this, hr_le.trans_lt htlt⟩
+  have hev : ∀ᶠ n in atTop, ω ∈ dyadicHitEvent d T n U := by
+    filter_upwards [hclaim 1 one_pos] with n ⟨k, hk, hkU, _⟩
+    exact ⟨k, hk, hkU⟩
+  -- lower bound
+  have hlow : ∀ n, ω ∈ dyadicHitEvent d T n U → sInf H ≤ dyadicHit n U ω := by
+    rintro n ⟨k, hk, hkU⟩
+    exact le_csInf ⟨_, k, ⟨hk, hkU⟩, rfl⟩ fun r ⟨j, ⟨hj, hjU⟩, hjr⟩ => hjr ▸ csInf_le hHbdd (hdy n j hj hjU)
+  refine ⟨hev, ?_⟩
+  rw [hσ]
+  refine tendsto_order.2 ⟨fun a ha => ?_, fun a ha => ?_⟩
+  · filter_upwards [hev] with n hn using ha.trans_le (hlow n hn)
+  · filter_upwards [hclaim (a - sInf H) (sub_pos.2 ha)] with n ⟨k, hk, hkU, hlt⟩
+    set A := {k : ℕ | k ≤ 2 ^ n ∧ CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U}
+    have hfin : ((fun k : ℕ => (k : ℝ) * T / 2 ^ n) '' A).Finite :=
+      ((Set.finite_Iic (2 ^ n)).subset fun k (hk : k ∈ A) => hk.1).image _
+    calc dyadicHit n U ω ≤ (k : ℝ) * T / 2 ^ n := csInf_le hfin.bddBelow ⟨k, ⟨hk, hkU⟩, rfl⟩
+      _ < a := by linarith
 
 /-- **Subgoal** (Thm 4.2.1 route, E9): at the dyadic first-entrance time the path is in `U`,
 so `v(B) ≥ 1` there. -/
