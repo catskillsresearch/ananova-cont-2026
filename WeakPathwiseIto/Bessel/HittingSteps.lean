@@ -263,7 +263,46 @@ theorem measurableSet_hitEvent {U : Set (Rd d)} (hU : IsOpen U) :
 /-- **Subgoal** (Thm 4.2.1 route, E2): the first hitting time of an open set is measurable. -/
 theorem measurable_firstHit {U : Set (Rd d)} (hU : IsOpen U) :
     Measurable (firstHit (T := T) U) := by
-  sorry
+  obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (Icc (0 : ℝ) T)
+  refine measurable_of_Iio fun a => ?_
+  have hset : firstHit (T := T) U ⁻¹' Iio a =
+      (⋃ s ∈ D, {ω : CanonicalWienerSpace d T | (s : ℝ) < a ∧ ω s ∈ U}) ∪
+        ((hitEvent d T U)ᶜ ∩ {_ω | 0 < a}) := by
+    ext ω
+    rw [mem_preimage, mem_Iio, mem_union, mem_iUnion₂, mem_inter_iff, mem_compl_iff]
+    simp only [mem_ofPred_eq, firstHit]
+    by_cases hω : ω ∈ hitEvent d T U
+    · obtain ⟨t0, ht0⟩ := hω
+      have hne : {t : ℝ | ∃ h : t ∈ Icc (0:ℝ) T, ω ⟨t, h⟩ ∈ U}.Nonempty := ⟨t0, t0.2, ht0⟩
+      have hbdd : BddBelow {t : ℝ | ∃ h : t ∈ Icc (0:ℝ) T, ω ⟨t, h⟩ ∈ U} :=
+        ⟨0, fun t ⟨h, _⟩ => h.1⟩
+      rw [csInf_lt_iff hbdd hne]
+      constructor
+      · rintro ⟨t, ⟨ht, htU⟩, hta⟩
+        left
+        have ho : IsOpen {s : Icc (0:ℝ) T | (s:ℝ) < a ∧ ω s ∈ U} :=
+          (isOpen_lt continuous_subtype_val continuous_const).inter (hU.preimage ω.continuous)
+        obtain ⟨s, hs1, hs2⟩ := hDd.exists_mem_open ho ⟨⟨t, ht⟩, hta, htU⟩
+        exact ⟨s, hs1, hs2⟩
+      · rintro (⟨s, -, hsa, hsU⟩ | ⟨hn, -⟩)
+        · exact ⟨s, ⟨s.2, hsU⟩, hsa⟩
+        · exact absurd ⟨t0, ht0⟩ hn
+    · have hemp : {t : ℝ | ∃ h : t ∈ Icc (0:ℝ) T, ω ⟨t, h⟩ ∈ U} = ∅ := by
+        ext t
+        simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
+        rintro ⟨h, ht⟩
+        exact hω ⟨⟨t, h⟩, ht⟩
+      rw [hemp, Real.sInf_empty]
+      constructor
+      · intro ha
+        exact Or.inr ⟨hω, ha⟩
+      · rintro (⟨s, -, hsa, hsU⟩ | ⟨-, ha⟩)
+        · exact absurd ⟨s, hsU⟩ hω
+        · exact ha
+  rw [hset]
+  refine (MeasurableSet.biUnion hDc fun s _ => ?_).union ((measurableSet_hitEvent hU).compl.inter ?_)
+  · exact (MeasurableSet.const _).inter ((continuous_eval_const s).measurable hU.measurableSet)
+  · exact MeasurableSet.const _
 
 /-- **Subgoal** (Thm 4.2.1 route, E3): on the hitting event, `σ_U ∈ [0, T]`. -/
 theorem firstHit_mem_Icc {S : Set (Rd d)} {ω : CanonicalWienerSpace d T}
