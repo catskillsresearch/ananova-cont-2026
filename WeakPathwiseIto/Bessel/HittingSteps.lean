@@ -246,7 +246,19 @@ theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf
 /-- **Subgoal** (Thm 4.2.1 route, E1): hitting an open set is an event (rational times). -/
 theorem measurableSet_hitEvent {U : Set (Rd d)} (hU : IsOpen U) :
     MeasurableSet (hitEvent d T U) := by
-  sorry
+  obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (Icc (0 : ℝ) T)
+  have hset : hitEvent d T U = ⋃ s ∈ D, {ω : CanonicalWienerSpace d T | ω s ∈ U} := by
+    ext ω
+    simp only [hitEvent, mem_ofPred_eq, mem_iUnion, exists_prop]
+    constructor
+    · rintro ⟨t, ht⟩
+      obtain ⟨s, hs1, hs2⟩ := hDd.exists_mem_open (hU.preimage ω.continuous) ⟨t, ht⟩
+      exact ⟨s, hs1, hs2⟩
+    · rintro ⟨s, -, hs⟩
+      exact ⟨s, hs⟩
+  rw [hset]
+  exact MeasurableSet.biUnion hDc fun s _ =>
+    (continuous_eval_const s).measurable hU.measurableSet
 
 /-- **Subgoal** (Thm 4.2.1 route, E2): the first hitting time of an open set is measurable. -/
 theorem measurable_firstHit {U : Set (Rd d)} (hU : IsOpen U) :
