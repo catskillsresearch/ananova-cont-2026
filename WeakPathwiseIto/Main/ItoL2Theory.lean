@@ -919,7 +919,11 @@ theorem ae_eq_of_tendsto_ae_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : M
 theorem isL2ItoIntegral_congr_ae (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
     {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (h : I' =ᵐ[CanonicalWienerSpace.P (T := T) x] I) : IsL2ItoIntegral x H t I' := by
-  sorry
+  obtain ⟨hP, hm, hfin, k, s, ξ, hs, hξ, hξm, hconv, hI⟩ := hI
+  refine ⟨hP, hm.ae_eq h.symm, hfin, k, s, ξ, hs, hξ, hξm, hconv, ?_⟩
+  refine hI.congr fun n => eLpNorm_congr_ae ?_
+  filter_upwards [h] with ω hω
+  simp only [Pi.sub_apply, hω]
 
 /-- **Subgoal** (L2.E, continuous version): the `L²` integral process has a version with
 continuous paths on `[0, T]` (elementary integral processes are continuous; Doob's `L²`

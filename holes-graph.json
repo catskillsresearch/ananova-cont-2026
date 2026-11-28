@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:28:06Z",
+ "updated": "2026-11-28T16:28:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 292,
+ "sorryCount": 291,
  "counts": {
-  "open": 155,
+  "open": 154,
   "blocked": 161,
-  "done": 498
+  "done": 499
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 155,
+  "open": 154,
   "blocked": 140,
-  "done": 424
+  "done": 425
  },
  "untagged": [],
  "legend": {
@@ -9012,7 +9012,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 51,
+   "sorryCount": 50,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
@@ -9063,7 +9063,6 @@
     "lintegral_sup_elementary_le",
     "exists_tendstoUniformlyOn_of_fast",
     "ae_eq_of_tendsto_ae_of_eLpNorm",
-    "isL2ItoIntegral_congr_ae",
     "exists_continuous_isL2ItoIntegral"
    ],
    "declKinds": {
@@ -9169,7 +9168,6 @@
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
     "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
     "Main.ItoL2Theory::itoL2.iSup_sq_eq",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
@@ -9195,7 +9193,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage"
    ],
-   "detail": "51 sorry: exists_merge_grid, exists_refine_elementary, elementary_sub_same_grid, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, measurable_elementaryIntegral_naturalSigma, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, dyadicGrid_props, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, isProgressive_truncate, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, isL2ItoIntegral_congr_ae, exists_continuous_isL2ItoIntegral"
+   "detail": "50 sorry: exists_merge_grid, exists_refine_elementary, elementary_sub_same_grid, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, measurable_elementaryIntegral_naturalSigma, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, dyadicGrid_props, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, isProgressive_truncate, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -10072,7 +10070,6 @@
     "Main.ItoL2Theory::itoL2.exists_elementary_sub",
     "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le"
@@ -10772,10 +10769,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.isL2ItoIntegral_congr_ae"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -10784,33 +10779,17 @@
    "doc": "**Subgoal** (L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
    "blockers": [],
-   "detail": "sorry: itoL2.isL2ItoIntegral_congr_ae — subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 4.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "54 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 54,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: itoL2.isL2ItoIntegral_congr_ae — subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
@@ -70980,7 +70959,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 52,
+   "T1": 51,
    "T2": 53,
    "T3": 34,
    "T4": 15,
