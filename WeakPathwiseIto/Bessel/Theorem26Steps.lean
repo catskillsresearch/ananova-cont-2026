@@ -1684,6 +1684,15 @@ theorem mem_multiIndices_iff {d k : ℕ} {α : Fin d → ℕ} :
     Finset.single_le_sum (f := α) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
   omega
 
+/-- **Subgoal** (Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the
+Sobolev norm equals the `D^β D` term). -/
+theorem iInf_isWeakDerivative_add_single {d : ℕ} {p : ℝ≥0∞} {j : Fin d} {F D : Rd d → ℝ}
+    (hD : IsWeakDerivative (Pi.single j 1) F D) (β : Fin d → ℕ) :
+    (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative (β + Pi.single j 1) F g), eLpNorm g p volume) =
+      ⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative β D g), eLpNorm g p volume := by
+  refine le_antisymm (le_iInf₂ fun g hg => iInf₂_le g (isWeakDerivative_add_single hD hg))
+    (le_iInf₂ fun g hg => iInf₂_le g (isWeakDerivative_of_add_single hD hg))
+
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/
 theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :

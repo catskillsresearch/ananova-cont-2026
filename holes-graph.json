@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:38:37Z",
+ "updated": "2026-11-28T23:39:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 188,
  "counts": {
   "open": 59,
   "blocked": 142,
   "provisional": 14,
-  "done": 754
+  "done": 755
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 129,
   "provisional": 5,
-  "done": 678
+  "done": 679
  },
  "untagged": [],
  "legend": {
@@ -8038,7 +8038,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 92
+    "theorem": 93
    },
    "paperGoal": false,
    "verified": false,
@@ -8080,6 +8080,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -9610,6 +9611,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "label": "iInf_isWeakDerivative_add_single",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.iInf_isWeakDerivative_add_single — subgoal of Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -44916,6 +44952,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -48335,6 +48376,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48446,6 +48492,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "kind": "uses"
   },
@@ -48478,6 +48529,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
@@ -69846,6 +69902,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -73076,6 +73137,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -74852,6 +74918,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
    "kind": "hard"
   },
   {
@@ -78265,6 +78336,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single"
   },
@@ -78314,6 +78389,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
   },
   {
@@ -78327,6 +78406,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
