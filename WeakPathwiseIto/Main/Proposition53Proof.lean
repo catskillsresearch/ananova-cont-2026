@@ -498,7 +498,54 @@ theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Cont
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) =>
       g (CanonicalWienerSpace.path ω (π.eta u))) := by
   have := @itoL2.measurable_path_naturalSigma
-  sorry
+  classical
+  intro r hr
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  set S : Finset ℝ := insert 0 (Finset.univ.image π.left) with hS
+  have hS0 : ∀ v ∈ S, 0 ≤ v := by
+    intro v hv
+    rcases Finset.mem_insert.1 hv with h | h
+    · exact h.ge
+    · obtain ⟨i, _, rfl⟩ := Finset.mem_image.1 h
+      exact (π.t_mem _).1
+  have hnot : ∀ u, (¬ ∃ i : Fin π.m, u ∈ Ico (π.left i) (π.right i)) → π.eta u = 0 := by
+    intro u hu
+    unfold Partition.eta
+    exact Finset.sum_eq_zero fun i _ => indicator_of_notMem (fun h => hu ⟨i, h⟩) _
+  have hmemS : ∀ u, π.eta u ∈ S := by
+    intro u
+    by_cases h : ∃ i : Fin π.m, u ∈ Ico (π.left i) (π.right i)
+    · obtain ⟨i, hi⟩ := h
+      rw [π.eta_of_mem_Ico hi]
+      exact Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ i))
+    · rw [hnot u h]; exact Finset.mem_insert_self _ _
+  have hle : ∀ u, 0 ≤ u → π.eta u ≤ u := by
+    intro u hu
+    by_cases h : ∃ i : Fin π.m, u ∈ Ico (π.left i) (π.right i)
+    · obtain ⟨i, hi⟩ := h
+      exact (π.eta_le_of_mem_Ico hi).1
+    · rw [hnot u h]; exact hu
+  have hrep : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+      g (CanonicalWienerSpace.path p.2 (π.eta p.1))) =
+      fun p => ∑ v ∈ S, if π.eta p.1 = v then g (CanonicalWienerSpace.path p.2 v) else 0 := by
+    funext p
+    rw [Finset.sum_ite_eq, if_pos (hmemS _)]
+  rw [hrep]
+  refine Finset.measurable_fun_sum _ fun v hv => ?_
+  by_cases hvr : v ≤ r
+  · have hs : MeasurableSet {p : Icc (0 : ℝ) r × CanonicalWienerSpace d T | π.eta p.1 = v} :=
+      (measurableSet_singleton v).preimage
+        (π.measurable_eta.comp (measurable_subtype_coe.comp measurable_fst))
+    exact Measurable.ite hs (hg.measurable.comp
+      ((itoL2.measurable_path_naturalSigma (hS0 v hv) hvr).comp measurable_snd)) measurable_const
+  · have h0 : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+        if π.eta p.1 = v then g (CanonicalWienerSpace.path p.2 v) else 0) = fun _ => 0 := by
+      funext p
+      rw [if_neg]
+      intro h
+      exact hvr (h ▸ (hle _ p.1.2.1).trans p.1.2.2)
+    rw [h0]; exact measurable_const
 
 /-- **Subgoal** (P53.D, `S` as an elementary integral): the Itô Riemann sum is the elementary
 integral on the grid `min(t_j, t)` with coefficients `g(B(t_j))`. -/
