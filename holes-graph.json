@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:45:19Z",
+ "updated": "2026-11-28T16:45:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 277,
+ "sorryCount": 276,
  "counts": {
-  "open": 146,
+  "open": 145,
   "blocked": 155,
-  "done": 513
+  "done": 514
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 146,
+  "open": 145,
   "blocked": 134,
-  "done": 439
+  "done": 440
  },
  "untagged": [],
  "legend": {
@@ -8895,7 +8895,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 49,
+   "sorryCount": 48,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
@@ -8908,7 +8908,6 @@
     "aemeasurable_lintegral_sub_of_isProgressive",
     "aemeasurable_uncurry_of_isProgressive",
     "memLp_elementaryIntegral",
-    "measurable_elementaryIntegral_naturalSigma",
     "lintegral_elementaryIntegral_sub_sq",
     "tendsto_lintegral_sq_of_eLpNorm",
     "tendsto_lintegral_energy",
@@ -9060,7 +9059,6 @@
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
-    "Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.memLp_two_of_bounded",
     "Main.ItoL2Theory::itoL2.monotone_iSup_dyadic",
@@ -9074,7 +9072,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage"
    ],
-   "detail": "49 sorry: exists_merge_grid, exists_refine_elementary, elementary_sub_same_grid, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, measurable_elementaryIntegral_naturalSigma, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, isProgressive_truncate, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, exists_continuous_isL2ItoIntegral"
+   "detail": "48 sorry: exists_merge_grid, exists_refine_elementary, elementary_sub_same_grid, exists_elementary_sub, eLpNorm_two_sq, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, isProgressive_elementaryValue, aemeasurable_lintegral_sub_of_isProgressive, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, memLp_two_of_bounded, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, isProgressive_movingAverage, norm_movingAverage_le, continuous_movingAverage, tendsto_movingAverage, isProgressive_truncate, norm_truncate_le, tendsto_lintegral_truncate, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, continuousOn_elementaryIntegral_min, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, ae_eq_of_tendsto_ae_of_eLpNorm, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -9480,7 +9478,6 @@
     "Main.Proposition53Steps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral"
    ],
    "detail": "sorry: itoL2.condExp_self_isL2ItoIntegral — subgoal of L2.M, `I(t (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -11351,10 +11348,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.measurable_elementaryIntegral_naturalSigma"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -11363,33 +11358,17 @@
    "doc": "**Subgoal** (L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
    "blockers": [],
-   "detail": "sorry: itoL2.measurable_elementaryIntegral_naturalSigma — subgoal of L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 13.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "101 tokens; 1 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 101,
-     "binders": 1,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: itoL2.measurable_elementaryIntegral_naturalSigma — subgoal of L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.measurable_sample",
@@ -70653,7 +70632,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 41,
+   "T1": 40,
    "T2": 55,
    "T3": 34,
    "T4": 15,
