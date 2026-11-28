@@ -241,7 +241,19 @@ theorem eLpNorm_le_fderiv_of_contDiff {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : 
     ∃ C : ℝ≥0, ∀ u : Rd d → ℝ, ContDiff ℝ 1 u → HasCompactSupport u →
       eLpNorm u (ENNReal.ofReal (d * r / (d - r))) volume ≤
         C * eLpNorm (fderiv ℝ u) (ENNReal.ofReal r) volume := by
-  sorry
+  have hr0 : 0 < r := by linarith
+  have hdr : 0 < (d : ℝ) - r := by linarith
+  have hd : 0 < (d : ℝ) := by linarith
+  refine ⟨SNormLESNormFDerivOfEqConst ℝ (volume : Measure (Rd d)) r.toNNReal, fun u hu hc => ?_⟩
+  have key := eLpNorm_le_eLpNorm_fderiv_of_eq (μ := (volume : Measure (Rd d))) hu hc
+    (p := r.toNNReal) (p' := (d * r / (d - r)).toNNReal)
+    (by rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hr0.le]; exact hr)
+    (by rw [finrank_euclideanSpace_fin]; exact_mod_cast hd)
+    (by
+      rw [finrank_euclideanSpace_fin, Real.coe_toNNReal _ (by positivity),
+        NNReal.coe_inv, Real.coe_toNNReal _ hr0.le]
+      field_simp)
+  simpa [ENNReal.ofReal] using key
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.2: `‖Du(x)‖ = |∇u(x)|`). -/
 theorem norm_fderiv_eq_norm_gradient {d : ℕ} (u : Rd d → ℝ) (x : Rd d) :

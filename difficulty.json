@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:06:40Z",
+ "updated": "2026-11-28T18:06:55Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 36,
+   "T2": 35,
    "T3": 35,
    "T4": 20,
    "T5": 2
@@ -161,24 +161,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
-   "score": 26.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "78 tokens; 2 binders; cites 0",
-   "features": {
-    "tokens": 78,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
@@ -2459,12 +2441,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 21 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 20 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 21,
+    "deep": 20,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2527,6 +2509,24 @@
    "paper": "subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB`"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "score": 45.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 4 binders; cites 2; 4 more unfinished underneath",
+   "features": {
+    "tokens": 92,
+    "binders": 4,
+    "uses": 2,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "score": 46.0,
    "tier": "T3",
@@ -2545,6 +2545,24 @@
    "paper": "subgoal of L2.M, uniqueness"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "score": 46.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "76 tokens; 4 binders; cites 3; 4 more unfinished underneath",
+   "features": {
+    "tokens": 76,
+    "binders": 4,
+    "uses": 3,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
    "score": 46.8,
    "tier": "T3",
@@ -2561,42 +2579,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
-   "score": 46.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "92 tokens; 4 binders; cites 2; 5 more unfinished underneath",
-   "features": {
-    "tokens": 92,
-    "binders": 4,
-    "uses": 2,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-   "score": 48.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "76 tokens; 4 binders; cites 3; 5 more unfinished underneath",
-   "features": {
-    "tokens": 76,
-    "binders": 4,
-    "uses": 3,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
@@ -3113,6 +3095,24 @@
    "paper": "subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "score": 59.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "125 tokens; 2 binders; cites 8; 4 more unfinished underneath",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 8,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -3151,22 +3151,22 @@
    "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
-   "score": 61.3,
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
+   "score": 61.2,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "125 tokens; 2 binders; cites 8; 5 more unfinished underneath",
+   "reason": "148 tokens; 5 binders; cites 4; 2 more unfinished underneath",
    "features": {
-    "tokens": 125,
-    "binders": 2,
-    "uses": 8,
-    "deep": 5,
+    "tokens": 148,
+    "binders": 5,
+    "uses": 4,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -3265,24 +3265,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-   "score": 62.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "148 tokens; 5 binders; cites 4; 3 more unfinished underneath",
-   "features": {
-    "tokens": 148,
-    "binders": 5,
-    "uses": 4,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
@@ -3467,12 +3449,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 31 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 30 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 31,
+    "deep": 30,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3525,12 +3507,12 @@
    "score": 71.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "138 tokens; 2 binders; cites 12; 11 more unfinished underneath",
+   "reason": "138 tokens; 2 binders; cites 12; 10 more unfinished underneath",
    "features": {
     "tokens": 138,
     "binders": 2,
     "uses": 12,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
