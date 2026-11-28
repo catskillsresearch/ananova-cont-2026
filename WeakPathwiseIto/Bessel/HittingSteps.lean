@@ -312,6 +312,17 @@ theorem lintegral_fin_prod_eq_prod {n : ℕ} {E : Fin n → Type*}
             (Finset.measurable_prod _ fun i _ => (hf i.succ).comp (measurable_pi_apply i)).aemeasurable]
         _ = ∏ i, ∫⁻ x, f i x ∂(μ i) := by rw [Fin.prod_univ_succ]
 
+/-- **Subgoal** (Thm 4.2.1 route, M2.3; Tonelli over a finite index type): `M2.2` for a general
+`Fintype` index. -/
+theorem lintegral_pi_prod_eq_prod {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*}
+    [∀ i, MeasurableSpace (α i)] {μ : ∀ i, Measure (α i)} [∀ i, SigmaFinite (μ i)]
+    {f : ∀ i, α i → ℝ≥0∞} (hf : ∀ i, Measurable (f i)) :
+    ∫⁻ x, ∏ i, f i (x i) ∂Measure.pi μ = ∏ i, ∫⁻ a, f i a ∂μ i := by
+  let e := (Fintype.equivFin ι).symm
+  rw [← (measurePreserving_piCongrLeft _ e).lintegral_comp_emb (MeasurableEquiv.measurableEmbedding _)]
+  simp_rw [← e.prod_comp, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_apply]
+  exact lintegral_fin_prod_eq_prod fun i => hf (e i)
+
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
 theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}

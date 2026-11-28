@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:57:04Z",
+ "updated": "2026-11-28T19:57:51Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 216,
  "counts": {
   "open": 80,
   "blocked": 164,
-  "done": 663
+  "done": 664
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 80,
   "blocked": 142,
-  "done": 587
+  "done": 588
  },
  "untagged": [],
  "legend": {
@@ -4296,7 +4296,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 56
+    "theorem": 57
    },
    "paperGoal": false,
    "verified": false,
@@ -4337,6 +4337,7 @@
     "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel",
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
+    "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
     "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
     "Bessel.HittingSteps::brownianHitting.map_restrictPath",
@@ -5881,6 +5882,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.lintegral_heatKernel_one — subgoal of Thm 4.2.1 route, O3.3a (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "label": "lintegral_pi_prod_eq_prod",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, M2.3; Tonelli over a finite index type",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, M2.3; Tonelli over a finite index type): `M2.2` for a general `Fintype` index.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_pi_prod_eq_prod — subgoal of Thm 4.2.1 route, M2.3; Tonelli over a finite index type (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
@@ -38330,6 +38368,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -42100,6 +42143,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -43535,6 +43583,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -44214,6 +44267,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -44247,6 +44305,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
@@ -45496,6 +45559,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -47016,6 +47084,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -49261,6 +49334,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
    "kind": "hard"
   },
   {
@@ -64470,6 +64548,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -73316,7 +73399,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub",
@@ -73333,6 +73416,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
