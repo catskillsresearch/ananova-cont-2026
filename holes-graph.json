@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:27:39Z",
+ "updated": "2026-11-28T16:27:52Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 294,
+ "sorryCount": 293,
  "counts": {
-  "open": 157,
+  "open": 156,
   "blocked": 161,
-  "done": 496
+  "done": 497
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 157,
+  "open": 156,
   "blocked": 140,
-  "done": 422
+  "done": 423
  },
  "untagged": [],
  "legend": {
@@ -1137,14 +1137,13 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "lintegral_lt_top_of_le_one",
     "besselKernel_two_ge_log",
     "potentialProfile_le_of_le",
     "potentialProfile_le_besselKernel",
     "lintegral_le_norm_add_potential",
-    "nonnegPotential_congr_ae",
     "nonnegPotential_const_mul",
     "besselCapacity_le_of_feasible",
     "isNull_potential_eq_top",
@@ -1179,14 +1178,13 @@
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
-    "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae",
     "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "10 sorry: lintegral_lt_top_of_le_one, besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, nonnegPotential_congr_ae, nonnegPotential_const_mul, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
+   "detail": "9 sorry: lintegral_lt_top_of_le_one, besselKernel_two_ge_log, potentialProfile_le_of_le, potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, nonnegPotential_const_mul, besselCapacity_le_of_feasible, isNull_potential_eq_top, proof"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1361,7 +1359,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
-    "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae",
     "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
     "Bessel.IsBrownianPolar"
    ],
@@ -1498,10 +1495,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.nonnegPotential_congr_ae"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1510,35 +1505,17 @@
    "doc": "**Subgoal** (Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.PotentialProfile",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_1.nonnegPotential_congr_ae — subgoal of Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 2.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "44 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 44,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_1.nonnegPotential_congr_ae — subgoal of Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul",
@@ -71025,7 +71002,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 54,
+   "T1": 53,
    "T2": 53,
    "T3": 34,
    "T4": 15,

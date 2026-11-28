@@ -80,7 +80,9 @@ theorem lintegral_le_norm_add_potential (hd : 2 ≤ d) : ∃ C : ℝ≥0, ∀ (h
 /-- **Subgoal** (Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0`). -/
 theorem nonnegPotential_congr_ae {α : ℝ} (hα : α ≠ 0) {h h' : Rd d → ℝ} (hh : h =ᵐ[volume] h') :
     BesselSpace.nonnegPotential d α h = BesselSpace.nonnegPotential d α h' := by
-  sorry
+  funext x
+  simp only [BesselSpace.nonnegPotential, hα, ite_false]
+  exact lintegral_congr_ae (hh.mono fun y hy => by simp only [hy])
 
 /-- **Subgoal** (Lemma B.1, homogeneity of the potential): `g_α ⋆ (c h) = c (g_α ⋆ h)` for
 `c ≥ 0`, `α ≠ 0`. -/
