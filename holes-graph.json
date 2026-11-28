@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:41:17Z",
+ "updated": "2026-11-28T23:42:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 188,
+ "sorryCount": 187,
  "counts": {
-  "open": 59,
+  "open": 58,
   "blocked": 142,
   "provisional": 14,
-  "done": 757
+  "done": 758
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 58,
   "blocked": 129,
   "provisional": 5,
-  "done": 681
+  "done": 682
  },
  "untagged": [],
  "legend": {
@@ -8007,7 +8007,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 26,
+   "sorryCount": 25,
    "holes": [
     "fourier_potential",
     "potential_injective",
@@ -8030,7 +8030,6 @@
     "memW_one_of_bessel",
     "eq_potential_of_smooth",
     "bessel_of_memW_one",
-    "memW_norm_succ_equiv",
     "mem_iff_succ",
     "norm_equiv_succ",
     "mem_iff",
@@ -8166,7 +8165,6 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
@@ -8179,7 +8177,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "26 sorry: fourier_potential, potential_injective, norm_potential, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "25 sorry: fourier_potential, potential_injective, norm_potential, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -10768,10 +10766,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.memW_norm_succ_equiv"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -10780,36 +10776,23 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.memW_norm_succ_equiv — subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 42.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "125 tokens; 5 binders; cites 1",
-    "features": {
-     "tokens": 125,
-     "binders": 5,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.memW_norm_succ_equiv — subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -11209,12 +11192,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 21 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 20 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 21,
+     "deep": 20,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -11263,7 +11246,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential"
@@ -48281,6 +48263,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48466,9 +48453,19 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -48857,11 +48854,6 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
@@ -48899,6 +48891,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
@@ -49003,6 +49000,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
    "kind": "uses"
   },
   {
@@ -78391,7 +78393,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -78475,11 +78477,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -78635,10 +78637,6 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
@@ -78655,7 +78653,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
@@ -86206,7 +86204,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 31,
+   "T3": 30,
    "T4": 25,
    "T5": 2
   },

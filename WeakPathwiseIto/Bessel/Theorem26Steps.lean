@@ -1718,8 +1718,56 @@ theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
       (∀ j, IsWeakDerivative (Pi.single j 1) F (D j)) →
       MemW.norm (k + 1) p F ≤ C * (eLpNorm F p volume + ∑ j, MemW.norm k p (D j)) ∧
         eLpNorm F p volume + ∑ j, MemW.norm k p (D j) ≤ C * MemW.norm (k + 1) p F := by
-  have := @memW_succ_iff
-  sorry
+  set a := (MemW.multiIndices d (k + 1)).card
+  set b := (MemW.multiIndices d k).card
+  refine ⟨((a + 1 + d * b : ℕ) : ℝ≥0), by positivity, fun F D hD => ?_⟩
+  have hF : LocallyIntegrable F := by
+    rcases Nat.eq_zero_or_pos d with rfl | hd
+    · have : F = fun _ => F 0 := funext fun x => by rw [Subsingleton.elim x 0]
+      rw [this]; exact locallyIntegrable_const _
+    · exact (hD ⟨0, hd⟩).1
+  have hC : ∀ n : ℕ, n ≤ a + 1 + d * b → ∀ x : ℝ≥0∞,
+      (n : ℝ≥0∞) * x ≤ (((a + 1 + d * b : ℕ) : ℝ≥0) : ℝ≥0∞) * x := fun n hn x => by
+    rw [ENNReal.coe_natCast]; gcongr
+  set S := ∑ j, MemW.norm k p (D j)
+  set T := MemW.norm (k + 1) p F
+  have hterm : ∀ α ∈ MemW.multiIndices d (k + 1),
+      (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g p volume) ≤
+        T := fun α hα => Finset.single_le_sum (fun _ _ => zero_le)
+          (f := fun α => ⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g p volume) hα
+  constructor
+  · refine le_trans ?_ (hC a (by omega) _)
+    change ∑ α ∈ MemW.multiIndices d (k + 1),
+      (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g p volume) ≤ _
+    rw [← nsmul_eq_mul, ← Finset.sum_const]
+    refine Finset.sum_le_sum fun α hα => ?_
+    by_cases h0 : α = 0
+    · subst h0; rw [iInf_isWeakDerivative_zero hF]; exact le_self_add
+    · obtain ⟨j, β, rfl⟩ := exists_eq_add_single h0
+      rw [iInf_isWeakDerivative_add_single (hD j)]
+      have hβ : β ∈ MemW.multiIndices d k := by
+        rw [mem_multiIndices_iff] at hα ⊢; rw [order_add_single] at hα; omega
+      calc _ ≤ MemW.norm k p (D j) := Finset.single_le_sum (fun _ _ => zero_le)
+            (f := fun β => ⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative β (D j) g), eLpNorm g p volume) hβ
+        _ ≤ S := Finset.single_le_sum (f := fun j => MemW.norm k p (D j))
+            (fun _ _ => zero_le) (Finset.mem_univ j)
+        _ ≤ _ := le_add_self
+  · refine le_trans ?_ (hC (1 + d * b) (by omega) _)
+    have h0 : (0 : Fin d → ℕ) ∈ MemW.multiIndices d (k + 1) := by
+      rw [mem_multiIndices_iff]; simp [IsWeakDerivative.order]
+    have hS : S ≤ ∑ _j : Fin d, ∑ _β ∈ MemW.multiIndices d k, T := by
+      refine Finset.sum_le_sum fun j _ => ?_
+      change ∑ β ∈ MemW.multiIndices d k,
+        (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative β (D j) g), eLpNorm g p volume) ≤ _
+      refine Finset.sum_le_sum fun β hβ => ?_
+      rw [← iInf_isWeakDerivative_add_single (hD j)]
+      refine hterm _ ?_
+      rw [mem_multiIndices_iff] at hβ ⊢; rw [order_add_single]; omega
+    calc eLpNorm F p volume + S ≤ T + ∑ _j : Fin d, ∑ _β ∈ MemW.multiIndices d k, T := by
+          gcongr; rw [← iInf_isWeakDerivative_zero hF (p := p)]; exact hterm 0 h0
+      _ = ((1 + d * b : ℕ) : ℝ≥0∞) * T := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          push_cast; ring
 
 /-- **Subgoal** (Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4)). -/
 theorem bessel_succ_iff {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ} :

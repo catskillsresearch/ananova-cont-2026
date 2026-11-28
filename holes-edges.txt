@@ -1724,6 +1724,7 @@ Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW -uses-> Be
 Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
@@ -1761,7 +1762,9 @@ Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -hard-> Bessel.Theorem26Steps
@@ -1839,7 +1842,6 @@ Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.mem_iff -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.mem_iff -hard-> Bessel.Theorem26Steps
@@ -1848,6 +1850,7 @@ Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
@@ -1869,6 +1872,7 @@ Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq -hard-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
+Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -hard-> Bessel.Theorem26Steps
