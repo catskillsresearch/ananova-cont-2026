@@ -220,6 +220,72 @@ theorem lintegral_heatKernel_div_eq_scaled (z : Rd d) (hz : z ≠ 0) :
   refine (ENNReal.mul_right_inj hc0 ENNReal.ofReal_ne_top).1 ?_
   rw [← h3, mul_comm (ENNReal.ofReal (1 / ‖z‖ ^ d)), mul_assoc]
 
+/-- **Subgoal** (Lemma B.2, B2.5c.2; estimate (45)): for `d ≥ 1`,
+`∫_0^∞ (2πu)^{-d/2} e^{-1/(2u)} / u du < ∞`. -/
+theorem lintegral_profile_lt_top (hd : 1 ≤ d) :
+    ∫⁻ u in Ioi 0, ENNReal.ofReal ((2 * Real.pi * u) ^ (-(d : ℝ) / 2) *
+      Real.exp (-1 / (2 * u)) / u) < ∞ := by
+  set q : ℝ → ℝ := fun u => (2 * Real.pi * u) ^ (-(d : ℝ) / 2) * Real.exp (-1 / (2 * u)) / u with hq
+  have hpi : 0 < 2 * Real.pi := by positivity
+  set c : ℝ := (2 * Real.pi) ^ (-(d : ℝ) / 2) with hc
+  have hc0 : 0 ≤ c := by positivity
+  have hsplit : Ioi (0 : ℝ) = Ioc 0 1 ∪ Ioi 1 := (Ioc_union_Ioi_eq_Ioi zero_le_one).symm
+  have hqform : ∀ u, 0 < u → q u = c * u ^ (-(d : ℝ) / 2) * Real.exp (-1 / (2 * u)) / u := by
+    intro u hu
+    simp only [hq, hc]
+    rw [Real.mul_rpow hpi.le hu.le]
+  rw [hsplit, lintegral_union measurableSet_Ioi (Ioc_disjoint_Ioi le_rfl)]
+  refine ENNReal.add_lt_top.2 ⟨?_, ?_⟩
+  · -- bounded on (0, 1]
+    set n := d + 1
+    set K : ℝ := c * 2 ^ n * (n.factorial : ℝ)
+    calc ∫⁻ u in Ioc 0 1, ENNReal.ofReal (q u) ≤ ∫⁻ _ in Ioc (0:ℝ) 1, ENNReal.ofReal K := by
+          refine setLIntegral_mono' measurableSet_Ioc fun u hu => ENNReal.ofReal_le_ofReal ?_
+          obtain ⟨hu0, hu1⟩ := hu
+          rw [hqform u hu0]
+          set x := 1 / (2 * u) with hx
+          have hx0 : 0 ≤ x := by positivity
+          have hux : u⁻¹ = 2 * x := by rw [hx]; field_simp
+          have h1 : u ^ (-(d : ℝ) / 2) ≤ u ^ (-(d : ℝ)) :=
+            Real.rpow_le_rpow_of_exponent_ge hu0 hu1 (by
+              have : (0:ℝ) ≤ d := by positivity
+              linarith)
+          have h2 : u ^ (-(d : ℝ)) = (2 * x) ^ d := by
+            rw [Real.rpow_neg hu0.le, Real.rpow_natCast, ← inv_pow, hux]
+          have hexp : x ^ n / n.factorial ≤ Real.exp x := Real.pow_div_factorial_le_exp x hx0 n
+          have hexp' : x ^ n * Real.exp (-x) ≤ n.factorial := by
+            rw [div_le_iff₀ (by positivity)] at hexp
+            rw [Real.exp_neg]
+            calc x ^ n * (Real.exp x)⁻¹ ≤ Real.exp x * n.factorial * (Real.exp x)⁻¹ := by gcongr
+              _ = n.factorial := by field_simp
+          have hem : Real.exp (-1 / (2 * u)) = Real.exp (-x) := by rw [hx, neg_div]
+          rw [hem, div_eq_mul_inv, hux]
+          calc c * u ^ (-(d : ℝ) / 2) * Real.exp (-x) * (2 * x)
+              ≤ c * (2 * x) ^ d * Real.exp (-x) * (2 * x) := by
+                gcongr; exact h1.trans h2.le
+            _ = c * 2 ^ n * (x ^ n * Real.exp (-x)) := by simp only [n]; ring_nf
+            _ ≤ K := by simp only [K]; gcongr
+      _ < ∞ := by
+          rw [setLIntegral_const, Real.volume_Ioc]
+          exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
+  · -- integrable tail on (1, ∞)
+    have hint : IntegrableOn (fun u : ℝ => c * u ^ (-(d : ℝ) / 2 - 1)) (Ioi 1) :=
+      (integrableOn_Ioi_rpow_of_lt (by
+        have : (1:ℝ) ≤ d := by exact_mod_cast hd
+        linarith) one_pos).const_mul c
+    calc ∫⁻ u in Ioi 1, ENNReal.ofReal (q u)
+        ≤ ∫⁻ u in Ioi 1, ENNReal.ofReal (c * u ^ (-(d : ℝ) / 2 - 1)) := by
+          refine setLIntegral_mono' measurableSet_Ioi fun u (hu : 1 < u) => ENNReal.ofReal_le_ofReal ?_
+          have hu0 : 0 < u := one_pos.trans hu
+          rw [hqform u hu0, Real.rpow_sub hu0, Real.rpow_one]
+          have he : Real.exp (-1 / (2 * u)) ≤ 1 := Real.exp_le_one_iff.2 (by
+            rw [neg_div]; exact neg_nonpos.2 (by positivity))
+          have hp : 0 ≤ u ^ (-(d : ℝ) / 2) := by positivity
+          calc c * u ^ (-(d : ℝ) / 2) * Real.exp (-1 / (2 * u)) / u
+              ≤ c * u ^ (-(d : ℝ) / 2) * 1 / u := by gcongr
+            _ = c * (u ^ (-(d : ℝ) / 2) / u) := by ring
+      _ < ∞ := hint.lintegral_lt_top
+
 /-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
 `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
 theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)

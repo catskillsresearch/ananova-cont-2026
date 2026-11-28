@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:00:56Z",
+ "updated": "2026-11-28T21:01:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 212,
  "counts": {
   "open": 76,
   "blocked": 165,
-  "done": 674
+  "done": 675
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 76,
   "blocked": 143,
-  "done": 598
+  "done": 599
  },
  "untagged": [],
  "legend": {
@@ -1730,7 +1730,7 @@
     "proof"
    ],
    "declKinds": {
-    "theorem": 14
+    "theorem": 15
    },
    "paperGoal": false,
    "verified": false,
@@ -1748,6 +1748,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -2219,6 +2220,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "label": "lintegral_profile_lt_top",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, B2.5c.2; estimate (45",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, B2.5c.2; estimate (45)): for `d ≥ 1`, `∫_0^∞ (2πu)^{-d/2} e^{-1/(2u)} / u du < ∞`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "proved: lemma_B_2.lintegral_profile_lt_top — subgoal of Lemma B.2, B2.5c.2; estimate (45 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -38385,6 +38421,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "hard"
   },
@@ -39325,6 +39366,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "hard"
   },
@@ -40022,6 +40068,11 @@
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -45060,6 +45111,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "hard"
   },
@@ -48490,6 +48546,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "hard"
   },
@@ -49121,6 +49182,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
    "kind": "hard"
   },
   {
@@ -60066,6 +60132,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
    "kind": "hard"
   },
   {
@@ -72616,6 +72687,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential"
   },
   {
@@ -72789,6 +72864,10 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
+   "to": "Appendix.LemmaB2Steps"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -79141,6 +79220,10 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top"
   },
   {
    "from": "Occupation.DiscreteSeminorm",
