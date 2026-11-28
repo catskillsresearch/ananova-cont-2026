@@ -62,7 +62,10 @@ theorem measurePreserving_coord_zero :
   have := @measurable_coord_zero
   have := @coord_zero_single
   have := @single_coord_zero
-  sorry
+  have e := (volume_preserving_funUnique (Fin 1) ℝ).comp (PiLp.volume_preserving_ofLp (Fin 1))
+  convert e using 1
+  funext v
+  simp [coord_zero_apply]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰) dv = ∫_ℝ f`). -/
 theorem integral_comp_coord_zero (f : ℝ → ℝ) :
