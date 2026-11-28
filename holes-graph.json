@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:11:27Z",
+ "updated": "2026-11-28T19:17:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 237,
+ "sorryCount": 236,
  "counts": {
-  "open": 96,
+  "open": 95,
   "blocked": 168,
-  "done": 632
+  "done": 633
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 96,
+  "open": 95,
   "blocked": 146,
-  "done": 556
+  "done": 557
  },
  "untagged": [],
  "legend": {
@@ -1608,12 +1608,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 74 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 73 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 74,
+     "deep": 73,
      "heavy": [
       "AM71"
      ],
@@ -1912,12 +1912,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 77 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 76 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 77,
+     "deep": 76,
      "heavy": [
       "estimate (3"
      ],
@@ -1977,12 +1977,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 80 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 79 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 80,
+     "deep": 79,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2200,12 +2200,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 82 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 81 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 82,
+     "deep": 81,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -4267,7 +4267,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 45,
+   "sorryCount": 44,
    "holes": [
     "isOpen_superlevel_nonnegPotential",
     "nonnegPotential_lt_top_ae",
@@ -4308,7 +4308,6 @@
     "lintegral_eqPotT_sq_le",
     "exists_open_lintegral_eqPotT_lt",
     "ae_eq_zero_of_forall_le",
-    "hitEvent_mono",
     "hitPos_eq_iUnion",
     "hitAfter_eq_preimage_shift",
     "ae_hitting_horizon_mono",
@@ -4396,7 +4395,6 @@
     "Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
-    "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
@@ -4426,7 +4424,7 @@
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator",
     "Bessel.Theorem26Steps"
    ],
-   "detail": "45 sorry: isOpen_superlevel_nonnegPotential, nonnegPotential_lt_top_ae, nonnegPotential_eq_ofReal_of_lt_top, nonnegPotential_eq_ofReal_ae, exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, isWeakGradient_const_smul, energyOne_const_smul, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, ae_B_zero, lintegral_B_eq_heatSemigroup, map_restrictPath, markov_property, P_eq_map_add, measurable_lintegral_P, measurableSet_hitEvent, measurable_firstHit, firstHit_mem_Icc, hitProb_le_eqPotT, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, tendsto_dyadicHit, one_le_v_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, lowerSemicontinuous_heatSemigroup, heatSemigroup_add, tendsto_heatSemigroup_indicator, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, memLp_two_of_energyOne_lt_top, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, ae_eq_zero_of_forall_le, hitEvent_mono, hitPos_eq_iUnion, hitAfter_eq_preimage_shift, ae_hitting_horizon_mono, nullMeasurableSet_hitEvent, measure_shift_preimage_eq_zero"
+   "detail": "44 sorry: isOpen_superlevel_nonnegPotential, nonnegPotential_lt_top_ae, nonnegPotential_eq_ofReal_of_lt_top, nonnegPotential_eq_ofReal_ae, exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, isWeakGradient_const_smul, energyOne_const_smul, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, ae_B_zero, lintegral_B_eq_heatSemigroup, map_restrictPath, markov_property, P_eq_map_add, measurable_lintegral_P, measurableSet_hitEvent, measurable_firstHit, firstHit_mem_Icc, hitProb_le_eqPotT, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, tendsto_dyadicHit, one_le_v_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, lowerSemicontinuous_heatSemigroup, heatSemigroup_add, tendsto_heatSemigroup_indicator, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, memLp_two_of_energyOne_lt_top, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, ae_eq_zero_of_forall_le, hitPos_eq_iUnion, hitAfter_eq_preimage_shift, ae_hitting_horizon_mono, nullMeasurableSet_hitEvent, measure_shift_preimage_eq_zero"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -5481,10 +5479,8 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.hitEvent_mono"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5493,11 +5489,10 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, G4): hitting events are monotone in the target set.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -5507,27 +5502,8 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26Steps"
-   ],
-   "detail": "sorry: brownianHitting.hitEvent_mono — subgoal of Thm 4.2.1 route, G4 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 0.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "29 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 29,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: brownianHitting.hitEvent_mono — subgoal of Thm 4.2.1 route, G4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
@@ -7236,7 +7212,6 @@
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
-    "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT"
    ],
@@ -7339,12 +7314,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 67 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 66 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 67,
+     "deep": 66,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -16188,12 +16163,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 144 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 143 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 144,
+     "deep": 143,
      "heavy": [
       "Itô integral"
      ],
@@ -17795,12 +17770,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 77 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 76 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 77,
+     "deep": 76,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28698,12 +28673,12 @@
     "score": 53.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 5 binders; cites 2; 77 more unfinished underneath",
+    "reason": "77 tokens; 5 binders; cites 2; 76 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 5,
      "uses": 2,
-     "deep": 77,
+     "deep": 76,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -30066,12 +30041,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 86 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 85 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 86,
+     "deep": 85,
      "heavy": [
       "AM71"
      ],
@@ -80527,7 +80502,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 12,
+   "T1": 11,
    "T2": 21,
    "T3": 38,
    "T4": 23,

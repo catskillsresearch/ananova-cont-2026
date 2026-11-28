@@ -432,7 +432,7 @@ theorem ae_eq_zero_of_forall_le {f : Rd d → ℝ≥0∞}
 
 /-- **Subgoal** (Thm 4.2.1 route, G4): hitting events are monotone in the target set. -/
 theorem hitEvent_mono {S U : Set (Rd d)} (h : S ⊆ U) : hitEvent d T S ⊆ hitEvent d T U := by
-  sorry
+  exact fun _ ⟨t, ht⟩ => ⟨t, h ht⟩
 
 /-! ### P: from Lebesgue-a.e. starting points to every starting point -/
 
