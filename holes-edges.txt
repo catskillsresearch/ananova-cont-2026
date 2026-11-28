@@ -1241,6 +1241,7 @@ Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingS
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -hard-> Bessel.HittingSteps
@@ -1256,6 +1257,7 @@ Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top -uses->
 Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive

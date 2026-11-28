@@ -814,19 +814,29 @@ theorem hitAfter_eq_preimage_shift {s : ℝ} (hs : 0 ≤ s) (S : Set (Rd d)) :
   · rintro ⟨u, hu⟩
     exact ⟨⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩, by simp; linarith [u.2.1], hu⟩
 
-/-- **Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on
-`[0,T']`, `0 ≤ T' ≤ T` (M3). -/
-theorem ae_hitting_horizon_mono {T' : ℝ} (hT' : 0 ≤ T') (h' : T' ≤ T) {S : Set (Rd d)}
-    (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y (hitEvent d T S) = 0) :
-    ∀ᵐ y, CanonicalWienerSpace.P (T := T') y (hitEvent d T' S) = 0 := by
-  have := @map_restrictPath
-  sorry
-
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable): the
 hitting event of a Borel set is `ℙ_y`-null-measurable. -/
 theorem nullMeasurableSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) (y : Rd d) :
     NullMeasurableSet (hitEvent d T S) (CanonicalWienerSpace.P (T := T) y) := by
   sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, P3): a.e.-non-hitting on `[0,T]` gives a.e.-non-hitting on
+`[0,T']`, `0 ≤ T' ≤ T` (M3). -/
+theorem ae_hitting_horizon_mono {T' : ℝ} (hT' : 0 ≤ T') (h' : T' ≤ T) {S : Set (Rd d)}
+    (hS : MeasurableSet S) (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y (hitEvent d T S) = 0) :
+    ∀ᵐ y, CanonicalWienerSpace.P (T := T') y (hitEvent d T' S) = 0 := by
+  have := @map_restrictPath
+  have := @nullMeasurableSet_hitEvent
+  filter_upwards [h] with y hy
+  have hr : Measurable (restrictPath (d := d) h') :=
+    measurable_of_eval fun s => ContinuousMap.measurable_eval _
+  have hA : NullMeasurableSet (hitEvent d T' S)
+      ((CanonicalWienerSpace.P (T := T) y).map (restrictPath h')) := by
+    rw [map_restrictPath hT' h' y]; exact nullMeasurableSet_hitEvent hS y
+  rw [← map_restrictPath hT' h' y, Measure.map_apply₀ hr.aemeasurable hA]
+  refine measure_mono_null (fun ω hω => ?_) hy
+  obtain ⟨t, ht⟩ := hω
+  exact ⟨⟨t, t.2.1, t.2.2.trans h'⟩, ht⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute
 continuity of the law of `B(s)`): if `A` is `ℙ_z`-null for a.e. `z`, then `θ_s^{-1} A` is
