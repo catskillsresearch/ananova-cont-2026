@@ -419,6 +419,13 @@ theorem contDiff_mollify {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f)
   rw [mollify_eq_convolution]
   exact hψc.contDiff_convolution_right (L := ContinuousLinearMap.lsmul ℝ ℝ) hf hψ
 
+/-- **Subgoal** (Theorem 2.6, T5.1e.3: `f ⋆ ψ` has compact support when `f` and `ψ` do). -/
+theorem hasCompactSupport_mollify {d : ℕ} {f : Rd d → ℝ} (hfc : HasCompactSupport f)
+    {ψ : Rd d → ℝ} (hψc : HasCompactSupport ψ) :
+    HasCompactSupport (fun x => ∫ y, f y * ψ (x - y)) := by
+  rw [mollify_eq_convolution]
+  exact hfc.convolution _ hψc
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

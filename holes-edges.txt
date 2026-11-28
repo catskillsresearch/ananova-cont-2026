@@ -1047,6 +1047,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_o
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
@@ -1672,6 +1673,7 @@ Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
+Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
@@ -1737,6 +1739,7 @@ Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::t
 Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
+Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -hard-> Bessel.Theorem26Steps
@@ -5898,6 +5901,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_sch
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
@@ -6506,6 +6510,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potenti
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
@@ -6824,6 +6829,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fderiv_po
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
