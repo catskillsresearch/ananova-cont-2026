@@ -40,7 +40,14 @@ variable {d : ℕ} {T : ℝ}
 theorem exists_subseq_summable {h : ℕ → Rd d → ℝ}
     (hL1 : Tendsto (fun m => eLpNorm (h m) 1 volume) atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ k, 1 ≤ φ k) ∧ ∑' k, eLpNorm (h (φ k)) 1 volume < ∞ := by
-  sorry
+  have hev : ∀ n, ∀ᶠ k in atTop, eLpNorm (h k) 1 volume ≤ (2⁻¹ : ℝ≥0∞) ^ n ∧ 1 ≤ k :=
+    fun n => (hL1.eventually (ge_mem_nhds (ENNReal.pow_pos (by simp) n))).and (eventually_ge_atTop 1)
+  obtain ⟨φ, hφm, hφ⟩ := extraction_forall_of_eventually hev
+  refine ⟨φ, hφm, fun k => (hφ k).2, ?_⟩
+  calc ∑' k, eLpNorm (h (φ k)) 1 volume ≤ ∑' k, (2⁻¹ : ℝ≥0∞) ^ k :=
+        ENNReal.tsum_le_tsum fun k => (hφ k).1
+    _ = (1 - 2⁻¹)⁻¹ := ENNReal.tsum_geometric _
+    _ < ∞ := by rw [ENNReal.one_sub_inv_two, inv_inv]; exact ENNReal.ofNat_lt_top
 
 /-- **Subgoal** (Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`"): a continuous
 path on `[0, T]` stays in some ball `K_R = B(0, R)`, `R ≥ 1` an integer. -/
