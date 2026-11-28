@@ -1062,6 +1062,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_con
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.list_get_cons
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
@@ -1676,6 +1677,7 @@ Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single -hard-> Bessel.Theorem26Steps
@@ -1703,6 +1705,7 @@ Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
+Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one
@@ -5895,6 +5898,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.list_get_cons
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
@@ -6497,6 +6501,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.list_get_cons
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff

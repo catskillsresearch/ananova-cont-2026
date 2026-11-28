@@ -380,6 +380,23 @@ theorem isWeakDerivative_add {d : ℕ} {α : Fin d → ℕ} {f f' g g' : Rd d �
     h.2.2 φ hφ hφc, h'.2.2 φ hφ hφc, mul_add]
 
 
+/-- **Subgoal** (Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi)norm, `1 ≤ p`). -/
+theorem memW_norm_sub_le {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (f g h : Rd d → ℝ) :
+    MemW.norm k p (f - h) ≤ MemW.norm k p (f - g) + MemW.norm k p (g - h) := by
+  unfold MemW.norm
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun α _ => ?_
+  simp_rw [ENNReal.iInf_add, ENNReal.add_iInf]
+  refine le_iInf₂ fun a ha => le_iInf₂ fun b hb => ?_
+  have hab : IsWeakDerivative α (f - h) (a + b) := by
+    have := isWeakDerivative_add ha hb
+    simpa [sub_add_sub_cancel] using this
+  calc (⨅ (c : Rd d → ℝ) (_ : IsWeakDerivative α (f - h) c), eLpNorm c p volume)
+      ≤ eLpNorm (a + b) p volume := iInf₂_le (a + b) hab
+    _ ≤ eLpNorm a p volume + eLpNorm b p volume := by
+        exact eLpNorm_add_le hp
+
+
 /-- **Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in
 `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)). -/
 theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

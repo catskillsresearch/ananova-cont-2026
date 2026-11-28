@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:16:55Z",
+ "updated": "2026-11-28T21:17:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 71,
   "blocked": 162,
-  "done": 691
+  "done": 692
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 71,
   "blocked": 140,
-  "done": 615
+  "done": 616
  },
  "untagged": [],
  "legend": {
@@ -8005,7 +8005,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 54
+    "theorem": 55
    },
    "paperGoal": false,
    "verified": false,
@@ -8050,6 +8050,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
     "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
@@ -9787,6 +9788,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "label": "memW_norm_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi)norm, `1 ≤ p`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.memW_norm_sub_le — subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
@@ -43715,6 +43749,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
    "kind": "hard"
   },
@@ -46784,6 +46823,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -46917,6 +46961,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
@@ -67880,6 +67929,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
    "kind": "hard"
   },
@@ -70886,6 +70940,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
   {
@@ -75159,7 +75218,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
@@ -75204,6 +75263,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
