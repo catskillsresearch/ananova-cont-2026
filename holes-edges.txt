@@ -1011,6 +1011,7 @@ Bessel.BesselKernel::besselKernel.nonneg -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem29Steps
 Bessel.BesselKernel::besselKernel.tendsto_integral -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.tendsto_integral -uses-> Bessel.BesselKernel::besselKernel.asymptotic_origin
@@ -1127,6 +1128,7 @@ Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -uses-> Bessel.Be
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -hard-> Bessel.BesselSpace
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
+Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.BesselSpace::BesselSpace.enorm_potential_le -hard-> Bessel.BesselSpace
 Bessel.CanonicalWienerSpace -hard-> Appendix.LemmaA1
 Bessel.CanonicalWienerSpace -hard-> Appendix.LemmaA1::lemma_A_1.B_ofCoords
@@ -1658,6 +1660,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatS
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.Theorem26Steps -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
@@ -1837,6 +1840,7 @@ Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Step
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_potential

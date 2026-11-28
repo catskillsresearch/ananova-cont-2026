@@ -204,9 +204,37 @@ theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
     (hp : 1 ≤ p) {f : Rd d → ℝ} (hf : MemLp f p) :
     BesselSpace.potential d α (BesselSpace.potential d β f) =ᵐ[volume]
       BesselSpace.potential d (α + β) f := by
-  have := @besselKernel_conv
-  have := @besselKernel.integrable
-  sorry
+  set M := ContinuousLinearMap.mul ℝ ℝ with hM
+  have hαβ := add_pos hα hβ
+  have hKα := besselKernel.integrable (d := d) hα
+  have hKβ := besselKernel.integrable (d := d) hβ
+  have hFβ : MemLp (convolution (fun x => ‖besselKernel d β x‖) (fun x => ‖f x‖) M volume) p := by
+    have he : convolution (fun x => ‖besselKernel d β x‖) (fun x => ‖f x‖) M volume =
+        BesselSpace.potential d β (fun x => ‖f x‖) := by
+      rw [potential_eq_convolution hβ.ne']
+      congr 1
+      funext x
+      exact Real.norm_of_nonneg (besselKernel.nonneg hβ x)
+    rw [he]
+    exact memLp_iff.2 (
+      (BesselSpace.eLpNorm_potential_le hβ hp hf.norm).trans_lt (ENNReal.mul_lt_top
+        (memLp_one_iff_integrable.2 hKβ).eLpNorm_lt_top hf.norm.eLpNorm_lt_top))
+  have hconv : convolution (besselKernel d α) (besselKernel d β) M volume =ᵐ[volume]
+      besselKernel d (α + β) := by
+    have : convolution (besselKernel d α) (besselKernel d β) M volume =
+        fun x => ∫ y, besselKernel d α (x - y) * besselKernel d β y := by
+      funext x; exact convolution_mul_swap
+    rw [this]; exact besselKernel_conv hα hβ
+  have hcongr : convolution (convolution (besselKernel d α) (besselKernel d β) M volume) f M volume =
+      convolution (besselKernel d (α + β)) f M volume :=
+    convolution_congr M hconv (EventuallyEq.refl _ _)
+  rw [potential_eq_convolution hβ.ne', potential_eq_convolution hα.ne',
+    potential_eq_convolution hαβ.ne', ← hcongr]
+  filter_upwards [ae_convolutionExistsAt_of_memLp hKα.norm hp hFβ] with x hx
+  exact (convolution_assoc (L := M) (L₂ := M) (L₃ := M) (L₄ := M)
+    (fun a b c => by simp [M, mul_assoc]) hKα.aestronglyMeasurable hKβ.aestronglyMeasurable
+    hf.aestronglyMeasurable (hKα.ae_convolution_exists M hKβ)
+    (ae_convolutionExistsAt_of_memLp hKβ.norm hp hf.norm) hx).symm
 
 /-- **Subgoal** (Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is
 `(1 + 4π²|ξ|²)^{-α/2} f̂`). -/
