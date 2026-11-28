@@ -115,8 +115,33 @@ theorem isOpen_superlevel_nonnegPotential {h : Rd d → ℝ} (hm : Measurable h)
 a.e. (Young: `g_1 ∈ L¹`). -/
 theorem nonnegPotential_lt_top_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
     (h2 : MemLp h 2 volume) : ∀ᵐ x, BesselSpace.nonnegPotential d 1 h x < ⊤ := by
-  have := @BesselSpace.eLpNorm_potential_le
-  sorry
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable
+  set K : Rd d → ℝ≥0∞ := fun z => ENNReal.ofReal (besselKernel d 1 z)
+  set F : Rd d → ℝ≥0∞ := fun y => ENNReal.ofReal (h y)
+  have hFm : Measurable F := hm.ennreal_ofReal
+  have heq : BesselSpace.nonnegPotential d 1 h = fun x => ∫⁻ y, K (x - y) * F y := by
+    funext x; simp [BesselSpace.nonnegPotential, K, F]
+  have hK : ∫⁻ z, K z < ⊤ := by
+    have := (besselKernel.integrable (d := d) one_pos).hasFiniteIntegral
+    refine lt_of_le_of_lt (lintegral_mono fun z => ?_) this
+    simp only [K]
+    rw [Real.enorm_eq_ofReal (besselKernel.nonneg one_pos z)]
+  have hF : ∫⁻ y, F y ^ (2 : ℝ) < ⊤ := by
+    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (p := 2) (by norm_num) (by norm_num)
+      h2.eLpNorm_lt_top
+    refine lt_of_le_of_lt (lintegral_mono fun y => ?_) this
+    simp only [F, ENNReal.toReal_ofNat]
+    rw [Real.enorm_eq_ofReal (h0 y)]
+  have hY := BesselSpace.young.lintegral_rpow_conv_le (d := d) (q := 2) (by norm_num) hGm.aemeasurable
+    hFm.aemeasurable
+  have hfin : ∫⁻ x, (∫⁻ y, K (x - y) * F y) ^ (2 : ℝ) ≠ ⊤ :=
+    (lt_of_le_of_lt hY (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hK.ne) hF)).ne
+  have hmeas : Measurable fun x => ∫⁻ y, K (x - y) * F y :=
+    ((hGm.comp (measurable_fst.sub measurable_snd)).mul (hFm.comp measurable_snd)).lintegral_prod_right'
+  rw [heq]
+  filter_upwards [ae_lt_top' (hmeas.pow_const (2 : ℝ)).aemeasurable hfin] with x hx
+  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hx
 
 /-- **Subgoal** (Thm 4.2.1 route, C2.2): where it is finite, the `[0,∞]`-valued potential is
 the real potential `g_1 ⋆ h`. -/

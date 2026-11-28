@@ -879,6 +879,7 @@ Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff -uses-> Bessel
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
@@ -925,6 +926,7 @@ Bessel.BesselKernel::besselKernel.fourier_slice -uses-> Bessel.BesselKernel::bes
 Bessel.BesselKernel::besselKernel.integrable -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
@@ -950,6 +952,7 @@ Bessel.BesselKernel::besselKernel.mul_eq_integral -uses-> Bessel.BesselKernel::b
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Bessel.BesselKernel::besselKernel.nonneg -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem29Steps
@@ -1036,7 +1039,6 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_riesz
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -hard-> Bessel.BesselSpace
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -hard-> Bessel.BesselSpace
-Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.BesselSpace::BesselSpace.enorm_potential_le -hard-> Bessel.BesselSpace
@@ -1927,6 +1929,7 @@ Bessel.Young::BesselSpace.young.lintegral_conv_le_of_ae_le -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.lintegral_lintegral_sub_mul -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.lintegral_lintegral_sub_mul -uses-> Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.BesselSpace
+Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.rpow_lintegral_mul_le -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.rpow_lintegral_mul_le -uses-> Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le
