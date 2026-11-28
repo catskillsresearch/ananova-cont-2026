@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:28:20Z",
+ "updated": "2026-11-28T17:28:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 270,
+ "sorryCount": 269,
  "counts": {
   "open": 129,
-  "blocked": 165,
-  "done": 539
+  "blocked": 164,
+  "done": 540
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 129,
-  "blocked": 144,
-  "done": 463
+  "blocked": 143,
+  "done": 464
  },
  "untagged": [],
  "legend": {
@@ -22237,11 +22237,10 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 36,
+   "sorryCount": 35,
    "holes": [
     "memLp_restrict_of_memLp",
     "memLp_restrict_mono_exponent",
-    "multiIndex_cases",
     "memWLoc_of_two_le",
     "memWLoc_of_grad",
     "exists_weakGradient",
@@ -22366,10 +22365,9 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "36 sorry: memLp_restrict_of_memLp, memLp_restrict_mono_exponent, multiIndex_cases, memWLoc_of_two_le, memWLoc_of_grad, exists_weakGradient, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, eLpNorm_le_fderiv_of_contDiff, exists_smooth_approx, memLp_of_compact_weakGradient, exists_cutoff, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_a, exponents_case_b_sp, exponents_case_b_r, exponents_case_b_two_le, exponents_case_b_le, memLp_two_loc_dim_one, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "35 sorry: memLp_restrict_of_memLp, memLp_restrict_mono_exponent, memWLoc_of_two_le, memWLoc_of_grad, exists_weakGradient, isWeakDerivative_gradient_coord, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, eLpNorm_le_liminf, exists_bounded_approx, memLp_of_gagliardo, eLpNorm_le_fderiv_of_contDiff, exists_smooth_approx, memLp_of_compact_weakGradient, exists_cutoff, isWeakGradient_mul_cutoff, memLp_loc_of_weakGradient, exponents_case_a, exponents_case_b_sp, exponents_case_b_r, exponents_case_b_two_le, exponents_case_b_le, memLp_two_loc_dim_one, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -24328,7 +24326,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
     "Sobolev.IsWeakGradient",
@@ -24337,9 +24335,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memWLoc_of_grad — subgoal of Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in `W^{1,2}_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 35.3,
@@ -24397,8 +24393,7 @@
    ],
    "blockers": [
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp"
    ],
    "detail": "sorry: remark_5_4.sufficient.memWLoc_of_two_le — subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -24462,10 +24457,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.multiIndex_cases"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -24474,11 +24467,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -24487,23 +24479,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.multiIndex_cases — subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "33 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 33,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.multiIndex_cases — subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
@@ -73534,16 +73510,16 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 21,
+   "T1": 20,
    "T2": 54,
-   "T3": 32,
+   "T3": 33,
    "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 4,
    "T2": 25,
-   "T3": 36,
+   "T3": 35,
    "T4": 49,
    "T5": 30
   }

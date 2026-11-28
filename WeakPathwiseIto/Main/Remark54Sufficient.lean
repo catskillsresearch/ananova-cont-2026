@@ -71,7 +71,21 @@ theorem memW_one_of_memW_two {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF :
 `e_i`). -/
 theorem multiIndex_cases {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivative.order α ≤ 1) :
     α = 0 ∨ ∃ i, α = Pi.single i 1 := by
-  sorry
+  unfold IsWeakDerivative.order at h
+  by_cases h0 : α = 0
+  · exact Or.inl h0
+  · right
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 h0
+    refine ⟨i, funext fun j => ?_⟩
+    have hle : ∀ j, α j ≤ 1 := fun j =>
+      (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans h
+    by_cases hj : j = i
+    · subst hj; simp only [Pi.single_eq_same]; have := hle j; simp at hi; omega
+    · simp only [Pi.single_eq_of_ne hj]
+      have h2 : α i + α j ≤ ∑ k, α k := by
+        rw [← Finset.sum_pair (Ne.symm hj)]
+        exact Finset.sum_le_sum_of_subset (by simp)
+      simp at hi; omega
 
 /-- **Subgoal** (Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by
 Hölder on compact sets). -/
