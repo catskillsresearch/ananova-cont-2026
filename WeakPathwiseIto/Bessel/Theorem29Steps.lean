@@ -50,7 +50,11 @@ theorem isNull_zero_of_volume_eq_zero {p : ℝ} (hp : 0 < p) {S : Set (Rd d)}
 /-- **Subgoal** (Theorem 2.9, Lebesgue points depend only on the a.e. class). -/
 theorem isLebesguePoint_congr_ae {F F' : Rd d → ℝ} (h : F =ᵐ[volume] F') (x : Rd d) :
     IsLebesguePoint F x ↔ IsLebesguePoint F' x := by
-  sorry
+  have key : ∀ c : ℝ, (fun r : ℝ => ⨍ y in Metric.ball x r, |F y - c|) =
+      fun r : ℝ => ⨍ y in Metric.ball x r, |F' y - c| := fun c => by
+    funext r
+    exact average_congr (ae_restrict_of_ae (h.mono fun y hy => by simp only [hy]))
+  simp only [IsLebesguePoint, key]
 
 /-- **Subgoal** (Theorem 2.9, Bessel representation via Theorem 2.6): for `k ≥ 1`,
 `F ∈ W^{k,p}` is `g_k ⋆ f` a.e. for some `f ∈ L^p`. -/
