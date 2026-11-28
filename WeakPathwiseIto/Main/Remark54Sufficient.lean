@@ -346,7 +346,12 @@ gradient, in `L^{dp/(d-p)}_loc`, is in `L^r_loc`). -/
 theorem exponents_case_b_le {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
     (hp : 1 < p) (hcase : 1 / (d : ℝ) < 1 / p - 1 / 2) :
     p < d ∧ d * p / (d - s * p) ≤ d * p / (d - p) := by
-  sorry
+  have hd0 : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
+  have h1 : 1 / (d : ℝ) < 1 / p := by linarith
+  have hpd : p < d := (one_div_lt_one_div hd0 (by linarith)).1 h1
+  refine ⟨hpd, ?_⟩
+  apply div_le_div_of_nonneg_left (by positivity) (by linarith)
+  nlinarith [hs.1, hs.2]
 
 /-- **Subgoal** (Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative
 is `L²` on compact sets (continuous representative, D3.11, then D3.8)). -/
