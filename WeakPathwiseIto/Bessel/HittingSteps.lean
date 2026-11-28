@@ -307,7 +307,11 @@ theorem measurable_firstHit {U : Set (Rd d)} (hU : IsOpen U) :
 /-- **Subgoal** (Thm 4.2.1 route, E3): on the hitting event, `σ_U ∈ [0, T]`. -/
 theorem firstHit_mem_Icc {S : Set (Rd d)} {ω : CanonicalWienerSpace d T}
     (hω : ω ∈ hitEvent d T S) : firstHit S ω ∈ Icc 0 T := by
-  sorry
+  obtain ⟨t0, ht0⟩ := hω
+  have hne : {t : ℝ | ∃ h : t ∈ Icc (0:ℝ) T, ω ⟨t, h⟩ ∈ S}.Nonempty := ⟨t0, t0.2, ht0⟩
+  have hbdd : BddBelow {t : ℝ | ∃ h : t ∈ Icc (0:ℝ) T, ω ⟨t, h⟩ ∈ S} :=
+    ⟨0, fun t ⟨h, _⟩ => h.1⟩
+  exact ⟨le_csInf hne fun t ⟨h, _⟩ => h.1, (csInf_le hbdd ⟨t0.2, ht0⟩).trans t0.2.2⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, E4): `ℙ_y(σ_U ≤ T) ≤ e^T e_U(y)`. -/
 theorem hitProb_le_eqPotT {U : Set (Rd d)} (hU : IsOpen U) (y : Rd d) :

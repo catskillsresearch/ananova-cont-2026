@@ -1,17 +1,17 @@
 {
- "updated": "2026-11-28T19:19:00Z",
+ "updated": "2026-11-28T19:19:44Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 9,
-   "T2": 21,
+   "T1": 8,
+   "T2": 23,
    "T3": 38,
    "T4": 23,
    "T5": 2
   },
   "blocked": {
    "T1": 3,
-   "T2": 20,
+   "T2": 18,
    "T3": 38,
    "T4": 49,
    "T5": 36
@@ -71,24 +71,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, M5.1"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc",
-   "score": 16.0,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "36 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 36,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, E3"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
@@ -361,6 +343,24 @@
    "paper": "subgoal of Thm 4.2.1 route, G3; Chebyshev"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+   "score": 26.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "27 tokens; 0 binders; cites 3",
+   "features": {
+    "tokens": 27,
+    "binders": 0,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, E4"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
    "score": 27.3,
    "tier": "T2",
@@ -395,6 +395,24 @@
     "light": false
    },
    "paper": "subgoal of L2.M, `I(t"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit",
+   "score": 30.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 78,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, E8"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -1881,24 +1899,6 @@
    "paper": "subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t"
   },
   {
-   "id": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
-   "score": 26.5,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "27 tokens; 0 binders; cites 3",
-   "features": {
-    "tokens": 27,
-    "binders": 0,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, E4"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
    "score": 26.8,
    "tier": "T2",
@@ -2005,24 +2005,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit",
-   "score": 30.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "78 tokens; 2 binders; cites 1",
-   "features": {
-    "tokens": 78,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, E8"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -2353,12 +2335,12 @@
    "score": 40.5,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "36 tokens; 1 binders; cites 2; 16 more unfinished underneath",
+   "reason": "36 tokens; 1 binders; cites 2; 15 more unfinished underneath",
    "features": {
     "tokens": 36,
     "binders": 1,
     "uses": 2,
-    "deep": 16,
+    "deep": 15,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2807,12 +2789,12 @@
    "score": 53.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "77 tokens; 5 binders; cites 2; 74 more unfinished underneath",
+   "reason": "77 tokens; 5 binders; cites 2; 73 more unfinished underneath",
    "features": {
     "tokens": 77,
     "binders": 5,
     "uses": 2,
-    "deep": 74,
+    "deep": 73,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2915,12 +2897,12 @@
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 64 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 63 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 64,
+    "deep": 63,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -3289,12 +3271,12 @@
    "score": 61.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "32 tokens; 1 binders; cites 5; 54 more unfinished underneath; cites literature/standard",
+   "reason": "32 tokens; 1 binders; cites 5; 53 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 32,
     "binders": 1,
     "uses": 5,
-    "deep": 54,
+    "deep": 53,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -3657,12 +3639,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 77 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 76 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 77,
+    "deep": 76,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3916,12 +3898,12 @@
    "score": 76.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "60 tokens; 2 binders; cites 2; 50 more unfinished underneath; heavy: equilibrium",
+   "reason": "60 tokens; 2 binders; cites 2; 49 more unfinished underneath; heavy: equilibrium",
    "features": {
     "tokens": 60,
     "binders": 2,
     "uses": 2,
-    "deep": 50,
+    "deep": 49,
     "heavy": [
      "equilibrium"
     ],
@@ -4034,6 +4016,26 @@
    "paper": "subgoal of Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with `f̂(ξ"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
+   "score": 78.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "65 tokens; 1 binders; cites 5; 4 more unfinished underneath; heavy: equilibrium",
+   "features": {
+    "tokens": 65,
+    "binders": 1,
+    "uses": 5,
+    "deep": 4,
+    "heavy": [
+     "equilibrium"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
    "score": 79.5,
    "tier": "T5",
@@ -4052,26 +4054,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
-   "score": 79.8,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "65 tokens; 1 binders; cites 5; 5 more unfinished underneath; heavy: equilibrium",
-   "features": {
-    "tokens": 65,
-    "binders": 1,
-    "uses": 5,
-    "deep": 5,
-    "heavy": [
-     "equilibrium"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
@@ -4117,12 +4099,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 74 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 73 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 74,
+    "deep": 73,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4157,12 +4139,12 @@
    "score": 84.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "46 tokens; 0 binders; cites 3; 83 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "reason": "46 tokens; 0 binders; cites 3; 82 more unfinished underneath; heavy: AM71; cites literature/standard",
    "features": {
     "tokens": 46,
     "binders": 0,
     "uses": 3,
-    "deep": 83,
+    "deep": 82,
     "heavy": [
      "AM71"
     ],
@@ -4258,12 +4240,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 74 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 73 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 74,
+    "deep": 73,
     "heavy": [
      "estimate (3"
     ],
@@ -4459,12 +4441,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 71 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 70 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 71,
+    "deep": 70,
     "heavy": [
      "AM71"
     ],
@@ -4479,12 +4461,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 79 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 78 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 79,
+    "deep": 78,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -4497,12 +4479,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 141 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 140 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 141,
+    "deep": 140,
     "heavy": [
      "Itô integral"
     ],
