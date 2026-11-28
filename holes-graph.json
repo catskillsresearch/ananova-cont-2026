@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-28T14:07:57Z",
+ "updated": "2026-11-28T14:16:59Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 33,
  "counts": {
-  "open": 28,
+  "open": 27,
   "blocked": 14,
-  "done": 476
+  "done": 477
  },
  "goalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 11,
-  "done": 73
+  "done": 74
  },
  "subgoalCounts": {
   "open": 25,
@@ -3186,15 +3186,15 @@
     "theorem": 2
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type",
     "Main.DoobL2::DoobL2.lintegral_sup_sq_le"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type",
@@ -3822,7 +3822,6 @@
     "Main.Proposition53Steps"
    ],
    "blockers": [
-    "Main.DoobL2",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
@@ -3966,9 +3965,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.condExp_isL2ItoIntegral — subgoal of L2.M, martingale property (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4003,9 +4000,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_bounded_approx — subgoal of L2.E, truncation (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4040,9 +4035,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_continuous_approx_of_bounded — subgoal of L2.E, bounded progressive ⇒ continuous in time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4077,9 +4070,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4114,9 +4105,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4151,9 +4140,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_elementary_approx_of_continuous — subgoal of L2.E, density for bounded integrands continuous in time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4188,9 +4175,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_elementary_sub — subgoal of L2.M, common refinement (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4225,9 +4210,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4262,9 +4245,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.isL2ItoIntegral_unique — subgoal of L2.M, uniqueness (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4331,9 +4312,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.lintegral_sq_isL2ItoIntegral — subgoal of L2.M, the isometry for the `L²` integral (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4368,9 +4347,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.lintegral_sup_sq_finite_le — subgoal of L2.BDG, finite time sets (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
@@ -4405,9 +4382,7 @@
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
-   ],
+   "blockers": [],
    "detail": "sorry: itoL2.lintegral_sup_sq_le — subgoal of L2.BDG, `p = 2` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {

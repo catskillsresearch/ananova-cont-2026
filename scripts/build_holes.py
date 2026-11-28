@@ -73,6 +73,7 @@ VERIFIED: set[str] = {
     "Occupation.Remark44",
     "Occupation.Remark45",
     "Main.Proposition53Steps",
+    "Main.DoobL2",
     "Main.SmoothItoAt",
     "Main.Eq18",
     "Sobolev.Lemma22",
