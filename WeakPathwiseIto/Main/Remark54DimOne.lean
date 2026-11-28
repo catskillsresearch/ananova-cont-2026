@@ -130,7 +130,14 @@ theorem test_comp_coord_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ�
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun v : Rd 1 => φ (Rd.coord 0 v)) ∧
       HasCompactSupport (fun v : Rd 1 => φ (Rd.coord 0 v)) := by
   have := @single_coord_zero
-  sorry
+  refine ⟨?_, ?_⟩
+  · unfold Rd.coord
+    exact hφ.comp (contDiff_id.inner ℝ contDiff_const)
+  · have hcont : Continuous fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t :=
+      (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
+        (continuous_pi fun j => by rw [Fin.eq_zero j]; simpa using continuous_id')
+    refine HasCompactSupport.intro (hφc.image hcont) fun v hv => ?_
+    exact image_eq_zero_of_notMem_tsupport fun hmem => hv ⟨_, hmem, single_coord_zero v⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary
 derivative along `ℝ`). -/
