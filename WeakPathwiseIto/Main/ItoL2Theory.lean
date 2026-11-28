@@ -108,6 +108,113 @@ theorem setIntegral_inner_increment_eq_zero (x : Rd d) {a b c : ℝ} (ha : 0 ≤
   rw [hind.integral_fun_mul_eq_mul_integral (hηi i).aestronglyMeasurable
       (hDi i).aestronglyMeasurable, hmean i, mul_zero]
 
+/-- **Subgoal** (L2.M, helper): `𝓕_u ≤ 𝓕_v` for `u ≤ v`. -/
+theorem naturalSigma_mono {u v : ℝ} (huv : u ≤ v) :
+    IsItoIntegral.naturalSigma d T u ≤ IsItoIntegral.naturalSigma d T v := by
+  unfold IsItoIntegral.naturalSigma
+  have hg : Measurable (fun (f : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ v} → Rd d)
+      (w : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ u}) => f ⟨w.1, w.2.trans huv⟩) :=
+    measurable_pi_iff.2 fun w => measurable_pi_apply _
+  have h : (fun (ω : CanonicalWienerSpace d T) (w : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ u}) => ω w) =
+      (fun (f : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ v} → Rd d)
+        (w : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ u}) => f ⟨w.1, w.2.trans huv⟩) ∘
+      (fun (ω : CanonicalWienerSpace d T) (w : {w : Icc (0 : ℝ) T // (w : ℝ) ≤ v}) => ω w) := rfl
+  rw [h, ← MeasurableSpace.comap_comp]
+  exact MeasurableSpace.comap_mono hg.comap_le
+
+/-- **Subgoal** (L2.M, helper): `𝓕_u` is contained in the Borel `σ`-algebra of `Ω`. -/
+theorem naturalSigma_le (u : ℝ) :
+    IsItoIntegral.naturalSigma d T u ≤
+      (inferInstance : MeasurableSpace (CanonicalWienerSpace d T)) := by
+  have hpm : Measurable (fun (ω : CanonicalWienerSpace d T)
+      (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ u}) => ω v) :=
+    measurable_pi_iff.2 fun v => ContinuousMap.measurable_eval v.1
+  exact hpm.comap_le
+
+/-- **Subgoal** (L2.M, helper): `B(t)` is `𝓕_u`-measurable for `t ∈ [0, T]`, `t ≤ u`. -/
+theorem measurable_B_naturalSigma {t u : ℝ} (ht : t ∈ Icc 0 T) (htu : t ≤ u) :
+    Measurable[IsItoIntegral.naturalSigma d T u] (CanonicalWienerSpace.B (d := d) (T := T) t) := by
+  have h : CanonicalWienerSpace.B (d := d) (T := T) t = fun ω =>
+      (fun (ω : CanonicalWienerSpace d T) (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ u}) => ω v) ω
+        ⟨⟨t, ht⟩, htu⟩ := by
+    funext ω
+    simp [CanonicalWienerSpace.B, ht]
+  rw [h]
+  exact (measurable_pi_apply (⟨⟨t, ht⟩, htu⟩ : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ u})).comp
+    (comap_measurable (fun (ω : CanonicalWienerSpace d T)
+      (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ u}) => ω v))
+
+/-- **Subgoal** (L2.M, helper): if `f = g + h` with `g` `𝓕`-measurable and integrable, `h`
+integrable with `∫_A h = 0` for all `A ∈ 𝓕`, then `E[f | 𝓕] = g` a.e. -/
+theorem ae_eq_condExp_of_add {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
+    [IsFiniteMeasure μ] (hm : m ≤ m₀) {f g h : Ω → ℝ} (hf : Integrable f μ)
+    (hg : Integrable g μ) (hh : Integrable h μ) (hfgh : f = g + h)
+    (hgm : StronglyMeasurable[m] g) (hh0 : ∀ A, MeasurableSet[m] A → ∫ ω in A, h ω ∂μ = 0) :
+    g =ᵐ[μ] μ[f | m] :=
+  ae_eq_condExp_of_forall_setIntegral_eq hm hf (fun _ _ _ => hg.integrableOn)
+    (fun A hA _ => by
+      rw [hfgh]
+      simp only [Pi.add_apply]
+      rw [integral_add hg.integrableOn hh.integrableOn, hh0 A hA, add_zero])
+    hgm.aestronglyMeasurable
+
+/-- **Subgoal** (L2.M, helper): the conditional expectation of one increment term:
+`E[⟨ξ, B(b) - B(a)⟩ | 𝓕_r] = ⟨ξ, B(b ∧ r) - B(a ∧ r)⟩` for `ξ` `𝓕_a`-measurable in `L²`. -/
+theorem condExp_inner_increment (x : Rd d) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T)
+    {ξ : CanonicalWienerSpace d T → Rd d} (hξ : Measurable[IsItoIntegral.naturalSigma d T a] ξ)
+    (hξ2 : MemLp ξ 2 (CanonicalWienerSpace.P (T := T) x)) {r : ℝ} (hr : 0 ≤ r) (hrT : r ≤ T) :
+    (CanonicalWienerSpace.P (T := T) x)[fun ω =>
+        ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B a ω⟫ |
+          IsItoIntegral.naturalSigma d T r] =ᵐ[CanonicalWienerSpace.P (T := T) x]
+      fun ω => ⟪ξ ω, CanonicalWienerSpace.B (min b r) ω -
+        CanonicalWienerSpace.B (min a r) ω⟫ := by
+  set P := CanonicalWienerSpace.P (T := T) x
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hf : Integrable (fun ω => ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B a ω⟫) P :=
+    (memLp_inner_increment x ha hab hb hξ hξ2).integrable (by norm_num)
+  have hm := naturalSigma_le (d := d) (T := T) r
+  have hbT : ∀ t, 0 ≤ t → t ≤ T → t ∈ Icc (0 : ℝ) T := fun t h1 h2 => ⟨h1, h2⟩
+  rcases le_total b r with hbr | hrb
+  · -- the term is already `𝓕_r`-measurable
+    rw [min_eq_left hbr, min_eq_left (hab.trans hbr)]
+    have hmeas : StronglyMeasurable[IsItoIntegral.naturalSigma d T r]
+        (fun ω => ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B a ω⟫) := by
+      refine Measurable.stronglyMeasurable ?_
+      have hξr : Measurable[IsItoIntegral.naturalSigma d T r] ξ :=
+        hξ.mono (naturalSigma_mono (hab.trans hbr |>.trans' le_rfl)) le_rfl
+      exact (hξr.inner ((measurable_B_naturalSigma (hbT b (ha.trans hab) hb) hbr).sub
+        (measurable_B_naturalSigma (hbT a ha (hab.trans hb)) (hab.trans hbr))))
+    exact (condExp_of_stronglyMeasurable hm hmeas hf).eventuallyEq
+  · rcases le_total r a with hra | har
+    · -- the term is orthogonal to `𝓕_r`
+      rw [min_eq_right hrb, min_eq_right hra]
+      have hg : (fun ω : CanonicalWienerSpace d T =>
+          ⟪ξ ω, CanonicalWienerSpace.B r ω - CanonicalWienerSpace.B r ω⟫) = 0 := by
+        funext ω; simp
+      rw [hg]
+      refine (ae_eq_condExp_of_add hm hf (integrable_zero _ _ _) hf (by simp)
+        stronglyMeasurable_zero fun A hA => ?_).symm
+      exact setIntegral_inner_increment_eq_zero x ha le_rfl hab hb hξ hξ2
+        (naturalSigma_mono hra _ hA)
+    · -- `a ≤ r ≤ b`: split at `r`
+      rw [min_eq_right hrb, min_eq_left har]
+      have hrT' : r ∈ Icc (0 : ℝ) T := hbT r hr hrT
+      have hξr : Measurable[IsItoIntegral.naturalSigma d T r] ξ :=
+        hξ.mono (naturalSigma_mono har) le_rfl
+      have hg2 := memLp_inner_increment x ha har hrT hξ hξ2
+      have hh2 := memLp_inner_increment x hr hrb hb hξr hξ2
+      refine (ae_eq_condExp_of_add hm hf (hg2.integrable (by norm_num))
+        (hh2.integrable (by norm_num)) ?_ ?_ fun A hA => ?_).symm
+      · funext ω
+        simp only [Pi.add_apply]
+        rw [← inner_add_right]
+        congr 1
+        abel
+      · refine Measurable.stronglyMeasurable ?_
+        exact hξr.inner ((measurable_B_naturalSigma hrT' le_rfl).sub
+          (measurable_B_naturalSigma (hbT a ha (har.trans hrT)) har))
+      · exact setIntegral_inner_increment_eq_zero x hr le_rfl hrb hb hξr hξ2 hA
+
 /-- **Subgoal** (L2.M, conditional expectation of an elementary integral): for `0 ≤ r ≤ T`,
 `E[∫_0^{s_k} H dB | 𝓕_r] = ∫_0^{s_k ∧ r} H dB` for an elementary predictable `H`. -/
 theorem condExp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s)
@@ -118,7 +225,30 @@ theorem condExp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ
     (CanonicalWienerSpace.P (T := T) x)[IsItoIntegral.elementaryIntegral s ξ |
         IsItoIntegral.naturalSigma d T r] =ᵐ[CanonicalWienerSpace.P (T := T) x]
       IsItoIntegral.elementaryIntegral (fun j => min (s j) r) ξ := by
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hj0 : ∀ j : Fin k, 0 ≤ s j.castSucc := fun j => hs0 ▸ hs (Fin.zero_le _)
+  have hjj : ∀ j : Fin k, s j.castSucc ≤ s j.succ := fun j => hs (Fin.castSucc_le_succ j)
+  have hjT : ∀ j : Fin k, s j.succ ≤ T := fun j => (hs (Fin.le_last _)).trans hsT
+  have hint : ∀ j : Fin k, Integrable (fun ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
+      CanonicalWienerSpace.B (s j.castSucc) ω⟫) P := fun j =>
+    (memLp_inner_increment x (hj0 j) (hjj j) (hjT j) (hξ j) (hξ2 j)).integrable (by norm_num)
+  have hsum := condExp_finsetSum (μ := P) (s := Finset.univ) (f := fun (j : Fin k) ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
+      CanonicalWienerSpace.B (s j.castSucc) ω⟫) (fun j _ => hint j)
+    (IsItoIntegral.naturalSigma d T r)
+  have hterm : ∀ᵐ ω ∂P, ∀ j : Fin k, (P[fun ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
+      CanonicalWienerSpace.B (s j.castSucc) ω⟫ | IsItoIntegral.naturalSigma d T r]) ω =
+      ⟪ξ j ω, CanonicalWienerSpace.B (min (s j.succ) r) ω -
+        CanonicalWienerSpace.B (min (s j.castSucc) r) ω⟫ :=
+    ae_all_iff.2 fun j => condExp_inner_increment x (hj0 j) (hjj j) (hjT j) (hξ j) (hξ2 j) hr hrT
+  filter_upwards [hsum, hterm] with ω h1 h2
+  have e : IsItoIntegral.elementaryIntegral s ξ = ∑ j : Fin k, fun ω =>
+      ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω - CanonicalWienerSpace.B (s j.castSucc) ω⟫ := by
+    funext ω; simp [IsItoIntegral.elementaryIntegral, CanonicalWienerSpace.path]
+  rw [e, h1]
+  simp only [Finset.sum_apply]
+  simp only [IsItoIntegral.elementaryIntegral, CanonicalWienerSpace.path]
+  exact Finset.sum_congr rfl fun j _ => h2 j
 
 /-- **Subgoal** (L2.M, common refinement): the difference of two elementary integrands on grids
 of `[0, t]` is an elementary integrand on the merged grid, and the elementary integrals

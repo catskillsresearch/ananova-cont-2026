@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T13:57:13Z  
-**`sorry` occurrences:** 34 · 29 open · 14 blocked · 470 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 26, 'blocked': 3, 'done': 397} · 10 file(s) with `sorry`.
+**Updated:** 2026-11-28T14:07:57Z  
+**`sorry` occurrences:** 33 · 28 open · 14 blocked · 476 done (goals + subgoals) · goals {'open': 3, 'blocked': 11, 'done': 73} · subgoals {'open': 25, 'blocked': 3, 'done': 403} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -126,7 +126,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ` | subgoal of Assumption 2, eqs. (30 | 0 |
 | done | `Main.GeometricMeshDecay::GeometricMeshDecay.sum_inv_mesh_le` | subgoal of Assumption 2, eq. (31 | 0 |
 | done | `Main.GeometricMeshDecay::GeometricMeshDecay.summable_mesh` | subgoal of Assumption 2, eq. (30 | 0 |
-| open | `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral` | subgoal of L2.M, conditional expectation of an elementary integral | 1 |
+| done | `Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add` | subgoal of L2.M, helper | 0 |
+| done | `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral` | subgoal of L2.M, conditional expectation of an elementary integral | 0 |
+| done | `Main.ItoL2Theory::itoL2.condExp_inner_increment` | subgoal of L2.M, helper | 0 |
 | open | `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral` | subgoal of L2.M, martingale property | 1 |
 | open | `Main.ItoL2Theory::itoL2.exists_bounded_approx` | subgoal of L2.E, truncation | 1 |
 | open | `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded` | subgoal of L2.E, bounded progressive ⇒ continuous in time | 1 |
@@ -140,6 +142,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 1 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 1 |
 | open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 1 |
+| done | `Main.ItoL2Theory::itoL2.measurable_B_naturalSigma` | subgoal of L2.M, helper | 0 |
+| done | `Main.ItoL2Theory::itoL2.naturalSigma_le` | subgoal of L2.M, helper | 0 |
+| done | `Main.ItoL2Theory::itoL2.naturalSigma_mono` | subgoal of L2.M, helper | 0 |
 | done | `Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero` | subgoal of L2.M, increments are orthogonal to the past | 0 |
 | done | `Main.PartitionEta::Partition.cells_disjoint` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.eta_le_of_mem_Ico` | subgoal of P53.D, helper | 0 |
@@ -558,7 +563,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 13 | `Main.DoobL2`, `Main.ItoL2Theory::itoL2.condExp_elementaryIntegral`, `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_bounded_approx`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_elementary_sub`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 12 | `Main.DoobL2`, `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_bounded_approx`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_elementary_sub`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | blocked | `Main.Proposition53` | Proposition 5.3 | 1 | `Main.Theorem52` |

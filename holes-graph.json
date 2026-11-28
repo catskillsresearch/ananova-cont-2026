@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T13:57:13Z",
+ "updated": "2026-11-28T14:07:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 34,
+ "sorryCount": 33,
  "counts": {
-  "open": 29,
+  "open": 28,
   "blocked": 14,
-  "done": 470
+  "done": 476
  },
  "goalCounts": {
   "open": 3,
@@ -13,9 +13,9 @@
   "done": 73
  },
  "subgoalCounts": {
-  "open": 26,
+  "open": 25,
   "blocked": 3,
-  "done": 397
+  "done": 403
  },
  "untagged": [],
  "legend": {
@@ -3774,9 +3774,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
-    "condExp_elementaryIntegral",
     "exists_elementary_sub",
     "isL2ItoIntegral_unique",
     "lintegral_sq_isL2ItoIntegral",
@@ -3791,7 +3790,7 @@
     "exists_continuous_isL2ItoIntegral"
    ],
    "declKinds": {
-    "theorem": 15
+    "theorem": 20
    },
    "paperGoal": false,
    "verified": false,
@@ -3800,7 +3799,9 @@
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
+    "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
     "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+    "Main.ItoL2Theory::itoL2.condExp_inner_increment",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
@@ -3814,12 +3815,14 @@
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+    "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+    "Main.ItoL2Theory::itoL2.naturalSigma_le",
+    "Main.ItoL2Theory::itoL2.naturalSigma_mono",
     "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
     "Main.Proposition53Steps"
    ],
    "blockers": [
     "Main.DoobL2",
-    "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
@@ -3833,7 +3836,39 @@
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
    ],
-   "detail": "13 sorry: condExp_elementaryIntegral, exists_elementary_sub, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, exists_continuous_isL2ItoIntegral"
+   "detail": "12 sorry: exists_elementary_sub, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, exists_continuous_isL2ItoIntegral"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "label": "ae_eq_condExp_of_add",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, helper",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, helper): if `f = g + h` with `g` `𝓕`-measurable and integrable, `h` integrable with `∫_A h = 0` for all `A ∈ 𝓕`, then `E[f | 𝓕] = g` a.e.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.ae_eq_condExp_of_add — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
@@ -3845,10 +3880,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.condExp_elementaryIntegral"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3857,20 +3890,49 @@
    "doc": "**Subgoal** (L2.M, conditional expectation of an elementary integral): for `0 ≤ r ≤ T`, `E[∫_0^{s_k} H dB | 𝓕_r] = ∫_0^{s_k ∧ r} H dB` for an elementary predictable `H`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps"
    ],
-   "blockers": [
-    "Main.DoobL2"
+   "blockers": [],
+   "detail": "proved: itoL2.condExp_elementaryIntegral — subgoal of L2.M, conditional expectation of an elementary integral (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
+   "label": "condExp_inner_increment",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, helper",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, helper): the conditional expectation of one increment term: `E[⟨ξ, B(b) - B(a)⟩ | 𝓕_r] = ⟨ξ, B(b ∧ r) - B(a ∧ r)⟩` for `ξ` `𝓕_a`-measurable in `L²`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
-   "detail": "sorry: itoL2.condExp_elementaryIntegral — subgoal of L2.M, conditional expectation of an elementary integral (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.condExp_inner_increment — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
@@ -4347,6 +4409,102 @@
     "Main.DoobL2"
    ],
    "detail": "sorry: itoL2.lintegral_sup_sq_le — subgoal of L2.BDG, `p = 2` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "label": "measurable_B_naturalSigma",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, helper",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, helper): `B(t)` is `𝓕_u`-measurable for `t ∈ [0, T]`, `t ≤ u`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.measurable_B_naturalSigma — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "label": "naturalSigma_le",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, helper",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, helper): `𝓕_u` is contained in the Borel `σ`-algebra of `Ω`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.naturalSigma_le — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
+   "label": "naturalSigma_mono",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M, helper",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M, helper): `𝓕_u ≤ 𝓕_v` for `u ≤ v`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.naturalSigma_mono — subgoal of L2.M, helper (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
@@ -21502,7 +21660,17 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
    "kind": "hard"
   },
   {
@@ -21568,6 +21736,21 @@
   {
    "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
    "kind": "hard"
   },
   {
@@ -22157,7 +22340,17 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
    "kind": "hard"
   },
   {
@@ -22223,6 +22416,21 @@
   {
    "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
    "kind": "hard"
   },
   {
@@ -22356,7 +22564,17 @@
    "kind": "hard"
   },
   {
+   "from": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
   },
@@ -22422,6 +22640,21 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
   },
@@ -22807,7 +23040,17 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
    "kind": "hard"
   },
   {
@@ -22873,6 +23116,21 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
    "kind": "hard"
   },
   {
@@ -33144,7 +33402,15 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment"
   },
   {
    "from": "Main.DoobL2",
@@ -33197,6 +33463,18 @@
   {
    "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le"
+  },
+  {
+   "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
   },
   {
    "from": "Main.DoobL2",
@@ -33544,7 +33822,15 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment"
   },
   {
    "from": "Main.IsL2ItoIntegral",
@@ -33597,6 +33883,18 @@
   {
    "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
   },
   {
    "from": "Main.IsL2ItoIntegral",
@@ -33699,7 +33997,15 @@
    "to": "Main.IsL2ItoIntegral"
   },
   {
+   "from": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
+   "to": "Main.ItoL2Theory"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral",
+   "to": "Main.ItoL2Theory"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.condExp_inner_increment",
    "to": "Main.ItoL2Theory"
   },
   {
@@ -33752,6 +34058,18 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "to": "Main.ItoL2Theory"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma",
+   "to": "Main.ItoL2Theory"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "to": "Main.ItoL2Theory"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.naturalSigma_mono",
    "to": "Main.ItoL2Theory"
   },
   {
@@ -34048,7 +34366,15 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.condExp_elementaryIntegral"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.condExp_inner_increment"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -34101,6 +34427,18 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_le"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.naturalSigma_mono"
   },
   {
    "from": "Main.Proposition53Steps",
