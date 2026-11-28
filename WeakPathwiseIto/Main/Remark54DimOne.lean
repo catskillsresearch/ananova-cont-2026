@@ -50,7 +50,8 @@ theorem single_coord_zero (v : Rd 1) : EuclideanSpace.single (0 : Fin 1) (Rd.coo
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable). -/
 theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) := by
-  sorry
+  unfold Rd.coord
+  exact (continuous_id.inner continuous_const).measurable
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue
 measure on `ℝ`). -/
