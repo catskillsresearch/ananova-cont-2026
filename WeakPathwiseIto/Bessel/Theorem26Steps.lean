@@ -329,7 +329,43 @@ theorem rieszKernel_bounds {d : ℕ} (hd : 0 < d) (j : Fin d) :
       |Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)| ≤ C * ‖y‖ ^ (-(d : ℝ)) ∧
       ‖fderiv ℝ (fun z : Rd d => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)) y‖ ≤
         C * ‖y‖ ^ (-(d : ℝ) - 1) := by
-  sorry
+  set b := Rd.basisVec j
+  set r : ℝ := (d : ℝ) + 1 with hr
+  have hr0 : 0 ≤ r := by positivity
+  refine ⟨‖b‖ * (r + 1), fun y hy => ?_⟩
+  have ht : 0 < ‖y‖ := norm_pos_iff.2 hy
+  have hB : 0 ≤ ‖b‖ := norm_nonneg _
+  have hcoord : |Rd.coord j y| ≤ ‖b‖ * ‖y‖ := by
+    unfold Rd.coord; rw [mul_comm]; exact abs_real_inner_le_norm _ _
+  have hBle : ‖b‖ ≤ ‖b‖ * (r + 1) := le_mul_of_one_le_right hB (by linarith)
+  constructor
+  · rw [abs_div, abs_of_pos (Real.rpow_pos_of_pos ht _), div_le_iff₀ (Real.rpow_pos_of_pos ht _)]
+    have he : ‖y‖ = ‖y‖ ^ (-(d : ℝ)) * ‖y‖ ^ r := by
+      rw [← Real.rpow_add ht, hr, show -(d : ℝ) + (d + 1) = 1 by ring, Real.rpow_one]
+    calc |Rd.coord j y| ≤ ‖b‖ * ‖y‖ := hcoord
+      _ = ‖b‖ * ‖y‖ ^ (-(d : ℝ)) * ‖y‖ ^ r := by rw [mul_assoc, ← he]
+      _ ≤ ‖b‖ * (r + 1) * ‖y‖ ^ (-(d : ℝ)) * ‖y‖ ^ r := by gcongr
+  · rw [(hasFDerivAt_rieszKernel j r hy).fderiv]
+    set s := ‖y‖ ^ (-r) with hs
+    have hsq : ∀ a : ℝ, (‖y‖ ^ 2) ^ a = ‖y‖ ^ (2 * a) := fun a => by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _)]; norm_num
+    have h1 : (‖y‖ ^ 2) ^ (-r / 2 - 1) = s / ‖y‖ ^ 2 := by
+      rw [hsq, show 2 * (-r / 2 - 1) = -r - 2 by ring, Real.rpow_sub ht, Real.rpow_two]
+    have h2 : (‖y‖ ^ 2) ^ (-r / 2) = s := by
+      rw [hsq, show 2 * (-r / 2) = -r by ring]
+    have hs0 : 0 ≤ s := by positivity
+    rw [h1, h2]
+    calc _ ≤ ‖Rd.coord j y • ((-r / 2 * (s / ‖y‖ ^ 2)) • ((2 : ℝ) • innerSL ℝ y))‖ +
+          ‖s • innerSL ℝ b‖ := norm_add_le _ _
+      _ ≤ (‖b‖ * ‖y‖) * ((r / 2 * (s / ‖y‖ ^ 2)) * (2 * ‖y‖)) + s * ‖b‖ := by
+          rw [norm_smul, norm_smul, norm_smul, norm_smul, innerSL_apply_norm, innerSL_apply_norm,
+            Real.norm_of_nonneg hs0, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, abs_two,
+            show |-r / 2 * (s / ‖y‖ ^ 2)| = r / 2 * (s / ‖y‖ ^ 2) by
+              rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ s / ‖y‖ ^ 2), abs_div, abs_neg,
+                abs_of_nonneg hr0, abs_two]]
+          gcongr
+      _ = ‖b‖ * (r + 1) * s := by field_simp
+      _ = ‖b‖ * (r + 1) * ‖y‖ ^ (-(d : ℝ) - 1) := by rw [hs, hr]; ring_nf
 
 /-- **Subgoal** (Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so
 the truncated integrals of a Schwartz function converge (the principal value exists)). -/
