@@ -301,6 +301,25 @@ theorem sum_succ_sub_castSucc {M : Type*} [AddCommGroup M] {n : ℕ} (f : Fin (n
     simp only [Fin.castSucc_zero]
     abel
 
+/-- **Subgoal** (L2.M, common refinement, step 2b: for a monotone grid `p`, the
+indicators of the cells `(p_i, p_{i+1}]` add up to the indicator of `(p_0, p_n]`). -/
+theorem sum_indicator_Ioc_telescope {M : Type*} [AddCommMonoid M] {n : ℕ} {p : Fin (n + 1) → ℝ}
+    (hp : Monotone p)
+    (v : M) (u : ℝ) :
+    ∑ i : Fin n, (Ioc (p i.castSucc) (p i.succ)).indicator (fun _ => v) u =
+      (Ioc (p 0) (p (Fin.last n))).indicator (fun _ => v) u := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Fin.sum_univ_castSucc]
+    have := ih (p := fun i => p i.castSucc) (fun a b h => hp (Fin.castSucc_le_castSucc_iff.2 h))
+    simp only [Fin.succ_castSucc]
+    simp only [Fin.castSucc_zero] at this
+    rw [this, Fin.succ_last]
+    have h1 : p 0 ≤ p (Fin.last n).castSucc := hp (Fin.zero_le _)
+    have h2 : p (Fin.last n).castSucc ≤ p (Fin.last (n + 1)) := hp (Fin.le_last _)
+    rw [← Ioc_union_Ioc_eq_Ioc h1 h2, indicator_union_of_disjoint (Ioc_disjoint_Ioc_of_le le_rfl)]
+
 /-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
 integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
 same values and the same elementary integral (on a cell `(s''_i, s''_{i+1}] ⊂ (s_j, s_{j+1}]` take
