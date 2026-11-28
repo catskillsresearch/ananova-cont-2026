@@ -1172,6 +1172,13 @@ theorem measure_image_eq_iSup_bounded {X : Type*} [MeasurableSpace X] (μ : Meas
   refine Monotone.measure_iUnion fun a b hab => image_mono (inter_subset_inter_right _ ?_)
   intro x (hx : x m ≤ a); exact (show x m ≤ b from hx.trans hab)
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2b): `{x ∈ ℕ^ℕ : x_i ≤ k_i ∀ i}` is compact (Tychonoff). -/
+theorem isCompact_boundedSeqs (k : ℕ → ℕ) : IsCompact {x : ℕ → ℕ | ∀ i, x i ≤ k i} := by
+  have : {x : ℕ → ℕ | ∀ i, x i ≤ k i} = univ.pi fun i => Iic (k i) := by
+    ext x; simp only [mem_ofPred_eq, Set.mem_pi, mem_univ, mem_Iic, forall_const]
+  rw [this]
+  exact isCompact_univ_pi fun i => (finite_Iic (k i)).isCompact
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:03:17Z",
+ "updated": "2026-11-28T21:04:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 211,
  "counts": {
   "open": 75,
   "blocked": 165,
-  "done": 677
+  "done": 678
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 75,
   "blocked": 143,
-  "done": 601
+  "done": 602
  },
  "untagged": [],
  "legend": {
@@ -4414,7 +4414,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 62
+    "theorem": 63
    },
    "paperGoal": false,
    "verified": false,
@@ -4448,6 +4448,7 @@
     "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+    "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
@@ -5676,6 +5677,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.hitProb_le_eqPotT — subgoal of Thm 4.2.1 route, E4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "label": "isCompact_boundedSeqs",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, P4.2b",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, P4.2b): `{x ∈ ℕ^ℕ : x_i ≤ k_i ∀ i}` is compact (Tychonoff).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.isCompact_boundedSeqs — subgoal of Thm 4.2.1 route, P4.2b (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
@@ -38589,6 +38626,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "kind": "hard"
   },
@@ -42434,6 +42476,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "kind": "hard"
   },
@@ -43899,6 +43946,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "kind": "hard"
   },
@@ -44596,6 +44648,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
@@ -45970,6 +46027,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
   {
@@ -47520,6 +47582,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
   {
@@ -49855,6 +49922,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
   {
@@ -65114,6 +65186,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "kind": "hard"
   },
@@ -72501,6 +72578,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential"
   },
   {
@@ -73493,6 +73574,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential"
   },
   {
@@ -74056,6 +74141,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt"
   },
@@ -74506,6 +74595,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -75129,6 +75222,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential"
   },
   {
@@ -75634,6 +75731,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
   },
   {
    "from": "Main.IsItoIntegral",
