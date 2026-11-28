@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:12:09Z",
+ "updated": "2026-11-28T18:12:24Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
-   "T2": 30,
+   "T2": 29,
    "T3": 35,
    "T4": 20,
    "T5": 2
@@ -161,24 +161,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
-   "score": 27.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "36 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 36,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.5: the primitive is locally integrable"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",

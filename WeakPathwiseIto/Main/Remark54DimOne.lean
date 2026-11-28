@@ -409,7 +409,7 @@ theorem locallyIntegrable_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g)
     LocallyIntegrable (fun t => ∫ s in (0 : ℝ)..t, g s) := by
   have := @ac_primitive
   have := @continuous_of_ac
-  sorry
+  exact (continuous_of_ac (ac_primitive hg)).locallyIntegrable
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the
 derivative). -/
