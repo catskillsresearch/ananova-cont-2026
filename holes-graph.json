@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:34:29Z",
+ "updated": "2026-11-28T22:35:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 193,
  "counts": {
   "open": 62,
   "blocked": 158,
-  "done": 744
+  "done": 745
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 136,
-  "done": 668
+  "done": 669
  },
  "untagged": [],
  "legend": {
@@ -8055,7 +8055,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 87
+    "theorem": 88
    },
    "paperGoal": false,
    "verified": false,
@@ -8131,6 +8131,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap",
+    "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
@@ -11035,6 +11036,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.mollify_eq_swap — subgoal of Theorem 2.6, T5.1e.8: `f ⋆ ψ = ψ ⋆ f` (change of variables `y ↦ x - y` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "label": "multiIndices_dim_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.multiIndices_dim_zero — subgoal of Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
@@ -45115,6 +45149,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
    "kind": "hard"
   },
@@ -48777,6 +48816,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
@@ -69980,6 +70024,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
    "kind": "hard"
   },
@@ -73185,6 +73234,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
    "kind": "hard"
   },
@@ -74936,6 +74990,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
    "kind": "hard"
   },
   {
@@ -77191,6 +77250,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
   },
   {
@@ -78324,6 +78387,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
@@ -85131,6 +85198,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
   },
   {
@@ -85672,6 +85743,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

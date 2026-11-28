@@ -1632,6 +1632,12 @@ theorem eq_of_isWeakDerivative_dim_zero {α : Fin 0 → ℕ} {F g : Rd 0 → ℝ
   simp only [integral_const, hr, one_smul] at h1
   rw [hc F, hc g, h1]
 
+/-- **Subgoal** (Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}`). -/
+theorem multiIndices_dim_zero (k : ℕ) : MemW.multiIndices 0 k = {0} :=
+  Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_filter.2 ⟨Finset.mem_image.2
+    ⟨fun i => i.elim0, Finset.mem_univ _, Subsingleton.elim _ _⟩,
+      by simp [IsWeakDerivative.order]⟩, fun _ _ => Subsingleton.elim _ _⟩
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
