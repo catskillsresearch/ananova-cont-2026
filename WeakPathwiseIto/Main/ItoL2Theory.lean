@@ -670,7 +670,11 @@ def dyadicGrid (t : ℝ) (n : ℕ) (j : Fin (2 ^ n + 1)) : ℝ := ((j : ℕ) : �
 theorem dyadicGrid_props {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :
     Monotone (dyadicGrid t n) ∧ dyadicGrid t n 0 = 0 ∧
       dyadicGrid t n (Fin.last (2 ^ n)) = t := by
-  sorry
+  refine ⟨fun i j hij => ?_, by simp [itoL2.dyadicGrid], ?_⟩
+  · unfold itoL2.dyadicGrid
+    gcongr
+    exact_mod_cast hij
+  · simp [itoL2.dyadicGrid]
 
 /-- **Subgoal** (L2.E, a progressive process at a fixed time `r ≥ 0` is `𝓕_r`-measurable). -/
 theorem measurable_sample {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
