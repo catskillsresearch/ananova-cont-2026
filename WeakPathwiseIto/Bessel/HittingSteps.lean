@@ -1179,6 +1179,30 @@ theorem isCompact_boundedSeqs (k : ℕ → ℕ) : IsCompact {x : ℕ → ℕ | �
   rw [this]
   exact isCompact_univ_pi fun i => (finite_Iic (k i)).isCompact
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2e): a set approximable from inside by compact sets up to
+every `ε > 0` (for finite `μ`) is `μ`-null-measurable. -/
+theorem nullMeasurableSet_of_forall_compact {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
+    (h : ∀ ε : ℝ≥0∞, ε ≠ 0 → ∃ K ⊆ s, IsCompact K ∧ μ s ≤ μ K + ε) :
+    NullMeasurableSet s μ := by
+  choose K hKs hKc hKμ using fun n : ℕ => h ((n : ℝ≥0∞)⁻¹) (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top n))
+  set B := ⋃ n, K n
+  have hBm : MeasurableSet B := MeasurableSet.iUnion fun n => (hKc n).isClosed.measurableSet
+  have hBs : B ⊆ s := iUnion_subset hKs
+  have hle : μ s ≤ μ B := by
+    refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+    obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt (by simpa using hε.ne' : (ε : ℝ≥0∞) ≠ 0)
+    calc μ s ≤ μ (K n) + (n : ℝ≥0∞)⁻¹ := hKμ n
+      _ ≤ μ B + ε := add_le_add (measure_mono (subset_iUnion K n)) hn.le
+  have h0 : μ (toMeasurable μ s \ B) = 0 := by
+    rw [measure_sdiff (hBs.trans (subset_toMeasurable μ s)) hBm.nullMeasurableSet
+      (measure_ne_top μ B), measure_toMeasurable]
+    exact tsub_eq_zero_of_le hle
+  have : s = B ∪ (s \ B) := (union_sdiff_cancel hBs).symm
+  rw [this]
+  exact hBm.nullMeasurableSet.union (NullMeasurableSet.of_null
+    (measure_mono_null (sdiff_subset_sdiff_left (subset_toMeasurable μ s)) h0))
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has

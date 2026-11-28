@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:04:04Z",
+ "updated": "2026-11-28T21:04:51Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 211,
  "counts": {
   "open": 75,
   "blocked": 165,
-  "done": 678
+  "done": 679
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 75,
   "blocked": 143,
-  "done": 602
+  "done": 603
  },
  "untagged": [],
  "legend": {
@@ -4414,7 +4414,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 63
+    "theorem": 64
    },
    "paperGoal": false,
    "verified": false,
@@ -4477,6 +4477,7 @@
     "Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae",
     "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+    "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
     "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity",
@@ -6945,6 +6946,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "label": "nullMeasurableSet_of_forall_compact",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, P4.2e",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, P4.2e): a set approximable from inside by compact sets up to every `ε > 0` (for finite `μ`) is `μ`-null-measurable.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.nullMeasurableSet_of_forall_compact — subgoal of Thm 4.2.1 route, P4.2e (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
@@ -38771,6 +38808,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
    "kind": "hard"
   },
@@ -42621,6 +42663,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
    "kind": "hard"
   },
@@ -44091,6 +44138,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
    "kind": "hard"
   },
@@ -44978,6 +45030,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
@@ -46172,6 +46229,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
    "kind": "hard"
   },
   {
@@ -47727,6 +47789,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
    "kind": "hard"
   },
   {
@@ -50067,6 +50134,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
    "kind": "hard"
   },
   {
@@ -65331,6 +65403,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
    "kind": "hard"
   },
@@ -72650,6 +72727,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit"
   },
   {
@@ -73646,6 +73727,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit"
   },
   {
@@ -74281,6 +74366,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit",
    "to": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive"
   },
@@ -74667,6 +74756,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -75294,6 +75387,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit"
   },
   {
@@ -75803,6 +75900,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact"
   },
   {
    "from": "Main.IsItoIntegral",

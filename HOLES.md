@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:04:04Z  
-**`sorry` occurrences:** 211 · 75 open · 165 blocked · 678 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 75, 'blocked': 143, 'done': 602} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:04:51Z  
+**`sorry` occurrences:** 211 · 75 open · 165 blocked · 679 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 75, 'blocked': 143, 'done': 603} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -183,6 +183,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae` | subgoal of Thm 4.2.1 route, C2.1 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent` | subgoal of [Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet` | subgoal of Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set Theory*, Thm 21.10] | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact` | subgoal of Thm 4.2.1 route, P4.2e | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit` | subgoal of Thm 4.2.1 route, E9 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit` | subgoal of [Fuk93, Thm 4.2.1] route, E7 | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity` | subgoal of Thm 4.2.1 route, M2.4 | 0 |
