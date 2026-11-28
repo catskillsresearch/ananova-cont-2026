@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Sobolev.MemW
+public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.Theorem21First
 
 /-! # Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition

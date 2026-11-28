@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:22:13Z  
-**`sorry` occurrences:** 206 · 72 open · 162 blocked · 693 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 617} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:27:16Z  
+**`sorry` occurrences:** 206 · 72 open · 162 blocked · 694 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 72, 'blocked': 140, 'done': 618} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -859,6 +859,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le` | subgoal of Theorem 2.3 proof: the gradient of `∂_i f` is dominated by the Hessian | 0 |
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint` | subgoal of Theorem 2.3 proof: at a common Lebesgue point of the coordinates of a locally integrable `G`, some local maximal function of `G` is finite | 0 |
 | done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique` | subgoal of Section 2.1, uniqueness of weak derivatives | 0 |
+| done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases` | subgoal of Section 2.1, the multi-indices of order `≤ 1` are `0` and the `e_i` | 0 |
 | done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero` | subgoal of Section 2.1, `D^0 φ = φ` | 0 |
 
 ## All modules by section
