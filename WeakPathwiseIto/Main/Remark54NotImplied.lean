@@ -193,7 +193,8 @@ theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample
 theorem contDiffOn_counterexample :
     ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) counterexample {0}ᶜ := by
   have := @contDiffAt_rpow_norm
-  sorry
+  intro x hx
+  exact (bump.contDiff.contDiffAt.mul (contDiffAt_rpow_norm 4 hx)).contDiffWithinAt
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.4: `|D^k F(x)| ≤ C |x|^{-4-k}` for `x ≠ 0`,
 `k ≤ 3`). -/
