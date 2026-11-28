@@ -722,6 +722,12 @@ theorem tendsto_eLpNorm_mollify {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {h : Rd d →
         · rw [eLpNorm_sub_comm]; exact hhc
     _ = ε := ENNReal.add_thirds ε
 
+/-- **Subgoal** (Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly
+supported one is integrable). -/
+theorem integrable_mul_of_hasCompactSupport {d : ℕ} {f k : Rd d → ℝ} (hf : LocallyIntegrable f)
+    (hk : Continuous k) (hkc : HasCompactSupport k) : Integrable fun x => f x * k x :=
+  hf.integrable_smul_right_of_hasCompactSupport hk hkc
+
 /-- **Subgoal** (Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are
 dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R)`, `R → ∞`)). -/
 theorem exists_compactSupport_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}

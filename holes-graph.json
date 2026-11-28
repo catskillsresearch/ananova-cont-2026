@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:48:15Z",
+ "updated": "2026-11-28T21:49:09Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 206,
  "counts": {
   "open": 72,
   "blocked": 162,
-  "done": 709
+  "done": 710
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 72,
   "blocked": 140,
-  "done": 633
+  "done": 634
  },
  "untagged": [],
  "legend": {
@@ -8006,7 +8006,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 72
+    "theorem": 73
    },
    "paperGoal": false,
    "verified": false,
@@ -8042,6 +8042,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -9473,6 +9474,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "label": "integrable_mul_of_hasCompactSupport",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_mul_of_hasCompactSupport — subgoal of Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
@@ -44413,6 +44447,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "kind": "hard"
   },
@@ -47635,6 +47674,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
@@ -68858,6 +68902,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "kind": "hard"
   },
@@ -71958,6 +72007,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "kind": "hard"
   },
@@ -73614,6 +73668,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -75878,6 +75937,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
   },
   {
@@ -76827,6 +76890,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
@@ -83638,6 +83705,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
   },
   {
@@ -84135,6 +84206,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
