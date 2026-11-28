@@ -268,7 +268,69 @@ theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (x : Rd d) (E : Set (Rd d)), MeasurableSet E → volume E < ⊤ →
       (C : ℝ≥0∞) * volume E ^ (-(s * p / d)) ≤
         ∫⁻ y in Eᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) := by
-  sorry
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hsp : 0 < s * p := mul_pos hs.1 (by linarith)
+  have hd' : (0 : ℝ) < d := Nat.cast_pos.2 hd
+  have ha : 0 ≤ (d : ℝ) + s * p := by positivity
+  have hω0 : volume (Metric.ball (0 : Rd d) 1) ≠ 0 :=
+    (Metric.measure_ball_pos _ _ one_pos).ne'
+  have hωt : volume (Metric.ball (0 : Rd d) 1) ≠ ⊤ := measure_ball_lt_top.ne
+  set w := (volume (Metric.ball (0 : Rd d) 1)).toReal with hwdef
+  have hw : 0 < w := ENNReal.toReal_pos hω0 hωt
+  have hC : 0 < (2 : ℝ) ^ (-((d : ℝ) + s * p)) * w ^ (s * p / d) * w := by positivity
+  refine ⟨Real.toNNReal ((2 : ℝ) ^ (-((d : ℝ) + s * p)) * w ^ (s * p / d) * w),
+    Real.toNNReal_pos.2 hC, fun x E hE hEt => ?_⟩
+  have hballvol : ∀ ρ : ℝ, 0 < ρ → volume (Metric.ball x ρ) = ENNReal.ofReal (ρ ^ d * w) := by
+    intro ρ hρ
+    rw [Measure.addHaar_ball_of_pos _ x hρ, finrank_euclideanSpace, Fintype.card_fin, hwdef,
+      ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal hωt]
+  have key : ∀ ρ : ℝ, 0 < ρ → volume E ≤ volume (Metric.ball x ρ) →
+      ENNReal.ofReal ((2 : ℝ) ^ (-((d : ℝ) + s * p)) * w * ρ ^ (-(s * p))) ≤
+        ∫⁻ y in Eᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) := by
+    intro ρ hρ hEρ
+    have heq : (2 : ℝ) ^ (-((d : ℝ) + s * p)) * w * ρ ^ (-(s * p)) =
+        (2 * ρ) ^ (-((d : ℝ) + s * p)) * (ρ ^ d * w) := by
+      rw [Real.mul_rpow (by norm_num) hρ.le, Real.rpow_neg hρ.le, Real.rpow_neg hρ.le,
+        Real.rpow_add hρ, Real.rpow_natCast]
+      field_simp
+    calc ENNReal.ofReal ((2 : ℝ) ^ (-((d : ℝ) + s * p)) * w * ρ ^ (-(s * p)))
+        = ENNReal.ofReal ((2 * ρ) ^ (-((d : ℝ) + s * p))) * volume (Metric.ball x ρ) := by
+          rw [heq, hballvol ρ hρ, ENNReal.ofReal_mul (by positivity)]
+      _ ≤ ∫⁻ y in (Metric.ball x ρ)ᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) :=
+          lintegral_compl_ball_ge hd ha x hρ
+      _ ≤ _ := lintegral_compl_ball_le_compl ha x hE hEρ
+  rcases eq_or_ne (volume E) 0 with h0 | h0
+  · have hT : ∫⁻ y in Eᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) = ⊤ := by
+      have h1 : Tendsto (fun ρ : ℝ => (2 : ℝ) ^ (-((d : ℝ) + s * p)) * w * ρ ^ (-(s * p)))
+          (𝓝[>] 0) atTop :=
+        (tendsto_rpow_neg_nhdsGT_zero (neg_neg_of_pos hsp)).const_mul_atTop (by positivity)
+      have hlim := ENNReal.tendsto_ofReal_atTop.comp h1
+      refine top_le_iff.1 (le_of_tendsto hlim ?_)
+      filter_upwards [self_mem_nhdsWithin] with ρ hρ
+      exact key ρ hρ (by rw [h0]; exact zero_le)
+    rw [hT]; exact le_top
+  · set V := (volume E).toReal with hVdef
+    have hV : 0 < V := ENNReal.toReal_pos h0 hEt.ne
+    set ρ := (V / w) ^ (1 / (d : ℝ)) with hρdef
+    have hρ : 0 < ρ := by positivity
+    have hρd : ρ ^ d = V / w := by
+      rw [hρdef, ← Real.rpow_natCast, ← Real.rpow_mul (by positivity),
+        one_div_mul_cancel hd'.ne', Real.rpow_one]
+    have hEρ : volume E = volume (Metric.ball x ρ) := by
+      rw [hballvol ρ hρ, hρd, div_mul_cancel₀ _ hw.ne', hVdef, ENNReal.ofReal_toReal hEt.ne]
+    refine le_trans (le_of_eq ?_) (key ρ hρ hEρ.le)
+    rw [← ENNReal.ofReal_toReal hEt.ne, ← hVdef, ENNReal.ofReal_rpow_of_pos hV]
+    rw [show ((Real.toNNReal ((2 : ℝ) ^ (-((d : ℝ) + s * p)) * w ^ (s * p / d) * w) : ℝ≥0) : ℝ≥0∞)
+        = ENNReal.ofReal ((2 : ℝ) ^ (-((d : ℝ) + s * p)) * w ^ (s * p / d) * w) from rfl,
+      ← ENNReal.ofReal_mul hC.le]
+    congr 1
+    -- ρ^(-sp) = (V/w)^(-sp/d)
+    have hρsp : ρ ^ (-(s * p)) = V ^ (-(s * p / d)) * w ^ (s * p / d) := by
+      rw [hρdef, ← Real.rpow_mul (by positivity), Real.div_rpow hV.le hw.le,
+        show 1 / (d : ℝ) * -(s * p) = -(s * p / d) by ring, Real.rpow_neg hw.le, div_eq_mul_inv,
+        inv_inv]
+    rw [hρsp]
+    ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing
 `a_k ≥ 0` vanishing for `k ≥ N`,

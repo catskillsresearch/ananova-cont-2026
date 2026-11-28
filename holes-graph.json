@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:57:43Z",
+ "updated": "2026-11-28T21:58:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 203,
+ "sorryCount": 202,
  "counts": {
-  "open": 69,
+  "open": 68,
   "blocked": 161,
-  "done": 722
+  "done": 723
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 69,
+  "open": 68,
   "blocked": 139,
-  "done": 646
+  "done": 647
  },
  "untagged": [],
  "legend": {
@@ -25806,11 +25806,10 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 20,
+   "sorryCount": 19,
    "holes": [
     "memWLoc_of_grad",
     "gagliardo_hessian_coord_le",
-    "lintegral_compl_kernel_ge",
     "tsum_le_of_antitone",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
     "gagliardo_clamp_le",
@@ -25903,7 +25902,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
@@ -25915,7 +25913,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "20 sorry: memWLoc_of_grad, gagliardo_hessian_coord_le, lintegral_compl_kernel_ge, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "19 sorry: memWLoc_of_grad, gagliardo_hessian_coord_le, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -26032,7 +26030,6 @@
    ],
    "blockers": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
    "detail": "sorry: remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded — subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -26211,12 +26208,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 20 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 19 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -26808,15 +26805,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 8 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27047,10 +27044,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.lintegral_compl_kernel_ge"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27059,11 +27054,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp)} dy ≥ C |E|^{-sp/d}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Occupation.PathwiseSobolevSpace",
@@ -27074,26 +27068,8 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne"
-   ],
-   "detail": "sorry: remark_5_4.sufficient.lintegral_compl_kernel_ge — subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 33.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "116 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 116,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.lintegral_compl_kernel_ge — subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
@@ -27343,15 +27319,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_gagliardo — subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.0,
+    "score": 79.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "120 tokens; 2 binders; cites 3; 4 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
+    "reason": "120 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
     "features": {
      "tokens": 120,
      "binders": 2,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "Gagliardo",
       "Sobolev embedding"
@@ -85108,7 +85084,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 40,
    "T4": 25,
    "T5": 2
