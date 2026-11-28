@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T17:47:56Z",
+ "updated": "2026-11-28T17:48:11Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
-   "T2": 53,
+   "T2": 52,
    "T3": 34,
    "T4": 20,
    "T5": 2
@@ -12,8 +12,8 @@
   "blocked": {
    "T1": 3,
    "T2": 22,
-   "T3": 35,
-   "T4": 50,
+   "T3": 36,
+   "T4": 49,
    "T5": 30
   }
  },
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, the `L²` norm squared"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.norm_truncate_le",
-   "score": 20.8,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "41 tokens; 0 binders; cites 1",
-   "features": {
-    "tokens": 41,
-    "binders": 0,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, the truncation is bounded by `n`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
@@ -3143,6 +3125,24 @@
    "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
   },
   {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "score": 54.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 2 binders; cites 6; 7 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 6,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
    "score": 54.7,
    "tier": "T3",
@@ -3289,34 +3289,16 @@
    "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-   "score": 56.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "66 tokens; 2 binders; cites 6; 8 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 2,
-    "uses": 6,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, density"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 46 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 45 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 46,
+    "deep": 45,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3473,12 +3455,12 @@
    "score": 59.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "66 tokens; 2 binders; cites 8; 14 more unfinished underneath",
+   "reason": "66 tokens; 2 binders; cites 8; 13 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 2,
     "uses": 8,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4057,12 +4039,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 59 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 58 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 59,
+    "deep": 58,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -4440,12 +4422,12 @@
    "score": 86.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "53 tokens; 2 binders; cites 10; 35 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+   "reason": "53 tokens; 2 binders; cites 10; 34 more unfinished underneath; heavy: Doob, Borel–Cantelli",
    "features": {
     "tokens": 53,
     "binders": 2,
     "uses": 10,
-    "deep": 35,
+    "deep": 34,
     "heavy": [
      "Doob",
      "Borel–Cantelli"
@@ -4541,12 +4523,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 56 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 55 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 56,
+    "deep": 55,
     "heavy": [
      "Itô integral"
     ],
@@ -4679,12 +4661,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 82 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 81 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 82,
+    "deep": 81,
     "heavy": [
      "Itô integral"
     ],

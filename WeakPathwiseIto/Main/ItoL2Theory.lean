@@ -781,7 +781,10 @@ theorem isProgressive_truncate {H : ℝ → CanonicalWienerSpace d T → Rd d}
 /-- **Subgoal** (L2.E, the truncation is bounded by `n`). -/
 theorem norm_truncate_le (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
     (ω : CanonicalWienerSpace d T) : ‖truncate H n u ω‖ ≤ n := by
-  sorry
+  unfold truncate
+  split_ifs with h
+  · exact h
+  · simp
 
 /-- **Subgoal** (L2.E, truncations converge in `L²(dℙ ⊗ ds)` (dominated convergence by
 `|H|²`)). -/
