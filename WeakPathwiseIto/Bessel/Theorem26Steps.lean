@@ -1645,7 +1645,31 @@ theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     ∃ C₁ C₂ : ℝ≥0, 0 < C₁ ∧ 0 < C₂ ∧ ∀ F : Rd 0 → ℝ, MemW k (ENNReal.ofReal p) F →
       BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F ≤ C₁ * MemW.norm k (ENNReal.ofReal p) F ∧
       MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F := by
-  sorry
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  set q := ENNReal.ofReal p with hq_def
+  have hq : 1 ≤ q := by rw [hq_def, ← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hself : ∀ F : Rd 0 → ℝ, IsWeakDerivative 0 F F := fun F =>
+    isWeakDerivative_zero_self ((memLp_dim_zero q F).locallyIntegrable hq)
+  have hpot : ∀ F : Rd 0 → ℝ, F =ᵐ[volume] BesselSpace.potential 0 k F := fun F => by
+    rw [potential_dim_zero hk0]
+  have hbes : ∀ F : Rd 0 → ℝ, F ∈ BesselSpace 0 k q := fun F => ⟨F, memLp_dim_zero q F, hpot F⟩
+  have hmemW : ∀ F : Rd 0 → ℝ, MemW k q F := fun F =>
+    ⟨memLp_dim_zero q F, fun α _ => ⟨F, by rw [Subsingleton.elim α 0]; exact hself F, memLp_dim_zero q F⟩⟩
+  have hbnorm : ∀ F : Rd 0 → ℝ, BesselSpace.norm (k : ℝ) q F = eLpNorm F q volume := fun F => by
+    apply le_antisymm
+    · exact iInf₂_le_of_le F (memLp_dim_zero q F) (iInf_le_of_le (hpot F) le_rfl)
+    · refine le_iInf fun f => le_iInf fun _ => le_iInf fun hF => ?_
+      rw [potential_dim_zero hk0] at hF
+      exact (eLpNorm_congr_ae hF).le
+  have hwnorm : ∀ F : Rd 0 → ℝ, MemW.norm k q F = eLpNorm F q volume := fun F => by
+    rw [MemW.norm, multiIndices_dim_zero, Finset.sum_singleton]
+    apply le_antisymm
+    · exact iInf₂_le_of_le F (hself F) le_rfl
+    · refine le_iInf fun g => le_iInf fun hg => ?_
+      rw [eq_of_isWeakDerivative_dim_zero hg]
+  refine ⟨fun F => iff_of_true (hbes F) (hmemW F), 1, 1, one_pos, one_pos, fun F _ => ?_⟩
+  rw [hbnorm, hwnorm]
+  simp
 
 /-- **Subgoal** (Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from
 `k = 1` (T4.5, T5.3, T6.5)). -/

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:35:25Z",
+ "updated": "2026-11-28T22:36:20Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 34,
+   "T3": 33,
    "T4": 25,
    "T5": 2
   },
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
-   "score": 35.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "128 tokens; 3 binders; cites 0",
-   "features": {
-    "tokens": 128,
-    "binders": 3,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with equal norms"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm",
@@ -1709,12 +1691,12 @@
    "score": 42.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "69 tokens; 1 binders; cites 1; 27 more unfinished underneath",
+   "reason": "69 tokens; 1 binders; cites 1; 26 more unfinished underneath",
    "features": {
     "tokens": 69,
     "binders": 1,
     "uses": 1,
-    "deep": 27,
+    "deep": 26,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2687,12 +2669,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 28 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 27 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 28,
+    "deep": 27,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -3442,12 +3424,12 @@
    "score": 84.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "46 tokens; 0 binders; cites 3; 57 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "reason": "46 tokens; 0 binders; cites 3; 56 more unfinished underneath; heavy: AM71; cites literature/standard",
    "features": {
     "tokens": 46,
     "binders": 0,
     "uses": 3,
-    "deep": 57,
+    "deep": 56,
     "heavy": [
      "AM71"
     ],
