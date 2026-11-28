@@ -677,7 +677,11 @@ theorem tendsto_eLpNorm_condExp {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ :
     [IsFiniteMeasure μ] (hm : m ≤ m₀) {X : ℕ → Ω → ℝ} {Y : Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
     (hY : MemLp Y 2 μ) (h : Tendsto (fun n => eLpNorm (X n - Y) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => eLpNorm (μ[X n | m] - μ[Y | m]) 2 μ) atTop (𝓝 0) := by
-  sorry
+  have hle : ∀ n, eLpNorm (μ[X n | m] - μ[Y | m]) 2 μ ≤ eLpNorm (X n - Y) 2 μ := fun n => by
+    rw [← eLpNorm_congr_ae (condExp_sub ((hX n).integrable one_le_two)
+      (hY.integrable one_le_two) m)]
+    exact eLpNorm_condExp_le_eLpNorm _ one_le_two
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => bot_le) hle
 
 /-- **Subgoal** (L2.M, `I(t)` is a.e. `𝓕_t`-measurable): `E[I(t) | 𝓕_t] = I(t)` (it is the
 `L²` limit of `𝓕_t`-measurable elementary integrals). -/
