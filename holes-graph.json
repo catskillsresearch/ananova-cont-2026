@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:04:37Z",
+ "updated": "2026-11-28T22:05:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 199,
+ "sorryCount": 198,
  "counts": {
   "open": 65,
-  "blocked": 161,
-  "done": 726
+  "blocked": 160,
+  "done": 727
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 65,
-  "blocked": 139,
-  "done": 650
+  "blocked": 138,
+  "done": 651
  },
  "untagged": [],
  "legend": {
@@ -1137,9 +1137,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "potentialProfile_le_besselKernel",
     "lintegral_le_norm_add_potential",
     "proof"
    ],
@@ -1170,11 +1169,10 @@
    ],
    "blockers": [
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
-    "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "3 sorry: potentialProfile_le_besselKernel, lintegral_le_norm_add_potential, proof"
+   "detail": "2 sorry: lintegral_le_norm_add_potential, proof"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1337,7 +1335,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Appendix.PotentialProfile",
@@ -1346,7 +1344,6 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_1.lintegral_le_norm_add_potential — subgoal of Lemma B.1, the integral bound (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -1477,10 +1474,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.potentialProfile_le_besselKernel"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1489,11 +1484,10 @@
    "doc": "**Subgoal** (Lemma B.1, `ν(|z|) ≤ C_d (1 + g_2(z))` for `d ≥ 2`): near the origin from the asymptotics (4) of `g_2` (`besselKernel.asymptotic_origin` for `d ≥ 3`, `besselKernel_two_ge_log` for `d = 2`), elsewhere since `ν` is bounded and `g_2 ≥ 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log",
     "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
@@ -1504,26 +1498,8 @@
     "Bessel.IsBrownianPolar",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_1.potentialProfile_le_besselKernel — subgoal of Lemma B.1, `ν(|z| (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 35.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "37 tokens; 2 binders; cites 4",
-    "features": {
-     "tokens": 37,
-     "binders": 2,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_1.potentialProfile_le_besselKernel — subgoal of Lemma B.1, `ν(|z| (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le",
@@ -1608,12 +1584,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 48 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 47 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 48,
+     "deep": 47,
      "heavy": [
       "AM71"
      ],
@@ -1950,12 +1926,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 51 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 50 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 51,
+     "deep": 50,
      "heavy": [
       "estimate (3"
      ],
@@ -2015,12 +1991,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 53 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 52 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 53,
+     "deep": 52,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2308,12 +2284,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 55 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 54 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 55,
+     "deep": 54,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -17395,12 +17371,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 111 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 110 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 111,
+     "deep": 110,
      "heavy": [
       "Itô integral"
      ],
@@ -18972,12 +18948,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 51 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 50 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 51,
+     "deep": 50,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29860,12 +29836,12 @@
     "score": 53.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 5 binders; cites 2; 51 more unfinished underneath",
+    "reason": "77 tokens; 5 binders; cites 2; 50 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 5,
      "uses": 2,
-     "deep": 51,
+     "deep": 50,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -85018,14 +84994,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 38,
+   "T2": 1,
+   "T3": 37,
    "T4": 25,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
-   "T2": 18,
+   "T2": 17,
    "T3": 39,
    "T4": 46,
    "T5": 35

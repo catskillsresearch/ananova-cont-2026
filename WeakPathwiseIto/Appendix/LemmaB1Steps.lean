@@ -164,11 +164,53 @@ asymptotics (4) of `g_2` (`besselKernel.asymptotic_origin` for `d ≥ 3`,
 `besselKernel_two_ge_log` for `d = 2`), elsewhere since `ν` is bounded and `g_2 ≥ 0`. -/
 theorem potentialProfile_le_besselKernel (hd : 2 ≤ d) :
     ∃ C : ℝ, ∀ z : Rd d, z ≠ 0 → potentialProfile d ‖z‖ ≤ C * (1 + besselKernel d 2 z) := by
-  have := @besselKernel_two_ge_log
-  have := @potentialProfile_le_of_le
-  have := @besselKernel.asymptotic_origin
-  have := @besselKernel.nonneg
-  sorry
+  have hnear : ∃ δ > 0, ∃ K : ℝ, ∀ z : Rd d, z ≠ 0 → ‖z‖ < δ →
+      potentialProfile d ‖z‖ ≤ K * (1 + besselKernel d 2 z) := by
+    rcases hd.eq_or_lt with rfl | h3
+    · obtain ⟨c, hc, hev⟩ := besselKernel_two_ge_log
+      rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at hev
+      obtain ⟨δ, hδ, hδ'⟩ := hev
+      refine ⟨δ, hδ, 1 + 1 / c, fun z hz hzδ => ?_⟩
+      have hlog : c * Real.log (1 / ‖z‖) ≤ besselKernel 2 2 z := hδ' (by simpa using hzδ) hz
+      have hg := besselKernel.nonneg (d := 2) (α := 2) two_pos z
+      have h1 : max 0 (Real.log (1 / ‖z‖)) ≤ besselKernel 2 2 z * (1 / c) := by
+        rw [← div_eq_mul_one_div]
+        exact max_le (div_nonneg hg hc.le) ((le_div_iff₀ hc).2 (by linarith))
+      have h2 : 0 < 1 / c := by positivity
+      simp only [potentialProfile, show (2 : ℕ) ≠ 1 by norm_num, ite_false, ite_true]
+      nlinarith
+    · obtain ⟨γ, hγ, ht⟩ := besselKernel.asymptotic_origin (d := d) (α := 2) two_pos
+        (by exact_mod_cast h3)
+      have hγi := inv_pos.2 hγ
+      have hev := ht.eventually (lt_mem_nhds (show γ⁻¹ / 2 < γ⁻¹ by linarith))
+      rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff] at hev
+      obtain ⟨δ, hδ, hδ'⟩ := hev
+      refine ⟨δ, hδ, 2 * γ, fun z hz hzδ => ?_⟩
+      have hlow : γ⁻¹ / 2 < ‖z‖ ^ ((d : ℝ) - 2) * besselKernel d 2 z :=
+        hδ' (by simpa using hzδ) hz
+      have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
+      have hg := besselKernel.nonneg (d := d) (α := 2) two_pos z
+      have hd1 : d ≠ 1 := by omega
+      have hd2 : d ≠ 2 := by omega
+      simp only [potentialProfile, hd1, hd2, ite_false]
+      have hp : ‖z‖ ^ (2 - (d : ℝ)) = (‖z‖ ^ ((d : ℝ) - 2))⁻¹ := by
+        rw [← Real.rpow_neg hr.le]; ring_nf
+      have hpos : 0 < ‖z‖ ^ ((d : ℝ) - 2) := Real.rpow_pos_of_pos hr _
+      rw [hp, inv_eq_one_div, div_le_iff₀ hpos]
+      have h1 : 2 * γ * (γ⁻¹ / 2) = 1 := by field_simp
+      nlinarith [mul_lt_mul_of_pos_left hlow (by positivity : 0 < 2 * γ)]
+  obtain ⟨δ, hδ, K, hK⟩ := hnear
+  obtain ⟨C0, hC0⟩ := potentialProfile_le_of_le (d := d) (by omega) hδ
+  refine ⟨max K (max C0 0), fun z hz => ?_⟩
+  have hg := besselKernel.nonneg (d := d) (α := 2) two_pos z
+  have h1 : 1 ≤ 1 + besselKernel d 2 z := by linarith
+  rcases lt_or_ge ‖z‖ δ with h | h
+  · exact (hK z hz h).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith))
+  · calc potentialProfile d ‖z‖ ≤ max C0 0 := (hC0 _ h).trans (le_max_left _ _)
+      _ = max C0 0 * 1 := (mul_one _).symm
+      _ ≤ max K (max C0 0) * (1 + besselKernel d 2 z) :=
+        mul_le_mul (le_max_right _ _) h1 zero_le_one
+          ((le_max_right _ _).trans (le_max_right _ _))
 
 /-- **Subgoal** (Lemma B.1, the integral bound): for `d ≥ 2` and `h ∈ L¹`,
 `∫ |h(x)| ν(|x - x₀|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x₀)` (the point `x = x₀` is null). -/
