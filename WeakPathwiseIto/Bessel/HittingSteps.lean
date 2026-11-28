@@ -1203,6 +1203,55 @@ theorem nullMeasurableSet_of_forall_compact {X : Type*} [TopologicalSpace X] [T2
   exact hBm.nullMeasurableSet.union (NullMeasurableSet.of_null
     (measure_mono_null (sdiff_subset_sdiff_left (subset_toMeasurable μ s)) h0))
 
+/-- **Subgoal** (Thm 4.2.1 route, P4.2c): for continuous `f : ℕ^ℕ → X`, `X` Hausdorff,
+`⋂_m cl f({x_i ≤ k_i, i < m}) ⊆ f({x_i ≤ k_i ∀ i})` (cylinder basis + compactness). -/
+theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X] {f : (ℕ → ℕ) → X} (hf : Continuous f)
+    (k : ℕ → ℕ) :
+    (⋂ m : ℕ, closure (f '' {x | ∀ i < m, x i ≤ k i})) ⊆ f '' {x | ∀ i, x i ≤ k i} := by
+  intro y hy
+  by_contra hyT
+  set T := {x : ℕ → ℕ | ∀ i, x i ≤ k i}
+  have hTc : IsCompact T := isCompact_boundedSeqs k
+  obtain ⟨U, V, hU, hV, hTU, hyV, hUV⟩ :=
+    SeparatedNhds.of_isCompact_isCompact (hTc.image hf) isCompact_singleton
+      (disjoint_singleton_right.2 hyT)
+  have hcyl : ∀ x ∈ T, ∃ n, PiNat.cylinder x n ⊆ f ⁻¹' U := by
+    intro x hx
+    obtain ⟨c, ⟨x', n, rfl⟩, hxc, hcW⟩ :=
+      (PiNat.isTopologicalBasis_cylinders (fun _ : ℕ => ℕ)).exists_subset_of_mem_open
+        (hTU (mem_image_of_mem f hx)) (hU.preimage hf)
+    refine ⟨n, fun z hz => hcW ?_⟩
+    rw [PiNat.mem_cylinder_iff] at hz hxc ⊢
+    intro i hi; rw [hz i hi, hxc i hi]
+  choose! n hn using hcyl
+  obtain ⟨t, htT, htfin, hcover⟩ := hTc.elim_finite_subcover_image (b := T)
+    (c := fun x => PiNat.cylinder x (n x)) (fun x _ => PiNat.isOpen_cylinder (E := fun _ : ℕ => ℕ) x (n x))
+    (fun x hx => mem_biUnion hx (PiNat.self_mem_cylinder x (n x)))
+  set m := ∑ x ∈ htfin.toFinset, n x
+  have hnm : ∀ x ∈ t, n x ≤ m := fun x hx =>
+    Finset.single_le_sum (f := n) (fun _ _ => Nat.zero_le _) (htfin.mem_toFinset.2 hx)
+  have hsub : f '' {x | ∀ i < m, x i ≤ k i} ⊆ U := by
+    rintro _ ⟨z, hz, rfl⟩
+    set z' : ℕ → ℕ := fun i => if i < m then z i else 0
+    have hz'T : z' ∈ T := fun i => by
+      simp only [z']; split_ifs with h
+      · exact hz i h
+      · exact Nat.zero_le _
+    obtain ⟨x, hxt, hz'x⟩ := mem_iUnion₂.1 (hcover hz'T)
+    have hzx : z ∈ PiNat.cylinder x (n x) := by
+      rw [PiNat.mem_cylinder_iff] at hz'x ⊢
+      intro i hi
+      have him : i < m := lt_of_lt_of_le hi (hnm x hxt)
+      have := hz'x i hi
+      simp only [z', him, ite_true] at this
+      exact this
+    exact hn x (htT hxt) hzx
+  have hycl := mem_iInter.1 hy m
+  have : (V ∩ f '' {x | ∀ i < m, x i ≤ k i}).Nonempty :=
+    mem_closure_iff.1 hycl V hV (hyV rfl)
+  obtain ⟨w, hwV, hwU⟩ := this
+  exact hUV.ne_of_mem (hsub hwU) hwV rfl
+
 /-- **Subgoal** (Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set
 Theory*, Thm 21.10]): analytic subsets of a Polish space are universally measurable, in particular
 null-measurable for every finite Borel measure. Not in Mathlib (which only has

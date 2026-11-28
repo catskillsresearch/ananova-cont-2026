@@ -55,6 +55,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_pre
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -826,6 +827,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_p
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1121,6 +1123,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitAfte
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1263,7 +1266,9 @@ Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion -hard-> Bessel.HittingStep
 Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
+Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -hard-> Bessel.HittingSteps
@@ -1540,6 +1545,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_p
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1852,6 +1858,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -2321,6 +2328,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_prei
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -5374,6 +5382,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitAfter_eq_
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
