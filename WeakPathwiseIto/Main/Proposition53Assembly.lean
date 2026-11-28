@@ -1,0 +1,260 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Main.Proposition53Proof
+public import WeakPathwiseIto.Main.Theorem52
+public import WeakPathwiseIto.Main.Theorem51
+public import WeakPathwiseIto.Main.WeakPathwiseIntegral
+public import WeakPathwiseIto.Main.WeakCovariation
+public import WeakPathwiseIto.Sobolev.PreciseRepresentative
+public import WeakPathwiseIto.Sobolev.IsLebesguePoint
+
+/-! # Proposition 5.3, assembly (P53.E)
+
+Steps of the paper's proof of Proposition 5.3 that combine Theorem 5.2's smooth sequence, the
+`L²_loc` convergence of the gradients, the stopped integrals and Theorem 5.1:
+
+* the gradients of the mollifications converge in `L²_loc` (`F ∈ W^{1,2}_loc`);
+* Theorem 5.2's construction, keeping track of `∇F_m → ∇F` in `L²_loc`;
+* subsequences keep Theorem 5.2's two conclusions;
+* `∇F_m` is Lipschitz (`F_m ∈ C²_b`);
+* the stopped energies are finite and summable (via `H_R`, `G_R` and the potential bound);
+* Brownian paths have quadratic variation along `π` almost surely;
+* `sup_t |J_m - J| → 0` almost surely;
+* the weak pathwise integral is the limit of the Föllmer integrals;
+* the final assembly. -/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace proposition_5_3
+
+variable {d : ℕ} {T : ℝ}
+
+/-- **Subgoal** (P53.E, mollified gradients converge in `L²_loc`): for `F ∈ W^{1,2}_loc` with weak
+gradient `G` and a standard mollifier `ψ_n` (support in `B(0, 1/(n+1))`), `∇(ψ_n ⋆ F) = ψ_n ⋆ G`
+is finite in `L²(B_R)` and converges to `G` in `L²(B_R)` for every `R` ("Since `F_m` are
+standard mollifications of `F ∈ W^{1,2}_loc`, `∇F_m → ∇F` in `L²_loc`"). -/
+theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) {ψ : ℕ → Rd d → ℝ}
+    (hψ : ∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ψ n)) (hψc : ∀ n, HasCompactSupport (ψ n))
+    (hψ0 : ∀ n x, 0 ≤ ψ n x) (hψ1 : ∀ n, ∫ x, ψ n x = 1)
+    (hψs : ∀ n, Function.support (ψ n) ⊆ Metric.ball 0 (1 / ((n : ℝ) + 1))) :
+    (∀ n R : ℕ, ∫⁻ y in Metric.ball (0 : Rd d) R,
+      ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2 < ∞) ∧
+    ∀ R : ℕ, Tendsto (fun n => ∫⁻ y in Metric.ball (0 : Rd d) R,
+      ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (P53.E, Theorem 5.2's construction with gradient convergence): the deterministic
+sequence `F_m = ψ_{φ(m)+N} ⋆ F` of Theorem 5.2's proof satisfies Theorem 5.2's conclusions and,
+when `F ∈ W^{1,2}_loc`, also `∇F_m → ∇F` in `L²_loc` (it is a subsequence of the mollifications). -/
+theorem theorem_5_2_deterministic_grad {π : ℕ → Partition T}
+    (hT : 0 < T) (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
+    {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F) (hFloc : MemWLoc 1 2 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G)
+    (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
+    ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧ ∃ Fm : ℕ → Rd d → ℝ,
+      (∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m)) ∧
+      (∀ m R : ℕ, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖gradient (Fm m) y - G y‖ₑ ^ 2 < ∞) ∧
+      (∀ R : ℕ, Tendsto (fun m => ∫⁻ y in Metric.ball (0 : Rd d) R,
+        ‖gradient (Fm m) y - G y‖ₑ ^ 2) atTop (𝓝 0)) ∧
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+        ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
+          (∀ t ∈ Icc 0 T, Tendsto (fun m => Fm m (CanonicalWienerSpace.path ω t)) atTop
+            (𝓝 (F (CanonicalWienerSpace.path ω t)))) ∧
+          Tendsto (fun m => occupationSeminorm π (CanonicalWienerSpace.path ω)
+            (fun x => smoothHessian (Fm m) x - H x)) atTop (𝓝 0) := by
+  have := @tendsto_gradient_mollify_L2loc
+  have := @theorem_5_2.exists_mollifier
+  have := @theorem_5_2.mollify_mem
+  have := @theorem_5_2.tendsto_mollify_hessian
+  have := @theorem_5_2.exists_index_memLp_gagliardo
+  sorry
+
+/-- **Subgoal** (P53.E, "Passing to this subsequence does not affect the two conclusions obtained
+from Theorem 5.2"): along a strictly increasing `φ`, `F_{φ(m)}` still converges along the path and
+in the occupation seminorm, and `φ(m) ≥ 1` for `m ≥ 1`. -/
+theorem theorem52_subseq {π : ℕ → Partition T} {F : Rd d → ℝ}
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} {Fm : ℕ → Rd d → ℝ} {φ : ℕ → ℕ} (hφ : StrictMono φ)
+    {ω : ℝ → Rd d}
+    (h1 : ∀ t ∈ Icc 0 T, Tendsto (fun m => Fm m (ω t)) atTop (𝓝 (F (ω t))))
+    (h2 : Tendsto (fun m => occupationSeminorm π ω (fun x => smoothHessian (Fm m) x - H x))
+      atTop (𝓝 0)) :
+    (∀ m, 1 ≤ m → 1 ≤ φ m) ∧
+    (∀ t ∈ Icc 0 T, Tendsto (fun m => Fm (φ m) (ω t)) atTop (𝓝 (F (ω t)))) ∧
+    Tendsto (fun m => occupationSeminorm π ω (fun x => smoothHessian (Fm (φ m)) x - H x))
+      atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for
+`F_m ∈ C²_b`). -/
+theorem lipschitz_gradient_of_contDiffBounded {f : Rd d → ℝ} (hf : ContDiffBounded 2 f) :
+    ∃ K : ℝ≥0, LipschitzWith K (gradient f) := by
+  sorry
+
+/-- **Subgoal** (P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s))|² ds < ∞`): from the potential bound
+(`lintegral_stopped_le_potential`, `d ≥ 1`; trivial for `d = 0`) and
+`∫_{B_R} |∇F|² ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R^2`. -/
+theorem lintegral_stopped_sq_lt_top (x₀ : Rd d) {G : Rd d → Rd d} (hGm : Measurable G) (R : ℕ)
+    (hpot : ∫⁻ x, (Metric.ball (0 : Rd d) R).indicator (fun y => ‖G y‖ₑ ^ 2) x *
+      ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞) :
+    ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+      ‖stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x₀ < ∞ := by
+  have := @lintegral_stopped_le_potential
+  sorry
+
+/-- **Subgoal** (P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B) - ∇F(B)|² ds < ∞`): Tonelli and the potential
+bound with `H_R` and `x₀ ∉ E_R^1`. -/
+theorem tsum_lintegral_stopped_sub_lt_top (x₀ : Rd d) (g : ℕ → Rd d → Rd d) (G : Rd d → Rd d)
+    (hg : ∀ m, Measurable (g m)) (hG : Measurable G) (R : ℕ)
+    (hpot : ∫⁻ x, (Metric.ball (0 : Rd d) R).indicator (fun y => ∑' m, ‖g m y - G y‖ₑ ^ 2) x *
+      ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞) :
+    ∑' m, ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖stoppedIntegrand (fun u ω =>
+      g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x₀ < ∞ := by
+  have := @lintegral_stopped_le_potential
+  sorry
+
+/-- **Subgoal** (P53.E, quadratic variation of Brownian paths, variance step): for a fixed
+direction `a` and `t ∈ [0, T]`,
+`E |∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² - |a|² ∑_{t_{i+1} ≤ t} Δt|² = 2|a|⁴ ∑ Δt² ≤ 2|a|⁴ T |π|`. -/
+theorem lintegral_discreteQV_sub_sq_le (x a : Rd d) (π : Partition T) {t : ℝ}
+    (ht : t ∈ Icc 0 T) :
+    ∫⁻ ω, ‖discreteQuadraticVariation π (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t -
+        ‖a‖ ^ 2 * ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i)‖ₑ ^ 2
+      ∂CanonicalWienerSpace.P (T := T) x ≤ ENNReal.ofReal (2 * ‖a‖ ^ 4 * T * π.mesh) := by
+  sorry
+
+/-- **Subgoal** (P53.E, quadratic variation, deterministic step): the cells of `π` ending by `t`
+cover `[0, t]` up to one cell, `|∑_{t_{i+1} ≤ t} Δt - t| ≤ |π|`. -/
+theorem abs_sum_cells_sub_le (π : Partition T) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    |∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) - t| ≤ π.mesh := by
+  sorry
+
+/-- **Subgoal** (P53.E, quadratic variation, from rational times to all times): monotone
+functions converging at the rationals of `[0, T]` and at `T` to a continuous limit converge at every
+`t ∈ [0, T]`. -/
+theorem tendsto_forall_of_rat {f : ℕ → ℝ → ℝ} {g : ℝ → ℝ} (hf : ∀ n, Monotone (f n))
+    (hg : ContinuousOn g (Icc 0 T))
+    (h : ∀ q : ℚ, (q : ℝ) ∈ Icc 0 T → Tendsto (fun n => f n q) atTop (𝓝 (g q)))
+    (hT : Tendsto (fun n => f n T) atTop (𝓝 (g T))) :
+    ∀ t ∈ Icc 0 T, Tendsto (fun n => f n t) atTop (𝓝 (g t)) := by
+  sorry
+
+/-- **Subgoal** (P53.E, quadratic variation in a fixed direction): with `∑_n |π_n| < ∞`, almost
+surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` for every `t ∈ [0, T]` (Borel–Cantelli via the
+variance bound, then all `t` by monotonicity). -/
+theorem ae_tendsto_discreteQV_inner (hT : 0 < T) {π : ℕ → Partition T}
+    (hπ : Summable fun n => (π (n + 1)).mesh) (x a : Rd d) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ t ∈ Icc 0 T,
+      Tendsto (fun n => discreteQuadraticVariation (π n)
+        (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t) atTop (𝓝 (‖a‖ ^ 2 * t)) := by
+  have := @lintegral_discreteQV_sub_sq_le
+  have := @abs_sum_cells_sub_le
+  have := @tendsto_forall_of_rat
+  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
+  sorry
+
+/-- **Subgoal** (P53.E, Brownian paths have quadratic variation along `π`): under Assumption 2,
+almost every path has `[B^i]_π(t) = t` and `[B^i + B^j]_π(t) = |e_i + e_j|² t` (directions `e_i`
+and `e_i + e_j`; `Rd.coord i y = ⟨y, e_i⟩`). -/
+theorem ae_hasQuadraticVariation_path (hT : 0 < T) {π : ℕ → Partition T}
+    (h2 : GeometricMeshDecay π) (x : Rd d) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      Nonempty (HasQuadraticVariation π (CanonicalWienerSpace.path ω)) := by
+  have := @ae_tendsto_discreteQV_inner
+  have := @summable_mesh
+  sorry
+
+/-- **Subgoal** (P53.E, `J_m → J` uniformly): with `D_m^R := ∫_0^{·∧τ_R} (g_m(B) - G(B)) dB`
+(existing by the `L²` theory), `sup_t |D_m^R| → 0` a.s. for each `R`, `D_m^R = J_m - J` when
+`τ_R = ∞`, and every path has `τ_R = ∞` for some `R`. -/
+theorem ae_tendsto_sup_J (x₀ : Rd d) (g : ℕ → Rd d → Rd d) (G : Rd d → Rd d)
+    (hg : ∀ m, Measurable (g m)) (hG : Measurable G)
+    (Jm : ℕ → ℝ → CanonicalWienerSpace d T → ℝ) (J : ℝ → CanonicalWienerSpace d T → ℝ)
+    (hJm : ∀ m, ∀ t ∈ Icc 0 T,
+      IsL2ItoIntegral x₀ (fun u ω => g m (CanonicalWienerSpace.path ω u)) t (Jm m t))
+    (hJmc : ∀ m, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ContinuousOn (fun t => Jm m t ω) (Icc 0 T))
+    (hJ : IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J)
+    (hsum : ∀ R : ℕ, 1 ≤ R → ∑' m, ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖stoppedIntegrand (fun u ω =>
+      g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      Tendsto (fun m => ⨆ t ∈ Icc 0 T, ‖Jm m t ω - J t ω‖ₑ) atTop (𝓝 0) := by
+  have := @isProgressive_stoppedIntegrand
+  have := @itoL2.exists_continuous_isL2ItoIntegral
+  have := @ae_tendsto_sup_stopped
+  have := @ae_stopped_eq_sub
+  have := @exists_exitTime_eq_top
+  sorry
+
+/-- **Subgoal** (P53.E, Theorem 5.1 identifies the limit): if the Föllmer integrals of `∇F_m`
+converge to `J(t)`, the weak pathwise integral of Theorem 5.1 is `J(t)` (uniqueness of limits in
+`theorem_5_1_tendsto`). -/
+theorem weakPathwiseIntegral_eq_limit {π : ℕ → Partition T} {ω : ℝ → Rd d}
+    (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
+    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (hF : MemW 2 1 F)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H)
+    (A : ApproximatingSequence π ω F H) {J : ℝ → ℝ}
+    (hJ : ∀ t ∈ Icc 0 T,
+      Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop (𝓝 (J t))) :
+    ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t := by
+  sorry
+
+/-- **Subgoal** (P53.E, assembly of Proposition 5.3): `E = E_0 ∪ E_1`; for `x₀ ∉ E`, `J` is the
+local Itô integral of `∇F(B)`, `J_m → J` uniformly, the Föllmer integrals of `∇F_m` are `J_m`,
+so Theorem 5.1 gives `∫ ∇F(B) d^π B = J` and the Itô formula. Same statement as
+`proposition_5_3`. -/
+theorem proposition_5_3_proof {π : ℕ → Partition T} (hT : 0 < T)
+    (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
+    {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F) (hFloc : MemWLoc 1 2 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
+    (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
+    ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧ ∃ Fm : ℕ → Rd d → ℝ,
+      (∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m)) ∧
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+        ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
+          IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J ∧
+          ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
+            ∃ A : ApproximatingSequence π (CanonicalWienerSpace.path ω) F H, A.seq = Fm ∧
+              ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t ω ∧
+                F (CanonicalWienerSpace.path ω t) - F (CanonicalWienerSpace.path ω 0) =
+                  J t ω + 1 / 2 * weakCovariation A t := by
+  have := @theorem_5_2_deterministic_grad
+  have := @exists_subseq_summable_L2_ball
+  have := @theorem52_subseq
+  have := @lipschitz_gradient_of_contDiffBounded
+  have := @lintegral_HR_lt_top
+  have := @lintegral_GR_lt_top
+  have := @exists_polar_E1
+  have := @lintegral_stopped_sq_lt_top
+  have := @tsum_lintegral_stopped_sub_lt_top
+  have := @exists_isLocalItoIntegral
+  have := @exists_isL2ItoIntegral_of_lipschitz
+  have := @ae_tendsto_sup_itoRiemannSum_sub
+  have := @ae_follmerIntegral_eq
+  have := @ae_tendsto_sup_J
+  have := @ae_hasQuadraticVariation_path
+  have := @weakPathwiseIntegral_eq_limit
+  have := @theorem_5_2.continuousOn_path
+  have := @theorem_5_2.vanishes_path
+  have := @theorem_5_2.isBrownianPolar_union
+  have := @theorem_5_1
+  sorry
+
+end proposition_5_3
+
+end WeakPathwiseIto

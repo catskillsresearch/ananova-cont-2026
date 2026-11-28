@@ -8,6 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.IsLebesguePoint
+public import WeakPathwiseIto.Bessel.Theorem29Steps
 
 @[expose] public section
 
@@ -23,6 +24,6 @@ points of any `F ∈ W^{k,p}(ℝ^d)` is `(k, p)`-polar. -/
 theorem theorem_2_9 (d k : ℕ) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
     (hF : MemW k (ENNReal.ofReal p) F) :
     besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
-  sorry
+  exact theorem_2_9.proof d k hp hF
 
 end WeakPathwiseIto

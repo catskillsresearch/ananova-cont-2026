@@ -88,12 +88,14 @@ theorem contDiffAt_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
 /-- **Subgoal** (Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x`). -/
 theorem gradient_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
     gradient (fun y : Rd d => ‖y‖ ^ (-b)) x = (-b * ‖x‖ ^ (-b - 2)) • x := by
+  have := @contDiffAt_rpow_norm
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}`). -/
 theorem norm_iteratedFDeriv_rpow_norm_le {d : ℕ} (b : ℝ) (k : ℕ) :
     ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 →
       ‖iteratedFDeriv ℝ k (fun y : Rd d => ‖y‖ ^ (-b)) x‖ ≤ C * ‖x‖ ^ (-b - k) := by
+  have := @contDiffAt_rpow_norm
   sorry
 
 /-! ### N3. The counterexample away from `0` -/
@@ -110,6 +112,7 @@ theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample
 /-- **Subgoal** (Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}`). -/
 theorem contDiffOn_counterexample :
     ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) counterexample {0}ᶜ := by
+  have := @contDiffAt_rpow_norm
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.4: `|D^k F(x)| ≤ C |x|^{-4-k}` for `x ≠ 0`,
@@ -117,11 +120,16 @@ theorem contDiffOn_counterexample :
 theorem norm_iteratedFDeriv_counterexample_le (k : ℕ) (hk : k ≤ 3) :
     ∃ C : ℝ, ∀ x : Rd 10, x ≠ 0 →
       ‖iteratedFDeriv ℝ k counterexample x‖ ≤ C * ‖x‖ ^ (-4 - (k : ℝ)) := by
+  have := @norm_iteratedFDeriv_rpow_norm_le
+  have := @contDiffOn_counterexample
+  have := @counterexample_eq_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.5: `|∇F(x)| = 4 |x|^{-5}` on `B_1 \ {0}`). -/
 theorem norm_gradient_counterexample {x : Rd 10} (hx0 : x ≠ 0) (hx : ‖x‖ < 1) :
     ‖gradient counterexample x‖ = 4 * ‖x‖ ^ (-5 : ℝ) := by
+  have := @counterexample_eq_of_lt_one
+  have := @gradient_rpow_norm
   sorry
 
 /-! ### N4. Removable singularity: classical derivatives are weak derivatives -/
@@ -147,18 +155,31 @@ theorem isWeakDerivative_of_smooth_off_zero {d : ℕ} {f : Rd d → ℝ} {a : �
     (hC : ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 → ‖x‖ ≤ 1 → |f x| ≤ C * ‖x‖ ^ (-a)) (i : Fin d)
     (hgl : LocallyIntegrable (fun x => fderiv ℝ f x (Rd.basisVec i))) :
     IsWeakDerivative (Pi.single i 1) f (fun x => fderiv ℝ f x (Rd.basisVec i)) := by
+  have := @exists_shrinking_cutoff
+  have := @integral_fderiv_eq_zero
+  have := @integrableOn_ball_rpow
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak
 gradient (N4.3 with `a = 4`)). -/
 theorem isWeakGradient_counterexample :
     IsWeakGradient counterexample (gradient counterexample) := by
+  have := @isWeakDerivative_of_smooth_off_zero
+  have := @contDiffOn_counterexample
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @integrableOn_ball_rpow
+  have := @counterexample_eq_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian
 (N4.3 applied to `∂_j F` with `a = 5`)). -/
 theorem isWeakHessian_counterexample :
     IsWeakHessian counterexample (fun x => fderiv ℝ (gradient counterexample) x) := by
+  have := @isWeakDerivative_of_smooth_off_zero
+  have := @isWeakGradient_counterexample
+  have := @contDiffOn_counterexample
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @integrableOn_ball_rpow
   sorry
 
 /-! ### N5. Integrability: `F ∈ W^{2,1} ∩ W^{2,3/2}` -/
@@ -167,12 +188,20 @@ theorem isWeakHessian_counterexample :
 `0`)). -/
 theorem memLp_counterexample :
     MemLp counterexample 1 ∧ MemLp counterexample (ENNReal.ofReal (3 / 2)) := by
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @counterexample_eq_zero
+  have := @integrableOn_ball_rpow
+  have := @exponents
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`)). -/
 theorem memLp_gradient_counterexample (i : Fin 10) :
     MemLp (fun x => Rd.coord i (gradient counterexample x)) 1 ∧
       MemLp (fun x => Rd.coord i (gradient counterexample x)) (ENNReal.ofReal (3 / 2)) := by
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @counterexample_eq_zero
+  have := @integrableOn_ball_rpow
+  have := @exponents
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`)). -/
@@ -180,6 +209,10 @@ theorem memLp_hessian_counterexample (i j : Fin 10) :
     MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))) 1 ∧
       MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)))
         (ENNReal.ofReal (3 / 2)) := by
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @counterexample_eq_zero
+  have := @integrableOn_ball_rpow
+  have := @exponents
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`,
@@ -190,11 +223,23 @@ theorem multiIndex_cases_two {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivativ
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`). -/
 theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
+  have := @multiIndex_cases_two
+  have := @isWeakGradient_counterexample
+  have := @isWeakHessian_counterexample
+  have := @memLp_counterexample
+  have := @memLp_gradient_counterexample
+  have := @memLp_hessian_counterexample
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10})`). -/
 theorem memW_two_three_halves_counterexample :
     MemW 2 (ENNReal.ofReal (3 / 2)) counterexample := by
+  have := @multiIndex_cases_two
+  have := @isWeakGradient_counterexample
+  have := @isWeakHessian_counterexample
+  have := @memLp_counterexample
+  have := @memLp_gradient_counterexample
+  have := @memLp_hessian_counterexample
   sorry
 
 /-! ### N6. The Gagliardo seminorm of `∇²F` (`s = 1/2`, `p = 3/2`) -/
@@ -204,6 +249,8 @@ theorem memW_two_three_halves_counterexample :
 theorem norm_hessian_counterexample_le :
     ∃ C : ℝ, ∀ x : Rd 10, (x ≠ 0 → ‖fderiv ℝ (gradient counterexample) x‖ ≤ C * ‖x‖ ^ (-6 : ℝ)) ∧
       (2 < ‖x‖ → fderiv ℝ (gradient counterexample) x = 0) := by
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @counterexample_eq_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean
@@ -213,6 +260,8 @@ theorem norm_hessian_sub_le_near :
     ∃ C : ℝ, ∀ x y : Rd 10, x ≠ 0 → ‖y - x‖ < ‖x‖ / 2 →
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ ≤
         C * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ := by
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @contDiffOn_counterexample
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is
@@ -221,6 +270,11 @@ theorem gagliardo_near_lt_top :
     (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2},
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
           (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
+  have := @norm_hessian_sub_le_near
+  have := @norm_hessian_counterexample_le
+  have := @lintegral_kernel_near
+  have := @integrableOn_ball_rpow
+  have := @exponents
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite
@@ -229,14 +283,23 @@ theorem gagliardo_far_lt_top :
     (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖},
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
           (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
+  have := @norm_hessian_counterexample_le
+  have := @lintegral_kernel_tail
+  have := @integrableOn_ball_rpow
+  have := @exponents
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10})`). -/
 theorem memW2PlusS_counterexample : MemW2PlusS (1 / 2) (3 / 2) counterexample := by
+  have := @memW_two_three_halves_counterexample
+  have := @isWeakHessian_counterexample
+  have := @gagliardo_near_lt_top
+  have := @gagliardo_far_lt_top
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10})`). -/
 theorem memW2Plus_counterexample : MemW2Plus (3 / 2) counterexample := by
+  have := @memW2PlusS_counterexample
   sorry
 
 /-! ### N7. `∇F ∉ L²_loc` -/
@@ -246,16 +309,21 @@ classical one a.e. (uniqueness of weak derivatives)). -/
 theorem ae_eq_of_isWeakDerivative {g : Rd 10 → ℝ} (i : Fin 10)
     (hg : IsWeakDerivative (Pi.single i 1) counterexample g) :
     g =ᵐ[volume] fun x => Rd.coord i (gradient counterexample x) := by
+  have := @isWeakGradient_counterexample
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on
 `B_1` (N3.5, N1.3 with `a = d = 10`)). -/
 theorem not_integrableOn_norm_gradient_sq :
     ¬ IntegrableOn (fun x => ‖gradient counterexample x‖ ^ 2) (Metric.ball (0 : Rd 10) 1) := by
+  have := @norm_gradient_counterexample
+  have := @not_integrableOn_ball_rpow
   sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10})`). -/
 theorem not_memWLoc_counterexample : ¬ MemWLoc 1 2 counterexample := by
+  have := @ae_eq_of_isWeakDerivative
+  have := @not_integrableOn_norm_gradient_sq
   sorry
 
 end not_implied

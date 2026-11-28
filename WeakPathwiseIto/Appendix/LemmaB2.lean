@@ -9,6 +9,7 @@ public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Occupation.DiscreteSeminorm
 public import WeakPathwiseIto.Main.BalancedPartitions
 public import WeakPathwiseIto.Main.GeometricMeshDecay
+public import WeakPathwiseIto.Appendix.LemmaB2Steps
 
 @[expose] public section
 
@@ -38,7 +39,7 @@ theorem lemma_B_2 {T : ℝ} {d : ℕ} {π : ℕ → Partition T}
       ∀ x₀ ∉ E, ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), Tendsto
         (fun k => limsup (fun n => discreteSeminorm (π n) 1 (fun x => ‖h (φ k) x‖ₑ)
           (CanonicalWienerSpace.path ω)) atTop) atTop (𝓝 0) := by
-  sorry
+  exact lemma_B_2.proof hT h1 h2 hmeas hnonneg hint hL1 hreg
 
 /-- **Subgoal** (Lemma B.2, literal reading): the conclusion of Lemma B.2 with `‖h‖_{n,1,B}`
 read literally as printed, `∫_0^T ∑_i (|h(B(t_i))| + |h(B(t_{i+1}))|)(t_{i+1} - t_i) dt`

@@ -56,27 +56,35 @@ theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) := by
 measure on `ℝ`). -/
 theorem measurePreserving_coord_zero :
     MeasurePreserving (Rd.coord (d := 1) 0) (volume : Measure (Rd 1)) (volume : Measure ℝ) := by
+  have := @measurable_coord_zero
+  have := @coord_zero_single
+  have := @single_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰) dv = ∫_ℝ f`). -/
 theorem integral_comp_coord_zero (f : ℝ → ℝ) :
     ∫ v : Rd 1, f (Rd.coord 0 v) = ∫ t, f t := by
+  have := @measurePreserving_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰`). -/
 theorem ae_comp_coord_zero_iff {p : ℝ → Prop} :
     (∀ᵐ v : Rd 1, p (Rd.coord 0 v)) ↔ ∀ᵐ t : ℝ, p t := by
+  have := @measurePreserving_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`). -/
 theorem locallyIntegrable_comp_coord_zero_iff {u : ℝ → ℝ} :
     LocallyIntegrable (fun v : Rd 1 => u (Rd.coord 0 v)) ↔ LocallyIntegrable u := by
+  have := @measurePreserving_coord_zero
+  have := @integral_comp_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals). -/
 theorem memLp_restrict_compact_of_Icc {h : ℝ → ℝ}
     (h2 : ∀ a b, MemLp h 2 (volume.restrict (Icc a b))) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp (fun v => h (Rd.coord 0 v)) 2 (volume.restrict K) := by
+  have := @measurePreserving_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of
@@ -85,6 +93,7 @@ theorem memLp_Icc_of_restrict_compact {h : ℝ → ℝ}
     (h2 : ∀ K : Set (Rd 1), IsCompact K →
       MemLp (fun v => h (Rd.coord 0 v)) 2 (volume.restrict K)) :
     ∀ a b, MemLp h 2 (volume.restrict (Icc a b)) := by
+  have := @measurePreserving_coord_zero
   sorry
 
 /-! ### D2. Test functions and multi-indices in dimension one -/
@@ -95,6 +104,7 @@ theorem test_comp_single {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞)
     (hψc : HasCompactSupport ψ) :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) ∧
       HasCompactSupport (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) := by
+  have := @coord_zero_single
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on
@@ -103,6 +113,7 @@ theorem test_comp_coord_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ�
     (hφc : HasCompactSupport φ) :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun v : Rd 1 => φ (Rd.coord 0 v)) ∧
       HasCompactSupport (fun v : Rd 1 => φ (Rd.coord 0 v)) := by
+  have := @single_coord_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary
@@ -110,6 +121,8 @@ derivative along `ℝ`). -/
 theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) (v : Rd 1) :
     IsWeakDerivative.testDeriv (Pi.single 0 1) ψ v =
       deriv (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) (Rd.coord 0 v) := by
+  have := @coord_zero_apply
+  have := @coord_zero_single
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.4: the zeroth test derivative is the function). -/
@@ -125,11 +138,13 @@ theorem order_eq_apply_zero (α : Fin 1 → ℕ) : IsWeakDerivative.order α = �
 `e_0`). -/
 theorem multiIndex_cases (α : Fin 1 → ℕ) (h : IsWeakDerivative.order α ≤ 1) :
     α = 0 ∨ α = Pi.single 0 1 := by
+  have := @order_eq_apply_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f`). -/
 theorem isWeakDerivative_zero_self {d : ℕ} {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
     IsWeakDerivative 0 f f := by
+  have := @testDeriv_zero
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of
@@ -146,6 +161,11 @@ theorem isWeakDerivative_single_iff {u w : ℝ → ℝ} :
       LocallyIntegrable u ∧ LocallyIntegrable w ∧
         ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
           ∫ t, u t * deriv φ t = -∫ t, w t * φ t := by
+  have := @testDeriv_single_eq_deriv
+  have := @integral_comp_coord_zero
+  have := @test_comp_single
+  have := @test_comp_coord_zero
+  have := @locallyIntegrable_comp_coord_zero_iff
   sorry
 
 /-! ### D3. Locally absolutely continuous functions (⇐) -/
@@ -183,6 +203,7 @@ theorem ac_of_test {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : With
 the interval integral over `[-R, R]`). -/
 theorem integral_eq_intervalIntegral {f : ℝ → ℝ} {R : ℝ} (hR : 0 < R)
     (hf : ∀ t, t ∉ Ioo (-R) R → f t = 0) : ∫ t, f t = ∫ t in (-R)..R, f t := by
+  have := @exists_vanish_off_Ioo
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.7: integration by parts against test functions for a
@@ -190,6 +211,9 @@ locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`). -/
 theorem integral_mul_deriv_of_ac {G : ℝ → ℝ} (hG : ∀ a b, AbsolutelyContinuousOnInterval G a b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
     ∫ t, G t * deriv φ t = -∫ t, deriv G t * φ t := by
+  have := @integral_eq_intervalIntegral
+  have := @ac_of_test
+  have := @exists_vanish_off_Ioo
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.8: `F = G(v⁰)` a.e. with `G` continuous is `L²` on compact
@@ -197,6 +221,8 @@ sets of `ℝ¹`). -/
 theorem memLp_restrict_compact_of_ae_eq {F : Rd 1 → ℝ} {G : ℝ → ℝ} (hG : Continuous G)
     (hFG : ∀ᵐ v, F v = G (Rd.coord 0 v)) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  have := @memLp_two_Icc_of_continuous
+  have := @memLp_restrict_compact_of_Icc
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.9: `G'(v⁰)` is the weak derivative `D^{e_0} F`). -/
@@ -204,6 +230,13 @@ theorem isWeakDerivative_deriv_of_ac {F : Rd 1 → ℝ} {G : ℝ → ℝ}
     (hFG : ∀ᵐ v, F v = G (Rd.coord 0 v)) (hG : ∀ a b, AbsolutelyContinuousOnInterval G a b)
     (hG' : ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b))) :
     IsWeakDerivative (Pi.single 0 1) F (fun v => deriv G (Rd.coord 0 v)) := by
+  have := @integral_mul_deriv_of_ac
+  have := @isWeakDerivative_single_iff
+  have := @continuous_of_ac
+  have := @memLp_two_Icc_of_continuous
+  have := @locallyIntegrable_of_memLp_two_Icc
+  have := @ae_comp_coord_zero_iff
+  have := @isWeakDerivative_congr_ae
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.10: (⇐) locally absolutely continuous with `G' ∈ L²_loc`
@@ -212,6 +245,13 @@ theorem memWLoc_of_ac (F : Rd 1 → ℝ) (h : ∃ G : ℝ → ℝ, (∀ᵐ v, F 
       (∀ a b, AbsolutelyContinuousOnInterval G a b) ∧
       ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b))) :
     MemWLoc 1 2 F := by
+  have := @isWeakDerivative_deriv_of_ac
+  have := @multiIndex_cases
+  have := @isWeakDerivative_zero_self
+  have := @isWeakDerivative_congr_ae
+  have := @memLp_restrict_compact_of_Icc
+  have := @memLp_restrict_compact_of_ae_eq
+  have := @continuous_of_ac
   sorry
 
 /-! ### D4. Zero weak derivative (du Bois-Reymond) -/
@@ -226,6 +266,7 @@ a test function, `χ(t) = ∫_{-∞}^t ψ`). -/
 theorem exists_primitive_test {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (h0 : ∫ t, ψ t = 0) :
     ∃ χ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ ∧ HasCompactSupport χ ∧ deriv χ = ψ := by
+  have := @exists_test_integral_one
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D4.3: zero weak derivative gives
@@ -237,6 +278,8 @@ theorem integral_mul_eq_of_deriv_zero {u : ℝ → ℝ} (hu : LocallyIntegrable 
     (hψ₀1 : ∫ t, ψ₀ t = 1) :
     ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, u t * φ t = (∫ t, φ t) * ∫ t, u t * ψ₀ t := by
+  have := @exists_primitive_test
+  have := @exists_test_integral_one
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e.
@@ -245,6 +288,7 @@ theorem ae_eq_const_of_deriv_zero {u : ℝ → ℝ} (hu : LocallyIntegrable u)
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, u t * deriv φ t = 0) :
     ∃ c : ℝ, u =ᵐ[volume] fun _ => c := by
+  have := @integral_mul_eq_of_deriv_zero
   sorry
 
 /-! ### D5. The primitive `P(t) = ∫_0^t g` (⇒) -/
@@ -264,6 +308,9 @@ theorem ae_deriv_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :
 theorem integral_primitive_mul_deriv {g : ℝ → ℝ} (hg : LocallyIntegrable g) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
     ∫ t, (∫ s in (0 : ℝ)..t, g s) * deriv φ t = -∫ t, g t * φ t := by
+  have := @ac_primitive
+  have := @ae_deriv_primitive
+  have := @integral_mul_deriv_of_ac
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by
@@ -276,11 +323,14 @@ theorem integral_sub_mul_deriv_eq_zero {u P w : ℝ → ℝ} (hu : LocallyIntegr
       ∫ t, P t * deriv φ t = -∫ t, w t * φ t) :
     ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, (u t - P t) * deriv φ t = 0 := by
+  have := @integral_primitive_mul_deriv
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.5: the primitive is locally integrable). -/
 theorem locallyIntegrable_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :
     LocallyIntegrable (fun t => ∫ s in (0 : ℝ)..t, g s) := by
+  have := @ac_primitive
+  have := @continuous_of_ac
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the
@@ -303,6 +353,10 @@ theorem exists_weakDeriv_real {F : Rd 1 → ℝ} (hF : MemWLoc 1 2 F) :
       LocallyIntegrable g ∧ (∀ a b, MemLp g 2 (volume.restrict (Icc a b))) ∧
       ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
         ∫ t, F (EuclideanSpace.single (0 : Fin 1) t) * deriv φ t = -∫ t, g t * φ t := by
+  have := @isWeakDerivative_single_iff
+  have := @multiIndex_cases
+  have := @memLp_Icc_of_restrict_compact
+  have := @locallyIntegrable_comp_coord_zero_iff
   sorry
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.9: (⇒) `F ∈ W^{1,2}_loc` is a.e. a locally absolutely
@@ -311,6 +365,15 @@ theorem exists_ac_of_memWLoc (F : Rd 1 → ℝ) (hF : MemWLoc 1 2 F) :
     ∃ G : ℝ → ℝ, (∀ᵐ v, F v = G (Rd.coord 0 v)) ∧
       (∀ a b, AbsolutelyContinuousOnInterval G a b) ∧
       ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b)) := by
+  have := @exists_weakDeriv_real
+  have := @ac_primitive
+  have := @ae_deriv_primitive
+  have := @integral_sub_mul_deriv_eq_zero
+  have := @ae_eq_const_of_deriv_zero
+  have := @locallyIntegrable_primitive
+  have := @ac_add_const
+  have := @memLp_Icc_of_ae_eq
+  have := @ae_comp_coord_zero_iff
   sorry
 
 end dim_one

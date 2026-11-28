@@ -37,7 +37,7 @@ NONE_RE = re.compile(r"^'(.+?)' does not depend on any axioms", re.M)
 
 def subgoal_names():
     """(board id, fully qualified Lean name) for every subgoal on the board."""
-    nodes, _, _ = bh.discover()
+    nodes = bh.discover()[0]
     out = []
     for sid, n in sorted(nodes.items()):
         if n["kind"] != "subgoal":

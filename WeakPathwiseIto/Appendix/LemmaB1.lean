@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Appendix.PotentialProfile
+public import WeakPathwiseIto.Appendix.LemmaB1Steps
 
 @[expose] public section
 
@@ -22,6 +23,6 @@ namespace WeakPathwiseIto
 theorem lemma_B_1 {d : ℕ} (T : ℝ) {h : Rd d → ℝ} (hh : Integrable h) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤ := by
-  sorry
+  exact lemma_B_1.proof T hh
 
 end WeakPathwiseIto

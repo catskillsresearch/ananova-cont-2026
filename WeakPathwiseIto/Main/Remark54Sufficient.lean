@@ -66,19 +66,22 @@ theorem memW_one_of_memW_two {d : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF :
     MemW 1 p F := by
   sorry
 
-/-- **Subgoal** (Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by
-Hölder on compact sets). -/
-theorem memWLoc_of_two_le {d : ℕ} {p : ℝ} (hp : 2 ≤ p) {F : Rd d → ℝ}
-    (hF : MemW 1 (ENNReal.ofReal p) F) : MemWLoc 1 2 F := by
-  sorry
-
-/-! ### S2. Assembly of `W^{1,2}_loc` from `F, ∇F ∈ L²_loc` -/
-
 /-- **Subgoal** (Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the
 `e_i`). -/
 theorem multiIndex_cases {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivative.order α ≤ 1) :
     α = 0 ∨ ∃ i, α = Pi.single i 1 := by
   sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by
+Hölder on compact sets). -/
+theorem memWLoc_of_two_le {d : ℕ} {p : ℝ} (hp : 2 ≤ p) {F : Rd d → ℝ}
+    (hF : MemW 1 (ENNReal.ofReal p) F) : MemWLoc 1 2 F := by
+  have := @memLp_restrict_of_memLp
+  have := @memLp_restrict_mono_exponent
+  have := @multiIndex_cases
+  sorry
+
+/-! ### S2. Assembly of `W^{1,2}_loc` from `F, ∇F ∈ L²_loc` -/
 
 /-- **Subgoal** (Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in
 `W^{1,2}_loc`). -/
@@ -88,6 +91,7 @@ theorem memWLoc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     MemWLoc 1 2 F := by
+  have := @multiIndex_cases
   sorry
 
 /-! ### S3. Gradient and Hessian of `F ∈ W^{2+s,p}` -/
@@ -105,6 +109,7 @@ theorem isWeakDerivative_gradient_coord {d : ℕ} {F : Rd d → ℝ} {G : Rd d �
     (i j : Fin d) :
     IsWeakDerivative (Pi.single j 1) (fun x => Rd.coord i (G x))
       (fun x => Rd.coord i (H x (Rd.basisVec j))) := by
+  have := @exists_weakGradient
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p`
@@ -153,6 +158,8 @@ theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}
     ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, Measurable f → HasCompactSupport f → (∃ M, ∀ x, |f x| ≤ M) →
       eLpNorm f (ENNReal.ofReal (d * p / (d - s * p))) volume ^ p ≤
         C * ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+  have := @lintegral_compl_kernel_ge
+  have := @tsum_le_of_antitone
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.4: truncation `max (min u M) (-M)` does not increase
@@ -190,6 +197,8 @@ theorem exists_bounded_approx {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
         ∀ n, (∫⁻ x, ∫⁻ y, ‖v n x - v n y‖ₑ ^ p / edist x y ^ (s * p + d)) ≤
           C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
             eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
+  have := @gagliardo_clamp_le
+  have := @gagliardo_mul_cutoff_le
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding
@@ -198,6 +207,9 @@ theorem memLp_of_gagliardo {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0
     (hp : 1 ≤ p) (hsp : s * p < d) {u : Rd d → ℝ} (hu : MemLp u (ENNReal.ofReal p))
     (hgag : (∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) < ⊤) :
     MemLp u (ENNReal.ofReal (d * p / (d - s * p))) := by
+  have := @eLpNorm_rpow_le_gagliardo_of_bounded
+  have := @exists_bounded_approx
+  have := @eLpNorm_le_liminf
   sorry
 
 /-! ### S5. Gagliardo–Nirenberg–Sobolev for `W^{1,r}`, local form -/
@@ -234,6 +246,10 @@ theorem memLp_of_compact_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : 
     {u : Rd d → ℝ} {G : Rd d → Rd d} (hu : MemLp u (ENNReal.ofReal r)) (hG : IsWeakGradient u G)
     (hG2 : MemLp G (ENNReal.ofReal r)) (hc : HasCompactSupport u) :
     MemLp u (ENNReal.ofReal (d * r / (d - r))) := by
+  have := @eLpNorm_le_fderiv_of_contDiff
+  have := @norm_fderiv_eq_norm_gradient
+  have := @exists_smooth_approx
+  have := @eLpNorm_le_liminf
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set). -/
@@ -260,6 +276,10 @@ theorem memLp_loc_of_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < 
       MemLp (fun x => Rd.coord i (G x)) (ENNReal.ofReal r) (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K →
       MemLp f (ENNReal.ofReal (d * r / (d - r))) (volume.restrict K) := by
+  have := @exists_cutoff
+  have := @isWeakGradient_mul_cutoff
+  have := @memLp_of_compact_weakGradient
+  have := @memLp_restrict_of_memLp
   sorry
 
 /-! ### S6. Exponents, and the dimensions `0` and `1` -/
@@ -316,6 +336,14 @@ theorem grad_memLp_two_loc_case_a {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
     (hp : 1 < p) (hp2 : p < 2) (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) {F : Rd d → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
     ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  have := @exponents_case_a
+  have := @exists_weakGradient
+  have := @isWeakDerivative_gradient_coord
+  have := @memLp_hessian_coord
+  have := @memW_one_of_memW_two
+  have := @locallyIntegrable_of_memLp
+  have := @memLp_loc_of_weakGradient
+  have := @memLp_restrict_mono_exponent
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.2: case (b), `d ≥ 2`: `∂_j ∂_i F ∈ W^{s,p} ⊂ L^r`
@@ -325,6 +353,18 @@ theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
     (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) {F : Rd d → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
     ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  have := @exponents_case_b_sp
+  have := @exponents_case_b_r
+  have := @exponents_case_b_two_le
+  have := @exponents_case_b_le
+  have := @exists_weakGradient
+  have := @isWeakDerivative_gradient_coord
+  have := @memLp_hessian_coord
+  have := @gagliardo_hessian_coord_le
+  have := @memLp_of_gagliardo
+  have := @memLp_restrict_of_memLp
+  have := @memLp_loc_of_weakGradient
+  have := @memLp_restrict_mono_exponent
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ)` is `L²_loc`
@@ -332,6 +372,10 @@ theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
 theorem grad_memLp_two_loc_dim_one {s p : ℝ} (hp : 1 < p) {F : Rd 1 → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd 1 → Rd 1} (hG : IsWeakGradient F G) (i : Fin 1) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  have := @memLp_two_loc_dim_one
+  have := @exists_weakGradient
+  have := @isWeakDerivative_gradient_coord
+  have := @memLp_hessian_coord
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3)). -/
@@ -339,6 +383,13 @@ theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ
     {F : Rd d → ℝ} (hF : MemW2PlusS s p F) (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) :
     ∃ G : Rd d → Rd d, IsWeakGradient F G ∧ ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
+  have := @exists_weakGradient
+  have := @memW_one_of_memW_two
+  have := @memLp_restrict_of_memLp
+  have := @memLp_restrict_mono_exponent
+  have := @grad_memLp_two_loc_case_a
+  have := @grad_memLp_two_loc_case_b
+  have := @grad_memLp_two_loc_dim_one
   sorry
 
 /-! ### S8. `F ∈ L²_loc` -/
@@ -346,6 +397,7 @@ theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ
 /-- **Subgoal** (Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`). -/
 theorem memLp_two_loc_of_grad_dim_one {F : Rd 1 → ℝ} {G : Rd 1 → Rd 1}
     (hG : IsWeakGradient F G) : ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  have := @memLp_two_loc_dim_one
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
@@ -354,6 +406,9 @@ theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
     (hG2 : ∀ i, ∀ K : Set (Rd 2), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd 2), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  have := @locallyIntegrable_of_memLp
+  have := @memLp_loc_of_weakGradient
+  have := @memLp_restrict_mono_exponent
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`,
@@ -363,6 +418,8 @@ theorem memLp_two_loc_of_grad_three_le {d : ℕ} (hd : 3 ≤ d) {F : Rd d → �
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  have := @memLp_loc_of_weakGradient
+  have := @memLp_restrict_mono_exponent
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc`
@@ -372,6 +429,9 @@ theorem memLp_two_loc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
+  have := @memLp_two_loc_of_grad_dim_one
+  have := @memLp_two_loc_of_grad_dim_two
+  have := @memLp_two_loc_of_grad_three_le
   sorry
 
 end sufficient

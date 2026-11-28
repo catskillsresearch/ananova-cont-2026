@@ -1,0 +1,189 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Bessel.IsBrownianPolar
+public import WeakPathwiseIto.Occupation.DiscreteSeminorm
+public import WeakPathwiseIto.Main.BalancedPartitions
+public import WeakPathwiseIto.Main.GeometricMeshDecay
+public import WeakPathwiseIto.Appendix.LemmaB1
+public import WeakPathwiseIto.Appendix.HeatKernel
+
+/-! # Proof of Lemma B.2, step by step
+
+Following the paper: a subsequence with `∑_k ‖h_{m_k}‖_1 < ∞` and `h̃ := ∑_k h_{m_k}`;
+`∫_0^T h̃(B(t)) dt < ∞` a.s. outside a polar set (Lemma B.1 and estimate (36) on each ball `K_R`,
+every path lies in some `K_R`); the left Riemann sums `L_n(h) = ∑_i h(B(t_i)) Δ_i` converge to
+`∫_0^T h(B(t)) dt` (the terms `A_n(h)` via the Markov property, estimate (35), Assumption 1,
+the geometric decay with estimates (45), (34), Tonelli and Lemma B.1 for `G_{h,R}`; the first
+interval separately); `‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + δ_n h(B(T))`; and
+`∫_0^T h_{m_k}(B) → 0` since the sum over `k` is `∫_0^T h̃(B) < ∞`. -/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace lemma_B_2
+
+variable {d : ℕ} {T : ℝ}
+
+/-- **Subgoal** (Lemma B.2, the subsequence): since `‖h_m‖_1 → 0`, some subsequence (with indices
+`≥ 1`) has `∑_k ‖h_{m_k}‖_1 < ∞`. -/
+theorem exists_subseq_summable {h : ℕ → Rd d → ℝ}
+    (hL1 : Tendsto (fun m => eLpNorm (h m) 1 volume) atTop (𝓝 0)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ k, 1 ≤ φ k) ∧ ∑' k, eLpNorm (h (φ k)) 1 volume < ∞ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`"): a continuous
+path on `[0, T]` stays in some ball `K_R = B(0, R)`, `R ≥ 1` an integer. -/
+theorem exists_ball_path (ω : CanonicalWienerSpace d T) :
+    ∃ R : ℕ, 1 ≤ R ∧ ∀ t ∈ Icc 0 T, CanonicalWienerSpace.path ω t ∈ Metric.ball (0 : Rd d) R := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, estimate (36)): for `d ≥ 1`,
+`E_{x₀} ∫_0^T f(B(t)) 1_{K_R}(B(t)) dt = ∫_{K_R} f(x) ∫_0^T p_t(x - x₀) dt dx
+≤ C_R ∫_{K_R} f(x) ν(|x - x₀|) dx` (Gaussian law of `B(t)` and eq. (32)). -/
+theorem lintegral_path_indicator_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) :
+    ∃ C : ℝ≥0, ∀ f : Rd d → ℝ≥0∞, Measurable f →
+      ∫⁻ ω, (∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
+          (CanonicalWienerSpace.path ω t)) ∂CanonicalWienerSpace.P (T := T) x₀ ≤
+        C * ∫⁻ x in Metric.ball (0 : Rd d) R,
+          f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
+  have := @heatKernel.integral_le_potentialProfile
+  sorry
+
+/-- **Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's
+`h̃`), `∫_0^T f(B(t)) dt < ∞` almost surely for every starting point outside a polar set
+`E⁰ = ⋃_R E⁰_R` (Lemma B.1 for `f 1_{K_R}` and estimate (36)). -/
+theorem exists_polar_lintegral_path_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
+    (hfi : ∫⁻ x, f x < ∞) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+        ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
+  have := @lintegral_path_indicator_le_potential
+  have := @exists_ball_path
+  have := @lemma_B_1
+  have := @IsBrownianPolar.iUnion
+  sorry
+
+/-- **Subgoal** (Lemma B.2, Markov property and the joint density of `(B(s), B(t))`): for
+`0 < s < t ≤ T`, on `Ω_R = {B([0, T]) ⊂ K_R}`,
+`E_{x₀}[1_{Ω_R} |h(B(s)) - h(B(t))|]
+≤ ∫_{K_R} ∫_{K_R} |h(x) - h(y)| p_s(x - x₀) p_{t-s}(y - x) dy dx`. -/
+theorem lintegral_indicator_increment_le (x₀ : Rd d) (R : ℕ) {h : Rd d → ℝ} (hh : Measurable h)
+    {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T) :
+    ∫⁻ ω, {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+        CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+        (fun ω => ‖h (CanonicalWienerSpace.path ω s) - h (CanonicalWienerSpace.path ω t)‖ₑ) ω
+        ∂CanonicalWienerSpace.P (T := T) x₀ ≤
+      ∫⁻ x in Metric.ball (0 : Rd d) R, ∫⁻ y in Metric.ball (0 : Rd d) R,
+        ‖h x - h y‖ₑ * ENNReal.ofReal (heatKernel d s (x - x₀)) *
+          ENNReal.ofReal (heatKernel d (t - s) (y - x)) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, estimate (35) under Assumption 1): the left Riemann sums of
+`∫_0^T p_t(x - x₀) dt` over the intervals not starting at `0` are bounded by `C ν(|x - x₀|)`,
+uniformly in `n ≥ 1`. -/
+theorem sum_heatKernel_le_potential {π : ℕ → Partition T} (hT : 0 < T)
+    (h1 : BalancedPartitions π) :
+    ∃ C : ℝ, ∀ n, 1 ≤ n → ∀ x₀ x : Rd d, x ≠ x₀ →
+      ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
+          heatKernel d ((π n).left i) (x - x₀) * ((π n).right i - (π n).left i) ≤
+        C * potentialProfile d ‖x - x₀‖ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
+`∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
+theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
+    (h2 : GeometricMeshDecay π) :
+    ∃ C : ℝ, ∀ z : Rd d, z ≠ 0 →
+      ∑' n, ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
+          ∫ s in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d s z) ≤
+        ENNReal.ofReal (C / ‖z‖ ^ d) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h)|] ≤ C_R ∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx`),
+with `A_n(h) = ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} (h(B(t_i)) - h(B(t))) dt` and
+`G_{h,R}(x) = 1_{K_R}(x) ∫_{K_R} |h(x) - h(y)| / |x - y|^d dy`. -/
+theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : BalancedPartitions π)
+    (h2 : GeometricMeshDecay π) (x₀ : Rd d) (R : ℕ) :
+    ∃ C : ℝ≥0, ∀ h : Rd d → ℝ, Measurable h → 0 ≤ h →
+      ∑' n, ∫⁻ ω, {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+          CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+          (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin (π (n + 1)).m => 1 ≤ (i : ℕ)),
+            ∫ t in (π (n + 1)).left i..(π (n + 1)).right i,
+              (h (CanonicalWienerSpace.path ω ((π (n + 1)).left i)) -
+                h (CanonicalWienerSpace.path ω t))‖ₑ) ω
+          ∂CanonicalWienerSpace.P (T := T) x₀ ≤
+        C * ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
+          ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
+  have := @lintegral_indicator_increment_le
+  have := @sum_heatKernel_le_potential
+  have := @tsum_avg_heatKernel_le
+  sorry
+
+/-- **Subgoal** (Lemma B.2, convergence of the Riemann sums): for measurable finite `h ≥ 0` with
+`∫_K ∫_K |h(x) - h(y)| / |x - y|^d < ∞` on compacts, outside a polar set
+`E_h = ⋃_R E_{h,R}` (Lemma B.1 for `G_{h,R}`), almost surely, if `∫_0^T h(B) < ∞` then
+`L_n(h) = ∑_i h(B(t_i)) Δ_i → ∫_0^T h(B(t)) dt` (`A_n(h) → 0` by Tonelli; the first interval
+contributes `t_1 h(x₀) - ∫_0^{t_1} h(B) → 0`). -/
+theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
+    (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {h : Rd d → ℝ} (hm : Measurable h)
+    (h0 : 0 ≤ h) (hreg : ∀ K : Set (Rd d), IsCompact K →
+      ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ) < ⊤) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+        ∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)) < ∞ →
+        Tendsto (fun n => ∑ i : Fin (π n).m,
+            ENNReal.ofReal (h (CanonicalWienerSpace.path ω ((π n).left i))) *
+              ENNReal.ofReal ((π n).right i - (π n).left i)) atTop
+          (𝓝 (∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)))) := by
+  have := @tsum_lintegral_An_le
+  have := @exists_ball_path
+  have := @lemma_B_1
+  have := @IsBrownianPolar.iUnion
+  sorry
+
+/-- **Subgoal** (Lemma B.2, Assumption 1):
+`‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + δ_n h(B(T))` (the right endpoints are the left endpoints of the
+next interval, `Δ_i ≤ M_1 Δ_{i+1}`). -/
+theorem discreteSeminorm_le_riemannSum {π : ℕ → Partition T} (h1 : BalancedPartitions π) :
+    ∃ M : ℝ≥0, ∀ n, 1 ≤ n → ∀ (f : Rd d → ℝ≥0∞) (ω : ℝ → Rd d),
+      discreteSeminorm (π n) 1 f ω ≤
+        (1 + M) * ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
+            ENNReal.ofReal ((π n).right i - (π n).left i) +
+          ENNReal.ofReal (π n).mesh * f (ω T) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, assembly; same statement as `lemma_B_2`): `E := E⁰ ∪ ⋃_k E_{h_{m_k}}`;
+`limsup_n ‖h_{m_k}‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h_{m_k}(B)`, and `∑_k ∫_0^T h_{m_k}(B) =
+∫_0^T h̃(B) < ∞` forces `∫_0^T h_{m_k}(B) → 0`. -/
+theorem proof {π : ℕ → Partition T}
+    (hT : 0 < T) (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {h : ℕ → Rd d → ℝ}
+    (hmeas : ∀ m, 1 ≤ m → Measurable (h m)) (hnonneg : ∀ m, 1 ≤ m → 0 ≤ h m)
+    (hint : ∀ m, 1 ≤ m → Integrable (h m))
+    (hL1 : Tendsto (fun m => eLpNorm (h m) 1 volume) atTop (𝓝 0))
+    (hreg : ∀ m, 1 ≤ m → ∀ K : Set (Rd d), IsCompact K →
+      ∫⁻ x in K, ∫⁻ y in K, ‖h m x - h m y‖ₑ / edist x y ^ (d : ℝ) < ⊤) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ k, 1 ≤ φ k) ∧
+      ∀ x₀ ∉ E, ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), Tendsto
+        (fun k => limsup (fun n => discreteSeminorm (π n) 1 (fun x => ‖h (φ k) x‖ₑ)
+          (CanonicalWienerSpace.path ω)) atTop) atTop (𝓝 0) := by
+  have := @exists_subseq_summable
+  have := @exists_polar_lintegral_path_lt_top
+  have := @exists_polar_tendsto_riemannSum
+  have := @discreteSeminorm_le_riemannSum
+  have := @IsBrownianPolar.iUnion
+  sorry
+
+end lemma_B_2
+
+end WeakPathwiseIto

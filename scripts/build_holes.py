@@ -23,8 +23,12 @@ Status rules for subgoals, from the axiom check (`scripts/axioms_check.py`, run 
 `lake build`; it records `#print axioms` for every subgoal in `holes-axioms.json`):
   * done    = `sorryAx` is not among the subgoal's axioms (its proof uses no `sorry`, directly
               or through any lemma it cites);
-  * open    = `sorryAx` is among its axioms and its own body contains `sorry`;
-  * blocked = `sorryAx` is among its axioms only through lemmas it cites.
+  * open    = `sorryAx` is among its axioms, its own body contains `sorry`, and every subgoal
+              it cites (a `uses` edge) is done: it can be worked on now;
+  * blocked = `sorryAx` is among its axioms only through lemmas it cites, or it cites a
+              subgoal that is not done yet.
+`uses` edges: subgoal `A -> B` when the source of `B` (statement or proof) names `A`; a stub
+cites the stubs its proof will use with `have := @A` before its `sorry`.
 A subgoal missing from `holes-axioms.json` falls back to the goal rules above.
 
 Outputs: HOLES.md, holes-graph.json, holes-edges.txt, and the JSON embedded into holes.html.
@@ -302,12 +306,75 @@ def subgoals_of(mod: str, raw: str):
             continue
         parent = (tag.group(1) if tag and tag.group(1) else None)
         subs.append({"name": name, "kind": kind, "parentLabel": parent, "tagged": bool(tag),
-                     "sorryCount": len(SORRY_RE.findall(body)), "doc": doc})
+                     "sorryCount": len(SORRY_RE.findall(body)), "doc": doc, "body": body})
     return subs
+
+
+IDENT_RE = re.compile(r"(?<![A-Za-z0-9_'.])@?([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)")
+
+
+def import_closure(direct):
+    """Transitive closure of the module import relation (module -> set of imported modules)."""
+    closure = {}
+
+    def go(m, stack=()):
+        if m in closure:
+            return closure[m]
+        acc = set()
+        for dep in direct.get(m, ()):
+            if dep in stack:
+                continue
+            acc.add(dep)
+            acc |= go(dep, stack + (m,))
+        closure[m] = acc
+        return acc
+
+    for m in direct:
+        go(m)
+    return closure
+
+
+def reference_edges(nodes, decls_by_mod, direct):
+    """`uses` edges `A -> B`: the source text (statement or proof) of declaration `B` names the
+    subgoal `A`. `B` is a subgoal node, or the module goal node for an untagged paper
+    declaration. Names resolve as Lean would see them: the full name, or a suffix of it, among
+    subgoals of the same module or of a (transitively) imported module; ties go to the candidate
+    sharing the longest namespace prefix with `B`."""
+    closure = import_closure(direct)
+    index = defaultdict(list)
+    for sid, n in nodes.items():
+        if n.get("kind") == "subgoal":
+            full = sid.split("::", 1)[1]
+            index[full.split(".")[-1]].append((full, n["parentGoal"], sid))
+    out = set()
+    for mod, decls in decls_by_mod.items():
+        visible = closure.get(mod, set()) | {mod}
+        for full_b, target, body in decls:
+            ns_b = full_b.split(".")[:-1]
+            for m in IDENT_RE.finditer(body):
+                tok = m.group(1)
+                cands = [(f, pm, sid) for f, pm, sid in index.get(tok.split(".")[-1], ())
+                         if pm in visible and sid != target and (f == tok or f.endswith("." + tok))]
+                if not cands:
+                    continue
+
+                def score(c):
+                    ns = c[0].split(".")[:-1]
+                    k = 0
+                    while k < min(len(ns), len(ns_b)) and ns[k] == ns_b[k]:
+                        k += 1
+                    return (c[1] == mod, k)
+
+                best = max(score(c) for c in cands)
+                for c in cands:
+                    if score(c) == best:
+                        out.add((c[2], target))
+    return out
 
 
 def discover():
     nodes, edges = {}, []
+    decls_by_mod = {}
     for path in sorted(LEAN_ROOT.rglob("*.lean")):
         mod = ".".join(path.relative_to(LEAN_ROOT).with_suffix("").parts)
         raw = path.read_text(encoding="utf-8")
@@ -331,7 +398,13 @@ def discover():
         for dep in IMPORT_RE.findall(raw):
             edges.append((dep, mod))
         nodes[mod]["subgoals"] = subgoals_of(mod, raw)
+        sub_names = {sg["name"] for sg in nodes[mod]["subgoals"]}
+        decls_by_mod[mod] = [(name, mod, body) for kind, name, doc, body in declarations(raw)
+                             if name not in sub_names]
     edges = [(a, b) for a, b in edges if a in nodes and b in nodes]
+    direct = defaultdict(set)
+    for a, b in edges:
+        direct[b].add(a)
     sub_edges = []
     for mod in list(nodes):
         n = nodes[mod]
@@ -348,10 +421,12 @@ def discover():
                 "paperGoal": False, "verified": True, "doc": sg["doc"],
             }
             sub_edges.append((sid, mod))
+            decls_by_mod[mod].append((sg["name"], sid, sg["body"]))
             for a, b in edges:
                 if b == mod:
                     sub_edges.append((a, sid))
-    return nodes, sorted(set(edges)), sorted(set(sub_edges))
+    uses = reference_edges(nodes, decls_by_mod, direct)
+    return nodes, sorted(set(edges)), sorted(set(sub_edges) | uses), uses
 
 
 def transitive_reduction(nodes, edges):
@@ -373,11 +448,14 @@ def transitive_reduction(nodes, edges):
 
 
 def build():
-    nodes, edges, sub_edges = discover()
+    nodes, edges, sub_edges, uses = discover()
     edges = sorted(set(edges) | set(sub_edges))
     deps = defaultdict(set)
     for a, b in edges:
         deps[b].add(a)
+    sub_uses = defaultdict(set)
+    for a, b in uses:
+        sub_uses[b].add(a)
     status: dict[str, str] = {}
     axioms: dict[str, list[str]] = {}
     if AXIOMS_JSON.exists():
@@ -389,6 +467,10 @@ def build():
                 status[m] = "done"
             else:
                 status[m] = "open" if n["sorryCount"] else "blocked"
+    # A subgoal with its own `sorry` is only available (open) once every subgoal it cites is done.
+    for m, n in nodes.items():
+        if status.get(m) == "open" and any(status.get(a) != "done" for a in sub_uses[m]):
+            status[m] = "blocked"
 
     def done(m, stack=()):
         if m in status:
@@ -438,8 +520,8 @@ def build():
         "untagged": sorted(n["id"] for n in nodes.values() if n["kind"] == "subgoal" and not n["tagged"]),
         "legend": {
             "open": "All imported modules done — prove / verify next",
-            "blocked": "Waiting on unfinished imported modules (subgoals: proof cites a lemma "
-                       "that still uses sorry)",
+            "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that "
+                       "is not done yet)",
             "done": "Verified (goals: listed in VERIFIED, no sorry, deps done; subgoals: "
                     "sorryAx not among its #print axioms)",
         },
@@ -447,8 +529,9 @@ def build():
             "Goals: one node per WeakPathwiseIto .lean module (root barrel omitted). Subgoals: one "
             "node per helper lemma/def (Module::Name), with a dashed outline and an edge into "
             "the goal that depends on it.",
-            "Hard edge B→A: A directly imports B. Drawn edges are transitively reduced; "
-            "goal status uses all direct imports.",
+            "Hard edge B→A: A directly imports B. Uses edge B→A: the statement or proof of A "
+            "names subgoal B. Drawn edges are transitively reduced; goal status uses all direct "
+            "imports.",
             "Subgoal status comes from the axiom check (scripts/axioms_check.py → "
             "holes-axioms.json): done exactly when sorryAx is not among its #print axioms.",
             "Paper goals: " + ", ".join(PAPER_GOALS) + ".",
@@ -457,7 +540,8 @@ def build():
         "paperGoals": PAPER_GOALS,
         "nodes": [nodes[m] for m in sorted(nodes)],
         "edges": [{"from": a, "to": b, "kind": "subgoal" if "::" in a and b in nodes and "::" not in b
-                   and nodes[a].get("parentGoal") == b else "hard"} for a, b in edges],
+                   and nodes[a].get("parentGoal") == b else ("uses" if (a, b) in uses else "hard")}
+                  for a, b in edges],
         "drawEdges": [{"from": a, "to": b} for a, b in red],
     }
 
@@ -530,7 +614,7 @@ def write_md(data):
 
 def write_edges(data):
     L = ["# Direct import WeakPathwiseIto deps (for blocking / build order)"]
-    L += [f"{e['from']} -hard-> {e['to']}" for e in data["edges"]]
+    L += [f"{e['from']} -{'uses' if e['kind'] == 'uses' else 'hard'}-> {e['to']}" for e in data["edges"]]
     OUT_EDGES.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

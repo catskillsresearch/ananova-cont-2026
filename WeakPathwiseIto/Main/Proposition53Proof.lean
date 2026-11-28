@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import WeakPathwiseIto.Main.Proposition53Steps
+public import WeakPathwiseIto.Main.ItoL2Theory
 public import WeakPathwiseIto.Main.IsLocalItoIntegral
 public import WeakPathwiseIto.Main.ItoRiemannSum
 public import WeakPathwiseIto.Main.GeometricMeshDecay
@@ -91,6 +92,7 @@ theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSp
     (∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => I t ω) (Icc 0 T)) →
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
       C * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @itoL2.lintegral_sup_sq_le
   sorry
 
 /-- **Subgoal** (P53.D, Tonelli step): if `∑_n E X_n < ∞` for nonnegative `X_n`, then
@@ -157,6 +159,20 @@ theorem lintegral_GR_lt_top {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F) {G : Rd d
   have hG2 := ((hmem.ae_eq hae).integrable_norm_pow (p := 2) two_ne_zero).hasFiniteIntegral
   simpa [HasFiniteIntegral, enorm_pow] using hG2
 
+/-- **Subgoal** (P53.C, finite integral gives a.e. finiteness and an integrable real part): an
+`ℝ≥0∞`-valued measurable `f` with `∫⁻ f < ∞` is finite a.e. and `f.toReal` is integrable (so that
+Lemma B.1, stated for real `h ∈ L¹`, applies to `H_R` and `G_R`). -/
+theorem integrable_toReal_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
+    (h : ∫⁻ x, f x < ∞) :
+    Integrable (fun x => (f x).toReal) ∧ ∀ᵐ x, f x < ∞ := by
+  sorry
+
+/-- **Subgoal** (P53.C, weighted integrals of an a.e.-finite `f` agree with those of
+`|f.toReal|`): `∫ f w = ∫ |f.toReal| w`. -/
+theorem lintegral_mul_eq_toReal {f : Rd d → ℝ≥0∞} (hf : ∀ᵐ x, f x < ∞) (w : Rd d → ℝ≥0∞) :
+    ∫⁻ x, f x * w x = ∫⁻ x, ‖(f x).toReal‖ₑ * w x := by
+  sorry
+
 /-- **Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`)
 of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with
 `∫ H_R(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R^1` and `∫ G_R(x) ν(|x - x₀|) dx < ∞` for
@@ -167,6 +183,35 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
     ∃ E₁ : Set (Rd d), IsBrownianPolar d T E₁ ∧ ∀ x₀ ∉ E₁, ∀ R : ℕ, 1 ≤ R →
       ∫⁻ x, HR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ ∧
       ∫⁻ x, GR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+  have := @integrable_toReal_of_lintegral_lt_top
+  have := @lintegral_mul_eq_toReal
+  have := @lemma_B_1
+  have := @IsBrownianPolar.iUnion
+  sorry
+
+/-- **Subgoal** (P53.C, before `τ_R` the path stays in `B̄_R`): pathwise, the stopped integral of
+`f(B)` over `(0, T]` is at most the integral of `1_{B̄_R} f` along the path (for `0 < u ≤ T` with
+`u ≤ τ_R`, continuity of the path gives `|B(u)| ≤ R`). -/
+theorem lintegral_stopped_le_closedBall (R : ℝ) (f : Rd d → ℝ≥0∞)
+    (ω : CanonicalWienerSpace d T) :
+    ∫⁻ u in Ioc 0 T, (if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then f (CanonicalWienerSpace.path ω u) else 0) ≤
+      ∫⁻ u in Ioc 0 T, (Metric.closedBall (0 : Rd d) R).indicator f
+        (CanonicalWienerSpace.path ω u) := by
+  sorry
+
+/-- **Subgoal** (P53.C, Tonelli and the Gaussian law of `B(u)` under `ℙ_{x₀}`, density
+`p_u(x - x₀)`): `E_{x₀} ∫_0^T g(B(u)) du = ∫ g(x) ∫_0^T p_u(x - x₀) du dx`. -/
+theorem lintegral_path_eq_heatKernel (x₀ : Rd d) (g : Rd d → ℝ≥0∞) (hg : Measurable g) :
+    ∫⁻ ω, (∫⁻ u in Ioc 0 T, g (CanonicalWienerSpace.path ω u))
+        ∂CanonicalWienerSpace.P (T := T) x₀ =
+      ∫⁻ x, g x * ∫⁻ u in Ioc 0 T, ENNReal.ofReal (heatKernel d u (x - x₀)) := by
+  sorry
+
+/-- **Subgoal** (P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1`):
+`∫_{B̄_R} f = ∫_{B_R} f`. -/
+theorem lintegral_closedBall_eq_ball (hd : 1 ≤ d) (R : ℝ) (f : Rd d → ℝ≥0∞) :
+    ∫⁻ x in Metric.closedBall (0 : Rd d) R, f x = ∫⁻ x in Metric.ball (0 : Rd d) R, f x := by
   sorry
 
 /-- **Subgoal** (P53.C, stopped energy via the Brownian transition density and eq. (32)
@@ -180,6 +225,103 @@ theorem lintegral_stopped_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) :
           then f (CanonicalWienerSpace.path ω u) else 0) ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R,
           f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
+  have := @lintegral_stopped_le_closedBall
+  have := @lintegral_path_eq_heatKernel
+  have := @lintegral_closedBall_eq_ball
+  have := @heatKernel.integral_le_potentialProfile
+  sorry
+
+/-- **Subgoal** (P53.C, `τ_R` is monotone in `R`). -/
+theorem exitTime_mono {R R' : ℝ} (h : R ≤ R') (ω : CanonicalWienerSpace d T) :
+    CanonicalWienerSpace.exitTime R ω ≤ CanonicalWienerSpace.exitTime R' ω := by
+  sorry
+
+/-- **Subgoal** (P53.C, `τ_R` is a stopping time): `{t ≤ τ_R} ∈ 𝓕_t` for `t ∈ [0, T]` (it is
+`⋂_{s < t rational} {|B(s)| < R}` up to the path's continuity). -/
+theorem measurableSet_le_exitTime (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    MeasurableSet[IsItoIntegral.naturalSigma d T t]
+      {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
+  sorry
+
+/-- **Subgoal** (P53.C, the stopped integrand is progressive): for Borel `G`,
+`(u, ω) ↦ 1_{u ≤ τ_R} G(B(u))` is progressive (`1_{u ≤ τ_R}` is left-continuous and adapted). -/
+theorem isProgressive_stoppedIntegrand {G : Rd d → Rd d} (hG : Measurable G) (R : ℝ) :
+    IsProgressive (stoppedIntegrand (T := T) (fun u ω => G (CanonicalWienerSpace.path ω u)) R) := by
+  sorry
+
+/-- **Subgoal** (P53.C, stopping twice): for `R ≤ R'`, stopping at `τ_{R'}` and then at `τ_R`
+is stopping at `τ_R`. -/
+theorem stoppedIntegrand_stoppedIntegrand (H : ℝ → CanonicalWienerSpace d T → Rd d) {R R' : ℝ}
+    (h : R ≤ R') : stoppedIntegrand (stoppedIntegrand H R') R = stoppedIntegrand H R := by
+  sorry
+
+/-- **Subgoal** (P53.C, linearity of the `L²` Itô integral): `I - I'` is the integral of
+`H - H'`. -/
+theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
+    (ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
+    (hI' : IsL2ItoIntegral x H' t I') :
+    IsL2ItoIntegral x (fun u ω => H u ω - H' u ω) t (I - I') := by
+  sorry
+
+/-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
+`u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
+and use `{t ≤ τ_R} ∈ 𝓕_t`). -/
+theorem ae_eq_zero_of_eq_zero_before_exitTime (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    {R : ℝ} (hH : ∀ u ω, ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω → H u ω = 0)
+    {t : ℝ} (ht : t ∈ Icc 0 T) {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → I ω = 0 := by
+  have := @measurableSet_le_exitTime
+  have := @itoL2.exists_truncated_elementary
+  have := @itoL2.isL2ItoIntegral_unique
+  have := @itoL2.condExp_isL2ItoIntegral
+  sorry
+
+/-- **Subgoal** (P53.C/D, indistinguishability from fixed times): two almost surely continuous
+processes that agree almost surely on `{t ≤ σ}` for each `t ∈ [0, T]` agree almost surely
+simultaneously for all such `t` (rational times and continuity on the interval
+`[0, T] ∩ {t ≤ σ}`). -/
+theorem ae_forall_of_continuousOn {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X Y : ℝ → Ω → ℝ} {σ : Ω → ℝ≥0∞}
+    (hX : ∀ᵐ ω ∂μ, ContinuousOn (fun t => X t ω) (Icc 0 T))
+    (hY : ∀ᵐ ω ∂μ, ContinuousOn (fun t => Y t ω) (Icc 0 T))
+    (h : ∀ t ∈ Icc 0 T, ∀ᵐ ω ∂μ, ENNReal.ofReal t ≤ σ ω → X t ω = Y t ω) :
+    ∀ᵐ ω ∂μ, ∀ t ∈ Icc 0 T, ENNReal.ofReal t ≤ σ ω → X t ω = Y t ω := by
+  sorry
+
+/-- **Subgoal** (P53.C, consistency of the stopped integrals): for `R ≤ R'`, `J^R = J^{R'}` almost
+surely on `{t ≤ τ_R}`, simultaneously for `t ∈ [0, T]`. -/
+theorem ae_stopped_consistent (x₀ : Rd d) {G : Rd d → Rd d} (hG : Measurable G) {R R' : ℕ}
+    (hRR : R ≤ R') {JR JR' : ℝ → CanonicalWienerSpace d T → ℝ}
+    (hJ : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x₀
+      (stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R) t (JR t))
+    (hJ' : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x₀
+      (stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R') t (JR' t))
+    (hc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => JR t ω) (Icc 0 T))
+    (hc' : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => JR' t ω) (Icc 0 T)) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ t ∈ Icc 0 T,
+      ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → JR t ω = JR' t ω := by
+  have := @isL2ItoIntegral_sub
+  have := @ae_eq_zero_of_eq_zero_before_exitTime
+  have := @stoppedIntegrand_stoppedIntegrand
+  have := @exitTime_mono
+  have := @ae_forall_of_continuousOn.{0}
+  sorry
+
+/-- **Subgoal** (P53.C, gluing): consistent, almost surely continuous `J^R` with `τ_R = ∞` for
+some `R` define a continuous `J` with `J = J^R` on `{t ≤ τ_R}` (take `J := J^{R(ω)}` for the least
+such `R(ω)`). -/
+theorem exists_glued (x₀ : Rd d) (JR : ℕ → ℝ → CanonicalWienerSpace d T → ℝ)
+    (hc : ∀ R : ℕ, 1 ≤ R → ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ContinuousOn (fun t => JR R t ω) (Icc 0 T))
+    (hcons : ∀ R R' : ℕ, 1 ≤ R → R ≤ R' → ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ∀ t ∈ Icc 0 T, ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → JR R t ω = JR R' t ω)
+    (htop : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∃ R : ℕ, 1 ≤ R ∧
+      CanonicalWienerSpace.exitTime R ω = ⊤) :
+    ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
+      (∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => J t ω) (Icc 0 T)) ∧
+      ∀ R : ℕ, 1 ≤ R → ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ t ∈ Icc 0 T,
+        ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → J t ω = JR R t ω := by
   sorry
 
 /-- **Subgoal** (P53.C, the local Itô integral `J`): if `E ∫_0^{T∧τ_R} |G(B(s))|² ds < ∞` for
@@ -192,6 +334,53 @@ theorem exists_isLocalItoIntegral (x₀ : Rd d) {G : Rd d → Rd d} (hG : Measur
         ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J := by
+  have := @isProgressive_stoppedIntegrand
+  have := @itoL2.exists_continuous_isL2ItoIntegral
+  have := @ae_stopped_consistent
+  have := @exists_glued
+  have := @exists_exitTime_eq_top
+  sorry
+
+/-- **Subgoal** (P53.D, the integrand `g(B(η(u)))` is the elementary integrand on the grid of
+`π`): for each path, `elementaryValue π.t (g(B(t_j)))` agrees with `g(B(η(u)))` for a.e.
+`u ∈ (0, T]` (they differ only at grid points). -/
+theorem elementaryValue_eta_ae_eq (π : Partition T) (g : Rd d → Rd d)
+    (ω : CanonicalWienerSpace d T) :
+    ∀ᵐ u ∂(volume.restrict (Ioc 0 T)), IsItoIntegral.elementaryValue π.t
+        (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) u ω =
+      g (CanonicalWienerSpace.path ω (π.eta u)) := by
+  sorry
+
+/-- **Subgoal** (P53.D, `g(B(η(u)))` is progressive) for continuous `g` (`η(u) ≤ u`). -/
+theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Continuous g) :
+    IsProgressive (fun u (ω : CanonicalWienerSpace d T) =>
+      g (CanonicalWienerSpace.path ω (π.eta u))) := by
+  sorry
+
+/-- **Subgoal** (P53.D, `S` as an elementary integral): the Itô Riemann sum is the elementary
+integral on the grid `min(t_j, t)` with coefficients `g(B(t_j))`. -/
+theorem itoRiemannSum_eq_elementaryIntegral (π : Partition T) (g : Rd d → Rd d) (t : ℝ)
+    (ω : CanonicalWienerSpace d T) :
+    itoRiemannSum π g t ω = IsItoIntegral.elementaryIntegral (fun j => min (π.t j) t)
+      (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) ω := by
+  sorry
+
+/-- **Subgoal** (P53.D, the `L²` integral only sees the integrand a.e. in time): if `H = H'` for
+a.e. `u ∈ (0, t]` on every path and `H'` is progressive, an integral of `H` is one of `H'`. -/
+theorem isL2ItoIntegral_congr_integrand (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T → Rd d}
+    {t : ℝ} {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
+    (hH' : IsProgressive H') (h : ∀ ω, ∀ᵐ u ∂(volume.restrict (Ioc 0 t)), H u ω = H' u ω) :
+    IsL2ItoIntegral x H' t I := by
+  sorry
+
+/-- **Subgoal** (P53.D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g`
+(Gaussian moments)). -/
+theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
+    (hg : LipschitzWith K g) {s : ℝ} (hs : s ∈ Icc 0 T) :
+    Measurable[IsItoIntegral.naturalSigma d T s]
+        (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) ∧
+      MemLp (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) 2
+        (CanonicalWienerSpace.P (T := T) x) := by
   sorry
 
 /-- **Subgoal** (P53.D, `S_n^m` is an elementary integral): since the integrand is a
@@ -201,6 +390,13 @@ theorem isL2ItoIntegral_itoRiemannSum (x : Rd d) (π : Partition T) {g : Rd d �
     (hg : Continuous g) (hgb : ∃ C, ∀ y, ‖g y‖ ≤ C) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω (π.eta u))) t
       (itoRiemannSum π g t) := by
+  have := @itoRiemannSum_eq_elementaryIntegral
+  have := @elementaryValue_eta_ae_eq
+  have := @isProgressive_comp_eta
+  have := @isL2ItoIntegral_congr_integrand
+  have := @itoL2.isL2ItoIntegral_elementary
+  have := @itoL2.memLp_two_of_bounded
+  have := @itoL2.measurable_B_naturalSigma
   sorry
 
 /-- **Subgoal** (P53.D, helper): `E |B(t) - B(s)|² = d (t - s)` for `0 ≤ s ≤ t ≤ T`
@@ -309,6 +505,20 @@ theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
         congr 1
         ring
 
+/-- **Subgoal** (P53.D, `g(B(u))` is progressive) for continuous `g`. -/
+theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
+    IsProgressive (fun u (ω : CanonicalWienerSpace d T) => g (CanonicalWienerSpace.path ω u)) := by
+  sorry
+
+/-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
+`E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`. -/
+theorem lintegral_comp_path_sq_lt_top (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
+    (hg : LipschitzWith K g) :
+    ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2)
+      ∂CanonicalWienerSpace.P (T := T) x < ∞ := by
+  have := @lintegral_increment_sq
+  sorry
+
 /-- **Subgoal** (P53.D, existence of `J_m`): for globally Lipschitz `g` (the paper's `∇F_m`,
 `F_m ∈ C^2_b`), `J_m(t) = ∫_0^t g(B(s)) dB(s)` exists as an `L²` stochastic integral with
 continuous paths on `[0, T]`. -/
@@ -317,6 +527,38 @@ theorem exists_isL2ItoIntegral_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : 
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       (∀ t ∈ Icc 0 T, IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω u)) t (J t)) ∧
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T) := by
+  have := @isProgressive_comp_path
+  have := @lintegral_comp_path_sq_lt_top
+  have := @itoL2.exists_continuous_isL2ItoIntegral
+  sorry
+
+/-- **Subgoal** (P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case
+needed in the BDG bound for `S_n^m - J_m`). -/
+theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
+    {g : Rd d → Rd d} {K : ℝ≥0} (hg : LipschitzWith K g) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω (π.eta u))) t
+      (itoRiemannSum π g t) := by
+  have := @itoRiemannSum_eq_elementaryIntegral
+  have := @elementaryValue_eta_ae_eq
+  have := @isProgressive_comp_eta
+  have := @isL2ItoIntegral_congr_integrand
+  have := @itoL2.isL2ItoIntegral_elementary
+  have := @memLp_comp_path_of_lipschitz
+  sorry
+/-- **Subgoal** (P53.D, `S` has continuous paths on `[0, T]`). -/
+theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
+    (ω : CanonicalWienerSpace d T) :
+    ContinuousOn (fun t => itoRiemannSum π g t ω) (Icc 0 T) := by
+  sorry
+
+/-- **Subgoal** (P53.D, Lipschitz step of the BDG bound):
+`E ∫_0^T |g(B(η(u))) - g(B(u))|² du ≤ K² d T |π|`. -/
+theorem lintegral_lipschitz_comp_sub_le (x : Rd d) (π : Partition T) {g : Rd d → Rd d}
+    {K : ℝ≥0} (hg : LipschitzWith K g) :
+    ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω (π.eta u)) -
+        g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
+      (K : ℝ≥0∞) ^ 2 * ENNReal.ofReal (d * T * π.mesh) := by
+  have := @lintegral_path_eta_sub_le
   sorry
 
 /-- **Subgoal** (P53.D, BDG bound for `S_n^m - J_m`): with `∇F_m` globally Lipschitz
@@ -331,6 +573,25 @@ theorem lintegral_sup_itoRiemannSum_sub_le : ∃ C : ℝ≥0, ∀ (x : Rd d) (π
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖itoRiemannSum π g t ω - J t ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x ≤
       C * (K : ℝ≥0∞) ^ 2 * ENNReal.ofReal (d * T * π.mesh) := by
+  have := @bdg_two
+  have := @isL2ItoIntegral_itoRiemannSum_of_lipschitz
+  have := @isL2ItoIntegral_sub
+  have := @continuousOn_itoRiemannSum
+  have := @lintegral_lipschitz_comp_sub_le
+  sorry
+
+/-- **Subgoal** (P53.D, `sup |·|² → 0` gives `sup |·| → 0`): `(⨆ a)² = ⨆ a²` in `ℝ≥0∞`. -/
+theorem tendsto_iSup_of_tendsto_iSup_sq {f : ℕ → ℝ → ℝ} {S : Set ℝ}
+    (h : Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ ^ 2) atTop (𝓝 0)) :
+    Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (P53.D, measurability of the running supremum): for a.s. continuous processes
+with measurable time slices, `sup_{t ∈ [0, T]} |X(t)|²` is a.e.-measurable (a countable supremum
+over rational times a.s.). -/
+theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℝ → Ω → ℝ}
+    (hX : ∀ t, AEMeasurable (X t) μ) (hc : ∀ᵐ ω ∂μ, ContinuousOn (fun t => X t ω) (Icc 0 T)) :
+    AEMeasurable (fun ω => ⨆ t ∈ Icc 0 T, ‖X t ω‖ₑ ^ 2) μ := by
   sorry
 
 /-- **Subgoal** (P53.D, Tonelli for `S_n^m`): by the BDG bound and `∑_n |π_n| < ∞`,
@@ -343,6 +604,13 @@ theorem ae_tendsto_sup_itoRiemannSum_sub (hT : 0 < T) {π : ℕ → Partition T}
     (hJc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T)) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       Tendsto (fun n => ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ) atTop (𝓝 0) := by
+  have := @lintegral_sup_itoRiemannSum_sub_le
+  have := @summable_mesh
+  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
+  have := @tendsto_iSup_of_tendsto_iSup_sq
+  have := @aemeasurable_iSup_Icc.{0}
+  have := @isL2ItoIntegral_itoRiemannSum_of_lipschitz
+  have := @continuousOn_itoRiemannSum
   sorry
 
 /-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
@@ -395,6 +663,10 @@ theorem ae_tendsto_sup_stopped (x₀ : Rd d) (R : ℕ) (g : ℕ → Rd d → Rd 
         u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
       Tendsto (fun m => ⨆ t ∈ Icc 0 T, ‖D m t ω‖ₑ) atTop (𝓝 0) := by
+  have := @bdg_two
+  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
+  have := @tendsto_iSup_of_tendsto_iSup_sq
+  have := @aemeasurable_iSup_Icc.{0}
   sorry
 
 /-- **Subgoal** (P53.D, `D_m^R = J_m - J` when `τ_R > T`): almost surely, on paths with
@@ -411,6 +683,9 @@ theorem ae_stopped_eq_sub (x₀ : Rd d) {R : ℕ} (hR : 1 ≤ R) (g G : Rd d →
     (hJ : IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, CanonicalWienerSpace.exitTime R ω = ⊤ →
       ∀ t ∈ Icc 0 T, D t ω = Jm t ω - J t ω := by
+  have := @isL2ItoIntegral_sub
+  have := @ae_eq_zero_of_eq_zero_before_exitTime
+  have := @ae_forall_of_continuousOn.{0}
   sorry
 
 end proposition_5_3

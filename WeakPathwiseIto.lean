@@ -7,7 +7,9 @@ public import WeakPathwiseIto.Appendix.GaussianMoment
 public import WeakPathwiseIto.Appendix.HeatKernel
 public import WeakPathwiseIto.Appendix.LemmaA1
 public import WeakPathwiseIto.Appendix.LemmaB1
+public import WeakPathwiseIto.Appendix.LemmaB1Steps
 public import WeakPathwiseIto.Appendix.LemmaB2
+public import WeakPathwiseIto.Appendix.LemmaB2Steps
 public import WeakPathwiseIto.Appendix.PotentialProfile
 public import WeakPathwiseIto.Basic.ContDiffBounded
 public import WeakPathwiseIto.Basic.FunctionOscillation
@@ -25,6 +27,7 @@ public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Bessel.Theorem26
 public import WeakPathwiseIto.Bessel.Theorem26Steps
 public import WeakPathwiseIto.Bessel.Theorem29
+public import WeakPathwiseIto.Bessel.Theorem29Steps
 public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Bessel.Young
 public import WeakPathwiseIto.Main.BalancedPartitions
@@ -41,6 +44,7 @@ public import WeakPathwiseIto.Main.Proposition53Steps
 public import WeakPathwiseIto.Main.DoobL2
 public import WeakPathwiseIto.Main.ItoL2Theory
 public import WeakPathwiseIto.Main.Proposition53Proof
+public import WeakPathwiseIto.Main.Proposition53Assembly
 public import WeakPathwiseIto.Main.Remark54
 public import WeakPathwiseIto.Main.Remark54DimOne
 public import WeakPathwiseIto.Main.Remark54Sufficient

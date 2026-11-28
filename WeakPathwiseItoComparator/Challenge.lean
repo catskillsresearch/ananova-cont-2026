@@ -12470,11 +12470,14 @@ sequence `F_m` of Theorem 5.2's proof fixed beforehand, as in the paper), the pa
 constructed in Theorem 5.1 agrees
 `ℙ_x`-almost surely with the stochastic Itô integral `J(t) = ∫_0^t ∇F(B(s)) dB(s)` (the local Itô
 integral, `IsLocalItoIntegral`), and
-`ℙ_x(F(B(t)) - F(B(0)) = ∫_0^t ∇F(B(s)) dB(s) + ½ [∇F(B), B]_π(t) for every t ∈ [0, T]) = 1`. -/
+`ℙ_x(F(B(t)) - F(B(0)) = ∫_0^t ∇F(B(s)) dB(s) + ½ [∇F(B), B]_π(t) for every t ∈ [0, T]) = 1`.
+The representative `G` of `∇F` is Borel (`hGm`), as in the paper's proof: "Choose a
+finite-valued Borel representative of ∇F." (`Rd d`-valued, so finite-valued). Without it,
+`G ∘ B` need not be progressively measurable and the statement is false. -/
 theorem proposition_5_3 {π : ℕ → Partition T} (hT : 0 < T)
     (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
     {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F) (hFloc : MemWLoc 1 2 F)
-    {G : Rd d → Rd d} (hG : IsWeakGradient F G)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
     (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
     ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧ ∃ Fm : ℕ → Rd d → ℝ,
       (∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m)) ∧

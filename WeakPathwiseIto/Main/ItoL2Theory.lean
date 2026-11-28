@@ -250,6 +250,47 @@ theorem condExp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ
   simp only [IsItoIntegral.elementaryIntegral, CanonicalWienerSpace.path]
   exact Finset.sum_congr rfl fun j _ => h2 j
 
+/-- **Subgoal** (L2.M, common refinement, step 1: the merged grid): two grids of `[0, t]` have a
+common refinement containing all of their points. -/
+theorem exists_merge_grid {t : ℝ} {k k' : ℕ} {s : Fin (k + 1) → ℝ} {s' : Fin (k' + 1) → ℝ}
+    (hs : Monotone s) (hs0 : s 0 = 0) (hst : s (Fin.last k) = t)
+    (hs' : Monotone s') (hs0' : s' 0 = 0) (hst' : s' (Fin.last k') = t) :
+    ∃ (k'' : ℕ) (s'' : Fin (k'' + 1) → ℝ), Monotone s'' ∧ s'' 0 = 0 ∧ s'' (Fin.last k'') = t ∧
+      (∀ j, ∃ i, s'' i = s j) ∧ ∀ j, ∃ i, s'' i = s' j := by
+  sorry
+
+/-- **Subgoal** (L2.M, common refinement, step 2: refining the grid): an adapted elementary
+integrand on `s` is an adapted elementary integrand on any finer grid `s''` of `[0, t]`, with the
+same values and the same elementary integral (on a cell `(s''_i, s''_{i+1}] ⊂ (s_j, s_{j+1}]` take
+`ξ''_i = ξ_j`, which is `𝓕_{s_j} ⊂ 𝓕_{s''_i}`-measurable; telescoping of increments). -/
+theorem exists_refine_elementary (x : Rd d) {t : ℝ} {k k'' : ℕ} {s : Fin (k + 1) → ℝ}
+    {s'' : Fin (k'' + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0) (hst : s (Fin.last k) = t)
+    (hs'' : Monotone s'') (hs0'' : s'' 0 = 0) (hst'' : s'' (Fin.last k'') = t)
+    (hsub : ∀ j, ∃ i, s'' i = s j) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    ∃ ξ'' : Fin k'' → CanonicalWienerSpace d T → Rd d,
+      (∀ i, Measurable[IsItoIntegral.naturalSigma d T (s'' i.castSucc)] (ξ'' i)) ∧
+      (∀ i, MemLp (ξ'' i) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      (∀ ω, IsItoIntegral.elementaryIntegral s'' ξ'' ω = IsItoIntegral.elementaryIntegral s ξ ω) ∧
+      ∀ u ω, IsItoIntegral.elementaryValue s'' ξ'' u ω = IsItoIntegral.elementaryValue s ξ u ω := by
+  sorry
+
+/-- **Subgoal** (L2.M, common refinement, step 3: linearity on a common grid). -/
+theorem elementary_sub_same_grid (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
+    {ξ ξ' : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ' : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ' j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x))
+    (hξ2' : ∀ j, MemLp (ξ' j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    (∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j - ξ' j)) ∧
+      (∀ j, MemLp (ξ j - ξ' j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      (∀ ω, IsItoIntegral.elementaryIntegral s (ξ - ξ') ω =
+        IsItoIntegral.elementaryIntegral s ξ ω - IsItoIntegral.elementaryIntegral s ξ' ω) ∧
+      ∀ u ω, IsItoIntegral.elementaryValue s (ξ - ξ') u ω =
+        IsItoIntegral.elementaryValue s ξ u ω - IsItoIntegral.elementaryValue s ξ' u ω := by
+  sorry
+
 /-- **Subgoal** (L2.M, common refinement): the difference of two elementary integrands on grids
 of `[0, t]` is an elementary integrand on the merged grid, and the elementary integrals
 subtract. -/
@@ -269,6 +310,9 @@ theorem exists_elementary_sub (x : Rd d) {t : ℝ} {k k' : ℕ} {s : Fin (k + 1)
         IsItoIntegral.elementaryIntegral s ξ ω - IsItoIntegral.elementaryIntegral s' ξ' ω) ∧
       ∀ u ω, IsItoIntegral.elementaryValue s'' ξ'' u ω =
         IsItoIntegral.elementaryValue s ξ u ω - IsItoIntegral.elementaryValue s' ξ' u ω := by
+  have := @exists_merge_grid
+  have := @exists_refine_elementary
+  have := @elementary_sub_same_grid
   sorry
 
 /-- **Subgoal** (L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]`). -/
@@ -371,11 +415,161 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
   rw [hL, hBoch, hconv, hR]
 
 
+/-- **Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`. -/
+theorem eLpNorm_two_sq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → ℝ) :
+    eLpNorm f 2 μ ^ 2 = ∫⁻ ω, ‖f ω‖ₑ ^ 2 ∂μ := by
+  sorry
+
+/-- **Subgoal** (L2.M, uniqueness of `L²` limits): `X_n → I`, `Y_n → I'` in `L²` and
+`X_n - Y_n → 0` in `L²` give `I = I'` a.e. -/
+theorem ae_eq_of_tendsto_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X Y : ℕ → Ω → ℝ} {I I' : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ)
+    (hY : ∀ n, AEStronglyMeasurable (Y n) μ) (hI : AEStronglyMeasurable I μ)
+    (hI' : AEStronglyMeasurable I' μ)
+    (hXI : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0))
+    (hYI : Tendsto (fun n => eLpNorm (Y n - I') 2 μ) atTop (𝓝 0))
+    (hXY : Tendsto (fun n => eLpNorm (X n - Y n) 2 μ) atTop (𝓝 0)) : I =ᵐ[μ] I' := by
+  sorry
+
+/-- **Subgoal** (L2.M, triangle inequality in `L²(dℙ ⊗ ds)`, squared form):
+`∫∫ |f - h|² ≤ 2 ∫∫ |f - g|² + 2 ∫∫ |g - h|²`. -/
+theorem lintegral_sub_sq_le_two_mul {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (ν : Measure ℝ) {f g h : ℝ → Ω → Rd d}
+    (hfg : AEMeasurable (fun ω => ∫⁻ u, ‖f u ω - g u ω‖ₑ ^ 2 ∂ν) μ)
+    (hfg' : ∀ ω, AEMeasurable (fun u => ‖f u ω - g u ω‖ₑ ^ 2) ν) :
+    ∫⁻ ω, (∫⁻ u, ‖f u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ ≤
+      2 * ∫⁻ ω, (∫⁻ u, ‖f u ω - g u ω‖ₑ ^ 2 ∂ν) ∂μ +
+        2 * ∫⁻ ω, (∫⁻ u, ‖g u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ := by
+  sorry
+
+/-- **Subgoal** (L2.M, elementary integrands are progressive). -/
+theorem isProgressive_elementaryValue {k : ℕ} {s : Fin (k + 1) → ℝ}
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) :
+    IsProgressive (IsItoIntegral.elementaryValue s ξ) := by
+  sorry
+
+/-- **Subgoal** (L2.M, measurability of the integrand errors): for progressive `H`, `H'`,
+`u ↦ |H(u) - H'(u)|²` is measurable on `(0, t]` for each path and `ω ↦ ∫_0^t |H - H'|²` is
+measurable. -/
+theorem aemeasurable_lintegral_sub_of_isProgressive (x : Rd d) (t : ℝ)
+    {H H' : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
+    (hH' : IsProgressive H') :
+    AEMeasurable (fun ω => ∫⁻ u in Ioc 0 t, ‖H u ω - H' u ω‖ₑ ^ 2)
+        (CanonicalWienerSpace.P (T := T) x) ∧
+      ∀ ω, AEMeasurable (fun u => ‖H u ω - H' u ω‖ₑ ^ 2) (volume.restrict (Ioc 0 t)) := by
+  sorry
+
+/-- **Subgoal** (L2.M, joint measurability of a progressive process on `Ω × (0, t]`). -/
+theorem aemeasurable_uncurry_of_isProgressive (x : Rd d) (t : ℝ)
+    {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H) :
+    AEMeasurable (Function.uncurry fun ω u => H u ω)
+      ((CanonicalWienerSpace.P (T := T) x).prod (volume.restrict (Ioc 0 t))) := by
+  sorry
+
+/-- **Subgoal** (L2.M, elementary integrals are `L²`). -/
+theorem memLp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s)
+    (hs0 : s 0 = 0) (hsT : s (Fin.last k) ≤ T) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    MemLp (IsItoIntegral.elementaryIntegral s ξ) 2 (CanonicalWienerSpace.P (T := T) x) := by
+  sorry
+
+/-- **Subgoal** (L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable). -/
+theorem measurable_elementaryIntegral_naturalSigma {k : ℕ} {s : Fin (k + 1) → ℝ}
+    (hs : Monotone s) (hs0 : s 0 = 0) {t : ℝ} (hst : s (Fin.last k) ≤ t) (htT : t ≤ T)
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) :
+    Measurable[IsItoIntegral.naturalSigma d T t] (IsItoIntegral.elementaryIntegral s ξ) := by
+  sorry
+
+/-- **Subgoal** (L2.M, the isometry for differences): for two adapted elementary integrands on
+grids of `[0, t]`, `E |I_n - I'_n|² = E ∫_0^t |H_n - H'_n|²` (common refinement and the
+elementary isometry). -/
+theorem lintegral_elementaryIntegral_sub_sq (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) {k k' : ℕ}
+    {s : Fin (k + 1) → ℝ} {s' : Fin (k' + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0)
+    (hst : s (Fin.last k) = t) (hs' : Monotone s') (hs0' : s' 0 = 0)
+    (hst' : s' (Fin.last k') = t) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    {ξ' : Fin k' → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ' : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s' j.castSucc)] (ξ' j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x))
+    (hξ2' : ∀ j, MemLp (ξ' j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    ∫⁻ ω, ‖IsItoIntegral.elementaryIntegral s ξ ω - IsItoIntegral.elementaryIntegral s' ξ' ω‖ₑ ^ 2
+        ∂CanonicalWienerSpace.P (T := T) x =
+      ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue s ξ u ω -
+        IsItoIntegral.elementaryValue s' ξ' u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @exists_elementary_sub
+  have := @lintegral_elementaryIntegral_sq
+  sorry
+
+/-- **Subgoal** (L2.M, second moments converge along `L²` limits). -/
+theorem tendsto_lintegral_sq_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X : ℕ → Ω → ℝ} {I : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ) (hI : MemLp I 2 μ)
+    (h : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0)) :
+    Tendsto (fun n => ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂μ) atTop (𝓝 (∫⁻ ω, ‖I ω‖ₑ ^ 2 ∂μ)) := by
+  sorry
+
+/-- **Subgoal** (L2.M, energies converge): `E∫|H_n - H|² → 0` and `E∫|H|² < ∞` give
+`E∫|H_n|² → E∫|H|²` (Minkowski in `L²(dℙ ⊗ ds)` via Tonelli). -/
+theorem tendsto_lintegral_energy {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (ν : Measure ℝ) [SFinite μ] [SFinite ν] {f : ℕ → ℝ → Ω → Rd d} {h : ℝ → Ω → Rd d}
+    (hf : ∀ n, AEMeasurable (Function.uncurry fun ω u => f n u ω) (μ.prod ν))
+    (hh : AEMeasurable (Function.uncurry fun ω u => h u ω) (μ.prod ν))
+    (hE : ∫⁻ ω, (∫⁻ u, ‖h u ω‖ₑ ^ 2 ∂ν) ∂μ < ∞)
+    (hlim : Tendsto (fun n => ∫⁻ ω, (∫⁻ u, ‖f n u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ) atTop (𝓝 0)) :
+    Tendsto (fun n => ∫⁻ ω, (∫⁻ u, ‖f n u ω‖ₑ ^ 2 ∂ν) ∂μ) atTop
+      (𝓝 (∫⁻ ω, (∫⁻ u, ‖h u ω‖ₑ ^ 2 ∂ν) ∂μ)) := by
+  sorry
+
+/-- **Subgoal** (L2.M, truncating an elementary integrand at `r`): on the grid `s ∧ r`, with
+`ξ'_j = ξ_j` if `s_j < r` and `0` otherwise, the integrand is adapted, equals `H 1_{u ≤ r}`, and
+has elementary integral `∫_0^{s ∧ r} H dB`. -/
+theorem exists_truncated_elementary (x : Rd d) {t r : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) {k : ℕ}
+    {s : Fin (k + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0) (hst : s (Fin.last k) = t)
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    ∃ ξ' : Fin k → CanonicalWienerSpace d T → Rd d,
+      Monotone (fun j => min (s j) r) ∧ min (s 0) r = 0 ∧ min (s (Fin.last k)) r = r ∧
+      (∀ j, Measurable[IsItoIntegral.naturalSigma d T (min (s j.castSucc) r)] (ξ' j)) ∧
+      (∀ j, MemLp (ξ' j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      (∀ ω, IsItoIntegral.elementaryIntegral (fun j => min (s j) r) ξ' ω =
+        IsItoIntegral.elementaryIntegral (fun j => min (s j) r) ξ ω) ∧
+      ∀ u ω, IsItoIntegral.elementaryValue (fun j => min (s j) r) ξ' u ω =
+        if u ≤ r then IsItoIntegral.elementaryValue s ξ u ω else 0 := by
+  sorry
+
+/-- **Subgoal** (L2.M, conditional expectation is continuous on `L²`). -/
+theorem tendsto_eLpNorm_condExp {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
+    [IsFiniteMeasure μ] (hm : m ≤ m₀) {X : ℕ → Ω → ℝ} {Y : Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
+    (hY : MemLp Y 2 μ) (h : Tendsto (fun n => eLpNorm (X n - Y) 2 μ) atTop (𝓝 0)) :
+    Tendsto (fun n => eLpNorm (μ[X n | m] - μ[Y | m]) 2 μ) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (L2.M, `I(t)` is a.e. `𝓕_t`-measurable): `E[I(t) | 𝓕_t] = I(t)` (it is the
+`L²` limit of `𝓕_t`-measurable elementary integrals). -/
+theorem condExp_self_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    {t : ℝ} (ht : t ∈ Icc 0 T) {I : CanonicalWienerSpace d T → ℝ}
+    (hI : IsL2ItoIntegral x H t I) :
+    (CanonicalWienerSpace.P (T := T) x)[I | IsItoIntegral.naturalSigma d T t] =ᵐ[
+      CanonicalWienerSpace.P (T := T) x] I := by
+  have := @measurable_elementaryIntegral_naturalSigma
+  have := @memLp_elementaryIntegral
+  sorry
+
 /-- **Subgoal** (L2.M, uniqueness): the `L²` stochastic integral at a time `t ∈ [0, T]` is unique
 up to `ℙ_x`-null sets. -/
 theorem isL2ItoIntegral_unique (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
     (ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (hI' : IsL2ItoIntegral x H t I') : I =ᵐ[CanonicalWienerSpace.P (T := T) x] I' := by
+  have := @lintegral_elementaryIntegral_sub_sq
+  have := @lintegral_sub_sq_le_two_mul.{0}
+  have := @aemeasurable_lintegral_sub_of_isProgressive
+  have := @isProgressive_elementaryValue
+  have := @eLpNorm_two_sq.{0}
+  have := @ae_eq_of_tendsto_eLpNorm.{0}
+  have := @memLp_elementaryIntegral
   sorry
 
 /-- **Subgoal** (L2.M, the isometry for the `L²` integral): `E I(t)² = E ∫_0^t |H(s)|² ds`. -/
@@ -384,6 +578,12 @@ theorem lintegral_sq_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpac
     (hI : IsL2ItoIntegral x H t I) :
     ∫⁻ ω, ‖I ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @lintegral_elementaryIntegral_sq
+  have := @tendsto_lintegral_sq_of_eLpNorm.{0}
+  have := @tendsto_lintegral_energy.{0}
+  have := @aemeasurable_uncurry_of_isProgressive
+  have := @isProgressive_elementaryValue
+  have := @memLp_elementaryIntegral
   sorry
 
 /-- **Subgoal** (L2.M, martingale property): for `0 ≤ t' ≤ t ≤ T`, `E[I(t) | 𝓕_{t'}] = I(t')`. -/
@@ -392,6 +592,31 @@ theorem condExp_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T
     (hI : IsL2ItoIntegral x H t I) (hI' : IsL2ItoIntegral x H t' I') :
     (CanonicalWienerSpace.P (T := T) x)[I | IsItoIntegral.naturalSigma d T t'] =ᵐ[
       CanonicalWienerSpace.P (T := T) x] I' := by
+  have := @condExp_elementaryIntegral
+  have := @exists_truncated_elementary
+  have := @tendsto_eLpNorm_condExp.{0}
+  have := @ae_eq_of_tendsto_eLpNorm.{0}
+  have := @isL2ItoIntegral_unique
+  have := @memLp_elementaryIntegral
+  have := @naturalSigma_le
+  sorry
+
+/-- **Subgoal** (L2.BDG, the sampled process is a discrete martingale): along
+`0 ≤ r_0 ≤ ⋯ ≤ r_N ≤ T`, `M_j := E[I(r_N) | 𝓕_{r_{j ∧ N}}]` is a martingale for the
+filtration `(𝓕_{r_{j ∧ N}})_j`, `M_j ∈ L²`, and `M_j = I(r_j)` a.s. for `j ≤ N`. -/
+theorem exists_martingale_sample (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    {I : ℝ → CanonicalWienerSpace d T → ℝ}
+    (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (I t)) {N : ℕ} {r : Fin (N + 1) → ℝ}
+    (hr : Monotone r) (hr0 : 0 ≤ r 0) (hrT : r (Fin.last N) ≤ T) :
+    ∃ (𝓕 : Filtration ℕ (inferInstance : MeasurableSpace (CanonicalWienerSpace d T)))
+      (M : ℕ → CanonicalWienerSpace d T → ℝ),
+      Martingale M 𝓕 (CanonicalWienerSpace.P (T := T) x) ∧
+      (∀ j, MemLp (M j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      ∀ j : Fin (N + 1), M (j : ℕ) =ᵐ[CanonicalWienerSpace.P (T := T) x] I (r j) := by
+  have := @condExp_isL2ItoIntegral
+  have := @condExp_self_isL2ItoIntegral
+  have := @naturalSigma_mono
+  have := @naturalSigma_le
   sorry
 
 /-- **Subgoal** (L2.BDG, finite time sets): Doob's `L²` inequality along times
@@ -402,6 +627,24 @@ theorem lintegral_sup_sq_finite_le (x : Rd d) {H : ℝ → CanonicalWienerSpace 
     (hr : Monotone r) (hr0 : 0 ≤ r 0) (hrT : r (Fin.last N) ≤ T) :
     ∫⁻ ω, (⨆ j, ‖I (r j) ω‖ₑ) ^ 2 ∂CanonicalWienerSpace.P (T := T) x ≤
       4 * ∫⁻ ω, ‖I (r (Fin.last N)) ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @exists_martingale_sample
+  have := @DoobL2.lintegral_sup_sq_le.{0}
+  sorry
+
+/-- **Subgoal** (L2.BDG, the supremum over `[0, T]` along dyadic times): for `f` continuous on
+`[0, T]`, `T ≥ 0`, `sup_{t ∈ [0, T]} |f t|² = sup_n max_{j ≤ 2^n} |f (j T / 2^n)|²`. -/
+theorem iSup_Icc_eq_iSup_dyadic {f : ℝ → ℝ} (hT : 0 ≤ T) (hf : ContinuousOn f (Icc 0 T)) :
+    (⨆ t ∈ Icc 0 T, ‖f t‖ₑ ^ 2) =
+      ⨆ n : ℕ, ⨆ j : Fin (2 ^ n + 1), ‖f (((j : ℕ) : ℝ) * T / 2 ^ n)‖ₑ ^ 2 := by
+  sorry
+
+/-- **Subgoal** (L2.BDG, the dyadic maxima increase with `n`; the grids are nested). -/
+theorem monotone_iSup_dyadic (f : ℝ → ℝ) :
+    Monotone fun n : ℕ => ⨆ j : Fin (2 ^ n + 1), ‖f (((j : ℕ) : ℝ) * T / 2 ^ n)‖ₑ ^ 2 := by
+  sorry
+
+/-- **Subgoal** (L2.BDG, `(max_j a_j)² = max_j a_j²`). -/
+theorem iSup_sq_eq {N : ℕ} (a : Fin (N + 1) → ℝ≥0∞) : (⨆ j, a j) ^ 2 = ⨆ j, a j ^ 2 := by
   sorry
 
 /-- **Subgoal** (L2.BDG, `p = 2`): for an `L²` integral process with continuous paths on
@@ -413,6 +656,114 @@ theorem lintegral_sup_sq_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T →
     (hc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => I t ω) (Icc 0 T)) :
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
       4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @lintegral_sup_sq_finite_le
+  have := @lintegral_sq_isL2ItoIntegral
+  have := @iSup_Icc_eq_iSup_dyadic
+  have := @monotone_iSup_dyadic
+  have := @iSup_sq_eq
+  sorry
+
+/-- **Subgoal** (L2.E, the `n`-th dyadic grid of `[0, t]`, `s_j = j t / 2^n`). -/
+def dyadicGrid (t : ℝ) (n : ℕ) (j : Fin (2 ^ n + 1)) : ℝ := ((j : ℕ) : ℝ) * t / 2 ^ n
+
+/-- **Subgoal** (L2.E, the dyadic grid is a grid of `[0, t]`). -/
+theorem dyadicGrid_props {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :
+    Monotone (dyadicGrid t n) ∧ dyadicGrid t n 0 = 0 ∧
+      dyadicGrid t n (Fin.last (2 ^ n)) = t := by
+  sorry
+
+/-- **Subgoal** (L2.E, a progressive process at a fixed time `r ≥ 0` is `𝓕_r`-measurable). -/
+theorem measurable_sample {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
+    {r : ℝ} (hr : 0 ≤ r) : Measurable[IsItoIntegral.naturalSigma d T r] (H r) := by
+  sorry
+
+/-- **Subgoal** (L2.E, bounded measurable random vectors are `L²`). -/
+theorem memLp_two_of_bounded (x : Rd d) {ξ : CanonicalWienerSpace d T → Rd d}
+    (hξ : Measurable ξ) {C : ℝ} (hC : ∀ ω, ‖ξ ω‖ ≤ C) :
+    MemLp ξ 2 (CanonicalWienerSpace.P (T := T) x) := by
+  sorry
+
+/-- **Subgoal** (L2.E, left-endpoint sampling of a continuous path converges): for `H(·, ω)`
+continuous and `u ∈ (0, t]`, `H(η_n(u)) → H(u)` along the dyadic grids of `[0, t]`. -/
+theorem tendsto_elementaryValue_dyadic {t : ℝ} (ht : 0 ≤ t)
+    {H : ℝ → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T)
+    (hc : Continuous fun u => H u ω) {u : ℝ} (hu : u ∈ Ioc 0 t) :
+    Tendsto (fun n => IsItoIntegral.elementaryValue (dyadicGrid t n)
+      (fun j ω' => H (dyadicGrid t n j.castSucc) ω') u ω) atTop (𝓝 (H u ω)) := by
+  sorry
+
+/-- **Subgoal** (L2.E, dominated convergence in `L²(dℙ ⊗ ds)`): uniformly bounded progressive
+integrands converging `ds`-a.e. on `(0, t]` along every path converge in `L²(dℙ ⊗ ds)`. -/
+theorem tendsto_lintegral_of_bounded (x : Rd d) (t : ℝ)
+    {f : ℕ → ℝ → CanonicalWienerSpace d T → Rd d} {h : ℝ → CanonicalWienerSpace d T → Rd d}
+    {C : ℝ} (hf : ∀ n, IsProgressive (f n)) (hh : IsProgressive h)
+    (hfC : ∀ n u ω, ‖f n u ω‖ ≤ C) (hhC : ∀ u ω, ‖h u ω‖ ≤ C)
+    (hlim : ∀ ω, ∀ᵐ u ∂(volume.restrict (Ioc 0 t)),
+      Tendsto (fun n => f n u ω) atTop (𝓝 (h u ω))) :
+    Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖f n u ω - h u ω‖ₑ ^ 2)
+      ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (L2.E, the moving average `H_n(u) = n ∫_{(u - 1/n) ∨ 0}^u H(v) dv`). -/
+def movingAverage (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
+    (ω : CanonicalWienerSpace d T) : Rd d :=
+  (n : ℝ) • ∫ v in Ioc (max (u - 1 / n) 0) u, H v ω
+
+/-- **Subgoal** (L2.E, the moving average of a bounded progressive process is progressive). -/
+theorem isProgressive_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) :
+    IsProgressive (movingAverage H n) := by
+  sorry
+
+/-- **Subgoal** (L2.E, the moving average keeps the bound `C`). -/
+theorem norm_movingAverage_le {H : ℝ → CanonicalWienerSpace d T → Rd d} {C : ℝ} (hC0 : 0 ≤ C)
+    (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) (u : ℝ) (ω : CanonicalWienerSpace d T) :
+    ‖movingAverage H n u ω‖ ≤ C := by
+  sorry
+
+/-- **Subgoal** (L2.E, the moving average has continuous paths). -/
+theorem continuous_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ)
+    (ω : CanonicalWienerSpace d T) : Continuous fun u => movingAverage H n u ω := by
+  sorry
+
+/-- **Subgoal** (L2.E, Lebesgue differentiation: `H_n(u) → H(u)` for a.e. `u ∈ (0, t]`). -/
+theorem tendsto_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (t : ℝ)
+    (ω : CanonicalWienerSpace d T) :
+    ∀ᵐ u ∂(volume.restrict (Ioc 0 t)),
+      Tendsto (fun n => movingAverage H n u ω) atTop (𝓝 (H u ω)) := by
+  sorry
+
+/-- **Subgoal** (L2.E, the truncation `H_n = H 1_{|H| ≤ n}`). -/
+def truncate (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
+    (ω : CanonicalWienerSpace d T) : Rd d :=
+  if ‖H u ω‖ ≤ n then H u ω else 0
+
+/-- **Subgoal** (L2.E, truncations of a progressive process are progressive). -/
+theorem isProgressive_truncate {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H) (n : ℕ) : IsProgressive (truncate H n) := by
+  sorry
+
+/-- **Subgoal** (L2.E, the truncation is bounded by `n`). -/
+theorem norm_truncate_le (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
+    (ω : CanonicalWienerSpace d T) : ‖truncate H n u ω‖ ≤ n := by
+  sorry
+
+/-- **Subgoal** (L2.E, truncations converge in `L²(dℙ ⊗ ds)` (dominated convergence by
+`|H|²`)). -/
+theorem tendsto_lintegral_truncate (x : Rd d) {t : ℝ} {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H)
+    (hE : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x < ∞) :
+    Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖truncate H n u ω - H u ω‖ₑ ^ 2)
+      ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (L2.E, completeness of `L²`): an `L²`-Cauchy sequence has an `L²` limit. -/
+theorem exists_eLpNorm_tendsto_of_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X : ℕ → Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
+    (hc : ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ n ≥ N, ∀ m ≥ N, eLpNorm (X n - X m) 2 μ < ε) :
+    ∃ I : Ω → ℝ, MemLp I 2 μ ∧ Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0) := by
   sorry
 
 /-- **Subgoal** (L2.E, density for bounded integrands continuous in time): a bounded adapted
@@ -429,6 +780,13 @@ theorem exists_elementary_approx_of_continuous (x : Rd d) {t : ℝ} (ht : t ∈ 
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
           ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
           ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  have := @dyadicGrid_props
+  have := @measurable_sample
+  have := @memLp_two_of_bounded
+  have := @tendsto_elementaryValue_dyadic
+  have := @tendsto_lintegral_of_bounded
+  have := @isProgressive_elementaryValue
+  have := @naturalSigma_le
   sorry
 
 /-- **Subgoal** (L2.E, bounded progressive ⇒ continuous in time): a bounded progressive `H` is
@@ -441,6 +799,11 @@ theorem exists_continuous_approx_of_bounded (x : Rd d) {t : ℝ} (ht : t ∈ Icc
       (∀ n u ω, ‖Hn n u ω‖ ≤ C) ∧ (∀ n ω, Continuous fun u => Hn n u ω) ∧
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖Hn n u ω - H u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  have := @isProgressive_movingAverage
+  have := @norm_movingAverage_le
+  have := @continuous_movingAverage
+  have := @tendsto_movingAverage
+  have := @tendsto_lintegral_of_bounded
   sorry
 
 /-- **Subgoal** (L2.E, truncation): a progressive `H` with `E ∫_0^t |H|² < ∞` is the
@@ -452,6 +815,9 @@ theorem exists_bounded_approx (x : Rd d) {t : ℝ} {H : ℝ → CanonicalWienerS
       (∀ n, ∃ C, ∀ u ω, ‖Hn n u ω‖ ≤ C) ∧
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖Hn n u ω - H u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  have := @isProgressive_truncate
+  have := @norm_truncate_le
+  have := @tendsto_lintegral_truncate
   sorry
 
 /-- **Subgoal** (L2.E, density): elementary predictable integrands are dense in the progressive
@@ -467,6 +833,12 @@ theorem exists_elementary_approx (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T)
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
           ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
           ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  have := @exists_bounded_approx
+  have := @exists_continuous_approx_of_bounded
+  have := @exists_elementary_approx_of_continuous
+  have := @lintegral_sub_sq_le_two_mul.{0}
+  have := @aemeasurable_lintegral_sub_of_isProgressive
+  have := @isProgressive_elementaryValue
   sorry
 
 /-- **Subgoal** (L2.E, existence at a fixed time): the elementary integrals of an approximating
@@ -475,6 +847,77 @@ theorem exists_isL2ItoIntegral (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T)
     {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
     (hE : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x < ∞) :
     ∃ I : CanonicalWienerSpace d T → ℝ, IsL2ItoIntegral x H t I := by
+  have := @exists_elementary_approx
+  have := @lintegral_elementaryIntegral_sub_sq
+  have := @lintegral_sub_sq_le_two_mul.{0}
+  have := @aemeasurable_lintegral_sub_of_isProgressive
+  have := @isProgressive_elementaryValue
+  have := @eLpNorm_two_sq.{0}
+  have := @memLp_elementaryIntegral
+  have := @exists_eLpNorm_tendsto_of_cauchy.{0}
+  sorry
+
+/-- **Subgoal** (L2.E, elementary integral processes `t ↦ ∫_0^{s ∧ t} H dB` have continuous
+paths on `[0, T]`). -/
+theorem continuousOn_elementaryIntegral_min {k : ℕ} {s : Fin (k + 1) → ℝ}
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T) :
+    ContinuousOn (fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω)
+      (Icc 0 T) := by
+  sorry
+
+/-- **Subgoal** (L2.E, an adapted elementary integrand is `L²`-integrable at every time, with
+integral `∫_0^{s ∧ t} H dB`). -/
+theorem isL2ItoIntegral_elementary (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) {k : ℕ}
+    {s : Fin (k + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0) (hts : t ≤ s (Fin.last k))
+    (hsT : s (Fin.last k) ≤ T) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    IsL2ItoIntegral x (IsItoIntegral.elementaryValue s ξ) t
+      (IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ) := by
+  have := @exists_truncated_elementary
+  have := @isProgressive_elementaryValue
+  have := @memLp_elementaryIntegral
+  sorry
+
+/-- **Subgoal** (L2.E, Doob for elementary processes): for an adapted elementary `H` on a grid
+of `[0, T]`, `E sup_{t ≤ T} |∫_0^t H dB|² ≤ 4 E ∫_0^T |H|²`. -/
+theorem lintegral_sup_elementary_le (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
+    (hs : Monotone s) (hs0 : s 0 = 0) (hsT : s (Fin.last k) = T)
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x ≤
+      4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x := by
+  have := @lintegral_sup_sq_le
+  have := @isL2ItoIntegral_elementary
+  have := @continuousOn_elementaryIntegral_min
+  sorry
+
+/-- **Subgoal** (L2.E, Borel–Cantelli along a fast subsequence): if
+`E sup_{t ≤ T} |X_{k+1}(t) - X_k(t)|² ≤ 8^{-k}`, then almost surely `X_k` converges uniformly
+on `[0, T]` (Chebyshev: `ℙ(sup |X_{k+1} - X_k| > 2^{-k}) ≤ 2^{-k}`). -/
+theorem exists_tendstoUniformlyOn_of_fast {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X : ℕ → ℝ → Ω → ℝ}
+    (hm : ∀ k, AEMeasurable (fun ω => ⨆ t ∈ Icc 0 T, ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2) μ)
+    (h : ∀ k, ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2) ∂μ ≤ 8⁻¹ ^ k) :
+    ∃ Y : ℝ → Ω → ℝ, ∀ᵐ ω ∂μ,
+      TendstoUniformlyOn (fun k t => X k t ω) (fun t => Y t ω) atTop (Icc 0 T) := by
+  sorry
+
+/-- **Subgoal** (L2.E, almost sure and `L²` limits agree (a subsequence converges a.s.)). -/
+theorem ae_eq_of_tendsto_ae_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X : ℕ → Ω → ℝ} {Y I : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ)
+    (hI : AEStronglyMeasurable I μ)
+    (hae : ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 (Y ω)))
+    (hL2 : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0)) : Y =ᵐ[μ] I := by
+  sorry
+
+/-- **Subgoal** (L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral). -/
+theorem isL2ItoIntegral_congr_ae (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
+    {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
+    (h : I' =ᵐ[CanonicalWienerSpace.P (T := T) x] I) : IsL2ItoIntegral x H t I' := by
   sorry
 
 /-- **Subgoal** (L2.E, continuous version): the `L²` integral process has a version with
@@ -486,6 +929,16 @@ theorem exists_continuous_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWiene
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       (∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (J t)) ∧
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T) := by
+  have := @exists_elementary_approx
+  have := @exists_elementary_sub
+  have := @isL2ItoIntegral_elementary
+  have := @continuousOn_elementaryIntegral_min
+  have := @lintegral_sup_elementary_le
+  have := @exists_tendstoUniformlyOn_of_fast.{0}
+  have := @ae_eq_of_tendsto_ae_of_eLpNorm.{0}
+  have := @isL2ItoIntegral_congr_ae
+  have := @exists_isL2ItoIntegral
+  have := @isL2ItoIntegral_unique
   sorry
 
 end itoL2

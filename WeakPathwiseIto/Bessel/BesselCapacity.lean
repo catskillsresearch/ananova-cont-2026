@@ -157,15 +157,66 @@ theorem IsNull.iUnion {α : ℝ} {p : ℝ≥0∞} {S : ℕ → Set (Rd d)} (h : 
   simp only [IsNull] at h
   simp [h]
 
+/-- **Subgoal** (Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`:
+Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0`). -/
+theorem lowerSemicontinuous_nonnegPotential {α : ℝ} (hα : 0 < α) {h : Rd d → ℝ}
+    (hm : Measurable h) (h0 : 0 ≤ h) :
+    LowerSemicontinuous (BesselSpace.nonnegPotential d α h) := by
+  sorry
+
+/-- **Subgoal** (Definition 2.7, outer regularity of null sets): a `(1,2)`-null set lies in a
+`(1,2)`-null `G_δ` set (`{g_1 ⋆ h > 1 - ε}` is open for feasible `h`). -/
+theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
+    ∃ S' : Set (Rd d), S ⊆ S' ∧ IsGδ S' ∧ IsNull d 1 2 S' := by
+  have := @lowerSemicontinuous_nonnegPotential
+  sorry
+
+/-- **Subgoal** ([AM71], `(2,1)`-null sets are `𝓗^{d-2}`-null for `d ≥ 3`: for `p = 1` the
+capacity `B_{2,1}` is comparable to the Hausdorff content `𝓗^{d-2}_∞`). -/
+theorem hausdorff_null_of_two_one (hd : 3 ≤ d) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
+    μH[(d : ℝ) - 2] S = 0 := by
+  sorry
+
+/-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
+particular `𝓗^{d-2}`-null for `d ≥ 3`). -/
+theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
+    (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
+  sorry
+
+/-- **Subgoal** ([AM71], `𝓗^{d-2}`-null sets are `(1,2)`-null for `d ≥ 3`: sets of finite
+`𝓗^{d-βq}` measure have zero `(β,q)`-capacity, `q > 1`, `βq < d`). -/
+theorem isNull_one_two_of_hausdorff (hd : 3 ≤ d) {S : Set (Rd d)}
+    (h : μH[(d : ℝ) - 2] S = 0) : IsNull d 1 2 S := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is
+`(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic
+kernel `g_2 ~ log(1/|x|)`). -/
+theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
+    IsNull d 1 2 S := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,p)` case, `p > 1`: `2p > d`, so `g_2 ∈ L^{p'}`,
+potentials are bounded and only `∅` is `(2,p)`-null). -/
+theorem one_two_of_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
+    (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
+  sorry
+
 /-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used in Lemma B.1:
 every `(2, 1)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull d 1 2 S := by
+  have := @hausdorff_null_of_two_one
+  have := @isNull_one_two_of_hausdorff
+  have := @one_two_of_two_one_low
   sorry
 
 /-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used in Appendix C:
 for `p > 1`, every `(2, p)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_p {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
+  have := @hausdorff_null_of_two_p
+  have := @isNull_one_two_of_hausdorff
+  have := @one_two_of_two_p_low
   sorry
 
 end besselCapacity
