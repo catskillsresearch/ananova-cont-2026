@@ -166,7 +166,7 @@ Lemma B.1, stated for real `h ∈ L¹`, applies to `H_R` and `G_R`). -/
 theorem integrable_toReal_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
     (h : ∫⁻ x, f x < ∞) :
     Integrable (fun x => (f x).toReal) ∧ ∀ᵐ x, f x < ∞ := by
-  sorry
+  exact ⟨integrable_toReal_of_lintegral_ne_top hf.aemeasurable h.ne, ae_lt_top hf h.ne⟩
 
 /-- **Subgoal** (P53.C, weighted integrals of an a.e.-finite `f` agree with those of
 `|f.toReal|`): `∫ f w = ∫ |f.toReal| w`. -/

@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T17:54:43Z",
+ "updated": "2026-11-28T17:54:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 236,
+ "sorryCount": 235,
  "counts": {
   "open": 104,
-  "blocked": 157,
-  "done": 575
+  "blocked": 156,
+  "done": 576
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 104,
-  "blocked": 136,
-  "done": 499
+  "blocked": 135,
+  "done": 500
  },
  "untagged": [],
  "legend": {
@@ -13015,12 +13015,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 80 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 79 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 80,
+     "deep": 79,
      "heavy": [
       "Itô integral"
      ],
@@ -13397,10 +13397,9 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 38,
+   "sorryCount": 37,
    "holes": [
     "bdg_two",
-    "integrable_toReal_of_lintegral_lt_top",
     "exists_polar_E1",
     "le_exitTime_iff",
     "lintegral_stopped_le_closedBall",
@@ -13533,7 +13532,6 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
@@ -13561,7 +13559,7 @@
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "38 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "37 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -14583,7 +14581,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -14605,7 +14603,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -14720,10 +14717,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.integrable_toReal_of_lintegral_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14732,11 +14727,10 @@
    "doc": "**Subgoal** (P53.C, finite integral gives a.e. finiteness and an integrable real part): an `ℝ≥0∞`-valued measurable `f` with `∫⁻ f < ∞` is finite a.e. and `f.toReal` is integrable (so that Lemma B.1, stated for real `h ∈ L¹`, applies to `H_R` and `G_R`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -14752,28 +14746,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.integrable_toReal_of_lintegral_lt_top — subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 23.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "53 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 53,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.integrable_toReal_of_lintegral_lt_top — subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand",
@@ -73466,16 +73440,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 46,
+   "T2": 45,
    "T3": 35,
-   "T4": 20,
+   "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 2,
    "T2": 25,
    "T3": 31,
-   "T4": 48,
+   "T4": 47,
    "T5": 30
   }
  }
