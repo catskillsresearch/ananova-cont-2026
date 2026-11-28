@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:46:00Z",
+ "updated": "2026-11-28T16:46:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 274,
+ "sorryCount": 273,
  "counts": {
-  "open": 144,
+  "open": 143,
   "blocked": 154,
-  "done": 516
+  "done": 517
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 144,
+  "open": 143,
   "blocked": 133,
-  "done": 442
+  "done": 443
  },
  "untagged": [],
  "legend": {
@@ -17085,7 +17085,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 32,
+   "sorryCount": 31,
    "holes": [
     "locallyIntegrable_comp_coord_zero_iff",
     "memLp_restrict_compact_of_Icc",
@@ -17097,7 +17097,6 @@
     "isWeakDerivative_zero_self",
     "isWeakDerivative_single_iff",
     "continuous_of_ac",
-    "memLp_two_Icc_of_continuous",
     "locallyIntegrable_of_memLp_two_Icc",
     "exists_vanish_off_Ioo",
     "ac_of_test",
@@ -17199,14 +17198,13 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "32 sorry: locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, memLp_two_Icc_of_continuous, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
+   "detail": "31 sorry: locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18231,8 +18229,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous"
+    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc"
    ],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -18752,8 +18749,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous"
+    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc"
    ],
    "detail": "sorry: remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq — subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -18782,10 +18778,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.memLp_two_Icc_of_continuous"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -18794,31 +18788,15 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.memLp_two_Icc_of_continuous — subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 15.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "32 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 32,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.memLp_two_Icc_of_continuous — subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
@@ -70587,7 +70565,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 39,
+   "T1": 38,
    "T2": 55,
    "T3": 34,
    "T4": 15,

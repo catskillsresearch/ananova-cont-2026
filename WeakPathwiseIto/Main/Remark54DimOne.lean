@@ -203,7 +203,9 @@ theorem continuous_of_ac {G : ℝ → ℝ} (hG : ∀ a b, AbsolutelyContinuousOn
 /-- **Subgoal** (Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals). -/
 theorem memLp_two_Icc_of_continuous {G : ℝ → ℝ} (hG : Continuous G) (a b : ℝ) :
     MemLp G 2 (volume.restrict (Icc a b)) := by
-  sorry
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hG.continuousOn
+  exact MemLp.of_bound hG.aestronglyMeasurable C
+    ((ae_restrict_iff' measurableSet_Icc).2 (Eventually.of_forall hC))
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable). -/
 theorem locallyIntegrable_of_memLp_two_Icc {h : ℝ → ℝ}
