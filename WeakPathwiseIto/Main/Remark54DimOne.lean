@@ -161,8 +161,15 @@ theorem test_comp_single {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞)
     (hψc : HasCompactSupport ψ) :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) ∧
       HasCompactSupport (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) := by
-  have := @coord_zero_single
-  sorry
+  have hs : (fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t) = fun t => t • Rd.basisVec 0 := by
+    funext t; ext i; fin_cases i; simp [Rd.basisVec]
+  have hiso : Isometry (fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t) :=
+    Isometry.of_dist_eq fun a b => by
+      rw [EuclideanSpace.dist_eq]; simp [Real.dist_eq, Real.sqrt_sq_eq_abs]
+  refine ⟨hψ.comp ?_, hψc.comp_isClosedEmbedding hiso.isClosedEmbedding⟩
+  have e : (EuclideanSpace.single (0 : Fin 1) : ℝ → Rd 1) =
+      ((id : ℝ → ℝ) • fun _ : ℝ => Rd.basisVec (d := 1) 0) := by funext t; exact congrFun hs t
+  rw [e]; exact contDiff_id.smul contDiff_const
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on
 `ℝ¹`). -/

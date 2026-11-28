@@ -1,19 +1,19 @@
 {
- "updated": "2026-11-28T21:07:58Z",
+ "updated": "2026-11-28T21:12:33Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 9,
-   "T3": 38,
+   "T2": 8,
+   "T3": 39,
    "T4": 25,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
-   "T2": 17,
+   "T2": 18,
    "T3": 39,
-   "T4": 48,
+   "T4": 46,
    "T5": 36
   }
  },
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
-   "score": 31.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "84 tokens; 2 binders; cites 1",
-   "features": {
-    "tokens": 84,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ`"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
@@ -811,6 +793,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "score": 53.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "93 tokens; 5 binders; cites 5",
+   "features": {
+    "tokens": 93,
+    "binders": 5,
+    "uses": 5,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
@@ -1759,6 +1759,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10}"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "score": 34.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "41 tokens; 1 binders; cites 1; 8 more unfinished underneath",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 1,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "score": 35.3,
    "tier": "T3",
@@ -1793,24 +1811,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
-   "score": 35.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 9 more unfinished underneath",
-   "features": {
-    "tokens": 41,
-    "binders": 1,
-    "uses": 1,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -1849,6 +1849,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+   "score": 36.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "38 tokens; 1 binders; cites 2; 7 more unfinished underneath",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 2,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
    "score": 36.5,
    "tier": "T3",
@@ -1883,24 +1901,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
-   "score": 37.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 2; 8 more unfinished underneath",
-   "features": {
-    "tokens": 38,
-    "binders": 1,
-    "uses": 2,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
@@ -1997,12 +1997,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 14 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 13 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2155,6 +2155,24 @@
    "paper": "subgoal of L2.M, uniqueness"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
+   "score": 46.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 2 binders; cites 8; 4 more unfinished underneath",
+   "features": {
+    "tokens": 43,
+    "binders": 2,
+    "uses": 8,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt",
    "score": 46.3,
    "tier": "T3",
@@ -2171,24 +2189,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C5"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "score": 47.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "43 tokens; 2 binders; cites 8; 5 more unfinished underneath",
-   "features": {
-    "tokens": 43,
-    "binders": 2,
-    "uses": 8,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
@@ -2227,6 +2227,42 @@
    "paper": "subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
+   "score": 49.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 4 binders; cites 7",
+   "features": {
+    "tokens": 83,
+    "binders": 4,
+    "uses": 7,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "score": 50.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 7; 2 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 7,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
    "score": 50.3,
    "tier": "T3",
@@ -2261,42 +2297,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, martingale property"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-   "score": 51.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "83 tokens; 4 binders; cites 7; 1 more unfinished underneath",
-   "features": {
-    "tokens": 83,
-    "binders": 4,
-    "uses": 7,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
-   "score": 51.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 4 binders; cites 7; 3 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 7,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
@@ -2355,22 +2355,22 @@
    "paper": "subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1`"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
    "score": 53.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "93 tokens; 5 binders; cites 5",
+   "reason": "66 tokens; 4 binders; cites 9; 4 more unfinished underneath",
    "features": {
-    "tokens": 93,
-    "binders": 5,
-    "uses": 5,
-    "deep": 0,
+    "tokens": 66,
+    "binders": 4,
+    "uses": 9,
+    "deep": 4,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ`"
+   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
@@ -2411,22 +2411,40 @@
    "paper": "subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
-   "score": 54.5,
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
+   "score": 53.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "66 tokens; 4 binders; cites 9; 5 more unfinished underneath",
+   "reason": "112 tokens; 6 binders; cites 4",
    "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 9,
-    "deep": 5,
+    "tokens": 112,
+    "binders": 6,
+    "uses": 4,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
+   "paper": "subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "score": 53.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "77 tokens; 2 binders; cites 4; 8 more unfinished underneath",
+   "features": {
+    "tokens": 77,
+    "binders": 2,
+    "uses": 4,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
@@ -2483,24 +2501,6 @@
    "paper": "subgoal of Lemma B.2, literal reading"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
-   "score": 55.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "112 tokens; 6 binders; cites 4; 1 more unfinished underneath",
-   "features": {
-    "tokens": 112,
-    "binders": 6,
-    "uses": 4,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹"
-  },
-  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "score": 55.3,
    "tier": "T4",
@@ -2517,24 +2517,6 @@
     "light": false
    },
    "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
-   "score": 55.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 9 more unfinished underneath",
-   "features": {
-    "tokens": 77,
-    "binders": 2,
-    "uses": 4,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
@@ -3173,12 +3155,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 22 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 21 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 22,
+    "deep": 21,
     "heavy": [],
     "cite": false,
     "assembly": false,
