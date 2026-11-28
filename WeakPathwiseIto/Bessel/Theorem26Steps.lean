@@ -122,7 +122,22 @@ theorem exists_schwartz_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {f : Rd d →
     (hf : MemLp f (ENNReal.ofReal p)) :
     ∃ φ : ℕ → SchwartzMap (Rd d) ℝ,
       Tendsto (fun n => eLpNorm (fun x => φ n x - f x) (ENNReal.ofReal p) volume) atTop (𝓝 0) := by
-  sorry
+  have hp1 : 1 ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp
+  have hε : ∀ n : ℕ, 0 < (1 : ℝ) / (n + 1) := fun n => by positivity
+  choose g hg₁ hg₂ hg₃ using fun n : ℕ =>
+    hf.exist_eLpNorm_sub_le ENNReal.ofReal_ne_top hp1 (hε n)
+  refine ⟨fun n => (hg₁ n).toSchwartzMap (hg₂ n), ?_⟩
+  have hle : ∀ n, eLpNorm (fun x => (hg₁ n).toSchwartzMap (hg₂ n) x - f x)
+      (ENNReal.ofReal p) volume ≤ ENNReal.ofReal (1 / (n + 1)) := by
+    intro n
+    have : (fun x => (hg₁ n).toSchwartzMap (hg₂ n) x - f x) = g n - f := rfl
+    rw [this, eLpNorm_sub_comm]
+    exact hg₃ n
+  have h0 : Tendsto (fun n : ℕ => ENNReal.ofReal (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
+    rw [← ENNReal.ofReal_zero]
+    exact ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h0 (fun n => zero_le) hle
 
 /-- **Subgoal** (Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing
 with Schwartz functions and Fourier inversion)). -/

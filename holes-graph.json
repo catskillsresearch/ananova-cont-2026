@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:42:11Z",
+ "updated": "2026-11-28T18:45:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 204,
+ "sorryCount": 202,
  "counts": {
-  "open": 81,
+  "open": 79,
   "blocked": 149,
-  "done": 620
+  "done": 622
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 81,
+  "open": 79,
   "blocked": 128,
-  "done": 544
+  "done": 546
  },
  "untagged": [],
  "legend": {
@@ -4696,12 +4696,11 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 35,
+   "sorryCount": 34,
    "holes": [
     "besselKernel_conv",
     "potential_potential",
     "fourier_potential",
-    "exists_schwartz_tendsto",
     "potential_injective",
     "norm_potential",
     "rieszKernel_bounds",
@@ -4813,7 +4812,6 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
@@ -4840,7 +4838,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "35 sorry: besselKernel_conv, potential_potential, fourier_potential, exists_schwartz_tendsto, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+   "detail": "34 sorry: besselKernel_conv, potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, exists_smooth_tendsto_memW, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -4947,12 +4945,12 @@
     "score": 58.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "64 tokens; 2 binders; cites 6; 15 more unfinished underneath",
+    "reason": "64 tokens; 2 binders; cites 6; 14 more unfinished underneath",
     "features": {
      "tokens": 64,
      "binders": 2,
      "uses": 6,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -5449,15 +5447,15 @@
    ],
    "detail": "sorry: theorem_2_6.eq_potential_of_smooth — subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 89.2,
+    "score": 87.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "94 tokens; 3 binders; cites 6; 6 more unfinished underneath; heavy: Fourier",
+    "reason": "94 tokens; 3 binders; cites 6; 5 more unfinished underneath; heavy: Fourier",
     "features": {
      "tokens": 94,
      "binders": 3,
      "uses": 6,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "Fourier"
      ],
@@ -5477,10 +5475,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.exists_schwartz_tendsto"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5489,34 +5485,17 @@
    "doc": "**Subgoal** (Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Sobolev.MemW",
     "Sobolev.Theorem21First"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.exists_schwartz_tendsto — subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "78 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 78,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.exists_schwartz_tendsto — subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
@@ -6224,7 +6203,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
@@ -6451,7 +6429,6 @@
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds"
    ],
    "detail": "sorry: theorem_2_6.memLp_rieszTransform — subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6573,12 +6550,12 @@
     "score": 54.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "64 tokens; 2 binders; cites 4; 18 more unfinished underneath",
+    "reason": "64 tokens; 2 binders; cites 4; 17 more unfinished underneath",
     "features": {
      "tokens": 64,
      "binders": 2,
      "uses": 4,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6668,12 +6645,12 @@
     "score": 51.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 27 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4; 26 more unfinished underneath",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 27,
+     "deep": 26,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6730,12 +6707,12 @@
     "score": 63.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "92 tokens; 2 binders; cites 6; 25 more unfinished underneath",
+    "reason": "92 tokens; 2 binders; cites 6; 24 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 2,
      "uses": 6,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6790,12 +6767,12 @@
     "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "108 tokens; 2 binders; cites 4; 29 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 28 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6854,12 +6831,12 @@
     "score": 81.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "209 tokens; 4 binders; cites 6; 25 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6; 24 more unfinished underneath",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6905,15 +6882,15 @@
    ],
    "detail": "sorry: theorem_2_6.norm_potential — subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 31.3,
+    "score": 29.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "86 tokens; 0 binders; cites 1; 2 more unfinished underneath",
+    "reason": "86 tokens; 0 binders; cites 1; 1 more unfinished underneath",
     "features": {
      "tokens": 86,
      "binders": 0,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6988,7 +6965,6 @@
     "Sobolev.Theorem21First"
    ],
    "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
    ],
    "detail": "sorry: theorem_2_6.potential_injective — subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -7191,15 +7167,15 @@
    ],
    "detail": "sorry: theorem_2_6.rieszTransform_add — subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 75.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "82 tokens; 0 binders; cites 2; 9 more unfinished underneath; heavy: Riesz",
+    "score": 73.7,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "82 tokens; 0 binders; cites 2; 8 more unfinished underneath; heavy: Riesz",
     "features": {
      "tokens": 82,
      "binders": 0,
      "uses": 2,
-     "deep": 9,
+     "deep": 8,
      "heavy": [
       "Riesz"
      ],
@@ -7866,12 +7842,12 @@
     "score": 42.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "69 tokens; 1 binders; cites 1; 31 more unfinished underneath",
+    "reason": "69 tokens; 1 binders; cites 1; 30 more unfinished underneath",
     "features": {
      "tokens": 69,
      "binders": 1,
      "uses": 1,
-     "deep": 31,
+     "deep": 30,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -8143,12 +8119,12 @@
     "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 32 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 31 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 32,
+     "deep": 31,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -9316,7 +9292,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 36,
+   "sorryCount": 35,
    "holes": [
     "exists_merge_grid",
     "exists_refine_elementary",
@@ -9342,7 +9318,6 @@
     "lintegral_sup_sq_le",
     "tendsto_elementaryValue_dyadic",
     "tendsto_lintegral_of_bounded",
-    "continuous_movingAverage",
     "tendsto_movingAverage",
     "exists_eLpNorm_tendsto_of_cauchy",
     "exists_elementary_approx_of_continuous",
@@ -9438,7 +9413,6 @@
     "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.continuous_movingAverage",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
@@ -9472,7 +9446,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "36 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, continuous_movingAverage, tendsto_movingAverage, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "35 sorry: exists_merge_grid, exists_refine_elementary, exists_elementary_sub, ae_eq_of_tendsto_eLpNorm, lintegral_sub_sq_le_two_mul, aemeasurable_uncurry_of_isProgressive, memLp_elementaryIntegral, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_sq_of_eLpNorm, tendsto_lintegral_energy, exists_truncated_elementary, tendsto_eLpNorm_condExp, condExp_self_isL2ItoIntegral, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_elementaryValue_dyadic, tendsto_lintegral_of_bounded, tendsto_movingAverage, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_bounded_approx, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -9927,10 +9901,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.continuous_movingAverage"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -9939,11 +9911,10 @@
    "doc": "**Subgoal** (L2.E, the moving average has continuous paths).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -9951,26 +9922,8 @@
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.continuous_movingAverage — subgoal of L2.E, the moving average has continuous paths (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "63 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 63,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.continuous_movingAverage — subgoal of L2.E, the moving average has continuous paths (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.dyadicGrid",
@@ -10201,7 +10154,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.continuous_movingAverage",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
@@ -10282,12 +10234,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 28 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 27 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 28,
+     "deep": 27,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -10400,15 +10352,15 @@
    ],
    "detail": "sorry: itoL2.exists_elementary_approx — subgoal of L2.E, density (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.0,
+    "score": 48.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 2 binders; cites 6; 4 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 6; 3 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 6,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10589,15 +10541,15 @@
    ],
    "detail": "sorry: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 59.0,
+    "score": 57.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "66 tokens; 2 binders; cites 8; 10 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 8; 9 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 8,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13121,12 +13073,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 50 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 49 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 50,
+     "deep": 49,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13366,12 +13318,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 79 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 78 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 79,
+     "deep": 78,
      "heavy": [
       "Itô integral"
      ],
@@ -14828,12 +14780,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 38 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 37 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 38,
+     "deep": 37,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14901,12 +14853,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 48 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 47 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 48,
+     "deep": 47,
      "heavy": [
       "Itô integral"
      ],
@@ -27424,12 +27376,12 @@
     "score": 84.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "46 tokens; 0 binders; cites 3; 43 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "46 tokens; 0 binders; cites 3; 42 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 46,
      "binders": 0,
      "uses": 3,
-     "deep": 43,
+     "deep": 42,
      "heavy": [
       "AM71"
      ],
@@ -75246,7 +75198,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 21,
+   "T2": 19,
    "T3": 37,
    "T4": 21,
    "T5": 2
@@ -75255,8 +75207,8 @@
    "T1": 1,
    "T2": 19,
    "T3": 32,
-   "T4": 43,
-   "T5": 33
+   "T4": 44,
+   "T5": 32
   }
  }
 }
