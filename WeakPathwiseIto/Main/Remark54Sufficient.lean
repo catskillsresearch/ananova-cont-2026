@@ -11,6 +11,8 @@ public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.MemW2PlusS
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Main.Remark54DimOne
+public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
+public import WeakPathwiseIto.Sobolev.Theorem21First
 
 /-! # Remark 5.4, sufficient Sobolev embedding condition: subgoal decomposition
 
@@ -135,7 +137,30 @@ theorem isWeakDerivative_gradient_coord {d : ℕ} {F : Rd d → ℝ} {G : Rd d �
     IsWeakDerivative (Pi.single j 1) (fun x => Rd.coord i (G x))
       (fun x => Rd.coord i (H x (Rd.basisVec j))) := by
   have := @exists_weakGradient
-  sorry
+  refine ⟨(hG i).2.1, (hH i j).2.1, fun φ hφ hφc => ?_⟩
+  set ψ : Rd d → ℝ := fun y => fderiv ℝ φ y (Rd.basisVec j) with hψdef
+  have hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ :=
+    (hφ.fderiv_right (m := ((⊤ : ℕ∞) : WithTop ℕ∞)) (by simp)).clm_apply contDiff_const
+  have hψc : HasCompactSupport ψ := hφc.fderiv_apply (𝕜 := ℝ) _
+  have h1 := (hG i).2.2 ψ hψ hψc
+  have h2 := (hH i j).2.2 φ hφ hφc
+  have e1 : ∀ x, IsWeakDerivative.testDeriv (Pi.single i 1) ψ x =
+      IsWeakDerivative.testDeriv (Pi.single i 1 + Pi.single j 1) φ x := fun x => by
+    rw [theorem_2_1_first.testDeriv_single,
+      PathwiseSobolevSpace.testDeriv_single_add_single hφ]
+  have e2 : ∀ x, IsWeakDerivative.testDeriv (Pi.single j 1) φ x = ψ x := fun x =>
+    theorem_2_1_first.testDeriv_single φ j x
+  have o1 : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  have o2 : IsWeakDerivative.order (Pi.single i 1 + Pi.single j 1 : Fin d → ℕ) = 2 := by
+    simp [IsWeakDerivative.order, Finset.sum_add_distrib]
+  have o3 : IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  simp only [e1, o1] at h1
+  simp only [o2] at h2
+  simp only [e2, o3]
+  rw [h1] at h2
+  linarith
 
 /-- **Subgoal** (Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p`
 entries). -/
