@@ -1046,7 +1046,14 @@ during some `[1/(n+1), T]`. -/
 theorem hitPos_eq_iUnion (S : Set (Rd d)) :
     {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ S} =
       ⋃ n : ℕ, {ω | ∃ t : Icc (0 : ℝ) T, 1 / ((n : ℝ) + 1) ≤ t ∧ ω t ∈ S} := by
-  sorry
+  ext ω
+  simp only [mem_ofPred_eq, mem_iUnion]
+  constructor
+  · rintro ⟨t, ht0, ht⟩
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt ht0
+    exact ⟨n, t, hn.le, ht⟩
+  · rintro ⟨n, t, hn, ht⟩
+    exact ⟨t, lt_of_lt_of_le (by positivity) hn, ht⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, P2): visiting `S` during `[s, T]` is visiting it with the
 shifted path during `[0, T - s]`. -/
