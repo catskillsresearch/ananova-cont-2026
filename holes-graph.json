@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:25:02Z",
+ "updated": "2026-11-28T23:25:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 189,
  "counts": {
   "open": 59,
   "blocked": 143,
   "provisional": 14,
-  "done": 751
+  "done": 752
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 130,
   "provisional": 5,
-  "done": 675
+  "done": 676
  },
  "untagged": [],
  "legend": {
@@ -8039,7 +8039,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 90
+    "theorem": 91
    },
    "paperGoal": false,
    "verified": false,
@@ -8079,6 +8079,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
@@ -9517,6 +9518,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.hasCompactSupport_testDeriv — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "label": "hasFDerivAt_rieszKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.1b: the derivative of `y_j / |y|^r` at `y ≠ 0`, by the product and chain rules (T2.1a",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.1b: the derivative of `y_j / |y|^r` at `y ≠ 0`, by the product and chain rules (T2.1a)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.hasFDerivAt_rieszKernel — subgoal of Theorem 2.6, T2.1b: the derivative of `y_j / |y|^r` at `y ≠ 0`, by the product and chain rules (T2.1a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
@@ -44864,6 +44899,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "hard"
   },
@@ -48258,6 +48298,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48856,6 +48901,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -69764,6 +69814,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "hard"
   },
@@ -72984,6 +73039,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "hard"
   },
@@ -74750,6 +74810,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
    "kind": "hard"
   },
   {
@@ -78151,6 +78216,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
   },
@@ -78400,7 +78469,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",

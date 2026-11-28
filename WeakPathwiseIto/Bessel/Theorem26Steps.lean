@@ -304,6 +304,24 @@ theorem rieszKernel_eq_mul {d : ℕ} (j : Fin d) (r : ℝ) :
     show ((2 : ℕ) : ℝ) * (-r / 2) = -r by push_cast; ring, Real.rpow_neg (norm_nonneg _),
     div_eq_mul_inv]
 
+/-- **Subgoal** (Theorem 2.6, T2.1b: the derivative of `y_j / |y|^r` at `y ≠ 0`, by the
+product and chain rules (T2.1a)). -/
+theorem hasFDerivAt_rieszKernel {d : ℕ} (j : Fin d) (r : ℝ) {y : Rd d} (hy : y ≠ 0) :
+    HasFDerivAt (fun z : Rd d => Rd.coord j z / ‖z‖ ^ r)
+      (Rd.coord j y • ((-r / 2 * (‖y‖ ^ 2) ^ (-r / 2 - 1)) • ((2 : ℝ) • innerSL ℝ y)) +
+        (‖y‖ ^ 2) ^ (-r / 2) • innerSL ℝ (Rd.basisVec j)) y := by
+  have hu : HasFDerivAt (Rd.coord j) (innerSL ℝ (Rd.basisVec j)) y := by
+    have := (innerSL ℝ (Rd.basisVec j)).hasFDerivAt (x := y)
+    convert this using 1
+    funext z; simp [Rd.coord, real_inner_comm]
+  have hsq : HasFDerivAt (fun z : Rd d => ‖z‖ ^ 2) ((2 : ℝ) • innerSL ℝ y) y := by
+    have := (hasFDerivAt_id y).norm_sq
+    rw [← Nat.cast_smul_eq_nsmul ℝ] at this
+    simpa using this
+  have hv := hsq.rpow_const (p := -r / 2) (Or.inl (by positivity))
+  rw [rieszKernel_eq_mul]
+  exact hu.fun_mul hv
+
 /-- **Subgoal** (Theorem 2.6, T2.1: the Riesz kernel `K_j(y) = c_d y_j/|y|^{d+1}` is a
 Calderón–Zygmund kernel: `|K_j(y)| ≤ C |y|^{-d}`, `|∇K_j(y)| ≤ C |y|^{-d-1}`). -/
 theorem rieszKernel_bounds {d : ℕ} (hd : 0 < d) (j : Fin d) :
