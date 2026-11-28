@@ -330,7 +330,9 @@ theorem memLp_restrict_compact_of_ae_eq {F : Rd 1 → ℝ} {G : ℝ → ℝ} (hG
     ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
   have := @memLp_two_Icc_of_continuous
   have := @memLp_restrict_compact_of_Icc
-  sorry
+  intro K hK
+  have h := memLp_restrict_compact_of_Icc (memLp_two_Icc_of_continuous hG) K hK
+  exact h.ae_eq (ae_restrict_of_ae (hFG.mono fun v hv => hv.symm))
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.9: `G'(v⁰)` is the weak derivative `D^{e_0} F`). -/
 theorem isWeakDerivative_deriv_of_ac {F : Rd 1 → ℝ} {G : ℝ → ℝ}

@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:57:56Z",
+ "updated": "2026-11-28T18:58:21Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 12,
+   "T2": 11,
    "T3": 37,
    "T4": 22,
    "T5": 2
@@ -53,24 +53,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, `I(t"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
-   "score": 30.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "56 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 56,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -1773,6 +1755,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "score": 35.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "41 tokens; 1 binders; cites 1; 9 more unfinished underneath",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 1,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
    "score": 36.0,
    "tier": "T3",
@@ -1807,24 +1807,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
-   "score": 37.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 10 more unfinished underneath",
-   "features": {
-    "tokens": 41,
-    "binders": 1,
-    "uses": 1,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
@@ -1939,12 +1921,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 15 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 14 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2371,6 +2353,24 @@
    "paper": "subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "score": 55.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "77 tokens; 2 binders; cites 4; 9 more unfinished underneath",
+   "features": {
+    "tokens": 77,
+    "binders": 2,
+    "uses": 4,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
    "score": 55.5,
    "tier": "T4",
@@ -2479,24 +2479,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
-   "score": 56.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 10 more unfinished underneath",
-   "features": {
-    "tokens": 77,
-    "binders": 2,
-    "uses": 4,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
@@ -2947,12 +2929,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 23 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 22 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 23,
+    "deep": 22,
     "heavy": [],
     "cite": false,
     "assembly": false,
