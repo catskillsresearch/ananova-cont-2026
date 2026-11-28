@@ -366,6 +366,20 @@ theorem integrable_mul_testDeriv {d : ℕ} {f : Rd d → ℝ} (hf : LocallyInteg
   exact hf.integrable_smul_right_of_hasCompactSupport hc hcs
 
 
+/-- **Subgoal** (Theorem 2.6, T5.1b: weak derivatives are additive: if `∂^α f = g` and
+`∂^α f' = g'` weakly then `∂^α (f + f') = g + g'`). -/
+theorem isWeakDerivative_add {d : ℕ} {α : Fin d → ℕ} {f f' g g' : Rd d → ℝ}
+    (h : IsWeakDerivative α f g) (h' : IsWeakDerivative α f' g') :
+    IsWeakDerivative α (f + f') (g + g') := by
+  refine ⟨h.1.add h'.1, h.2.1.add h'.2.1, fun φ hφ hφc => ?_⟩
+  have hg := (h.2.1.integrable_smul_left_of_hasCompactSupport hφ.continuous hφc)
+  have hg' := (h'.2.1.integrable_smul_left_of_hasCompactSupport hφ.continuous hφc)
+  simp only [Pi.add_apply, add_mul]
+  rw [integral_add (integrable_mul_testDeriv h.1 α hφ hφc) (integrable_mul_testDeriv h'.1 α hφ hφc),
+    integral_add (by simpa [smul_eq_mul, mul_comm] using hg) (by simpa [smul_eq_mul, mul_comm] using hg'),
+    h.2.2 φ hφ hφc, h'.2.2 φ hφ hφc, mul_add]
+
+
 /-- **Subgoal** (Theorem 2.6, T5.1: smooth compactly supported functions are dense in
 `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification)). -/
 theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d → ℝ}
