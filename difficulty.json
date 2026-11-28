@@ -1,18 +1,18 @@
 {
- "updated": "2026-11-28T18:12:42Z",
+ "updated": "2026-11-28T18:13:18Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
-   "T2": 28,
-   "T3": 35,
+   "T2": 27,
+   "T3": 36,
    "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 22,
-   "T3": 33,
+   "T3": 32,
    "T4": 45,
    "T5": 32
   }
@@ -251,24 +251,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
-   "score": 28.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "59 tokens; 3 binders; cites 1",
-   "features": {
-    "tokens": 59,
-    "binders": 3,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
@@ -791,6 +773,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
+   "score": 39.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "77 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 77,
+    "binders": 3,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_merge_grid",
@@ -2135,36 +2135,18 @@
    "score": 37.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "41 tokens; 1 binders; cites 1; 14 more unfinished underneath",
+   "reason": "41 tokens; 1 binders; cites 1; 13 more unfinished underneath",
    "features": {
     "tokens": 41,
     "binders": 1,
     "uses": 1,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
-   "score": 39.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "77 tokens; 3 binders; cites 3",
-   "features": {
-    "tokens": 77,
-    "binders": 3,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
@@ -2203,16 +2185,34 @@
    "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
+   "score": 40.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 3 binders; cites 3",
+   "features": {
+    "tokens": 83,
+    "binders": 3,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
    "score": 40.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 2; 12 more unfinished underneath",
+   "reason": "38 tokens; 1 binders; cites 2; 11 more unfinished underneath",
    "features": {
     "tokens": 38,
     "binders": 1,
     "uses": 2,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2237,24 +2237,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
-   "score": 41.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "83 tokens; 3 binders; cites 3; 1 more unfinished underneath",
-   "features": {
-    "tokens": 83,
-    "binders": 3,
-    "uses": 3,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
@@ -2297,12 +2279,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 20 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 19 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 20,
+    "deep": 19,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2473,6 +2455,24 @@
    "paper": "subgoal of L2.M, martingale property"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
+   "score": 50.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 2 binders; cites 8; 7 more unfinished underneath",
+   "features": {
+    "tokens": 43,
+    "binders": 2,
+    "uses": 8,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
    "score": 51.5,
    "tier": "T3",
@@ -2527,24 +2527,6 @@
    "paper": "subgoal of P53.D, `S_n^m` is an elementary integral"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "score": 52.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "43 tokens; 2 binders; cites 8; 8 more unfinished underneath",
-   "features": {
-    "tokens": 43,
-    "binders": 2,
-    "uses": 8,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "score": 52.8,
    "tier": "T3",
@@ -2565,6 +2547,24 @@
    "paper": "subgoal of Theorem 2.6, T3.2: `∑_m A_m = 1`"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
+   "score": 52.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "83 tokens; 4 binders; cites 7; 2 more unfinished underneath",
+   "features": {
+    "tokens": 83,
+    "binders": 4,
+    "uses": 7,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
+  },
+  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
    "score": 53.0,
    "tier": "T3",
@@ -2581,6 +2581,24 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ`"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "score": 53.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 7; 4 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 7,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
@@ -2601,42 +2619,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, `G(B"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-   "score": 54.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "83 tokens; 4 binders; cites 7; 3 more unfinished underneath",
-   "features": {
-    "tokens": 83,
-    "binders": 4,
-    "uses": 7,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
-   "score": 54.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 4 binders; cites 7; 5 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 7,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -2767,6 +2749,24 @@
    "paper": "subgoal of P53.D, existence of `J_m`"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
+   "score": 56.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "163 tokens; 8 binders; cites 1; 2 more unfinished underneath",
+   "features": {
+    "tokens": 163,
+    "binders": 8,
+    "uses": 1,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
    "score": 56.7,
    "tier": "T4",
@@ -2807,12 +2807,12 @@
    "score": 56.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "77 tokens; 2 binders; cites 4; 14 more unfinished underneath",
+   "reason": "77 tokens; 2 binders; cites 4; 13 more unfinished underneath",
    "features": {
     "tokens": 77,
     "binders": 2,
     "uses": 4,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2837,24 +2837,6 @@
     "light": false
    },
    "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-   "score": 57.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "163 tokens; 8 binders; cites 1; 3 more unfinished underneath",
-   "features": {
-    "tokens": 163,
-    "binders": 8,
-    "uses": 1,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -2931,6 +2913,24 @@
    "paper": "subgoal of P53.C, joint measurability of `B`, piecewise"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
+   "score": 59.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "66 tokens; 4 binders; cites 9; 8 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 9,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "score": 59.2,
    "tier": "T4",
@@ -2987,24 +2987,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
-   "score": 60.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "66 tokens; 4 binders; cites 9; 9 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 9,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
@@ -3305,12 +3287,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 29 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 28 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 29,
+    "deep": 28,
     "heavy": [],
     "cite": false,
     "assembly": false,

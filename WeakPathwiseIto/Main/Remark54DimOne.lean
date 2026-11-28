@@ -268,7 +268,8 @@ the interval integral over `[-R, R]`). -/
 theorem integral_eq_intervalIntegral {f : ℝ → ℝ} {R : ℝ} (hR : 0 < R)
     (hf : ∀ t, t ∉ Ioo (-R) R → f t = 0) : ∫ t, f t = ∫ t in (-R)..R, f t := by
   have := @exists_vanish_off_Ioo
-  sorry
+  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hf,
+    intervalIntegral.integral_of_le (by linarith), integral_Ioc_eq_integral_Ioo]
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.7: integration by parts against test functions for a
 locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`). -/
