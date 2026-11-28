@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T22:27:44Z",
+ "updated": "2026-11-28T22:28:39Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 194,
  "counts": {
   "open": 62,
   "blocked": 159,
-  "done": 737
+  "done": 738
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 137,
-  "done": 661
+  "done": 662
  },
  "untagged": [],
  "legend": {
@@ -8056,7 +8056,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 81
+    "theorem": 82
    },
    "paperGoal": false,
    "verified": false,
@@ -8065,6 +8065,7 @@
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -8149,6 +8150,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+    "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
@@ -8189,6 +8191,40 @@
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
    "detail": "32 sorry: potential_potential, fourier_potential, potential_injective, norm_potential, rieszKernel_bounds, tendsto_rieszTruncation, integral_rieszTransform_mul, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, steinCoeff_nonneg, sqrt_one_sub_eq, hasSum_steinCoeff, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_of_tendsto, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, memW_norm_succ_equiv, bessel_succ_iff, mem_iff_succ, norm_equiv_succ, dim_zero, mem_iff, norm_equiv"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "label": "ae_convolutionExistsAt_of_memLp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Young::BesselSpace.young.lintegral_conv_le_of_ae_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ae_convolutionExistsAt_of_memLp — subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
@@ -44578,6 +44614,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "kind": "hard"
   },
@@ -47672,6 +47713,11 @@
    "kind": "hard"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50278,6 +50324,11 @@
   },
   {
    "from": "Bessel.Young::BesselSpace.young.lintegral_conv_le_of_ae_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Young::BesselSpace.young.lintegral_conv_le_of_ae_le",
    "to": "Bessel.Young",
    "kind": "subgoal"
   },
@@ -50299,6 +50350,11 @@
   {
    "from": "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
    "to": "Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
+   "to": "Bessel.Theorem26Steps",
    "kind": "uses"
   },
   {
@@ -69343,6 +69399,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "kind": "hard"
   },
@@ -72518,6 +72579,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "kind": "hard"
   },
@@ -74239,6 +74305,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "kind": "hard"
   },
   {
@@ -76674,6 +76745,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero"
   },
   {
@@ -77559,6 +77634,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.Theorem26"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
@@ -84574,6 +84653,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero"
   },
   {
@@ -85103,6 +85186,10 @@
   {
    "from": "Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint",
    "to": "Sobolev.Theorem23Steps"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

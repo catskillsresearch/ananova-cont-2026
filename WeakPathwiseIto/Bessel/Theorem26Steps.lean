@@ -158,6 +158,47 @@ theorem potential_eq_convolution {d : ℕ} {α : ℝ} (hα : α ≠ 0) (f : Rd d
   rw [convolution_mul_swap]
   simp only [BesselSpace.potential, hα, ite_false]
 
+/-- **Subgoal** (Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's
+inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p`). -/
+theorem ae_convolutionExistsAt_of_memLp {d : ℕ} {K F : Rd d → ℝ} (hK : Integrable K)
+    {p : ℝ≥0∞} (hp : 1 ≤ p) (hF : MemLp F p) :
+    ∀ᵐ x, ConvolutionExistsAt K F x (ContinuousLinearMap.mul ℝ ℝ) volume := by
+  have hKm : AEMeasurable (fun z => ‖K z‖ₑ) := hK.aestronglyMeasurable.enorm
+  have hFm : AEMeasurable (fun y => ‖F y‖ₑ) := hF.aestronglyMeasurable.enorm
+  have hKi : ∫⁻ z, ‖K z‖ₑ < ∞ := hK.2
+  have hfin : ∀ᵐ x, ∫⁻ y, ‖K (x - y)‖ₑ * ‖F y‖ₑ < ∞ := by
+    by_cases htop : p = ∞
+    · subst htop
+      have hC : eLpNormEssSup F volume < ∞ := by
+        have := memLp_iff.1 hF; rwa [eLpNorm_exponent_top hF.aestronglyMeasurable] at this
+      exact Eventually.of_forall fun x => lt_of_le_of_lt
+        (BesselSpace.young.lintegral_conv_le_of_ae_le hKm ae_le_eLpNormEssSup x) (ENNReal.mul_lt_top hKi hC)
+    · have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
+      set q := p.toReal with hq_def
+      have hq : 1 ≤ q := by
+        have := ENNReal.toReal_mono htop hp; rwa [ENNReal.toReal_one] at this
+      have hFq : ∫⁻ y, ‖F y‖ₑ ^ q < ∞ :=
+        lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp0 htop (memLp_iff.1 hF)
+      have hY := BesselSpace.young.lintegral_rpow_conv_le hq hKm hFm
+      have hprod : AEMeasurable (Function.uncurry fun x y => ‖K (x - y)‖ₑ * ‖F y‖ₑ)
+          ((volume : Measure (Rd d)).prod volume) :=
+        (hKm.comp_quasiMeasurePreserving
+          (quasiMeasurePreserving_sub_of_right_invariant volume volume)).mul
+            (hFm.comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_snd)
+      have hmeas : AEMeasurable (fun x => (∫⁻ y, ‖K (x - y)‖ₑ * ‖F y‖ₑ) ^ q) :=
+        hprod.lintegral_prod_right'.pow_const q
+      have hlt := ae_lt_top' hmeas (lt_of_le_of_lt hY (ENNReal.mul_lt_top
+        (ENNReal.rpow_lt_top_of_nonneg (by linarith) hKi.ne) hFq)).ne
+      filter_upwards [hlt] with x hx
+      exact (ENNReal.rpow_lt_top_iff_of_pos (by linarith)).1 hx
+  filter_upwards [hfin] with x hx
+  rw [convolutionExistsAt_iff_integrable_swap]
+  simp only [ContinuousLinearMap.mul_apply']
+  refine ⟨(hK.aestronglyMeasurable.comp_quasiMeasurePreserving
+    (quasiMeasurePreserving_sub_left volume x)).mul hF.aestronglyMeasurable, ?_⟩
+  show ∫⁻ t, ‖K (x - t) * F t‖ₑ < ∞
+  simpa only [enorm_mul] using hx
+
 /-- **Subgoal** (Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f) = g_{α+β} ⋆ f` for `f ∈ L^p`, `p ≥ 1`). -/
 theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) {p : ℝ≥0∞}
     (hp : 1 ≤ p) {f : Rd d → ℝ} (hf : MemLp f p) :
