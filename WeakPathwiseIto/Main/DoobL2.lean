@@ -5,6 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
+public import BrownianMotion.Auxiliary.Martingale
 
 /-! # Doob's `L²` maximal inequality (discrete time)
 
@@ -102,7 +103,51 @@ with `M_k ∈ L²`, `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`. -/
 theorem lintegral_sup_sq_le [IsFiniteMeasure μ] {𝓕 : Filtration ℕ mΩ} {M : ℕ → Ω → ℝ}
     (hM : Martingale M 𝓕 μ) (hM2 : ∀ n, MemLp (M n) 2 μ) (n : ℕ) :
     ∫⁻ ω, (⨆ k ∈ range (n + 1), ‖M k ω‖ₑ) ^ 2 ∂μ ≤ 4 * ∫⁻ ω, ‖M n ω‖ₑ ^ 2 ∂μ := by
-  sorry
+  set f : ℕ → Ω → ℝ := fun k ω => ‖M k ω‖ with hf
+  set Y : Ω → ℝ := fun ω => (range (n + 1)).sup' nonempty_range_add_one fun k => f k ω
+    with hYdef
+  have hfm : ∀ k, Measurable (f k) := fun k =>
+    ((hM.stronglyMeasurable k).mono (𝓕.le k)).measurable.norm
+  have hY0 : 0 ≤ Y := fun ω => le_sup'_of_le _ (mem_range.2 (Nat.succ_pos n)) (norm_nonneg _)
+  have hsup : ∀ ω, (⨆ k ∈ range (n + 1), ‖M k ω‖ₑ) = ENNReal.ofReal (Y ω) := by
+    intro ω
+    refine le_antisymm (iSup₂_le fun k hk => ?_) ?_
+    · rw [← ofReal_norm]
+      exact ENNReal.ofReal_le_ofReal (le_sup' (fun k => f k ω) hk)
+    · obtain ⟨k, hk, hk'⟩ := exists_mem_eq_sup' nonempty_range_add_one fun k => f k ω
+      rw [hYdef]; simp only; rw [hk', hf]; simp only
+      rw [ofReal_norm]
+      exact le_iSup₂ (f := fun k _ => ‖M k ω‖ₑ) k hk
+  have hsq : ∀ k ω, ‖M k ω‖ₑ ^ 2 = ENNReal.ofReal (f k ω) ^ 2 := fun k ω => by
+    rw [ofReal_norm]
+  have hfin : ∀ k, ∫⁻ ω, ENNReal.ofReal (f k ω) ^ 2 ∂μ < ∞ := by
+    intro k
+    have := (hM2 k).integrable_sq.lintegral_lt_top
+    refine lt_of_le_of_lt (le_of_eq (lintegral_congr fun ω => ?_)) this
+    rw [← ENNReal.ofReal_pow (norm_nonneg _), Real.norm_eq_abs, sq_abs]
+  simp_rw [hsup, hsq]
+  refine lintegral_sq_le_of_weak_type hY0 (hfm n)
+    (Finset.measurable_range_sup'' fun k _ => hfm k) ?_ ?_
+  · have hle : ∀ ω, ENNReal.ofReal (Y ω) ^ 2 ≤
+        ∑ k ∈ range (n + 1), ENNReal.ofReal (f k ω) ^ 2 := by
+      intro ω
+      obtain ⟨k, hk, hk'⟩ := exists_mem_eq_sup' nonempty_range_add_one fun k => f k ω
+      rw [hYdef]; simp only; rw [hk']
+      exact single_le_sum (f := fun k => ENNReal.ofReal (f k ω) ^ 2)
+        (fun _ _ => zero_le) hk
+    calc ∫⁻ ω, ENNReal.ofReal (Y ω) ^ 2 ∂μ
+        ≤ ∫⁻ ω, ∑ k ∈ range (n + 1), ENNReal.ofReal (f k ω) ^ 2 ∂μ := lintegral_mono hle
+      _ = ∑ k ∈ range (n + 1), ∫⁻ ω, ENNReal.ofReal (f k ω) ^ 2 ∂μ :=
+          lintegral_finsetSum _ fun k _ => (hfm k).ennreal_ofReal.pow_const 2
+      _ < ∞ := ENNReal.sum_lt_top.2 fun k _ => hfin k
+  · intro t ht
+    have hmax := maximal_ineq (𝒢 := 𝓕) (μ := μ) hM.submartingale_norm
+      (fun k ω => norm_nonneg (M k ω)) (ε := t.toNNReal) n
+    have hcoe : ((t.toNNReal : ℝ)) = t := Real.coe_toNNReal t ht.le
+    rw [hcoe] at hmax
+    refine le_trans (le_of_eq rfl) (hmax.trans (le_of_eq ?_))
+    rw [ofReal_integral_eq_lintegral_ofReal ((hM.integrable n).norm.integrableOn)
+      (Eventually.of_forall fun ω => norm_nonneg _)]
 
 end DoobL2
 

@@ -1,21 +1,21 @@
 {
- "updated": "2026-11-27T22:20:21Z",
+ "updated": "2026-11-28T13:25:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 44,
+ "sorryCount": 43,
  "counts": {
   "open": 38,
-  "blocked": 15,
-  "done": 451
+  "blocked": 14,
+  "done": 452
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 12,
+  "open": 3,
+  "blocked": 11,
   "done": 73
  },
  "subgoalCounts": {
-  "open": 36,
+  "open": 35,
   "blocked": 3,
-  "done": 378
+  "done": 379
  },
  "untagged": [],
  "legend": {
@@ -3180,25 +3180,21 @@
    "sectionTitle": "§5 Main results",
    "paper": "Doob L² maximal inequality (for BDG p=2, proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/DoobL2.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lintegral_sup_sq_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 2
    },
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type",
     "Main.DoobL2::DoobL2.lintegral_sup_sq_le"
    ],
-   "blockers": [
-    "Main.DoobL2::DoobL2.lintegral_sup_sq_le"
-   ],
-   "detail": "1 sorry: lintegral_sup_sq_le"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type",
@@ -3238,10 +3234,8 @@
    "parentGoal": "Main.DoobL2",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/DoobL2.lean",
-   "sorryCount": 1,
-   "holes": [
-    "DoobL2.lintegral_sup_sq_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3250,14 +3244,13 @@
    "doc": "**Subgoal** (Doob's `L²` maximal inequality, discrete time): for a real martingale `M` with `M_k ∈ L²`, `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [],
    "blockers": [],
-   "detail": "sorry: DoobL2.lintegral_sup_sq_le — subgoal of Doob's `L²` maximal inequality, discrete time (in Main.DoobL2) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "detail": "proved: DoobL2.lintegral_sup_sq_le — subgoal of Doob's `L²` maximal inequality, discrete time (in Main.DoobL2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Eq18",
