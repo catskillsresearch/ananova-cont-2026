@@ -158,7 +158,14 @@ theorem exists_shrinking_cutoff (d : ℕ) :
 /-- **Subgoal** (Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c`). -/
 theorem integral_fderiv_eq_zero {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 1 u)
     (huc : HasCompactSupport u) (i : Fin d) : ∫ x, fderiv ℝ u x (Rd.basisVec i) = 0 := by
-  sorry
+  have hdu : Integrable fun x => fderiv ℝ u x (Rd.basisVec i) :=
+    ((hu.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
+      ((huc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp))
+  have key := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
+    (f := fun _ : Rd d => (1 : ℝ)) (g := u) (v := Rd.basisVec i)
+    (by simp) (by simpa using hdu) (by simpa using hu.continuous.integrable_of_hasCompactSupport huc)
+    (fun x _ => differentiableAt_const _) (fun x _ => (hu.differentiable one_ne_zero) x)
+  simpa using key
 
 /-- **Subgoal** (Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`,
 `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with
