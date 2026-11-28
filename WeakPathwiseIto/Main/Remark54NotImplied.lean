@@ -584,7 +584,17 @@ theorem not_integrableOn_norm_gradient_sq :
     ¬ IntegrableOn (fun x => ‖gradient counterexample x‖ ^ 2) (Metric.ball (0 : Rd 10) 1) := by
   have := @norm_gradient_counterexample
   have := @not_integrableOn_ball_rpow
-  sorry
+  intro h
+  refine not_integrableOn_ball_rpow (d := 10) (by norm_num) (a := 10) (by norm_num) one_pos ?_
+  refine Integrable.congr (h.const_mul (1 / 16)) ?_
+  have h0 : ∀ᵐ x : Rd 10 ∂volume, x ≠ 0 := by
+    exact compl_mem_ae_iff.2 (measure_singleton (μ := volume) (0 : Rd 10))
+  filter_upwards [ae_restrict_of_ae h0, ae_restrict_mem measurableSet_ball] with x hx hxb
+  have hxn : ‖x‖ < 1 := by simpa using hxb
+  rw [norm_gradient_counterexample hx hxn, mul_pow, ← Real.rpow_natCast (‖x‖ ^ (-5 : ℝ)),
+    ← Real.rpow_mul (norm_nonneg _)]
+  norm_num
+  ring
 
 /-- **Subgoal** (Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10})`). -/
 theorem not_memWLoc_counterexample : ¬ MemWLoc 1 2 counterexample := by

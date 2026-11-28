@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:51:54Z",
+ "updated": "2026-11-28T18:56:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 197,
+ "sorryCount": 196,
  "counts": {
-  "open": 75,
+  "open": 74,
   "blocked": 148,
-  "done": 627
+  "done": 628
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 75,
+  "open": 74,
   "blocked": 127,
-  "done": 551
+  "done": 552
  },
  "untagged": [],
  "legend": {
@@ -19976,7 +19976,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 19,
+   "sorryCount": 18,
    "holes": [
     "norm_iteratedFDeriv_counterexample_le",
     "exists_shrinking_cutoff",
@@ -19995,7 +19995,6 @@
     "memW2PlusS_counterexample",
     "memW2Plus_counterexample",
     "ae_eq_of_isWeakDerivative",
-    "not_integrableOn_norm_gradient_sq",
     "not_memWLoc_counterexample"
    ],
    "declKinds": {
@@ -20066,10 +20065,9 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "19 sorry: norm_iteratedFDeriv_counterexample_le, exists_shrinking_cutoff, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_integrableOn_norm_gradient_sq, not_memWLoc_counterexample"
+   "detail": "18 sorry: norm_iteratedFDeriv_counterexample_le, exists_shrinking_cutoff, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -21661,10 +21659,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.not_integrableOn_norm_gradient_sq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21673,11 +21669,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
@@ -21689,23 +21684,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.not_integrableOn_norm_gradient_sq — subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "24 tokens; 1 binders; cites 3",
-    "features": {
-     "tokens": 24,
-     "binders": 1,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.not_integrableOn_norm_gradient_sq — subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
@@ -21745,8 +21724,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq"
+    "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative"
    ],
    "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -75093,7 +75071,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 15,
+   "T2": 14,
    "T3": 37,
    "T4": 21,
    "T5": 2
