@@ -71,7 +71,12 @@ theorem measurePreserving_coord_zero :
 theorem integral_comp_coord_zero (f : ℝ → ℝ) :
     ∫ v : Rd 1, f (Rd.coord 0 v) = ∫ t, f t := by
   have := @measurePreserving_coord_zero
-  sorry
+  have hemb : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
+    convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
+      (MeasurableEquiv.funUnique (Fin 1) ℝ)).measurableEmbedding using 1
+    funext v
+    simp [coord_zero_apply, MeasurableEquiv.funUnique]
+  exact measurePreserving_coord_zero.integral_comp hemb f
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰`). -/
 theorem ae_comp_coord_zero_iff {p : ℝ → Prop} :

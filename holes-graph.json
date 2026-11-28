@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:29:46Z",
+ "updated": "2026-11-28T16:43:39Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 285,
+ "sorryCount": 284,
  "counts": {
   "open": 153,
-  "blocked": 156,
-  "done": 505
+  "blocked": 155,
+  "done": 506
  },
  "goalCounts": {
   "open": 0,
@@ -14,8 +14,8 @@
  },
  "subgoalCounts": {
   "open": 153,
-  "blocked": 135,
-  "done": 431
+  "blocked": 134,
+  "done": 432
  },
  "untagged": [],
  "legend": {
@@ -17226,9 +17226,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 35,
+   "sorryCount": 34,
    "holes": [
-    "integral_comp_coord_zero",
     "ae_comp_coord_zero_iff",
     "locallyIntegrable_comp_coord_zero_iff",
     "memLp_restrict_compact_of_Icc",
@@ -17329,7 +17328,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
-    "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
@@ -17353,7 +17351,7 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single"
    ],
-   "detail": "35 sorry: integral_comp_coord_zero, ae_comp_coord_zero_iff, locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, testDeriv_zero, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, memLp_two_Icc_of_continuous, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
+   "detail": "34 sorry: ae_comp_coord_zero_iff, locallyIntegrable_comp_coord_zero_iff, memLp_restrict_compact_of_Icc, memLp_Icc_of_restrict_compact, test_comp_single, test_comp_coord_zero, testDeriv_single_eq_deriv, testDeriv_zero, multiIndex_cases, isWeakDerivative_zero_self, isWeakDerivative_single_iff, continuous_of_ac, memLp_two_Icc_of_continuous, locallyIntegrable_of_memLp_two_Icc, exists_vanish_off_Ioo, ac_of_test, integral_eq_intervalIntegral, integral_mul_deriv_of_ac, memLp_restrict_compact_of_ae_eq, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, exists_test_integral_one, exists_primitive_test, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, ac_primitive, ae_deriv_primitive, integral_primitive_mul_deriv, integral_sub_mul_deriv_eq_zero, locallyIntegrable_primitive, ac_add_const, memLp_Icc_of_ae_eq, exists_weakDeriv_real, exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -18038,10 +18036,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.integral_comp_coord_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -18050,32 +18046,17 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰) dv = ∫_ℝ f`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.integral_comp_coord_zero — subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 6.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "26 tokens; 2 binders; cites 1; looks like bookkeeping",
-    "features": {
-     "tokens": 26,
-     "binders": 2,
-     "uses": 1,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.integral_comp_coord_zero — subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral",
@@ -18470,7 +18451,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
@@ -18570,15 +18550,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff — subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 9.0,
@@ -47262,6 +47240,11 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
    "kind": "uses"
   },
@@ -70833,7 +70816,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 6,
+   "T1": 5,
    "T2": 31,
    "T3": 44,
    "T4": 36,
