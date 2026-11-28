@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T17:55:52Z  
-**`sorry` occurrences:** 233 · 102 open · 157 blocked · 577 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 76} · subgoals {'open': 102, 'blocked': 136, 'done': 501} · 12 file(s) with `sorry`.
+**Updated:** 2026-11-28T17:59:28Z  
+**`sorry` occurrences:** 233 · 101 open · 158 blocked · 577 done (goals + subgoals) · goals {'open': 0, 'blocked': 21, 'done': 76} · subgoals {'open': 101, 'blocked': 137, 'done': 501} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -312,7 +312,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.exists_glued` | subgoal of P53.C, gluing | 0 |
 | blocked | `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz` | subgoal of P53.D, existence of `J_m` | 1 |
 | blocked | `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral` | subgoal of P53.C, the local Itô integral `J` | 1 |
-| open | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
+| blocked | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball` | subgoal of P53.C, deterministic subsequence | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exitTime_mono` | subgoal of P53.C, `τ_R` is monotone in `R` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top` | subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part | 0 |

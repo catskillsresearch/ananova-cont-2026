@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T17:55:52Z",
+ "updated": "2026-11-28T17:59:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 233,
  "counts": {
-  "open": 102,
-  "blocked": 157,
+  "open": 101,
+  "blocked": 158,
   "done": 577
  },
  "goalCounts": {
@@ -13,8 +13,8 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 102,
-  "blocked": 136,
+  "open": 101,
+  "blocked": 137,
   "done": 501
  },
  "untagged": [],
@@ -1892,6 +1892,7 @@
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Bessel.IsBrownianPolar",
@@ -1902,20 +1903,21 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "58 tokens; 4 binders; cites 3; heavy: estimate (3",
+    "score": 86.7,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "58 tokens; 4 binders; cites 4; 10 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
-     "uses": 3,
-     "deep": 0,
+     "uses": 4,
+     "deep": 10,
      "heavy": [
       "estimate (3"
      ],
@@ -1955,6 +1957,7 @@
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar",
@@ -1965,20 +1968,21 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 56.2,
+    "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 3; 3 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 13 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
-     "uses": 3,
-     "deep": 3,
+     "uses": 4,
+     "deep": 13,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -13014,12 +13018,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 78 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 89 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 78,
+     "deep": 89,
      "heavy": [
       "Itô integral"
      ],
@@ -14578,10 +14582,11 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
@@ -14599,20 +14604,21 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
+    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Main.ItoL2Theory",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 3",
+    "score": 81.3,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "152 tokens; 11 binders; cites 4; 10 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
-     "uses": 3,
-     "deep": 0,
+     "uses": 4,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -36671,7 +36677,22 @@
   },
   {
    "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
    "kind": "uses"
   },
   {
@@ -73419,15 +73440,15 @@
    "T1": 1,
    "T2": 43,
    "T3": 35,
-   "T4": 21,
+   "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 2,
    "T2": 25,
    "T3": 31,
-   "T4": 48,
-   "T5": 30
+   "T4": 47,
+   "T5": 32
   }
  }
 }

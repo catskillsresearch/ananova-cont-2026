@@ -188,7 +188,7 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
       ∫⁻ x, GR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
   have := @integrable_toReal_of_lintegral_lt_top
   have := @lintegral_mul_eq_toReal
-  have := @lemma_B_1
+  have := @lemma_B_1.proof
   have := @IsBrownianPolar.iUnion
   sorry
 

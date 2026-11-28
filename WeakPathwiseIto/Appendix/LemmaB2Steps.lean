@@ -83,7 +83,7 @@ theorem exists_polar_lintegral_path_lt_top {f : Rd d → ℝ≥0∞} (hf : Measu
         ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
   have := @lintegral_path_indicator_le_potential
   have := @exists_ball_path
-  have := @lemma_B_1
+  have := @lemma_B_1.proof
   have := @IsBrownianPolar.iUnion
   sorry
 
@@ -161,7 +161,7 @@ theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
           (𝓝 (∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)))) := by
   have := @tsum_lintegral_An_le
   have := @exists_ball_path
-  have := @lemma_B_1
+  have := @lemma_B_1.proof
   have := @IsBrownianPolar.iUnion
   sorry
 
