@@ -133,7 +133,7 @@ theorem testDeriv_zero {d : ℕ} (ψ : Rd d → ℝ) (v : Rd d) :
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹`). -/
 theorem order_eq_apply_zero (α : Fin 1 → ℕ) : IsWeakDerivative.order α = α 0 := by
-  sorry
+  simp [IsWeakDerivative.order]
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.6: the multi-indices of order `≤ 1` in `ℕ¹` are `0` and
 `e_0`). -/
