@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T21:01:21Z  
-**`sorry` occurrences:** 212 · 76 open · 165 blocked · 675 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 76, 'blocked': 143, 'done': 599} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T21:01:46Z  
+**`sorry` occurrences:** 211 · 75 open · 165 blocked · 676 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 75, 'blocked': 143, 'done': 600} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -83,7 +83,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top` | subgoal of Lemma B.2, B2.5c.2; estimate (45 | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 1 |
 | open | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 1 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le` | subgoal of Lemma B.2, geometric decay with estimates (45 | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le` | subgoal of Lemma B.2, geometric decay with estimates (45 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le` | subgoal of Lemma B.2, B2.5b; estimate (34 | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` | subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h | 1 |
 | done | `Basic.FunctionOscillation::functionOscillation.tendsto_zero` | subgoal of Theorem 5.1 proof, Section 4 osc(φ,δ | 0 |
@@ -982,6 +982,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
 | blocked | `Appendix.LemmaB1Steps` |  | 3 | `Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential`, `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
 | blocked | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Bessel.IsBrownianPolar` |
-| blocked | `Appendix.LemmaB2Steps` |  | 9 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Bessel.IsBrownianPolar` |
+| blocked | `Appendix.LemmaB2Steps` |  | 8 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Bessel.IsBrownianPolar` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

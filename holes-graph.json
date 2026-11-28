@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:01:21Z",
+ "updated": "2026-11-28T21:01:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 212,
+ "sorryCount": 211,
  "counts": {
-  "open": 76,
+  "open": 75,
   "blocked": 165,
-  "done": 675
+  "done": 676
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 76,
+  "open": 75,
   "blocked": 143,
-  "done": 599
+  "done": 600
  },
  "untagged": [],
  "legend": {
@@ -1717,13 +1717,12 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
     "lintegral_path_indicator_le_potential",
     "exists_polar_lintegral_path_lt_top",
     "lintegral_indicator_increment_le",
     "sum_heatKernel_le_potential",
-    "tsum_avg_heatKernel_le",
     "tsum_lintegral_An_le",
     "exists_polar_tendsto_riemannSum",
     "discreteSeminorm_le_riemannSum",
@@ -1768,11 +1767,10 @@
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar"
    ],
-   "detail": "9 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_avg_heatKernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, discreteSeminorm_le_riemannSum, proof"
+   "detail": "8 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, discreteSeminorm_le_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -2017,12 +2015,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 58 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 57 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 58,
+     "deep": 57,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2310,12 +2308,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 60 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 59 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 60,
+     "deep": 59,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2392,10 +2390,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.tsum_avg_heatKernel_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2404,40 +2400,21 @@
    "doc": "**Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)): `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "sorry: lemma_B_2.tsum_avg_heatKernel_le — subgoal of Lemma B.2, geometric decay with estimates (45 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 31.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "90 tokens; 4 binders; cites 0",
-    "features": {
-     "tokens": 90,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: lemma_B_2.tsum_avg_heatKernel_le — subgoal of Lemma B.2, geometric decay with estimates (45 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
@@ -2516,7 +2493,6 @@
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
     "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -40015,6 +39991,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -72695,10 +72676,6 @@
   },
   {
    "from": "Appendix.LemmaB1",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le"
-  },
-  {
-   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le"
   },
   {
@@ -72839,7 +72816,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
-   "to": "Appendix.LemmaB2Steps"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
@@ -79231,10 +79208,6 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le"
-  },
-  {
-   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le"
   },
   {
@@ -81909,7 +81882,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 10,
+   "T2": 9,
    "T3": 38,
    "T4": 25,
    "T5": 2

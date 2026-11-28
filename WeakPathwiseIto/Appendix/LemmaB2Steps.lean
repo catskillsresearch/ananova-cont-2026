@@ -294,7 +294,61 @@ theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
       ∑' n, ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
           ∫ s in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d s z) ≤
         ENNReal.ofReal (C / ‖z‖ ^ d) := by
-  sorry
+  rcases Nat.eq_zero_or_pos d with hd0 | hd
+  · subst hd0
+    exact ⟨0, fun z hz => absurd (by ext i; exact i.elim0) hz⟩
+  obtain ⟨M, hM, hgeom⟩ := exists_geom_mesh h2
+  set δ : ℕ → ℝ := fun n => (π (n + 1)).mesh with hδdef
+  have hδ : ∀ n, 0 < δ n := fun n => (hgeom n).1
+  have hdec : ∀ n, M * δ (n + 1) ≤ δ n := fun n => (hgeom n).2
+  set J := ∫⁻ u in Ioi 0, ENNReal.ofReal ((2 * Real.pi * u) ^ (-(d : ℝ) / 2) *
+      Real.exp (-1 / (2 * u)) / u) with hJ
+  have hJt : J ≠ ∞ := (lintegral_profile_lt_top hd).ne
+  set K := M / (M - 1) with hK
+  have hK0 : 0 ≤ K := div_nonneg (by linarith) (by linarith)
+  refine ⟨K * J.toReal, fun z hz => ?_⟩
+  have hpm : Measurable fun s : ℝ => heatKernel d s z := by unfold heatKernel; fun_prop
+  have hp0 : ∀ s : ℝ, 0 < s → 0 ≤ heatKernel d s z := fun s hs => by unfold heatKernel; positivity
+  set g : ℕ → ℝ → ℝ≥0∞ := fun n s =>
+    ENNReal.ofReal (if s ≤ δ n then (δ n)⁻¹ else 0) * ENNReal.ofReal (heatKernel d s z) with hg
+  have hgm : ∀ n, Measurable (g n) := fun n => by
+    refine (ENNReal.measurable_ofReal.comp (Measurable.ite measurableSet_Iic measurable_const
+      measurable_const)).mul (ENNReal.measurable_ofReal.comp hpm)
+  have step1 : ∀ n, ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
+      ∫ s in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d s z) ≤ ∫⁻ s in Ioi 0, g n s := by
+    intro n
+    change ENNReal.ofReal ((δ n)⁻¹ * ∫ s in (0 : ℝ)..δ n, heatKernel d s z) ≤ _
+    rw [intervalIntegral.integral_of_le (hδ n).le, ENNReal.ofReal_mul (inv_nonneg.2 (hδ n).le)]
+    have hnn : 0 ≤ᵐ[volume.restrict (Ioc 0 (δ n))] fun s => heatKernel d s z := by
+      filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs using hp0 s hs.1
+    rw [integral_eq_lintegral_of_nonneg_ae hnn hpm.aestronglyMeasurable]
+    calc ENNReal.ofReal (δ n)⁻¹ * ENNReal.ofReal (∫⁻ s in Ioc 0 (δ n),
+          ENNReal.ofReal (heatKernel d s z)).toReal
+        ≤ ENNReal.ofReal (δ n)⁻¹ * ∫⁻ s in Ioc 0 (δ n), ENNReal.ofReal (heatKernel d s z) := by
+          gcongr; exact ENNReal.ofReal_toReal_le
+      _ = ∫⁻ s in Ioc 0 (δ n), g n s := by
+          rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+          refine setLIntegral_congr_fun measurableSet_Ioc fun s hs => ?_
+          simp [hg, hs.2]
+      _ ≤ ∫⁻ s in Ioi 0, g n s := lintegral_mono_set Ioc_subset_Ioi_self
+  calc ∑' n, ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
+          ∫ s in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d s z)
+      ≤ ∑' n, ∫⁻ s in Ioi 0, g n s := ENNReal.tsum_le_tsum step1
+    _ = ∫⁻ s in Ioi 0, ∑' n, g n s := (lintegral_tsum fun n => (hgm n).aemeasurable).symm
+    _ ≤ ∫⁻ s in Ioi 0, ENNReal.ofReal K * ENNReal.ofReal (heatKernel d s z / s) := by
+          refine setLIntegral_mono' measurableSet_Ioi fun s (hs : 0 < s) => ?_
+          simp only [hg]
+          rw [ENNReal.tsum_mul_right, ← ENNReal.ofReal_mul hK0, mul_div_assoc', ← div_mul_eq_mul_div,
+            ENNReal.ofReal_mul (div_nonneg hK0 hs.le)]
+          gcongr
+          exact tsum_inv_indicator_le hM hδ hdec hs
+    _ = ENNReal.ofReal K * (ENNReal.ofReal (1 / ‖z‖ ^ d) * J) := by
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_heatKernel_div_eq_scaled z hz]
+    _ = ENNReal.ofReal (K * J.toReal / ‖z‖ ^ d) := by
+          rw [← ENNReal.ofReal_toReal hJt, ← ENNReal.ofReal_mul (by positivity),
+            ← ENNReal.ofReal_mul hK0]
+          simp only [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
+          congr 1; ring
 
 /-- **Subgoal** (Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h)|] ≤ C_R ∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx`),
 with `A_n(h) = ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} (h(B(t_i)) - h(B(t))) dt` and
