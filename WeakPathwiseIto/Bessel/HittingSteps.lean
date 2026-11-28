@@ -273,6 +273,20 @@ theorem ae_B_zero (hT : 0 ≤ T) (y : Rd d) :
   filter_upwards [h0] with ω' hω'
   simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
 
+/-- **Subgoal** (Thm 4.2.1 route, M2.1): for independent real Brownian motions `W^1, …, W^d`,
+the vector `(W^i_s)_i` has law `N(0, s)^{⊗d}`. -/
+theorem map_W_eval_eq_pi {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'}
+    [IsProbabilityMeasure Q] {W : Fin d → ℝ≥0 → Ω' → ℝ}
+    (hB : ∀ i, ProbabilityTheory.IsBrownianReal (W i) Q)
+    (hind : ProbabilityTheory.iIndepFun (fun i ω' t => W i t ω') Q) (s : ℝ≥0) :
+    Q.map (fun ω' i => W i s ω') =
+      Measure.pi fun _ : Fin d => ProbabilityTheory.gaussianReal 0 s := by
+  have hind' : ProbabilityTheory.iIndepFun (fun i ω' => W i s ω') Q :=
+    hind.comp (fun _ (p : ℝ≥0 → ℝ) => p s) fun _ => measurable_pi_apply s
+  have hL := fun i => (hB i).toIsPreBrownianReal.hasLaw_eval s
+  rw [(ProbabilityTheory.iIndepFun_iff_map_fun_eq_pi_map fun i => (hL i).aemeasurable).1 hind']
+  congr 1; funext i; exact (hL i).map_eq
+
 /-- **Subgoal** (Thm 4.2.1 route, M2): the law of `B(s)` under `ℙ_y` has density
 `p_s(· - y)`. -/
 theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g : Rd d → ℝ≥0∞}

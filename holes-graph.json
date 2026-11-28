@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T19:49:45Z",
+ "updated": "2026-11-28T19:56:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 216,
  "counts": {
   "open": 80,
   "blocked": 164,
-  "done": 661
+  "done": 662
  },
  "goalCounts": {
   "open": 0,
@@ -15,7 +15,7 @@
  "subgoalCounts": {
   "open": 80,
   "blocked": 142,
-  "done": 585
+  "done": 586
  },
  "untagged": [],
  "legend": {
@@ -4296,7 +4296,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 54
+    "theorem": 55
    },
    "paperGoal": false,
    "verified": false,
@@ -4337,6 +4337,7 @@
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel",
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
     "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
+    "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
     "Bessel.HittingSteps::brownianHitting.map_restrictPath",
     "Bessel.HittingSteps::brownianHitting.markov_property",
     "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
@@ -5879,6 +5880,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.lowerSemicontinuous_heatSemigroup — subgoal of Thm 4.2.1 route, O3.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "label": "map_W_eval_eq_pi",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, M2.1",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, M2.1): for independent real Brownian motions `W^1, …, W^d`, the vector `(W^i_s)_i` has law `N(0, s)^{⊗d}`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.map_W_eval_eq_pi — subgoal of Thm 4.2.1 route, M2.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
@@ -38256,6 +38293,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
    "kind": "hard"
   },
@@ -42016,6 +42058,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
    "kind": "hard"
   },
@@ -43441,6 +43488,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
    "kind": "hard"
   },
@@ -44148,6 +44200,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
@@ -45382,6 +45439,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
    "kind": "hard"
   },
   {
@@ -46892,6 +46954,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
    "kind": "hard"
   },
   {
@@ -49127,6 +49194,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
    "kind": "hard"
   },
   {
@@ -64326,6 +64398,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
    "kind": "hard"
   },
@@ -71658,6 +71735,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.markov_property"
   },
   {
@@ -72602,6 +72683,10 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.markov_property"
   },
   {
@@ -73165,6 +73250,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono"
   },
@@ -73567,6 +73656,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -74170,6 +74263,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.markov_property"
   },
   {
@@ -74655,6 +74752,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi"
   },
   {
    "from": "Main.IsItoIntegral",
