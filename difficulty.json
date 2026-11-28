@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T16:20:18Z",
+ "updated": "2026-11-28T16:20:41Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + heavy    30 if it names a big theorem (BDG, Fukushima, Riesz, Hausdorff, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases)\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 61,
+   "T1": 60,
    "T2": 51,
    "T3": 34,
    "T4": 15,
@@ -18,23 +18,6 @@
   }
  },
  "open": [
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
-   "score": 0.0,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "30 tokens; 0 binders; cites 0; looks like bookkeeping",
-   "features": {
-    "tokens": 30,
-    "binders": 0,
-    "uses": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of P53.C, `τ_R` is monotone in `R`"
-  },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply",
    "score": 0.0,

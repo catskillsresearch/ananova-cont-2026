@@ -234,7 +234,8 @@ theorem lintegral_stopped_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) :
 /-- **Subgoal** (P53.C, `τ_R` is monotone in `R`). -/
 theorem exitTime_mono {R R' : ℝ} (h : R ≤ R') (ω : CanonicalWienerSpace d T) :
     CanonicalWienerSpace.exitTime R ω ≤ CanonicalWienerSpace.exitTime R' ω := by
-  sorry
+  unfold CanonicalWienerSpace.exitTime
+  exact iInf_mono fun t => iInf_mono' fun ht => ⟨h.trans ht, le_rfl⟩
 
 /-- **Subgoal** (P53.C, `τ_R` is a stopping time): `{t ≤ τ_R} ∈ 𝓕_t` for `t ∈ [0, T]` (it is
 `⋂_{s < t rational} {|B(s)| < R}` up to the path's continuity). -/

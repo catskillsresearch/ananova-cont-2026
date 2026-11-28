@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T16:20:18Z",
+ "updated": "2026-11-28T16:20:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 304,
+ "sorryCount": 303,
  "counts": {
-  "open": 162,
+  "open": 161,
   "blocked": 166,
-  "done": 486
+  "done": 487
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 74
  },
  "subgoalCounts": {
-  "open": 162,
+  "open": 161,
   "blocked": 145,
-  "done": 412
+  "done": 413
  },
  "untagged": [],
  "legend": {
@@ -13668,7 +13668,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 36,
+   "sorryCount": 35,
    "holes": [
     "bdg_two",
     "integrable_toReal_of_lintegral_lt_top",
@@ -13678,7 +13678,6 @@
     "lintegral_path_eq_heatKernel",
     "lintegral_closedBall_eq_ball",
     "lintegral_stopped_le_potential",
-    "exitTime_mono",
     "measurableSet_le_exitTime",
     "isProgressive_stoppedIntegrand",
     "stoppedIntegrand_stoppedIntegrand",
@@ -13793,7 +13792,6 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
     "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
@@ -13816,7 +13814,7 @@
     "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
    ],
-   "detail": "36 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_closedBall_eq_ball, lintegral_stopped_le_potential, exitTime_mono, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, stoppedIntegrand_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "35 sorry: bdg_two, integrable_toReal_of_lintegral_lt_top, lintegral_mul_eq_toReal, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_closedBall_eq_ball, lintegral_stopped_le_potential, measurableSet_le_exitTime, isProgressive_stoppedIntegrand, stoppedIntegrand_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_glued, exists_isLocalItoIntegral, elementaryValue_eta_ae_eq, isProgressive_comp_eta, itoRiemannSum_eq_elementaryIntegral, isL2ItoIntegral_congr_integrand, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, lintegral_comp_path_sq_lt_top, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, continuousOn_itoRiemannSum, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, tendsto_iSup_of_tendsto_iSup_sq, aemeasurable_iSup_Icc, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -14045,7 +14043,6 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
-    "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
    ],
@@ -14937,10 +14934,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exitTime_mono"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14949,11 +14944,10 @@
    "doc": "**Subgoal** (P53.C, `τ_R` is monotone in `R`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -14968,26 +14962,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory"
-   ],
-   "detail": "sorry: proposition_5_3.exitTime_mono — subgoal of P53.C, `τ_R` is monotone in `R` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 0.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "30 tokens; 0 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 30,
-     "binders": 0,
-     "uses": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exitTime_mono — subgoal of P53.C, `τ_R` is monotone in `R` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
@@ -71284,7 +71260,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 61,
+   "T1": 60,
    "T2": 51,
    "T3": 34,
    "T4": 15,
