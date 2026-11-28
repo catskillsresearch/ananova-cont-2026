@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-28T22:29:35Z  
-**`sorry` occurrences:** 193 · 62 open · 158 blocked · 739 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 62, 'blocked': 136, 'done': 663} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-28T22:30:48Z  
+**`sorry` occurrences:** 193 · 62 open · 158 blocked · 740 done (goals + subgoals) · goals {'open': 0, 'blocked': 22, 'done': 76} · subgoals {'open': 62, 'blocked': 136, 'done': 664} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -245,6 +245,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul` | subgoal of Theorem 2.6, T6.1 helper, Fubini for Bessel potentials | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero` | subgoal of Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure, `|ℝ⁰| = 1` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add` | subgoal of Theorem 2.6, T5.1b: weak derivatives are additive: if `∂^α f = g` and `∂^α f' = g'` weakly then `∂^α (f + f' | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single` | subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify` | subgoal of Theorem 2.6, T5.1e.7: for `|α| ≤ 1`, `D^α (f ⋆ ψ | 0 |

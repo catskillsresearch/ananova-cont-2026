@@ -1579,6 +1579,16 @@ theorem norm_equiv_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
 
 /-! ### T7. Dimension zero and assembly -/
 
+/-- **Subgoal** (Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure,
+`|ℝ⁰| = 1`). -/
+theorem isProbabilityMeasure_volume_dim_zero : IsProbabilityMeasure (volume : Measure (Rd 0)) := by
+  refine ⟨?_⟩
+  have h := (PiLp.volume_preserving_ofLp (ι := Fin 0)).measure_preimage
+    (s := (univ : Set (Fin 0 → ℝ))) MeasurableSet.univ.nullMeasurableSet
+  rw [preimage_univ] at h
+  rw [h, MeasureTheory.volume_pi, Measure.pi_univ]
+  simp
+
 /-- **Subgoal** (Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with
 equal norms). -/
 theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
