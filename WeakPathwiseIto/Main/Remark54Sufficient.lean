@@ -243,7 +243,8 @@ theorem gagliardo_mul_cutoff_le {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 
 theorem eLpNorm_le_liminf {d : ℕ} {q : ℝ≥0∞} {u : Rd d → ℝ} {v : ℕ → Rd d → ℝ}
     (hv : ∀ n, AEStronglyMeasurable (v n)) (h : ∀ᵐ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) :
     eLpNorm u q volume ≤ liminf (fun n => eLpNorm (v n) q volume) atTop := by
-  sorry
+  exact
+  Lp.eLpNorm_lim_le_liminf_eLpNorm hv u (aestronglyMeasurable_of_tendsto_ae atTop hv h) h
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported
 functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5)). -/

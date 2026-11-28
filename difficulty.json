@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T21:12:33Z",
+ "updated": "2026-11-28T21:12:52Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 8,
+   "T2": 7,
    "T3": 39,
    "T4": 25,
    "T5": 2
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T5.1: smooth compactly supported functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (cutoff and mollification"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
-   "score": 31.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "91 tokens; 4 binders; cites 0",
-   "features": {
-    "tokens": 91,
-    "binders": 4,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
@@ -1997,18 +1979,36 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 13 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 12 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": true
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "score": 42.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 4 binders; cites 2; 2 more unfinished underneath",
+   "features": {
+    "tokens": 92,
+    "binders": 4,
+    "uses": 2,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
@@ -2065,34 +2065,16 @@
    "paper": "subgoal of Thm 4.2.1 route, C3"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
-   "score": 43.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "92 tokens; 4 binders; cites 2; 3 more unfinished underneath",
-   "features": {
-    "tokens": 92,
-    "binders": 4,
-    "uses": 2,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
-  },
-  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-   "score": 45.2,
+   "score": 43.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "76 tokens; 4 binders; cites 3; 3 more unfinished underneath",
+   "reason": "76 tokens; 4 binders; cites 3; 2 more unfinished underneath",
    "features": {
     "tokens": 76,
     "binders": 4,
     "uses": 3,
-    "deep": 3,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2629,6 +2611,24 @@
    "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "score": 56.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "125 tokens; 2 binders; cites 8; 2 more unfinished underneath",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 8,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
    "score": 57.2,
    "tier": "T4",
@@ -2683,24 +2683,6 @@
     "light": false
    },
    "paper": "subgoal of L2.E, existence at a fixed time"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
-   "score": 58.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "125 tokens; 2 binders; cites 8; 3 more unfinished underneath",
-   "features": {
-    "tokens": 125,
-    "binders": 2,
-    "uses": 8,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -2779,6 +2761,24 @@
    "paper": "subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
+   "score": 59.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "148 tokens; 5 binders; cites 4; 1 more unfinished underneath",
+   "features": {
+    "tokens": 148,
+    "binders": 5,
+    "uses": 4,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -2797,24 +2797,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-   "score": 61.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "148 tokens; 5 binders; cites 4; 2 more unfinished underneath",
-   "features": {
-    "tokens": 148,
-    "binders": 5,
-    "uses": 4,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -3093,6 +3075,24 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "score": 68.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "138 tokens; 2 binders; cites 12; 8 more unfinished underneath",
+   "features": {
+    "tokens": 138,
+    "binders": 2,
+    "uses": 12,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
    "score": 68.8,
    "tier": "T4",
@@ -3155,36 +3155,18 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 21 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 20 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 21,
+    "deep": 20,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-   "score": 69.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "138 tokens; 2 binders; cites 12; 9 more unfinished underneath",
-   "features": {
-    "tokens": 138,
-    "binders": 2,
-    "uses": 12,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
