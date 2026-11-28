@@ -19,6 +19,12 @@ Status rules for goals (modules):
   * blocked = some direct import is not done.
 Any `sorry` forces open/blocked regardless of VERIFIED.
 
+Provisional (goals and subgoals): a node that would be `blocked` but whose own text has no
+`sorry` (sorryCount 0, no holes) is shown as `provisional`: it is waiting only on unfinished
+dependencies. It becomes `done` automatically once the axiom check is clean, and falls back to
+blocked/open as soon as a `sorry` appears in its own text. Strict `done` is unchanged; other
+nodes' open/blocked status still treats provisional dependencies as not done.
+
 Status rules for subgoals, from the axiom check (`scripts/axioms_check.py`, run after
 `lake build`; it records `#print axioms` for every subgoal in `holes-axioms.json`):
   * done    = `sorryAx` is not among the subgoal's axioms (its proof uses no `sorry`, directly
@@ -451,6 +457,9 @@ def transitive_reduction(nodes, edges):
     return [(a, b) for a, b in edges if b not in reach(a, b)]
 
 
+STATUSES = ("open", "blocked", "provisional", "done")
+
+
 def build():
     nodes, edges, sub_edges, uses = discover()
     edges = sorted(set(edges) | set(sub_edges))
@@ -506,13 +515,18 @@ def build():
             n["detail"] = "No sorry; not yet in VERIFIED (build + review, then add)."
         else:
             n["detail"] = "Verified (builds, no sorry)."
+    # Provisional: blocked only through dependencies, no `sorry` in the node's own text.
+    for m, n in nodes.items():
+        if n["status"] == "blocked" and n["sorryCount"] == 0 and not n["holes"]:
+            n["status"] = "provisional"
+            n["detail"] = "PROVISIONAL (no sorry of its own; waiting on dependencies) · " + n["detail"]
     red = transitive_reduction(nodes, edges)
     total = sum(n["sorryCount"] for n in nodes.values() if n["kind"] == "goal")
-    counts = {s: sum(1 for n in nodes.values() if n["status"] == s) for s in ("open", "blocked", "done")}
+    counts = {s: sum(1 for n in nodes.values() if n["status"] == s) for s in STATUSES}
     goal_counts = {s: sum(1 for n in nodes.values() if n["kind"] == "goal" and n["status"] == s)
-                   for s in ("open", "blocked", "done")}
+                   for s in STATUSES}
     sub_counts = {s: sum(1 for n in nodes.values() if n["kind"] == "subgoal" and n["status"] == s)
-                  for s in ("open", "blocked", "done")}
+                  for s in STATUSES}
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable "
@@ -526,6 +540,8 @@ def build():
             "open": "All imported modules done — prove / verify next",
             "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that "
                        "is not done yet)",
+            "provisional": "Provisionally done: no sorry in its own text, waiting only on "
+                           "unfinished dependencies (becomes done when the axiom check is clean)",
             "done": "Verified (goals: listed in VERIFIED, no sorry, deps done; subgoals: "
                     "sorryAx not among its #print axioms)",
         },
@@ -565,7 +581,7 @@ def write_md(data):
         "",
         f"**Updated:** {data['updated']}  ",
         f"**`sorry` occurrences:** {data['sorryCount']} · {c['open']} open · {c['blocked']} blocked · "
-        f"{c['done']} done (goals + subgoals) · goals {data['goalCounts']} · subgoals {data['subgoalCounts']} · "
+        f"{c['done']} done + {c['provisional']} provisional (goals + subgoals) · goals {data['goalCounts']} · subgoals {data['subgoalCounts']} · "
         f"{sum(1 for n in nodes if n['sorryCount'] and n['kind'] == 'goal')} file(s) with `sorry`.",
         "",
         "**Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).",
@@ -652,8 +668,10 @@ def main():
     g = data["goalCounts"]; sc = data["subgoalCounts"]
     print(f"{sum(1 for n in data['nodes'] if n['kind'] == 'goal')} modules, "
           f"{sum(1 for n in data['nodes'] if n['kind'] == 'subgoal')} subgoals, {data['sorryCount']} sorry; "
-          f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done; "
-          f"subgoals {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done")
+          f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done + "
+          f"{g['provisional']} provisional; "
+          f"subgoals {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done + "
+          f"{sc['provisional']} provisional")
     for u in data["untagged"]:
         print("warning: untagged subgoal", u)
 

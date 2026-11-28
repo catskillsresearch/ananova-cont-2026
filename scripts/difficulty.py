@@ -129,7 +129,7 @@ def annotate(data) -> dict:
     status = {n["id"]: n["status"] for n in data["nodes"]}
     ranked = {"open": [], "blocked": []}
     for n in data["nodes"]:
-        if n["kind"] != "subgoal" or n["status"] == "done":
+        if n["kind"] != "subgoal" or n["status"] in ("done", "provisional"):
             continue
         direct = uses_in.get(n["id"], set())
         seen: set = set()
@@ -140,7 +140,7 @@ def annotate(data) -> dict:
                 continue
             seen.add(a)
             stack.extend(uses_in.get(a, ()))
-        deep = sum(1 for a in seen - direct if status.get(a) not in (None, "done"))
+        deep = sum(1 for a in seen - direct if status.get(a) not in (None, "done", "provisional"))
         d = score_node(n, len(direct), deep)
         n["difficulty"] = d
         ranked[n["status"]].append({"id": n["id"], **d, "paper": n.get("paper", "")})
