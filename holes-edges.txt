@@ -2043,6 +2043,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_sq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Steps::proposition_5_3.memLp_inner_increment
@@ -2960,6 +2961,7 @@ Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.tsum
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit
 Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top
+Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq -uses-> Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent
 Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub
@@ -3239,6 +3241,7 @@ Main.Proposition53Steps::proposition_5_3.exists_rep_increment -uses-> Main.Propo
 Main.Proposition53Steps::proposition_5_3.iIndepFun_bool -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.increment_moments -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
 Main.Proposition53Steps::proposition_5_3.increment_moments -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq
+Main.Proposition53Steps::proposition_5_3.increment_moments -uses-> Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz
 Main.Proposition53Steps::proposition_5_3.increment_moments -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.increment_moments -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero
 Main.Proposition53Steps::proposition_5_3.increment_moments -uses-> Main.Proposition53Steps::proposition_5_3.integral_inner_increment_sq
@@ -3267,6 +3270,7 @@ Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral -uses-> 
 Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue -uses-> Main.Proposition53Steps::proposition_5_3.elementary_isometry
 Main.Proposition53Steps::proposition_5_3.measurable_B -uses-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
+Main.Proposition53Steps::proposition_5_3.measurable_B -uses-> Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz
 Main.Proposition53Steps::proposition_5_3.measurable_B -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.measurable_B -uses-> Main.Proposition53Steps::proposition_5_3.increment_moments
 Main.Proposition53Steps::proposition_5_3.measurable_coord -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero

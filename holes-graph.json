@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T21:13:14Z",
+ "updated": "2026-11-28T21:14:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 207,
+ "sorryCount": 206,
  "counts": {
-  "open": 72,
+  "open": 71,
   "blocked": 162,
-  "done": 688
+  "done": 689
  },
  "goalCounts": {
   "open": 0,
@@ -13,9 +13,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 72,
+  "open": 71,
   "blocked": 140,
-  "done": 612
+  "done": 613
  },
  "untagged": [],
  "legend": {
@@ -16512,12 +16512,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 117 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 116 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 117,
+     "deep": 116,
      "heavy": [
       "Itô integral"
      ],
@@ -16894,7 +16894,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 31,
+   "sorryCount": 30,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -16917,7 +16917,6 @@
     "ae_forall_of_continuousOn",
     "ae_stopped_consistent",
     "exists_isLocalItoIntegral",
-    "memLp_comp_path_of_lipschitz",
     "isL2ItoIntegral_itoRiemannSum",
     "isProgressive_comp_path",
     "exists_isL2ItoIntegral_of_lipschitz",
@@ -17042,10 +17041,9 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
     "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
-    "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "31 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, memLp_comp_path_of_lipschitz, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "30 sorry: bdg_two, exists_polar_E1, le_exitTime_iff, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_forall_of_continuousOn, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -17480,12 +17478,12 @@
     "score": 96.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "101 tokens; 3 binders; cites 7; 25 more unfinished underneath; heavy: BDG",
+    "reason": "101 tokens; 3 binders; cites 7; 24 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 101,
      "binders": 3,
      "uses": 7,
-     "deep": 25,
+     "deep": 24,
      "heavy": [
       "BDG"
      ],
@@ -18398,7 +18396,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
-    "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz — subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19675,12 +19672,12 @@
     "score": 99.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "90 tokens; 6 binders; cites 5; 22 more unfinished underneath; heavy: BDG",
+    "reason": "90 tokens; 6 binders; cites 5; 21 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 90,
      "binders": 6,
      "uses": 5,
-     "deep": 22,
+     "deep": 21,
      "heavy": [
       "BDG"
      ],
@@ -20159,10 +20156,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.memLp_comp_path_of_lipschitz"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20171,49 +20166,32 @@
    "doc": "**Subgoal** (P53.D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g` (Gaussian moments)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.measurable_path_naturalSigma",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
+    "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
     "Main.Proposition53Steps",
+    "Main.Proposition53Steps::proposition_5_3.increment_moments",
+    "Main.Proposition53Steps::proposition_5_3.measurable_B",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.memLp_comp_path_of_lipschitz — subgoal of P53.D, the coefficients `g(B(t_j (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 31.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "89 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 89,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.memLp_comp_path_of_lipschitz — subgoal of P53.D, the coefficients `g(B(t_j (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.path_eq_ite",
@@ -48575,6 +48553,11 @@
   },
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
    "to": "Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero",
    "kind": "uses"
   },
@@ -53159,6 +53142,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
@@ -54555,6 +54543,11 @@
   },
   {
    "from": "Main.Proposition53Steps::proposition_5_3.increment_moments",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.increment_moments",
    "to": "Main.Proposition53Steps",
    "kind": "subgoal"
   },
@@ -54691,6 +54684,11 @@
   {
    "from": "Main.Proposition53Steps::proposition_5_3.measurable_B",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.measurable_B",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz",
    "kind": "uses"
   },
   {
@@ -76317,10 +76315,6 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
   },
   {
@@ -76438,10 +76432,6 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
-  },
-  {
-   "from": "Main.ItoL2Theory",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -76913,10 +76903,6 @@
   },
   {
    "from": "Main.ItoRiemannSum",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
   },
   {
@@ -77030,10 +77016,6 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj"
-  },
-  {
-   "from": "Main.PartitionEta",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
   },
   {
    "from": "Main.PartitionEta",
@@ -77178,6 +77160,10 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
+   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
@@ -81517,10 +81503,6 @@
   },
   {
    "from": "Sobolev.MemWLoc",
-   "to": "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz"
-  },
-  {
-   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.path_eq_ite"
   },
   {
@@ -82303,7 +82285,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 6,
+   "T2": 5,
    "T3": 39,
    "T4": 25,
    "T5": 2

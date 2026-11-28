@@ -583,6 +583,24 @@ theorem isL2ItoIntegral_congr_integrand (x : Rd d) {H H' : ℝ → CanonicalWien
   · refine hconv.congr fun n => lintegral_congr fun ω => ?_
     exact lintegral_congr_ae ((h ω).mono fun u hu => by simp only [hu])
 
+/-- **Subgoal** (P53.D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each
+`W^i_0 = 0` a.s.). -/
+theorem ae_B_zero_eq (x : Rd d) (hT : 0 ≤ T) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, CanonicalWienerSpace.B 0 ω = x := by
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) x
+  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) x
+      (fun i t => W i t ω') fun i => hW i ω') Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  rw [hP, ae_map_iff hG (measurableSet_eq_fun (measurable_B 0) measurable_const)]
+  have h0 : ∀ᵐ ω' ∂Q, ∀ i, W i 0 ω' = 0 :=
+    ae_all_iff.2 fun i => (hB i).toIsPreBrownianReal.eval_zero_ae_eq_zero
+  filter_upwards [h0] with ω' hω'
+  have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT⟩
+  simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
+
 /-- **Subgoal** (P53.D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g`
 (Gaussian moments)). -/
 theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
@@ -591,8 +609,19 @@ theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0
         (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) ∧
       MemLp (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω s)) 2
         (CanonicalWienerSpace.P (T := T) x) := by
-  have := @itoL2.measurable_path_naturalSigma
-  sorry
+  refine ⟨hg.continuous.measurable.comp (itoL2.measurable_path_naturalSigma hs.1 le_rfl), ?_⟩
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  obtain ⟨hD2, -, -⟩ := proposition_5_3.increment_moments x le_rfl hs.1 hs.2
+  have hf : MemLp (fun ω : CanonicalWienerSpace d T =>
+      g (CanonicalWienerSpace.path ω s) - g x) 2 (CanonicalWienerSpace.P (T := T) x) := by
+    refine hD2.of_le_mul (c := K) ?_ ?_
+    · exact ((hg.continuous.measurable.comp (proposition_5_3.measurable_B s)).sub
+        measurable_const).aestronglyMeasurable
+    · filter_upwards [proposition_5_3.ae_B_zero_eq x (hs.1.trans hs.2)] with ω hω
+      rw [hω, ← dist_eq_norm, ← dist_eq_norm]
+      exact hg.dist_le_mul _ _
+  convert hf.add (memLp_const (g x)) using 1
+  funext ω; simp
 
 /-- **Subgoal** (P53.D, `S_n^m` is an elementary integral): since the integrand is a
 predictable step process, `S(t) = ∫_0^t g(B(η(s))) dB(s)` (the paper's
@@ -722,24 +751,6 @@ theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => g (CanonicalWienerSpace.path ω u)) := by
   have := @isProgressive_comp_path_of_measurable
   sorry
-
-/-- **Subgoal** (P53.D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each
-`W^i_0 = 0` a.s.). -/
-theorem ae_B_zero_eq (x : Rd d) (hT : 0 ≤ T) :
-    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, CanonicalWienerSpace.B 0 ω = x := by
-  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) x
-  have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) x
-      (fun i t => W i t ω') fun i => hW i ω') Q := by
-    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
-    simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
-    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
-      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
-  rw [hP, ae_map_iff hG (measurableSet_eq_fun (measurable_B 0) measurable_const)]
-  have h0 : ∀ᵐ ω' ∂Q, ∀ i, W i 0 ω' = 0 :=
-    ae_all_iff.2 fun i => (hB i).toIsPreBrownianReal.eval_zero_ae_eq_zero
-  filter_upwards [h0] with ω' hω'
-  have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT⟩
-  simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
 
 /-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
 `E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`. -/
