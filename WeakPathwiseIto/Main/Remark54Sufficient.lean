@@ -278,7 +278,12 @@ theorem memLp_of_compact_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : 
 theorem exists_cutoff {d : ℕ} {K : Set (Rd d)} (hK : IsCompact K) :
     ∃ χ : Rd d → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ ∧ HasCompactSupport χ ∧
       (∀ x ∈ K, χ x = 1) ∧ ∀ x, 0 ≤ χ x ∧ χ x ≤ 1 := by
-  sorry
+  obtain ⟨f, hf, hr, hs, h1⟩ := exists_contDiff_support_eq_eq_one_iff
+    (n := (⊤ : ℕ∞)) (Metric.isOpen_thickening (δ := 1) (E := K))
+    hK.isClosed (Metric.self_subset_thickening one_pos K)
+  refine ⟨f, hf, ?_, fun x hx => (h1 x).1 hx, fun x => hr (mem_range_self x)⟩
+  rw [HasCompactSupport, tsupport, hs]
+  exact hK.isBounded.thickening.isCompact_closure
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.6: product rule `∇(χ f) = χ ∇f + f ∇χ` for a smooth
 compactly supported `χ`). -/

@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T18:06:25Z",
+ "updated": "2026-11-28T18:06:40Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 37,
+   "T2": 36,
    "T3": 35,
    "T4": 20,
    "T5": 2
@@ -179,24 +179,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
-   "score": 26.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "71 tokens; 3 binders; cites 0",
-   "features": {
-    "tokens": 71,
-    "binders": 3,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
@@ -2477,12 +2459,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 22 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 21 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 22,
+    "deep": 21,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2582,21 +2564,39 @@
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
-   "score": 48.3,
+   "score": 46.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "92 tokens; 4 binders; cites 2; 6 more unfinished underneath",
+   "reason": "92 tokens; 4 binders; cites 2; 5 more unfinished underneath",
    "features": {
     "tokens": 92,
     "binders": 4,
     "uses": 2,
-    "deep": 6,
+    "deep": 5,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "score": 48.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "76 tokens; 4 binders; cites 3; 5 more unfinished underneath",
+   "features": {
+    "tokens": 76,
+    "binders": 4,
+    "uses": 3,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
@@ -2615,24 +2615,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-   "score": 49.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "76 tokens; 4 binders; cites 3; 6 more unfinished underneath",
-   "features": {
-    "tokens": 76,
-    "binders": 4,
-    "uses": 3,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
@@ -3169,6 +3151,24 @@
    "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "score": 61.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "125 tokens; 2 binders; cites 8; 5 more unfinished underneath",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 8,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "score": 61.7,
    "tier": "T4",
@@ -3283,24 +3283,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
-   "score": 62.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "125 tokens; 2 binders; cites 8; 6 more unfinished underneath",
-   "features": {
-    "tokens": 125,
-    "binders": 2,
-    "uses": 8,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
@@ -3485,12 +3467,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 32 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 31 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 32,
+    "deep": 31,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -3543,12 +3525,12 @@
    "score": 71.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "138 tokens; 2 binders; cites 12; 12 more unfinished underneath",
+   "reason": "138 tokens; 2 binders; cites 12; 11 more unfinished underneath",
    "features": {
     "tokens": 138,
     "binders": 2,
     "uses": 12,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
