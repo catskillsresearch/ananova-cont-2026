@@ -102,8 +102,13 @@ theorem memWLoc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     MemWLoc 1 2 F := by
-  have := @multiIndex_cases
-  sorry
+  have hli : LocallyIntegrable F := (locallyIntegrable_iff).2 fun K hK => by
+    have : IsFiniteMeasure (volume.restrict K) := isFiniteMeasure_restrict.2 hK.measure_lt_top.ne
+    exact (hF K hK).integrable one_le_two
+  refine ⟨hF, fun α hα => ?_⟩
+  rcases multiIndex_cases α hα with rfl | ⟨i, rfl⟩
+  · exact ⟨F, dim_one.isWeakDerivative_zero_self hli, hF⟩
+  · exact ⟨_, hG i, hG2 i⟩
 
 /-! ### S3. Gradient and Hessian of `F ∈ W^{2+s,p}` -/
 
