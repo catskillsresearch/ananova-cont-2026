@@ -46,7 +46,9 @@ theorem coord_zero_single (t : ℝ) : Rd.coord 0 (EuclideanSpace.single (0 : Fin
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹`). -/
 theorem single_coord_zero (v : Rd 1) : EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v) = v := by
-  sorry
+  ext i
+  fin_cases i
+  simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
 /-- **Subgoal** (Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable). -/
 theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) := by
