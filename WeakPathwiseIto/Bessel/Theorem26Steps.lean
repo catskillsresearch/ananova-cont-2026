@@ -309,6 +309,74 @@ theorem potential_sub_ae {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (h
   simp only [BesselSpace.potential, hα.ne', ite_false]
   rw [← integral_sub h1 h2]; congr 1 with y; ring
 
+/-- **Subgoal** (Theorem 2.6, T1.6b: Fubini for Bessel potentials against `L^q`, `1/p + 1/q = 1`:
+`∫ (g_α ⋆ f) χ = ∫ g_α(z) ∫ f(w) χ(w + z) dw dz` (Hölder bounds the inner integral)). -/
+theorem integral_potential_mul_holder {d : ℕ} {α : ℝ} (hα : 0 < α) {p q : ℝ}
+    (hpq : p.HolderConjugate q) {f χ : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p))
+    (hχ : MemLp χ (ENNReal.ofReal q)) :
+    ∫ x, BesselSpace.potential d α f x * χ x =
+      ∫ z, besselKernel d α z * ∫ w, f w * χ (w + z) := by
+  set g := besselKernel d α with hgdef
+  have hgi : Integrable g := besselKernel.integrable hα
+  set G : Rd d → Rd d → ℝ := fun x z => g z * f (x - z) * χ x with hGdef
+  have hrow : ∀ x, BesselSpace.potential d α f x * χ x = ∫ z, G x z := by
+    intro x
+    simp only [BesselSpace.potential, hα.ne', ite_false, hGdef]
+    rw [← integral_mul_const]
+    rw [← integral_sub_left_eq_self (fun z => g z * f (x - z) * χ x) (μ := volume) x]
+    simp only [sub_sub_cancel]
+    rfl
+  have hp0 : 0 < p := hpq.pos
+  have hq0 : 0 < q := hpq.symm.pos
+  have hfI : ∫⁻ y, ‖f y‖ₑ ^ p < ∞ := by
+    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hp0).ne'
+      ENNReal.ofReal_ne_top hf.eLpNorm_lt_top
+    rwa [ENNReal.toReal_ofReal hp0.le] at this
+  have hχI : ∫⁻ y, ‖χ y‖ₑ ^ q < ∞ := by
+    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hq0).ne'
+      ENNReal.ofReal_ne_top hχ.eLpNorm_lt_top
+    rwa [ENNReal.toReal_ofReal hq0.le] at this
+  set C : ℝ≥0∞ := (∫⁻ y, ‖f y‖ₑ ^ p) ^ (1 / p) * (∫⁻ y, ‖χ y‖ₑ ^ q) ^ (1 / q) with hCdef
+  have hCt : C ≠ ∞ := ENNReal.mul_ne_top
+    (ENNReal.rpow_lt_top_of_nonneg (by positivity) hfI.ne).ne
+    (ENNReal.rpow_lt_top_of_nonneg (by positivity) hχI.ne).ne
+  have hinner : ∀ z, ∫⁻ x, ‖f (x - z)‖ₑ * ‖χ x‖ₑ ≤ C := by
+    intro z
+    have hfz : AEMeasurable (fun x => ‖f (x - z)‖ₑ) :=
+      (hf.aestronglyMeasurable.comp_quasiMeasurePreserving
+        (measurePreserving_sub_right volume z).quasiMeasurePreserving).enorm
+    calc ∫⁻ x, ‖f (x - z)‖ₑ * ‖χ x‖ₑ
+        ≤ (∫⁻ x, ‖f (x - z)‖ₑ ^ p) ^ (1 / p) * (∫⁻ x, ‖χ x‖ₑ ^ q) ^ (1 / q) :=
+          ENNReal.lintegral_mul_le_Lp_mul_Lq volume hpq hfz hχ.aestronglyMeasurable.enorm
+      _ = C := by
+          rw [lintegral_sub_right_eq_self (fun x => ‖f x‖ₑ ^ p) z]
+  have hGm : AEStronglyMeasurable (Function.uncurry G) (volume.prod volume) :=
+    ((hgi.aestronglyMeasurable.comp_snd).mul (hf.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (quasiMeasurePreserving_sub_of_right_invariant volume volume))).mul
+      (hχ.aestronglyMeasurable.comp_fst)
+  have hGi : Integrable (Function.uncurry G) (volume.prod volume) := by
+    refine ⟨hGm, ?_⟩
+    rw [HasFiniteIntegral, lintegral_prod_symm _ hGm.enorm]
+    calc ∫⁻ z, ∫⁻ x, ‖Function.uncurry G (x, z)‖ₑ ≤ ∫⁻ z, ‖g z‖ₑ * C := by
+          refine lintegral_mono fun z => ?_
+          simp only [Function.uncurry_apply_pair, hGdef, enorm_mul]
+          rw [show (fun x => ‖g z‖ₑ * ‖f (x - z)‖ₑ * ‖χ x‖ₑ) =
+            fun x => ‖g z‖ₑ * (‖f (x - z)‖ₑ * ‖χ x‖ₑ) from funext fun x => mul_assoc _ _ _,
+            lintegral_const_mul' _ _ enorm_ne_top]
+          exact mul_le_mul_of_nonneg_left (hinner z) zero_le
+      _ < ∞ := by
+          rw [lintegral_mul_const' _ _ hCt]
+          exact ENNReal.mul_lt_top hgi.2 hCt.lt_top
+  simp_rw [hrow]
+  rw [integral_integral_swap hGi]
+  refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+  simp only [hGdef]
+  simp_rw [mul_assoc]
+  rw [integral_const_mul]
+  congr 1
+  rw [← integral_add_right_eq_self (fun x => f (x - z) * χ x) z]
+  simp only [add_sub_cancel_right]
+
 /-- **Subgoal** (Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing
 with Schwartz functions and Fourier inversion)). -/
 theorem potential_injective {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)

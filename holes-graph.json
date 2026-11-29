@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:32:20Z",
+ "updated": "2026-11-29T00:33:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 59,
   "blocked": 133,
   "provisional": 14,
-  "done": 785
+  "done": 786
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 120,
   "provisional": 5,
-  "done": 709
+  "done": 710
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 110
+    "theorem": 111
    },
    "paperGoal": false,
    "verified": false,
@@ -8088,6 +8088,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
@@ -10072,6 +10073,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_potential_mul — subgoal of Theorem 2.6, T6.1 helper, Fubini for Bessel potentials (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "label": "integral_potential_mul_holder",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.6b: Fubini for Bessel potentials against `L^q`, `1/p + 1/q = 1`: `∫ (g_α ⋆ f",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.6b: Fubini for Bessel potentials against `L^q`, `1/p + 1/q = 1`: `∫ (g_α ⋆ f) χ = ∫ g_α(z) ∫ f(w) χ(w + z) dw dz` (Hölder bounds the inner integral)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_potential_mul_holder — subgoal of Theorem 2.6, T1.6b: Fubini for Bessel potentials against `L^q`, `1/p + 1/q = 1`: `∫ (g_α ⋆ f (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -45551,6 +45585,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "kind": "hard"
   },
@@ -49148,6 +49187,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -70946,6 +70990,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "kind": "hard"
   },
@@ -74266,6 +74315,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "kind": "hard"
   },
@@ -76132,6 +76186,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
    "kind": "hard"
   },
   {
@@ -78562,6 +78621,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -79655,6 +79718,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
@@ -86738,6 +86805,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -87311,6 +87382,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
