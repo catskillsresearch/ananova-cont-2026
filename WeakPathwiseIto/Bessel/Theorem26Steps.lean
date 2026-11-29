@@ -719,8 +719,26 @@ theorem integral_mul_odd_translate {d : ℕ} (f g : SchwartzMap (Rd d) ℝ) (y :
 theorem integral_rieszTransform_mul {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f g : SchwartzMap (Rd d) ℝ) :
     ∫ x, rieszTransform d j f x * g x = -∫ x, f x * rieszTransform d j g x := by
-  have := @tendsto_rieszTruncation
-  sorry
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2)
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  simp only [rieszTransform_eq_odd hd j]
+  calc ∫ x, (c * ∫ y, K y * ((f (x - y) - f (x + y)) / 2)) * g x
+      = c * ∫ x, ∫ y, g x * (K y * ((f (x - y) - f (x + y)) / 2)) := by
+        rw [← integral_const_mul]; congr 1 with x; rw [integral_const_mul]; ring
+    _ = c * ∫ y, ∫ x, g x * (K y * ((f (x - y) - f (x + y)) / 2)) := by
+        rw [integral_integral_swap (integrable_prod_rieszOdd hd j f g)]
+    _ = c * ∫ y, K y * ∫ x, g x * ((f (x - y) - f (x + y)) / 2) := by
+        congr 1; congr 1 with y; rw [← integral_const_mul]; congr 1 with x; ring
+    _ = c * ∫ y, K y * -∫ x, f x * ((g (x - y) - g (x + y)) / 2) := by
+        simp only [integral_mul_odd_translate f g]
+    _ = -(c * ∫ y, ∫ x, f x * (K y * ((g (x - y) - g (x + y)) / 2))) := by
+        rw [← mul_neg, ← integral_neg]; congr 1; congr 1 with y
+        rw [mul_neg, ← integral_const_mul]; congr 1; congr 1 with x; ring
+    _ = -(c * ∫ x, ∫ y, f x * (K y * ((g (x - y) - g (x + y)) / 2))) := by
+        rw [← integral_integral_swap (f := fun x y => f x * (K y * ((g (x - y) - g (x + y)) / 2)))
+          (integrable_prod_rieszOdd hd j g f)]
+    _ = -∫ x, f x * (c * ∫ y, K y * ((g (x - y) - g (x + y)) / 2)) := by
+        rw [← integral_const_mul]; congr 2 with x; rw [integral_const_mul]; ring
 
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
