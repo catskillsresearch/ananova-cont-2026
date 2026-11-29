@@ -407,6 +407,62 @@ theorem measurable_rieszKernel {d : ℕ} (j : Fin d) :
     Measurable fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) :=
   (continuous_id.inner continuous_const).measurable.div (measurable_norm.pow_const _)
 
+/-- **Subgoal** (Theorem 2.6, T2.2d: the odd part `K_j(y) (f(x - y) - f(x + y)) / 2` is integrable
+on `ℝ^d`: `O(|y|^{1-d})` near `0` (T2.1, T2.2b) and `O(|f(x ∓ y)|)` away from `0`). -/
+theorem integrable_rieszOdd {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    Integrable fun y : Rd d =>
+      Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  have hK0 : K 0 = 0 := by simp [K, Rd.coord]
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (K y)]
+  have hmeas : AEStronglyMeasurable (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2)) volume :=
+    ((measurable_rieszKernel j).mul (((f.continuous.comp (continuous_const.sub continuous_id)).sub
+      (f.continuous.comp (continuous_const.add continuous_id))).div_const 2).measurable)
+      |>.aestronglyMeasurable
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  have hball : IntegrableOn (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2))
+      (Metric.ball 0 1) volume := by
+    refine integrableOn_ball_of_norm_le_rpow (C := C * M) (α := (d : ℝ) - 1) (by simp; omega)
+      (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_) hmeas
+    by_cases hy : y = 0
+    · subst hy; simp only [hK0, zero_mul, norm_zero]; positivity
+    have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+    have hL : ‖f (x - y) - f (x + y)‖ ≤ M * (2 * ‖y‖) := by
+      refine (schwartz_norm_sub_le f _ _).trans (le_of_eq ?_)
+      rw [show x - y - (x + y) = (-2 : ℝ) • y by module, norm_smul]; norm_num; exact Or.inl rfl
+    rw [Real.norm_eq_abs] at hL
+    rw [norm_mul, Real.norm_eq_abs (K y), Real.norm_eq_abs,
+      abs_div (f (x - y) - f (x + y)) 2, abs_two]
+    calc |K y| * (|f (x - y) - f (x + y)| / 2) ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (M * ‖y‖) := by
+          gcongr
+          · exact (hC y hy).1
+          · linarith
+      _ = C * M * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+          rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
+  have hfar : IntegrableOn (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2))
+      (Metric.ball 0 1)ᶜ volume := by
+    have hg : Integrable (fun y : Rd d => (f (x - y) - f (x + y)) / 2) volume :=
+      (((f.integrable (μ := volume)).comp_sub_left x).sub
+        ((f.integrable (μ := volume)).comp_add_left x)).div_const 2
+    refine (hg.restrict).bdd_mul (c := C)
+      (measurable_rieszKernel j).aestronglyMeasurable.restrict ?_
+    refine (ae_restrict_mem measurableSet_ball.compl).mono fun y hy => ?_
+    have hy1 : 1 ≤ ‖y‖ := by simpa using hy
+    have hy : y ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le one_pos hy1)
+    rw [Real.norm_eq_abs]
+    refine (hC y hy).1.trans ?_
+    have : ‖y‖ ^ (-(d : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hy1 (by simp)
+    nlinarith
+  have := hball.union hfar
+  rwa [union_compl_self, integrableOn_univ] at this
+
 /-- **Subgoal** (Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so
 the truncated integrals of a Schwartz function converge (the principal value exists)). -/
 theorem tendsto_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ)

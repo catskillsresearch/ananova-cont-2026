@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:10:50Z",
+ "updated": "2026-11-29T00:11:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 183,
  "counts": {
   "open": 58,
   "blocked": 138,
   "provisional": 14,
-  "done": 774
+  "done": 775
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 58,
   "blocked": 125,
   "provisional": 5,
-  "done": 698
+  "done": 699
  },
  "untagged": [],
  "legend": {
@@ -8034,7 +8034,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 103
+    "theorem": 104
    },
    "paperGoal": false,
    "verified": false,
@@ -8085,6 +8085,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -9894,6 +9895,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_mul_testDeriv — subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "label": "integrable_rieszOdd",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.2d: the odd part `K_j(y) (f(x - y) - f(x + y)) / 2` is integrable on `ℝ^d`: `O(|y|^{1-d})` near `0` (T2.1, T2.2b) and `O(|f(x ∓ y)|)` away from `0`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_rieszOdd — subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -45364,6 +45401,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -48888,6 +48930,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49161,6 +49208,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -49469,6 +49521,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "kind": "uses"
   },
@@ -49586,6 +49643,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -70609,6 +70671,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -73894,6 +73961,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -75725,6 +75797,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
   {
@@ -79209,6 +79286,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel"
   },
@@ -79330,7 +79411,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -79458,6 +79539,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
   },
   {
@@ -79490,7 +79575,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
