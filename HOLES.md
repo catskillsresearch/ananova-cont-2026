@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:06:34Z  
-**`sorry` occurrences:** 184 · 57 open · 140 blocked · 770 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 57, 'blocked': 127, 'provisional': 5, 'done': 694} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:07:32Z  
+**`sorry` occurrences:** 183 · 58 open · 138 blocked · 771 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 125, 'provisional': 5, 'done': 695} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -193,7 +193,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.one_le_v_dyadicHit` | subgoal of Thm 4.2.1 route, E9 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit` | subgoal of [Fuk93, Thm 4.2.1] route, E7 | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity` | subgoal of Thm 4.2.1 route, M2.4 | 0 |
-| blocked | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one` | subgoal of [Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier `(1 + 4π²|ξ|² | 1 |
+| open | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one` | subgoal of [Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier `(1 + 4π²|ξ|² | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel` | subgoal of Thm 4.2.1 route, M2.5 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball` | subgoal of Thm 4.2.1 route, O3.4b.1; the heat kernel is radially decreasing | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive` | subgoal of [Fuk93, Thm 4.2.1] route, E6 | 1 |
@@ -237,7 +237,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz` | subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp` | subgoal of Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel` | subgoal of Theorem 2.6, T1.3b: Definition 2.4 in Mathlib's normalisation | 0 |
-| open | `Bessel.Theorem26Steps::theorem_2_6.fourier_potential` | subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|² | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.fourier_potential` | subgoal of Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is `(1 + 4π²|ξ|² | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform` | subgoal of Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with `f̂(ξ | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator` | subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|² | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify` | subgoal of Theorem 2.6, T5.1e.3: `f ⋆ ψ` has compact support when `f` and `ψ` do | 0 |
@@ -292,7 +292,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.order_add_single` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero` | subgoal of Theorem 2.6, T7.1c: in dimension `0`, `g_α = δ`, i.e. `g_α ⋆ f = f` for `α > 0` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution` | subgoal of Theorem 2.6, T1.4a: for `α ≠ 0` the potential `g_α ⋆ f` is Mathlib's convolution `g_α ⋆[mul] f` | 0 |
-| blocked | `Bessel.Theorem26Steps::theorem_2_6.potential_injective` | subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion | 1 |
+| open | `Bessel.Theorem26Steps::theorem_2_6.potential_injective` | subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_potential` | subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds` | subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul` | subgoal of Theorem 2.6, T2.1a: `y_j / |y|^r = y_j · (|y|² | 0 |
@@ -965,7 +965,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | provisional | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
-| blocked | `Bessel.Theorem26Steps` |  | 24 | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_potential`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator`, `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff`, `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_potential`, `Bessel.Theorem26Steps::theorem_2_6.potential_injective`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
+| blocked | `Bessel.Theorem26Steps` |  | 23 | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator`, `Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff`, `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_potential`, `Bessel.Theorem26Steps::theorem_2_6.potential_injective`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
 | blocked | `Bessel.Theorem29Steps` |  | 4 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |

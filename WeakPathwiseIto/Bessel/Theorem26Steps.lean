@@ -266,9 +266,12 @@ theorem fourier_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {f : Rd d → ℝ}
         (BesselSpace.potential d α f x : ℂ) =
       (((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(α / 2)) : ℝ) : ℂ) *
         ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ) := by
-  have := @besselKernel.fourier_eq
-  have := @besselKernel.integrable
-  sorry
+  have hiK : Integrable (fun x => (besselKernel d α x : ℂ)) := (besselKernel.integrable hα).ofReal
+  have hif : Integrable (fun x => (f x : ℂ)) := hf.ofReal
+  have h1 := fourier_eq_integral_exp (fun x => (BesselSpace.potential d α f x : ℂ)) ξ
+  have h2 := fourier_eq_integral_exp (fun x => (f x : ℂ)) ξ
+  rw [← h1, ← h2, ofReal_potential_eq_convolution hα.ne', Real.fourier_mul_convolution_eq hiK hif,
+    fourier_ofReal_besselKernel hα]
 
 /-- **Subgoal** (Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞`). -/
 theorem exists_schwartz_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {f : Rd d → ℝ}
