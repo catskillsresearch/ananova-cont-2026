@@ -1081,6 +1081,13 @@ theorem integral_sin_mul_div_eq (a M : ℝ) :
   · simp
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c5: `∫_0^{-X} sin u / u du = -∫_0^X sin u / u du`). -/
+theorem integral_sin_div_neg (X : ℝ) :
+    ∫ u in (0 : ℝ)..(-X), Real.sin u / u = -∫ u in (0 : ℝ)..X, Real.sin u / u := by
+  have h := intervalIntegral.integral_comp_neg (a := 0) (b := X) (fun u : ℝ => Real.sin u / u)
+  simp only [neg_zero, Real.sin_neg, neg_div_neg_eq] at h
+  rw [intervalIntegral.integral_symm, ← h]
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
