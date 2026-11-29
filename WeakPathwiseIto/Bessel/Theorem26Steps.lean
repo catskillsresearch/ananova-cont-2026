@@ -1046,6 +1046,11 @@ theorem integral_ball_rieszKernel_sin_eq_sphere {d : ℕ} (hd : 0 < d) (j : Fin 
     (volume : Measure (Rd d))
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
+theorem tendsto_integral_sin_div :
+    Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
