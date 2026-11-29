@@ -469,10 +469,14 @@ theorem exists_elementary_sub (x : Rd d) {t : ℝ} {k k' : ℕ} {s : Fin (k + 1)
         IsItoIntegral.elementaryIntegral s ξ ω - IsItoIntegral.elementaryIntegral s' ξ' ω) ∧
       ∀ u ω, IsItoIntegral.elementaryValue s'' ξ'' u ω =
         IsItoIntegral.elementaryValue s ξ u ω - IsItoIntegral.elementaryValue s' ξ' u ω := by
-  have := @exists_merge_grid
-  have := @exists_refine_elementary
-  have := @elementary_sub_same_grid
-  sorry
+  obtain ⟨k'', s'', hm, h0, hl, hsub, hsub'⟩ := exists_merge_grid hs hs0 hst hs' hs0' hst'
+  obtain ⟨η, hη, hη2, hηI, hηV⟩ :=
+    exists_refine_elementary x hs hs0 hst hm h0 hl hsub hξ hξ2
+  obtain ⟨η', hη', hη2', hηI', hηV'⟩ :=
+    exists_refine_elementary x hs' hs0' hst' hm h0 hl hsub' hξ' hξ2'
+  obtain ⟨hm1, hm2, hm3, hm4⟩ := elementary_sub_same_grid x hη hη' hη2 hη2'
+  exact ⟨k'', s'', η - η', hm, h0, hl, hm1, hm2, fun ω => by rw [hm3, hηI, hηI'],
+    fun u ω => by rw [hm4, hηV, hηV']⟩
 
 /-- **Subgoal** (L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]`). -/
 theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
