@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:24:00Z",
+ "updated": "2026-11-29T00:27:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 180,
  "counts": {
   "open": 60,
   "blocked": 133,
   "provisional": 14,
-  "done": 779
+  "done": 780
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 120,
   "provisional": 5,
-  "done": 703
+  "done": 704
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 105
+    "theorem": 106
    },
    "paperGoal": false,
    "verified": false,
@@ -8134,6 +8134,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
@@ -11893,6 +11894,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "label": "rieszTransform_eq_odd",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.3a: the principal value equals `c_d ∫ K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.3a: the principal value equals `c_d ∫ K_j(y) (f(x - y) - f(x + y)) / 2 dy`, the limit of the truncations (T2.2e, dominated convergence)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszTransform_eq_odd — subgoal of Theorem 2.6, T2.3a: the principal value equals `c_d ∫ K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -45614,6 +45651,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -48899,6 +48941,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "uses"
   },
@@ -49589,6 +49636,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
   },
@@ -49606,6 +49658,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -49631,6 +49688,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
@@ -70909,6 +70971,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -74204,6 +74271,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -76045,6 +76117,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
    "kind": "hard"
   },
   {
@@ -79285,6 +79362,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
   },
   {
@@ -79564,6 +79645,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
   },
@@ -79572,12 +79657,20 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
