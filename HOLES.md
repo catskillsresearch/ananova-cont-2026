@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:09:54Z  
-**`sorry` occurrences:** 183 · 58 open · 138 blocked · 773 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 125, 'provisional': 5, 'done': 697} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:10:50Z  
+**`sorry` occurrences:** 183 · 58 open · 138 blocked · 774 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 125, 'provisional': 5, 'done': 698} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -272,6 +272,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm` | subgoal of Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift` | subgoal of Theorem 2.6, T5.1e.12: Tonelli: `∫∫ F(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.list_get_cons` | subgoal of Theorem 2.6, T6.2 helper | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel` | subgoal of Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero` | subgoal of Theorem 2.6, T7.1d: every function on `ℝ⁰` is in `L^p` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform` | subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |

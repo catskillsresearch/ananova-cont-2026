@@ -402,6 +402,11 @@ theorem schwartz_norm_sub_le {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (a b : Rd d)
   have := SchwartzMap.le_seminorm ℝ 0 1 f x
   rwa [pow_zero, one_mul, norm_iteratedFDeriv_one] at this
 
+/-- **Subgoal** (Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable). -/
+theorem measurable_rieszKernel {d : ℕ} (j : Fin d) :
+    Measurable fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) :=
+  (continuous_id.inner continuous_const).measurable.div (measurable_norm.pow_const _)
+
 /-- **Subgoal** (Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so
 the truncated integrals of a Schwartz function converge (the principal value exists)). -/
 theorem tendsto_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ)

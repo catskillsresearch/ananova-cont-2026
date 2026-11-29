@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:09:54Z",
+ "updated": "2026-11-29T00:10:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 183,
  "counts": {
   "open": 58,
   "blocked": 138,
   "provisional": 14,
-  "done": 773
+  "done": 774
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 58,
   "blocked": 125,
   "provisional": 5,
-  "done": 697
+  "done": 698
  },
  "untagged": [],
  "legend": {
@@ -8034,7 +8034,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 102
+    "theorem": 103
    },
    "paperGoal": false,
    "verified": false,
@@ -8107,6 +8107,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm",
     "Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -10705,6 +10706,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.list_get_cons — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "label": "measurable_rieszKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.measurable_rieszKernel — subgoal of Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -45440,6 +45474,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -49117,6 +49156,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -70675,6 +70719,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -73955,6 +74004,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -75781,6 +75835,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "kind": "hard"
   },
   {
@@ -78123,6 +78182,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
   },
   {
@@ -79264,6 +79327,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -86231,6 +86298,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
   },
   {
@@ -86796,6 +86867,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
