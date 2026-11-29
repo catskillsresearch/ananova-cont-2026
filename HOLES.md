@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:54:15Z  
-**`sorry` occurrences:** 178 · 59 open · 132 blocked · 794 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 6, 'done': 718} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:55:11Z  
+**`sorry` occurrences:** 178 · 59 open · 132 blocked · 795 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 6, 'done': 719} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -283,6 +283,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero` | subgoal of Theorem 2.6, T7.1d: every function on `ℝ⁰` is in `L^p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul` | subgoal of Theorem 2.6, T3.4a: `g_{2m} ⋆ f ∈ L^p` with `‖g_{2m} ⋆ f‖_p ≤ ‖f‖_p` (Young, T1.2; `g_0 ⋆ f = f` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform` | subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein` | subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv` | subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel` | subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}` | 1 |

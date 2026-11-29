@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:54:15Z",
+ "updated": "2026-11-29T00:55:11Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 15,
-  "done": 794
+  "done": 795
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 6,
-  "done": 718
+  "done": 719
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 118
+    "theorem": 119
    },
    "paperGoal": false,
    "verified": false,
@@ -8115,6 +8115,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -11051,6 +11052,43 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "label": "memLp_tsum_stein",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
+    "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.memLp_tsum_stein — subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -45979,6 +46017,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -49368,6 +49411,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49793,6 +49841,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49816,6 +49869,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -50344,6 +50402,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "uses"
   },
@@ -50370,6 +50433,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "kind": "uses"
   },
   {
@@ -71539,6 +71607,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -74899,6 +74972,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -76805,6 +76883,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "kind": "hard"
   },
   {
@@ -80195,6 +80278,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq"
   },
@@ -80384,11 +80471,15 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",

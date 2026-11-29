@@ -1289,6 +1289,54 @@ theorem memLp_potential_two_mul {d : ℕ} (m : ℕ) {p : ℝ≥0∞} (hp : 1 ≤
     rw [eLpNorm_besselKernel hα, one_mul] at hle
     exact ⟨memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top), hle⟩
 
+/-- **Subgoal** (Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is
+`≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm`)). -/
+theorem memLp_tsum_stein {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ} (hf : MemLp f p) :
+    MemLp (fun x => ∑' m : ℕ, steinCoeff m * BesselSpace.potential d (2 * m) f x) p ∧
+      eLpNorm (fun x => ∑' m : ℕ, steinCoeff m * BesselSpace.potential d (2 * m) f x) p volume ≤
+        eLpNorm f p volume := by
+  set h : ℕ → Rd d → ℝ := fun m x => steinCoeff m * BesselSpace.potential d (2 * m) f x
+    with hh
+  have hA : HasSum steinCoeff 1 := hasSum_steinCoeff
+  have hmem : ∀ m, MemLp (h m) p := fun m => (memLp_potential_two_mul m hp hf).1.const_mul _
+  have hnorm : ∀ m, eLpNorm (h m) p volume ≤
+      ENNReal.ofReal (steinCoeff m) * eLpNorm f p volume := by
+    intro m
+    have : h m = steinCoeff m • BesselSpace.potential d (2 * m) f := by
+      funext x; simp [h, smul_eq_mul]
+    rw [this, eLpNorm_const_smul, Real.enorm_eq_ofReal (steinCoeff_nonneg m)]
+    exact mul_le_mul_of_nonneg_left (memLp_potential_two_mul m hp hf).2 zero_le
+  have hsumA : ∑' m, ENNReal.ofReal (steinCoeff m) = 1 := by
+    rw [← ENNReal.ofReal_tsum_of_nonneg steinCoeff_nonneg hA.summable, hA.tsum_eq,
+      ENNReal.ofReal_one]
+  have htsum : ∑' m, eLpNorm (h m) p volume ≤ eLpNorm f p volume := by
+    calc ∑' m, eLpNorm (h m) p volume
+        ≤ ∑' m, ENNReal.ofReal (steinCoeff m) * eLpNorm f p volume := ENNReal.tsum_le_tsum hnorm
+      _ = eLpNorm f p volume := by rw [ENNReal.tsum_mul_right, hsumA, one_mul]
+  have hsum_ae : ∀ᵐ x, Summable fun m => h m x := by
+    filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top hp
+      (htsum.trans_lt hf.eLpNorm_lt_top).ne] with x hx
+    exact hx.of_norm
+  set S : ℕ → Rd d → ℝ := fun N x => ∑ m ∈ Finset.range N, h m x with hS
+  have hSm : ∀ N, AEStronglyMeasurable (S N) := fun N => by
+    have : S N = ∑ m ∈ Finset.range N, h m := by funext x; simp [S]
+    rw [this]; exact Finset.aestronglyMeasurable_sum _ fun m _ => (hmem m).aestronglyMeasurable
+  have hlim : ∀ᵐ x, Tendsto (fun N => S N x) atTop (𝓝 (∑' m, h m x)) := by
+    filter_upwards [hsum_ae] with x hx
+    exact hx.hasSum.tendsto_sum_nat
+  have hmeas : AEStronglyMeasurable (fun x => ∑' m, h m x) :=
+    aestronglyMeasurable_of_tendsto_ae atTop hSm hlim
+  have hSle : ∀ N, eLpNorm (S N) p volume ≤ eLpNorm f p volume := by
+    intro N
+    have : S N = ∑ m ∈ Finset.range N, h m := by funext x; simp [S]
+    rw [this]
+    refine (eLpNorm_sum_le hp).trans ?_
+    exact (ENNReal.sum_le_tsum _).trans htsum
+  have hle : eLpNorm (fun x => ∑' m, h m x) p volume ≤ eLpNorm f p volume := by
+    refine (Lp.eLpNorm_lim_le_liminf_eLpNorm hSm _ hmeas hlim).trans ?_
+    exact liminf_le_of_frequently_le' (Frequently.of_forall hSle)
+  exact ⟨memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top), hle⟩
+
 /-- **Subgoal** (Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2,
 T3.1, T3.2)). -/
 theorem eLpNorm_steinOperator_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
