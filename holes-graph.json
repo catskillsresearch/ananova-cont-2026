@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T01:07:28Z",
+ "updated": "2026-11-29T01:08:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 178,
+ "sorryCount": 179,
  "counts": {
-  "open": 59,
+  "open": 60,
   "blocked": 132,
   "provisional": 17,
   "done": 801
@@ -15,7 +15,7 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 60,
   "blocked": 119,
   "provisional": 8,
   "done": 725
@@ -8006,11 +8006,12 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 20,
+   "sorryCount": 21,
    "holes": [
     "norm_potential",
     "integral_ball_rieszKernel_sin_eq_sphere",
     "tendsto_integral_sin_div",
+    "integral_sphere_coord_sign",
     "tendsto_rieszKernel_sin",
     "tendsto_riesz_ball_sub",
     "eLpNorm_two_rieszTransform_le",
@@ -8031,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 127
+    "theorem": 128
    },
    "paperGoal": false,
    "verified": false,
@@ -8098,6 +8099,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
@@ -8186,6 +8188,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -8201,7 +8204,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "20 sorry: norm_potential, integral_ball_rieszKernel_sin_eq_sphere, tendsto_integral_sin_div, tendsto_rieszKernel_sin, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "21 sorry: norm_potential, integral_ball_rieszKernel_sin_eq_sphere, tendsto_integral_sin_div, integral_sphere_coord_sign, tendsto_rieszKernel_sin, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -10382,6 +10385,58 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_sin_mul_div_eq — subgoal of Theorem 2.6, T2.4c4: substitution `u = a r`: `∫_0^M sin(a r (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "label": "integral_sphere_coord_sign",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8: spherical identity `c_d ∫_{S^{d-1}} ω_j (π/2",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_6.integral_sphere_coord_sign"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8: spherical identity `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_6.integral_sphere_coord_sign — subgoal of Theorem 2.6, T2.4c8: spherical identity `c_d ∫_{S^{d-1}} ω_j (π/2 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 25.2,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "112 tokens; 1 binders; cites 0; cites literature/standard; looks like bookkeeping",
+    "features": {
+     "tokens": 112,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": true
+    }
+   }
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -46197,6 +46252,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -49904,6 +49964,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -71857,6 +71922,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -75262,6 +75332,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -77213,6 +77288,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "kind": "hard"
   },
   {
@@ -79702,6 +79782,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -80843,6 +80927,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -87994,6 +88082,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -88606,6 +88698,10 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -88828,7 +88924,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 1,
+   "T2": 2,
    "T3": 28,
    "T4": 24,
    "T5": 5

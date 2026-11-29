@@ -1132,6 +1132,15 @@ theorem tendsto_integral_sin_mul_div (a : ℝ) :
   · rw [sign_pos ha, SignType.coe_one, mul_one]
     exact tendsto_integral_sin_div.comp (tendsto_id.const_mul_atTop ha)
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
+`c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
+theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+      ∫ ω, Rd.coord j (ω : Rd d) * (Real.pi / 2 * (SignType.sign ⟪(ω : Rd d), ξ⟫ : ℝ))
+        ∂(volume : Measure (Rd d)).toSphere =
+      Rd.coord j ξ / ‖ξ‖ := by
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
