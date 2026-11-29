@@ -1072,8 +1072,17 @@ theorem fourier_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzM
         Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (rieszTransform d j f x : ℂ))
       atTop (𝓝 (-(Complex.I * (Rd.coord j ξ / ‖ξ‖ : ℝ)) *
         ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ))) := by
-  have := @tendsto_rieszTruncation
-  sorry
+  have hc := ((Complex.continuous_ofReal.tendsto _).comp
+    (tendsto_rieszKernel_sin hd j ξ hξ)).mul_const
+      (-(Complex.I * ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)))
+  have h := (tendsto_riesz_ball_sub hd j f ξ hξ).add hc
+  simp only [Function.comp_apply, sub_add_cancel, zero_add] at h
+  rw [show -(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ)) *
+      ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ) =
+      ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ) *
+      -(Complex.I * ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ))
+    by ring]
+  exact h.congr fun R => (integral_ball_rieszTransform hd j f ξ R).symm
 
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)). -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
