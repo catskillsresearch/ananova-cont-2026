@@ -393,6 +393,15 @@ theorem rieszKernel_neg {d : ℕ} (j : Fin d) (y : Rd d) :
     Rd.coord j (-y) / ‖-y‖ ^ ((d : ℝ) + 1) = -(Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)) := by
   simp [Rd.coord, inner_neg_left, neg_div]
 
+/-- **Subgoal** (Theorem 2.6, T2.2b: a Schwartz function is Lipschitz with constant its
+`(0, 1)` seminorm). -/
+theorem schwartz_norm_sub_le {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (a b : Rd d) :
+    ‖f a - f b‖ ≤ SchwartzMap.seminorm ℝ 0 1 f * ‖a - b‖ := by
+  refine convex_univ.norm_image_sub_le_of_norm_fderiv_le
+    (fun x _ => f.differentiableAt) (fun x _ => ?_) (mem_univ b) (mem_univ a)
+  have := SchwartzMap.le_seminorm ℝ 0 1 f x
+  rwa [pow_zero, one_mul, norm_iteratedFDeriv_one] at this
+
 /-- **Subgoal** (Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so
 the truncated integrals of a Schwartz function converge (the principal value exists)). -/
 theorem tendsto_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ)
