@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T00:39:37Z",
+ "updated": "2026-11-29T00:40:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 178,
+ "sorryCount": 179,
  "counts": {
-  "open": 59,
+  "open": 60,
   "blocked": 132,
   "provisional": 14,
   "done": 791
@@ -15,7 +15,7 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 60,
   "blocked": 119,
   "provisional": 5,
   "done": 715
@@ -8006,9 +8006,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 19,
+   "sorryCount": 20,
    "holes": [
     "norm_potential",
+    "tendsto_rieszKernel_sin",
     "fourier_rieszTransform",
     "eLpNorm_two_rieszTransform_le",
     "weakType_one_rieszTransform",
@@ -8030,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 115
+    "theorem": 116
    },
    "paperGoal": false,
    "verified": false,
@@ -8154,6 +8155,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -8182,9 +8184,10 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "19 sorry: norm_potential, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "20 sorry: norm_potential, tendsto_rieszKernel_sin, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -12607,6 +12610,62 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.tendsto_integral_mul_of_eLpNorm — subgoal of Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "label": "tendsto_rieszKernel_sin",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_6.tendsto_rieszKernel_sin"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]): `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_6.tendsto_rieszKernel_sin — subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2] (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 77.2,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "121 tokens; 2 binders; cites 1; heavy: Riesz, multiplier; cites literature/standard",
+    "features": {
+     "tokens": 121,
+     "binders": 2,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [
+      "Riesz",
+      "multiplier"
+     ],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -46034,6 +46093,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "hard"
   },
@@ -49959,6 +50023,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
   },
@@ -50271,6 +50340,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -71499,6 +71573,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "hard"
   },
@@ -74844,6 +74923,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "hard"
   },
@@ -76735,6 +76819,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "hard"
   },
   {
@@ -80238,6 +80327,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel"
   },
@@ -80340,6 +80433,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -87876,7 +87973,7 @@
    "T2": 1,
    "T3": 29,
    "T4": 25,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 1,

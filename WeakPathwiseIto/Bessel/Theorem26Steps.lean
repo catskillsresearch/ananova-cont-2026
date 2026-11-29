@@ -1033,6 +1033,16 @@ theorem tendsto_integral_ball_odd {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (ξ y :
     ← Complex.ofReal_sin, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg, Real.sin_neg]
   simp only [e]; push_cast; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
+`c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
+theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    Tendsto (fun M : ℝ => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ y in Metric.ball (0 : Rd d) M,
+          Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫))
+      atTop (𝓝 (Rd.coord j ξ / ‖ξ‖)) := by
+  have := @rieszKernel_bounds
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
 Schwartz `g` — stated through the `L²` pairing of the Fourier transforms). -/

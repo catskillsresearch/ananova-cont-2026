@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:39:37Z",
+ "updated": "2026-11-29T00:40:36Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -7,7 +7,7 @@
    "T2": 1,
    "T3": 29,
    "T4": 25,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 1,
@@ -1104,6 +1104,27 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with `f̂(ξ"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+   "score": 77.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "121 tokens; 2 binders; cites 1; heavy: Riesz, multiplier; cites literature/standard",
+   "features": {
+    "tokens": 121,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "Riesz",
+     "multiplier"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
