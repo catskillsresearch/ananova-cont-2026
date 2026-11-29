@@ -400,6 +400,60 @@ theorem integral_potential_mul_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) {p :
         (integral_potential_mul_holder hα hpq.symm hφ (by simpa using hh)).symm
     _ = ∫ x, h x * BesselSpace.potential d α φ x := by simp_rw [mul_comm]
 
+/-- **Subgoal** (Theorem 2.6, T1.6d: every Schwartz `ψ` is `g_α ⋆ φ` with `φ` Schwartz:
+`φ := Re 𝓕⁻¹((1 + 4π²|ξ|²)^{α/2} ψ̂)` (T1.5 multiplier, Fourier inversion)). -/
+theorem exists_schwartz_potential_eq {d : ℕ} {α : ℝ} (hα : 0 < α)
+    (ψ : SchwartzMap (Rd d) ℝ) :
+    ∃ φ : SchwartzMap (Rd d) ℝ, ∀ x, BesselSpace.potential d α φ x = ψ x := by
+  set m : Rd d → ℝ := fun ξ => (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (α / 2) with hm_def
+  have hm : m.HasTemperateGrowth := by
+    have h1 := Function.hasTemperateGrowth_one_add_norm_sq_rpow (Rd d) (α / 2)
+    have h2 : (fun ξ : Rd d => (2 * Real.pi) • ξ).HasTemperateGrowth := by fun_prop
+    convert h1.comp h2 using 1
+    funext ξ
+    simp only [Function.comp, m, norm_smul, Real.norm_eq_abs, abs_of_pos Real.two_pi_pos]
+    ring_nf
+  set ψc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM ψ
+  set φc : SchwartzMap (Rd d) ℂ := SchwartzMap.fourierMultiplierCLM ℂ m ψc
+  refine ⟨SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.reCLM φc, fun x => ?_⟩
+  set gc := fun x => (besselKernel d α x : ℂ)
+  have hgc : Integrable gc := (besselKernel.integrable hα).ofReal
+  set u := convolution gc (⇑φc) (ContinuousLinearMap.mul ℂ ℂ) volume
+  have hbd : ∀ y, ‖φc y‖ ≤ SchwartzMap.seminorm ℝ 0 0 φc := SchwartzMap.norm_le_seminorm ℝ φc
+  have hu_cont : Continuous u :=
+    BddAbove.continuous_convolution_right_of_integrable (ContinuousLinearMap.mul ℂ ℂ)
+      ⟨_, by rintro _ ⟨y, rfl⟩; exact hbd y⟩ hgc φc.continuous
+  have hu_int : Integrable u :=
+    hgc.integrable_convolution (ContinuousLinearMap.mul ℂ ℂ) φc.integrable
+  have hF : ∀ ξ, 𝓕 u ξ = 𝓕 (⇑ψc) ξ := by
+    intro ξ
+    rw [Real.fourier_mul_convolution_eq hgc φc.integrable, fourier_ofReal_besselKernel hα]
+    have : 𝓕 (⇑φc) ξ = (m ξ : ℂ) * 𝓕 (⇑ψc) ξ := by
+      rw [← SchwartzMap.fourier_coe, ← SchwartzMap.fourier_coe]
+      simp only [φc, SchwartzMap.fourierMultiplierCLM_apply, FourierTransform.fourier_fourierInv_eq,
+        SchwartzMap.smulLeftCLM_apply_apply hm, Complex.real_smul]
+    have hpos : 0 < 1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 := by positivity
+    rw [this, ← mul_assoc, ← Complex.ofReal_mul, hm_def, ← Real.rpow_add hpos, neg_add_cancel,
+      Real.rpow_zero, Complex.ofReal_one, one_mul]
+  have hψF : Integrable (𝓕 (⇑ψc)) := by
+    rw [← SchwartzMap.fourier_coe]; exact (𝓕 ψc).integrable
+  have hu_eq : u = ⇑ψc := by
+    rw [← hu_cont.fourierInv_fourier_eq hu_int (by rw [funext hF]; exact hψF), funext hF,
+      ψc.continuous.fourierInv_fourier_eq ψc.integrable hψF]
+  have hx := congrFun hu_eq x
+  have hI : Integrable (fun y => gc (x - y) * φc y) := by
+    have := (hgc.comp_sub_left x).bdd_mul (c := SchwartzMap.seminorm ℝ 0 0 φc)
+      φc.continuous.aestronglyMeasurable (Eventually.of_forall hbd)
+    simpa only [mul_comm] using this
+  simp only [BesselSpace.potential, hα.ne', ite_false, SchwartzMap.postcompCLM_apply,
+    Complex.reCLM_apply]
+  calc ∫ y, besselKernel d α (x - y) * (φc y).re = (∫ y, gc (x - y) * φc y).re := by
+        rw [show (∫ y, gc (x - y) * φc y).re = ∫ y, (gc (x - y) * φc y).re from
+          (integral_re hI).symm]
+        congr 1 with y; simp [gc]
+    _ = (u x).re := by rw [show u x = ∫ y, gc (x - y) * φc y from convolution_mul_swap]
+    _ = ψ x := by rw [hx]; simp [ψc]
+
 /-- **Subgoal** (Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing
 with Schwartz functions and Fourier inversion)). -/
 theorem potential_injective {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)
