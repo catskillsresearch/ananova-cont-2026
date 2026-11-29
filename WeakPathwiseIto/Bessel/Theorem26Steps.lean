@@ -1274,6 +1274,21 @@ theorem hasSum_steinCoeff : HasSum steinCoeff 1 := by
   have h1 : ∑' m, steinCoeff m = 1 := by linarith
   exact h1 ▸ hs.hasSum
 
+/-- **Subgoal** (Theorem 2.6, T3.4a: `g_{2m} ⋆ f ∈ L^p` with `‖g_{2m} ⋆ f‖_p ≤ ‖f‖_p` (Young, T1.2;
+`g_0 ⋆ f = f`)). -/
+theorem memLp_potential_two_mul {d : ℕ} (m : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
+    (hf : MemLp f p) :
+    MemLp (BesselSpace.potential d (2 * m) f) p ∧
+      eLpNorm (BesselSpace.potential d (2 * m) f) p volume ≤ eLpNorm f p volume := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · have h0 : BesselSpace.potential d (2 * ((0 : ℕ) : ℝ)) f = f := by
+      simp [BesselSpace.potential]
+    rw [h0]; exact ⟨hf, le_rfl⟩
+  · have hα : 0 < 2 * (m : ℝ) := by positivity
+    have hle := BesselSpace.eLpNorm_potential_le hα hp hf
+    rw [eLpNorm_besselKernel hα, one_mul] at hle
+    exact ⟨memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top), hle⟩
+
 /-- **Subgoal** (Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2,
 T3.1, T3.2)). -/
 theorem eLpNorm_steinOperator_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
