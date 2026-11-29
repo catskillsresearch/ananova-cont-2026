@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:13:55Z",
+ "updated": "2026-11-29T01:14:54Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 180,
  "counts": {
   "open": 61,
   "blocked": 132,
   "provisional": 18,
-  "done": 804
+  "done": 805
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 61,
   "blocked": 119,
   "provisional": 9,
-  "done": 728
+  "done": 729
  },
  "untagged": [],
  "legend": {
@@ -8033,7 +8033,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 133
+    "theorem": 134
    },
    "paperGoal": false,
    "verified": false,
@@ -8104,6 +8104,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
@@ -10547,6 +10548,39 @@
      "light": true
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "label": "integral_sub_setIntegral_split",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d5: splitting `∫ k J - ∫_B k s = ∫_B k (J - s",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d5: splitting `∫ k J - ∫_B k s = ∫_B k (J - s) + ∫_{Bᶜ} k J`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_sub_setIntegral_split — subgoal of Theorem 2.6, T2.4d5: splitting `∫ k J - ∫_B k s = ∫_B k (J - s (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -46481,6 +46515,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -50243,6 +50282,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -72251,6 +72295,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -75686,6 +75735,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "kind": "hard"
   },
@@ -77667,6 +77721,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
    "kind": "hard"
   },
   {
@@ -80170,6 +80229,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -81327,6 +81390,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -88506,6 +88573,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
   },
   {
@@ -89119,6 +89190,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

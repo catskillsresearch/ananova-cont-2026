@@ -1278,6 +1278,18 @@ theorem tendsto_compl_ball_rieszKernel_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
   have := @rieszKernel_bounds
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4d5: splitting
+`∫ k J - ∫_B k s = ∫_B k (J - s) + ∫_{Bᶜ} k J`). -/
+theorem integral_sub_setIntegral_split {d : ℕ} {B : Set (Rd d)} (hB : MeasurableSet B)
+    {k J s : Rd d → ℂ} (hI : Integrable fun y => k y * J y)
+    (hS : IntegrableOn (fun y => k y * s y) B) :
+    (∫ y, k y * J y) - ∫ y in B, k y * s y =
+      (∫ y in B, k y * (J y - s y)) + ∫ y in Bᶜ, k y * J y := by
+  rw [← integral_add_compl hB hI]
+  have : ∫ y in B, k y * (J y - s y) = (∫ y in B, k y * J y) - ∫ y in B, k y * s y := by
+    rw [← integral_sub hI.integrableOn hS]; congr 1 with y; ring
+  rw [this]; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
 the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,
 tail estimate)). -/
