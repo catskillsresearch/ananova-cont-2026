@@ -689,6 +689,31 @@ theorem integrable_prod_rieszOdd {d : ℕ} (hd : 0 < d) (j : Fin d)
         mul_le_mul_of_nonneg_left (hb _ _) (norm_nonneg _)
     _ = _ := by simp only [Pi.add_apply]; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.3d: translation invariance:
+`∫ g(x) (f(x - y) - f(x + y)) / 2 dx = -∫ f(x) (g(x - y) - g(x + y)) / 2 dx`). -/
+theorem integral_mul_odd_translate {d : ℕ} (f g : SchwartzMap (Rd d) ℝ) (y : Rd d) :
+    ∫ x, g x * ((f (x - y) - f (x + y)) / 2) = -∫ x, f x * ((g (x - y) - g (x + y)) / 2) := by
+  have I : ∀ (u v : SchwartzMap (Rd d) ℝ) (z : Rd d), Integrable (fun x => u x * v (x + z)) :=
+    fun u v z => ((v.integrable (μ := volume)).comp_add_right z).bdd_mul
+      (c := SchwartzMap.seminorm ℝ 0 0 u) u.continuous.aestronglyMeasurable
+      (Eventually.of_forall fun x => SchwartzMap.norm_le_seminorm ℝ u x)
+  have T : ∀ (u v : SchwartzMap (Rd d) ℝ) (z : Rd d),
+      ∫ x, u x * v (x + z) = ∫ x, u (x - z) * v x := by
+    intro u v z
+    rw [← integral_sub_right_eq_self (fun x => u x * v (x + z)) z]
+    simp only [sub_add_cancel]
+  have e1 : (fun x => g x * ((f (x - y) - f (x + y)) / 2)) =
+      fun x => (g x * f (x + -y) - g x * f (x + y)) / 2 := by
+    funext x; rw [← sub_eq_add_neg]; ring
+  have e2 : (fun x => f x * ((g (x - y) - g (x + y)) / 2)) =
+      fun x => (f x * g (x + -y) - f x * g (x + y)) / 2 := by
+    funext x; rw [← sub_eq_add_neg]; ring
+  rw [e1, e2, integral_div, integral_div, integral_sub (I g f _) (I g f _),
+    integral_sub (I f g _) (I f g _), T g f, T g f]
+  simp only [sub_neg_eq_add, ← sub_eq_add_neg]
+  simp_rw [mul_comm (g _) (f _)]
+  ring
+
 /-- **Subgoal** (Theorem 2.6, T2.3: antisymmetry `∫ (R_j f) g = -∫ f (R_j g)` for Schwartz
 `f, g`). -/
 theorem integral_rieszTransform_mul {d : ℕ} (hd : 0 < d) (j : Fin d)

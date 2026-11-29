@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:29:19Z  
-**`sorry` occurrences:** 180 · 60 open · 133 blocked · 782 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 120, 'provisional': 5, 'done': 706} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:30:17Z  
+**`sorry` occurrences:** 180 · 60 open · 133 blocked · 783 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 120, 'provisional': 5, 'done': 707} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -254,6 +254,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd` | subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero` | subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate` | subgoal of Theorem 2.6, T2.3d: translation invariance: `∫ g(x | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul` | subgoal of Theorem 2.6, T6.1 helper, Fubini for Bessel potentials | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero` | subgoal of Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure, `|ℝ⁰| = 1` | 0 |
