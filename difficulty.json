@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:58:01Z",
+ "updated": "2026-11-29T01:01:48Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -7,7 +7,7 @@
    "T2": 1,
    "T3": 28,
    "T4": 24,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 1,
@@ -1044,6 +1044,26 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "score": 76.8,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "134 tokens; 3 binders; cites 0; heavy: Riesz; cites literature/standard",
+   "features": {
+    "tokens": 134,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2]"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",

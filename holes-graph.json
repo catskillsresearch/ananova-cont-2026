@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T00:58:01Z",
+ "updated": "2026-11-29T01:01:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 176,
+ "sorryCount": 177,
  "counts": {
-  "open": 57,
+  "open": 58,
   "blocked": 132,
   "provisional": 15,
   "done": 798
@@ -15,7 +15,7 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 58,
   "blocked": 119,
   "provisional": 6,
   "done": 722
@@ -8006,9 +8006,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 18,
+   "sorryCount": 19,
    "holes": [
     "norm_potential",
+    "integral_ball_rieszKernel_sin_eq_sphere",
     "tendsto_rieszKernel_sin",
     "tendsto_riesz_ball_sub",
     "eLpNorm_two_rieszTransform_le",
@@ -8029,7 +8030,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 120
+    "theorem": 121
    },
    "paperGoal": false,
    "verified": false,
@@ -8083,6 +8084,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
@@ -8175,6 +8177,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -8188,7 +8191,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "18 sorry: norm_potential, tendsto_rieszKernel_sin, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "19 sorry: norm_potential, integral_ball_rieszKernel_sin_eq_sphere, tendsto_rieszKernel_sin, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -9906,6 +9909,60 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_rieszOdd — subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "label": "integral_ball_rieszKernel_sin_eq_sphere",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2]): `∫_{B_M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy = ∫_{S^{d-1}} ω_j ∫_0^M sin(2π⟨ω,ξ⟩ r) / r dr dσ(ω)`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere — subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 76.8,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "134 tokens; 3 binders; cites 0; heavy: Riesz; cites literature/standard",
+    "features": {
+     "tokens": 134,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [
+      "Riesz"
+     ],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -45842,6 +45899,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -49454,6 +49516,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -71412,6 +71479,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -74782,6 +74854,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -76698,6 +76775,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "kind": "hard"
   },
   {
@@ -79181,6 +79263,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -80282,6 +80368,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -87421,6 +87511,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -88013,6 +88107,10 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -88254,7 +88352,7 @@
    "T2": 1,
    "T3": 28,
    "T4": 24,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 1,
