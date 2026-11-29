@@ -1051,6 +1051,21 @@ theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous). -/
+theorem continuous_integral_sin_div :
+    Continuous fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u := by
+  have hI : ∀ a b : ℝ, IntervalIntegrable (fun u : ℝ => Real.sin u / u) volume a b := by
+    intro a b
+    refine (intervalIntegrable_const (c := (1 : ℝ))).mono_fun'
+      (Real.continuous_sin.measurable.div measurable_id).aestronglyMeasurable
+      (Eventually.of_forall fun u => ?_)
+    show ‖Real.sin u / u‖ ≤ 1
+    rw [Real.norm_eq_abs, abs_div]
+    rcases eq_or_ne u 0 with rfl | hu
+    · simp
+    exact div_le_one_of_le₀ Real.abs_sin_le_abs (abs_nonneg u)
+  exact intervalIntegral.continuous_primitive hI 0
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

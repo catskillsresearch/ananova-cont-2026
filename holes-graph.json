@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:02:45Z",
+ "updated": "2026-11-29T01:03:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 15,
-  "done": 798
+  "done": 799
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 6,
-  "done": 722
+  "done": 723
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 122
+    "theorem": 123
    },
    "paperGoal": false,
    "verified": false,
@@ -8048,6 +8048,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
@@ -8494,6 +8495,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.contDiff_testDeriv — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "label": "continuous_integral_sin_div",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.continuous_integral_sin_div — subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -45769,6 +45803,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -49141,6 +49180,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -71359,6 +71403,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -74739,6 +74788,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -76665,6 +76719,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
    "kind": "hard"
   },
   {
@@ -79291,6 +79350,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
   },
   {
@@ -80268,6 +80331,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -87547,6 +87614,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
   },
   {
@@ -88144,6 +88215,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
