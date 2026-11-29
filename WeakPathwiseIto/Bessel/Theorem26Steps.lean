@@ -1216,6 +1216,40 @@ theorem integrable_rieszKernel_mul_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
   congr 1 with x
   push_cast; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4d2: `K_j(y) sin(2π⟨y,ξ⟩)` is integrable on `B_R`
+(`|sin(2π⟨y,ξ⟩)| ≤ 2π|ξ||y|`)). -/
+theorem integrableOn_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (R : ℝ) :
+    IntegrableOn (fun y : Rd d =>
+      Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫))
+      (Metric.ball (0 : Rd d) R) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  refine integrableOn_ball_of_norm_le_rpow (C := C * (2 * Real.pi * ‖ξ‖)) (α := (d : ℝ) - 1)
+    (by simp; omega) (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+    (Measurable.aestronglyMeasurable ((measurable_rieszKernel j).mul
+      (Real.continuous_sin.measurable.comp
+        (measurable_const.mul (continuous_id.inner continuous_const).measurable))))
+  by_cases hy : y = 0
+  · subst hy; simp [Rd.coord]; positivity
+  have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+  rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+  have hs : |Real.sin (2 * Real.pi * ⟪y, ξ⟫)| ≤ 2 * Real.pi * ‖ξ‖ * ‖y‖ := by
+    refine Real.abs_sin_le_abs.trans ?_
+    rw [abs_mul, abs_of_pos Real.two_pi_pos]
+    have := abs_real_inner_le_norm y ξ
+    nlinarith [Real.two_pi_pos]
+  calc |Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)| * |Real.sin (2 * Real.pi * ⟪y, ξ⟫)|
+      ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (2 * Real.pi * ‖ξ‖ * ‖y‖) :=
+        mul_le_mul (hC y hy).1 hs (abs_nonneg _) (by positivity)
+    _ = C * (2 * Real.pi * ‖ξ‖) * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+        rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
 the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,
 tail estimate)). -/

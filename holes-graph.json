@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:11:00Z",
+ "updated": "2026-11-29T01:11:59Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 18,
-  "done": 803
+  "done": 804
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 9,
-  "done": 727
+  "done": 728
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 130
+    "theorem": 131
    },
    "paperGoal": false,
    "verified": false,
@@ -8082,6 +8082,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -9822,6 +9823,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.iInf_isWeakDerivative_zero — subgoal of Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "label": "integrableOn_rieszKernel_sin",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d2: `K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d2: `K_j(y) sin(2π⟨y,ξ⟩)` is integrable on `B_R` (`|sin(2π⟨y,ξ⟩)| ≤ 2π|ξ||y|`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrableOn_rieszKernel_sin — subgoal of Theorem 2.6, T2.4d2: `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -46228,6 +46264,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -49872,6 +49913,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50308,6 +50354,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "uses"
   },
@@ -50675,6 +50726,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -71943,6 +71999,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -75363,6 +75424,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -77329,6 +77395,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
    "kind": "hard"
   },
   {
@@ -80988,6 +81059,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single"
   },
@@ -81177,6 +81252,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd"
   },
   {
@@ -81334,6 +81413,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
