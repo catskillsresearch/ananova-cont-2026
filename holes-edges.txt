@@ -1119,6 +1119,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -1878,6 +1879,7 @@ Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
@@ -1885,6 +1887,7 @@ Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Step
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
@@ -6156,6 +6159,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -6809,6 +6813,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -7172,6 +7177,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equi
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution

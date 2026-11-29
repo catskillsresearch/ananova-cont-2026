@@ -247,6 +247,17 @@ theorem fourier_eq_integral_exp {d : ℕ} (g : Rd d → ℂ) (ξ : Rd d) :
   congr 1 with x
   rw [smul_eq_mul]; push_cast; ring_nf
 
+/-- **Subgoal** (Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex
+convolution `g_α ⋆[mul] f` (T1.4a)). -/
+theorem ofReal_potential_eq_convolution {d : ℕ} {α : ℝ} (hα : α ≠ 0) (f : Rd d → ℝ) :
+    (fun x => (BesselSpace.potential d α f x : ℂ)) =
+      convolution (fun x => (besselKernel d α x : ℂ)) (fun x => (f x : ℂ))
+        (ContinuousLinearMap.mul ℂ ℂ) volume := by
+  ext x
+  rw [potential_eq_convolution hα, convolution_def, convolution_def, ← integral_complex_ofReal]
+  congr 1 with t
+  simp
+
 /-- **Subgoal** (Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is
 `(1 + 4π²|ξ|²)^{-α/2} f̂`). -/
 theorem fourier_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {f : Rd d → ℝ} (hf : Integrable f)

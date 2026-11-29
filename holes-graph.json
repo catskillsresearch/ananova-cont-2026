@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:05:37Z",
+ "updated": "2026-11-29T00:06:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 184,
  "counts": {
   "open": 57,
   "blocked": 140,
   "provisional": 14,
-  "done": 769
+  "done": 770
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 127,
   "provisional": 5,
-  "done": 693
+  "done": 694
  },
  "untagged": [],
  "legend": {
@@ -8036,7 +8036,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 99
+    "theorem": 100
    },
    "paperGoal": false,
    "verified": false,
@@ -8125,6 +8125,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
@@ -11457,6 +11458,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_besselKernel_conv_eq — subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "label": "ofReal_potential_eq_convolution",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_potential_eq_convolution — subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -45449,6 +45484,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -49243,6 +49283,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49276,6 +49321,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
@@ -70634,6 +70684,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -73899,6 +73954,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -75710,6 +75770,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "kind": "hard"
   },
   {
@@ -79184,6 +79249,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
   },
@@ -79194,6 +79263,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
    "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
