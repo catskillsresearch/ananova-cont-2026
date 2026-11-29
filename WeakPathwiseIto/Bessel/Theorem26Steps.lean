@@ -1202,6 +1202,20 @@ theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (
   filter_upwards [eventually_gt_atTop 0] with M hM
   rw [integral_ball_rieszKernel_sin_eq_sphere hd j ξ hM]
 
+/-- **Subgoal** (Theorem 2.6, T2.4d1: `y ↦ K_j(y) ∫_{B_R} e^{-2πi⟨x,ξ⟩} (f(x-y) - f(x+y))/2 dx`
+is integrable (T2.4a0)). -/
+theorem integrable_rieszKernel_mul_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (R : ℝ) :
+    Integrable fun y : Rd d => ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
+      ∫ x in Metric.ball (0 : Rd d) R, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+        (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ) := by
+  refine (integrable_prod_ball_rieszOdd hd j f ξ R).integral_prod_right.congr
+    (Eventually.of_forall fun y => ?_)
+  simp only
+  rw [← integral_const_mul]
+  congr 1 with x
+  push_cast; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
 the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,
 tail estimate)). -/

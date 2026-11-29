@@ -1086,6 +1086,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shi
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -1816,8 +1817,10 @@ Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add
 Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul
+Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
@@ -6226,6 +6229,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -6909,6 +6913,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -7302,6 +7307,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrabl
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform

@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:10:03Z",
+ "updated": "2026-11-29T01:11:00Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 18,
-  "done": 802
+  "done": 803
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 9,
-  "done": 726
+  "done": 727
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 129
+    "theorem": 130
    },
    "paperGoal": false,
    "verified": false,
@@ -8087,6 +8087,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -9989,6 +9990,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_prod_rieszOdd — subgoal of Theorem 2.6, T2.3c: `g(x (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "label": "integrable_rieszKernel_mul_inner",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d1: `y ↦ K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d1: `y ↦ K_j(y) ∫_{B_R} e^{-2πi⟨x,ξ⟩} (f(x-y) - f(x+y))/2 dx` is integrable (T2.4a0)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_rieszKernel_mul_inner — subgoal of Theorem 2.6, T2.4d1: `y ↦ K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
@@ -46218,6 +46253,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -49867,6 +49907,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49875,6 +49920,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
@@ -71918,6 +71968,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -75333,6 +75388,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -77294,6 +77354,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
    "kind": "hard"
   },
   {
@@ -80936,11 +81001,15 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
