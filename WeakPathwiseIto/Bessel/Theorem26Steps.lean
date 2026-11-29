@@ -377,6 +377,29 @@ theorem integral_potential_mul_holder {d : ℕ} {α : ℝ} (hα : 0 < α) {p q :
   rw [← integral_add_right_eq_self (fun x => f (x - z) * χ x) z]
   simp only [add_sub_cancel_right]
 
+/-- **Subgoal** (Theorem 2.6, T1.6c: `g_α` is even, so `∫ (g_α ⋆ h) φ = ∫ h (g_α ⋆ φ)` for
+`h ∈ L^p`, `1 < p`, and Schwartz `φ` (T1.6b twice)). -/
+theorem integral_potential_mul_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)
+    {h : Rd d → ℝ} (hh : MemLp h (ENNReal.ofReal p)) (φ : SchwartzMap (Rd d) ℝ) :
+    ∫ x, BesselSpace.potential d α h x * φ x = ∫ x, h x * BesselSpace.potential d α φ x := by
+  have hpq := Real.HolderConjugate.conjExponent hp
+  have hφ : MemLp φ (ENNReal.ofReal p.conjExponent) := φ.memLp _
+  have hφp : MemLp φ (ENNReal.ofReal p) := φ.memLp _
+  have hgneg : ∀ z, besselKernel d α (-z) = besselKernel d α z := by
+    intro z; simp [besselKernel, norm_neg]
+  calc ∫ x, BesselSpace.potential d α h x * φ x
+      = ∫ z, besselKernel d α z * ∫ w, h w * φ (w + z) :=
+        integral_potential_mul_holder hα hpq hh hφ
+    _ = ∫ z, besselKernel d α z * ∫ w, φ w * h (w + z) := by
+        rw [← integral_neg_eq_self]
+        congr 1 with z
+        rw [hgneg]; congr 1
+        rw [← integral_add_right_eq_self (fun w => h w * φ (w + -z)) z]
+        simp only [add_neg_cancel_right, mul_comm]
+    _ = ∫ x, BesselSpace.potential d α φ x * h x :=
+        (integral_potential_mul_holder hα hpq.symm hφ (by simpa using hh)).symm
+    _ = ∫ x, h x * BesselSpace.potential d α φ x := by simp_rw [mul_comm]
+
 /-- **Subgoal** (Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing
 with Schwartz functions and Fourier inversion)). -/
 theorem potential_injective {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)
