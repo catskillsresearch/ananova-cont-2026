@@ -1306,9 +1306,33 @@ theorem tendsto_riesz_ball_sub {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzM
             Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ) *
           -(Complex.I * ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)))
       atTop (𝓝 0) := by
-  have := @tendsto_integral_ball_odd
-  have := @norm_rieszOdd_le
-  sorry
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2)
+  set fh := ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  set S := fun y : Rd d => Real.sin (2 * Real.pi * ⟪y, ξ⟫) with hS
+  set JR := fun (R : ℝ) (y : Rd d) => ∫ x in Metric.ball (0 : Rd d) R,
+    Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+      (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ) with hJR
+  have h1 := tendsto_ball_rieszKernel_inner_sub hd j f ξ hξ
+  have h2 := tendsto_compl_ball_rieszKernel_inner hd j f ξ hξ
+  have h := ((h1.add h2).const_mul (c : ℂ))
+  rw [add_zero, mul_zero] at h
+  refine h.congr fun R => ?_
+  have hI := integrable_rieszKernel_mul_inner hd j f ξ R
+  have hS' : IntegrableOn (fun y => ((K y : ℂ)) * (-(Complex.I * (S y : ℂ)) * fh))
+      (Metric.ball (0 : Rd d) R) := by
+    have := (Integrable.ofReal (integrableOn_rieszKernel_sin hd j ξ R)).mul_const
+      (-(Complex.I * fh))
+    refine IntegrableOn.congr_fun this (fun y _ => ?_) measurableSet_ball
+    show ((K y * S y : ℝ) : ℂ) * -(Complex.I * fh) = (K y : ℂ) * (-(Complex.I * (S y : ℂ)) * fh)
+    rw [Complex.ofReal_mul]; ring
+  have hsin : (((∫ y in Metric.ball (0 : Rd d) R, K y * S y) : ℝ) : ℂ) * -(Complex.I * fh) =
+      ∫ y in Metric.ball (0 : Rd d) R, (K y : ℂ) * (-(Complex.I * (S y : ℂ)) * fh) := by
+    rw [← integral_complex_ofReal, ← integral_mul_const]
+    congr 1 with y; rw [Complex.ofReal_mul]; ring
+  symm
+  rw [Complex.ofReal_mul, mul_assoc, hsin, ← mul_sub,
+    integral_sub_setIntegral_split measurableSet_ball hI hS']
 
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
