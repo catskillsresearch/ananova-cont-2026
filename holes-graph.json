@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:07:32Z",
+ "updated": "2026-11-29T00:08:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 183,
  "counts": {
   "open": 58,
   "blocked": 138,
   "provisional": 14,
-  "done": 771
+  "done": 772
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 58,
   "blocked": 125,
   "provisional": 5,
-  "done": 695
+  "done": 696
  },
  "untagged": [],
  "legend": {
@@ -8034,7 +8034,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 100
+    "theorem": 101
    },
    "paperGoal": false,
    "verified": false,
@@ -8131,6 +8131,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -11729,6 +11730,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszKernel_eq_mul — subgoal of Theorem 2.6, T2.1a: `y_j / |y|^r = y_j · (|y|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "label": "rieszKernel_neg",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.2a: the Riesz kernel is odd, `K_j(-y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.2a: the Riesz kernel is odd, `K_j(-y) = -K_j(y)`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszKernel_neg — subgoal of Theorem 2.6, T2.2a: the Riesz kernel is odd, `K_j(-y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -45492,6 +45526,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "kind": "hard"
   },
@@ -49369,6 +49408,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -70707,6 +70751,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "kind": "hard"
   },
@@ -73977,6 +74026,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "kind": "hard"
   },
@@ -75793,6 +75847,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
    "kind": "hard"
   },
   {
@@ -78037,6 +78096,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform"
   },
   {
@@ -79270,6 +79333,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -86129,6 +86196,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform"
   },
   {
@@ -86686,6 +86757,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
