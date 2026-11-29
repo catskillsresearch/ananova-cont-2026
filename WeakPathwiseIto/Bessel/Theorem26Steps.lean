@@ -550,8 +550,31 @@ theorem hasSum_steinCoeff_mul_pow {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
 /-- **Subgoal** (Theorem 2.6, T3.3: binomial series `√(1 - t) = 1 - ∑ A_m t^m` on `[0, 1]`). -/
 theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     Real.sqrt (1 - t) = 1 - ∑' m, steinCoeff m * t ^ m := by
-  have := @steinCoeff_nonneg
-  sorry
+  rcases lt_or_eq_of_le ht.2 with ht1 | rfl
+  · rw [(hasSum_steinCoeff_mul_pow ht.1 ht1).tsum_eq]; ring
+  have hev : ∀ᶠ x in 𝓝[<] (1 : ℝ), x ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT zero_lt_one
+  -- partial sums at `1` are at most `1`
+  have hbd : ∀ N, ∑ m ∈ Finset.range N, steinCoeff m ≤ 1 := fun N => by
+    have hc : Tendsto (fun x : ℝ => ∑ m ∈ Finset.range N, steinCoeff m * x ^ m) (𝓝[<] 1)
+        (𝓝 (∑ m ∈ Finset.range N, steinCoeff m * 1 ^ m)) :=
+      ((by fun_prop : Continuous fun x : ℝ => ∑ m ∈ Finset.range N, steinCoeff m * x ^ m).tendsto
+        1).mono_left nhdsWithin_le_nhds
+    simp only [one_pow, mul_one] at hc
+    refine le_of_tendsto hc (hev.mono fun x hx => ?_)
+    refine (sum_le_hasSum _ (fun m _ => mul_nonneg (steinCoeff_nonneg m)
+      (pow_nonneg hx.1.le m)) (hasSum_steinCoeff_mul_pow hx.1.le hx.2)).trans ?_
+    linarith [Real.sqrt_nonneg (1 - x)]
+  have hsum : Summable steinCoeff := summable_of_sum_range_le steinCoeff_nonneg hbd
+  have habel := Real.tendsto_tsum_powerSeries_nhdsWithin_lt hsum.hasSum.tendsto_sum_nat
+  have hlim : Tendsto (fun x : ℝ => ∑' m, steinCoeff m * x ^ m) (𝓝[<] 1) (𝓝 1) := by
+    have hc : Tendsto (fun x : ℝ => 1 - Real.sqrt (1 - x)) (𝓝[<] 1) (𝓝 (1 - Real.sqrt (1 - 1))) :=
+      ((continuous_const.sub (Real.continuous_sqrt.comp
+        (continuous_const.sub continuous_id))).tendsto 1).mono_left nhdsWithin_le_nhds
+    simp only [sub_self, Real.sqrt_zero, sub_zero] at hc
+    refine hc.congr' (hev.mono fun x hx => ?_)
+    exact (hasSum_steinCoeff_mul_pow hx.1.le hx.2).tsum_eq.symm
+  have h1 : ∑' m, steinCoeff m = 1 := tendsto_nhds_unique habel hlim
+  simp only [one_pow, mul_one, h1, sub_self, Real.sqrt_zero]
 
 /-- **Subgoal** (Theorem 2.6, T3.2: `∑_m A_m = 1`). -/
 theorem hasSum_steinCoeff : HasSum steinCoeff 1 := by
