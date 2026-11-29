@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:31:15Z",
+ "updated": "2026-11-29T00:32:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 59,
   "blocked": 133,
   "provisional": 14,
-  "done": 784
+  "done": 785
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 120,
   "provisional": 5,
-  "done": 708
+  "done": 709
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 109
+    "theorem": 110
    },
    "paperGoal": false,
    "verified": false,
@@ -8131,6 +8131,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
@@ -11787,6 +11788,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.potential_potential — subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "label": "potential_sub_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.6a: linearity a.e.: `g_α ⋆ f - g_α ⋆ f' = g_α ⋆ (f - f'",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.6a: linearity a.e.: `g_α ⋆ f - g_α ⋆ f' = g_α ⋆ (f - f')` a.e. for `f, f' ∈ L^p`, `p ≥ 1` (T1.4b)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselKernel::besselKernel.integrable",
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.potential_sub_ae — subgoal of Theorem 2.6, T1.6a: linearity a.e.: `g_α ⋆ f - g_α ⋆ f' = g_α ⋆ (f - f' (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -45025,6 +45061,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Bessel.Theorem29Steps",
    "kind": "uses"
   },
@@ -45721,6 +45762,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "kind": "hard"
   },
   {
@@ -48519,6 +48565,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49667,6 +49718,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -71105,6 +71161,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "kind": "hard"
   },
@@ -74420,6 +74481,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "kind": "hard"
   },
@@ -76281,6 +76347,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "kind": "hard"
   },
   {
@@ -79346,6 +79417,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
    "to": "Bessel.Theorem26Steps"
   },
@@ -79828,6 +79903,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",

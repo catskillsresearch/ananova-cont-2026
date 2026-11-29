@@ -295,6 +295,20 @@ theorem exists_schwartz_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {f : Rd d →
     exact ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h0 (fun n => zero_le) hle
 
+/-- **Subgoal** (Theorem 2.6, T1.6a: linearity a.e.: `g_α ⋆ f - g_α ⋆ f' = g_α ⋆ (f - f')` a.e.
+for `f, f' ∈ L^p`, `p ≥ 1` (T1.4b)). -/
+theorem potential_sub_ae {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {f f' : Rd d → ℝ} (hf : MemLp f p) (hf' : MemLp f' p) :
+    (fun x => BesselSpace.potential d α f x - BesselSpace.potential d α f' x) =ᵐ[volume]
+      BesselSpace.potential d α (fun x => f x - f' x) := by
+  have hK := besselKernel.integrable (d := d) hα
+  filter_upwards [ae_convolutionExistsAt_of_memLp hK hp hf,
+    ae_convolutionExistsAt_of_memLp hK hp hf'] with x h1 h2
+  rw [convolutionExistsAt_iff_integrable_swap] at h1 h2
+  simp only [ContinuousLinearMap.mul_apply'] at h1 h2
+  simp only [BesselSpace.potential, hα.ne', ite_false]
+  rw [← integral_sub h1 h2]; congr 1 with y; ring
+
 /-- **Subgoal** (Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing
 with Schwartz functions and Fourier inversion)). -/
 theorem potential_injective {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p)

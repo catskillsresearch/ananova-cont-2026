@@ -989,6 +989,7 @@ Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theo
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem29Steps
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem29Steps::theorem_2_9.continuous_potential
 Bessel.BesselKernel::besselKernel.integrableOn_profile -hard-> Bessel.BesselKernel
@@ -1129,6 +1130,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg
@@ -1688,6 +1690,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatS
 Bessel.Theorem26Steps -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
@@ -1918,6 +1921,7 @@ Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
@@ -6205,6 +6209,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg
@@ -6868,6 +6873,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg
@@ -7241,6 +7247,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg
