@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:08:45Z",
+ "updated": "2026-11-29T01:09:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 18,
-  "done": 801
+  "done": 802
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 9,
-  "done": 725
+  "done": 726
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 128
+    "theorem": 129
    },
    "paperGoal": false,
    "verified": false,
@@ -8085,6 +8085,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -9919,6 +9920,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_mul_testDeriv — subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "label": "integrable_prod_ball_rieszOdd",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4a0: integrability on `B_R × ℝ^d` of `e^{-2πi⟨x,ξ⟩} K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4a0: integrability on `B_R × ℝ^d` of `e^{-2πi⟨x,ξ⟩} K_j(y) (f(x - y) - f(x + y)) / 2` (T2.3a, T2.3b)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_prod_ball_rieszOdd — subgoal of Theorem 2.6, T2.4a0: integrability on `B_R × ℝ^d` of `e^{-2πi⟨x,ξ⟩} K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
@@ -46174,6 +46209,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "hard"
   },
@@ -49823,6 +49863,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50466,6 +50511,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
@@ -71864,6 +71914,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "hard"
   },
@@ -75274,6 +75329,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "hard"
   },
@@ -77230,6 +77290,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
    "kind": "hard"
   },
   {
@@ -80876,6 +80941,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul"
   },
@@ -81146,6 +81215,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",

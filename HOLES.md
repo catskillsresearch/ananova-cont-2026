@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T01:08:45Z  
-**`sorry` occurrences:** 178 · 59 open · 132 blocked · 801 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 9, 'done': 725} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T01:09:42Z  
+**`sorry` occurrences:** 178 · 59 open · 132 blocked · 802 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 9, 'done': 726} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -253,6 +253,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport` | subgoal of Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift` | subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv` | subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd` | subgoal of Theorem 2.6, T2.4a0: integrability on `B_R × ℝ^d` of `e^{-2πi⟨x,ξ⟩} K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd` | subgoal of Theorem 2.6, T2.3c: `g(x | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd` | subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere` | subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] | 1 |
