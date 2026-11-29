@@ -1368,11 +1368,71 @@ theorem fourier_steinOperator {d : ℕ} {f : Rd d → ℝ} (hf : Integrable f) (
     ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (steinOperator d f x : ℂ) =
       ((2 * Real.pi * ‖ξ‖ * (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
         ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ) := by
-  have := @fourier_potential
-  have := @sqrt_one_sub_eq
-  have := @hasSum_steinCoeff
-  have := @steinCoeff_nonneg
-  sorry
+  set e := fun x : Rd d => Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) with he_def
+  have he : ∀ x, ‖e x‖ = 1 := fun x => by simp [e, Complex.norm_exp]
+  have hec : Continuous e := by fun_prop
+  have hf1 : MemLp f 1 := memLp_one_iff_integrable.2 hf
+  set h : ℕ → Rd d → ℝ := fun m x => steinCoeff m * BesselSpace.potential d (2 * m) f x
+    with hh
+  set fh := ∫ x, e x * (f x : ℂ)
+  set a := 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2
+  have ha : 0 ≤ a := by positivity
+  set t := (1 + a)⁻¹
+  have hint : ∀ {g : Rd d → ℝ}, Integrable g → Integrable fun x => e x * (g x : ℂ) :=
+    fun hg => hg.ofReal.bdd_mul (c := 1) hec.aestronglyMeasurable
+      (Eventually.of_forall fun x => (he x).le)
+  have hpot : ∀ m : ℕ, Integrable (BesselSpace.potential d (2 * m) f) := fun m =>
+    memLp_one_iff_integrable.1 (memLp_potential_two_mul m le_rfl hf1).1
+  have hpotn : ∀ m : ℕ, ∫ x, ‖BesselSpace.potential d (2 * m) f x‖ ≤ ∫ x, ‖f x‖ := by
+    intro m
+    have h1 := integral_norm_eq_lintegral_enorm (hpot m).aestronglyMeasurable
+    have h2 := integral_norm_eq_lintegral_enorm hf.aestronglyMeasurable
+    rw [h1, h2, ← eLpNorm_one_eq_lintegral_enorm, ← eLpNorm_one_eq_lintegral_enorm]
+    exact ENNReal.toReal_mono hf1.eLpNorm_lt_top.ne (memLp_potential_two_mul m le_rfl hf1).2
+    all_goals first | exact hf.aestronglyMeasurable | exact (hpot m).aestronglyMeasurable
+  set F : ℕ → Rd d → ℂ := fun m x => e x * (h m x : ℂ) with hF
+  have hFi : ∀ m, Integrable (F m) := fun m => hint ((hpot m).const_mul _)
+  have hFs : Summable fun m => ∫ x, ‖F m x‖ := by
+    refine Summable.of_nonneg_of_le (fun m => integral_nonneg fun x => norm_nonneg _)
+      (fun m => ?_) (hasSum_steinCoeff.summable.mul_right (∫ x, ‖f x‖))
+    simp only [F, h, norm_mul, he, one_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (steinCoeff_nonneg m)]
+    rw [integral_const_mul]
+    exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hpotn m)
+      (steinCoeff_nonneg m)
+  have hterm : ∀ m, ∫ x, F m x = ((steinCoeff m * t ^ m : ℝ) : ℂ) * fh := by
+    intro m
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simp [F, h, steinCoeff]
+    have hα : 0 < 2 * (m : ℝ) := by positivity
+    have hfp := fourier_potential hα hf ξ
+    simp only [F, h, Complex.ofReal_mul]
+    simp_rw [← mul_assoc, mul_comm (e _) (steinCoeff m : ℂ), mul_assoc]
+    rw [integral_const_mul, hfp]
+    have : (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(2 * (m : ℝ) / 2)) = t ^ m := by
+      rw [show 2 * (m : ℝ) / 2 = m by ring, Real.rpow_neg (by positivity), Real.rpow_natCast,
+        inv_pow]
+    rw [this]
+  have hTm := (memLp_tsum_stein le_rfl hf1).1
+  have hsplit : ∀ x, e x * (steinOperator d f x : ℂ) =
+      e x * (f x : ℂ) - ∑' m, F m x := by
+    intro x
+    rw [show steinOperator d f x = f x - ∑' m, h m x from rfl, Complex.ofReal_sub,
+      Complex.ofReal_tsum, mul_sub, ← tsum_mul_left]
+  rw [show (∫ x, e x * (steinOperator d f x : ℂ)) = ∫ x, (e x * (f x : ℂ) - ∑' m, F m x) from
+    integral_congr_ae (Eventually.of_forall hsplit)]
+  rw [integral_sub (hint hf) (by
+      have := hint (memLp_one_iff_integrable.1 hTm)
+      refine this.congr (Eventually.of_forall fun x => ?_)
+      simp only [F, h, Complex.ofReal_tsum, tsum_mul_left]),
+    ← integral_tsum_of_summable_integral_norm hFi hFs]
+  simp_rw [hterm]
+  rw [tsum_mul_right, ← Complex.ofReal_tsum]
+  have ht : t ∈ Icc (0 : ℝ) 1 := ⟨by positivity, inv_le_one_of_one_le₀ (by linarith)⟩
+  have hs := sqrt_one_sub_eq ht
+  have hq := sqrt_one_sub_inv_eq ‖ξ‖
+  rw [abs_norm] at hq
+  rw [← hq, hs]; push_cast; ring
 
 /-! ### T4. `𝓛^p_1 ⊂ W^{1,p}` -/
 
