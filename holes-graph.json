@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T00:40:36Z",
+ "updated": "2026-11-29T00:41:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 179,
+ "sorryCount": 180,
  "counts": {
-  "open": 60,
+  "open": 61,
   "blocked": 132,
   "provisional": 14,
   "done": 791
@@ -15,7 +15,7 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 61,
   "blocked": 119,
   "provisional": 5,
   "done": 715
@@ -8006,10 +8006,11 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 20,
+   "sorryCount": 21,
    "holes": [
     "norm_potential",
     "tendsto_rieszKernel_sin",
+    "tendsto_riesz_ball_sub",
     "fourier_rieszTransform",
     "eLpNorm_two_rieszTransform_le",
     "weakType_one_rieszTransform",
@@ -8031,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 116
+    "theorem": 117
    },
    "paperGoal": false,
    "verified": false,
@@ -8157,6 +8158,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
@@ -8185,9 +8187,10 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "20 sorry: norm_potential, tendsto_rieszKernel_sin, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "21 sorry: norm_potential, tendsto_rieszKernel_sin, tendsto_riesz_ball_sub, fourier_rieszTransform, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, eLpNorm_steinOperator_le, fourier_steinOperator, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -12701,6 +12704,62 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.tendsto_rieszTruncation — subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "label": "tendsto_riesz_ball_sub",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_6.tendsto_riesz_ball_sub"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise, tail estimate)).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_6.tendsto_riesz_ball_sub — subgoal of Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 85.5,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "284 tokens; 5 binders; cites 2; heavy: Riesz",
+    "features": {
+     "tokens": 284,
+     "binders": 5,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [
+      "Riesz"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
@@ -46103,6 +46162,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "hard"
   },
@@ -49902,6 +49966,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50332,6 +50401,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50355,6 +50429,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
@@ -71583,6 +71662,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "hard"
   },
@@ -74933,6 +75017,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "kind": "hard"
   },
@@ -76829,6 +76918,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
    "kind": "hard"
   },
   {
@@ -80271,6 +80365,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps"
   },
@@ -80428,7 +80526,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
@@ -80441,6 +80539,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
@@ -87973,7 +88075,7 @@
    "T2": 1,
    "T3": 29,
    "T4": 25,
-   "T5": 5
+   "T5": 6
   },
   "blocked": {
    "T1": 1,

@@ -1043,6 +1043,26 @@ theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (
   have := @rieszKernel_bounds
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
+the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,
+tail estimate)). -/
+theorem tendsto_riesz_ball_sub {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ)
+    (ξ : Rd d) (hξ : ξ ≠ 0) :
+    Tendsto (fun R : ℝ =>
+        ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) : ℝ) : ℂ) *
+          (∫ y, ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
+            ∫ x in Metric.ball (0 : Rd d) R,
+              Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+                (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ)) -
+        ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ y in Metric.ball (0 : Rd d) R,
+            Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ) *
+          -(Complex.I * ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)))
+      atTop (𝓝 0) := by
+  have := @tendsto_integral_ball_odd
+  have := @norm_rieszOdd_le
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
 Schwartz `g` — stated through the `L²` pairing of the Fourier transforms). -/
