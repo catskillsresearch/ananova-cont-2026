@@ -914,6 +914,80 @@ theorem integral_rieszTransform_mul {d : ℕ} (hd : 0 < d) (j : Fin d)
     _ = -∫ x, f x * (c * ∫ y, K y * ((g (x - y) - g (x + y)) / 2)) := by
         rw [← integral_const_mul]; congr 2 with x; rw [integral_const_mul]; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b):
+`∫_{B_R} e^{-2πi⟨x,ξ⟩} R_j f =
+c_d ∫ K_j(y) ∫_{B_R} e^{-2πi⟨x,ξ⟩} (f(x - y) - f(x + y)) / 2 dx dy`). -/
+theorem integral_ball_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (R : ℝ) :
+    ∫ x in Metric.ball (0 : Rd d) R,
+        Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (rieszTransform d j f x : ℂ) =
+      ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) : ℝ) : ℂ) *
+        ∫ y, ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
+          ∫ x in Metric.ball (0 : Rd d) R, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+            (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ) := by
+  obtain ⟨C, hC0, hb⟩ := norm_rieszOdd_le hd j f
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2)
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  set e := fun x : Rd d => Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) with he_def
+  have he : ∀ x, ‖e x‖ = 1 := fun x => by simp [e, Complex.norm_exp]
+  have hec : Continuous e := by fun_prop
+  set μ := volume.restrict (Metric.ball (0 : Rd d) R)
+  have : IsFiniteMeasure μ := ⟨by simp [μ, measure_ball_lt_top]⟩
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  have hM : 0 ≤ M := apply_nonneg _ _
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  set B := (Metric.ball (0 : Rd d) 1).indicator (fun y => C * M * ‖y‖ ^ (-((d : ℝ) - 1)))
+  have hB : Integrable B := by
+    rw [integrable_indicator_iff measurableSet_ball]
+    refine integrableOn_ball_of_norm_le_rpow (C := C * M) (α := (d : ℝ) - 1) (by simp; omega)
+      (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+      ((measurable_norm.pow_const _).const_mul _).aestronglyMeasurable
+    rw [Real.norm_of_nonneg (by positivity)]
+  have hT1 : Integrable (fun p : Rd d × Rd d => ‖f (p.1 - p.2)‖) (μ.prod volume) := by
+    have hm : AEStronglyMeasurable (fun p : Rd d × Rd d => ‖f (p.1 - p.2)‖) (μ.prod volume) :=
+      (f.continuous.comp (continuous_fst.sub continuous_snd)).norm.aestronglyMeasurable
+    refine (integrable_prod_iff hm).2 ⟨Eventually.of_forall fun x =>
+      ((f.integrable (μ := volume)).comp_sub_left x).norm, ?_⟩
+    have : (fun x => ∫ y, ‖‖f (x - y)‖‖) = fun _ => ∫ y, ‖f y‖ := by
+      funext x; simp_rw [norm_norm]; exact integral_sub_left_eq_self (fun y => ‖f y‖) _ x
+    rw [this]; exact integrable_const _
+  have hT2 : Integrable (fun p : Rd d × Rd d => ‖f (p.1 + p.2)‖) (μ.prod volume) := by
+    have hm : AEStronglyMeasurable (fun p : Rd d × Rd d => ‖f (p.1 + p.2)‖) (μ.prod volume) :=
+      (f.continuous.comp (continuous_fst.add continuous_snd)).norm.aestronglyMeasurable
+    refine (integrable_prod_iff hm).2 ⟨Eventually.of_forall fun x =>
+      ((f.integrable (μ := volume)).comp_add_left x).norm, ?_⟩
+    have : (fun x => ∫ y, ‖‖f (x + y)‖‖) = fun _ => ∫ y, ‖f y‖ := by
+      funext x; simp_rw [norm_norm]; exact integral_add_left_eq_self (fun y => ‖f y‖) x
+    rw [this]; exact integrable_const _
+  have hB' : Integrable (fun p : Rd d × Rd d => (1 : ℝ) * B p.2) (μ.prod volume) :=
+    (integrable_const (1 : ℝ)).mul_prod hB
+  set F : Rd d → Rd d → ℂ := fun x y =>
+    e x * ((K y * ((f (x - y) - f (x + y)) / 2) : ℝ) : ℂ) with hF_def
+  have hFm : AEStronglyMeasurable (Function.uncurry F) (μ.prod volume) :=
+    ((hec.measurable.comp measurable_fst).mul (Complex.measurable_ofReal.comp
+      (((measurable_rieszKernel j).comp measurable_snd).mul
+        (((f.continuous.comp (continuous_fst.sub continuous_snd)).sub
+          (f.continuous.comp (continuous_fst.add continuous_snd))).div_const 2).measurable)))
+      |>.aestronglyMeasurable
+  have hF : Integrable (Function.uncurry F) (μ.prod volume) := by
+    refine Integrable.mono' (hB'.add (hT1.add hT2 |>.const_mul C)) hFm
+      (Eventually.of_forall fun p => ?_)
+    have := hb p.1 p.2
+    simp only [Function.uncurry, F, Pi.add_apply]
+    rw [norm_mul, he, one_mul, Complex.norm_real]
+    linarith
+  simp only [rieszTransform_eq_odd hd j f]
+  calc ∫ x in Metric.ball (0 : Rd d) R,
+        e x * ((c * ∫ y, K y * ((f (x - y) - f (x + y)) / 2) : ℝ) : ℂ)
+      = ∫ x in Metric.ball (0 : Rd d) R, (c : ℂ) * ∫ y, F x y := by
+        congr 1 with x
+        rw [Complex.ofReal_mul, ← integral_complex_ofReal, integral_const_mul]; ring
+    _ = (c : ℂ) * ∫ y, ∫ x in Metric.ball (0 : Rd d) R, F x y := by
+        rw [integral_const_mul, integral_integral_swap hF]
+    _ = _ := by
+        congr 1; congr 1 with y
+        rw [← integral_const_mul]; congr 1 with x; simp only [F, e, K]; push_cast; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
 Schwartz `g` — stated through the `L²` pairing of the Fourier transforms). -/

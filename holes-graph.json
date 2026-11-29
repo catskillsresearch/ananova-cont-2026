@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:36:15Z",
+ "updated": "2026-11-29T00:37:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 14,
-  "done": 789
+  "done": 790
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 5,
-  "done": 713
+  "done": 714
  },
  "untagged": [],
  "legend": {
@@ -8030,7 +8030,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 113
+    "theorem": 114
    },
    "paperGoal": false,
    "verified": false,
@@ -8084,6 +8084,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -9970,6 +9971,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_rieszOdd — subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "label": "integral_ball_rieszTransform",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b): `∫_{B_R} e^{-2πi⟨x,ξ⟩} R_j f = c_d ∫ K_j(y) ∫_{B_R} e^{-2πi⟨x,ξ⟩} (f(x - y) - f(x + y)) / 2 dx dy`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_ball_rieszTransform — subgoal of Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -45614,6 +45650,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -49203,6 +49244,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49748,6 +49794,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49925,6 +49976,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "uses"
   },
   {
@@ -71049,6 +71105,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -74384,6 +74445,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "kind": "hard"
   },
@@ -76265,6 +76331,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
   {
@@ -79808,6 +79879,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel"
   },
@@ -80040,6 +80115,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps"
   },
@@ -80106,6 +80185,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
