@@ -629,7 +629,26 @@ theorem lintegral_sub_sq_le_two_mul {Ω : Type*} [MeasurableSpace Ω] (μ : Meas
     ∫⁻ ω, (∫⁻ u, ‖f u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ ≤
       2 * ∫⁻ ω, (∫⁻ u, ‖f u ω - g u ω‖ₑ ^ 2 ∂ν) ∂μ +
         2 * ∫⁻ ω, (∫⁻ u, ‖g u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ := by
-  sorry
+  have hpt : ∀ u ω, ‖f u ω - h u ω‖ₑ ^ 2 ≤
+      2 * ‖f u ω - g u ω‖ₑ ^ 2 + 2 * ‖g u ω - h u ω‖ₑ ^ 2 := by
+    intro u ω
+    calc ‖f u ω - h u ω‖ₑ ^ 2 ≤ (‖f u ω - g u ω‖ₑ + ‖g u ω - h u ω‖ₑ) ^ 2 := by
+          gcongr
+          rw [show f u ω - h u ω = (f u ω - g u ω) + (g u ω - h u ω) by abel]
+          exact enorm_add_le _ _
+      _ ≤ _ := ennreal_add_sq_le _ _
+  calc ∫⁻ ω, (∫⁻ u, ‖f u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ
+      ≤ ∫⁻ ω, (2 * ∫⁻ u, ‖f u ω - g u ω‖ₑ ^ 2 ∂ν + 2 * ∫⁻ u, ‖g u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ := by
+        refine lintegral_mono fun ω => ?_
+        calc ∫⁻ u, ‖f u ω - h u ω‖ₑ ^ 2 ∂ν
+            ≤ ∫⁻ u, (2 * ‖f u ω - g u ω‖ₑ ^ 2 + 2 * ‖g u ω - h u ω‖ₑ ^ 2) ∂ν :=
+              lintegral_mono fun u => hpt u ω
+          _ = _ := by
+              rw [lintegral_add_left' ((hfg' ω).const_mul 2), lintegral_const_mul' _ _ (by simp),
+                lintegral_const_mul' _ _ (by simp)]
+    _ = _ := by
+        rw [lintegral_add_left' (hfg.const_mul 2), lintegral_const_mul' _ _ (by simp),
+          lintegral_const_mul' _ _ (by simp)]
 
 /-- **Subgoal** (L2.M, elementary integrands are progressive). -/
 theorem isProgressive_elementaryValue {k : ℕ} {s : Fin (k + 1) → ℝ}
