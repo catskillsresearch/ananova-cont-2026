@@ -513,8 +513,33 @@ theorem tendsto_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) (f : Schwartz
     ∃ L : ℝ, Tendsto (fun ε => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
       ∫ y in {y : Rd d | ε ≤ ‖y‖}, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * f (x - y))
       (𝓝[>] 0) (𝓝 L) := by
-  have := @rieszKernel_bounds
-  sorry
+  set g := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2)
+  have hg := integrable_rieszOdd hd j f x
+  refine ⟨Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) * ∫ y, g y, ?_⟩
+  refine Tendsto.const_mul _ ?_
+  have hS : ∀ ε : ℝ, MeasurableSet {y : Rd d | ε ≤ ‖y‖} := fun ε =>
+    measurableSet_le measurable_const measurable_norm
+  have hlim : Tendsto (fun ε : ℝ => ∫ y, {y : Rd d | ε ≤ ‖y‖}.indicator g y) (𝓝[>] 0)
+      (𝓝 (∫ y, g y)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun y => ‖g y‖)
+      (Eventually.of_forall fun ε => hg.aestronglyMeasurable.indicator (hS ε))
+      (Eventually.of_forall fun ε => Eventually.of_forall fun y => norm_indicator_le_norm_self _ _)
+      hg.norm (Eventually.of_forall fun y => ?_)
+    by_cases hy : y = 0
+    · subst hy
+      have h0 : g 0 = 0 := by simp [g, Rd.coord]
+      have : ∀ ε : ℝ, {y : Rd d | ε ≤ ‖y‖}.indicator g 0 = 0 := fun ε => by
+        by_cases h : (0 : Rd d) ∈ {y : Rd d | ε ≤ ‖y‖}
+        · rw [indicator_of_mem h, h0]
+        · rw [indicator_of_notMem h]
+      simp only [this, h0]; exact tendsto_const_nhds
+    · have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [Ioo_mem_nhdsGT hy0] with ε hε
+      rw [indicator_of_mem (show ε ≤ ‖y‖ from hε.2.le)]
+  refine hlim.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  rw [integral_indicator (hS ε), setIntegral_rieszTruncation_eq_half hd j f x hε]
 
 /-- **Subgoal** (Theorem 2.6, T2.3: antisymmetry `∫ (R_j f) g = -∫ f (R_j g)` for Schwartz
 `f, g`). -/
