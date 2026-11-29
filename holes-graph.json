@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:46:23Z",
+ "updated": "2026-11-29T00:52:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 60,
   "blocked": 132,
   "provisional": 15,
-  "done": 791
+  "done": 792
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 119,
   "provisional": 6,
-  "done": 715
+  "done": 716
  },
  "untagged": [],
  "legend": {
@@ -14610,7 +14610,7 @@
     "exists_continuous_isL2ItoIntegral"
    ],
    "declKinds": {
-    "theorem": 65,
+    "theorem": 66,
     "def": 3
    },
    "paperGoal": false,
@@ -14636,6 +14636,7 @@
     "Main.ItoL2Theory::itoL2.dyadicGrid_props",
     "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
+    "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
     "Main.ItoL2Theory::itoL2.exists_bounded_approx",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
@@ -15340,6 +15341,39 @@
    ],
    "blockers": [],
    "detail": "proved: itoL2.elementary_sub_same_grid — subgoal of L2.M, common refinement, step 3: linearity on a common grid (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
+   "label": "ennreal_add_sq_le",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of L2.M helper: `(x + y",
+   "parentGoal": "Main.ItoL2Theory",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (L2.M helper: `(x + y)² ≤ 2x² + 2y²` in `ℝ≥0∞`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.DoobL2",
+    "Main.IsL2ItoIntegral",
+    "Main.Proposition53Steps",
+    "Main.Theorem52PathSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: itoL2.ennreal_add_sq_le — subgoal of L2.M helper: `(x + y (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
@@ -52179,6 +52213,11 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
    "kind": "hard"
   },
@@ -53789,6 +53828,11 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
    "kind": "hard"
   },
@@ -54856,6 +54900,11 @@
    "from": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
    "to": "Main.ItoL2Theory::itoL2.exists_elementary_sub",
    "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
+   "to": "Main.ItoL2Theory",
+   "kind": "subgoal"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
@@ -57290,6 +57339,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
    "kind": "hard"
   },
   {
@@ -61800,6 +61854,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
    "kind": "hard"
   },
   {
@@ -81038,6 +81097,10 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy"
   },
   {
@@ -81478,6 +81541,10 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy"
   },
   {
@@ -81891,6 +81958,10 @@
   {
    "from": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid",
    "to": "Main.ItoL2Theory::itoL2.exists_elementary_sub"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le",
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_bounded_approx",
@@ -82883,6 +82954,10 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -84423,6 +84498,10 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.elementary_sub_same_grid"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
   },
   {
    "from": "Main.Theorem52PathSteps",

@@ -608,6 +608,18 @@ theorem ae_eq_of_tendsto_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     (hXY : Tendsto (fun n => eLpNorm (X n - Y n) 2 μ) atTop (𝓝 0)) : I =ᵐ[μ] I' := by
   sorry
 
+/-- **Subgoal** (L2.M helper: `(x + y)² ≤ 2x² + 2y²` in `ℝ≥0∞`). -/
+theorem ennreal_add_sq_le (x y : ℝ≥0∞) : (x + y) ^ 2 ≤ 2 * x ^ 2 + 2 * y ^ 2 := by
+  rcases eq_or_ne x ⊤ with rfl | hx
+  · simp
+  rcases eq_or_ne y ⊤ with rfl | hy
+  · simp
+  lift x to NNReal using hx
+  lift y to NNReal using hy
+  have h : (x + y) ^ 2 ≤ 2 * x ^ 2 + 2 * y ^ 2 := by
+    rw [← mul_add]; exact add_sq_le
+  exact_mod_cast h
+
 /-- **Subgoal** (L2.M, triangle inequality in `L²(dℙ ⊗ ds)`, squared form):
 `∫∫ |f - h|² ≤ 2 ∫∫ |f - g|² + 2 ∫∫ |g - h|²`. -/
 theorem lintegral_sub_sq_le_two_mul {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
