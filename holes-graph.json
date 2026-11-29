@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:28:22Z",
+ "updated": "2026-11-29T00:29:19Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 180,
  "counts": {
   "open": 60,
   "blocked": 133,
   "provisional": 14,
-  "done": 781
+  "done": 782
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 120,
   "provisional": 5,
-  "done": 705
+  "done": 706
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 107
+    "theorem": 108
    },
    "paperGoal": false,
    "verified": false,
@@ -8083,6 +8083,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
@@ -9866,6 +9867,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_mul_testDeriv — subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "label": "integrable_prod_rieszOdd",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.3c: `g(x",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.3c: `g(x) K_j(y) (f(x - y) - f(x + y)) / 2` is integrable on `ℝ^d × ℝ^d` (T2.3b), so Fubini applies).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_prod_rieszOdd — subgoal of Theorem 2.6, T2.3c: `g(x (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
@@ -45432,6 +45468,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -48976,6 +49017,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49267,6 +49313,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "uses"
   },
@@ -49494,6 +49545,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -70772,6 +70828,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -74077,6 +74138,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "kind": "hard"
   },
@@ -75928,6 +75994,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "hard"
   },
   {
@@ -79432,6 +79503,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd"
   },
@@ -79561,6 +79636,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
   },
   {
@@ -79653,7 +79732,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",

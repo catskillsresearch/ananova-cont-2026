@@ -631,6 +631,64 @@ theorem norm_rieszOdd_le {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd
     rw [norm_div, Real.norm_two]
     exact (div_le_self (norm_nonneg _) one_le_two).trans (norm_sub_le _ _)
 
+/-- **Subgoal** (Theorem 2.6, T2.3c: `g(x) K_j(y) (f(x - y) - f(x + y)) / 2` is integrable on
+`ℝ^d × ℝ^d` (T2.3b), so Fubini applies). -/
+theorem integrable_prod_rieszOdd {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f g : SchwartzMap (Rd d) ℝ) :
+    Integrable (fun p : Rd d × Rd d => g p.1 *
+      (Rd.coord j p.2 / ‖p.2‖ ^ ((d : ℝ) + 1) * ((f (p.1 - p.2) - f (p.1 + p.2)) / 2)))
+      (volume.prod volume) := by
+  obtain ⟨C, hC0, hb⟩ := norm_rieszOdd_le hd j f
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  have hM : 0 ≤ M := apply_nonneg _ _
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  set B := (Metric.ball (0 : Rd d) 1).indicator (fun y => C * M * ‖y‖ ^ (-((d : ℝ) - 1)))
+  have hB : Integrable B := by
+    rw [integrable_indicator_iff measurableSet_ball]
+    refine integrableOn_ball_of_norm_le_rpow (C := C * M) (α := (d : ℝ) - 1) (by simp; omega)
+      (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+      ((measurable_norm.pow_const _).const_mul _).aestronglyMeasurable
+    rw [Real.norm_of_nonneg (by positivity)]
+  have hT1 : Integrable (fun p : Rd d × Rd d => ‖g p.1‖ * ‖f (p.1 - p.2)‖)
+      (volume.prod volume) := by
+    have hm : AEStronglyMeasurable (fun p : Rd d × Rd d => ‖g p.1‖ * ‖f (p.1 - p.2)‖)
+        (volume.prod volume) := ((g.continuous.comp continuous_fst).norm.mul
+          (f.continuous.comp (continuous_fst.sub continuous_snd)).norm).aestronglyMeasurable
+    refine (integrable_prod_iff hm).2 ⟨Eventually.of_forall fun x =>
+      ((f.integrable (μ := volume)).comp_sub_left x).norm.const_mul ‖g x‖, ?_⟩
+    have : (fun x => ∫ y, ‖‖g x‖ * ‖f (x - y)‖‖) = fun x => ‖g x‖ * ∫ y, ‖f y‖ := by
+      funext x; simp_rw [norm_mul, norm_norm]
+      rw [integral_const_mul, integral_sub_left_eq_self (fun y => ‖f y‖)]
+    rw [this]; exact (g.integrable (μ := volume)).norm.mul_const _
+  have hT2 : Integrable (fun p : Rd d × Rd d => ‖g p.1‖ * ‖f (p.1 + p.2)‖)
+      (volume.prod volume) := by
+    have hm : AEStronglyMeasurable (fun p : Rd d × Rd d => ‖g p.1‖ * ‖f (p.1 + p.2)‖)
+        (volume.prod volume) := ((g.continuous.comp continuous_fst).norm.mul
+          (f.continuous.comp (continuous_fst.add continuous_snd)).norm).aestronglyMeasurable
+    refine (integrable_prod_iff hm).2 ⟨Eventually.of_forall fun x =>
+      ((f.integrable (μ := volume)).comp_add_left x).norm.const_mul ‖g x‖, ?_⟩
+    have : (fun x => ∫ y, ‖‖g x‖ * ‖f (x + y)‖‖) = fun x => ‖g x‖ * ∫ y, ‖f y‖ := by
+      funext x; simp_rw [norm_mul, norm_norm]
+      rw [integral_const_mul, integral_add_left_eq_self (fun y => ‖f y‖)]
+    rw [this]; exact (g.integrable (μ := volume)).norm.mul_const _
+  have hgB : Integrable (fun p : Rd d × Rd d => ‖g p.1‖ * B p.2) (volume.prod volume) :=
+    (g.integrable (μ := volume)).norm.mul_prod hB
+  have hmeas : AEStronglyMeasurable (fun p : Rd d × Rd d => g p.1 *
+      (Rd.coord j p.2 / ‖p.2‖ ^ ((d : ℝ) + 1) * ((f (p.1 - p.2) - f (p.1 + p.2)) / 2)))
+      (volume.prod volume) :=
+    ((g.continuous.measurable.comp measurable_fst).mul
+      (((measurable_rieszKernel j).comp measurable_snd).mul
+        (((f.continuous.comp (continuous_fst.sub continuous_snd)).sub
+          (f.continuous.comp (continuous_fst.add continuous_snd))).div_const 2).measurable))
+      |>.aestronglyMeasurable
+  refine Integrable.mono' (hgB.add ((hT1.add hT2).const_mul C)) hmeas
+    (Eventually.of_forall fun p => ?_)
+  rw [norm_mul]
+  calc ‖g p.1‖ * ‖Rd.coord j p.2 / ‖p.2‖ ^ ((d : ℝ) + 1) * ((f (p.1 - p.2) - f (p.1 + p.2)) / 2)‖
+      ≤ ‖g p.1‖ * (B p.2 + C * (‖f (p.1 - p.2)‖ + ‖f (p.1 + p.2)‖)) :=
+        mul_le_mul_of_nonneg_left (hb _ _) (norm_nonneg _)
+    _ = _ := by simp only [Pi.add_apply]; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.3: antisymmetry `∫ (R_j f) g = -∫ f (R_j g)` for Schwartz
 `f, g`). -/
 theorem integral_rieszTransform_mul {d : ℕ} (hd : 0 < d) (j : Fin d)

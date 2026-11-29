@@ -1080,6 +1080,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivat
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero
@@ -1789,6 +1790,7 @@ Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add
+Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
@@ -1847,6 +1849,7 @@ Bessel.Theorem26Steps::theorem_2_6.list_get_cons -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm
 Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero -hard-> Bessel.Theorem26Steps
@@ -1893,6 +1896,7 @@ Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
@@ -6148,6 +6152,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_ze
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero
@@ -6809,6 +6814,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDer
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero
@@ -7180,6 +7186,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWe
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero
