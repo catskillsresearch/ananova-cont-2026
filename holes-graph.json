@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T23:59:03Z",
+ "updated": "2026-11-29T00:01:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 185,
  "counts": {
   "open": 57,
   "blocked": 141,
   "provisional": 14,
-  "done": 764
+  "done": 765
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 128,
   "provisional": 5,
-  "done": 688
+  "done": 689
  },
  "untagged": [],
  "legend": {
@@ -8037,7 +8037,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 95
+    "theorem": 96
    },
    "paperGoal": false,
    "verified": false,
@@ -8132,6 +8132,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+    "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
@@ -11710,6 +11711,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "label": "ring_choose_mul_succ",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T3.3a: `(m+1",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T3.3a: `(m+1) binom(r, m+1) = binom(r, m) (r - m)`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ring_choose_mul_succ — subgoal of Theorem 2.6, T3.3a: `(m+1 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -45362,6 +45396,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -49249,6 +49288,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -70482,6 +70526,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -73727,6 +73776,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -75518,6 +75572,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
   {
@@ -77751,6 +77810,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
   },
   {
@@ -78972,6 +79035,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -85811,6 +85878,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
   },
   {
@@ -86364,6 +86435,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

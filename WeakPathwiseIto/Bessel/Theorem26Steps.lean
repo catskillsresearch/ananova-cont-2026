@@ -467,6 +467,15 @@ theorem steinCoeff_nonneg (m : ℕ) : 0 ≤ steinCoeff m := by
     exact div_nonneg (by positivity) (mul_nonneg (mul_nonneg (by linarith) (by positivity))
       (by positivity))
 
+/-- **Subgoal** (Theorem 2.6, T3.3a: `(m+1) binom(r, m+1) = binom(r, m) (r - m)`). -/
+theorem ring_choose_mul_succ (r : ℝ) (m : ℕ) :
+    ((m : ℝ) + 1) * Ring.choose r (m + 1) = Ring.choose r m * (r - m) := by
+  have := Ring.choose_smul_choose r (Nat.le_succ m)
+  rw [Nat.choose_succ_self_right, show m.succ - m = 1 by omega, Ring.choose_one_right,
+    nsmul_eq_mul] at this
+  push_cast at this
+  exact this
+
 /-- **Subgoal** (Theorem 2.6, T3.3: binomial series `√(1 - t) = 1 - ∑ A_m t^m` on `[0, 1]`). -/
 theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     Real.sqrt (1 - t) = 1 - ∑' m, steinCoeff m * t ^ m := by
