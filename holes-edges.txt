@@ -1133,6 +1133,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
@@ -1843,6 +1844,7 @@ Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
@@ -1906,11 +1908,13 @@ Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
@@ -1930,6 +1934,7 @@ Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
@@ -6187,6 +6192,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
@@ -6845,6 +6851,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
@@ -7213,6 +7220,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTran
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
