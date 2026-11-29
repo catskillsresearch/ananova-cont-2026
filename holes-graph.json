@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T01:06:31Z",
+ "updated": "2026-11-29T01:07:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
-  "provisional": 16,
+  "provisional": 17,
   "done": 801
  },
  "goalCounts": {
@@ -17,7 +17,7 @@
  "subgoalCounts": {
   "open": 59,
   "blocked": 119,
-  "provisional": 7,
+  "provisional": 8,
   "done": 725
  },
  "untagged": [],
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 126
+    "theorem": 127
    },
    "paperGoal": false,
    "verified": false,
@@ -8164,6 +8164,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
@@ -8195,6 +8196,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
@@ -12896,6 +12898,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "label": "tendsto_integral_sin_mul_div",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c7: `∫_0^M sin(a r) / r dr → (π/2) sign a` as `M → ∞`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "provisional",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_6.tendsto_integral_sin_mul_div — subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
@@ -46489,6 +46527,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "hard"
   },
@@ -49848,9 +49891,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -50809,6 +50862,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -72129,6 +72187,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "hard"
   },
@@ -75529,6 +75592,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "hard"
   },
@@ -77475,6 +77543,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "kind": "hard"
   },
   {
@@ -80764,8 +80837,12 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -81153,6 +81230,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "to": "Bessel.Theorem26Steps"
   },
   {

@@ -1116,6 +1116,22 @@ theorem exists_bound_integral_sin_div :
     change |∫ u in (0 : ℝ)..(-X), Real.sin u / u| ≤ _ at this
     rwa [integral_sin_div_neg, abs_neg] at this
 
+/-- **Subgoal** (Theorem 2.6, T2.4c7: `∫_0^M sin(a r) / r dr → (π/2) sign a` as `M → ∞`). -/
+theorem tendsto_integral_sin_mul_div (a : ℝ) :
+    Tendsto (fun M : ℝ => ∫ r in (0 : ℝ)..M, Real.sin (a * r) / r) atTop
+      (𝓝 (Real.pi / 2 * (SignType.sign a : ℝ))) := by
+  simp_rw [integral_sin_mul_div_eq]
+  rcases lt_trichotomy a 0 with ha | rfl | ha
+  · have h := tendsto_integral_sin_div.comp (tendsto_id.const_mul_atTop (neg_pos.2 ha))
+    have h' := h.neg
+    rw [sign_neg ha, SignType.coe_neg_one, mul_neg_one]
+    refine h'.congr fun M => ?_
+    simp only [Function.comp_apply, id]
+    rw [← integral_sin_div_neg]; congr 1; ring
+  · simp
+  · rw [sign_pos ha, SignType.coe_one, mul_one]
+    exact tendsto_integral_sin_div.comp (tendsto_id.const_mul_atTop ha)
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
