@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:27:25Z  
-**`sorry` occurrences:** 180 · 60 open · 133 blocked · 780 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 120, 'provisional': 5, 'done': 704} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:28:22Z  
+**`sorry` occurrences:** 180 · 60 open · 133 blocked · 781 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 120, 'provisional': 5, 'done': 705} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -289,6 +289,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` | subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` | subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_potential` | subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6 | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le` | subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq` | subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution` | subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.order_add_single` | subgoal of Theorem 2.6, T6.2 helper | 0 |

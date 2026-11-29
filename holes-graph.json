@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:27:25Z",
+ "updated": "2026-11-29T00:28:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 180,
  "counts": {
   "open": 60,
   "blocked": 133,
   "provisional": 14,
-  "done": 780
+  "done": 781
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 120,
   "provisional": 5,
-  "done": 704
+  "done": 705
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 106
+    "theorem": 107
    },
    "paperGoal": false,
    "verified": false,
@@ -8122,6 +8122,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -11441,6 +11442,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "label": "norm_rieszOdd_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b) plus `C (|f(x - y)| + |f(x + y)|)`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.norm_rieszOdd_le — subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -45591,6 +45627,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -49450,6 +49491,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49547,6 +49593,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "kind": "uses"
   },
   {
@@ -49682,6 +49733,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "kind": "uses"
   },
   {
@@ -70911,6 +70967,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -74211,6 +74272,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -76057,6 +76123,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "kind": "hard"
   },
   {
@@ -79581,6 +79652,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "to": "Bessel.Theorem26Steps"
   },
@@ -79626,6 +79701,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
   },
   {
@@ -79667,6 +79746,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",

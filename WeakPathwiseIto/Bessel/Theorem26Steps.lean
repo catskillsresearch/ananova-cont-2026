@@ -574,6 +574,63 @@ theorem rieszTransform_eq_odd {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMa
   filter_upwards [self_mem_nhdsWithin] with ε hε
   rw [integral_indicator (hS ε), setIntegral_rieszTruncation_eq_half hd j f x hε]
 
+/-- **Subgoal** (Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the
+unit ball (T2.1, T2.2b) plus `C (|f(x - y)| + |f(x + y)|)`). -/
+theorem norm_rieszOdd_le {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x y : Rd d,
+      ‖Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2)‖ ≤
+        (Metric.ball (0 : Rd d) 1).indicator
+          (fun y => C * SchwartzMap.seminorm ℝ 0 1 f * ‖y‖ ^ (-((d : ℝ) - 1))) y +
+        C * (‖f (x - y)‖ + ‖f (x + y)‖) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  have hK0 : K 0 = 0 := by simp [K, Rd.coord]
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (K y)]
+  have hM : 0 ≤ M := apply_nonneg _ _
+  refine ⟨C, hC0, fun x y => ?_⟩
+  have hI : 0 ≤ (Metric.ball (0 : Rd d) 1).indicator
+      (fun y => C * M * ‖y‖ ^ (-((d : ℝ) - 1))) y :=
+    indicator_nonneg (fun _ _ => by positivity) _
+  by_cases hy : y = 0
+  · subst hy
+    show ‖K 0 * _‖ ≤ _
+    rw [hK0, zero_mul, norm_zero]; positivity
+  have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+  by_cases hb : y ∈ Metric.ball (0 : Rd d) 1
+  · rw [indicator_of_mem hb]
+    refine le_add_of_le_of_nonneg ?_ (by positivity)
+    have hL : ‖f (x - y) - f (x + y)‖ ≤ M * (2 * ‖y‖) := by
+      refine (schwartz_norm_sub_le f _ _).trans (le_of_eq ?_)
+      rw [show x - y - (x + y) = (-2 : ℝ) • y by module, norm_smul]; norm_num; exact Or.inl rfl
+    rw [Real.norm_eq_abs] at hL
+    show ‖K y * _‖ ≤ _
+    rw [norm_mul, Real.norm_eq_abs (K y), Real.norm_eq_abs,
+      abs_div (f (x - y) - f (x + y)) 2, abs_two]
+    calc |K y| * (|f (x - y) - f (x + y)| / 2) ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (M * ‖y‖) := by
+          gcongr
+          · exact (hC y hy).1
+          · linarith
+      _ = C * M * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+          rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
+  · rw [indicator_of_notMem hb, zero_add]
+    have hy1 : 1 ≤ ‖y‖ := by simpa using hb
+    have hK1 : ‖K y‖ ≤ C := by
+      rw [Real.norm_eq_abs]
+      refine (hC y hy).1.trans ?_
+      have : ‖y‖ ^ (-(d : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hy1 (by simp)
+      nlinarith
+    show ‖K y * _‖ ≤ _
+    rw [norm_mul]
+    refine mul_le_mul hK1 ?_ (norm_nonneg _) hC0
+    rw [norm_div, Real.norm_two]
+    exact (div_le_self (norm_nonneg _) one_le_two).trans (norm_sub_le _ _)
+
 /-- **Subgoal** (Theorem 2.6, T2.3: antisymmetry `∫ (R_j f) g = -∫ f (R_j g)` for Schwartz
 `f, g`). -/
 theorem integral_rieszTransform_mul {d : ℕ} (hd : 0 < d) (j : Fin d)
