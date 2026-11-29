@@ -988,6 +988,51 @@ theorem integral_ball_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d)
         congr 1; congr 1 with y
         rw [← integral_const_mul]; congr 1 with x; simp only [F, e, K]; push_cast; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4b: for fixed `y`, the inner integral tends as `R → ∞` to
+`-i sin(2π⟨y,ξ⟩) f̂(ξ)` (translation: `∫ e^{-2πi⟨x,ξ⟩} f(x ∓ y) dx = e^{∓2πi⟨y,ξ⟩} f̂(ξ)`)). -/
+theorem tendsto_integral_ball_odd {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (ξ y : Rd d) :
+    Tendsto (fun R : ℝ => ∫ x in Metric.ball (0 : Rd d) R,
+        Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+          (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ)) atTop
+      (𝓝 (-(Complex.I * (Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℂ)) *
+        ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ))) := by
+  set e := fun x : Rd d => Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) with he_def
+  have he : ∀ x, ‖e x‖ = 1 := fun x => by simp [e, Complex.norm_exp]
+  have hec : Continuous e := by fun_prop
+  have hI : ∀ z : Rd d, Integrable (fun x => e x * (f (x + z) : ℂ)) := fun z =>
+    ((f.integrable (μ := volume)).comp_add_right z).ofReal.bdd_mul (c := 1)
+      hec.aestronglyMeasurable (Eventually.of_forall fun x => (he x).le)
+  have hshift : ∀ z : Rd d, ∫ x, e x * (f (x + z) : ℂ) = e (-z) * ∫ x, e x * (f x : ℂ) := by
+    intro z
+    rw [← integral_sub_right_eq_self (fun x => e x * (f (x + z) : ℂ)) z, ← integral_const_mul]
+    congr 1 with x
+    simp only [sub_add_cancel, e, ← mul_assoc, ← Complex.exp_add]
+    congr 2
+    simp only [inner_sub_left, inner_neg_left]; push_cast; ring
+  set h := fun x => e x * (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ) with hh
+  have hh_eq : h = fun x => (e x * (f (x + -y) : ℂ) - e x * (f (x + y) : ℂ)) / 2 := by
+    funext x; simp only [h, ← sub_eq_add_neg]; push_cast; ring
+  have hhi : Integrable h := by rw [hh_eq]; exact ((hI _).sub (hI _)).div_const 2
+  have hlim : Tendsto (fun R : ℝ => ∫ x in Metric.ball (0 : Rd d) R, h x) atTop
+      (𝓝 (∫ x, h x)) := by
+    have hS : ∀ R : ℝ, MeasurableSet (Metric.ball (0 : Rd d) R) := fun R => measurableSet_ball
+    simp_rw [← integral_indicator (hS _)]
+    refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖h x‖)
+      (Eventually.of_forall fun R => hhi.aestronglyMeasurable.indicator (hS R))
+      (Eventually.of_forall fun R => Eventually.of_forall fun x => norm_indicator_le_norm_self _ _)
+      hhi.norm (Eventually.of_forall fun x => ?_)
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop ‖x‖] with R hR
+    rw [indicator_of_mem (by simpa using hR)]
+  convert hlim using 2
+  rw [hh_eq, integral_div, integral_sub (hI _) (hI _), hshift, hshift, neg_neg]
+  have e1 : e y = Complex.exp (-((2 * Real.pi * ⟪y, ξ⟫ : ℝ) : ℂ) * Complex.I) := rfl
+  have e2 : e (-y) = Complex.exp (((2 * Real.pi * ⟪y, ξ⟫ : ℝ) : ℂ) * Complex.I) := by
+    simp only [e, inner_neg_left]; push_cast; ring_nf
+  rw [e1, e2, ← Complex.ofReal_neg, Complex.exp_mul_I, Complex.exp_mul_I, ← Complex.ofReal_cos,
+    ← Complex.ofReal_sin, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg, Real.sin_neg]
+  simp only [e]; push_cast; ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4: the Fourier multiplier of `R_j` is `-i ξ_j/|ξ|` (with
 `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), in the weak form `∫ (R_j f) ĝ = ∫ f̂ (multiplier · g)` against
 Schwartz `g` — stated through the `L²` pairing of the Fourier transforms). -/

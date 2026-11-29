@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:37:33Z",
+ "updated": "2026-11-29T00:39:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 14,
-  "done": 790
+  "done": 791
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 5,
-  "done": 714
+  "done": 715
  },
  "untagged": [],
  "legend": {
@@ -8030,7 +8030,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 114
+    "theorem": 115
    },
    "paperGoal": false,
    "verified": false,
@@ -8152,6 +8152,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
@@ -12540,6 +12541,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.tendsto_eLpNorm_mul_sub_self — subgoal of Theorem 2.6, T5.1d.4: convergence of the cutoff: `‖η_n f - f‖_p → 0` (dominated convergence (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "label": "tendsto_integral_ball_odd",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4b: for fixed `y`, the inner integral tends as `R → ∞` to `-i sin(2π⟨y,ξ⟩",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4b: for fixed `y`, the inner integral tends as `R → ∞` to `-i sin(2π⟨y,ξ⟩) f̂(ξ)` (translation: `∫ e^{-2πi⟨x,ξ⟩} f(x ∓ y) dx = e^{∓2πi⟨y,ξ⟩} f̂(ξ)`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.tendsto_integral_ball_odd — subgoal of Theorem 2.6, T2.4b: for fixed `y`, the inner integral tends as `R → ∞` to `-i sin(2π⟨y,ξ⟩ (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
@@ -45990,6 +46024,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "kind": "hard"
   },
@@ -50217,6 +50256,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
@@ -71445,6 +71489,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "kind": "hard"
   },
@@ -74785,6 +74834,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
    "kind": "hard"
   },
@@ -76671,6 +76725,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
    "kind": "hard"
   },
   {
@@ -78904,6 +78963,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm"
   },
   {
@@ -80269,6 +80332,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
@@ -87104,6 +87171,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm"
   },
   {
@@ -87685,6 +87756,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
