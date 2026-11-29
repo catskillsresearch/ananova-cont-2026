@@ -476,6 +476,45 @@ theorem ring_choose_mul_succ (r : ℝ) (m : ℕ) :
   push_cast at this
   exact this
 
+/-- **Subgoal** (Theorem 2.6, T3.3b: `binom(1/2, m) (-1)^m = δ_{m0} - A_m`). -/
+theorem choose_half_mul_neg_one_pow (m : ℕ) :
+    Ring.choose (1 / 2 : ℝ) m * (-1) ^ m = (if m = 0 then 1 else 0) - steinCoeff m := by
+  induction m with
+  | zero => simp [steinCoeff]
+  | succ m ih =>
+    have hq := ring_choose_mul_succ (1 / 2 : ℝ) m
+    have hm1 : ((m : ℝ) + 1) ≠ 0 := by positivity
+    have hc : Ring.choose (1 / 2 : ℝ) (m + 1) =
+        Ring.choose (1 / 2 : ℝ) m * (1 / 2 - m) / (m + 1) := by
+      rw [← hq]; field_simp
+    rw [hc]
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simp [steinCoeff]; norm_num
+    · simp only [Nat.pos_iff_ne_zero.1 hm, ↓reduceIte] at ih
+      simp only [Nat.succ_ne_zero m, ↓reduceIte]
+      have h1 : ((-1 : ℝ) ^ m) * (-1) ^ m = 1 := by rw [← mul_pow]; norm_num
+      have ih' : Ring.choose (1 / 2 : ℝ) m = -steinCoeff m * (-1) ^ m := by
+        calc Ring.choose (1 / 2 : ℝ) m = Ring.choose (1 / 2 : ℝ) m * (-1) ^ m * (-1) ^ m := by
+              rw [mul_assoc, h1, mul_one]
+          _ = _ := by rw [ih]; ring
+      rw [ih']
+      have e : -steinCoeff m * (-1) ^ m * (1 / 2 - m) / (m + 1) * (-1) ^ (m + 1) =
+          steinCoeff m * ((-1) ^ m * (-1) ^ m) * ((1 / 2 - m) / (m + 1)) := by ring
+      rw [e, h1, mul_one]
+      have hm0 : m ≠ 0 := Nat.pos_iff_ne_zero.1 hm
+      simp only [steinCoeff, hm0, Nat.succ_ne_zero m, ↓reduceIte]
+      rw [show 2 * (m + 1) = (2 * m + 1) + 1 by ring, Nat.factorial_succ, Nat.factorial_succ,
+        Nat.factorial_succ m]
+      have h1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
+      have h2 : (2 * (m : ℝ) - 1) ≠ 0 := by linarith
+      have h3 : (2 * (m : ℝ) + 1) ≠ 0 := by linarith
+      have h4 : (1 + (m : ℝ) * 2) ≠ 0 := by linarith
+      push_cast
+      field_simp
+      ring_nf
+      field_simp
+      ring
+
 /-- **Subgoal** (Theorem 2.6, T3.3: binomial series `√(1 - t) = 1 - ∑ A_m t^m` on `[0, 1]`). -/
 theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     Real.sqrt (1 - t) = 1 - ∑' m, steinCoeff m * t ^ m := by

@@ -1044,6 +1044,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_four
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
@@ -1687,6 +1688,7 @@ Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
+Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
@@ -1905,10 +1907,12 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add -hard-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
@@ -6070,6 +6074,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
@@ -6720,6 +6725,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
@@ -7080,6 +7086,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zer
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero

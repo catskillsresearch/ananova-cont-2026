@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:01:35Z",
+ "updated": "2026-11-29T00:02:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 185,
  "counts": {
   "open": 57,
   "blocked": 141,
   "provisional": 14,
-  "done": 765
+  "done": 766
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 128,
   "provisional": 5,
-  "done": 689
+  "done": 690
  },
  "untagged": [],
  "legend": {
@@ -8037,7 +8037,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 96
+    "theorem": 97
    },
    "paperGoal": false,
    "verified": false,
@@ -8051,6 +8051,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -8377,6 +8378,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.bessel_succ_iff — subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "label": "choose_half_mul_neg_one_pow",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T3.3b: `binom(1/2, m",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T3.3b: `binom(1/2, m) (-1)^m = δ_{m0} - A_m`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+    "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.choose_half_mul_neg_one_pow — subgoal of Theorem 2.6, T3.3b: `binom(1/2, m (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
@@ -44991,6 +45027,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "kind": "hard"
   },
@@ -48205,6 +48246,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49295,6 +49341,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49313,6 +49364,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
@@ -70121,6 +70177,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "kind": "hard"
   },
@@ -73371,6 +73432,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "kind": "hard"
   },
@@ -75167,6 +75233,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
    "kind": "hard"
   },
   {
@@ -78597,6 +78668,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify"
   },
@@ -79038,11 +79113,15 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
