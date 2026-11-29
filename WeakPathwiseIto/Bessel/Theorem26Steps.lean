@@ -1148,8 +1148,42 @@ theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (
         ∫ y in Metric.ball (0 : Rd d) M,
           Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫))
       atTop (𝓝 (Rd.coord j ξ / ‖ξ‖)) := by
-  have := @rieszKernel_bounds
-  sorry
+  rw [← integral_sphere_coord_sign hd j ξ hξ]
+  refine Tendsto.const_mul _ ?_
+  set σ := (volume : Measure (Rd d)).toSphere
+  obtain ⟨C, hC⟩ := exists_bound_integral_sin_div
+  have hcoord : ∀ ω : Metric.sphere (0 : Rd d) 1, |Rd.coord j (ω : Rd d)| ≤ 1 := by
+    intro ω
+    have h1 : ‖(ω : Rd d)‖ = 1 := by simp
+    calc |Rd.coord j (ω : Rd d)| ≤ ‖(ω : Rd d)‖ * ‖Rd.basisVec j‖ := by
+          unfold Rd.coord; exact abs_real_inner_le_norm _ _
+      _ = 1 := by rw [h1, one_mul]; simp [Rd.basisVec]
+  have hcont : Continuous fun ω : Metric.sphere (0 : Rd d) 1 => Rd.coord j (ω : Rd d) := by
+    unfold Rd.coord; fun_prop
+  have hlim : Tendsto (fun M : ℝ => ∫ ω, Rd.coord j (ω : Rd d) *
+      (∫ r in (0 : ℝ)..M, Real.sin (2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * r) / r) ∂σ) atTop
+      (𝓝 (∫ ω, Rd.coord j (ω : Rd d) *
+        (Real.pi / 2 * (SignType.sign ⟪(ω : Rd d), ξ⟫ : ℝ)) ∂σ)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun _ => C)
+      (Eventually.of_forall fun M => ?_) (Eventually.of_forall fun M =>
+        Eventually.of_forall fun ω => ?_) (integrable_const C) (Eventually.of_forall fun ω => ?_)
+    · simp_rw [integral_sin_mul_div_eq]
+      exact (hcont.mul (continuous_integral_sin_div.comp
+        (((continuous_const.mul ((continuous_subtype_val.inner continuous_const))).mul
+          continuous_const)))).aestronglyMeasurable
+    · rw [integral_sin_mul_div_eq, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+      calc |Rd.coord j (ω : Rd d)| * |∫ u in (0 : ℝ)..(2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * M),
+            Real.sin u / u| ≤ 1 * C := mul_le_mul (hcoord ω) (hC _) (abs_nonneg _) zero_le_one
+        _ = C := one_mul C
+    · have h := tendsto_integral_sin_mul_div (2 * Real.pi * ⟪(ω : Rd d), ξ⟫)
+      have hs : (SignType.sign (2 * Real.pi * ⟪(ω : Rd d), ξ⟫) : ℝ) =
+          SignType.sign ⟪(ω : Rd d), ξ⟫ := by
+        rw [sign_mul, sign_pos (by positivity : (0 : ℝ) < 2 * Real.pi), one_mul]
+      rw [hs] at h
+      exact h.const_mul _
+  refine hlim.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with M hM
+  rw [integral_ball_rieszKernel_sin_eq_sphere hd j ξ hM]
 
 /-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
 the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,

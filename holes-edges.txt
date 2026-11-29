@@ -1758,6 +1758,7 @@ Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero -hard-> Besse
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq -hard-> Bessel.Theorem26Steps
@@ -1819,6 +1820,7 @@ Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -hard-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel -hard-> Bessel.Theorem26Steps
@@ -1840,7 +1842,9 @@ Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div
 Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div
+Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
@@ -1966,7 +1970,6 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
-Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
@@ -2034,6 +2037,7 @@ Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm -hard-> Besse
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation -hard-> Bessel.Theorem26Steps
