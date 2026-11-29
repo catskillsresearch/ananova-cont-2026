@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:04:23Z",
+ "updated": "2026-11-29T00:05:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 184,
  "counts": {
   "open": 57,
   "blocked": 140,
   "provisional": 14,
-  "done": 768
+  "done": 769
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 127,
   "provisional": 5,
-  "done": 692
+  "done": 693
  },
  "untagged": [],
  "legend": {
@@ -8036,7 +8036,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 98
+    "theorem": 99
    },
    "paperGoal": false,
    "verified": false,
@@ -8072,6 +8072,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
@@ -9305,6 +9306,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "label": "fourier_eq_integral_exp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ)` is `∫ e^{-2πi⟨x, ξ⟩} g(x) dx`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.fourier_eq_integral_exp — subgoal of Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -45150,6 +45184,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -48527,6 +48566,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -70325,6 +70369,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -73585,6 +73634,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -75391,6 +75445,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
    "kind": "hard"
   },
   {
@@ -77826,6 +77885,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel"
   },
   {
@@ -78827,6 +78890,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -85906,6 +85973,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel"
   },
   {
@@ -86463,6 +86534,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

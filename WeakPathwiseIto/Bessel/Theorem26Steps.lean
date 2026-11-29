@@ -240,6 +240,13 @@ theorem potential_potential {d : ℕ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
     hf.aestronglyMeasurable (hKα.ae_convolution_exists M hKβ)
     (ae_convolutionExistsAt_of_memLp hKβ.norm hp hf.norm) hx).symm
 
+/-- **Subgoal** (Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ)` is `∫ e^{-2πi⟨x, ξ⟩} g(x) dx`). -/
+theorem fourier_eq_integral_exp {d : ℕ} (g : Rd d → ℂ) (ξ : Rd d) :
+    𝓕 g ξ = ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * g x := by
+  rw [Real.fourier_eq']
+  congr 1 with x
+  rw [smul_eq_mul]; push_cast; ring_nf
+
 /-- **Subgoal** (Theorem 2.6, T1.5: the Fourier transform of `g_α ⋆ f` for `f ∈ L¹` is
 `(1 + 4π²|ξ|²)^{-α/2} f̂`). -/
 theorem fourier_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {f : Rd d → ℝ} (hf : Integrable f)
