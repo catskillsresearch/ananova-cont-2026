@@ -742,9 +742,14 @@ theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
 
 /-- **Subgoal** (Theorem 2.6, T3.2: `∑_m A_m = 1`). -/
 theorem hasSum_steinCoeff : HasSum steinCoeff 1 := by
-  have := @steinCoeff_nonneg
-  have := @sqrt_one_sub_eq
-  sorry
+  have h := sqrt_one_sub_eq (t := 1) ⟨zero_le_one, le_rfl⟩
+  simp only [sub_self, Real.sqrt_zero, one_pow, mul_one] at h
+  have hs : Summable steinCoeff := by
+    by_contra hns
+    rw [tsum_eq_zero_of_not_summable hns] at h
+    norm_num at h
+  have h1 : ∑' m, steinCoeff m = 1 := by linarith
+  exact h1 ▸ hs.hasSum
 
 /-- **Subgoal** (Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2,
 T3.1, T3.2)). -/
