@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T00:56:08Z  
-**`sorry` occurrences:** 177 · 58 open · 132 blocked · 796 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 119, 'provisional': 6, 'done': 720} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T00:57:05Z  
+**`sorry` occurrences:** 177 · 58 open · 132 blocked · 797 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 119, 'provisional': 6, 'done': 721} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -316,6 +316,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le` | subgoal of Theorem 2.6, T2.2b: a Schwartz function is Lipschitz with constant its `(0, 1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half` | subgoal of Theorem 2.6, T2.2e: cancellation: by oddness (T2.2a | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq` | subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq` | subgoal of Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|² | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff` | subgoal of Theorem 2.6, T3.0: Stein's coefficients `A_m` of `√(1 - t | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg` | subgoal of Theorem 2.6, T3.1: `A_m ≥ 0` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinOperator` | subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² | 0 |

@@ -1351,6 +1351,17 @@ theorem eLpNorm_steinOperator_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : 
   refine (eLpNorm_sub_le hp).trans ?_
   rw [two_mul]; gcongr
 
+/-- **Subgoal** (Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|²)^{-1}) = 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`). -/
+theorem sqrt_one_sub_inv_eq (ξ : ℝ) :
+    Real.sqrt (1 - (1 + 4 * Real.pi ^ 2 * ξ ^ 2)⁻¹) =
+      2 * Real.pi * |ξ| * (1 + 4 * Real.pi ^ 2 * ξ ^ 2) ^ (-(1 / 2 : ℝ)) := by
+  have hpos : 0 < 1 + 4 * Real.pi ^ 2 * ξ ^ 2 := by positivity
+  have e : 1 - (1 + 4 * Real.pi ^ 2 * ξ ^ 2)⁻¹ =
+      (2 * Real.pi * |ξ|) ^ 2 * (1 + 4 * Real.pi ^ 2 * ξ ^ 2)⁻¹ := by
+    rw [mul_pow, sq_abs]; field_simp; ring
+  rw [e, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), Real.sqrt_inv,
+    Real.sqrt_eq_rpow, Real.rpow_neg hpos.le]
+
 /-- **Subgoal** (Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with
 `t = (1 + 4π²|ξ|²)^{-1}`)). -/
 theorem fourier_steinOperator {d : ℕ} {f : Rd d → ℝ} (hf : Integrable f) (ξ : Rd d) :

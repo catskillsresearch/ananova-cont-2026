@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:56:08Z",
+ "updated": "2026-11-29T00:57:05Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 177,
  "counts": {
   "open": 58,
   "blocked": 132,
   "provisional": 15,
-  "done": 796
+  "done": 797
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 58,
   "blocked": 119,
   "provisional": 6,
-  "done": 720
+  "done": 721
  },
  "untagged": [],
  "legend": {
@@ -8030,7 +8030,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 119
+    "theorem": 120
    },
    "paperGoal": false,
    "verified": false,
@@ -8147,6 +8147,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
@@ -12337,6 +12338,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.sqrt_one_sub_eq — subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "label": "sqrt_one_sub_inv_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|²",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|²)^{-1}) = 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.sqrt_one_sub_inv_eq — subgoal of Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
@@ -46154,6 +46188,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "kind": "hard"
   },
@@ -50341,6 +50380,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
@@ -71734,6 +71778,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "kind": "hard"
   },
@@ -75099,6 +75148,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "kind": "hard"
   },
@@ -77010,6 +77064,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
    "kind": "hard"
   },
   {
@@ -79281,6 +79340,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
   },
   {
@@ -80634,6 +80697,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
@@ -87513,6 +87580,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff"
   },
   {
@@ -88098,6 +88169,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
