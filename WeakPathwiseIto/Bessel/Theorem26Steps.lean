@@ -1342,11 +1342,14 @@ T3.1, T3.2)). -/
 theorem eLpNorm_steinOperator_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
     (hf : MemLp f p) :
     MemLp (steinOperator d f) p ∧ eLpNorm (steinOperator d f) p volume ≤ 2 * eLpNorm f p volume := by
-  have := @eLpNorm_besselKernel
-  have := @steinCoeff_nonneg
-  have := @hasSum_steinCoeff
-  have := @BesselSpace.eLpNorm_potential_le
-  sorry
+  obtain ⟨hm, hle⟩ := memLp_tsum_stein hp hf
+  have e : steinOperator d f =
+      f - fun x => ∑' m : ℕ, steinCoeff m * BesselSpace.potential d (2 * m) f x := by
+    funext x; rfl
+  rw [e]
+  refine ⟨hf.sub hm, ?_⟩
+  refine (eLpNorm_sub_le hp).trans ?_
+  rw [two_mul]; gcongr
 
 /-- **Subgoal** (Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with
 `t = (1 + 4π²|ξ|²)^{-1}`)). -/

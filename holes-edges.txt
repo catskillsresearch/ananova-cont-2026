@@ -1164,7 +1164,6 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_riesz
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -hard-> Bessel.BesselSpace
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -hard-> Bessel.BesselSpace
-Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
@@ -1726,7 +1725,6 @@ Bessel.Theorem26Steps::theorem_2_6.dim_zero -uses-> Bessel.Theorem26Steps::theor
 Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -hard-> Bessel.Theorem26Steps
@@ -1791,7 +1789,6 @@ Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -uses-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow -hard-> Bessel.Theorem26Steps
@@ -1886,6 +1883,7 @@ Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -hard-> Bessel.Theorem26Steps
@@ -1989,6 +1987,7 @@ Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
+Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein
@@ -1996,7 +1995,6 @@ Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::the
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
