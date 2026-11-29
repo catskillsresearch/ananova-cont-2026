@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T01:12:57Z",
+ "updated": "2026-11-29T01:13:55Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 179,
+ "sorryCount": 180,
  "counts": {
-  "open": 60,
+  "open": 61,
   "blocked": 132,
   "provisional": 18,
   "done": 804
@@ -15,7 +15,7 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 61,
   "blocked": 119,
   "provisional": 9,
   "done": 728
@@ -8006,13 +8006,14 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 21,
+   "sorryCount": 22,
    "holes": [
     "norm_potential",
     "integral_ball_rieszKernel_sin_eq_sphere",
     "tendsto_integral_sin_div",
     "integral_sphere_coord_sign",
     "tendsto_ball_rieszKernel_inner_sub",
+    "tendsto_compl_ball_rieszKernel_inner",
     "tendsto_riesz_ball_sub",
     "eLpNorm_two_rieszTransform_le",
     "weakType_one_rieszTransform",
@@ -8032,7 +8033,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 132
+    "theorem": 133
    },
    "paperGoal": false,
    "verified": false,
@@ -8163,6 +8164,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
@@ -8203,13 +8205,14 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
-   "detail": "21 sorry: norm_potential, integral_ball_rieszKernel_sin_eq_sphere, tendsto_integral_sin_div, integral_sphere_coord_sign, tendsto_ball_rieszKernel_inner_sub, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "22 sorry: norm_potential, integral_ball_rieszKernel_sin_eq_sphere, tendsto_integral_sin_div, integral_sphere_coord_sign, tendsto_ball_rieszKernel_inner_sub, tendsto_compl_ball_rieszKernel_inner, tendsto_riesz_ball_sub, eLpNorm_two_rieszTransform_le, weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -12852,6 +12855,61 @@
      "tokens": 200,
      "binders": 4,
      "uses": 2,
+     "deep": 0,
+     "heavy": [
+      "Riesz"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "label": "tendsto_compl_ball_rieszKernel_inner",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_6.tendsto_compl_ball_rieszKernel_inner"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y) J_R(y) dy → 0`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_6.tendsto_compl_ball_rieszKernel_inner — subgoal of Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 73.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "149 tokens; 3 binders; cites 1; heavy: Riesz",
+    "features": {
+     "tokens": 149,
+     "binders": 3,
+     "uses": 1,
      "deep": 0,
      "heavy": [
       "Riesz"
@@ -46723,6 +46781,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "hard"
   },
@@ -50823,6 +50886,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
   },
@@ -51088,6 +51156,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -72478,6 +72551,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "hard"
   },
@@ -75908,6 +75986,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "hard"
   },
@@ -77884,6 +77967,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
    "kind": "hard"
   },
   {
@@ -81529,6 +81617,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel"
   },
@@ -81610,6 +81702,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -89250,7 +89346,7 @@
    "T1": 1,
    "T2": 2,
    "T3": 28,
-   "T4": 24,
+   "T4": 25,
    "T5": 5
   },
   "blocked": {

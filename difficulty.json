@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:12:57Z",
+ "updated": "2026-11-29T01:13:55Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
    "T2": 2,
    "T3": 28,
-   "T4": 24,
+   "T4": 25,
    "T5": 5
   },
   "blocked": {
@@ -1060,6 +1060,26 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
+   "score": 73.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "149 tokens; 3 binders; cites 1; heavy: Riesz",
+   "features": {
+    "tokens": 149,
+    "binders": 3,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.markov_property",

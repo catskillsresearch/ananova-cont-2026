@@ -1266,6 +1266,18 @@ theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
   have := @norm_rieszOdd_le
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y) J_R(y) dy → 0`). -/
+theorem tendsto_compl_ball_rieszKernel_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    Tendsto (fun R : ℝ => ∫ y in (Metric.ball (0 : Rd d) R)ᶜ,
+        ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
+          ∫ x in Metric.ball (0 : Rd d) R,
+            Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+              (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ))
+      atTop (𝓝 0) := by
+  have := @rieszKernel_bounds
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a:
 the difference from `c_d ∫_{B_R} K_j(y) sin(2π⟨y,ξ⟩) dy · (-i f̂(ξ))` tends to `0` (T2.4b pointwise,
 tail estimate)). -/
