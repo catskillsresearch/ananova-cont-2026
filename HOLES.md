@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T01:03:41Z  
-**`sorry` occurrences:** 178 · 59 open · 132 blocked · 799 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 6, 'done': 723} · 13 file(s) with `sorry`.
+**Updated:** 2026-11-29T01:04:37Z  
+**`sorry` occurrences:** 178 · 59 open · 132 blocked · 800 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 6, 'done': 724} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -263,6 +263,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder` | subgoal of Theorem 2.6, T1.6b: Fubini for Bessel potentials against `L^q`, `1/p + 1/q = 1`: `∫ (g_α ⋆ f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_schwartz` | subgoal of Theorem 2.6, T1.6c: `g_α` is even, so `∫ (g_α ⋆ h | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq` | subgoal of Theorem 2.6, T2.4c4: substitution `u = a r`: `∫_0^M sin(a r | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero` | subgoal of Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure, `|ℝ⁰| = 1` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add` | subgoal of Theorem 2.6, T5.1b: weak derivatives are additive: if `∂^α f = g` and `∂^α f' = g'` weakly then `∂^α (f + f' | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single` | subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices | 0 |

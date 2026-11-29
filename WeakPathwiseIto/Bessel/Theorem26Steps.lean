@@ -1066,6 +1066,21 @@ theorem continuous_integral_sin_div :
     exact div_le_one_of_le₀ Real.abs_sin_le_abs (abs_nonneg u)
   exact intervalIntegral.continuous_primitive hI 0
 
+/-- **Subgoal** (Theorem 2.6, T2.4c4: substitution `u = a r`:
+`∫_0^M sin(a r) / r dr = ∫_0^{aM} sin u / u du`). -/
+theorem integral_sin_mul_div_eq (a M : ℝ) :
+    ∫ r in (0 : ℝ)..M, Real.sin (a * r) / r = ∫ u in (0 : ℝ)..(a * M), Real.sin u / u := by
+  have h := intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := M)
+    (fun u : ℝ => Real.sin u / u) a
+  rw [mul_zero] at h
+  rw [← h, smul_eq_mul, ← intervalIntegral.integral_const_mul]
+  congr 1 with r
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp
+  rcases eq_or_ne r 0 with rfl | hr
+  · simp
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
