@@ -515,6 +515,38 @@ theorem choose_half_mul_neg_one_pow (m : ℕ) :
       field_simp
       ring
 
+/-- **Subgoal** (Theorem 2.6, T3.3c: for `0 ≤ t < 1`, `∑_m A_m t^m = 1 - √(1 - t)`, from the
+complex binomial series (T3.3b)). -/
+theorem hasSum_steinCoeff_mul_pow {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
+    HasSum (fun m => steinCoeff m * t ^ m) (1 - Real.sqrt (1 - t)) := by
+  set y : ℂ := ((-t : ℝ) : ℂ)
+  have hy : y ∈ Metric.eball (0 : ℂ) 1 := by
+    have : ‖y‖ < 1 := by
+      rw [Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_nonneg ht0]; exact ht1
+    rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm]
+    exact ENNReal.ofReal_lt_one.2 this
+  have hb := (Complex.one_add_cpow_hasFPowerSeriesOnBall_zero (a := (1 / 2 : ℂ))).hasSum hy
+  have key : ∀ n, (binomialSeries ℂ (1 / 2 : ℂ) n fun _ => y) =
+      ((((if n = 0 then 1 else 0) - steinCoeff n) * t ^ n : ℝ) : ℂ) := fun n => by
+    rw [binomialSeries_apply, List.ofFn_const, List.prod_replicate, ← choose_half_mul_neg_one_pow]
+    have hc : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by push_cast; ring
+    rw [hc, ← Complex.ofReal_choose, smul_eq_mul]
+    simp only [y]
+    push_cast
+    rw [neg_pow (t : ℂ) n]; ring
+  have hv : (1 + (0 + y)) ^ (1 / 2 : ℂ) = ((Real.sqrt (1 - t) : ℝ) : ℂ) := by
+    simp only [zero_add, y]
+    rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (by linarith)]
+    push_cast; ring_nf
+  simp_rw [key] at hb
+  rw [hv, Complex.hasSum_ofReal] at hb
+  have h1 : HasSum (fun m : ℕ => (if m = 0 then (1 : ℝ) else 0) * t ^ m) 1 := by
+    have := hasSum_ite_eq (0 : ℕ) (1 : ℝ)
+    convert this using 1
+    funext m; split_ifs with h <;> simp [h]
+  convert h1.sub hb using 1
+  funext m; ring
+
 /-- **Subgoal** (Theorem 2.6, T3.3: binomial series `√(1 - t) = 1 - ∑ A_m t^m` on `[0, 1]`). -/
 theorem sqrt_one_sub_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     Real.sqrt (1 - t) = 1 - ∑' m, steinCoeff m * t ^ m := by

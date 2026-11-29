@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T00:02:30Z",
+ "updated": "2026-11-29T00:03:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 185,
  "counts": {
   "open": 57,
   "blocked": 141,
   "provisional": 14,
-  "done": 766
+  "done": 767
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 57,
   "blocked": 128,
   "provisional": 5,
-  "done": 690
+  "done": 691
  },
  "untagged": [],
  "legend": {
@@ -8037,7 +8037,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 97
+    "theorem": 98
    },
    "paperGoal": false,
    "verified": false,
@@ -8081,6 +8081,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+    "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -9681,6 +9682,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "label": "hasSum_steinCoeff_mul_pow",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T3.3c: for `0 ≤ t < 1`, `∑_m A_m t^m = 1 - √(1 - t",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T3.3c: for `0 ≤ t < 1`, `∑_m A_m t^m = 1 - √(1 - t)`, from the complex binomial series (T3.3b)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+    "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.hasSum_steinCoeff_mul_pow — subgoal of Theorem 2.6, T3.3c: for `0 ≤ t < 1`, `∑_m A_m t^m = 1 - √(1 - t (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
@@ -45177,6 +45213,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
    "kind": "hard"
   },
@@ -48251,6 +48292,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -48624,6 +48670,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
@@ -49373,6 +49424,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
    "kind": "uses"
   },
   {
@@ -70327,6 +70383,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
    "kind": "hard"
   },
@@ -73582,6 +73643,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
    "kind": "hard"
   },
@@ -75383,6 +75449,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
    "kind": "hard"
   },
   {
@@ -78669,7 +78740,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
@@ -78830,6 +78901,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",

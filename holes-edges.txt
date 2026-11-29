@@ -1074,6 +1074,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
@@ -1689,6 +1690,7 @@ Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
@@ -1764,6 +1766,7 @@ Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -uses-> Bessel.Theore
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero -hard-> Bessel.Theorem26Steps
@@ -1914,6 +1917,7 @@ Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
+Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Bessel.Theorem26Steps::theorem_2_6.steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
@@ -6104,6 +6108,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollif
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
@@ -6755,6 +6760,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupp
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
@@ -7116,6 +7122,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompac
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff_mul_pow
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport
