@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T01:05:34Z",
+ "updated": "2026-11-29T01:06:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
-  "provisional": 15,
+  "provisional": 16,
   "done": 801
  },
  "goalCounts": {
@@ -17,7 +17,7 @@
  "subgoalCounts": {
   "open": 59,
   "blocked": 119,
-  "provisional": 6,
+  "provisional": 7,
   "done": 725
  },
  "untagged": [],
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 125
+    "theorem": 126
    },
    "paperGoal": false,
    "verified": false,
@@ -8060,6 +8060,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
     "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
@@ -8180,6 +8181,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -9014,6 +9016,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "label": "exists_bound_integral_sin_div",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c6: `∫_0^X sin u / u du` is bounded uniformly in `X` (T2.4c2, T2.4c3, T2.4c5",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c6: `∫_0^X sin u / u du` is bounded uniformly in `X` (T2.4c2, T2.4c3, T2.4c5)).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "provisional",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_6.exists_bound_integral_sin_div — subgoal of Theorem 2.6, T2.4c6: `∫_0^X sin u / u du` is bounded uniformly in `X` (T2.4c2, T2.4c3, T2.4c5 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
@@ -45931,6 +45969,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "hard"
   },
@@ -49265,6 +49308,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -49398,6 +49446,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
@@ -49788,6 +49841,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
@@ -71551,6 +71609,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "hard"
   },
@@ -74946,6 +75009,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "hard"
   },
@@ -76887,6 +76955,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "kind": "hard"
   },
   {
@@ -80460,7 +80533,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -80517,6 +80590,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
@@ -80684,7 +80761,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",

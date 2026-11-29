@@ -1088,6 +1088,34 @@ theorem integral_sin_div_neg (X : ℝ) :
   simp only [neg_zero, Real.sin_neg, neg_div_neg_eq] at h
   rw [intervalIntegral.integral_symm, ← h]
 
+/-- **Subgoal** (Theorem 2.6, T2.4c6: `∫_0^X sin u / u du` is bounded uniformly in `X`
+(T2.4c2, T2.4c3, T2.4c5)). -/
+theorem exists_bound_integral_sin_div :
+    ∃ C : ℝ, ∀ X : ℝ, |∫ u in (0 : ℝ)..X, Real.sin u / u| ≤ C := by
+  set G := fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u with hG
+  have hc : Continuous G := continuous_integral_sin_div
+  obtain ⟨X0, hX0⟩ := eventually_atTop.1
+    ((tendsto_integral_sin_div.eventually (Metric.ball_mem_nhds _ one_pos)))
+  obtain ⟨C0, hC0⟩ := (isCompact_Icc (a := 0) (b := max X0 0)).exists_bound_of_continuousOn
+    hc.continuousOn
+  have hpos : ∀ X, 0 ≤ X → |G X| ≤ max C0 (Real.pi / 2 + 1) := by
+    intro X hX
+    by_cases hXl : X ≤ max X0 0
+    · exact (hC0 X ⟨hX, hXl⟩).trans (le_max_left _ _)
+    · have h := hX0 X (le_of_lt (lt_of_le_of_lt (le_max_left _ _) (not_le.1 hXl)))
+      change dist (G X) (Real.pi / 2) < 1 at h
+      rw [Real.dist_eq] at h
+      refine le_trans ?_ (le_max_right _ _)
+      have := abs_sub_abs_le_abs_sub (G X) (Real.pi / 2)
+      rw [abs_of_pos Real.pi_div_two_pos] at this
+      linarith
+  refine ⟨max C0 (Real.pi / 2 + 1), fun X => ?_⟩
+  rcases le_total 0 X with hX | hX
+  · exact hpos X hX
+  · have := hpos (-X) (by linarith)
+    change |∫ u in (0 : ℝ)..(-X), Real.sin u / u| ≤ _ at this
+    rwa [integral_sin_div_neg, abs_neg] at this
+
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
 theorem tendsto_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
