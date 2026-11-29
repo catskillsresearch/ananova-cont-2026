@@ -460,9 +460,24 @@ theorem potential_injective {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 
     {f f' : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) (hf' : MemLp f' (ENNReal.ofReal p))
     (h : BesselSpace.potential d α f =ᵐ[volume] BesselSpace.potential d α f') :
     f =ᵐ[volume] f' := by
-  have := @fourier_potential
-  have := @exists_schwartz_tendsto
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  set k := fun x => f x - f' x with hk
+  have hkp : MemLp k (ENNReal.ofReal p) := hf.sub hf'
+  have hk0 : BesselSpace.potential d α k =ᵐ[volume] 0 := by
+    filter_upwards [potential_sub_ae hα hp1 hf hf', h] with x hx hx'
+    rw [← hx, hx', sub_self, Pi.zero_apply]
+  have hzero : k =ᵐ[volume] 0 := by
+    refine ae_eq_zero_of_integral_contDiff_smul_eq_zero (hkp.locallyIntegrable hp1) ?_
+    intro χ hχ hχc
+    obtain ⟨φ, hφ⟩ := exists_schwartz_potential_eq hα (hχc.toSchwartzMap hχ)
+    have e : (fun x => χ x • k x) = fun x => k x * BesselSpace.potential d α φ x := by
+      funext x; rw [hφ, smul_eq_mul, mul_comm]; rfl
+    rw [e, ← integral_potential_mul_schwartz hα hp hkp φ]
+    rw [integral_congr_ae (hk0.mono fun x hx => by rw [hx, Pi.zero_apply, zero_mul])]
+    simp
+  filter_upwards [hzero] with x hx
+  exact sub_eq_zero.1 hx
 
 /-- **Subgoal** (Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6)). -/
 theorem norm_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ}
