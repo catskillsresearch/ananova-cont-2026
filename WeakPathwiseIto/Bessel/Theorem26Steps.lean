@@ -1830,6 +1830,51 @@ theorem tendsto_lintegral_compl_ball_inv_pow {d : ℕ} :
   simpa using this
 
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3c, our own argument; the paper cites [Ste70]): the full
+integral equals the T2.4b limit, so `|J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))|` is at most the tail
+`∫_{|x| ≥ R} |f(x - y) - f(x + y)| dx`. -/
+theorem enorm_ball_odd_sub_le {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (ξ y : Rd d) (R : ℝ) :
+    ‖(∫ x in Metric.ball (0 : Rd d) R,
+        Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) *
+          (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ)) -
+      -(Complex.I * (Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℂ)) *
+        ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)‖ₑ ≤
+      ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ := by
+  set e := fun x : Rd d => Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) with he_def
+  have he : ∀ x, ‖e x‖ = 1 := fun x => by simp [e, Complex.norm_exp]
+  have hec : Continuous e := by fun_prop
+  set h := fun x => e x * (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ) with hh
+  have hhi : Integrable h := by
+    have hI : Integrable (fun x => (((f (x - y) - f (x + y)) / 2 : ℝ) : ℂ)) :=
+      ((((f.integrable (μ := volume)).comp_sub_right y).sub
+        ((f.integrable (μ := volume)).comp_add_right y)).div_const 2).ofReal
+    exact hI.bdd_mul (c := 1) hec.aestronglyMeasurable
+      (Eventually.of_forall fun x => (he x).le)
+  -- the full integral is the limit `-i sin(2π⟨y,ξ⟩) f̂(ξ)` of the ball integrals (T2.4b)
+  have hlim : Tendsto (fun R : ℝ => ∫ x in Metric.ball (0 : Rd d) R, h x) atTop
+      (𝓝 (∫ x, h x)) := by
+    have hS : ∀ R : ℝ, MeasurableSet (Metric.ball (0 : Rd d) R) := fun R => measurableSet_ball
+    simp_rw [← integral_indicator (hS _)]
+    refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖h x‖)
+      (Eventually.of_forall fun R => hhi.aestronglyMeasurable.indicator (hS R))
+      (Eventually.of_forall fun R => Eventually.of_forall fun x => norm_indicator_le_norm_self _ _)
+      hhi.norm (Eventually.of_forall fun x => ?_)
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop ‖x‖] with R hR
+    rw [indicator_of_mem (by simpa using hR)]
+  have hfull := tendsto_nhds_unique hlim (tendsto_integral_ball_odd f ξ y)
+  rw [← hfull, ← integral_add_compl (measurableSet_ball (x := (0 : Rd d)) (ε := R)) hhi,
+    sub_add_cancel_left, enorm_neg]
+  refine (enorm_integral_le_lintegral_enorm _).trans
+    (setLIntegral_mono' measurableSet_ball.compl fun x _ => ?_)
+  rw [hh, enorm_mul, ← ofReal_norm (e x), he, ENNReal.ofReal_one, one_mul,
+    ← ofReal_norm, Complex.norm_real, ← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [norm_div, Real.norm_two]
+  have := norm_nonneg (f (x - y) - f (x + y))
+  linarith
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)

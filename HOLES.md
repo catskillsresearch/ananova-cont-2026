@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:31:41Z  
-**`sorry` occurrences:** 74 · 27 open · 57 blocked · 970 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 892} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:33:16Z  
+**`sorry` occurrences:** 74 · 27 open · 57 blocked · 971 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 893} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -241,6 +241,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le` | subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le` | subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2 | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le` | subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1` | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le` | subgoal of Theorem 2.6, T2.4d3c, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le` | subgoal of Theorem 2.6, T5.1e.11: Jensen: `|(f ⋆ ψ | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero` | subgoal of Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth` | subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F | 1 |

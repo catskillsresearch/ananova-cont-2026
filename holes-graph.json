@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:31:41Z",
+ "updated": "2026-12-01T08:33:16Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 74,
  "counts": {
   "open": 27,
   "blocked": 57,
   "provisional": 18,
-  "done": 970
+  "done": 971
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 27,
   "blocked": 47,
   "provisional": 8,
-  "done": 892
+  "done": 893
  },
  "untagged": [],
  "legend": {
@@ -8540,7 +8540,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 152
+    "theorem": 153
    },
    "paperGoal": false,
    "verified": false,
@@ -8566,6 +8566,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+    "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -9416,6 +9417,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "label": "enorm_ball_odd_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d3c, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d3c, our own argument; the paper cites [Ste70]): the full integral equals the T2.4b limit, so `|J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))|` is at most the tail `∫_{|x| ≥ R} |f(x - y) - f(x + y)| dx`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.enorm_ball_odd_sub_le — subgoal of Theorem 2.6, T2.4d3c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
@@ -46108,6 +46142,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -49870,6 +49909,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
@@ -73328,6 +73372,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -77118,6 +77167,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -79474,6 +79528,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
    "kind": "hard"
   },
   {
@@ -82612,6 +82671,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le"
   },
   {
@@ -83721,6 +83784,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
@@ -91364,6 +91431,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le"
   },
   {
@@ -91965,6 +92036,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
