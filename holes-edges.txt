@@ -3760,7 +3760,6 @@ Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
 Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
-Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
 Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test -uses-> Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive -hard-> Main.Remark54DimOne
@@ -3822,6 +3821,7 @@ Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac -uses-> Main.Re
 Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero
 Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
 Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
 Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
@@ -3837,13 +3837,13 @@ Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self -hard-> Main.
 Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self -uses-> Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff -hard-> Main.Remark54DimOne
-Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff -uses-> Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
+Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
 Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff
 Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero
@@ -3878,6 +3878,7 @@ Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero -uses-> Main.Remark5
 Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff
 Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -hard-> Main.Remark54DimOne
+Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff
 Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff

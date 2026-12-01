@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:44:56Z",
+ "updated": "2026-12-01T05:45:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 140,
+ "sorryCount": 139,
  "counts": {
-  "open": 50,
-  "blocked": 103,
-  "provisional": 19,
-  "done": 869
+  "open": 51,
+  "blocked": 101,
+  "provisional": 18,
+  "done": 871
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 50,
-  "blocked": 90,
-  "provisional": 10,
-  "done": 793
+  "open": 51,
+  "blocked": 88,
+  "provisional": 9,
+  "done": 795
  },
  "untagged": [],
  "legend": {
@@ -24269,10 +24269,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "exists_ac_of_memWLoc",
-    "exists_continuous_rep_of_isWeakDerivative"
+    "exists_ac_of_memWLoc"
    ],
    "declKinds": {
     "theorem": 46
@@ -24332,10 +24331,9 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
+    "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc"
    ],
-   "detail": "2 sorry: exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "1 sorry: exists_ac_of_memWLoc"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -24751,10 +24749,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -24763,41 +24759,25 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰)` a.e. with `G = P + c`, `P` the primitive of `g(t e_0)`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
     "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
+    "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+    "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative — subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 40.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "43 tokens; 2 binders; cites 8",
-    "features": {
-     "tokens": 43,
-     "binders": 2,
-     "uses": 8,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative — subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test",
@@ -27648,7 +27628,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
@@ -27950,12 +27929,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 11 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28589,7 +28568,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -28605,20 +28584,19 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
+    "Main.Remark54DimOne"
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.3,
+    "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 2 binders; cites 4; 1 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29174,11 +29152,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
@@ -29191,11 +29168,8 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: remark_5_4.sufficient.memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8 (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
@@ -29245,15 +29219,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.3,
+    "score": 31.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "86 tokens; 4 binders; cites 3; 4 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 3 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29287,7 +29261,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
@@ -29300,20 +29274,19 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
+    "Main.Remark54DimOne"
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one — subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 23.8,
+    "score": 22.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "41 tokens; 1 binders; cites 1; 1 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -59847,11 +59820,6 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -60157,6 +60125,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -60233,11 +60206,6 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
    "kind": "uses"
   },
@@ -60264,6 +60232,11 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
    "kind": "uses"
   },
   {
@@ -60435,6 +60408,11 @@
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
@@ -86030,16 +86008,8 @@
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc"
   },
   {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
-  },
-  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive",
@@ -86076,10 +86046,6 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
@@ -86167,7 +86133,7 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
-   "to": "Main.Remark54DimOne"
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
@@ -86212,6 +86178,10 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero",
@@ -91109,15 +91079,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 16,
    "T4": 27,
    "T5": 7
   },
   "blocked": {
    "T1": 1,
-   "T2": 9,
-   "T3": 19,
+   "T2": 8,
+   "T3": 18,
    "T4": 36,
    "T5": 25
   }

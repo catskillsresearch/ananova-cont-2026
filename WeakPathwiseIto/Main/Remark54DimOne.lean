@@ -634,15 +634,28 @@ with `G = P + c`, `P` the primitive of `g(t e_0)`). -/
 theorem exists_continuous_rep_of_isWeakDerivative {F g : Rd 1 → ℝ}
     (hg : IsWeakDerivative (Pi.single 0 1) F g) :
     ∃ G : ℝ → ℝ, Continuous G ∧ ∀ᵐ v, F v = G (Rd.coord 0 v) := by
-  have := @isWeakDerivative_single_iff
-  have := @locallyIntegrable_comp_coord_zero_iff
-  have := @ac_primitive
-  have := @integral_sub_mul_deriv_eq_zero
-  have := @ae_eq_const_of_deriv_zero
-  have := @ac_add_const
-  have := @continuous_of_ac
-  have := @ae_comp_coord_zero_iff
-  sorry
+  have hw' : IsWeakDerivative (Pi.single (0 : Fin 1) 1)
+      (fun v => F (EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v)))
+      (fun v => g (EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v))) := by
+    simp only [single_coord_zero]; exact hg
+  obtain ⟨hu, hw, huw⟩ := (isWeakDerivative_single_iff
+    (u := fun t => F (EuclideanSpace.single (0 : Fin 1) t))
+    (w := fun t => g (EuclideanSpace.single (0 : Fin 1) t))).1 hw'
+  have hP := locallyIntegrable_primitive hw
+  have hPw := fun φ (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) =>
+    integral_primitive_mul_deriv hw hφ hφc
+  obtain ⟨c, hc⟩ := ae_eq_const_of_deriv_zero
+    (u := fun t => F (EuclideanSpace.single (0 : Fin 1) t) -
+      ∫ s in (0 : ℝ)..t, g (EuclideanSpace.single (0 : Fin 1) s))
+    (hu.sub hP) (integral_sub_mul_deriv_eq_zero hu hP huw hPw)
+  refine ⟨fun t => (∫ s in (0 : ℝ)..t, g (EuclideanSpace.single (0 : Fin 1) s)) + c,
+    (continuous_of_ac (ac_primitive hw)).add continuous_const, ?_⟩
+  have ht : ∀ᵐ t : ℝ, F (EuclideanSpace.single (0 : Fin 1) t) =
+      (∫ s in (0 : ℝ)..t, g (EuclideanSpace.single (0 : Fin 1) s)) + c := by
+    filter_upwards [hc] with t ht
+    linarith
+  filter_upwards [ae_comp_coord_zero_iff.2 ht] with v hv
+  rw [← hv, single_coord_zero]
 
 end dim_one
 
