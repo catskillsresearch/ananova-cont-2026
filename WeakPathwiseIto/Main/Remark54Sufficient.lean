@@ -635,6 +635,69 @@ theorem gagliardo_ge_tsum_level {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ I
     _ ≤ ∫⁻ x, ∫⁻ y, G x y := setLIntegral_le_lintegral _ _
 
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.3d, DNPV Lemma 6.3 summation by parts): if `a` is
+nonincreasing and `a_{k+1} ≤ ∑_{l ≥ k+1} d_l`, then
+`∑_{a_k ≠ 0} a_{k+1} a_k^{-θ} T^k ≤ (1 - T⁻¹)⁻¹ ∑_l T^{l-1} d_l a_{l-1}^{-θ}`. -/
+theorem tsum_level_shift_le {θ : ℝ} (hθ : 0 ≤ θ) {T : ℝ} (hT : 1 < T) (a : ℤ → ℝ≥0)
+    (ha : Antitone a) (dd : ℤ → ℝ≥0∞)
+    (hsum : ∀ k, (a (k + 1) : ℝ≥0∞) ≤ ∑' l, if k + 1 ≤ l then dd l else 0) :
+    ∑' k : ℤ, (if a k = 0 then 0 else
+        (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ) * ENNReal.ofReal T ^ k) ≤
+      (1 - (ENNReal.ofReal T)⁻¹)⁻¹ *
+        ∑' l : ℤ, ENNReal.ofReal T ^ (l - 1) * dd l * (a (l - 1) : ℝ≥0∞) ^ (-θ) := by
+  set τ := ENNReal.ofReal T with hτ
+  have hτ0 : τ ≠ 0 := by rw [hτ]; exact ENNReal.ofReal_ne_zero_iff.2 (by linarith)
+  have hτt : τ ≠ ⊤ := ENNReal.ofReal_ne_top
+  set b : ℤ → ℝ≥0∞ := fun k => if a k = 0 then 0 else (a k : ℝ≥0∞) ^ (-θ) * τ ^ k with hb
+  -- geometric sum over `k ≤ m`
+  have hgeo : ∀ m : ℤ, ∑' k : ℤ, (if k ≤ m then τ ^ k else 0) = τ ^ m * (1 - τ⁻¹)⁻¹ := by
+    intro m
+    have hinj : Function.Injective fun j : ℕ => m - (j : ℤ) := fun i j h => by
+      simp only at h; omega
+    rw [← hinj.tsum_eq (f := fun k : ℤ => if k ≤ m then τ ^ k else 0) (fun k hk => by
+      have : k ≤ m := by by_contra h; exact hk (by simp only [h, ↓reduceIte])
+      exact ⟨(m - k).toNat, by simp only; omega⟩)]
+    rw [← ENNReal.tsum_geometric, ← ENNReal.tsum_mul_left]
+    refine tsum_congr fun j => ?_
+    rw [ite_eq_left (by omega), sub_eq_add_neg, ENNReal.zpow_add hτ0 hτt, ENNReal.zpow_neg,
+      zpow_natCast, ENNReal.inv_pow]
+  have hb_le : ∀ l k : ℤ, k ≤ l - 1 → b k ≤ (a (l - 1) : ℝ≥0∞) ^ (-θ) * τ ^ k := by
+    intro l k hk
+    simp only [hb]
+    split_ifs with h0
+    · exact bot_le
+    gcongr ?_ * τ ^ k
+    rw [ENNReal.rpow_neg, ENNReal.rpow_neg]
+    exact ENNReal.inv_le_inv.2 (ENNReal.rpow_le_rpow (by exact_mod_cast ha hk) hθ)
+  calc ∑' k : ℤ, (if a k = 0 then 0 else
+        (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ) * τ ^ k)
+      ≤ ∑' k : ℤ, ∑' l : ℤ, (if k + 1 ≤ l then dd l * b k else 0) := by
+        refine ENNReal.tsum_le_tsum fun k => ?_
+        have : ∑' l : ℤ, (if k + 1 ≤ l then dd l * b k else 0) =
+            (∑' l : ℤ, if k + 1 ≤ l then dd l else 0) * b k := by
+          rw [← ENNReal.tsum_mul_right]
+          exact tsum_congr fun l => by split_ifs <;> simp
+        rw [this]
+        simp only [hb]
+        split_ifs with h0
+        · exact bot_le
+        rw [mul_assoc]
+        exact mul_le_mul_left (hsum k) _
+    _ = ∑' l : ℤ, ∑' k : ℤ, (if k + 1 ≤ l then dd l * b k else 0) := ENNReal.tsum_comm
+    _ ≤ ∑' l : ℤ, dd l * ((a (l - 1) : ℝ≥0∞) ^ (-θ) * (τ ^ (l - 1) * (1 - τ⁻¹)⁻¹)) := by
+        refine ENNReal.tsum_le_tsum fun l => ?_
+        rw [← hgeo, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_mul_left]
+        refine ENNReal.tsum_le_tsum fun k => ?_
+        by_cases hk : k + 1 ≤ l
+        · rw [ite_eq_left hk, ite_eq_left (by omega)]
+          gcongr
+          exact hb_le l k (by omega)
+        · rw [ite_eq_right hk]; exact bot_le
+    _ = (1 - τ⁻¹)⁻¹ * ∑' l : ℤ, τ ^ (l - 1) * dd l * (a (l - 1) : ℝ≥0∞) ^ (-θ) := by
+        rw [← ENNReal.tsum_mul_left]
+        exact tsum_congr fun l => by ring
+
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
 `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/
 theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}

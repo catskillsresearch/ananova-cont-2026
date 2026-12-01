@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:21:44Z",
+ "updated": "2026-12-01T07:23:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 111,
  "counts": {
   "open": 35,
   "blocked": 87,
   "provisional": 17,
-  "done": 923
+  "done": 924
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 35,
   "blocked": 76,
   "provisional": 8,
-  "done": 845
+  "done": 846
  },
  "untagged": [],
  "legend": {
@@ -27515,7 +27515,7 @@
     "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
-    "theorem": 53
+    "theorem": 54
    },
    "paperGoal": false,
    "verified": false,
@@ -27574,6 +27574,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift",
     "Main.Theorem52Mollify",
@@ -29738,6 +29739,44 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.tsum_le_of_antitone_step — subgoal of Remark 5.4 sufficient, S4.2a: pointwise step of DNPV Lemma 6.2: for `y ≤ x`, `y^γ ≤ λ^γ x^γ + λ^{-θ} y x^{-θ}` (`γ = 1 - θ`; split on `y < λx` (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "label": "tsum_level_shift_le",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3d, DNPV Lemma 6.3 summation by parts",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S4.3d, DNPV Lemma 6.3 summation by parts): if `a` is nonincreasing and `a_{k+1} ≤ ∑_{l ≥ k+1} d_l`, then `∑_{a_k ≠ 0} a_{k+1} a_k^{-θ} T^k ≤ (1 - T⁻¹)⁻¹ ∑_l T^{l-1} d_l a_{l-1}^{-θ}`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.tsum_level_shift_le — subgoal of Remark 5.4 sufficient, S4.3d, DNPV Lemma 6.3 summation by parts (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
@@ -60171,6 +60210,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "kind": "hard"
   },
@@ -62055,6 +62099,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -63337,6 +63386,11 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
    "kind": "hard"
   },
   {
@@ -67806,6 +67860,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "kind": "hard"
   },
@@ -72131,6 +72190,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "kind": "hard"
   },
@@ -74791,6 +74855,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "kind": "hard"
   },
@@ -75787,6 +75856,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
    "kind": "hard"
   },
   {
@@ -76807,6 +76881,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
    "kind": "hard"
   },
   {
@@ -78447,6 +78526,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
    "kind": "hard"
   },
   {
@@ -81022,6 +81106,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
    "kind": "hard"
   },
   {
@@ -87225,6 +87314,10 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
   },
   {
@@ -88008,6 +88101,10 @@
    "to": "Main.Remark54Sufficient"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le",
+   "to": "Main.Remark54Sufficient"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
    "to": "Main.Remark54Sufficient"
   },
@@ -88386,6 +88483,10 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le"
   },
   {
    "from": "Main.Theorem52Mollify",
@@ -90938,6 +91039,10 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le"
   },
   {
    "from": "Sobolev.MemW2PlusS",
