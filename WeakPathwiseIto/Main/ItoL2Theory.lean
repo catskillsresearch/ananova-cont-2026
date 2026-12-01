@@ -786,7 +786,26 @@ theorem tendsto_lintegral_sq_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : 
     {X : ℕ → Ω → ℝ} {I : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ) (hI : MemLp I 2 μ)
     (h : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂μ) atTop (𝓝 (∫⁻ ω, ‖I ω‖ₑ ^ 2 ∂μ)) := by
-  sorry
+  have hIm := hI.aestronglyMeasurable
+  have hc : eLpNorm I 2 μ ≠ ∞ := hI.eLpNorm_ne_top
+  have hup : ∀ n, eLpNorm (X n) 2 μ ≤ eLpNorm (X n - I) 2 μ + eLpNorm I 2 μ := fun n => by
+    calc eLpNorm (X n) 2 μ = eLpNorm (X n - I + I) 2 μ := by rw [sub_add_cancel]
+      _ ≤ _ := eLpNorm_add_le one_le_two
+  have hlo : ∀ n, eLpNorm I 2 μ - eLpNorm (X n - I) 2 μ ≤ eLpNorm (X n) 2 μ := fun n => by
+    rw [tsub_le_iff_right]
+    calc eLpNorm I 2 μ = eLpNorm (I - X n + X n) 2 μ := by rw [sub_add_cancel]
+      _ ≤ eLpNorm (I - X n) 2 μ + eLpNorm (X n) 2 μ :=
+          eLpNorm_add_le one_le_two
+      _ = _ := by rw [eLpNorm_sub_comm, add_comm]
+  have hN : Tendsto (fun n => eLpNorm (X n) 2 μ) atTop (𝓝 (eLpNorm I 2 μ)) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le ?_ ?_ hlo hup
+    · simpa using ENNReal.Tendsto.sub tendsto_const_nhds h (Or.inl hc)
+    · simpa using h.add (tendsto_const_nhds (x := eLpNorm I 2 μ))
+  have e : ∀ n, ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂μ = eLpNorm (X n) 2 μ ^ 2 := fun n =>
+    (eLpNorm_two_sq μ _ (hX n)).symm
+  simp only [e]
+  rw [← eLpNorm_two_sq μ I hIm]
+  exact ((ENNReal.continuous_pow 2).tendsto _).comp hN
 
 /-- **Subgoal** (L2.M, energies converge): `E∫|H_n - H|² → 0` and `E∫|H|² < ∞` give
 `E∫|H_n|² → E∫|H|²` (Minkowski in `L²(dℙ ⊗ ds)` via Tonelli). -/
