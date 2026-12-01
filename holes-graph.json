@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:33:18Z",
+ "updated": "2026-12-01T23:33:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 21,
+ "sorryCount": 20,
  "counts": {
   "open": 13,
-  "blocked": 11,
+  "blocked": 10,
   "provisional": 4,
-  "done": 1340
+  "done": 1341
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 8,
+  "blocked": 7,
   "provisional": 1,
-  "done": 1245
+  "done": 1246
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -28784,12 +28784,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "Itô integral"
      ],
@@ -29165,9 +29165,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "exists_polar_family",
     "exists_polar_E1"
    ],
    "declKinds": {
@@ -29272,10 +29271,9 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_family"
+    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
    ],
-   "detail": "2 sorry: exists_polar_family, exists_polar_E1"
+   "detail": "1 sorry: exists_polar_E1"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -30128,7 +30126,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30147,9 +30145,7 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_family"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 62.3,
@@ -30178,10 +30174,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_polar_family"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30190,11 +30184,10 @@
    "doc": "**Subgoal** (P53.C, E1.d, per-`R` polar sets): for a family `F_R` of measurable functions with `∫ F_R < ∞` for `R ≥ 1`, there are Brownian-polar `E_R` with `∫ F_R(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R`, `R ≥ 1` (E1.a for `R ≥ 1`, `∅` for `R = 0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30213,23 +30206,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.exists_polar_family — subgoal of P53.C, E1.d, per-`R` polar sets (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 47.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "106 tokens; 8 binders; cites 2",
-    "features": {
-     "tokens": 106,
-     "binders": 8,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.exists_polar_family — subgoal of P53.C, E1.d, per-`R` polar sets (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_of_lintegral_lt_top",
@@ -115779,15 +115756,15 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 6,
-   "T4": 5,
+   "T3": 5,
+   "T4": 6,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 3
   }
  }

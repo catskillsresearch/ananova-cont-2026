@@ -207,9 +207,15 @@ theorem exists_polar_family (F : ℕ → Rd d → ℝ≥0∞) (hFm : ∀ R, Meas
     (hF : ∀ R, 1 ≤ R → ∫⁻ x, F R x < ∞) : ∃ E : ℕ → Set (Rd d),
       (∀ R, IsBrownianPolar d T (E R)) ∧ ∀ R : ℕ, 1 ≤ R → ∀ x₀ ∉ E R,
         ∫⁻ x, F R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @exists_polar_of_lintegral_lt_top
-  have := @isBrownianPolar_empty
-  sorry
+  have hper : ∀ R : ℕ, ∃ E : Set (Rd d), IsBrownianPolar d T E ∧
+      (1 ≤ R → ∀ x₀ ∉ E, ∫⁻ x, F R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞) := by
+    intro R
+    by_cases hR : 1 ≤ R
+    · obtain ⟨E, hE, hb⟩ := exists_polar_of_lintegral_lt_top (T := T) (hFm R) (hF R hR)
+      exact ⟨E, hE, fun _ => hb⟩
+    · exact ⟨∅, isBrownianPolar_empty, fun h => absurd h hR⟩
+  choose E hE hb using hper
+  exact ⟨E, hE, hb⟩
 
 /-- **Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`)
 of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with

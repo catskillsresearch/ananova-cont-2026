@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:33:18Z  
-**`sorry` occurrences:** 21 · 13 open · 11 blocked · 1340 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 3, 'provisional': 3, 'done': 95} · subgoals {'open': 13, 'blocked': 8, 'provisional': 1, 'done': 1245} · 3 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:33:44Z  
+**`sorry` occurrences:** 20 · 13 open · 10 blocked · 1341 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 3, 'provisional': 3, 'done': 95} · subgoals {'open': 13, 'blocked': 7, 'provisional': 1, 'done': 1246} · 3 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -815,8 +815,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.exists_glued` | subgoal of P53.C, gluing | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz` | subgoal of P53.D, existence of `J_m` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral` | subgoal of P53.C, the local Itô integral `J` | 0 |
-| blocked | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
-| open | `Main.Proposition53Proof::proposition_5_3.exists_polar_family` | subgoal of P53.C, E1.d, per-`R` polar sets | 1 |
+| open | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.exists_polar_family` | subgoal of P53.C, E1.d, per-`R` polar sets | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_polar_of_lintegral_lt_top` | subgoal of P53.C, E1.a, Lemma B.1 for one `ℝ≥0∞`-valued function | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary` | subgoal of P53.Cb, stopping an elementary integrand at `τ_R` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball` | subgoal of P53.C, deterministic subsequence | 0 |
@@ -1408,7 +1408,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |
 | blocked | `Main.Proposition53Assembly` |  | 13 | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le`, `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit`, `Main.Proposition53Proof`, `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 2 | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.exists_polar_family` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 1 | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |
 | done | `Main.Remark54DimOne` |  | 0 |  |
