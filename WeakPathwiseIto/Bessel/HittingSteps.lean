@@ -1666,6 +1666,38 @@ theorem isWeakGradient_add {u v : Rd d → ℝ} {G H : Rd d → Rd d} (hG : IsWe
   rw [e]
   exact h
 
+/-- **Subgoal** (O1.3; closedness of the graph of `∇` in `L² × L²`): if `u_n → w` and
+`G_n → W` in `L²` with `G_n` a weak gradient of `u_n`, then `W` is a weak gradient of `w`.
+Sketch: coordinates are `1`-Lipschitz, so `⟪G_n, e_i⟫ → ⟪W, e_i⟫` in `L²`; then pass to the limit
+in the integration-by-parts identity (`theorem_2_6.isWeakDerivative_of_tendsto`). -/
+theorem isWeakGradient_of_tendsto {u : ℕ → Rd d → ℝ} {G : ℕ → Rd d → Rd d} {w : Rd d → ℝ}
+    {W : Rd d → Rd d}
+    (hG : ∀ n, IsWeakGradient (u n) (G n)) (hw : MemLp w 2 volume) (hW : MemLp W 2 volume)
+    (hu : Tendsto (fun n => eLpNorm (u n - w) 2 volume) atTop (𝓝 0))
+    (hGl : Tendsto (fun n => eLpNorm (G n - W) 2 volume) atTop (𝓝 0)) :
+    IsWeakGradient w W := by
+  have hp2 : ENNReal.ofReal 2 = 2 := by norm_num
+  intro i
+  -- Step 1: coordinates are `1`-Lipschitz, so `G^i_n → W^i` in `L²`.
+  have hc : ∀ v : Rd d, ‖Rd.coord i v‖ ≤ ‖v‖ := fun v => by
+    unfold Rd.coord
+    calc ‖⟪v, Rd.basisVec i⟫‖ ≤ ‖v‖ * ‖Rd.basisVec i‖ := norm_inner_le_norm _ _
+      _ = ‖v‖ := by simp [Rd.basisVec]
+  have hWi : MemLp (fun x => Rd.coord i (W x)) 2 volume := hW.inner_const _
+  have hGi : Tendsto (fun n => eLpNorm ((fun x => Rd.coord i (G n x)) -
+      fun x => Rd.coord i (W x)) 2 volume) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hGl
+      (fun n => bot_le) fun n => eLpNorm_mono
+        ((hG n i).2.1.aestronglyMeasurable.sub hWi.aestronglyMeasurable) fun x => ?_
+    simp only [Pi.sub_apply]
+    rw [show Rd.coord i (G n x) - Rd.coord i (W x) = Rd.coord i (G n x - W x) by
+      simp [Rd.coord, inner_sub_left]]
+    exact hc _
+  -- Step 2: weak derivatives pass to `L²` limits (T4.3).
+  exact theorem_2_6.isWeakDerivative_of_tendsto one_le_two (fun n => hG n i)
+    (by rw [hp2]; exact hw) (by rw [hp2]; exact hWi) (by rw [hp2]; exact hu)
+    (by rw [hp2]; exact hGi)
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}

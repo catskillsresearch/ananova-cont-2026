@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:10:20Z",
+ "updated": "2026-12-01T19:11:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 41,
  "counts": {
   "open": 22,
   "blocked": 26,
   "provisional": 11,
-  "done": 1161
+  "done": 1162
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 19,
   "provisional": 3,
-  "done": 1078
+  "done": 1079
  },
  "untagged": [],
  "legend": {
@@ -6265,7 +6265,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 85
+    "theorem": 86
    },
    "paperGoal": false,
    "verified": false,
@@ -6315,6 +6315,7 @@
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+    "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
@@ -7927,6 +7928,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.isWeakGradient_const_smul — subgoal of Thm 4.2.1 route, C4.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "label": "isWeakGradient_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O1.3; closedness of the graph of `∇` in `L² × L²`",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O1.3; closedness of the graph of `∇` in `L² × L²`): if `u_n → w` and `G_n → W` in `L²` with `G_n` a weak gradient of `u_n`, then `W` is a weak gradient of `w`. Sketch: coordinates are `1`-Lipschitz, so `⟪G_n, e_i⟫ → ⟪W, e_i⟫` in `L²`; then pass to the limit in the integration-by-parts identity (`theorem_2_6.isWeakDerivative_of_tendsto`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.isWeakGradient_of_tendsto — subgoal of O1.3; closedness of the graph of `∇` in `L² × L²` (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
@@ -45228,6 +45266,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
@@ -49258,6 +49301,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
@@ -52958,6 +53006,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
@@ -53848,6 +53901,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
   },
@@ -55993,6 +56051,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
@@ -57659,6 +57722,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
    "kind": "uses"
   },
   {
@@ -59929,6 +59997,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
    "kind": "hard"
   },
   {
@@ -62509,6 +62582,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
    "kind": "hard"
   },
   {
@@ -78898,6 +78976,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
@@ -90523,6 +90606,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
   },
   {
@@ -91588,6 +91675,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -93006,6 +93097,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero"
   },
@@ -93632,6 +93727,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -95467,6 +95566,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal"
   },
   {
@@ -96048,6 +96151,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto"
   },
   {
    "from": "Main.IsItoIntegral",
