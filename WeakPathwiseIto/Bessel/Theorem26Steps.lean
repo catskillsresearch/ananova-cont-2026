@@ -1875,6 +1875,73 @@ theorem enorm_ball_odd_sub_le {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (ξ y : Rd 
   linarith
 
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3d, our own argument; the paper cites [Ste70]): the part
+`|y| < 1`: `∫_{B_1} |K_j(y)| ∫_{|x| ≥ R} |f(x - y) - f(x + y)| dx dy → 0`, bounded by
+`(∫_{B_1} |K_j| A |y|) · ∫_{|x| ≥ R} |x|^{-(d+1)}` for `R ≥ 2` (T2.4d3a, T2.4d3b). -/
+theorem tendsto_lintegral_ball_one_riesz_odd {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) :
+    Tendsto (fun R : ℝ => ∫⁻ y in Metric.ball (0 : Rd d) 1,
+      ‖Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)‖ₑ *
+        ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ) atTop (𝓝 0) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  obtain ⟨A, hA0, hA⟩ := norm_sub_mul_pow_le_of_schwartz f
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  set T : ℝ → ℝ≥0∞ := fun R => ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ,
+    ENNReal.ofReal ((‖x‖ ^ (d + 1))⁻¹) with hT
+  -- `|K(y)| A |y| ≲ |y|^{1-d}` is integrable on the unit ball
+  have hint : IntegrableOn (fun y => ‖K y‖ * (A * ‖y‖)) (Metric.ball (0 : Rd d) 1) := by
+    have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+    refine integrableOn_ball_of_norm_le_rpow (C := C * A) (α := (d : ℝ) - 1)
+      (by simp; omega) (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+      (((measurable_rieszKernel j).norm.mul (measurable_const.mul measurable_norm)
+        ).aestronglyMeasurable)
+    by_cases hy : y = 0
+    · subst hy; simp [hK, Rd.coord]; positivity
+    have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+    rw [Real.norm_of_nonneg (by positivity), Real.norm_eq_abs]
+    calc |K y| * (A * ‖y‖) ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (A * ‖y‖) := by
+          gcongr; exact (hC y hy).1
+      _ = C * A * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+          rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
+  set c1 : ℝ≥0∞ := ∫⁻ y in Metric.ball (0 : Rd d) 1, ‖K y‖ₑ * ENNReal.ofReal (A * ‖y‖)
+    with hc1
+  have hc1t : c1 ≠ ⊤ := by
+    have h := hint.lintegral_lt_top
+    refine (lt_of_eq_of_lt (setLIntegral_congr_fun measurableSet_ball fun y _ => ?_) h).ne
+    rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
+  have hlim := ENNReal.Tendsto.const_mul (tendsto_lintegral_compl_ball_inv_pow (d := d))
+    (Or.inr hc1t)
+  rw [mul_zero] at hlim
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
+    (Eventually.of_forall fun _ => bot_le) ?_
+  filter_upwards [eventually_ge_atTop 2] with R hR
+  -- pointwise: `|f(x - y) - f(x + y)| ≤ A |y| |x|^{-(d+1)}`
+  calc ∫⁻ y in Metric.ball (0 : Rd d) 1, ‖K y‖ₑ *
+        ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ
+      ≤ ∫⁻ y in Metric.ball (0 : Rd d) 1, ‖K y‖ₑ * (ENNReal.ofReal (A * ‖y‖) * T R) := by
+        refine setLIntegral_mono' measurableSet_ball fun y hy => ?_
+        gcongr
+        rw [hT, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        refine setLIntegral_mono' measurableSet_ball.compl fun x hx => ?_
+        have hxR : R ≤ ‖x‖ := by simpa using hx
+        have hy1 : ‖y‖ ≤ 1 := (mem_ball_zero_iff.1 hy).le
+        have hx0 : 0 < ‖x‖ := by linarith
+        have h := hA x y hy1 (hR.trans hxR)
+        rw [← ENNReal.ofReal_mul (by positivity), ← ofReal_norm]
+        refine ENNReal.ofReal_le_ofReal ?_
+        rw [← div_eq_mul_inv, le_div_iff₀ (by positivity)]
+        exact h
+    _ = c1 * T R := by
+        simp_rw [← mul_assoc]
+        exact lintegral_mul_const _ ((measurable_rieszKernel j).enorm.mul (by fun_prop))
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:33:16Z  
-**`sorry` occurrences:** 74 · 27 open · 57 blocked · 971 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 893} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:35:14Z  
+**`sorry` occurrences:** 74 · 27 open · 57 blocked · 972 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 894} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -373,6 +373,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm` | subgoal of Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div` | subgoal of Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div` | subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd` | subgoal of Theorem 2.6, T2.4d3d, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow` | subgoal of Theorem 2.6, T2.4d3b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift` | subgoal of Theorem 2.6, T2.4d4b: for `g, |z|^d g ∈ L¹`, `∫_{|y| ≥ R} |y|^{-d} ∫_{|x| < R} |g(x - y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin` | subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2] | 0 |
