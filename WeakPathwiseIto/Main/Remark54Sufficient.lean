@@ -649,11 +649,41 @@ theorem memLp_of_compact_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : 
     {u : Rd d → ℝ} {G : Rd d → Rd d} (hu : MemLp u (ENNReal.ofReal r)) (hG : IsWeakGradient u G)
     (hG2 : MemLp G (ENNReal.ofReal r)) (hc : HasCompactSupport u) :
     MemLp u (ENNReal.ofReal (d * r / (d - r))) := by
-  have := @eLpNorm_le_fderiv_of_contDiff
-  have := @norm_fderiv_eq_norm_gradient
-  have := @exists_smooth_approx
-  have := @eLpNorm_le_liminf
-  sorry
+  have hr1 : 1 ≤ ENNReal.ofReal r := ENNReal.one_le_ofReal.2 hr
+  obtain ⟨C, hC⟩ := eLpNorm_le_fderiv_of_contDiff hr hrd
+  obtain ⟨v, hvs, -, hae, hgr⟩ := exists_smooth_approx hr hu hG hG2 hc
+  have hgc : ∀ n, Continuous (gradient (v n)) := fun n => by
+    have : gradient (v n) =
+        fun x => (InnerProductSpace.toDual ℝ (Rd d)).symm (fderiv ℝ (v n) x) := by
+      funext x; rfl
+    rw [this]
+    exact (InnerProductSpace.toDual ℝ (Rd d)).symm.continuous.comp
+      ((hvs n).1.continuous_fderiv (by simp))
+  have hbd : ∀ n, eLpNorm (v n) (ENNReal.ofReal (d * r / (d - r))) volume ≤
+      C * (eLpNorm (fun x => gradient (v n) x - G x) (ENNReal.ofReal r) volume +
+        eLpNorm G (ENNReal.ofReal r) volume) := by
+    intro n
+    refine (hC _ ((hvs n).1.of_le (by exact_mod_cast le_top)) (hvs n).2).trans ?_
+    gcongr
+    rw [show eLpNorm (fderiv ℝ (v n)) (ENNReal.ofReal r) volume =
+        eLpNorm (gradient (v n)) (ENNReal.ofReal r) volume from
+      eLpNorm_congr_norm_ae ((hvs n).1.continuous_fderiv (by simp)).aestronglyMeasurable
+        (hgc n).aestronglyMeasurable
+        (Eventually.of_forall fun x => norm_fderiv_eq_norm_gradient _ x)]
+    calc eLpNorm (gradient (v n)) (ENNReal.ofReal r) volume =
+        eLpNorm ((fun x => gradient (v n) x - G x) + G) (ENNReal.ofReal r) volume := by
+          congr 1; funext x; simp
+      _ ≤ _ := eLpNorm_add_le hr1
+  have hlim : Tendsto (fun n => (C : ℝ≥0∞) * (eLpNorm (fun x => gradient (v n) x - G x)
+      (ENNReal.ofReal r) volume + eLpNorm G (ENNReal.ofReal r) volume)) atTop
+      (𝓝 ((C : ℝ≥0∞) * (0 + eLpNorm G (ENNReal.ofReal r) volume))) :=
+    ENNReal.Tendsto.const_mul (hgr.add_const _) (Or.inr ENNReal.coe_ne_top)
+  have hle := eLpNorm_le_liminf (q := ENNReal.ofReal (d * r / (d - r)))
+    (fun n => (hvs n).1.continuous.aestronglyMeasurable) hae
+  refine lt_of_le_of_lt (hle.trans
+    ((liminf_le_liminf (Eventually.of_forall hbd)).trans_eq hlim.liminf_eq)) ?_
+  rw [zero_add]
+  exact ENNReal.mul_lt_top ENNReal.coe_lt_top hG2
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set). -/
 theorem exists_cutoff {d : ℕ} {K : Set (Rd d)} (hK : IsCompact K) :
@@ -679,7 +709,8 @@ theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
       HasCompactSupport w → Integrable (fun x => u x * w x) := fun {u} hu {w} hw hwc => by
     simpa [mul_comm] using hu.integrable_smul_left_of_hasCompactSupport hw hwc
   have hχcont : Continuous χ := hχ.continuous
-  have hdχc : Continuous fun x => fderiv ℝ χ x (Rd.basisVec i) := (hχ.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hdχc : Continuous fun x => fderiv ℝ χ x (Rd.basisVec i) :=
+    (hχ.continuous_fderiv (by simp)).clm_apply continuous_const
   have hdχs : HasCompactSupport fun x => fderiv ℝ χ x (Rd.basisVec i) :=
     (hχc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
   have hcoord : ∀ x, Rd.coord i (χ x • G x + f x • gradient χ x) =
@@ -702,10 +733,12 @@ theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
   have hw := (hG i).2.2 ψ hψs hψc
   simp_rw [theorem_2_1_first.testDeriv_single, hord] at hw
   have hφc' : Continuous φ := hφ.continuous
-  have hdφc : Continuous fun x => fderiv ℝ φ x (Rd.basisVec i) := (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hdφc : Continuous fun x => fderiv ℝ φ x (Rd.basisVec i) :=
+    (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
   have hdφs : HasCompactSupport fun x => fderiv ℝ φ x (Rd.basisVec i) :=
     (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
-  have hDψ : ∀ x, fderiv ℝ ψ x (Rd.basisVec i) = χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i) := by
+  have hDψ : ∀ x, fderiv ℝ ψ x (Rd.basisVec i) =
+      χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i) := by
     intro x
     have h1 : DifferentiableAt ℝ χ x := hχ.differentiable (by simp) x
     have h2 : DifferentiableAt ℝ φ x := hφ.differentiable (by simp) x
@@ -722,7 +755,8 @@ theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
   have I4 : Integrable fun x => f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) :=
     hint hf (hdχc.mul hφc') (hφc.mul_left)
   have hL : ∫ x, χ x * f x * fderiv ℝ φ x (Rd.basisVec i) =
-      (∫ x, f x * (χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i))) - ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) := by
+      (∫ x, f x * (χ x * fderiv ℝ φ x (Rd.basisVec i) + φ x * fderiv ℝ χ x (Rd.basisVec i))) -
+        ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) := by
     have I12 : Integrable fun x => f x * (χ x * fderiv ℝ φ x (Rd.basisVec i) +
         φ x * fderiv ℝ χ x (Rd.basisVec i)) := by
       refine (I1.add I2).congr (Eventually.of_forall fun x => ?_)
@@ -734,7 +768,8 @@ theorem isWeakGradient_mul_cutoff {d : ℕ} {χ : Rd d → ℝ}
     rw [← integral_add I3 I4]
     congr 1; funext x; ring
   rw [hL, hR, hw]
-  have : ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) = ∫ x, f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) := by
+  have : ∫ x, f x * (φ x * fderiv ℝ χ x (Rd.basisVec i)) =
+      ∫ x, f x * (fderiv ℝ χ x (Rd.basisVec i) * φ x) := by
     congr 1; funext x; ring
   rw [this]; ring
 
