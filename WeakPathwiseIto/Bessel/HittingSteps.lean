@@ -3941,9 +3941,11 @@ theorem exists_isOneExcessive_majorant {U : Set (Rd d)} (hU : IsOpen U) {u : Rd 
 /-- **Subgoal** (Thm 4.2.1 route, G1): `‖e_U‖²_{L²} ≤ Cap_1(U)` for open `U`. -/
 theorem lintegral_eqPotT_sq_le (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U) :
     ∫⁻ y, eqPotT T U y ^ 2 ≤ capOneOpen U := by
-  have := @eqPotT_le_of_isOneExcessive
-  have := @exists_isOneExcessive_majorant
-  sorry
+  refine le_iInf fun u => le_iInf fun G => le_iInf fun hG => le_iInf fun hu => ?_
+  obtain ⟨v, hv, hvU, hvE⟩ := exists_isOneExcessive_majorant hU hG hu
+  refine le_trans (lintegral_mono fun y => ?_) hvE
+  gcongr
+  exact eqPotT_le_of_isOneExcessive hT hU hv hvU y
 
 /-- **Subgoal** (Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to
 `0`): a `(1,2)`-null `S` lies in open `U` with `‖e_U‖²_{L²} < ε`. -/

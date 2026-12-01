@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:55:31Z",
+ "updated": "2026-12-01T20:56:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 31,
+ "sorryCount": 30,
  "counts": {
   "open": 17,
-  "blocked": 20,
+  "blocked": 19,
   "provisional": 11,
-  "done": 1236
+  "done": 1237
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 17,
-  "blocked": 14,
+  "blocked": 13,
   "provisional": 4,
-  "done": 1151
+  "done": 1152
  },
  "untagged": [],
  "legend": {
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 8 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 7 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "AM71"
      ],
@@ -1900,15 +1900,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 85.2,
+    "score": 83.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 9 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 8 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 9,
+     "deep": 8,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 11 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 10 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 13 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 12 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 13,
+     "deep": 12,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6253,9 +6253,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "lintegral_eqPotT_sq_le",
     "exists_open_lintegral_eqPotT_lt"
    ],
    "declKinds": {
@@ -6419,10 +6418,9 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
-    "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le"
+    "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt"
    ],
-   "detail": "2 sorry: lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt"
+   "detail": "1 sorry: exists_open_lintegral_eqPotT_lt"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -7427,7 +7425,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -7439,9 +7437,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.exists_open_lintegral_eqPotT_lt — subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 61.0,
@@ -9548,10 +9544,8 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.lintegral_eqPotT_sq_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -9560,11 +9554,10 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, G1): `‖e_U‖²_{L²} ≤ Cap_1(U)` for open `U`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -9577,23 +9570,7 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 25.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "36 tokens; 1 binders; cites 2",
-    "features": {
-     "tokens": 36,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
@@ -11712,15 +11689,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 48.3,
+    "score": 46.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "32 tokens; 1 binders; cites 5; 1 more unfinished underneath; cites literature/standard",
+    "reason": "32 tokens; 1 binders; cites 5; cites literature/standard",
     "features": {
      "tokens": 32,
      "binders": 1,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -12096,15 +12073,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.3,
+    "score": 47.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 6 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 5 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -26306,12 +26283,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 15 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 14 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 15,
+     "deep": 14,
      "heavy": [
       "Itô integral"
      ],
@@ -27675,15 +27652,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 79.8,
+    "score": 78.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 9 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 8 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -109581,16 +109558,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 6,
-   "T4": 9,
+   "T4": 10,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 2,
-   "T4": 5,
+   "T4": 4,
    "T5": 6
   }
  }
