@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:20:19Z",
+ "updated": "2026-12-01T11:22:45Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1036
+  "done": 1037
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 958
+  "done": 959
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 210
+    "theorem": 211
    },
    "paperGoal": false,
    "verified": false,
@@ -8567,6 +8567,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
@@ -9587,6 +9588,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_nontangentialSup_le — subgoal of Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "label": "eLpNorm_nontangentialSup_le_memLp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9m, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9m, our own argument; the paper cites [Ste70]): the nontangential maximal truncation is bounded on `L^p`, uniformly in `r > 0`, for every real `f ∈ L^p` (smooth compactly supported approximants, T2.9i, Hölder T2.9k pointwise, Fatou T2.9l).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_nontangentialSup_le_memLp — subgoal of Theorem 2.6, T2.9m, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -48022,6 +48057,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -52072,6 +52112,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -76192,6 +76242,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -80272,6 +80327,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -82918,6 +82978,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
    "kind": "hard"
   },
   {
@@ -87548,6 +87613,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
    "to": "Bessel.Theorem26Steps"
   },
   {

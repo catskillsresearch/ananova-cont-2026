@@ -4853,6 +4853,97 @@ theorem eLpNorm_le_liminf_ennreal {α : Type*} [MeasurableSpace α] (μ : Measur
     _ ≤ _ := lintegral_liminf_le' fun n => (hG n).pow_const _
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9m, our own argument; the paper cites [Ste70]): the nontangential
+maximal truncation is bounded on `L^p`, uniformly in `r > 0`, for every real `f ∈ L^p` (smooth
+compactly supported approximants, T2.9i, Hölder T2.9k pointwise, Fatou T2.9l). -/
+theorem eLpNorm_nontangentialSup_le_memLp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) volume →
+      eLpNorm (fun x : Rd d => ⨆ (R : ℝ) (_ : r < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R),
+          ‖Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x' - z)‖ₑ)
+          (ENNReal.ofReal p) volume ≤ C * eLpNorm f (ENNReal.ofReal p) volume := by
+  obtain ⟨C, hC⟩ := eLpNorm_nontangentialSup_le hd j hp
+  refine ⟨C, fun r hr f hf => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set T : ℝ → (Rd d → ℝ) → Rd d → ℝ := fun R h y => c *
+    ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * h (y - z) with hT
+  set N : (Rd d → ℝ) → Rd d → ℝ≥0∞ := fun h x =>
+    ⨆ (R : ℝ) (_ : r < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R), ‖T R h x'‖ₑ with hN
+  change eLpNorm (N f) (ENNReal.ofReal p) volume ≤ C * eLpNorm f (ENNReal.ofReal p) volume
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := ENNReal.one_le_ofReal.2 hp.le
+  have hε : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+  choose φ hφc hφs hφe using fun n : ℕ =>
+    hf.exist_eLpNorm_sub_le ENNReal.ofReal_ne_top hp1 (hε n)
+  have hb : ∀ n, BoundedFiniteSupport (φ n) volume := fun n =>
+    ⟨(hφs n).continuous.memLp_top_of_hasCompactSupport (hφc n) volume,
+      measure_mono (subset_tsupport _) |>.trans_lt (hφc n).isCompact.measure_lt_top⟩
+  have hφp : ∀ n, MemLp (φ n) (ENNReal.ofReal p) volume := fun n => (hb n).memLp _
+  have h0 : Tendsto (fun n : ℕ => ENNReal.ofReal (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
+    rw [← ENNReal.ofReal_zero]
+    exact ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat
+  -- pointwise convergence of each truncation
+  have hconv : ∀ R, 0 < R → ∀ y, Tendsto (fun n => T R (φ n) y) atTop (𝓝 (T R f y)) := by
+    intro R hR y
+    rw [tendsto_iff_enorm_sub_tendsto_zero]
+    set B := eLpNorm ({w : Rd d | R ≤ ‖w‖}.indicator fun w => Rd.coord j w / ‖w‖ ^ ((d : ℝ) + 1))
+      (ENNReal.ofReal (p / (p - 1))) volume with hB
+    have hq1 : 1 < p / (p - 1) := by
+      rw [one_lt_div (by linarith)]; linarith
+    have hBt : B ≠ ⊤ := (memLp_rieszKernel_truncation hd j hR hq1).eLpNorm_ne_top
+    have hle : ∀ n, ‖T R (φ n) y - T R f y‖ₑ ≤
+        ‖c‖ₑ * (B * ENNReal.ofReal (1 / ((n : ℝ) + 1))) := by
+      intro n
+      obtain ⟨hi1, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hR (hφp n) y
+      obtain ⟨hi2, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hR hf y
+      obtain ⟨-, hk⟩ := integrableOn_rieszTruncation_memLp hd j hp hR ((hφp n).sub hf) y
+      simp only [hT]
+      rw [← mul_sub, enorm_mul, ← integral_sub hi1 hi2]
+      refine mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) (hk.trans ?_)) bot_le
+      · congr 2 with z
+        simp only [Pi.sub_apply]; ring
+      · refine mul_le_mul_of_nonneg_left ?_ bot_le
+        rw [eLpNorm_sub_comm]; exact hφe n
+    have h2 : Tendsto (fun n : ℕ => ‖c‖ₑ * (B * ENNReal.ofReal (1 / ((n : ℝ) + 1)))) atTop
+        (𝓝 (‖c‖ₑ * (B * 0))) :=
+      ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul h0 (Or.inr hBt))
+        (Or.inr enorm_ne_top)
+    simp only [mul_zero] at h2
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2 (fun _ => bot_le) hle
+  -- pointwise Fatou for the nontangential supremum
+  have hpt : ∀ x, N f x ≤ liminf (fun n => N (φ n) x) atTop := by
+    intro x
+    refine iSup_le fun R => iSup_le fun hR => iSup_le fun x' => iSup_le fun hx' => ?_
+    have hR0 : 0 < R := hr.trans hR
+    have ht := (continuous_enorm.tendsto _).comp (hconv R hR0 x')
+    rw [← ht.liminf_eq]
+    refine liminf_le_liminf (Eventually.of_forall fun n => ?_)
+    simp only [Function.comp, hN]
+    exact le_iSup_of_le R (le_iSup_of_le hR (le_iSup_of_le x' (le_iSup_of_le hx' le_rfl)))
+  have hNm : ∀ h : Rd d → ℝ, AEMeasurable (N h) volume := fun h =>
+    (measurable_nontangentialSup (fun R y => T R h y) r).aemeasurable
+  have hbound : ∀ n, eLpNorm (N (φ n)) (ENNReal.ofReal p) volume ≤
+      C * (eLpNorm f (ENNReal.ofReal p) volume + ENNReal.ofReal (1 / ((n : ℝ) + 1))) := by
+    intro n
+    refine (hC r hr (φ n) (hb n)).trans (mul_le_mul_of_nonneg_left ?_ bot_le)
+    calc eLpNorm (φ n) (ENNReal.ofReal p) volume =
+          eLpNorm (f - (f - φ n)) (ENNReal.ofReal p) volume := by congr 1; abel
+      _ ≤ eLpNorm f (ENNReal.ofReal p) volume + eLpNorm (f - φ n) (ENNReal.ofReal p) volume :=
+          eLpNorm_sub_le hp1
+      _ ≤ _ := add_le_add le_rfl (hφe n)
+  have hlim : Tendsto (fun n : ℕ =>
+      (C : ℝ≥0∞) * (eLpNorm f (ENNReal.ofReal p) volume + ENNReal.ofReal (1 / ((n : ℝ) + 1))))
+      atTop (𝓝 (C * (eLpNorm f (ENNReal.ofReal p) volume + 0))) :=
+    ENNReal.Tendsto.const_mul (tendsto_const_nhds.add h0) (Or.inr ENNReal.coe_ne_top)
+  rw [add_zero] at hlim
+  calc eLpNorm (N f) (ENNReal.ofReal p) volume ≤
+        liminf (fun n => eLpNorm (N (φ n)) (ENNReal.ofReal p) volume) atTop :=
+        eLpNorm_le_liminf_ennreal volume (by linarith) (hNm f) (fun n => hNm (φ n)) hpt
+    _ ≤ liminf (fun n : ℕ => (C : ℝ≥0∞) *
+          (eLpNorm f (ENNReal.ofReal p) volume + ENNReal.ofReal (1 / ((n : ℝ) + 1)))) atTop :=
+        liminf_le_liminf (Eventually.of_forall hbound)
+    _ = _ := hlim.liminf_eq
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
