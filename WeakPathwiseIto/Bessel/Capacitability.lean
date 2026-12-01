@@ -603,11 +603,20 @@ compact space, so its image is compact. -/
 theorem exists_isCompact_of_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : ℝ)
     (hpos : besselCapacity d 1 2 (A ∩ Metric.closedBall 0 R) ≠ 0) :
     ∃ K ⊆ A, IsCompact K ∧ besselCapacity d 1 2 K ≠ 0 := by
-  have := @ballCapacity
-  have := @isPavingAnalytic_ball
-  have := @isClosed_of_mem_countableInfClosure (Metric.closedBall (0 : Rd d) R)
-  have := @MeasureTheory.IsPavingAnalytic.isCapacitable (Metric.closedBall (0 : Rd d) R)
-  sorry
+  set m := ballCapacity (d := d) R
+  have hms : m (Subtype.val ⁻¹' A) = besselCapacity d 1 2 (A ∩ Metric.closedBall 0 R) := by
+    show besselCapacity d 1 2 (Subtype.val '' (Subtype.val ⁻¹' A)) = _
+    rw [Subtype.image_preimage_coe, inter_comm]
+  obtain ⟨a, ha0, has⟩ := exists_between (pos_iff_ne_zero.2 (hms ▸ hpos))
+  have hcap := (isPavingAnalytic_ball hA R).isCapacitable (m := m)
+    (isClosed_empty : IsClosed (∅ : Set (Metric.closedBall (0 : Rd d) R)))
+    (fun s hs t ht => IsClosed.inter hs ht) (fun s hs t ht => IsClosed.union hs ht)
+  obtain ⟨t, ht, hts, hat⟩ := hcap a has
+  refine ⟨Subtype.val '' t, ?_, isCompact_image_ball (isClosed_of_mem_countableInfClosure ht),
+    (ha0.trans_le hat).ne'⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact hts hy
+
 
 /-- **Subgoal** (P1.6; reduction to a ball): positive capacity of `A` is already seen on some
 `A ∩ closedBall 0 R` (P1.2 with `A_R = A ∩ closedBall 0 R`, whose union is `A`). -/

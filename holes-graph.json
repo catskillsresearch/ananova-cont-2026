@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:11:31Z",
+ "updated": "2026-12-01T22:12:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 56,
+ "sorryCount": 55,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 31,
   "provisional": 12,
-  "done": 1274
+  "done": 1275
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 86
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 23,
   "provisional": 5,
-  "done": 1188
+  "done": 1189
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1602,12 +1602,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 33 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 32 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 33,
+     "deep": 32,
      "heavy": [
       "AM71"
      ],
@@ -1906,12 +1906,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 34 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 33 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 34,
+     "deep": 33,
      "heavy": [
       "estimate (3"
      ],
@@ -1971,12 +1971,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 36 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 35 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 36,
+     "deep": 35,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2264,12 +2264,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 38 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 37 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 38,
+     "deep": 37,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6257,9 +6257,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "exists_isCompact_of_ball",
     "exists_ball_ne_zero"
    ],
    "declKinds": {
@@ -6308,10 +6307,9 @@
     "Bessel.Theorem29Steps"
    ],
    "blockers": [
-    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero"
    ],
-   "detail": "2 sorry: exists_isCompact_of_ball, exists_ball_ne_zero"
+   "detail": "1 sorry: exists_ball_ne_zero"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
@@ -6720,10 +6718,8 @@
    "parentGoal": "Bessel.Capacitability",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.exists_isCompact_of_ball"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -6732,40 +6728,22 @@
    "doc": "**Subgoal** (P1.5; capacitability in a ball): if the trace `A ∩ closedBall 0 R` of a Borel `A` has positive capacity, `A` contains a compact set of positive capacity. Sketch: Choquet's theorem (`IsPavingAnalytic.isCapacitable` with P1.3, P1.4) gives a countable intersection `t` of closed subsets of the ball inside the trace with `B(t) ≥ a > 0`; `t` is closed (P1.5a) in a compact space, so its image is compact.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.Capacitability::besselCapacity.ballCapacity",
     "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
     "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
     "Bessel.HittingSteps",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem29Steps"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_isCompact_of_ball — subgoal of P1.5; capacitability in a ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 61.5,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "48 tokens; 1 binders; cites 3; heavy: capacitab",
-    "features": {
-     "tokens": 48,
-     "binders": 1,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [
-      "capacitab"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.exists_isCompact_of_ball — subgoal of P1.5; capacitability in a ball (in Bessel.Capacitability) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
@@ -13496,7 +13474,6 @@
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
     "Bessel.FiniteEnergy",
     "Bessel.SecondMoment"
    ],
@@ -13835,12 +13812,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 33 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 32 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 33,
+     "deep": 32,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13944,12 +13921,12 @@
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 30 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 29 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 30,
+     "deep": 29,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -29159,12 +29136,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 40 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 39 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 40,
+     "deep": 39,
      "heavy": [
       "Itô integral"
      ],
@@ -30531,12 +30508,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 34 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 33 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 34,
+     "deep": 33,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -60114,6 +60091,11 @@
   {
    "from": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
    "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
    "kind": "uses"
   },
   {
@@ -114953,7 +114935,7 @@
    "T1": 9,
    "T2": 12,
    "T3": 4,
-   "T4": 8,
+   "T4": 7,
    "T5": 0
   },
   "blocked": {
