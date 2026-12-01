@@ -2919,7 +2919,21 @@ theorem minimizer_ae_nonneg {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd
 (bounded by `(2πs)^{-d/2}` and integrable, O2.7e). -/
 theorem memLp_two_heatKernel {s : ℝ} (hs : 0 < s) :
     MemLp (fun x : Rd d => heatKernel d s x) 2 volume := by
-  sorry
+  have hi := integrable_heatKernel (d := d) hs
+  have hc : Continuous (fun x : Rd d => heatKernel d s x) := by
+    unfold heatKernel; fun_prop
+  rw [memLp_two_iff_integrable_sq hc.aestronglyMeasurable]
+  refine (hi.const_mul ((2 * Real.pi * s) ^ (-(d : ℝ) / 2))).mono'
+    (hc.pow 2).aestronglyMeasurable (Eventually.of_forall fun x => ?_)
+  have h0 := heatKernel_nonneg (d := d) s hs x
+  have hle : heatKernel d s x ≤ (2 * Real.pi * s) ^ (-(d : ℝ) / 2) := by
+    unfold heatKernel
+    have : Real.exp (-‖x‖ ^ 2 / (2 * s)) ≤ 1 := Real.exp_le_one_iff.2
+      (div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg ‖x‖]) (by linarith))
+    have : 0 ≤ (2 * Real.pi * s) ^ (-(d : ℝ) / 2) := by positivity
+    nlinarith
+  rw [Real.norm_of_nonneg (by positivity)]
+  nlinarith
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13b): for `w ∈ L²`, `z ↦ p_s(z - y) w(z)` is
 integrable (Cauchy–Schwarz with O2.13a translated by `y`). -/

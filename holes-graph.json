@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:24:06Z",
+ "updated": "2026-12-01T20:26:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 47,
+ "sorryCount": 46,
  "counts": {
   "open": 21,
-  "blocked": 33,
+  "blocked": 32,
   "provisional": 13,
-  "done": 1214
+  "done": 1215
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 21,
-  "blocked": 26,
+  "blocked": 25,
   "provisional": 5,
-  "done": 1131
+  "done": 1132
  },
  "untagged": [],
  "legend": {
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 17 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 16 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 17,
+     "deep": 16,
      "heavy": [
       "AM71"
      ],
@@ -1903,12 +1903,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 18 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 17 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 18,
+     "deep": 17,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 20 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 19 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 22 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 21 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 22,
+     "deep": 21,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6253,9 +6253,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
-    "memLp_two_heatKernel",
     "integrable_heatKernel_mul_of_memLp",
     "memLp_two_heatConv_of_memLp",
     "integrable_prod_heatKernel",
@@ -6432,11 +6431,10 @@
     "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
     "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
-    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
     "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
    ],
-   "detail": "11 sorry: memLp_two_heatKernel, integrable_heatKernel_mul_of_memLp, memLp_two_heatConv_of_memLp, integrable_prod_heatKernel, integral_mul_heatConv_comm, minimizer_heatConv_le, heatSemigroup_ofReal_eq, minimizer_supermedian, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt"
+   "detail": "10 sorry: integrable_heatKernel_mul_of_memLp, memLp_two_heatConv_of_memLp, integrable_prod_heatKernel, integral_mul_heatConv_comm, minimizer_heatConv_le, heatSemigroup_ofReal_eq, minimizer_supermedian, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -7342,15 +7340,15 @@
    ],
    "detail": "sorry: brownianHitting.exists_isOneExcessive_majorant — subgoal of Thm 4.2.1 route, O5 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 57.7,
+    "score": 56.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "91 tokens; 4 binders; cites 4; 7 more unfinished underneath",
+    "reason": "91 tokens; 4 binders; cites 4; 6 more unfinished underneath",
     "features": {
      "tokens": 91,
      "binders": 4,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7476,15 +7474,15 @@
    ],
    "detail": "sorry: brownianHitting.exists_open_lintegral_eqPotT_lt — subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 74.5,
+    "score": 73.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "60 tokens; 2 binders; cites 2; 9 more unfinished underneath; heavy: equilibrium",
+    "reason": "60 tokens; 2 binders; cites 2; 8 more unfinished underneath; heavy: equilibrium",
     "features": {
      "tokens": 60,
      "binders": 2,
      "uses": 2,
-     "deep": 9,
+     "deep": 8,
      "heavy": [
       "equilibrium"
      ],
@@ -8165,15 +8163,15 @@
    ],
    "detail": "sorry: brownianHitting.heatSemigroup_ofReal_eq — subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 26.5,
+    "score": 25.0,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "78 tokens; 2 binders; cites 1; 1 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "78 tokens; 2 binders; cites 1; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 78,
      "binders": 2,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -8646,7 +8644,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -8657,9 +8655,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.integrable_heatKernel_mul_of_memLp — subgoal of [Fuk93, Thm 4.2.1] route, O2.13b (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 34.3,
@@ -9656,15 +9652,15 @@
    ],
    "detail": "sorry: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 37.5,
+    "score": 36.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "36 tokens; 1 binders; cites 2; 8 more unfinished underneath",
+    "reason": "36 tokens; 1 binders; cites 2; 7 more unfinished underneath",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10461,15 +10457,15 @@
    ],
    "detail": "sorry: brownianHitting.memLp_two_heatConv_of_memLp — subgoal of [Fuk93, Thm 4.2.1] route, O2.13c (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 37.0,
+    "score": 35.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "51 tokens; 2 binders; cites 1; 1 more unfinished underneath; cites literature/standard",
+    "reason": "51 tokens; 2 binders; cites 1; cites literature/standard",
     "features": {
      "tokens": 51,
      "binders": 2,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -10487,10 +10483,8 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.memLp_two_heatKernel"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -10499,38 +10493,23 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13a): the heat kernel is in `L²` (bounded by `(2πs)^{-d/2}` and integrable, O2.7e).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.heatKernel_nonneg",
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.memLp_two_heatKernel — subgoal of [Fuk93, Thm 4.2.1] route, O2.13a (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "29 tokens; 1 binders; cites 0; cites literature/standard",
-    "features": {
-     "tokens": 29,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: brownianHitting.memLp_two_heatKernel — subgoal of [Fuk93, Thm 4.2.1] route, O2.13a (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
@@ -10693,15 +10672,15 @@
    ],
    "detail": "sorry: brownianHitting.minimizer_heatConv_le — subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 69.8,
+    "score": 68.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "131 tokens; 5 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
+    "reason": "131 tokens; 5 binders; cites 4; 2 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 131,
      "binders": 5,
      "uses": 4,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -10804,15 +10783,15 @@
    ],
    "detail": "sorry: brownianHitting.minimizer_supermedian — subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 73.7,
+    "score": 72.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "136 tokens; 5 binders; cites 4; 5 more unfinished underneath; cites literature/standard",
+    "reason": "136 tokens; 5 binders; cites 4; 4 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 136,
      "binders": 5,
      "uses": 4,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -11796,15 +11775,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 61.8,
+    "score": 60.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "32 tokens; 1 binders; cites 5; 10 more unfinished underneath; cites literature/standard",
+    "reason": "32 tokens; 1 binders; cites 5; 9 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 32,
      "binders": 1,
      "uses": 5,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -12183,12 +12162,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 15 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 14 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -26556,12 +26535,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 24 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 23 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 24,
+     "deep": 23,
      "heavy": [
       "Itô integral"
      ],
@@ -27928,12 +27907,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 18 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 17 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -57273,6 +57252,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatKernel_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatKernel_nonneg",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
    "kind": "uses"
   },
@@ -57474,6 +57458,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatConv",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
    "kind": "uses"
   },
   {
@@ -96008,10 +95997,6 @@
   },
   {
    "from": "Appendix.HeatKernel",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
-  },
-  {
-   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
@@ -97141,10 +97126,6 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded"
-  },
-  {
-   "from": "Bessel.BesselCapacity",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -98555,6 +98536,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.abs_heatConv_le"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.heatKernel_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_heatConv"
   },
@@ -98645,6 +98630,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatConv"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
@@ -99585,10 +99574,6 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded"
-  },
-  {
-   "from": "Bessel.Theorem26Steps",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -101516,10 +101501,6 @@
   },
   {
    "from": "Bessel.WienerLawExists",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
-  },
-  {
-   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
@@ -102165,10 +102146,6 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded"
-  },
-  {
-   "from": "Main.IsItoIntegral",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Main.IsItoIntegral",
@@ -109597,7 +109574,7 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 5,
+   "T2": 4,
    "T3": 5,
    "T4": 10,
    "T5": 6
