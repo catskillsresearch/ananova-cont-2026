@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:19:37Z  
-**`sorry` occurrences:** 133 · 47 open · 98 blocked · 890 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 47, 'blocked': 86, 'provisional': 10, 'done': 813} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:21:28Z  
+**`sorry` occurrences:** 132 · 49 open · 95 blocked · 891 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 49, 'blocked': 83, 'provisional': 10, 'done': 814} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -682,7 +682,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 1 |
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 1 |
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 1 |
-| blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 1 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b` | subgoal of Remark 5.4 sufficient, S7.2: case (b | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq` | subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ | 0 |
@@ -693,7 +693,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge` | subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp` | subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord` | subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries | 0 |
-| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient` | subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r | 1 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient` | subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient` | subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` | 0 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` | subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent` | subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K | 0 |
@@ -701,8 +701,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8 | 0 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad` | subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one` | subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` | 0 |
-| blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two` | subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` | 1 |
-| blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` | subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2 | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two` | subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` | subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2 | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero` | subgoal of Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in `W^{1,2}_loc` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad` | subgoal of Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in `W^{1,2}_loc` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le` | subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets | 0 |
@@ -1099,7 +1099,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54NotImplied`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample`, `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
 | blocked | `Main.Remark54NotImplied` |  | 4 | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` |
-| blocked | `Main.Remark54Sufficient` |  | 13 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` |
+| blocked | `Main.Remark54Sufficient` |  | 12 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |

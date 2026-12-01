@@ -783,11 +783,56 @@ theorem memLp_loc_of_weakGradient {d : ℕ} {r : ℝ} (hr : 1 ≤ r) (hrd : r < 
       MemLp (fun x => Rd.coord i (G x)) (ENNReal.ofReal r) (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K →
       MemLp f (ENNReal.ofReal (d * r / (d - r))) (volume.restrict K) := by
-  have := @exists_cutoff
-  have := @isWeakGradient_mul_cutoff
-  have := @memLp_of_compact_weakGradient
-  have := @memLp_restrict_of_memLp
-  sorry
+  intro K hK
+  obtain ⟨χ, hχ, hχc, hχK, -⟩ := exists_cutoff hK
+  set L := tsupport χ with hL
+  have hLc : IsCompact L := hχc
+  have hLm : NullMeasurableSet L volume := (isClosed_tsupport χ).measurableSet.nullMeasurableSet
+  have hχct : Continuous χ := hχ.continuous
+  have hχinf : MemLp χ ∞ (volume.restrict L) :=
+    (hχct.memLp_top_of_hasCompactSupport hχc _).restrict L
+  have hgc : Continuous (gradient χ) := by
+    have : gradient χ = fun x => (InnerProductSpace.toDual ℝ (Rd d)).symm (fderiv ℝ χ x) := by
+      funext x; rfl
+    rw [this]
+    exact (InnerProductSpace.toDual ℝ (Rd d)).symm.continuous.comp
+      (hχ.continuous_fderiv (by simp))
+  have hgsupp : Function.support (gradient χ) ⊆ L := by
+    intro x hx
+    by_contra hxL
+    apply hx
+    have h0 : fderiv ℝ χ x = 0 := by
+      by_contra h
+      exact hxL (tsupport_fderiv_subset ℝ (subset_tsupport _ h))
+    simp [gradient, h0]
+  have hgc' : HasCompactSupport (gradient χ) :=
+    HasCompactSupport.intro hLc fun x hx => by
+      by_contra h; exact hx (hgsupp h)
+  have hginf : MemLp (gradient χ) ∞ (volume.restrict L) :=
+    (hgc.memLp_top_of_hasCompactSupport hgc' _).restrict L
+  have hfL := hf L hLc
+  have hGL : MemLp G (ENNReal.ofReal r) (volume.restrict L) := by
+    refine memLp_piLp_iff.2 fun i => (hG2 i L hLc).ae_eq (Eventually.of_forall fun x => ?_)
+    simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+  have hindic : ∀ {E : Type} [NormedAddCommGroup E] (F : Rd d → E),
+      Function.support F ⊆ L → MemLp F (ENNReal.ofReal r) (volume.restrict L) →
+        MemLp F (ENNReal.ofReal r) volume := by
+    intro E _ F hF hFL
+    rw [← indicator_eq_self.2 hF]
+    exact (memLp_indicator_iff_restrict hLm).2 hFL
+  have hu : MemLp (fun x => χ x * f x) (ENNReal.ofReal r) volume := by
+    refine hindic _ (fun x hx => subset_tsupport χ (left_ne_zero_of_mul hx)) ?_
+    exact hχinf.smul hfL
+  have hG' : MemLp (fun x => χ x • G x + f x • gradient χ x) (ENNReal.ofReal r) volume := by
+    refine (hindic _ (fun x hx => subset_tsupport χ (left_ne_zero_of_smul hx)) ?_).add
+      (hindic _ (fun x hx => hgsupp (right_ne_zero_of_smul hx)) ?_)
+    · exact hχinf.smul hGL
+    · exact hfL.smul hginf
+  have hq := memLp_of_compact_weakGradient hr hrd hu (isWeakGradient_mul_cutoff hχ hχc hG) hG'
+    hχc.mul_right
+  refine (hq.restrict K).ae_eq ?_
+  filter_upwards [ae_restrict_mem hK.measurableSet] with x hx
+  simp [hχK x hx]
 
 /-! ### S6. Exponents, and the dimensions `0` and `1` -/
 

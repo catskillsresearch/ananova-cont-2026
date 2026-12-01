@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T06:19:37Z",
+ "updated": "2026-12-01T06:21:28Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 12,
-   "T4": 27,
+   "T3": 15,
+   "T4": 26,
    "T5": 8
   },
   "blocked": {
    "T1": 1,
    "T2": 8,
-   "T3": 18,
+   "T3": 15,
    "T4": 36,
    "T5": 23
   }
@@ -53,6 +53,42 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "score": 39.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "92 tokens; 4 binders; cites 2",
+   "features": {
+    "tokens": 92,
+    "binders": 4,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "score": 40.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "76 tokens; 4 binders; cites 3",
+   "features": {
+    "tokens": 76,
+    "binders": 4,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -209,6 +245,24 @@
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "score": 53.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "125 tokens; 2 binders; cites 8",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 8,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
+  },
+  {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
    "score": 54.3,
    "tier": "T3",
@@ -330,24 +384,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, joint measurability of the clamped path, Carathéodory"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-   "score": 58.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "148 tokens; 5 binders; cites 4",
-   "features": {
-    "tokens": 148,
-    "binders": 5,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
@@ -1027,15 +1063,15 @@
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
-   "score": 28.8,
+   "score": 27.3,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "86 tokens; 4 binders; cites 3; 1 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1168,42 +1204,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
-   "score": 39.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "92 tokens; 4 binders; cites 2",
-   "features": {
-    "tokens": 92,
-    "binders": 4,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-   "score": 40.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "76 tokens; 4 binders; cites 3",
-   "features": {
-    "tokens": 76,
-    "binders": 4,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
@@ -1368,24 +1368,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, `G(B"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
-   "score": 53.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "125 tokens; 2 binders; cites 8",
-   "features": {
-    "tokens": 125,
-    "binders": 2,
-    "uses": 8,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.1: case (a"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -1706,6 +1688,24 @@
    "paper": "subgoal of P53.C, consistency of the stopped integrals"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "score": 63.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "111 tokens; 4 binders; cites 7; 6 more unfinished underneath",
+   "features": {
+    "tokens": 111,
+    "binders": 4,
+    "uses": 7,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "score": 63.8,
    "tier": "T4",
@@ -1765,24 +1765,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, first exit of a continuous path from an open ball, countable form"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-   "score": 65.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 7 more unfinished underneath",
-   "features": {
-    "tokens": 111,
-    "binders": 4,
-    "uses": 7,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
