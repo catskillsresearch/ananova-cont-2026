@@ -2950,8 +2950,35 @@ theorem integrable_heatKernel_mul_of_memLp {s : ℝ} (hs : 0 < s) {w : Rd d → 
 theorem memLp_two_heatConv_of_memLp {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
     (hw : MemLp w 2 volume) :
     MemLp (fun y => ∫ z, heatKernel d s (z - y) * w z) 2 volume := by
-  have := @integrable_heatKernel_mul_of_memLp
-  sorry
+  have hkint := integrable_heatKernel (d := d) hs
+  have heq : (fun y => ∫ z, heatKernel d s (z - y) * w z) =
+      MeasureTheory.convolution w (fun x => heatKernel d s x)
+        (ContinuousLinearMap.mul ℝ ℝ).flip volume := by
+    funext y
+    simp only [convolution_def, ContinuousLinearMap.flip_apply, ContinuousLinearMap.mul_apply']
+    congr 1 with z
+    rw [heatKernel_sub_comm]
+  have hm : AEStronglyMeasurable (fun y => ∫ z, heatKernel d s (z - y) * w z) volume := by
+    rw [heq]; exact hw.aestronglyMeasurable.convolution _ hkint.aestronglyMeasurable
+  set K : Rd d → ℝ≥0∞ := fun z => ‖heatKernel d s z‖ₑ with hKdef
+  set F : Rd d → ℝ≥0∞ := fun y => ‖w y‖ₑ with hFdef
+  have hKm : AEMeasurable K := hkint.aestronglyMeasurable.enorm
+  have hFm : AEMeasurable F := hw.aestronglyMeasurable.enorm
+  have hpt : ∀ y, ‖∫ z, heatKernel d s (z - y) * w z‖ₑ ≤ ∫⁻ z, K (y - z) * F z := by
+    intro y
+    refine (enorm_integral_le_lintegral_enorm _).trans_eq (lintegral_congr fun z => ?_)
+    rw [enorm_mul, heatKernel_sub_comm]
+  have hK : ∫⁻ z, K z < ⊤ := hkint.hasFiniteIntegral
+  have hF : ∫⁻ y, F y ^ (2 : ℝ) < ⊤ := by
+    simpa using lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (p := 2) (by norm_num)
+      (by norm_num) hw.eLpNorm_lt_top
+  have hY := BesselSpace.young.lintegral_rpow_conv_le (d := d) (q := 2) (by norm_num) hKm hFm
+  rw [memLp_iff]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hm]
+  refine ENNReal.rpow_lt_top_of_nonneg (by norm_num) (lt_of_le_of_lt ?_ (lt_of_le_of_lt hY
+    (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hK.ne) hF))).ne
+  simp only [ENNReal.toReal_ofNat]
+  exact lintegral_mono fun y => ENNReal.rpow_le_rpow (hpt y) (by norm_num)
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13d): integrability on `ℝ^d × ℝ^d` of
 `(x, z) ↦ w(x) p_s(z - x) φ(z)` for `w ∈ L²` and continuous compactly supported `φ`

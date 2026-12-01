@@ -1992,6 +1992,7 @@ Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm -hard-> Bessel.HittingS
 Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatConv
 Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm -uses-> Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm
+Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm -uses-> Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian
 Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian -hard-> Bessel.HittingSteps
@@ -2028,13 +2029,13 @@ Bessel.HittingSteps::brownianHitting.integrable_heatConv -uses-> Bessel.HittingS
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.abs_heatConv_le
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
+Bessel.HittingSteps::brownianHitting.integrable_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatConv
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq
-Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp -uses-> Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp
 Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm
 Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier -hard-> Bessel.HittingSteps
@@ -3667,6 +3668,7 @@ Bessel.Young::BesselSpace.young.lintegral_conv_le_of_ae_le -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.lintegral_lintegral_sub_mul -hard-> Bessel.Young
 Bessel.Young::BesselSpace.young.lintegral_lintegral_sub_mul -uses-> Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.BesselSpace
+Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.HittingSteps
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -uses-> Bessel.Theorem26Steps
 Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le -hard-> Bessel.Young
