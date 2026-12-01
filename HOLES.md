@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:15:59Z  
-**`sorry` occurrences:** 111 · 35 open · 87 blocked · 920 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 842} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:19:18Z  
+**`sorry` occurrences:** 111 · 35 open · 87 blocked · 921 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 843} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -694,6 +694,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge` | subgoal of Remark 5.4 sufficient, S4.1b, annulus bound | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl` | subgoal of Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge` | subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp | 0 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level` | subgoal of Remark 5.4 sufficient, S4.3a, DNPV Lemma 6.3 layer-cake bound | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp` | subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord` | subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate` | subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k | 0 |

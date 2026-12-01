@@ -499,6 +499,51 @@ theorem tsum_le_of_antitone {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (
     _ ≤ 2 * (K * R) := by gcongr
     _ = 2 * K * R := by ring
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.3a, DNPV Lemma 6.3 layer-cake bound): with the
+dyadic level sets `A_k = {|f| > 2^k}`, `∫ |f|^q ≤ ∑_k 2^{(k+1)q} |A_k|`. -/
+theorem lintegral_rpow_le_tsum_level {d : ℕ} {q : ℝ} (hq : 0 < q) (f : Rd d → ℝ)
+    (hf : Measurable f) :
+    ∫⁻ x, ‖f x‖ₑ ^ q ≤
+      ∑' k : ℤ, ENNReal.ofReal (2 ^ q) ^ (k + 1) * volume {x | (2 : ℝ) ^ k < |f x|} := by
+  have hA : ∀ k : ℤ, MeasurableSet {x | (2 : ℝ) ^ k < |f x|} := fun k =>
+    measurableSet_lt measurable_const hf.abs
+  calc ∫⁻ x, ‖f x‖ₑ ^ q
+      ≤ ∫⁻ x, ∑' k : ℤ, {x | (2 : ℝ) ^ k < |f x|}.indicator
+          (fun _ => ENNReal.ofReal (2 ^ q) ^ (k + 1)) x := by
+        refine lintegral_mono fun x => ?_
+        rcases eq_or_ne (f x) 0 with h0 | h0
+        · rw [h0, enorm_zero, ENNReal.zero_rpow_of_pos hq]; exact bot_le
+        have hpos : 0 < |f x| := abs_pos.2 h0
+        set k : ℤ := ⌈Real.logb 2 |f x|⌉ - 1 with hk
+        have hlt : (2 : ℝ) ^ k < |f x| := by
+          have h1 : (k : ℝ) < Real.logb 2 |f x| := by
+            have := Int.ceil_lt_add_one (Real.logb 2 |f x|)
+            rw [hk]; push_cast; linarith
+          rw [← Real.rpow_intCast]
+          exact (Real.lt_logb_iff_rpow_lt (by norm_num) hpos).1 h1
+        have hle : |f x| ≤ (2 : ℝ) ^ (k + 1) := by
+          have h1 : Real.logb 2 |f x| ≤ ((k + 1 : ℤ) : ℝ) := by
+            rw [hk]; push_cast; simpa using Int.le_ceil (Real.logb 2 |f x|)
+          rw [← Real.rpow_intCast]
+          exact (Real.logb_le_iff_le_rpow (by norm_num) hpos).1 h1
+        refine le_trans ?_ (ENNReal.le_tsum k)
+        rw [indicator_of_mem (show x ∈ {x | (2 : ℝ) ^ k < |f x|} from hlt),
+          Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hq.le]
+        have h2 : ENNReal.ofReal (2 ^ q) ^ (k + 1) = ENNReal.ofReal ((2 ^ q) ^ (k + 1)) := by
+          rw [ENNReal.ofReal, ENNReal.ofReal, ← ENNReal.coe_zpow (by positivity),
+            Real.toNNReal_zpow (by positivity)]
+        rw [h2]
+        refine ENNReal.ofReal_le_ofReal ?_
+        calc |f x| ^ q ≤ ((2 : ℝ) ^ (k + 1)) ^ q :=
+              Real.rpow_le_rpow (abs_nonneg _) hle hq.le
+          _ = (2 ^ q) ^ (k + 1) := by
+              rw [← Real.rpow_intCast, ← Real.rpow_intCast, ← Real.rpow_mul (by norm_num),
+                ← Real.rpow_mul (by norm_num), mul_comm]
+    _ = ∑' k : ℤ, ENNReal.ofReal (2 ^ q) ^ (k + 1) * volume {x | (2 : ℝ) ^ k < |f x|} := by
+        rw [lintegral_tsum fun k => (measurable_const.indicator (hA k)).aemeasurable]
+        exact tsum_congr fun k => by rw [lintegral_indicator_const (hA k)]
+
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
 `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/
 theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}
