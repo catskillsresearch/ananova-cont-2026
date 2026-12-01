@@ -372,12 +372,10 @@ theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianP
 `(1, 2)`-polar. -/
 theorem iff_isNull (hT : 0 < T) (S : Set (Rd d)) :
     IsBrownianPolar d T S ↔ besselCapacity.IsNull d 1 2 S := by
-  have := @mono
-  have := @ae_hitting_eq_zero_of_isNull
-  have := @of_ae_hitting_eq_zero
-  have := @isNull_of_isBrownianPolar
-  have := @besselCapacity.exists_isGδ_isNull
-  sorry
+  refine ⟨isNull_of_isBrownianPolar hT, fun h => ?_⟩
+  obtain ⟨G, hSG, hG, hGn⟩ := besselCapacity.exists_isGδ_isNull h
+  exact mono hSG (of_ae_hitting_eq_zero hG.measurableSet (ae_hitting_eq_zero_of_isNull hGn))
+
 
 /-- **Subgoal** (Definition 2.8, countable unions). A countable union of polar sets is polar. -/
 theorem iUnion {S : ℕ → Set (Rd d)} (h : ∀ n, IsBrownianPolar d T (S n)) :
