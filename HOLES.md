@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T12:05:16Z  
-**`sorry` occurrences:** 65 · 28 open · 47 blocked · 1049 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 37, 'provisional': 6, 'done': 971} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T12:06:48Z  
+**`sorry` occurrences:** 65 · 28 open · 47 blocked · 1050 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 37, 'provisional': 6, 'done': 972} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -402,6 +402,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_injective` | subgoal of Theorem 2.6, T1.6: `f ↦ g_α ⋆ f` is injective on `L^p`, `1 < p < ∞` (pairing with Schwartz functions and Fourier inversion | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_potential` | subgoal of Theorem 2.6, T1.4: `g_α ⋆ (g_β ⋆ f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae` | subgoal of Theorem 2.6, T1.6a: linearity a.e.: `g_α ⋆ f - g_α ⋆ f' = g_α ⋆ (f - f' | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz` | subgoal of Theorem 2.6, T5.2b: for `α > 0` and Schwartz `ψ, φ_j`, `g_α ⋆ ψ - ∑_j g_α ⋆ φ_j = g_α ⋆ (ψ - ∑_j φ_j | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds` | subgoal of Theorem 2.6, T2.1: the Riesz kernel `K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul` | subgoal of Theorem 2.6, T2.1a: `y_j / |y|^r = y_j · (|y|² | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg` | subgoal of Theorem 2.6, T2.2a: the Riesz kernel is odd, `K_j(-y | 0 |

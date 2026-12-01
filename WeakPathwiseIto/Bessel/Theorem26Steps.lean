@@ -7070,6 +7070,26 @@ theorem rieszTransform_steinOperator_fderiv_eq {d : ℕ} (hd : 0 < d) (j : Fin d
   linarith
 
 
+/-- **Subgoal** (Theorem 2.6, T5.2b: for `α > 0` and Schwartz `ψ, φ_j`,
+`g_α ⋆ ψ - ∑_j g_α ⋆ φ_j = g_α ⋆ (ψ - ∑_j φ_j)` pointwise (linearity of the integral)). -/
+theorem potential_sub_sum_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) (ψ : SchwartzMap (Rd d) ℝ)
+    (φ : Fin d → SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    BesselSpace.potential d α ψ x - ∑ j, BesselSpace.potential d α (φ j) x =
+      BesselSpace.potential d α (fun y => ψ y - ∑ j, φ j y) x := by
+  have hK : Integrable fun y => besselKernel d α (x - y) :=
+    (besselKernel.integrable hα).comp_sub_left x
+  have hI : ∀ g : SchwartzMap (Rd d) ℝ, Integrable fun y => besselKernel d α (x - y) * g y :=
+    fun g => by
+      obtain ⟨C, hC⟩ := g.toBoundedContinuousFunction.isBounded_range.exists_norm_le
+      exact hK.mul_bdd (c := C) g.continuous.aestronglyMeasurable
+        (Eventually.of_forall fun y => hC _ ⟨y, rfl⟩)
+  simp only [BesselSpace.potential, hα.ne', ite_false]
+  rw [← integral_finsetSum _ fun j _ => hI (φ j), ← integral_sub (hI ψ)
+    (integrable_finsetSum _ fun j _ => hI (φ j))]
+  congr 1 with y
+  rw [mul_sub, Finset.mul_sum]
+
+
 /-- **Subgoal** (Theorem 2.6, T5.2: for smooth compactly supported `F`,
 `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F))` (Fourier: `(1 + 4π²|ξ|²)^{1/2} = (1 + 4π²|ξ|²)^{-1/2}
 + ∑_j (-iξ_j/|ξ|) · 2π|ξ|(1 + 4π²|ξ|²)^{-1/2} · 2πiξ_j`)). -/
