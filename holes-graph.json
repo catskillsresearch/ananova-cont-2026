@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:25:06Z",
+ "updated": "2026-12-01T05:26:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 144,
+ "sorryCount": 143,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 107,
   "provisional": 17,
-  "done": 859
+  "done": 860
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 94,
   "provisional": 8,
-  "done": 783
+  "done": 784
  },
  "untagged": [],
  "legend": {
@@ -24003,11 +24003,10 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
     "integral_mul_eq_of_deriv_zero",
     "ae_eq_const_of_deriv_zero",
-    "exists_weakDeriv_real",
     "exists_ac_of_memWLoc",
     "exists_continuous_rep_of_isWeakDerivative"
    ],
@@ -24072,10 +24071,9 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero"
    ],
-   "detail": "5 sorry: integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "4 sorry: integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -24483,8 +24481,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real"
+    "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero"
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_ac_of_memWLoc — subgoal of Remark 5.4 dim one, D5.9: (⇒ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -24668,10 +24665,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.exists_weakDeriv_real"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -24680,37 +24675,20 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹)` read on `ℝ`: `u := F(t e_0)` has weak derivative `g := D^{e_0}F(t e_0)`, `g ∈ L²` on intervals).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
-    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact",
-    "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
+    "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.exists_weakDeriv_real — subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 53.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "112 tokens; 6 binders; cites 4",
-    "features": {
-     "tokens": 112,
-     "binders": 6,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.exists_weakDeriv_real — subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
@@ -59797,11 +59775,6 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
    "kind": "uses"
   },
@@ -59967,11 +59940,6 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
    "kind": "uses"
   },
@@ -59987,6 +59955,11 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
    "kind": "uses"
   },
@@ -59999,6 +59972,11 @@
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
@@ -85754,10 +85732,6 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac"
   },
   {
@@ -90601,7 +90575,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 16,
+   "T3": 15,
    "T4": 27,
    "T5": 7
   },

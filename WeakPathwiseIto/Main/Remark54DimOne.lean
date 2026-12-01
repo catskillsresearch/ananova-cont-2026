@@ -562,11 +562,19 @@ theorem exists_weakDeriv_real {F : Rd 1 → ℝ} (hF : MemWLoc 1 2 F) :
       LocallyIntegrable g ∧ (∀ a b, MemLp g 2 (volume.restrict (Icc a b))) ∧
       ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
         ∫ t, F (EuclideanSpace.single (0 : Fin 1) t) * deriv φ t = -∫ t, g t * φ t := by
-  have := @isWeakDerivative_single_iff
-  have := @multiIndex_cases
-  have := @memLp_Icc_of_restrict_compact
-  have := @locallyIntegrable_comp_coord_zero_iff
-  sorry
+  obtain ⟨-, hα⟩ := hF
+  obtain ⟨g', hg', hg2⟩ := hα (Pi.single (0 : Fin 1) 1) (by rw [order_eq_apply_zero]; simp)
+  have hw : IsWeakDerivative (Pi.single (0 : Fin 1) 1)
+      (fun v => F (EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v)))
+      (fun v => g' (EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v))) := by
+    simp only [single_coord_zero]; exact hg'
+  have hK : ∀ K : Set (Rd 1), IsCompact K → MemLp
+      (fun v => g' (EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v))) 2 (volume.restrict K) := by
+    simp only [single_coord_zero]; exact hg2
+  obtain ⟨h1, h2, h3⟩ := (isWeakDerivative_single_iff
+    (u := fun t => F (EuclideanSpace.single (0 : Fin 1) t))
+    (w := fun t => g' (EuclideanSpace.single (0 : Fin 1) t))).1 hw
+  exact ⟨_, h1, h2, memLp_Icc_of_restrict_compact hK, h3⟩
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.9: (⇒) `F ∈ W^{1,2}_loc` is a.e. a locally absolutely
 continuous `G = P + c` with `G' ∈ L²_loc`). -/
