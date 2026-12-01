@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T03:52:14Z",
+ "updated": "2026-12-01T03:53:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 60,
   "blocked": 132,
   "provisional": 19,
-  "done": 808
+  "done": 809
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 119,
   "provisional": 10,
-  "done": 732
+  "done": 733
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 137
+    "theorem": 138
    },
    "paperGoal": false,
    "verified": false,
@@ -8172,6 +8172,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
@@ -13193,6 +13194,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.tendsto_eLpNorm_mul_sub_self — subgoal of Theorem 2.6, T5.1d.4: convergence of the cutoff: `‖η_n f - f‖_p → 0` (dominated convergence (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "label": "tendsto_integral_Ioi_sin_exp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c2d: dominated convergence: `∫_0^∞ (1 - e^{-Xt}(t sin X + cos X",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c2d: dominated convergence: `∫_0^∞ (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²) dt → ∫_0^∞ dt / (1 + t²) = π/2`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.tendsto_integral_Ioi_sin_exp — subgoal of Theorem 2.6, T2.4c2d: dominated convergence: `∫_0^∞ (1 - e^{-Xt}(t sin X + cos X (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
@@ -46949,6 +46983,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
    "kind": "hard"
   },
@@ -51396,6 +51435,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
@@ -72784,6 +72828,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
    "kind": "hard"
   },
@@ -76239,6 +76288,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
    "kind": "hard"
   },
@@ -78240,6 +78294,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
    "kind": "hard"
   },
   {
@@ -80534,6 +80593,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd"
   },
   {
@@ -81995,6 +82058,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd",
@@ -88890,6 +88957,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd"
   },
   {
@@ -89515,6 +89586,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

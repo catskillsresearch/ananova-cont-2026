@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T03:52:14Z  
-**`sorry` occurrences:** 179 · 60 open · 132 blocked · 808 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 119, 'provisional': 10, 'done': 732} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T03:53:15Z  
+**`sorry` occurrences:** 179 · 60 open · 132 blocked · 809 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 119, 'provisional': 10, 'done': 733} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -339,6 +339,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous` | subgoal of Theorem 2.6, T5.1e.9: mollifiers converge in `L^p` on continuous compactly supported functions (uniform continuity on a fixed compact set | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_of_le` | subgoal of Theorem 2.6, T5.1d.5: `‖k_n f‖_p → 0` when `sup |k_n| → 0` (gradient-of-cutoff term | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self` | subgoal of Theorem 2.6, T5.1d.4: convergence of the cutoff: `‖η_n f - f‖_p → 0` (dominated convergence | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp` | subgoal of Theorem 2.6, T2.4c2d: dominated convergence: `∫_0^∞ (1 - e^{-Xt}(t sin X + cos X | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd` | subgoal of Theorem 2.6, T2.4b: for fixed `y`, the inner integral tends as `R → ∞` to `-i sin(2π⟨y,ξ⟩ | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm` | subgoal of Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ` | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div` | subgoal of Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2` | 1 |

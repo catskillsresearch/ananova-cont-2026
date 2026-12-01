@@ -1134,6 +1134,61 @@ theorem integral_sin_div_eq_Ioi {X : ℝ} (hX : 0 ≤ X) :
         congr 1 with t
         rw [← intervalIntegral.integral_of_le hX, integral_sin_mul_exp_eq]
 
+/-- **Subgoal** (Theorem 2.6, T2.4c2d: dominated convergence:
+`∫_0^∞ (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²) dt → ∫_0^∞ dt / (1 + t²) = π/2`). -/
+theorem tendsto_integral_Ioi_sin_exp :
+    Tendsto (fun X : ℝ => ∫ t in Ioi (0 : ℝ),
+        (1 - Real.exp (-X * t) * (t * Real.sin X + Real.cos X)) / (1 + t ^ 2)) atTop
+      (𝓝 (Real.pi / 2)) := by
+  have hv : ∫ t in Ioi (0 : ℝ), (1 + t ^ 2)⁻¹ = Real.pi / 2 := by
+    rw [integral_Ioi_inv_one_add_sq, Real.arctan_zero, sub_zero]
+  rw [← hv]
+  refine tendsto_integral_filter_of_dominated_convergence (fun t => 2 * (1 + t ^ 2)⁻¹)
+    (Eventually.of_forall fun X => ?_) ?_ (integrable_inv_one_add_sq.integrableOn.const_mul 2)
+    ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun t ht => ?_))
+  · exact (Continuous.div (by fun_prop) (by fun_prop)
+      (fun t => (by positivity : (1 : ℝ) + t ^ 2 ≠ 0))).aestronglyMeasurable
+  · filter_upwards [eventually_ge_atTop 1] with X hX
+    refine (ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun t ht => ?_)
+    have ht0 : (0 : ℝ) < t := ht
+    have h1 : 0 < 1 + t ^ 2 := by positivity
+    have he : Real.exp (-X * t) ≤ Real.exp (-t) := Real.exp_le_exp.2 (by nlinarith)
+    have he2 : Real.exp (-t) * (t + 1) ≤ 1 := by
+      have := Real.add_one_le_exp t
+      calc Real.exp (-t) * (t + 1) ≤ Real.exp (-t) * Real.exp t :=
+            mul_le_mul_of_nonneg_left this (Real.exp_pos _).le
+        _ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+    have hs : |t * Real.sin X + Real.cos X| ≤ t + 1 := by
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_mul, abs_of_pos ht0]
+      have := Real.abs_sin_le_one X
+      have := Real.abs_cos_le_one X
+      nlinarith
+    have hn : |1 - Real.exp (-X * t) * (t * Real.sin X + Real.cos X)| ≤ 2 := by
+      refine (abs_sub _ _).trans ?_
+      rw [abs_one, abs_mul, abs_of_pos (Real.exp_pos _)]
+      have : Real.exp (-X * t) * |t * Real.sin X + Real.cos X| ≤ Real.exp (-t) * (t + 1) :=
+        mul_le_mul he hs (abs_nonneg _) (Real.exp_pos _).le
+      linarith
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos h1, div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_right hn (inv_nonneg.2 h1.le)
+  · have ht0 : (0 : ℝ) < t := ht
+    have hexp : Tendsto (fun X : ℝ => Real.exp (-X * t)) atTop (𝓝 0) :=
+      Real.tendsto_exp_atBot.comp ((tendsto_neg_atTop_atBot.comp tendsto_id).atBot_mul_const ht0)
+    have hz : Tendsto (fun X : ℝ => Real.exp (-X * t) * (t * Real.sin X + Real.cos X)) atTop
+        (𝓝 0) := by
+      refine squeeze_zero_norm (fun X => ?_) (hexp.mul_const (t + 1) |>.trans (by simp))
+      rw [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)]
+      refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_mul, abs_of_pos ht0]
+      have := Real.abs_sin_le_one X
+      have := Real.abs_cos_le_one X
+      nlinarith
+    have := (tendsto_const_nhds (x := (1 : ℝ))).sub hz
+    rw [sub_zero] at this
+    simpa [div_eq_mul_inv] using this.mul_const (1 + t ^ 2)⁻¹
+
 /-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
 theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by
