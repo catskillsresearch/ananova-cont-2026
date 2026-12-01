@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:31:14Z",
+ "updated": "2026-12-01T17:32:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 56,
+ "sorryCount": 55,
  "counts": {
-  "open": 29,
+  "open": 28,
   "blocked": 36,
   "provisional": 12,
-  "done": 1123
+  "done": 1124
  },
  "goalCounts": {
   "open": 1,
@@ -15,10 +15,10 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 28,
+  "open": 27,
   "blocked": 28,
   "provisional": 3,
-  "done": 1043
+  "done": 1044
  },
  "untagged": [],
  "legend": {
@@ -2911,13 +2911,12 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "besselKernel_two_le_rpow",
     "lintegral_far_le",
     "lintegral_potential_two_le_of_balls",
     "exists_disjoint_cover",
-    "hausdorffMeasure_eq_zero_of_covers",
     "hausdorff_null_of_two_p",
     "IsNull.one_two_of_two_p"
    ],
@@ -3019,12 +3018,11 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
-    "Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
-   "detail": "7 sorry: besselKernel_two_le_rpow, lintegral_far_le, lintegral_potential_two_le_of_balls, exists_disjoint_cover, hausdorffMeasure_eq_zero_of_covers, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
+   "detail": "6 sorry: besselKernel_two_le_rpow, lintegral_far_le, lintegral_potential_two_le_of_balls, exists_disjoint_cover, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3138,15 +3136,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 69.5,
+    "score": 68.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 5 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "AM71"
      ],
@@ -4379,10 +4377,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.hausdorffMeasure_eq_zero_of_covers"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4391,37 +4387,17 @@
    "doc": "**Subgoal** ([AM71] for `d ≥ 3`, H2f: `𝓗^s(S) = 0` if `S` has countable covers by closed balls of radii `≤ R` with `∑ ρ^s ≤ ε`, for all `ε, R > 0` (the definition of `𝓗^s` via `δ`-covers, `diam B(x, ρ) ≤ 2ρ`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.hausdorffMeasure_eq_zero_of_covers — subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 78.5,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "117 tokens; 6 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
-    "features": {
-     "tokens": 117,
-     "binders": 6,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "Hausdorff",
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.hausdorffMeasure_eq_zero_of_covers — subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
@@ -4464,7 +4440,6 @@
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
-    "Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
@@ -101978,7 +101953,7 @@
    "T2": 2,
    "T3": 9,
    "T4": 14,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 0,

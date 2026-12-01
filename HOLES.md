@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:31:14Z  
-**`sorry` occurrences:** 56 · 29 open · 36 blocked · 1123 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 28, 'provisional': 3, 'done': 1043} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:32:37Z  
+**`sorry` occurrences:** 55 · 28 open · 36 blocked · 1124 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 27, 'blocked': 28, 'provisional': 3, 'done': 1044} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -136,7 +136,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top` | subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy` | subgoal of Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers` | subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers` | subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S | 0 |
 | blocked | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
@@ -1177,7 +1177,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 7 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover`, `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 6 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

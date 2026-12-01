@@ -386,7 +386,47 @@ theorem hausdorffMeasure_eq_zero_of_covers {s : ℝ} (hs : 0 < s) {S : Set (Rd d
       (∀ x ∈ u, 0 ≤ ρ x ∧ ρ x ≤ R) ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (ρ x) ∧
       ∑' x : u, ENNReal.ofReal (ρ x ^ s) ≤ ENNReal.ofReal ε) :
     μH[s] S = 0 := by
-  sorry
+  have hR : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+  choose u ρ hu hρ hcov hsum using fun n : ℕ => h _ (hR n) _ (hR n)
+  have : ∀ n, Countable (u n) := fun n => (hu n).to_subtype
+  have hdiam : ∀ (c : Rd d) (r : ℝ), Metric.ediam (Metric.closedBall c r) ≤
+      ENNReal.ofReal (2 * r) := fun c r => Metric.ediam_le fun a ha b hb => by
+    rw [edist_dist]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 := Metric.mem_closedBall.1 ha
+    have h2 := Metric.mem_closedBall.1 hb
+    linarith [dist_triangle_right a b c]
+  have htr : Tendsto (fun n : ℕ => 2 * (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2
+  have hle := Measure.hausdorffMeasure_le_liminf_tsum (ι := fun n => u n) s S (l := atTop)
+    (fun n => ENNReal.ofReal (2 * (1 / ((n : ℝ) + 1)))) (by simpa using ENNReal.tendsto_ofReal htr)
+    (fun n i => Metric.closedBall (i : Rd d) (ρ n i))
+    (Eventually.of_forall fun n i => (hdiam _ _).trans
+      (ENNReal.ofReal_le_ofReal (by linarith [(hρ n i i.2).2])))
+    (Eventually.of_forall fun n => (hcov n).trans fun x hx => by
+      simp only [mem_iUnion] at hx ⊢
+      obtain ⟨i, hi, hx⟩ := hx
+      exact ⟨⟨i, hi⟩, hx⟩)
+  have hb : ∀ n : ℕ, ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s ≤
+      ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)) := fun n => by
+    calc ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s
+        ≤ ∑' i : u n, ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (ρ n i ^ s) := by
+          refine ENNReal.tsum_le_tsum fun i => ?_
+          have h0 := (hρ n i i.2).1
+          refine (ENNReal.rpow_le_rpow (hdiam _ _) hs.le).trans (le_of_eq ?_)
+          rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) hs.le,
+            Real.mul_rpow (by norm_num) h0, ENNReal.ofReal_mul (by positivity)]
+      _ = ENNReal.ofReal (2 ^ s) * ∑' i : u n, ENNReal.ofReal (ρ n i ^ s) :=
+          ENNReal.tsum_mul_left
+      _ ≤ _ := by gcongr; exact hsum n
+  have h0 : Tendsto (fun n : ℕ => ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)))
+      atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.const_mul (ENNReal.tendsto_ofReal
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
+      (Or.inr (ENNReal.ofReal_ne_top (r := 2 ^ s)))
+    simpa using this
+  refine le_antisymm (hle.trans ?_) zero_le
+  exact (liminf_le_liminf (Eventually.of_forall hb)).trans (le_of_eq h0.liminf_eq)
 
 /-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
 particular `𝓗^{d-2}`-null for `d ≥ 3`). Sketch (the standard capacity–content comparison;
