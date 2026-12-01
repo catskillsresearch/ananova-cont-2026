@@ -852,7 +852,53 @@ theorem tendsto_lintegral_energy {Ω : Type*} [MeasurableSpace Ω] (μ : Measure
     (hlim : Tendsto (fun n => ∫⁻ ω, (∫⁻ u, ‖f n u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫⁻ ω, (∫⁻ u, ‖f n u ω‖ₑ ^ 2 ∂ν) ∂μ) atTop
       (𝓝 (∫⁻ ω, (∫⁻ u, ‖h u ω‖ₑ ^ 2 ∂ν) ∂μ)) := by
-  sorry
+  set X : ℕ → Ω × ℝ → Rd d := fun n => Function.uncurry fun ω u => f n u ω with hX
+  set I : Ω × ℝ → Rd d := Function.uncurry fun ω u => h u ω with hI
+  have esq : ∀ g : Ω × ℝ → Rd d, AEStronglyMeasurable g (μ.prod ν) →
+      eLpNorm g 2 (μ.prod ν) ^ 2 = ∫⁻ p, ‖g p‖ₑ ^ 2 ∂(μ.prod ν) := fun g hg => by
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
+    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+    norm_num
+    exact hg
+  have eX : ∀ n, ∫⁻ ω, (∫⁻ u, ‖f n u ω‖ₑ ^ 2 ∂ν) ∂μ = eLpNorm (X n) 2 (μ.prod ν) ^ 2 := by
+    intro n
+    rw [esq _ (hf n).aestronglyMeasurable, lintegral_prod _ ((hf n).enorm.pow_const 2)]
+    rfl
+  have eI : ∫⁻ ω, (∫⁻ u, ‖h u ω‖ₑ ^ 2 ∂ν) ∂μ = eLpNorm I 2 (μ.prod ν) ^ 2 := by
+    rw [esq _ hh.aestronglyMeasurable, lintegral_prod _ (hh.enorm.pow_const 2)]
+    rfl
+  have eD : ∀ n, ∫⁻ ω, (∫⁻ u, ‖f n u ω - h u ω‖ₑ ^ 2 ∂ν) ∂μ =
+      eLpNorm (X n - I) 2 (μ.prod ν) ^ 2 := by
+    intro n
+    rw [esq _ ((hf n).sub hh).aestronglyMeasurable,
+      lintegral_prod _ (((hf n).sub hh).enorm.pow_const 2)]
+    rfl
+  simp only [eX, eD] at hlim ⊢
+  rw [eI] at hE ⊢
+  have hc : eLpNorm I 2 (μ.prod ν) ≠ ∞ := fun h' => hE.ne (by rw [h']; simp)
+  have h0 := ((ENNReal.continuous_rpow_const (y := ((2 : ℕ) : ℝ)⁻¹)).tendsto 0).comp hlim
+  simp only [Function.comp_def, ENNReal.pow_rpow_inv_natCast two_ne_zero] at h0
+  rw [ENNReal.zero_rpow_of_pos (by norm_num)] at h0
+  have hup : ∀ n, eLpNorm (X n) 2 (μ.prod ν) ≤
+      eLpNorm (X n - I) 2 (μ.prod ν) + eLpNorm I 2 (μ.prod ν) := fun n => by
+    calc eLpNorm (X n) 2 (μ.prod ν) = eLpNorm (X n - I + I) 2 (μ.prod ν) := by
+          rw [sub_add_cancel]
+      _ ≤ _ := eLpNorm_add_le one_le_two
+  have hlo : ∀ n, eLpNorm I 2 (μ.prod ν) - eLpNorm (X n - I) 2 (μ.prod ν) ≤
+      eLpNorm (X n) 2 (μ.prod ν) := fun n => by
+    rw [tsub_le_iff_right]
+    calc eLpNorm I 2 (μ.prod ν) = eLpNorm (I - X n + X n) 2 (μ.prod ν) := by
+          rw [sub_add_cancel]
+      _ ≤ eLpNorm (I - X n) 2 (μ.prod ν) + eLpNorm (X n) 2 (μ.prod ν) :=
+          eLpNorm_add_le one_le_two
+      _ = _ := by rw [eLpNorm_sub_comm, add_comm]
+  have hN : Tendsto (fun n => eLpNorm (X n) 2 (μ.prod ν)) atTop
+      (𝓝 (eLpNorm I 2 (μ.prod ν))) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le ?_ ?_ hlo hup
+    · simpa using ENNReal.Tendsto.sub tendsto_const_nhds h0 (Or.inl hc)
+    · simpa using h0.add (tendsto_const_nhds (x := eLpNorm I 2 (μ.prod ν)))
+  exact ((ENNReal.continuous_pow 2).tendsto _).comp hN
 
 /-- **Subgoal** (L2.M, truncating an elementary integrand at `r`): on the grid `s ∧ r`, with
 `ξ'_j = ξ_j` if `s_j < r` and `0` otherwise, the integrand is adapted, equals `H 1_{u ≤ r}`, and
