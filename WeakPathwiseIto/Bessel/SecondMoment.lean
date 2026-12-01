@@ -996,13 +996,66 @@ theorem measure_visit_pos (hT : 0 < T) {K : Set (Rd d)} (hK : IsCompact K)
     (hE : ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤) (x : Rd d) :
     CanonicalWienerSpace.P (T := T) x
       {ω | ∃ t : Icc (0 : ℝ) T, T / 2 ≤ (t : ℝ) ∧ ω t ∈ K} ≠ 0 := by
-  have := @exists_le_lintegral_occupation
-  have := @lintegral_occupation_sq_le_energy
-  have := @lintegral_sq_le_mul_measure_ne_zero (CanonicalWienerSpace d T)
-  have := @exists_near_of_occupation_ne_zero
-  have := @isOpen_near
-  have := @iInter_near_subset
-  sorry
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x
+  set P := CanonicalWienerSpace.P (T := T) x
+  have hs : 0 < T / 2 := half_pos hT
+  have hsT : T / 2 < T := half_lt_self hT
+  obtain ⟨c, hc, hcle⟩ := exists_le_lintegral_occupation hs hsT hK hμK hμ x
+  set C := 2 * ENNReal.ofReal (T - T / 2) *
+    ENNReal.ofReal ((2 * Real.pi * (T / 2)) ^ (-(d : ℝ) / 2)) *
+    ENNReal.ofReal (2 * Real.exp (T / 2)) *
+    ∫⁻ w, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (w - y)) ∂μ) ^ 2 with hCdef
+  have hCt : C ≠ ⊤ :=
+    ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top
+      (by norm_num) ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top) hE.ne
+  set near : ℕ → Set (CanonicalWienerSpace d T) := fun n => {ω |
+    ∃ t : Icc (0 : ℝ) T, T / 2 ≤ (t : ℝ) ∧ ∃ y ∈ K, dist (ω t) y < 1 / ((n : ℝ) + 1)}
+    with hnear
+  have hB := measurable_B_uncurry (d := d) hT.le
+  -- Paley–Zygmund at each scale `ε = 1/(n+1)`
+  have hlow : ∀ n, c ^ 2 ≤ C * P (near n) := by
+    intro n
+    set ε : ℝ := 1 / ((n : ℝ) + 1)
+    have hε : ε ∈ Ioc (0 : ℝ) 1 := ⟨by positivity, by
+      rw [div_le_one (by positivity)]; linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]⟩
+    have hZ : Measurable (occupation (T := T) (T / 2) ε μ) := by
+      show Measurable fun ω => ∫⁻ t in Ioo (T / 2) T, mollified ε μ (CanonicalWienerSpace.B t ω)
+      exact Measurable.lintegral_prod_right'
+        (f := fun p : CanonicalWienerSpace d T × ℝ =>
+          mollified ε μ (CanonicalWienerSpace.B p.2 p.1))
+        ((measurable_mollified ε μ).comp (hB.comp (measurable_snd.prodMk measurable_fst)))
+    have hsub : {ω | occupation (T / 2) ε μ ω ≠ 0} ⊆ near n := fun ω hω =>
+      exists_near_of_occupation_ne_zero hs.le hμK hω
+    calc c ^ 2 ≤ (∫⁻ ω, occupation (T / 2) ε μ ω ∂P) ^ 2 := by
+          gcongr; exact hcle ε hε
+      _ ≤ (∫⁻ ω, occupation (T / 2) ε μ ω ^ 2 ∂P) * P {ω | occupation (T / 2) ε μ ω ≠ 0} :=
+          lintegral_sq_le_mul_measure_ne_zero P hZ
+      _ ≤ C * P (near n) :=
+          mul_le_mul' (lintegral_occupation_sq_le_energy hs hsT x hε.1) (measure_mono hsub)
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc.ne'
+  have hC0 : C ≠ 0 := by
+    intro h
+    have h0 := hlow 0
+    rw [h, zero_mul] at h0
+    exact hc2 (le_zero_iff.1 h0)
+  -- the events decrease, and are open hence measurable
+  have hanti : Antitone near := by
+    intro m n hmn ω hω
+    obtain ⟨t, hst, y, hy, hd⟩ := hω
+    refine ⟨t, hst, y, hy, hd.trans_le ?_⟩
+    have : (m : ℝ) ≤ n := by exact_mod_cast hmn
+    gcongr
+  have hmeas : ∀ n, MeasurableSet (near n) := fun n =>
+    (isOpen_near (T := T) (T / 2) (1 / ((n : ℝ) + 1)) K).measurableSet
+  have hinter : P (⋂ n, near n) = ⨅ n, P (near n) :=
+    hanti.measure_iInter (fun n => (hmeas n).nullMeasurableSet) ⟨0, measure_ne_top _ _⟩
+  have hpos : 0 < P (⋂ n, near n) := by
+    rw [hinter]
+    refine lt_of_lt_of_le (ENNReal.div_pos hc2 hCt) (le_iInf fun n => ?_)
+    rw [ENNReal.div_le_iff hC0 hCt, mul_comm]
+    exact hlow n
+  exact (hpos.trans_le (measure_mono (iInter_near_subset hK))).ne'
+
 
 end brownianHitting
 
