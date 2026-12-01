@@ -337,6 +337,26 @@ theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈
     rw [hρsp]
     ring
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.2a: pointwise step of DNPV Lemma 6.2: for `y ≤ x`,
+`y^γ ≤ λ^γ x^γ + λ^{-θ} y x^{-θ}` (`γ = 1 - θ`; split on `y < λx`)). -/
+theorem tsum_le_of_antitone_step {θ γ : ℝ} (hθ : 0 ≤ θ) (hγ : 0 < γ) (hθγ : γ = 1 + -θ)
+    {lam x y : ℝ≥0∞} (hl0 : lam ≠ 0) (hyx : y ≤ x) (hx : x ≠ ⊤) :
+    y ^ γ ≤ lam ^ γ * x ^ γ + lam ^ (-θ) * (if x = 0 then 0 else y * x ^ (-θ)) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.2b: index shift
+`∑_k f_k T^k = T ∑_k f_{k+1} T^k` over `ℤ`). -/
+theorem tsum_zpow_shift (f : ℤ → ℝ≥0∞) {t : ℝ≥0∞} (ht0 : t ≠ 0) (htt : t ≠ ⊤) :
+    ∑' k : ℤ, f k * t ^ k = t * ∑' k : ℤ, f (k + 1) * t ^ k := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a`
+vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail)). -/
+theorem tsum_rpow_zpow_lt_top {γ : ℝ} (hγ : 0 < γ) {T : ℝ} (hT : 1 < T) (N : ℤ)
+    (x : ℤ → ℝ≥0∞) (M : ℝ≥0) (hM : ∀ k, x k ≤ M) (hN : ∀ k, N ≤ k → x k = 0) :
+    ∑' k : ℤ, x k ^ γ * ENNReal.ofReal T ^ k < ⊤ := by
+  sorry
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing
 `a_k ≥ 0` vanishing for `k ≥ N`,
 `∑_k a_k^{(d-sp)/d} T^k ≤ C ∑_{a_k ≠ 0} a_{k+1} a_k^{-sp/d} T^k`, `C` independent of `N`). -/
@@ -347,6 +367,9 @@ theorem tsum_le_of_antitone {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (
       ∑' k : ℤ, (a k : ℝ≥0∞) ^ (((d : ℝ) - s * p) / d) * ENNReal.ofReal T ^ k ≤
         C * ∑' k : ℤ, (if a k = 0 then 0 else
           (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-(s * p / d)) * ENNReal.ofReal T ^ k) := by
+  have := @tsum_le_of_antitone_step
+  have := @tsum_zpow_shift
+  have := @tsum_rpow_zpow_lt_top
   sorry
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported

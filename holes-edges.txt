@@ -3758,6 +3758,9 @@ Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const -hard-> Main.Remark54DimOne
 Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const -uses-> Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc
 Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test -hard-> Main.Remark54DimOne
@@ -4127,6 +4130,12 @@ Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient -har
 Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
 Main.SmoothItoAt -hard-> Main.Theorem51Steps
 Main.SmoothItoAt -hard-> Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le
 Main.SmoothItoAt -hard-> Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub
@@ -5211,6 +5220,9 @@ Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.suff
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Occupation.PathwiseSobolevSpace -hard-> Main.Theorem52
 Occupation.PathwiseSobolevSpace -hard-> Main.Theorem52PathSteps
 Occupation.PathwiseSobolevSpace -hard-> Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem
@@ -6065,6 +6077,9 @@ Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.me
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.IsWeakGradient -hard-> Sobolev.Theorem21
 Sobolev.IsWeakGradient -hard-> Sobolev.Theorem21First
 Sobolev.IsWeakGradient -hard-> Sobolev.Theorem21First::theorem_2_1_first.abs_sub_average_le
@@ -6583,6 +6598,9 @@ Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.MemW -hard-> Main.Theorem52Mollify
 Sobolev.MemW -hard-> Main.Theorem52Mollify::theorem_5_2.abs_convolution_le
 Sobolev.MemW -hard-> Main.Theorem52Mollify::theorem_5_2.contDiffBounded_convolution
@@ -6772,6 +6790,9 @@ Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_o
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.MemW2PlusS -hard-> Sobolev.MemW2Plus
 Sobolev.MemWLoc -hard-> Main.Proposition53
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof
@@ -6965,6 +6986,9 @@ Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
@@ -7280,6 +7304,9 @@ Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.me
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.Theorem21First -hard-> Occupation.Remark44
 Sobolev.Theorem21First -hard-> Occupation.Remark44::remark_4_4.aestronglyMeasurable_mollify_sub
 Sobolev.Theorem21First -hard-> Occupation.Remark44::remark_4_4.conjExponent_facts
@@ -7780,6 +7807,9 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficie
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub

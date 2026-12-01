@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T05:48:52Z",
+ "updated": "2026-12-01T05:53:04Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 14,
+   "T2": 3,
+   "T3": 13,
    "T4": 27,
    "T5": 7
   },
@@ -13,11 +13,65 @@
    "T1": 1,
    "T2": 8,
    "T3": 18,
-   "T4": 36,
+   "T4": 37,
    "T5": 25
   }
  },
  "open": [
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift",
+   "score": 23.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "62 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 62,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.2b: index shift `∑_k f_k T^k = T ∑_k f_{k+1} T^k` over `ℤ`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "score": 26.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "97 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 97,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.2a: pointwise step of DNPV Lemma 6.2: for `y ≤ x`, `y^γ ≤ λ^γ x^γ + λ^{-θ} y x^{-θ}` (`γ = 1 - θ`; split on `y < λx`"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
+   "score": 29.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "88 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 88,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
    "score": 38.5,
@@ -184,24 +238,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
-   "score": 50.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "198 tokens; 7 binders; cites 0",
-   "features": {
-    "tokens": 198,
-    "binders": 7,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
@@ -1705,6 +1741,24 @@
    "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
+   "score": 62.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "198 tokens; 7 binders; cites 3",
+   "features": {
+    "tokens": 198,
+    "binders": 7,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "score": 63.3,
    "tier": "T4",
@@ -1860,24 +1914,6 @@
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-   "score": 66.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
-   "features": {
-    "tokens": 138,
-    "binders": 2,
-    "uses": 12,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
    "score": 67.2,
    "tier": "T4",
@@ -1964,12 +2000,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 13 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 10,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2012,6 +2048,24 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "score": 71.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "138 tokens; 2 binders; cites 12; 10 more unfinished underneath",
+   "features": {
+    "tokens": 138,
+    "binders": 2,
+    "uses": 12,
+    "deep": 10,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
@@ -2319,47 +2373,6 @@
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
-   "score": 79.5,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
-   "features": {
-    "tokens": 135,
-    "binders": 6,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [
-     "Gagliardo"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
-   "score": 79.5,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "120 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
-   "features": {
-    "tokens": 120,
-    "binders": 2,
-    "uses": 3,
-    "deep": 3,
-    "heavy": [
-     "Gagliardo",
-     "Sobolev embedding"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "score": 81.0,
    "tier": "T5",
@@ -2415,6 +2428,47 @@
     "light": false
    },
    "paper": "subgoal of L2.E, continuous version"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "score": 84.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "135 tokens; 6 binders; cites 2; 3 more unfinished underneath; heavy: Gagliardo",
+   "features": {
+    "tokens": 135,
+    "binders": 6,
+    "uses": 2,
+    "deep": 3,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
+   "score": 84.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "120 tokens; 2 binders; cites 3; 6 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
+   "features": {
+    "tokens": 120,
+    "binders": 2,
+    "uses": 3,
+    "deep": 6,
+    "heavy": [
+     "Gagliardo",
+     "Sobolev embedding"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
