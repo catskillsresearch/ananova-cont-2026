@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:18:43Z",
+ "updated": "2026-12-01T06:19:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 134,
+ "sorryCount": 133,
  "counts": {
-  "open": 48,
+  "open": 47,
   "blocked": 98,
-  "provisional": 20,
-  "done": 888
+  "provisional": 19,
+  "done": 890
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 48,
+  "open": 47,
   "blocked": 86,
-  "provisional": 11,
-  "done": 811
+  "provisional": 10,
+  "done": 813
  },
  "untagged": [],
  "legend": {
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
@@ -2921,7 +2921,6 @@
     "exists_cover_of_hausdorff_null",
     "exists_cover_log_of_isNull_two_one",
     "besselCapacity_closedBall_le_log",
-    "eq_empty_of_isNull_two_p_low",
     "IsNull.one_two_of_two_one",
     "IsNull.one_two_of_two_p"
    ],
@@ -2982,17 +2981,15 @@
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow",
-    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low",
     "Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one",
     "Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
-    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
-    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
+    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
    ],
-   "detail": "10 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, eq_empty_of_isNull_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "9 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3124,20 +3121,19 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
-    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
+    "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 3 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "AM71"
      ],
@@ -3487,10 +3483,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.eq_empty_of_isNull_two_p_low"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3499,38 +3493,18 @@
    "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p)`-null, since by P1–P2 the potentials are bounded by `‖g_2‖_{p'} ‖h‖_p`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
-    "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.eq_empty_of_isNull_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 65.2,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "43 tokens; 0 binders; cites 2; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 43,
-     "binders": 0,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.eq_empty_of_isNull_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one",
@@ -4348,11 +4322,10 @@
    "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,p)` case, `p > 1`: `2p > d`, so `g_2 ∈ L^{p'}`, potentials are bounded and only `∅` is `(2,p)`-null).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low",
     "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
@@ -4360,10 +4333,8 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.one_two_of_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: besselCapacity.one_two_of_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.supFn",
@@ -46282,11 +46253,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
-   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -82542,7 +82508,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
-   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low"
+   "to": "Bessel.BesselCapacity"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
@@ -92210,7 +92176,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 28,
+   "T4": 27,
    "T5": 8
   },
   "blocked": {

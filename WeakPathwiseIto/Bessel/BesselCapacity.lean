@@ -710,9 +710,42 @@ theorem nonnegPotential_two_le_holder {p : ℝ} (hp : 1 < p) {h : Rd d → ℝ} 
 `(2,p)`-null, since by P1–P2 the potentials are bounded by `‖g_2‖_{p'} ‖h‖_p`). -/
 theorem eq_empty_of_isNull_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : S = ∅ := by
-  have := @lintegral_besselKernel_two_rpow_lt_top
-  have := @nonnegPotential_two_le_holder
-  sorry
+  by_contra hne
+  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 hne
+  have hpq := Real.HolderConjugate.conjExponent hp
+  set M := (∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ p.conjExponent) ^ (1 / p.conjExponent)
+    with hM
+  have hMt : M ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg (by have := hpq.symm.pos; positivity)
+    (lintegral_besselKernel_two_rpow_lt_top hd hpq.symm.lt.le).ne
+  set m := M.toReal with hm_def
+  have hm0 : 0 ≤ m := ENNReal.toReal_nonneg
+  set c : ℝ := 1 / (2 * (m + 1)) with hc_def
+  have hc0 : 0 < c := by positivity
+  have hcap : besselCapacity d 2 (ENNReal.ofReal p) S < ENNReal.ofReal (c ^ p) := by
+    rw [show besselCapacity d 2 (ENNReal.ofReal p) S = 0 from h]
+    exact ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos hc0 _)
+  obtain ⟨g, hgm, h0, hS, hlt⟩ := exists_feasible_lt hcap
+  have hpr : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal (by linarith)
+  rw [eLpNorm_rpow_eq (by rw [hpr]; linarith) hgm, hpr] at hlt
+  have hX : ∫⁻ y, ‖g y‖ₑ ^ p = ∫⁻ y, ENNReal.ofReal (g y) ^ p :=
+    lintegral_congr fun y => by rw [Real.enorm_of_nonneg (h0 y)]
+  rw [hX] at hlt
+  have hN : (∫⁻ y, ENNReal.ofReal (g y) ^ p) ^ (1 / p) < ENNReal.ofReal c := by
+    calc (∫⁻ y, ENNReal.ofReal (g y) ^ p) ^ (1 / p) < (ENNReal.ofReal (c ^ p)) ^ (1 / p) :=
+          ENNReal.rpow_lt_rpow hlt (one_div_pos.2 (by linarith))
+      _ = ENNReal.ofReal c := by
+          rw [ENNReal.ofReal_rpow_of_pos (Real.rpow_pos_of_pos hc0 _), ← Real.rpow_mul hc0.le,
+            mul_one_div_cancel (by linarith), Real.rpow_one]
+  have hpot := (hS x hx).trans (nonnegPotential_two_le_holder hp hgm x)
+  rw [← hM] at hpot
+  have : (1 : ℝ≥0∞) < 1 :=
+    calc (1 : ℝ≥0∞) ≤ M * (∫⁻ y, ENNReal.ofReal (g y) ^ p) ^ (1 / p) := hpot
+      _ ≤ M * ENNReal.ofReal c := by gcongr
+      _ = ENNReal.ofReal (m * c) := by
+          rw [ENNReal.ofReal_mul hm0, hm_def, ENNReal.ofReal_toReal hMt]
+      _ < 1 := ENNReal.ofReal_lt_one.2 (by
+          rw [hc_def, mul_one_div, div_lt_one (by positivity)]; linarith)
+  exact lt_irrefl _ this
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,p)` case, `p > 1`: `2p > d`, so `g_2 ∈ L^{p'}`,
 potentials are bounded and only `∅` is `(2,p)`-null). -/
