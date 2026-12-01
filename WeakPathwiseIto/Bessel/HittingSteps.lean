@@ -1720,6 +1720,37 @@ theorem lintegral_Lp_two_sq {E : Type*} [NormedAddCommGroup E]
   rw [← eLpNorm_two_sq (Lp.aestronglyMeasurable f), ← Lp.enorm_def, ← ofReal_norm,
     ENNReal.ofReal_pow (norm_nonneg _)]
 
+/-- **Subgoal** (O1.6): a pair `(w, W)` with `W` a weak gradient of `w` and finite
+`𝓔_1(w,w)` lies in `L² × L²`. Sketch: both integrals in `𝓔_1` are finite; measurability of `w`
+and `W` comes from the (locally integrable) coordinates of `W`. -/
+theorem memLp_two_pair_of_energyOne {w : Rd d → ℝ} {W : Rd d → Rd d} (hW : IsWeakGradient w W)
+    (hE : energyOne w W < ⊤) : MemLp w 2 volume ∧ MemLp W 2 volume := by
+  have hE' : 2⁻¹ * (∫⁻ x, ‖W x‖ₑ ^ 2) + ∫⁻ x, ‖w x‖ₑ ^ 2 < ⊤ := hE
+  obtain ⟨h1, h2⟩ := ENNReal.add_lt_top.1 hE'
+  have h1' : ∫⁻ x, ‖W x‖ₑ ^ 2 < ⊤ := by
+    have := ENNReal.mul_lt_top (by norm_num : (2 : ℝ≥0∞) < ⊤) h1
+    rwa [← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul] at this
+  -- Step 1: measurability, from the coordinates (locally integrable weak derivatives).
+  have hwm : AEStronglyMeasurable w volume := by
+    rcases Nat.eq_zero_or_pos d with rfl | hd
+    · exact AEStronglyMeasurable.of_subsingleton_dom
+    · exact (hW ⟨0, hd⟩).1.aestronglyMeasurable
+  have hWm : AEStronglyMeasurable W volume := by
+    have he : W = fun x => ∑ i, Rd.coord i (W x) • Rd.basisVec i := by
+      funext x
+      ext j
+      simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
+    rw [he]
+    exact Finset.aestronglyMeasurable_fun_sum _ fun i _ =>
+      (hW i).2.1.aestronglyMeasurable.smul_const _
+  -- Step 2: finite `L²` integrals.
+  have key : ∀ {E : Type} [NormedAddCommGroup E] {f : Rd d → E},
+      AEStronglyMeasurable f volume → ∫⁻ x, ‖f x‖ₑ ^ 2 < ⊤ → MemLp f 2 volume := by
+    intro E _ f hf hfi
+    have : eLpNorm f 2 volume ^ 2 < ⊤ := by rw [eLpNorm_two_sq hf]; exact hfi
+    exact lt_top_iff_ne_top.2 fun ht => by rw [ht] at this; simp at this
+  exact ⟨key hwm h2, key hWm h1'⟩
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:13:27Z",
+ "updated": "2026-12-01T19:14:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 41,
  "counts": {
   "open": 22,
   "blocked": 26,
   "provisional": 11,
-  "done": 1164
+  "done": 1165
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 19,
   "provisional": 3,
-  "done": 1081
+  "done": 1082
  },
  "untagged": [],
  "legend": {
@@ -6265,7 +6265,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 88
+    "theorem": 89
    },
    "paperGoal": false,
    "verified": false,
@@ -6341,6 +6341,7 @@
     "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
     "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
     "Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae",
     "Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top",
@@ -8960,6 +8961,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.memLp_two_of_energyOne_lt_top — subgoal of Thm 4.2.1 route, O4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "label": "memLp_two_pair_of_energyOne",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O1.6",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O1.6): a pair `(w, W)` with `W` a weak gradient of `w` and finite `𝓔_1(w,w)` lies in `L² × L²`. Sketch: both integrals in `𝓔_1` are finite; measurability of `w` and `W` comes from the (locally integrable) coordinates of `W`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.memLp_two_pair_of_energyOne — subgoal of O1.6 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
@@ -45471,6 +45509,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "hard"
   },
@@ -49516,6 +49559,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "hard"
   },
@@ -53231,6 +53279,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "hard"
   },
@@ -53732,6 +53785,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
    "kind": "uses"
   },
   {
@@ -54293,6 +54351,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
@@ -56297,6 +56360,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
    "kind": "hard"
   },
   {
@@ -60261,6 +60329,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "hard"
   },
@@ -62852,6 +62925,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
    "kind": "hard"
   },
   {
@@ -79256,6 +79334,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "hard"
   },
@@ -93142,6 +93225,10 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein"
   },
   {
@@ -93391,6 +93478,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
