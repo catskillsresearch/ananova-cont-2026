@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:48:48Z  
-**`sorry` occurrences:** 73 · 29 open · 54 blocked · 978 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 900} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:51:38Z  
+**`sorry` occurrences:** 73 · 29 open · 54 blocked · 979 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 901} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -343,6 +343,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le` | subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz` | subgoal of Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq` | subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier` | subgoal of Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution` | subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.order_add_single` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero` | subgoal of Theorem 2.6, T7.1c: in dimension `0`, `g_α = δ`, i.e. `g_α ⋆ f = f` for `α > 0` | 0 |

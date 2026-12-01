@@ -2600,6 +2600,54 @@ theorem exists_bound_integral_ball_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : F
     _ = C := one_mul C
 
 
+/-- **Subgoal** (Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites
+[Ste70]): Fourier inversion for the odd difference: `(f(x - y) - f(x + y)) / 2 =
+∫ e^{2πi⟨ξ,x⟩} (-i sin(2π⟨y,ξ⟩)) f̂(ξ) dξ`. -/
+theorem ofReal_odd_eq_integral_fourier {d : ℕ} (f : SchwartzMap (Rd d) ℝ) (x y : Rd d) :
+    ((((f (x - y) - f (x + y)) / 2 : ℝ)) : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * (Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℂ))) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  have hFi : Integrable (𝓕 (fun z => (f z : ℂ))) := by
+    rw [← hfc, ← SchwartzMap.fourier_coe]; exact (𝓕 fc).integrable
+  have hinv := fc.continuous.fourierInv_fourier_eq fc.integrable
+    (by rw [hfc]; exact hFi)
+  rw [hfc] at hinv
+  have hpt : ∀ w : Rd d, (f w : ℂ) = ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, w⟫ : ℝ) * Complex.I) *
+      𝓕 (fun z => (f z : ℂ)) ξ := by
+    intro w
+    have := congrFun hinv w
+    rw [Real.fourierInv_eq'] at this
+    rw [← this]
+    simp only [smul_eq_mul]
+  have hint : ∀ w : Rd d, Integrable fun ξ =>
+      Complex.exp ((2 * Real.pi * ⟪ξ, w⟫ : ℝ) * Complex.I) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+    intro w
+    refine hFi.bdd_mul (c := 1) (by fun_prop) (Eventually.of_forall fun ξ => ?_)
+    rw [Complex.norm_exp_ofReal_mul_I]
+  rw [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_ofNat]
+  rw [hpt (x - y), hpt (x + y), ← integral_sub (hint _) (hint _), ← integral_div]
+  congr 1 with ξ
+  have e1 : ((2 * Real.pi * ⟪ξ, x - y⟫ : ℝ) : ℂ) =
+      (2 * Real.pi * ⟪ξ, x⟫ : ℝ) - (2 * Real.pi * ⟪y, ξ⟫ : ℝ) := by
+    rw [inner_sub_right, real_inner_comm y ξ]; push_cast; ring
+  have e2 : ((2 * Real.pi * ⟪ξ, x + y⟫ : ℝ) : ℂ) =
+      (2 * Real.pi * ⟪ξ, x⟫ : ℝ) + (2 * Real.pi * ⟪y, ξ⟫ : ℝ) := by
+    rw [inner_add_right, real_inner_comm y ξ]; push_cast; ring
+  rw [e1, e2, Complex.ofReal_sin, Complex.sin]
+  generalize ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) : ℂ) = a
+  generalize ((2 * Real.pi * ⟪y, ξ⟫ : ℝ) : ℂ) = b
+  generalize 𝓕 (fun z => (f z : ℂ)) ξ = F
+  rw [sub_mul, add_mul, Complex.exp_sub, Complex.exp_add, neg_mul, Complex.exp_neg]
+  generalize Complex.exp (a * Complex.I) = A
+  have hb : Complex.exp (b * Complex.I) ≠ 0 := Complex.exp_ne_zero _
+  generalize Complex.exp (b * Complex.I) = E at hb ⊢
+  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  field_simp
+  linear_combination (A * F * (1 - E ^ 2)) * hI
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)

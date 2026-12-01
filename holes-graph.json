@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:48:48Z",
+ "updated": "2026-12-01T08:51:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 73,
  "counts": {
   "open": 29,
   "blocked": 54,
   "provisional": 16,
-  "done": 978
+  "done": 979
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 44,
   "provisional": 6,
-  "done": 900
+  "done": 901
  },
  "untagged": [],
  "legend": {
@@ -8539,7 +8539,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 157
+    "theorem": 158
    },
    "paperGoal": false,
    "verified": false,
@@ -8667,6 +8667,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
     "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
@@ -13152,6 +13153,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_besselKernel_conv_eq — subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
+   "label": "ofReal_odd_eq_integral_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites [Ste70]): Fourier inversion for the odd difference: `(f(x - y) - f(x + y)) / 2 = ∫ e^{2πi⟨ξ,x⟩} (-i sin(2π⟨y,ξ⟩)) f̂(ξ) dξ`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_odd_eq_integral_fourier — subgoal of Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
@@ -46757,6 +46791,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "kind": "hard"
   },
@@ -51222,6 +51261,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -74057,6 +74101,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "kind": "hard"
   },
@@ -77872,6 +77921,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "kind": "hard"
   },
@@ -80253,6 +80307,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
    "kind": "hard"
   },
   {
@@ -83098,6 +83157,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -84550,6 +84613,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -91902,6 +91969,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -92515,6 +92586,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
