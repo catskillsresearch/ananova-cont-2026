@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:06:48Z",
+ "updated": "2026-12-01T12:08:07Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 65,
  "counts": {
   "open": 28,
   "blocked": 47,
   "provisional": 16,
-  "done": 1050
+  "done": 1051
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 37,
   "provisional": 6,
-  "done": 972
+  "done": 973
  },
  "untagged": [],
  "legend": {
@@ -8531,7 +8531,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 221
+    "theorem": 222
    },
    "paperGoal": false,
    "verified": false,
@@ -8720,6 +8720,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
     "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul",
     "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
@@ -15120,6 +15121,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.potential_sub_sum_schwartz — subgoal of Theorem 2.6, T5.2b: for `α > 0` and Schwartz `ψ, φ_j`, `g_α ⋆ ψ - ∑_j g_α ⋆ φ_j = g_α ⋆ (ψ - ∑_j φ_j (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
+   "label": "potential_two_sub_laplacian_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.2c, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.2c, our own argument; the paper cites [Ste70]): for Schwartz `ψ`, `g_2 ⋆ (ψ - ∑_j ∂_j² ψ) = ψ` pointwise (Fourier: `(ψ - Δψ)^ = (1 + 4π²|ξ|²) ψ̂`, T1.5 with `α = 2` via T4.1l, and Fourier inversion).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.potential_two_sub_laplacian_schwartz — subgoal of Theorem 2.6, T5.2c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -49125,6 +49159,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "kind": "hard"
   },
@@ -54235,6 +54274,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -77510,6 +77554,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "kind": "hard"
   },
@@ -81645,6 +81694,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "kind": "hard"
   },
@@ -84346,6 +84400,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
    "kind": "hard"
   },
   {
@@ -87311,6 +87370,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul"
   },
   {
@@ -89087,6 +89150,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -96667,6 +96734,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul"
   },
   {
@@ -97380,6 +97451,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_two_sub_laplacian_schwartz"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

@@ -7090,6 +7090,89 @@ theorem potential_sub_sum_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) (ψ : Sch
   rw [mul_sub, Finset.mul_sum]
 
 
+/-- **Subgoal** (Theorem 2.6, T5.2c, our own argument; the paper cites [Ste70]): for Schwartz
+`ψ`, `g_2 ⋆ (ψ - ∑_j ∂_j² ψ) = ψ` pointwise (Fourier: `(ψ - Δψ)^ = (1 + 4π²|ξ|²) ψ̂`, T1.5
+with `α = 2` via T4.1l, and Fourier inversion). -/
+theorem potential_two_sub_laplacian_schwartz {d : ℕ} (ψ : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    BesselSpace.potential d 2 (fun y => ψ y - ∑ j : Fin d,
+      fderiv ℝ (fun z => fderiv ℝ ψ z (Rd.basisVec j)) y (Rd.basisVec j)) x = ψ x := by
+  set D : Fin d → SchwartzMap (Rd d) ℝ := fun j => LineDeriv.lineDerivOp (Rd.basisVec j) ψ
+    with hDdef
+  have hD : ∀ j, (fun z => fderiv ℝ ψ z (Rd.basisVec j)) = ⇑(D j) := fun j => by
+    funext z; rw [hDdef, SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  set L : SchwartzMap (Rd d) ℝ := ψ - ∑ j, LineDeriv.lineDerivOp (Rd.basisVec j) (D j)
+    with hLdef
+  have hL : (fun y => ψ y - ∑ j : Fin d,
+      fderiv ℝ (fun z => fderiv ℝ ψ z (Rd.basisVec j)) y (Rd.basisVec j)) = ⇑L := by
+    funext y
+    simp only [hLdef, sub_apply, sum_apply,
+      SchwartzMap.lineDerivOp_apply_eq_fderiv, hD]
+  have hI : ∀ (g : SchwartzMap (Rd d) ℝ) (ξ : Rd d), Integrable fun z =>
+      Complex.exp (-(2 * Real.pi * ⟪z, ξ⟫ : ℝ) * Complex.I) * (g z : ℂ) := fun g ξ =>
+    g.integrable.ofReal.bdd_mul (c := 1) (by fun_prop) (Eventually.of_forall fun z => by
+      rw [← Complex.ofReal_neg, Complex.norm_exp_ofReal_mul_I])
+  have hnorm : ∀ ξ : Rd d, ‖ξ‖ ^ 2 = ∑ j : Fin d, Rd.coord j ξ ^ 2 := fun ξ => by
+    rw [EuclideanSpace.norm_sq_eq]
+    congr 1 with j
+    simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+  have hF : ∀ ξ, 𝓕 (fun z => (L z : ℂ)) ξ =
+      ((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) * 𝓕 (fun z => (ψ z : ℂ)) ξ := by
+    intro ξ
+    have e : ∀ j, 𝓕 (fun z => ((LineDeriv.lineDerivOp (Rd.basisVec j) (D j) z : ℝ) : ℂ)) ξ =
+        -(4 * Real.pi ^ 2 * Rd.coord j ξ ^ 2 : ℝ) * 𝓕 (fun z => (ψ z : ℂ)) ξ := by
+      intro j
+      have h1 := fourier_fderiv_basisVec j (D j) ξ
+      have h2 := fourier_fderiv_basisVec j ψ ξ
+      have h3 : (fun z => ((D j z : ℝ) : ℂ)) =
+          fun z => ((fderiv ℝ ψ z (Rd.basisVec j) : ℝ) : ℂ) := by
+        funext z; rw [← hD j]
+      rw [h3, h2] at h1
+      have e1 : (fun z => ((LineDeriv.lineDerivOp (Rd.basisVec j) (D j) z : ℝ) : ℂ)) =
+          fun z => ((fderiv ℝ (D j) z (Rd.basisVec j) : ℝ) : ℂ) := by
+        funext z; rw [SchwartzMap.lineDerivOp_apply_eq_fderiv]
+      rw [e1, h1]
+      push_cast
+      linear_combination (4 * Real.pi ^ 2 * (Rd.coord j ξ : ℂ) ^ 2 *
+        𝓕 (fun z => (ψ z : ℂ)) ξ) * Complex.I_sq
+    have hsplit : 𝓕 (fun z => (L z : ℂ)) ξ = 𝓕 (fun z => (ψ z : ℂ)) ξ - ∑ j,
+        𝓕 (fun z => ((LineDeriv.lineDerivOp (Rd.basisVec j) (D j) z : ℝ) : ℂ)) ξ := by
+      simp only [fourier_eq_integral_exp]
+      rw [← integral_finsetSum _ fun j _ => hI _ ξ,
+        ← integral_sub (hI ψ ξ) (integrable_finsetSum _ fun j _ => hI _ ξ)]
+      congr 1 with z
+      simp only [hLdef, sub_apply, sum_apply]
+      push_cast
+      rw [mul_sub, Finset.mul_sum]
+    rw [hsplit, Finset.sum_congr rfl fun j _ => e j, ← Finset.sum_mul, hnorm]
+    push_cast
+    rw [Finset.mul_sum]
+    simp only [Finset.sum_neg_distrib]
+    ring
+  rw [hL]
+  apply Complex.ofReal_injective
+  rw [ofReal_potential_eq_integral_fourier two_pos L x]
+  set ψc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM ψ
+  have hψc : (ψc : Rd d → ℂ) = fun z => (ψ z : ℂ) := rfl
+  have hFi : Integrable (𝓕 (fun z => (ψ z : ℂ))) := by
+    rw [← hψc, ← SchwartzMap.fourier_coe]; exact (𝓕 ψc).integrable
+  have hinv := ψc.continuous.fourierInv_fourier_eq ψc.integrable (by rw [hψc]; exact hFi)
+  rw [hψc] at hinv
+  have := congrFun hinv x
+  rw [Real.fourierInv_eq'] at this
+  rw [← this]
+  simp only [smul_eq_mul]
+  congr 1 with ξ
+  rw [hF ξ]
+  have hpos : 0 < 1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 := by positivity
+  have hr : (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-((2 : ℝ) / 2)) *
+      (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) = 1 := by
+    rw [show -((2 : ℝ) / 2) = -1 by norm_num, Real.rpow_neg_one, inv_mul_cancel₀ hpos.ne']
+  have hr' : (((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-((2 : ℝ) / 2)) : ℝ) : ℂ) *
+      ((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) = 1 := by exact_mod_cast hr
+  linear_combination (Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+    𝓕 (fun z => (ψ z : ℂ)) ξ) * hr'
+
+
 /-- **Subgoal** (Theorem 2.6, T5.2: for smooth compactly supported `F`,
 `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F))` (Fourier: `(1 + 4π²|ξ|²)^{1/2} = (1 + 4π²|ξ|²)^{-1/2}
 + ∑_j (-iξ_j/|ξ|) · 2π|ξ|(1 + 4π²|ξ|²)^{-1/2} · 2πiξ_j`)). -/
