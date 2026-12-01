@@ -1604,7 +1604,7 @@ theorem measurePotential_reflect_le {e : Rd d} (he : ‖e‖ = 1) {c : ℝ}
 Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then
 `g_1 ⋆ (g_1 ⋆ ν)(x) ≤ g_1 ⋆ (g_1 ⋆ ν)(x')`. Sketch: that set is the closed half-space on the
 side of `x'` of the bisector `⟪y, e⟫ = c` of `x, x'`, `e = (x' - x)/|x' - x|`, whose
-reflection `σ` sends `x'` to `x`; apply the reflection lemma S2b at `x'` with `f = g_1 ⋆ ν`,
+reflection `σ` sends `x'` to `x`; apply S2b (reflection) at `x'` with `f = g_1 ⋆ ν`,
 whose hypothesis is S2d). -/
 theorem lintegral_potential_le_of_nearer {ν : Measure (Rd d)} [IsFiniteMeasure ν]
     {x x' : Rd d} (hν : ∀ᵐ w ∂ν, ‖w - x'‖ ≤ ‖w - x‖) :
@@ -1640,7 +1640,7 @@ theorem lintegral_potential_le_of_nearer {ν : Measure (Rd d)} [IsFiniteMeasure 
     (lowerSemicontinuous_besselKernel one_pos).measurable
   have hpm : Measurable (measurePotential d 1 ν) :=
     (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
-  -- step 3: the reflection lemma S2b at `x'`, fed by S2d
+  -- step 3: S2b (reflection) at `x'`, fed by S2d
   have := lintegral_besselKernel_reflect_le one_pos he1 hpm
     (measurePotential_reflect_le he1 (hν.mono fun w hw => hside w hw))
     (hside x' (by rw [sub_self, norm_zero]; exact norm_nonneg _))

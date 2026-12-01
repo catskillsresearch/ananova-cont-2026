@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T16:05:40Z",
+ "updated": "2026-12-01T16:16:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 56,
  "counts": {
   "open": 27,
   "blocked": 38,
   "provisional": 14,
-  "done": 1099
+  "done": 1098
  },
  "goalCounts": {
   "open": 0,
@@ -18,11 +18,9 @@
   "open": 27,
   "blocked": 29,
   "provisional": 5,
-  "done": 1019
+  "done": 1018
  },
- "untagged": [
-  "Bessel.BesselCapacity::besselCapacity.S2b"
- ],
+ "untagged": [],
  "legend": {
   "open": "All imported modules done — prove / verify next",
   "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that is not done yet)",
@@ -2933,7 +2931,6 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.S2b",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone",
@@ -3140,35 +3137,6 @@
      "light": false
     }
    }
-  },
-  {
-   "id": "Bessel.BesselCapacity::besselCapacity.S2b",
-   "label": "S2b",
-   "kind": "subgoal",
-   "section": "Bessel",
-   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Definition 2.7",
-   "parentGoal": "Bessel.BesselCapacity",
-   "tagged": false,
-   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 0,
-   "holes": [],
-   "declKinds": {
-    "lemma": 1
-   },
-   "paperGoal": false,
-   "verified": true,
-   "doc": "",
-   "status": "done",
-   "deps": [
-    "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
-    "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
-    "Bessel.BesselSpace",
-    "Bessel.NonnegPotential",
-    "Bessel.NonnegPotentialBasic"
-   ],
-   "blockers": [],
-   "detail": "proved: besselCapacity.S2b — subgoal of Definition 2.7 (in Bessel.BesselCapacity) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
@@ -4673,7 +4641,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S2e, the bisector step in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then `g_1 ⋆ (g_1 ⋆ ν)(x) ≤ g_1 ⋆ (g_1 ⋆ ν)(x')`. Sketch: that set is the closed half-space on the side of `x'` of the bisector `⟪y, e⟫ = c` of `x, x'`, `e = (x' - x)/|x' - x|`, whose reflection `σ` sends `x'` to `x`; apply the reflection lemma S2b at `x'` with `f = g_1 ⋆ ν`, whose hypothesis is S2d).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S2e, the bisector step in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then `g_1 ⋆ (g_1 ⋆ ν)(x) ≤ g_1 ⋆ (g_1 ⋆ ν)(x')`. Sketch: that set is the closed half-space on the side of `x'` of the bisector `⟪y, e⟫ = c` of `x, x'`, `e = (x' - x)/|x' - x|`, whose reflection `σ` sends `x'` to `x`; apply S2b (reflection) at `x'` with `f = g_1 ⋆ ν`, whose hypothesis is S2d).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4681,7 +4649,9 @@
    ],
    "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+    "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -48354,11 +48324,6 @@
    "kind": "uses"
   },
   {
-   "from": "Bessel.BesselCapacity::besselCapacity.S2b",
-   "to": "Bessel.BesselCapacity",
-   "kind": "subgoal"
-  },
-  {
    "from": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -48775,7 +48740,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer",
    "kind": "uses"
   },
   {
@@ -48950,7 +48915,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer",
    "kind": "uses"
   },
   {
@@ -49491,11 +49456,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b",
    "kind": "hard"
   },
   {
@@ -52910,11 +52870,6 @@
   },
   {
    "from": "Bessel.NonnegPotential",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
    "kind": "hard"
   },
@@ -53301,11 +53256,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b",
    "kind": "hard"
   },
   {
@@ -88933,10 +88883,6 @@
    "to": "Bessel.BesselCapacity"
   },
   {
-   "from": "Bessel.BesselCapacity::besselCapacity.S2b",
-   "to": "Bessel.BesselCapacity"
-  },
-  {
    "from": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
   },
@@ -89126,7 +89072,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
@@ -89178,10 +89124,6 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer"
-  },
-  {
-   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
    "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
   },
   {
@@ -89210,7 +89152,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.S2b"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mono",
