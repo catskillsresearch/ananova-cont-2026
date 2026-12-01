@@ -1702,6 +1702,7 @@ Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -uses-> Bessel.Hitting
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.energyOne_potential_le -hard-> Bessel.HittingSteps
@@ -1792,7 +1793,6 @@ Bessel.HittingSteps::brownianHitting.measurableSet_hitEvent -uses-> Bessel.Hitti
 Bessel.HittingSteps::brownianHitting.measurable_eqPotT -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measurable_eqPotT -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.HittingSteps::brownianHitting.measurable_firstHit -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -hard-> Bessel.HittingSteps

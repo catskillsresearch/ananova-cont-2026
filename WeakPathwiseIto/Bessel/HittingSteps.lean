@@ -1232,12 +1232,73 @@ theorem dyadicStopped_eq_sum (hT : 0 ≤ T) (n : ℕ) (U : Set (Rd d)) (φ : ℝ
 theorem eqPotT_le_of_isOneExcessive (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
     {v : Rd d → ℝ≥0∞} (hv : IsOneExcessive v) (hvU : ∀ x ∈ U, 1 ≤ v x) (y : Rd d) :
     eqPotT T U y ≤ v y := by
-  have := @optional_stopping_dyadicHit
-  have := @tendsto_dyadicHit
-  have := @one_le_v_dyadicHit
-  have := @measurableSet_hitEvent
-  have := @measurable_firstHit
-  sorry
+  have hvm : Measurable v := hv.1.measurable
+  have hBm : ∀ r, Measurable (CanonicalWienerSpace.B (d := d) (T := T) r) := by
+    intro r
+    by_cases hr : r ∈ Icc 0 T
+    · unfold CanonicalWienerSpace.B
+      simp only [hr, dite_true]
+      exact ContinuousMap.measurable_eval _
+    · unfold CanonicalWienerSpace.B
+      simp only [hr, dite_false]
+      exact measurable_const
+  set F : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun n => (dyadicHitEvent d T n U).indicator
+    (fun ω => ENNReal.ofReal (Real.exp (-dyadicHit n U ω)) *
+      v (CanonicalWienerSpace.B (dyadicHit n U ω) ω)) with hF
+  -- Step 1: the stopped integrands are measurable (E10a: finite sum over grid points).
+  have hFm : ∀ n, Measurable (F n) := by
+    intro n
+    have he : F n = fun ω => _ :=
+      funext (dyadicStopped_eq_sum hT n U (fun t x => ENNReal.ofReal (Real.exp (-t)) * v x))
+    rw [he]
+    refine Finset.measurable_sum _ fun k _ =>
+      (measurable_const.mul (hvm.comp (hBm _))).indicator ?_
+    have hs : {ω : CanonicalWienerSpace d T | CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U ∧
+        ∀ m < k, CanonicalWienerSpace.B ((m : ℝ) * T / 2 ^ n) ω ∉ U} =
+        CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ⁻¹' U ∩
+          ⋂ m : ℕ, ⋂ (_ : m < k), (CanonicalWienerSpace.B ((m : ℝ) * T / 2 ^ n) ⁻¹' U)ᶜ := by
+      ext ω; simp
+    rw [hs]
+    exact (hBm _ hU.measurableSet).inter (MeasurableSet.iInter fun m =>
+      MeasurableSet.iInter fun _ => (hBm _ hU.measurableSet).compl)
+  have hEm : ∀ n, MeasurableSet (dyadicHitEvent d T n U) := by
+    intro n
+    have he : dyadicHitEvent d T n U = ⋃ k : ℕ, ⋃ (_ : k ≤ 2 ^ n),
+        CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ⁻¹' U := by
+      ext ω; simp [dyadicHitEvent]
+    rw [he]
+    exact MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun _ => hBm _ hU.measurableSet
+  -- Step 2: optional stopping (E7) bounds each `∫ F n` by `v(y)`.
+  have hFle : ∀ n, ∫⁻ ω, F n ω ∂CanonicalWienerSpace.P (T := T) y ≤ v y := fun n => by
+    rw [hF, lintegral_indicator (hEm n)]
+    exact optional_stopping_dyadicHit hT hv n U hU y
+  -- Step 3: pointwise `1_{σ_U ≤ T} e^{-σ_U} ≤ liminf F n` (E8, E9).
+  have hpt : ∀ ω, (hitEvent d T U).indicator (fun ω => ENNReal.ofReal (Real.exp (-firstHit U ω)))
+      ω ≤ liminf (fun n => F n ω) atTop := by
+    intro ω
+    by_cases hω : ω ∈ hitEvent d T U
+    · rw [Set.indicator_of_mem hω]
+      obtain ⟨hev, hlim⟩ := tendsto_dyadicHit hT hU hω
+      have ht : Tendsto (fun n => ENNReal.ofReal (Real.exp (-dyadicHit n U ω))) atTop
+          (𝓝 (ENNReal.ofReal (Real.exp (-firstHit U ω)))) :=
+        ((ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp continuous_neg)).tendsto
+          _).comp hlim
+      rw [← ht.liminf_eq]
+      refine liminf_le_liminf (hev.mono fun n hn => ?_)
+      simp only [hF, Set.indicator_of_mem hn]
+      exact le_mul_of_one_le_right' (one_le_v_dyadicHit hvU hn)
+    · rw [Set.indicator_of_notMem hω]
+      exact bot_le
+  -- Step 4: Fatou.
+  calc eqPotT T U y
+      = ∫⁻ ω, (hitEvent d T U).indicator (fun ω => ENNReal.ofReal (Real.exp (-firstHit U ω))) ω
+          ∂CanonicalWienerSpace.P (T := T) y := by
+        rw [eqPotT, lintegral_indicator (measurableSet_hitEvent hU)]
+    _ ≤ ∫⁻ ω, liminf (fun n => F n ω) atTop ∂CanonicalWienerSpace.P (T := T) y :=
+        lintegral_mono hpt
+    _ ≤ liminf (fun n => ∫⁻ ω, F n ω ∂CanonicalWienerSpace.P (T := T) y) atTop :=
+        lintegral_liminf_le hFm
+    _ ≤ v y := liminf_le_of_frequently_le' (Frequently.of_forall hFle)
 
 /-! ### O: the obstacle problem gives a `1`-excessive majorant of small `L²` norm -/
 
