@@ -29,8 +29,8 @@ Stein's route (Ch. V §3.2–3.3, using Ch. II §§2–4 and Ch. III §1):
 * T6 induction on `k` through `g_{k+1} = g_1 ⋆ g_k` and `∂_j (g_1 ⋆ F) = g_1 ⋆ ∂_j F`.
 * T7 the dimension `d = 0` (trivial: `g_α = δ`, `W^{k,p} = L^p`) and assembly.
 
-This route does not need the Mikhlin–Hörmander multiplier result. All bodies are `sorry` (decomposition
-only). -/
+This route does not need the Mikhlin–Hörmander multiplier result. All bodies are `sorry`
+(decomposition only). -/
 
 @[expose] public section
 
@@ -1662,6 +1662,51 @@ theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
   have := @norm_rieszOdd_le
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4d4a: shell bound
+`∫_{|y| ≥ R, |y - w| < R} |y|^{-d} dy ≤ |B_1| ((1 + |w|/R)^d - 1)`, since the region lies in
+`B(0, R + |w|) \ B(0, R)` where `|y|^{-d} ≤ R^{-d}`). -/
+theorem lintegral_compl_ball_shell_le {d : ℕ} {R : ℝ} (hR : 0 < R) (w : Rd d) :
+    ∫⁻ y in (Metric.ball (0 : Rd d) R)ᶜ,
+        (Metric.ball w R).indicator (fun y => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))) y ≤
+      ENNReal.ofReal (volume.real (Metric.ball (0 : Rd d) 1) *
+        ((1 + ‖w‖ / R) ^ d - 1)) := by
+  set V : ℝ := volume.real (Metric.ball (0 : Rd d) 1) with hVdef
+  have hV0 : 0 ≤ V := measureReal_nonneg
+  have hball : ∀ ρ : ℝ, 0 < ρ → volume (Metric.ball (0 : Rd d) ρ) = ENNReal.ofReal (ρ ^ d * V) := by
+    intro ρ hρ
+    rw [Measure.addHaar_ball_of_pos _ _ hρ, finrank_euclideanSpace_fin, hVdef, Measure.real,
+      ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal measure_ball_lt_top.ne]
+  have hRw : 0 < R + ‖w‖ := by positivity
+  have hsub : Metric.ball (0 : Rd d) R ⊆ Metric.ball 0 (R + ‖w‖) :=
+    Metric.ball_subset_ball (by linarith [norm_nonneg w])
+  have hpt : ∀ y ∈ (Metric.ball (0 : Rd d) R)ᶜ,
+      (Metric.ball w R).indicator (fun y => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))) y ≤
+        (Metric.ball (0 : Rd d) (R + ‖w‖)).indicator
+          (fun _ => ENNReal.ofReal (R ^ (-(d : ℝ)))) y := by
+    intro y hy
+    have hyR : R ≤ ‖y‖ := by simpa using hy
+    by_cases hyw : y ∈ Metric.ball w R
+    · have hy2 : y ∈ Metric.ball (0 : Rd d) (R + ‖w‖) := by
+        rw [Metric.mem_ball, dist_zero_right]
+        rw [Metric.mem_ball, dist_eq_norm] at hyw
+        have := norm_sub_le_norm_sub_add_norm_sub y w 0
+        simp only [sub_zero] at this
+        linarith
+      rw [indicator_of_mem hyw, indicator_of_mem hy2]
+      exact ENNReal.ofReal_le_ofReal
+        (Real.rpow_le_rpow_of_nonpos hR hyR (by simp))
+    · rw [indicator_of_notMem hyw]; exact bot_le
+  refine (setLIntegral_mono' measurableSet_ball.compl hpt).trans ?_
+  rw [lintegral_indicator_const measurableSet_ball, Measure.restrict_apply measurableSet_ball,
+    ← sdiff_eq, measure_sdiff hsub measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne,
+    hball _ hRw, hball _ hR, ← ENNReal.ofReal_sub _ (by positivity),
+    ← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
+  have h1 : (1 + ‖w‖ / R) ^ d = (R + ‖w‖) ^ d / R ^ d := by
+    rw [← div_pow]; congr 1; field_simp
+  rw [Real.rpow_neg hR.le, Real.rpow_natCast, h1]
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y) J_R(y) dy → 0`). -/
 theorem tendsto_compl_ball_rieszKernel_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
@@ -1751,7 +1796,8 @@ theorem fourier_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzM
     by ring]
   exact h.congr fun R => (integral_ball_rieszTransform hd j f ξ R).symm
 
-/-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)). -/
+/-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
+-/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) :
     eLpNorm (rieszTransform d j f) 2 volume ≤ eLpNorm (f : Rd d → ℝ) 2 volume := by
@@ -2008,7 +2054,8 @@ theorem memLp_tsum_stein {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d →
 T3.1, T3.2)). -/
 theorem eLpNorm_steinOperator_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
     (hf : MemLp f p) :
-    MemLp (steinOperator d f) p ∧ eLpNorm (steinOperator d f) p volume ≤ 2 * eLpNorm f p volume := by
+    MemLp (steinOperator d f) p ∧
+      eLpNorm (steinOperator d f) p volume ≤ 2 * eLpNorm f p volume := by
   obtain ⟨hm, hle⟩ := memLp_tsum_stein hp hf
   have e : steinOperator d f =
       f - fun x => ∑' m : ℕ, steinCoeff m * BesselSpace.potential d (2 * m) f x := by
@@ -2252,7 +2299,8 @@ theorem isWeakDerivative_add {d : ℕ} {α : Fin d → ℕ} {f f' g g' : Rd d �
   have hg' := (h'.2.1.integrable_smul_left_of_hasCompactSupport hφ.continuous hφc)
   simp only [Pi.add_apply, add_mul]
   rw [integral_add (integrable_mul_testDeriv h.1 α hφ hφc) (integrable_mul_testDeriv h'.1 α hφ hφc),
-    integral_add (by simpa [smul_eq_mul, mul_comm] using hg) (by simpa [smul_eq_mul, mul_comm] using hg'),
+    integral_add (by simpa [smul_eq_mul, mul_comm] using hg)
+      (by simpa [smul_eq_mul, mul_comm] using hg'),
     h.2.2 φ hφ hφc, h'.2.2 φ hφ hφc, mul_add]
 
 
@@ -3045,8 +3093,11 @@ section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, test-derivative commutation): if two direction tuples give the same `n`-th derivative everywhere, prepending a direction preserves equality of the `(n+1)`-th derivative. -/
-theorem iteratedFDeriv_cons_congr {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f) {n : ℕ} (x a : E)
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, test-derivative commutation): if two direction tuples
+give the same `n`-th derivative everywhere, prepending a direction preserves equality of the
+`(n+1)`-th derivative. -/
+theorem iteratedFDeriv_cons_congr {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f) {n : ℕ}
+    (x a : E)
     (u u' : Fin n → E) (h : ∀ y, iteratedFDeriv ℝ n f y u' = iteratedFDeriv ℝ n f y u) :
     iteratedFDeriv ℝ (n + 1) f x (Fin.cons a u') = iteratedFDeriv ℝ (n + 1) f x (Fin.cons a u) := by
   have hd : DifferentiableAt ℝ (iteratedFDeriv ℝ n f) x :=
@@ -3059,15 +3110,18 @@ theorem iteratedFDeriv_cons_congr {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ�
   funext y
   exact h y
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, Schwarz symmetry): for a smooth `f` the first two directions of `D^{n+2} f` can be swapped. -/
-theorem iteratedFDeriv_cons_cons_swap {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f) {n : ℕ} (x a b : E)
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, Schwarz symmetry): for a smooth `f` the first two
+directions of `D^{n+2} f` can be swapped. -/
+theorem iteratedFDeriv_cons_cons_swap {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f)
+    {n : ℕ} (x a b : E)
     (r : Fin n → E) :
     iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b r)) =
       iteratedFDeriv ℝ (n + 2) f x (Fin.cons b (Fin.cons a r)) := by
   set g := iteratedFDeriv ℝ n f with hg_def
   have hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g := hf.iteratedFDeriv_right (by simp)
   have hg1 : Differentiable ℝ g := hg.differentiable (by simp)
-  have hg2 : Differentiable ℝ (fderiv ℝ g) := (hg.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).differentiable (by simp)
+  have hg2 : Differentiable ℝ (fderiv ℝ g) :=
+    (hg.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).differentiable (by simp)
   have hd1 : Differentiable ℝ (iteratedFDeriv ℝ (n + 1) f) :=
     hf.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)
   have hsymm : IsSymmSndFDerivAt ℝ g x :=
@@ -3078,7 +3132,8 @@ theorem iteratedFDeriv_cons_cons_swap {f : E → F} (hf : ContDiff ℝ ((⊤ : �
     rw [iteratedFDeriv_succ_apply_left]
     simp only [Fin.cons_zero, Fin.tail_cons]
     rw [← fderiv_continuousMultilinear_apply_const_apply (hd1 x)]
-    have h1 : (fun y => iteratedFDeriv ℝ (n + 1) f y (Fin.cons b r)) = fun y => fderiv ℝ g y b r := by
+    have h1 : (fun y => iteratedFDeriv ℝ (n + 1) f y (Fin.cons b r)) =
+        fun y => fderiv ℝ g y b r := by
       funext y; rw [iteratedFDeriv_succ_apply_left]; simp [g]
     rw [h1]
     have h2 : DifferentiableAt ℝ (fun y => fderiv ℝ g y b) x := by
@@ -3088,7 +3143,8 @@ theorem iteratedFDeriv_cons_cons_swap {f : E → F} (hf : ContDiff ℝ ((⊤ : �
     simp
   rw [key, key, hsymm]
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper): transport of `iteratedFDeriv` along an equality of orders. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): transport of `iteratedFDeriv` along an equality of
+orders. -/
 theorem iteratedFDeriv_cast {f : E → F} {n n' : ℕ} (h : n = n') (x : E) (v : Fin n → E)
     (v' : Fin n' → E) (hv : ∀ k, v k = v' (Fin.cast h k)) :
     iteratedFDeriv ℝ n f x v = iteratedFDeriv ℝ n' f x v' := by
@@ -3099,7 +3155,8 @@ theorem list_get_cons {α : Type*} (a : α) (l : List α) :
     (fun k : Fin (l.length + 1) => (a :: l).get k) = Fin.cons a (fun k => l.get k) := by
   funext k; refine Fin.cases ?_ (fun k => ?_) k <;> simp
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions): `D^n f x` evaluated along a list of directions only depends on the list up to permutation. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions): `D^n f x`
+evaluated along a list of directions only depends on the list up to permutation. -/
 theorem iteratedFDeriv_list_perm {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f)
     {l l' : List E} (h : l.Perm l') (x : E) :
     iteratedFDeriv ℝ l.length f x (fun k => l.get k) =
@@ -3116,7 +3173,8 @@ theorem iteratedFDeriv_list_perm {f : E → F} (hf : ContDiff ℝ ((⊤ : ℕ∞
       iteratedFDeriv ℝ (l'.length + 1) f x (fun k => (a :: l').get k)
     rw [list_get_cons, list_get_cons]
     set w : Fin l.length → E := fun k => l'.get (Fin.cast hlen k)
-    have hw : ∀ y, iteratedFDeriv ℝ l.length f y w = iteratedFDeriv ℝ l.length f y (fun k => l.get k) := by
+    have hw : ∀ y, iteratedFDeriv ℝ l.length f y w =
+        iteratedFDeriv ℝ l.length f y (fun k => l.get k) := by
       intro y; rw [ih y]; exact iteratedFDeriv_cast (f := f) hlen y _ _ (fun k => rfl)
     rw [← iteratedFDeriv_cons_congr hf x a _ _ hw]
     apply iteratedFDeriv_cast (by omega)
@@ -3137,7 +3195,8 @@ end
 
 variable {d : ℕ}
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper): the direction list of `α + e_j` is a permutation of `e_j :: directions α`. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper): the direction list of `α + e_j` is a permutation of `e_j
+:: directions α`. -/
 theorem directions_add_single_perm (α : Fin d → ℕ) (j : Fin d) :
     (IsWeakDerivative.directions (α + Pi.single j 1)).Perm
       (Rd.basisVec j :: IsWeakDerivative.directions α) := by
@@ -3178,7 +3237,8 @@ theorem hasCompactSupport_testDeriv {φ : Rd d → ℝ} (hφc : HasCompactSuppor
   exact (hφc.iteratedFDeriv (𝕜 := ℝ) (IsWeakDerivative.directions α).length).comp_left
     (g := fun L : ContinuousMultilinearMap ℝ (fun _ : Fin _ => Rd d) ℝ => L v) rfl
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, commuting test derivatives): `D^{α+e_j} φ = ∂_j (D^α φ)` for smooth `φ`. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, commuting test derivatives): `D^{α+e_j} φ = ∂_j (D^α φ)`
+for smooth `φ`. -/
 theorem testDeriv_add_single {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
     (α : Fin d → ℕ) (j : Fin d) (x : Rd d) :
     IsWeakDerivative.testDeriv (α + Pi.single j 1) φ x =
@@ -3197,7 +3257,8 @@ theorem testDeriv_add_single {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ
   rw [fderiv_continuousMultilinear_apply_const_apply
     ((hφ.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)) x)]
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^α D` weakly, then `g = D^{α+e_j} F` weakly. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices):
+if `D = ∂_j F` and `g = D^α D` weakly, then `g = D^{α+e_j} F` weakly. -/
 theorem isWeakDerivative_add_single {α : Fin d → ℕ} {j : Fin d} {F D g : Rd d → ℝ}
     (hD : IsWeakDerivative (Pi.single j 1) F D) (hg : IsWeakDerivative α D g) :
     IsWeakDerivative (α + Pi.single j 1) F g := by
@@ -3216,7 +3277,8 @@ theorem isWeakDerivative_add_single {α : Fin d → ℕ} {j : Fin d} {F D g : Rd
     simp [IsWeakDerivative.order]
   rw [h1]; ring
 
-/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices): if `D = ∂_j F` and `g = D^{α+e_j} F` weakly, then `g = D^α D` weakly. -/
+/-- **Subgoal** (Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices):
+if `D = ∂_j F` and `g = D^{α+e_j} F` weakly, then `g = D^α D` weakly. -/
 theorem isWeakDerivative_of_add_single {α : Fin d → ℕ} {j : Fin d} {F D g : Rd d → ℝ}
     (hD : IsWeakDerivative (Pi.single j 1) F D) (hg : IsWeakDerivative (α + Pi.single j 1) F g) :
     IsWeakDerivative α D g := by
