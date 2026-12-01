@@ -40,7 +40,31 @@ variable {d : ℕ}
 locally integrable function form a Lebesgue-null set. -/
 theorem volume_nonLebesgue_eq_zero {F : Rd d → ℝ} (hF : LocallyIntegrable F) :
     volume {x | ¬ IsLebesguePoint F x} = 0 := by
-  sorry
+  -- Step 1: open and closed balls of positive radius agree a.e. (spheres are null).
+  have hbc : ∀ (x : Rd d) {r : ℝ}, 0 < r → Metric.ball x r =ᵐ[volume] Metric.closedBall x r := by
+    intro x r hr
+    rcases Nat.eq_zero_or_pos d with rfl | hd
+    · have he : Metric.ball x r = Metric.closedBall x r := by
+        ext y
+        rw [Subsingleton.elim y x]
+        simp [hr, hr.le]
+      rw [he]
+    · haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+      exact ae_eq_of_subset_of_measure_ge Metric.ball_subset_closedBall
+        (Measure.addHaar_closedBall_eq_addHaar_ball volume x r).le
+        measurableSet_ball.nullMeasurableSet measure_closedBall_lt_top.ne
+  -- Step 2: Lebesgue differentiation along closed balls centred at `x` (Mathlib, Vitali family
+  -- of the doubling measure `volume`), with `c = F x`.
+  have h := IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub (μ := volume) hF 1
+  refine measure_mono_null ?_ (ae_iff.1 h)
+  intro x hx hPx
+  refine hx ⟨F x, ?_⟩
+  have hx := hPx (fun _ : ℝ => x) id tendsto_id
+    (eventually_nhdsWithin_of_forall fun r hr => by
+      rw [one_mul]; exact Metric.mem_closedBall_self (le_of_lt (mem_Ioi.1 hr)))
+  refine hx.congr' (eventually_nhdsWithin_of_forall fun r hr => ?_)
+  simp only [id, Real.norm_eq_abs]
+  exact (setAverage_congr (hbc x (mem_Ioi.1 hr))).symm
 
 /-- **Subgoal** (Theorem 2.9, `k = 0`): Lebesgue-null sets are `(0, p)`-null (`g_0 ⋆ h = h`; take
 `h = 1` on a Borel null superset). -/

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:32:46Z",
+ "updated": "2026-12-01T19:34:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 36,
+ "sorryCount": 35,
  "counts": {
-  "open": 19,
+  "open": 18,
   "blocked": 24,
   "provisional": 12,
-  "done": 1174
+  "done": 1175
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 19,
+  "open": 18,
   "blocked": 17,
   "provisional": 4,
-  "done": 1091
+  "done": 1092
  },
  "untagged": [],
  "legend": {
@@ -19244,9 +19244,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "volume_nonLebesgue_eq_zero",
     "besselCapacity_maximal_superlevel_le",
     "proof"
    ],
@@ -19285,10 +19284,9 @@
    ],
    "blockers": [
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.proof",
-    "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
+    "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
-   "detail": "3 sorry: volume_nonLebesgue_eq_zero, besselCapacity_maximal_superlevel_le, proof"
+   "detail": "2 sorry: besselCapacity_maximal_superlevel_le, proof"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -19725,8 +19723,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le"
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -19756,10 +19753,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.volume_nonLebesgue_eq_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -19768,11 +19763,10 @@
    "doc": "**Subgoal** (Theorem 2.9, `k = 0`, Lebesgue differentiation): the non-Lebesgue points of a locally integrable function form a Lebesgue-null set.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -19783,25 +19777,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.volume_nonLebesgue_eq_zero — subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 44.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "27 tokens; 0 binders; cites 0; heavy: Lebesgue differentiation",
-    "features": {
-     "tokens": 27,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "Lebesgue differentiation"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_9.volume_nonLebesgue_eq_zero — subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.WienerLawExists",
@@ -104185,7 +104161,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 8,
+   "T3": 7,
    "T4": 10,
    "T5": 0
   },
