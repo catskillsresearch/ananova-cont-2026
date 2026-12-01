@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:23:01Z",
+ "updated": "2026-12-01T08:24:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 76,
+ "sorryCount": 75,
  "counts": {
   "open": 28,
-  "blocked": 58,
+  "blocked": 57,
   "provisional": 18,
-  "done": 966
+  "done": 967
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 28,
-  "blocked": 48,
+  "blocked": 47,
   "provisional": 8,
-  "done": 888
+  "done": 889
  },
  "untagged": [],
  "legend": {
@@ -19533,12 +19533,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 43 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 42 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 43,
+     "deep": 42,
      "heavy": [
       "Itô integral"
      ],
@@ -19914,10 +19914,9 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
     "exists_polar_E1",
-    "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub"
    ],
    "declKinds": {
@@ -20022,10 +20021,9 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "3 sorry: exists_polar_E1, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub"
+   "detail": "2 sorry: exists_polar_E1, ae_tendsto_sup_itoRiemannSum_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20316,7 +20314,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20342,7 +20340,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub — subgoal of P53.D, Tonelli for `S_n^m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22182,10 +22179,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22194,23 +22189,22 @@
    "doc": "**Subgoal** (P53.D, BDG bound for `S_n^m - J_m`): with `∇F_m` globally Lipschitz (constant `K`, the paper's `‖∇²F_m‖_∞`), `E sup_{t ≤ T} |S_n^m(t) - J_m(t)|² ≤ C E ∫_0^T |∇F_m(B(η_n(s))) - ∇F_m(B(s))|² ds ≤ C K² E ∫_0^T |B(η_n(s)) - B(s)|² ds ≤ C K² d T |π_n|`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
     "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
@@ -22219,30 +22213,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 84.0,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "90 tokens; 6 binders; cites 5; heavy: BDG",
-    "features": {
-     "tokens": 90,
-     "binders": 6,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "BDG"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
@@ -56332,6 +56304,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
+   "kind": "uses"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
@@ -58120,11 +58097,6 @@
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
@@ -86636,7 +86608,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+   "to": "Main.Proposition53Proof"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
@@ -92308,7 +92280,7 @@
    "T2": 0,
    "T3": 11,
    "T4": 22,
-   "T5": 15
+   "T5": 14
   }
  }
 }

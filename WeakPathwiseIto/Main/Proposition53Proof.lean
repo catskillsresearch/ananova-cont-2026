@@ -1577,12 +1577,23 @@ theorem lintegral_sup_itoRiemannSum_sub_le : ∃ C : ℝ≥0, ∀ (x : Rd d) (π
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖itoRiemannSum π g t ω - J t ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x ≤
       C * (K : ℝ≥0∞) ^ 2 * ENNReal.ofReal (d * T * π.mesh) := by
-  have := @bdg_two
-  have := @isL2ItoIntegral_itoRiemannSum_of_lipschitz
-  have := @isL2ItoIntegral_sub
-  have := @continuousOn_itoRiemannSum
-  have := @lintegral_lipschitz_comp_sub_le
-  sorry
+  obtain ⟨C, hC⟩ := bdg_two (d := d) (T := T)
+  refine ⟨C, fun x π g K hg J hJ hJc => ?_⟩
+  -- `S - J` is the `L²` integral of `g(B(η(u))) - g(B(u))`, with continuous paths
+  have hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω
+      (π.eta u)) - g (CanonicalWienerSpace.path ω u)) t
+      (fun ω => itoRiemannSum π g t ω - J t ω) := fun t ht =>
+    itoL2.isL2ItoIntegral_sub x (isL2ItoIntegral_itoRiemannSum_of_lipschitz x π hg ht) (hJ t ht)
+  have hc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      ContinuousOn (fun t => itoRiemannSum π g t ω - J t ω) (Icc 0 T) := by
+    filter_upwards [hJc] with ω hω
+    exact (continuousOn_itoRiemannSum π g ω).sub hω
+  calc _ ≤ C * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω (π.eta u)) -
+        g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x :=
+        hC x _ (fun t ω => itoRiemannSum π g t ω - J t ω) hI hc
+    _ ≤ C * ((K : ℝ≥0∞) ^ 2 * ENNReal.ofReal (d * T * π.mesh)) := by
+        gcongr; exact lintegral_lipschitz_comp_sub_le x π hg
+    _ = _ := (mul_assoc _ _ _).symm
 
 /-- **Subgoal** (P53.D, `sup |·|² → 0` gives `sup |·| → 0`): `(⨆ a)² = ⨆ a²` in `ℝ≥0∞`. -/
 theorem tendsto_iSup_of_tendsto_iSup_sq {f : ℕ → ℝ → ℝ} {S : Set ℝ}
