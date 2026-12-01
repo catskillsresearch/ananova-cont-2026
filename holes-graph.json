@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T23:05:44Z",
+ "updated": "2026-12-01T23:06:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 23,
+ "sorryCount": 22,
  "counts": {
   "open": 14,
-  "blocked": 15,
-  "provisional": 13,
-  "done": 1314
+  "blocked": 13,
+  "provisional": 10,
+  "done": 1319
  },
  "goalCounts": {
   "open": 1,
-  "blocked": 5,
-  "provisional": 7,
+  "blocked": 4,
+  "provisional": 8,
   "done": 88
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 10,
-  "provisional": 6,
-  "done": 1226
+  "blocked": 9,
+  "provisional": 2,
+  "done": 1231
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1579,7 +1579,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos",
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
@@ -1594,20 +1594,19 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
+    "Bessel.IsBrownianPolar"
    ],
    "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 96.8,
+    "score": 95.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 1 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "AM71"
      ],
@@ -1903,15 +1902,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 73.2,
+    "score": 71.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "58 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,15 +1967,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.2,
+    "score": 58.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 3 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 2 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,15 +2260,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 92.5,
+    "score": 91.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 4 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -12967,10 +12966,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "exists_hitting_pos_of_energy"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "def": 1,
     "theorem": 19
@@ -12978,7 +12975,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "provisional",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13010,13 +13007,9 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.SecondMoment"
    ],
-   "detail": "1 sorry: exists_hitting_pos_of_energy"
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -13136,10 +13129,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.exists_hitting_pos_of_energy"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -13148,11 +13139,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean`): if a compact `K` carries a nonzero finite measure of finite energy, Brownian motion hits `K` at positive times with positive probability from some starting point. Sketch: put `Z = ∫_{T/2}^T ∫ 1_{|B_t - y| < ε} dμ(y) dt / vol(B_ε)`. Then `𝔼_x Z` is bounded below and `𝔼_x Z²` is bounded above by the energy, since the `T`-truncated Green kernel is dominated by a multiple of `g_1 ⋆ g_1`. Paley–Zygmund then bounds `ℙ_x(Z > 0)` below uniformly in `ε`, and `ε → 0` gives `ℙ_x(hit K) > 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13162,26 +13152,8 @@
     "Bessel.SecondMoment",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
-   "blockers": [
-    "Bessel.SecondMoment"
-   ],
-   "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 43.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "89 tokens; 3 binders; cites 1; cites literature/standard",
-    "features": {
-     "tokens": 89,
-     "binders": 3,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean` (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
@@ -13495,11 +13467,10 @@
    "doc": "**Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is `(1, 2)`-polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13512,11 +13483,8 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
-    "Bessel.SecondMoment"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -13538,11 +13506,10 @@
    "doc": "**Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers Borel sets; P0 (`exists_borel_hull_isBrownianPolar`) puts any polar `S` inside a Borel polar `B`, so Definition 2.8 agrees with Fukushima's notion, and `S ⊆ B` with `B` null finishes.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.mono",
@@ -13554,11 +13521,8 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
-    "Bessel.SecondMoment"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
@@ -13580,11 +13544,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P4; the Borel case): for `T > 0`, a Borel polar set is `(1,2)`-null. Sketch: otherwise P1 gives a compact `K ⊆ A` of positive capacity and P2 a finite-energy measure on it. P3 then gives a start `x` from which `K` is hit at positive times with positive probability, so `A ⊇ K` is not polar (monotonicity).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13597,11 +13560,8 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.SecondMoment"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
@@ -28606,12 +28566,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "Itô integral"
      ],
@@ -29975,15 +29935,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.8,
+    "score": 66.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 4; 1 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -38718,8 +38678,7 @@
     "Bessel.IsBrownianPolar",
     "Main.Theorem52PathSteps",
     "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
-    "Main.Theorem52Steps",
-    "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue"
+    "Main.Theorem52Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -40747,8 +40706,7 @@
     "Sobolev.Theorem21Second"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar",
-    "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue"
+    "Bessel.IsBrownianPolar"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -41304,11 +41262,10 @@
    "doc": "**Subgoal** (Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93]).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Basic.ContDiffBounded",
     "Basic.SmoothHessian",
@@ -41328,11 +41285,8 @@
     "Sobolev.PreciseRepresentative",
     "Sobolev.Theorem21Second"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_5_2.isBrownianPolar_nonLebesgue — subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93] (in Main.Theorem52Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: theorem_5_2.isBrownianPolar_nonLebesgue — subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93] (in Main.Theorem52Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Theorem52Steps::theorem_5_2.lintegral_gagliardo_eq_shift",
@@ -114622,16 +114576,16 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 5,
+   "T3": 4,
    "T4": 7,
-   "T5": 0
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 6,
-   "T5": 4
+   "T5": 3
   }
  }
 }

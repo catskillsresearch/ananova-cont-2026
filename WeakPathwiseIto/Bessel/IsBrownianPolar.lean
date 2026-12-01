@@ -175,8 +175,11 @@ theorem exists_hitting_pos_of_energy (hT : 0 < T) {K : Set (Rd d)} (hK : IsCompa
     (hE : ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤) :
     ∃ x, CanonicalWienerSpace.P (T := T) x
       {ω | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ K} ≠ 0 := by
-  have := @brownianHitting.measure_visit_pos
-  sorry
+  refine ⟨0, fun h0 => brownianHitting.measure_visit_pos hT hK hμK hμ hE 0 ?_⟩
+  refine measure_mono_null (fun ω hω => ?_) h0
+  obtain ⟨t, ht, hωt⟩ := hω
+  exact ⟨t, (half_pos hT).trans_le ht, hωt⟩
+
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; the Borel case): for `T > 0`, a Borel polar set
 is `(1,2)`-null. Sketch: otherwise P1 gives a compact `K ⊆ A` of positive capacity and P2 a
