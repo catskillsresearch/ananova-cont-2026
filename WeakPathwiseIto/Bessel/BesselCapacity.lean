@@ -1081,6 +1081,83 @@ theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d),
   have := @exists_equilibrium
   sorry
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260), the capacitary
+Chebyshev bound at `k = g_1`, `p = 2`: `B_{1,2}{g_1 ⋆ h ≥ a} ≤ a^{-2} ‖h‖_2²` for measurable
+`h ≥ 0` and `0 < a < ∞`. Sketch: `a⁻¹ h` is a test function for the superlevel set). -/
+theorem besselCapacity_one_two_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    {a : ℝ≥0∞} (ha0 : a ≠ 0) (hat : a ≠ ⊤) :
+    besselCapacity d 1 2 {x | a ≤ BesselSpace.nonnegPotential d 1 h x} ≤
+      a⁻¹ ^ (2 : ℝ) * eLpNorm h 2 volume ^ (2 : ℝ) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the
+uniqueness in Meyers 1970 Thm. 9, p. 264), in midpoint form:
+`‖u - v‖_2² + 4 ‖(u + v)/2‖_2² = 2 ‖u‖_2² + 2 ‖v‖_2²`. Sketch: integrate the pointwise
+identity `(a - b)² + 4((a + b)/2)² = 2a² + 2b²`). -/
+theorem eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq {u v : Rd d → ℝ} (hu : Measurable u)
+    (hv : Measurable v) :
+    eLpNorm (u - v) 2 volume ^ (2 : ℝ) +
+        4 * eLpNorm (fun x => (u x + v x) / 2) 2 volume ^ (2 : ℝ) =
+      2 * eLpNorm u 2 volume ^ (2 : ℝ) + 2 * eLpNorm v 2 volume ^ (2 : ℝ) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970
+Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form): along increasing
+sets `G_j` with `L = sup_j B_{1,2}(G_j) < ∞` there are test functions `h_j` for `G_j` with
+`‖h_j‖_2² ≤ B_{1,2}(G_j) + 1/(j+1)` forming a Cauchy sequence in `L^2`. Sketch: for
+`i, j ≥ N` the midpoint `(h_i + h_j)/2` tests `G_N`, so `4 B_{1,2}(G_N) ≤ 4‖(h_i+h_j)/2‖_2²`
+and the parallelogram law (S6b) gives
+`‖h_i - h_j‖_2² ≤ 4 (L - B_{1,2}(G_N)) + 4/(N+1) → 0`). -/
+theorem exists_test_functions_cauchy {G : ℕ → Set (Rd d)} (hmono : Monotone G)
+    (hL : ⨆ j, besselCapacity d 1 2 (G j) ≠ ⊤) :
+    ∃ h : ℕ → Rd d → ℝ, (∀ j, Measurable (h j) ∧ 0 ≤ h j ∧
+        (∀ x ∈ G j, 1 ≤ BesselSpace.nonnegPotential d 1 (h j) x) ∧
+        eLpNorm (h j) 2 volume ^ (2 : ℝ) ≤
+          besselCapacity d 1 2 (G j) + ((j : ℝ≥0∞) + 1)⁻¹) ∧
+      ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ i j, N ≤ i → N ≤ j → eLpNorm (h i - h j) 2 volume < ε := by
+  have := @eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4,
+p. 261, uses a fast subsequence): a Cauchy sequence of measurable `h_j ≥ 0` in `L^2` has a
+subsequence converging at rate `‖h_{φ k} - f‖_2 ≤ 4^{-k}` to a measurable `f ≥ 0`. Sketch:
+pick `φ` strictly increasing with `‖h_i - h_j‖_2 < 4^{-k}` for `i, j ≥ φ k`; Riesz–Fischer
+(`cauchy_complete_eLpNorm`) gives a limit, the triangle inequality the rate, and replacing the
+limit by its measurable positive part only decreases `|h_{φ k} - f|` as `h_{φ k} ≥ 0`). -/
+theorem exists_fast_limit {h : ℕ → Rd d → ℝ} (hm : ∀ j, Measurable (h j)) (h0 : ∀ j, 0 ≤ h j)
+    (hmem : ∀ j, MemLp (h j) 2 volume)
+    (hcau : ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ i j, N ≤ i → N ≤ j →
+      eLpNorm (h i - h j) 2 volume < ε) :
+    ∃ (f : Rd d → ℝ) (φ : ℕ → ℕ), Measurable f ∧ 0 ≤ f ∧ StrictMono φ ∧
+      ∀ k, eLpNorm (h (φ k) - f) 2 volume ≤ 4⁻¹ ^ k := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4,
+p. 261: strong convergence gives convergence of potentials off sets of small capacity): if
+`‖u_k‖_2 ≤ 4^{-k}` then `E_K = ⋃_{k ≥ K} {g_1 ⋆ |u_k| ≥ 2^{-k}}` has
+`B_{1,2}(E_K) ≤ ∑_{k ≥ K} 4^{-k}`. Sketch: S6a on each set (`4^k · 16^{-k} = 4^{-k}`) and
+countable subadditivity). -/
+theorem besselCapacity_exceptional_le {u : ℕ → Rd d → ℝ} (hm : ∀ k, Measurable (u k))
+    (hu : ∀ k, eLpNorm (u k) 2 volume ≤ 4⁻¹ ^ k) (K : ℕ) :
+    besselCapacity d 1 2 (⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
+        BesselSpace.nonnegPotential d 1 (fun y => |u k y|) x}) ≤ ∑' k, 4⁻¹ ^ (k + K) := by
+  have := @besselCapacity_one_two_superlevel_le
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional
+set (Meyers 1970 Thm. 6, p. 262, via Thm. 5): if `h_k` tests `G_{φ k}` and `f ≥ 0`, then
+`g_1 ⋆ f ≥ 1` at every `x ∈ ⋃_j G_j` outside `⋃_{k ≥ K} {g_1 ⋆ |h_k - f| ≥ 2^{-k}}`.
+Sketch: `x ∈ G_{φ k}` for all large `k`, and
+`1 ≤ g_1 ⋆ h_k(x) ≤ g_1 ⋆ f(x) + g_1 ⋆ |h_k - f|(x) < g_1 ⋆ f(x) + 2^{-k}`). -/
+theorem one_le_potential_of_not_mem_exceptional {G : ℕ → Set (Rd d)} (hmono : Monotone G)
+    {φ : ℕ → ℕ} (hφ : StrictMono φ) {h : ℕ → Rd d → ℝ} (hm : ∀ k, Measurable (h k))
+    (hG : ∀ k, ∀ x ∈ G (φ k), 1 ≤ BesselSpace.nonnegPotential d 1 (h k) x)
+    {f : Rd d → ℝ} (hf : Measurable f) (K : ℕ) {x : Rd d} (hx : x ∈ ⋃ j, G j)
+    (hxE : x ∉ ⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
+        BesselSpace.nonnegPotential d 1 (fun y => |h k y - f y|) x}) :
+    1 ≤ BesselSpace.nonnegPotential d 1 f x := by
+  sorry
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives
 `C_{k,p}(A_i) ↑ C_{k,p}(A)`, behind AM Props. 1.4 and 1.10) at `k = g_1`, `p = 2`:
 `B_{1,2}` is continuous along increasing unions. Sketch, following Meyers: `≥` is monotonicity.
@@ -1091,10 +1168,17 @@ increase, converge strongly to some `f ≥ 0` with `‖f‖_2² ≤ L`. By the c
 bound (Meyers Thm. 2: `B_{1,2}{g_1 ⋆ |u| ≥ a} ≤ a^{-2} ‖u‖_2²`) along a fast subsequence
 (Meyers Thm. 4), `g_1 ⋆ h_j → g_1 ⋆ f` uniformly off a set `E` with `B_{1,2}(E) ≤ ε`; so
 `(1 + δ) f` tests `⋃ G_j \ E`, and countable subadditivity gives
-`B_{1,2}(⋃ G_j) ≤ (1 + δ)² L + ε`). -/
+`B_{1,2}(⋃ G_j) ≤ (1 + δ)² L + ε`). Formalized in the Hilbert minimal-norm form, which
+replaces the weak compactness and Banach–Saks step: S6c (Cauchy minimizing test functions),
+S6d (fast limit), S6e (exceptional set, by S6a), S6f (the limit tests the union off it), and
+subadditivity). -/
 theorem besselCapacity_one_two_iUnion_of_monotone {G : ℕ → Set (Rd d)}
     (hmono : Monotone G) :
     besselCapacity d 1 2 (⋃ j, G j) = ⨆ j, besselCapacity d 1 2 (G j) := by
+  have := @exists_test_functions_cauchy
+  have := @exists_fast_limit
+  have := @besselCapacity_exceptional_le
+  have := @one_le_potential_of_not_mem_exceptional
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S7, the outer step: a `(2,1)`-null set lies in open
