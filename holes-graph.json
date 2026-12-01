@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:01:43Z",
+ "updated": "2026-12-01T05:08:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 162,
+ "sorryCount": 161,
  "counts": {
-  "open": 54,
-  "blocked": 121,
+  "open": 55,
+  "blocked": 119,
   "provisional": 17,
-  "done": 840
+  "done": 841
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 54,
-  "blocked": 108,
+  "open": 55,
+  "blocked": 106,
   "provisional": 8,
-  "done": 764
+  "done": 765
  },
  "untagged": [],
  "legend": {
@@ -25991,9 +25991,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
-    "isWeakGradient_counterexample",
     "isWeakHessian_counterexample",
     "memW_two_one_counterexample",
     "memW_two_three_halves_counterexample",
@@ -26061,7 +26060,6 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
@@ -26069,7 +26067,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "10 sorry: isWeakGradient_counterexample, isWeakHessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
+   "detail": "9 sorry: isWeakHessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26097,7 +26095,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
@@ -26108,9 +26106,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.ae_eq_of_isWeakDerivative — subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 26.7,
@@ -26727,10 +26723,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.isWeakGradient_counterexample"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26739,17 +26733,15 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -26759,23 +26751,7 @@
     "Sobolev.Theorem21First"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.isWeakGradient_counterexample — subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 31.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "9 tokens; 0 binders; cites 6",
-    "features": {
-     "tokens": 9,
-     "binders": 0,
-     "uses": 6,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.isWeakGradient_counterexample — subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -26803,7 +26779,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
@@ -26818,9 +26794,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.isWeakHessian_counterexample — subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 34.5,
@@ -27110,15 +27084,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.3,
+    "score": 31.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "11 tokens; 0 binders; cites 5; 1 more unfinished underneath",
+    "reason": "11 tokens; 0 binders; cites 5",
     "features": {
      "tokens": 11,
      "binders": 0,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27168,15 +27142,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2Plus_counterexample — subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 26.8,
+    "score": 25.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "8 tokens; 0 binders; cites 2; 5 more unfinished underneath",
+    "reason": "8 tokens; 0 binders; cites 2; 4 more unfinished underneath",
     "features": {
      "tokens": 8,
      "binders": 0,
      "uses": 2,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27227,7 +27201,6 @@
     "Sobolev.Theorem21First"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample"
    ],
    "detail": "sorry: remark_5_4.not_implied.memW_two_one_counterexample — subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27291,7 +27264,6 @@
     "Sobolev.Theorem21First"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample"
    ],
    "detail": "sorry: remark_5_4.not_implied.memW_two_three_halves_counterexample — subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27651,15 +27623,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 24.5,
+    "score": 23.0,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "6 tokens; 0 binders; cites 3; 1 more unfinished underneath",
+    "reason": "6 tokens; 0 binders; cites 3",
     "features": {
      "tokens": 6,
      "binders": 0,
      "uses": 3,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -60442,11 +60414,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
    "kind": "uses"
   },
@@ -60582,11 +60549,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
    "kind": "uses"
   },
@@ -60673,11 +60635,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "kind": "uses"
   },
   {
@@ -60787,6 +60744,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "uses"
   },
@@ -60799,6 +60761,11 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
@@ -85713,7 +85680,7 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
@@ -85734,10 +85701,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
@@ -85789,10 +85752,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow"
   },
   {
@@ -85833,19 +85792,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
@@ -85906,10 +85857,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
@@ -90419,14 +90366,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 2,
    "T3": 21,
    "T4": 26,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
-   "T2": 14,
+   "T2": 12,
    "T3": 30,
    "T4": 34,
    "T5": 29

@@ -693,28 +693,6 @@ theorem isWeakDerivative_of_smooth_off_zero {d : ℕ} {f : Rd d → ℝ} {a : �
   rw [tendsto_nhds_unique hconst hT]
   ring
 
-/-- **Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak
-gradient (N4.3 with `a = 4`)). -/
-theorem isWeakGradient_counterexample :
-    IsWeakGradient counterexample (gradient counterexample) := by
-  have := @isWeakDerivative_of_smooth_off_zero
-  have := @contDiffOn_counterexample
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @integrableOn_ball_rpow
-  have := @counterexample_eq_zero
-  sorry
-
-/-- **Subgoal** (Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian
-(N4.3 applied to `∂_j F` with `a = 5`)). -/
-theorem isWeakHessian_counterexample :
-    IsWeakHessian counterexample (fun x => fderiv ℝ (gradient counterexample) x) := by
-  have := @isWeakDerivative_of_smooth_off_zero
-  have := @isWeakGradient_counterexample
-  have := @contDiffOn_counterexample
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @integrableOn_ball_rpow
-  sorry
-
 /-! ### N5. Integrability: `F ∈ W^{2,1} ∩ W^{2,3/2}` -/
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with
@@ -839,6 +817,40 @@ theorem memLp_hessian_counterexample (i j : Fin 10) :
       (measurable_fderiv_apply_const ℝ (gradient counterexample) _)).aestronglyMeasurable
   refine ⟨?_, memLp_of_norm_le_rpow hm hb hz (by norm_num) (by norm_num)⟩
   simpa using memLp_of_norm_le_rpow hm hb hz one_pos (by norm_num)
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak
+gradient (N4.3 with `a = 4`)). -/
+theorem isWeakGradient_counterexample :
+    IsWeakGradient counterexample (gradient counterexample) := by
+  have hetop : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 0 (by norm_num)
+  have hfl : LocallyIntegrable counterexample :=
+    (memLp_one_iff_integrable.1 memLp_counterexample.1).locallyIntegrable
+  intro i
+  have hcoord : (fun x => Rd.coord i (gradient counterexample x)) =
+      fun x => fderiv ℝ counterexample x (Rd.basisVec i) := by
+    funext x
+    simp only [Rd.coord, gradient, InnerProductSpace.toDual_symm_apply]
+  have hgl : LocallyIntegrable fun x => fderiv ℝ counterexample x (Rd.basisVec i) := by
+    rw [← hcoord]
+    exact (memLp_one_iff_integrable.1 (memLp_gradient_counterexample i).1).locallyIntegrable
+  rw [hcoord]
+  refine isWeakDerivative_of_smooth_off_zero (a := 4) (by norm_num)
+    (contDiffOn_counterexample.of_le hetop) hfl ⟨C, fun x hx _ => ?_⟩ i hgl
+  have h := hC x hx
+  rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h
+  simpa using h
+
+/-- **Subgoal** (Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian
+(N4.3 applied to `∂_j F` with `a = 5`)). -/
+theorem isWeakHessian_counterexample :
+    IsWeakHessian counterexample (fun x => fderiv ℝ (gradient counterexample) x) := by
+  have := @isWeakDerivative_of_smooth_off_zero
+  have := @isWeakGradient_counterexample
+  have := @contDiffOn_counterexample
+  have := @norm_iteratedFDeriv_counterexample_le
+  have := @integrableOn_ball_rpow
+  sorry
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`,
 `e_i + e_j`). -/
