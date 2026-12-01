@@ -1988,6 +1988,168 @@ theorem lintegral_ball_compl_shell_le {d : ℕ} {R : ℝ} (w : Rd d) (hw : ‖w�
   field_simp
 
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3f, our own argument; the paper cites [Ste70]): for
+`g, |z|^d g ∈ L¹`, `∫_{1 ≤ |y| < R} |y|^{-d} ∫_{|x| ≥ R} |g(x - y)| dx dy → 0`, by Tonelli,
+the inner shell bound T2.4d3e (`R ≥ 2|z| + 2`), a volume bound otherwise, and dominated
+convergence. -/
+theorem tendsto_lintegral_ball_shift_far {d : ℕ} {g : Rd d → ℝ} (hg : Integrable g)
+    (hgd : Integrable fun z => ‖z‖ ^ d * ‖g z‖) :
+    Tendsto (fun R : ℝ => ∫⁻ y in Metric.ball (0 : Rd d) R ∩ (Metric.ball 0 1)ᶜ,
+        ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ)
+      atTop (𝓝 0) := by
+  set V : ℝ := volume.real (Metric.ball (0 : Rd d) 1) with hVdef
+  have hV0 : 0 ≤ V := measureReal_nonneg
+  have hball : ∀ ρ : ℝ, 0 < ρ → volume (Metric.ball (0 : Rd d) ρ) = ENNReal.ofReal (ρ ^ d * V) := by
+    intro ρ hρ
+    rw [Measure.addHaar_ball_of_pos _ _ hρ, finrank_euclideanSpace_fin, hVdef, Measure.real,
+      ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal measure_ball_lt_top.ne]
+  set B : ℝ → Rd d → ℝ := fun R z =>
+    if 2 * ‖z‖ + 2 ≤ R then V * ((R / (R - ‖z‖)) ^ d - 1) else V * (2 * ‖z‖ + 2) ^ d
+    with hBdef
+  have hBm : ∀ R, Measurable (B R) := fun R =>
+    Measurable.ite (measurableSet_le (by fun_prop) measurable_const) (by fun_prop) (by fun_prop)
+  set G : ℝ → ℝ≥0∞ := fun R => ∫⁻ z, ENNReal.ofReal (B R z) * ‖g z‖ₑ with hGdef
+  have hgm : AEMeasurable (fun z => ‖g z‖ₑ) volume := hg.aestronglyMeasurable.enorm
+  -- Tonelli and the shell bounds
+  have hle : ∀ R : ℝ, 0 < R → ∫⁻ y in Metric.ball (0 : Rd d) R ∩ (Metric.ball 0 1)ᶜ,
+      ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ ≤
+        G R := by
+    intro R hR
+    set S := Metric.ball (0 : Rd d) R ∩ (Metric.ball 0 1)ᶜ with hSdef
+    have hSm : MeasurableSet S := measurableSet_ball.inter measurableSet_ball.compl
+    set Φ : Rd d × Rd d → ℝ≥0∞ := fun p =>
+      {q : Rd d × Rd d | R ≤ ‖q.2 + q.1‖}.indicator
+        (fun q => ENNReal.ofReal (‖q.1‖ ^ (-(d : ℝ)))) p * ‖g p.2‖ₑ with hΦdef
+    have hin : ∀ y, ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) *
+        ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ = ∫⁻ z, Φ (y, z) := by
+      intro y
+      rw [← lintegral_indicator measurableSet_ball.compl,
+        ← lintegral_add_right_eq_self _ y, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      congr 1; funext z
+      by_cases hz : R ≤ ‖z + y‖
+      · have hz' : z + y ∈ (Metric.ball (0 : Rd d) R)ᶜ := by simpa using hz
+        simp [hΦdef, hz, hz']
+      · have hz' : z + y ∉ (Metric.ball (0 : Rd d) R)ᶜ := by simpa using hz
+        simp [hΦdef, hz, hz']
+    simp_rw [hin]
+    have hΦm : AEMeasurable Φ ((volume.restrict S).prod volume) := by
+      refine AEMeasurable.mul ?_ hgm.comp_snd
+      refine (Measurable.indicator (by fun_prop) ?_).aemeasurable
+      exact measurableSet_le measurable_const (by fun_prop)
+    rw [lintegral_lintegral_swap hΦm]
+    refine lintegral_mono fun z => ?_
+    simp only [hΦdef]
+    rw [lintegral_mul_const' _ _ enorm_ne_top]
+    gcongr ?_ * _
+    by_cases hzR : 2 * ‖z‖ + 2 ≤ R
+    · have hzR' : ‖-z‖ < R := by rw [norm_neg]; linarith [norm_nonneg z]
+      have hA := lintegral_ball_compl_shell_le (d := d) (-z) hzR'
+      rw [norm_neg] at hA
+      have hB : B R z = V * ((R / (R - ‖z‖)) ^ d - 1) := by simp [hBdef, hzR]
+      rw [hB]
+      refine le_trans ?_ hA
+      refine (lintegral_mono_set inter_subset_left).trans (le_of_eq ?_)
+      refine setLIntegral_congr_fun measurableSet_ball fun y _ => ?_
+      by_cases hz : R ≤ ‖z + y‖
+      · have hz' : y ∈ (Metric.ball (-z) R)ᶜ := by
+          simpa [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add, add_comm] using hz
+        rw [indicator_of_mem hz']
+        rw [indicator_of_mem (show (y, z) ∈ {q : Rd d × Rd d | R ≤ ‖q.2 + q.1‖} from hz)]
+      · have hz' : y ∉ (Metric.ball (-z) R)ᶜ := by
+          simpa [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add, add_comm] using hz
+        rw [indicator_of_notMem hz']
+        rw [indicator_of_notMem (show (y, z) ∉ {q : Rd d × Rd d | R ≤ ‖q.2 + q.1‖} from hz)]
+    · have hB : B R z = V * (2 * ‖z‖ + 2) ^ d := by simp [hBdef, hzR]
+      rw [hB]
+      have hpt : ∀ y ∈ S, {q : Rd d × Rd d | R ≤ ‖q.2 + q.1‖}.indicator
+          (fun q => ENNReal.ofReal (‖q.1‖ ^ (-(d : ℝ)))) (y, z) ≤ 1 := by
+        intro y hy
+        have hy1 : 1 ≤ ‖y‖ := by simpa using hy.2
+        refine (indicator_le_self _ _ _).trans ?_
+        rw [← ENNReal.ofReal_one]
+        refine ENNReal.ofReal_le_ofReal ?_
+        exact Real.rpow_le_one_of_one_le_of_nonpos hy1 (by simp)
+      refine (setLIntegral_mono' hSm hpt).trans ?_
+      rw [setLIntegral_const, one_mul]
+      have h2 : (0 : ℝ) < 2 * ‖z‖ + 2 := by positivity
+      calc volume S ≤ volume (Metric.ball (0 : Rd d) (2 * ‖z‖ + 2)) :=
+            measure_mono (inter_subset_left.trans (Metric.ball_subset_ball (by linarith)))
+        _ = _ := by rw [hball _ h2, mul_comm]
+  -- dominated convergence for `G`
+  set k : Rd d → ℝ := fun z => V * 4 ^ d * (‖g z‖ + ‖z‖ ^ d * ‖g z‖) with hkdef
+  have hk : Integrable k := ((hg.norm.add hgd).const_mul (V * 4 ^ d))
+  have hG : Tendsto G atTop (𝓝 0) := by
+    have := tendsto_lintegral_filter_of_dominated_convergence' (μ := volume) (l := atTop)
+      (F := fun R z => ENNReal.ofReal (B R z) * ‖g z‖ₑ)
+      (f := fun _ => 0) (fun z => ‖k z‖ₑ)
+      (Eventually.of_forall fun R => ((hBm R).ennreal_ofReal).aemeasurable.mul hgm)
+      (by
+        refine Eventually.of_forall fun R => ae_of_all _ fun z => ?_
+        set a := ‖z‖
+        have ha : 0 ≤ a := norm_nonneg _
+        have h2 : (1 + a) ^ d ≤ 2 ^ d * (1 + a ^ d) := by
+          rcases le_total a 1 with h | h
+          · calc (1 + a) ^ d ≤ 2 ^ d := by gcongr; linarith
+              _ ≤ 2 ^ d * (1 + a ^ d) := by
+                  have : 0 ≤ a ^ d := by positivity
+                  nlinarith [pow_pos (by norm_num : (0:ℝ) < 2) d]
+          · calc (1 + a) ^ d ≤ (2 * a) ^ d := by gcongr; linarith
+              _ = 2 ^ d * a ^ d := mul_pow _ _ _
+              _ ≤ 2 ^ d * (1 + a ^ d) := by gcongr; linarith
+        have h4 : (4 : ℝ) ^ d = 2 ^ d * 2 ^ d := by rw [← mul_pow]; norm_num
+        have h1 : (1 : ℝ) ≤ 2 ^ d := one_le_pow₀ (by norm_num)
+        have had : 0 ≤ a ^ d := by positivity
+        have hBk : B R z ≤ V * 4 ^ d * (1 + a ^ d) := by
+          by_cases hzR : 2 * a + 2 ≤ R
+          · have hB : B R z = V * ((R / (R - a)) ^ d - 1) := by simp [hBdef, a, hzR]
+            rw [hB]
+            have hRa : 0 < R - a := by linarith
+            have hq0 : 0 ≤ R / (R - a) := div_nonneg (by linarith) hRa.le
+            have hq : R / (R - a) ≤ 2 := by
+              rw [div_le_iff₀ hRa]; linarith
+            have : (R / (R - a)) ^ d ≤ 2 ^ d := by gcongr
+            have : 2 ^ d ≤ (4 : ℝ) ^ d * (1 + a ^ d) := by
+              rw [h4]; nlinarith [pow_pos (by norm_num : (0:ℝ) < 2) d]
+            rw [mul_assoc]
+            gcongr
+            linarith
+          · have hB : B R z = V * (2 * a + 2) ^ d := by simp [hBdef, a, hzR]
+            rw [hB, mul_assoc]
+            gcongr
+            calc (2 * a + 2) ^ d = 2 ^ d * (1 + a) ^ d := by rw [← mul_pow]; ring_nf
+              _ ≤ 2 ^ d * (2 ^ d * (1 + a ^ d)) := by gcongr
+              _ = 4 ^ d * (1 + a ^ d) := by rw [h4]; ring
+        rw [← ofReal_norm (k z), ← ofReal_norm (g z)]
+        refine (mul_le_mul_left (ENNReal.ofReal_le_ofReal hBk) _).trans ?_
+        rw [← ENNReal.ofReal_mul (by positivity)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        have hkz : ‖k z‖ = V * 4 ^ d * (‖g z‖ + a ^ d * ‖g z‖) := by
+          show ‖V * 4 ^ d * (‖g z‖ + ‖z‖ ^ d * ‖g z‖)‖ = _
+          rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        rw [hkz]; apply le_of_eq; ring)
+      (hk.2.ne)
+      (ae_of_all _ fun z => by
+        set a := ‖z‖
+        have hq : Tendsto (fun R : ℝ => (1 - a / R)⁻¹) atTop (𝓝 ((1 - 0)⁻¹)) :=
+          (tendsto_const_nhds.sub (tendsto_const_nhds.div_atTop tendsto_id)).inv₀ (by norm_num)
+        have hq' : Tendsto (fun R : ℝ => B R z) atTop (𝓝 (V * (((1 - 0)⁻¹) ^ d - 1))) := by
+          refine Tendsto.congr' ?_ (((hq.pow d).sub_const 1).const_mul V)
+          filter_upwards [eventually_ge_atTop (2 * a + 2)] with R hR
+          have hR0 : 0 < R := by linarith [norm_nonneg z]
+          have hRa : R - a ≠ 0 := by linarith [norm_nonneg z]
+          have hB : B R z = V * ((R / (R - a)) ^ d - 1) := by simp [hBdef, a, hR]
+          rw [hB]
+          congr 3
+          field_simp
+        have h2 := ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal hq')
+          (Or.inr (enorm_ne_top : ‖g z‖ₑ ≠ ∞))
+        simpa using h2)
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hG
+    (Eventually.of_forall fun _ => bot_le)
+    ((eventually_gt_atTop 0).mono fun R hR => hle R hR)
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
