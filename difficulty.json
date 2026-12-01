@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T20:34:43Z",
+ "updated": "2026-12-01T20:37:24Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -13,7 +13,7 @@
    "T1": 0,
    "T2": 3,
    "T3": 6,
-   "T4": 6,
+   "T4": 5,
    "T5": 6
   }
  },
@@ -319,24 +319,6 @@
    "paper": "subgoal of P53.E, mollified gradients converge in `L²_loc`"
   },
   {
-   "id": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
-   "score": 65.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "131 tokens; 5 binders; cites 4; cites literature/standard",
-   "features": {
-    "tokens": 131,
-    "binders": 5,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality"
-  },
-  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "score": 66.0,
    "tier": "T4",
@@ -355,6 +337,24 @@
     "light": false
    },
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
+   "score": 66.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "136 tokens; 5 binders; cites 4; cites literature/standard",
+   "features": {
+    "tokens": 136,
+    "binders": 5,
+    "uses": 4,
+    "deep": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
@@ -418,15 +418,15 @@
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
-   "score": 28.5,
+   "score": 27.0,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "36 tokens; 1 binders; cites 2; 2 more unfinished underneath",
+   "reason": "36 tokens; 1 binders; cites 2; 1 more unfinished underneath",
    "features": {
     "tokens": 36,
     "binders": 1,
     "uses": 2,
-    "deep": 2,
+    "deep": 1,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -508,15 +508,15 @@
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
-   "score": 48.7,
+   "score": 47.2,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "91 tokens; 4 binders; cites 4; 1 more unfinished underneath",
+   "reason": "91 tokens; 4 binders; cites 4",
    "features": {
     "tokens": 91,
     "binders": 4,
     "uses": 4,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -526,15 +526,15 @@
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
-   "score": 52.8,
+   "score": 51.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "32 tokens; 1 binders; cites 5; 4 more unfinished underneath; cites literature/standard",
+   "reason": "32 tokens; 1 binders; cites 5; 3 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 32,
     "binders": 1,
     "uses": 5,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -544,15 +544,15 @@
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-   "score": 53.8,
+   "score": 52.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "26 tokens; 0 binders; cites 4; 9 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 8 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 9,
+    "deep": 8,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -581,6 +581,26 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
+   "score": 64.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "60 tokens; 2 binders; cites 2; 2 more unfinished underneath; heavy: equilibrium",
+   "features": {
+    "tokens": 60,
+    "binders": 2,
+    "uses": 2,
+    "deep": 2,
+    "heavy": [
+     "equilibrium"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -597,44 +617,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
-   "score": 65.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "60 tokens; 2 binders; cites 2; 3 more unfinished underneath; heavy: equilibrium",
-   "features": {
-    "tokens": 60,
-    "binders": 2,
-    "uses": 2,
-    "deep": 3,
-    "heavy": [
-     "equilibrium"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
-   "score": 66.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "136 tokens; 5 binders; cites 4; cites literature/standard",
-   "features": {
-    "tokens": 136,
-    "binders": 5,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -662,12 +644,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 14 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 13 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -680,12 +662,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 12 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 11 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -698,12 +680,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 12 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 11 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 12,
+    "deep": 11,
     "heavy": [
      "estimate (3"
     ],
@@ -718,12 +700,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 11 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 10 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 11,
+    "deep": 10,
     "heavy": [
      "AM71"
     ],
@@ -738,12 +720,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 16 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 15 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 16,
+    "deep": 15,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -756,12 +738,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 18 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 17 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 18,
+    "deep": 17,
     "heavy": [
      "Itô integral"
     ],

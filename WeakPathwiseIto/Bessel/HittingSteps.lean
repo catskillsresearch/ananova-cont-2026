@@ -3040,11 +3040,38 @@ theorem minimizer_heatConv_le {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → 
     (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
       energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) {t : ℝ} (ht : 0 < t) :
     ∀ᵐ y, Real.exp (-t) * (∫ z, heatKernel d t (z - y) * w z) ≤ w y := by
-  have := @memLp_two_heatConv_of_memLp
-  have := @integral_mul_heatConv_comm
-  have := @minimizer_integral_sub_heatConv_nonneg
-  have := @ae_nonneg_of_integral_mul_nonneg
-  sorry
+  obtain ⟨hw2, -⟩ := memLp_two_pair_of_energyOne hW hE
+  have hP := memLp_two_heatConv_of_memLp ht hw2
+  set Pw : Rd d → ℝ := fun y => ∫ z, heatKernel d t (z - y) * w z with hPw
+  have hf : MemLp (fun y => w y - Real.exp (-t) * Pw y) 2 volume :=
+    hw2.sub (hP.const_mul _)
+  have key := ae_nonneg_of_integral_mul_nonneg hf fun φ hφ hφc hφ0 => by
+    have hφ2 : MemLp φ 2 volume := hφ.continuous.memLp_of_hasCompactSupport hφc
+    obtain ⟨-, hPφ⟩ := heatConv_facts_of_compact (d := d) ht hφ.continuous hφc
+    have h1 := hw2.integrable_mul hφ2
+    have h2 := hP.integrable_mul hφ2
+    have h3 := hw2.integrable_mul hPφ
+    have hsym := integral_mul_heatConv_comm ht hw2 hφ.continuous hφc
+    have hmain := minimizer_integral_sub_heatConv_nonneg hW hw hmin hE ht hφ hφc hφ0
+    have e1 : ∫ x, (w x - Real.exp (-t) * Pw x) * φ x =
+        (∫ x, w x * φ x) - Real.exp (-t) * ∫ x, Pw x * φ x := by
+      have h := integral_sub h1 (h2.const_mul (Real.exp (-t)))
+      simp only [Pi.mul_apply] at h
+      rw [integral_const_mul] at h
+      refine Eq.trans ?_ h
+      congr 1 with x; ring
+    have e2 : ∫ x, w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z) =
+        (∫ x, w x * φ x) - Real.exp (-t) * ∫ x, w x * ∫ z, heatKernel d t (z - x) * φ z := by
+      have h := integral_sub h1 (h3.const_mul (Real.exp (-t)))
+      simp only [Pi.mul_apply] at h
+      rw [integral_const_mul] at h
+      refine Eq.trans ?_ h
+      congr 1 with x; ring
+    rw [e1, hPw, ← hsym, ← e2]
+    exact hmain
+  filter_upwards [key] with y hy
+  simp only [Pi.zero_apply] at hy
+  linarith
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.15; bookkeeping): for `w ∈ L²` with `w ≥ 0` a.e.,
 the `[0, ∞]`-valued semigroup of `ofReal ∘ w` is `ofReal` of the real one,
