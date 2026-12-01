@@ -1319,6 +1319,13 @@ theorem measurable_sign_real : Measurable fun t : ℝ => ((SignType.sign t : Sig
   exact (measurable_const.indicator measurableSet_Ioi).sub
     (measurable_const.indicator measurableSet_Iio)
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8d: `t · sign t = |t|`). -/
+theorem mul_sign_real (t : ℝ) : t * ((SignType.sign t : SignType) : ℝ) = |t| := by
+  rcases lt_trichotomy t 0 with h | rfl | h
+  · simp [sign_neg h, abs_of_neg h]
+  · simp
+  · simp [sign_pos h, abs_of_pos h]
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

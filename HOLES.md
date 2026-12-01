@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T04:09:33Z  
-**`sorry` occurrences:** 178 · 59 open · 132 blocked · 815 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 8, 'done': 739} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T04:10:34Z  
+**`sorry` occurrences:** 178 · 59 open · 132 blocked · 816 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 8, 'done': 740} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -309,6 +309,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff` | subgoal of Theorem 2.6, T6.3a: `α ∈ multiIndices d k ↔ |α| ≤ k` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.mollify_eq_convolution` | subgoal of Theorem 2.6, T5.1e.1: `x ↦ ∫ f(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.mollify_eq_swap` | subgoal of Theorem 2.6, T5.1e.8: `f ⋆ ψ = ψ ⋆ f` (change of variables `y ↦ x - y` | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.mul_sign_real` | subgoal of Theorem 2.6, T2.4c8d: `t · sign t = |t|` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero` | subgoal of Theorem 2.6, T7.1f: the multi-indices on `ℝ⁰` with `|α| ≤ k` are `{0}` | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` | subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` | subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 | 1 |
