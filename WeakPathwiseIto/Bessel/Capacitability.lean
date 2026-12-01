@@ -19,7 +19,7 @@ set of positive `(1,2)`-capacity contains a compact set of positive capacity.
 
 Route: `B_{1,2}` is a Choquet capacity for the paving of compact sets (P1.1: continuity along
 decreasing compacts, from outer regularity on compacts; P1.2: continuity along increasing
-sequences, from the uniform convexity of `L²`). Choquet's capacitability theorem is reused from
+sequences, from the uniform convexity of `L²`). Choquet capacitability (the theorem) is reused from
 the vendored `BrownianMotion.Choquet.Capacity` (`MeasureTheory.IsPavingAnalytic.isCapacitable`,
 R. Degenne, pruned copy of RemyDegenne/brownian-motion `497e5e2`, see `PROVENANCE.md`), applied on
 the compact Polish space `closedBall 0 R`, where closed sets are compact (P1.3–P1.5). The
@@ -78,11 +78,18 @@ theorem exists_admissible_lt {S : Set (Rd d)} {c : ℝ≥0∞} (hc : besselCapac
 
 /-- **Subgoal** (P1.2b; potentials are additive): `g_1 ⋆ (h₁ + h₂) = g_1 ⋆ h₁ + g_1 ⋆ h₂` for
 measurable `h₁, h₂ ≥ 0` (`lintegral_add_left`, `ofReal_add`). -/
-theorem nonnegPotential_add {h₁ h₂ : Rd d → ℝ} (hm₁ : Measurable h₁) (hm₂ : Measurable h₂)
+theorem nonnegPotential_add {h₁ h₂ : Rd d → ℝ} (hm₁ : Measurable h₁)
     (h0₁ : 0 ≤ h₁) (h0₂ : 0 ≤ h₂) (x : Rd d) :
     BesselSpace.nonnegPotential d 1 (fun y => h₁ y + h₂ y) x =
       BesselSpace.nonnegPotential d 1 h₁ x + BesselSpace.nonnegPotential d 1 h₂ x := by
-  sorry
+  simp only [BesselSpace.nonnegPotential, one_ne_zero, ite_false]
+  have hg : Measurable fun y : Rd d => ENNReal.ofReal (besselKernel d 1 (x - y)) :=
+    (lowerSemicontinuous_besselKernel (d := d) one_pos).measurable.comp
+      (measurable_const.sub measurable_id)
+  rw [← lintegral_add_left (f := fun y => ENNReal.ofReal (besselKernel d 1 (x - y)) *
+    ENNReal.ofReal (h₁ y)) (hg.mul (ENNReal.measurable_ofReal.comp hm₁))]
+  refine lintegral_congr fun y => ?_
+  rw [ENNReal.ofReal_add (h0₁ y) (h0₂ y), mul_add]
 
 /-- **Subgoal** (P1.2c; midpoints stay admissible): if `h₁` is admissible for `S₁` and `h₂` for
 `S₂ ⊇ S₁`, then `(h₁ + h₂)/2` is admissible for `S₁`, so `B(S₁) ≤ ‖(h₁ + h₂)/2‖₂²`
@@ -197,7 +204,7 @@ theorem iUnion_monotone {A : ℕ → Set (Rd d)} (hA : Monotone A) :
   have := @one_le_nonnegPotential_off_exceptional
   sorry
 
-/-! ### P1.3–P1.5: Choquet's theorem on a closed ball -/
+/-! ### P1.3–P1.5: Choquet capacitability in a closed ball -/
 
 /-- **Subgoal** (P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of
 closed sets): `S ↦ B_{1,2}(S)` (on the image in `ℝ^d`) is monotone, continuous along increasing

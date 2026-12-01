@@ -909,9 +909,7 @@ Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.isPavingAnal
 Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.le_midpoint
 Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_add
 Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub
-Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.on
 Bessel.BesselCapacity -hard-> Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional
-Bessel.BesselCapacity -hard-> Bessel.Capacitability::is
 Bessel.BesselCapacity -hard-> Bessel.FiniteEnergy
 Bessel.BesselCapacity -hard-> Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae
 Bessel.BesselCapacity -hard-> Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto
@@ -1280,6 +1278,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.Capacitability::besselCapacity.nonnegPotential_add
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-> Bessel.BesselCapacity
@@ -2017,11 +2016,8 @@ Bessel.Capacitability::besselCapacity.nonnegPotential_add -hard-> Bessel.Capacit
 Bessel.Capacitability::besselCapacity.nonnegPotential_add -uses-> Bessel.Capacitability::besselCapacity.le_midpoint
 Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub -uses-> Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional
-Bessel.Capacitability::besselCapacity.on -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.on -uses-> Bessel.Capacitability::is
 Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
-Bessel.Capacitability::is -hard-> Bessel.Capacitability
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath
@@ -2718,9 +2714,7 @@ Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.isPavi
 Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.le_midpoint
 Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_add
 Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub
-Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.on
 Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional
-Bessel.NonnegPotentialBasic -hard-> Bessel.Capacitability::is
 Bessel.NonnegPotentialBasic -hard-> Bessel.Theorem29Steps
 Bessel.NonnegPotentialBasic -hard-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
 Bessel.NonnegPotentialBasic -hard-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le
@@ -3650,16 +3644,13 @@ Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.isPavingAnal
 Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.le_midpoint
 Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_add
 Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub
-Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.on
 Bessel.Theorem29Steps -hard-> Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional
-Bessel.Theorem29Steps -hard-> Bessel.Capacitability::is
 Bessel.Theorem29Steps -hard-> Bessel.Theorem29
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le -uses-> Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le -uses-> Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le
-Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le -uses-> Bessel.Capacitability::is
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.continuous_potential -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.continuous_potential -uses-> Bessel.Theorem29Steps::theorem_2_9.proof_pos
