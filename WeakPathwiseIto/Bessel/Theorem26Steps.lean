@@ -8303,7 +8303,10 @@ theorem memW_norm_le_succ {d : ℕ} (k : ℕ) (p : ℝ≥0∞) (F : Rd d → ℝ
 `‖g‖_p < ∞` for an `L^p` weak derivative `g`). -/
 theorem memW_norm_lt_top {d : ℕ} {k : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW k p F) :
     MemW.norm k p F < ⊤ := by
-  sorry
+  unfold MemW.norm
+  refine ENNReal.sum_lt_top.2 fun α hα => ?_
+  obtain ⟨g, hg, hgp⟩ := hF.2 α (mem_multiIndices_iff.1 hα)
+  exact (iInf₂_le g hg).trans_lt hgp.eLpNorm_lt_top
 
 /-- **Subgoal** (Theorem 2.6, T6.6c: a finite `𝓛^p_α` norm comes from a representation
 `F = g_α ⋆ f`, `f ∈ L^p` (the infimum over the empty set is `∞`)). -/

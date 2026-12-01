@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:11:16Z",
+ "updated": "2026-12-01T17:12:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 59,
+ "sorryCount": 58,
  "counts": {
-  "open": 30,
+  "open": 29,
   "blocked": 38,
   "provisional": 13,
-  "done": 1113
+  "done": 1114
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 29,
   "blocked": 29,
   "provisional": 4,
-  "done": 1033
+  "done": 1034
  },
  "untagged": [],
  "legend": {
@@ -9728,9 +9728,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
-    "memW_norm_lt_top",
     "exists_rep_of_norm_lt_top",
     "rieszStein_bound",
     "bessel_norm_succ_le",
@@ -10004,14 +10003,13 @@
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le",
     "Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound"
    ],
-   "detail": "8 sorry: memW_norm_lt_top, exists_rep_of_norm_lt_top, rieszStein_bound, bessel_norm_succ_le, memW_norm_succ_le, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "7 sorry: exists_rep_of_norm_lt_top, rieszStein_bound, bessel_norm_succ_le, memW_norm_succ_le, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -15406,10 +15404,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.memW_norm_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15418,35 +15414,19 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most `‖g‖_p < ∞` for an `L^p` weak derivative `g`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.memW_norm_lt_top — subgoal of Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most `‖g‖_p < ∞` for an `L^p` weak derivative `g` (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "42 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 42,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.memW_norm_lt_top — subgoal of Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most `‖g‖_p < ∞` for an `L^p` weak derivative `g` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -15954,15 +15934,15 @@
    ],
    "detail": "sorry: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 54.5,
+    "score": 53.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "108 tokens; 2 binders; cites 4; 5 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 4 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -16018,7 +15998,6 @@
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le",
     "Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
     "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound"
    ],
@@ -56982,6 +56961,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
    "kind": "uses"
   },
@@ -90939,10 +90923,6 @@
   },
   {
    "from": "Bessel.BesselSpace",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top"
-  },
-  {
-   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le"
   },
   {
@@ -92752,6 +92732,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
@@ -100495,10 +100479,6 @@
   },
   {
    "from": "Sobolev.Theorem21First",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le"
   },
   {
@@ -101239,10 +101219,6 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top"
-  },
-  {
-   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le"
   },
   {
@@ -101532,7 +101508,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 3,
    "T3": 12,
    "T4": 14,
