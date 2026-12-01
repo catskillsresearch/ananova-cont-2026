@@ -2076,6 +2076,92 @@ theorem ae_nonneg_of_integral_mul_nonneg {f : Rd d → ℝ} (hf : MemLp f 2 volu
   · exact (hψs (ns n)).comp (contDiff_const.sub contDiff_id)
   · exact (hψc (ns n)).comp_homeomorph ((Homeomorph.neg (Rd d)).trans (Homeomorph.addLeft x))
 
+/-- **Subgoal** (O2.4a, bookkeeping): the inverse Fourier integral as an explicit exponential
+integral, `𝓕⁻ g(ξ) = ∫ e^{2πi⟪x,ξ⟫} g(x) dx`. -/
+theorem fourierInv_eq_integral_exp (g : Rd d → ℂ) (ξ : Rd d) :
+    𝓕⁻ g ξ = ∫ x, Complex.exp ((2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * g x := by
+  rw [Real.fourierInv_eq']
+  congr 1 with x
+
+/-- **Subgoal** (O2.4b, our own argument): for integrable `h` and Schwartz `φ`,
+`∫ conj(φ) 𝓕 h = ∫ conj(𝓕⁻ φ) h` (Fubini; mirror of T2.5e). -/
+theorem integral_conj_mul_fourier {h : Rd d → ℂ} (hh : Integrable h)
+    (φ : SchwartzMap (Rd d) ℂ) :
+    ∫ x, (starRingEnd ℂ) (φ x) * 𝓕 h x = ∫ ξ, (starRingEnd ℂ) (𝓕⁻ (φ : Rd d → ℂ) ξ) * h ξ := by
+  set G : Rd d → Rd d → ℂ := fun x ξ => (starRingEnd ℂ) (φ x) *
+    (Complex.exp (-(2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) * h ξ) with hGdef
+  have hGi : Integrable (Function.uncurry G) (volume.prod volume) := by
+    refine Integrable.mono' (φ.integrable.norm.mul_prod hh.norm) ?_
+      (Eventually.of_forall fun p => ?_)
+    · refine AEStronglyMeasurable.mul ?_ ?_
+      · exact (φ.continuous.star.comp continuous_fst).aestronglyMeasurable
+      · refine AEStronglyMeasurable.mul (Continuous.aestronglyMeasurable (by fun_prop)) ?_
+        exact hh.aestronglyMeasurable.comp_snd
+    · obtain ⟨x, ξ⟩ := p
+      have : ‖Complex.exp (-(2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I)‖ = 1 := by
+        rw [neg_mul, ← neg_mul, ← Complex.ofReal_neg]; exact Complex.norm_exp_ofReal_mul_I _
+      simp only [Function.uncurry, hGdef, norm_mul, Complex.norm_conj, this, one_mul, le_refl]
+  calc ∫ x, (starRingEnd ℂ) (φ x) * 𝓕 h x = ∫ x, ∫ ξ, G x ξ := by
+        congr 1 with x
+        rw [theorem_2_6.fourier_eq_integral_exp, ← integral_const_mul]
+    _ = ∫ ξ, ∫ x, G x ξ := integral_integral_swap hGi
+    _ = _ := by
+        congr 1 with ξ
+        rw [fourierInv_eq_integral_exp, ← integral_conj, ← integral_mul_const]
+        congr 1 with x
+        simp only [hGdef, map_mul]
+        rw [← Complex.exp_conj]
+        simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
+        rw [real_inner_comm x ξ]
+        ring_nf
+
+/-- **Subgoal** (O2.4c, our own argument): for `h ∈ L²` and Schwartz `φ`,
+`∫ conj(φ) 𝓕 h = ∫ conj(𝓕⁻ φ) h` with the `L²` Fourier transform (Plancherel; mirror of T2.5f).
+-/
+theorem integral_conj_mul_fourier_L2 {h : Rd d → ℂ} (hh : MemLp h 2)
+    (φ : SchwartzMap (Rd d) ℂ) :
+    ∫ x, (starRingEnd ℂ) (φ x) * (𝓕 (hh.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) x =
+      ∫ ξ, (starRingEnd ℂ) (𝓕⁻ (φ : Rd d → ℂ) ξ) * h ξ := by
+  have h1 : ∫ x, (starRingEnd ℂ) (φ x) * (𝓕 (hh.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) x =
+      @inner ℂ _ _ (φ.toLp 2 (volume : Measure (Rd d))) (𝓕 (hh.toLp h)) := by
+    rw [MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [φ.coeFn_toLp 2 (volume : Measure (Rd d))] with x hx
+    rw [hx, RCLike.inner_apply, mul_comm]
+  have h2 : @inner ℂ _ _ ((𝓕⁻ φ : SchwartzMap (Rd d) ℂ).toLp 2 (volume : Measure (Rd d)))
+      (hh.toLp h) = ∫ ξ, (starRingEnd ℂ) (𝓕⁻ (φ : Rd d → ℂ) ξ) * h ξ := by
+    rw [MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [(𝓕⁻ φ : SchwartzMap (Rd d) ℂ).coeFn_toLp 2 (volume : Measure (Rd d)),
+      hh.coeFn_toLp] with x hx hx'
+    rw [hx, hx', RCLike.inner_apply, mul_comm, SchwartzMap.fourierInv_coe]
+  rw [h1, ← h2, ← SchwartzMap.toLp_fourierInv_eq]
+  have e : (φ.toLp 2 (volume : Measure (Rd d)) : Lp ℂ 2 (volume : Measure (Rd d))) =
+      𝓕 (𝓕⁻ (φ.toLp 2 (volume : Measure (Rd d))) : Lp ℂ 2 (volume : Measure (Rd d))) :=
+    (FourierTransform.fourier_fourierInv_eq _).symm
+  rw [e, Lp.inner_fourier_eq, ← e]
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.4; our own argument): for `h ∈ L¹ ∩ L²` the Fourier
+integral agrees a.e. with the `L²` Fourier transform (test against smooth compactly supported
+functions, O2.4b, O2.4c; mirror of T2.5g). -/
+theorem fourier_ae_eq_L2 {h : Rd d → ℂ} (hh : Integrable h) (hh2 : MemLp h 2) :
+    𝓕 h =ᵐ[volume] ((𝓕 (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ) := by
+  have hc : Continuous (𝓕 h) :=
+    VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar continuous_inner hh
+  refine ae_eq_of_integral_contDiff_smul_eq hc.locallyIntegrable
+    ((Lp.memLp _).locallyIntegrable (by norm_num)) fun g hg hgs => ?_
+  let φ : SchwartzMap (Rd d) ℂ :=
+    (hgs.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp hg)
+  have hφ : ∀ x, (starRingEnd ℂ) (φ x) = (g x : ℂ) := fun x => by
+    show (starRingEnd ℂ) (g x : ℂ) = _
+    rw [Complex.conj_ofReal]
+  have e1 := integral_conj_mul_fourier hh φ
+  have e2 := integral_conj_mul_fourier_L2 hh2 φ
+  simp only [hφ] at e1 e2
+  simp only [Complex.real_smul]
+  rw [e1, e2]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
