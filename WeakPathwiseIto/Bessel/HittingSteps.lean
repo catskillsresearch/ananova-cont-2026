@@ -545,6 +545,24 @@ theorem P_eq_map_shift {T' : ℝ} {Ω' : Type} [MeasurableSpace Ω'] {Q : Measur
       fun i ω' => ((hW i ω').comp (continuous_const.add continuous_id)).sub continuous_const,
       hQ, fun i => (hB i).shift s0, hind', rfl⟩
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4.5): the pathwise identity
+`θ_s(y + W) = (y + W(s)) + (W(s + ·) - W(s))` for paths built from coordinates. -/
+theorem shiftPath_ofCoords {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) (y : Rd d) (w : Fin d → ℝ≥0 → ℝ)
+    (hw : ∀ i, Continuous (w i)) :
+    shiftPath s hs (CanonicalWienerSpace.ofCoords (T := T) y w hw) =
+      CanonicalWienerSpace.ofCoords (T := T - s)
+        (CanonicalWienerSpace.B s (CanonicalWienerSpace.ofCoords (T := T) y w hw))
+        (fun i t => w i (s.toNNReal + t) - w i s.toNNReal)
+        (fun i => ((hw i).comp (continuous_const.add continuous_id)).sub continuous_const) := by
+  ext u : 1
+  have hu : 0 ≤ (u : ℝ) := u.2.1
+  simp only [shiftPath, CanonicalWienerSpace.ofCoords, CanonicalWienerSpace.B,
+    dif_pos (show s ∈ Icc (0 : ℝ) T from ⟨hs, hsT⟩), ContinuousMap.coe_mk]
+  rw [Real.toNNReal_add hu hs, add_comm (u : ℝ).toNNReal, add_assoc, ← Finset.sum_add_distrib]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [sub_smul, add_sub_cancel]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
 theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
