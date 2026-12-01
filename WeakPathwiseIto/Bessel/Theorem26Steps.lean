@@ -7395,19 +7395,150 @@ theorem eq_potential_of_smooth_any_dim {d : ℕ} {F : Rd d → ℝ}
   · exact eq_potential_of_smooth hd hF hFc
 
 
-/-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
-(T5.1, T5.2, T2.9, T3.4, Young)). -/
+/-- **Subgoal** (Theorem 2.6, T5.3, our own argument; the paper cites [Ste70]:
+`W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`: `F = g_1 ⋆ u`,
+`u = g_1 ⋆ F + ∑_j R_j T(∂_j F)`, by smooth approximation (T5.1, T5.2, T5.3a-d, T2.9, T3.4,
+Young)). -/
 theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0, ∀ F : Rd d → ℝ, MemW 1 (ENNReal.ofReal p) F →
       F ∈ BesselSpace d 1 (ENNReal.ofReal p) ∧
         BesselSpace.norm 1 (ENNReal.ofReal p) F ≤ C * MemW.norm 1 (ENNReal.ofReal p) F := by
-  have := @exists_smooth_tendsto_memW
-  have := @eq_potential_of_smooth
-  have := @memLp_rieszTransform
-  have := @rieszTransform_add
-  have := @eLpNorm_steinOperator_le
-  have := @norm_potential
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hP0 : ENNReal.ofReal p ≠ 0 := (zero_lt_one.trans_le hp1).ne'
+  have hR : ∀ j : Fin d, ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j f) (ENNReal.ofReal p) ∧
+        eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
+          C * eLpNorm f (ENNReal.ofReal p) volume :=
+    fun j => memLp_rieszTransform (Fin.pos j) j hp
+  choose CR hCR using hR
+  set K : ℝ≥0 := 1 + ∑ j, 2 * CR j with hKdef
+  refine ⟨K, fun F hF => ?_⟩
+  have hFm : MemLp F (ENNReal.ofReal p) := hF.1
+  have hord0 : IsWeakDerivative.order (0 : Fin d → ℕ) ≤ 1 := by
+    simp [IsWeakDerivative.order]
+  have hord1 : ∀ j : Fin d, IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) ≤ 1 := by
+    intro j; simp [IsWeakDerivative.order]
+  choose D hD hDm using fun j : Fin d => hF.2 (Pi.single j 1) (hord1 j)
+  have hpot : ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (BesselSpace.potential d 1 f) (ENNReal.ofReal p) := fun f hf => by
+    have hle := BesselSpace.eLpNorm_potential_le one_pos hp1 hf
+    rw [eLpNorm_besselKernel one_pos, one_mul] at hle
+    exact memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top)
+  have hRT : ∀ j f, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) := fun j f hf =>
+    (hCR j _ (eLpNorm_steinOperator_le hp1 hf).1).1
+  have hsum : ∀ G : Fin d → Rd d → ℝ, eLpNorm (fun x => ∑ j, G j x) (ENNReal.ofReal p) volume ≤
+      ∑ j, eLpNorm (G j) (ENNReal.ofReal p) volume := fun G => by
+    have := eLpNorm_sum_le (s := Finset.univ) (f := G) (μ := volume) hp1
+    convert this using 2; funext x; simp [Finset.sum_apply]
+  -- the density attached to `(a, Da)`: `g_1 ⋆ a + ∑_j R_j T (Da_j)`
+  set S : (Rd d → ℝ) → (Fin d → Rd d → ℝ) → Rd d → ℝ := fun a Da x =>
+    BesselSpace.potential d 1 a x + ∑ j, rieszTransform d j (steinOperator d (Da j)) x
+    with hSdef
+  have hSm : ∀ a Da, MemLp a (ENNReal.ofReal p) → (∀ j, MemLp (Da j) (ENNReal.ofReal p)) →
+      MemLp (S a Da) (ENNReal.ofReal p) := fun a Da ha hDa =>
+    (hpot a ha).add (memLp_finsetSum Finset.univ fun j _ => hRT j _ (hDa j))
+  have hdiff : ∀ a Da, MemLp a (ENNReal.ofReal p) → (∀ j, MemLp (Da j) (ENNReal.ofReal p)) →
+      eLpNorm (fun x => S a Da x - S F D x) (ENNReal.ofReal p) volume ≤
+        eLpNorm (fun x => a x - F x) (ENNReal.ofReal p) volume +
+          ∑ j, 2 * (CR j : ℝ≥0∞) * eLpNorm (fun x => Da j x - D j x) (ENNReal.ofReal p) volume := by
+    intro a Da ha hDa
+    have e : (fun x => S a Da x - S F D x) =
+        (fun x => BesselSpace.potential d 1 a x - BesselSpace.potential d 1 F x) +
+          fun x => ∑ j, (rieszTransform d j (steinOperator d (Da j)) x -
+            rieszTransform d j (steinOperator d (D j)) x) := by
+      funext x; simp only [hSdef, Pi.add_apply, Finset.sum_sub_distrib]; ring
+    rw [e]
+    refine (eLpNorm_add_le hp1).trans (add_le_add (eLpNorm_potential_one_sub_le hp1 ha hFm) ?_)
+    refine (hsum fun j x => rieszTransform d j (steinOperator d (Da j)) x -
+      rieszTransform d j (steinOperator d (D j)) x).trans (Finset.sum_le_sum fun j _ => ?_)
+    exact eLpNorm_rieszTransform_steinOperator_sub_le (Fin.pos j) j hp (hCR j) (hDa j) (hDm j)
+  -- the norm of the density `u = S F D`
+  have hW0 : ∀ G : Rd d → ℝ, MemLp G (ENNReal.ofReal p) →
+      eLpNorm G (ENNReal.ofReal p) volume ≤ MemW.norm 1 (ENNReal.ofReal p) G := fun G hG =>
+    eLpNorm_le_memW_norm hord0 (isWeakDerivative_zero_self (hG.locallyIntegrable hp1))
+  have hu : eLpNorm (S F D) (ENNReal.ofReal p) volume ≤ K * MemW.norm 1 (ENNReal.ofReal p) F := by
+    have e : S F D = BesselSpace.potential d 1 F +
+        fun x => ∑ j, rieszTransform d j (steinOperator d (D j)) x := by
+      funext x; simp only [hSdef, Pi.add_apply]
+    rw [e]
+    refine (eLpNorm_add_le hp1).trans ?_
+    have h1 : eLpNorm (BesselSpace.potential d 1 F) (ENNReal.ofReal p) volume ≤
+        MemW.norm 1 (ENNReal.ofReal p) F := by
+      have hle := BesselSpace.eLpNorm_potential_le one_pos hp1 hFm
+      rw [eLpNorm_besselKernel one_pos, one_mul] at hle
+      exact hle.trans (hW0 F hFm)
+    have h2 : ∀ j, eLpNorm (rieszTransform d j (steinOperator d (D j))) (ENNReal.ofReal p)
+        volume ≤ 2 * (CR j : ℝ≥0∞) * MemW.norm 1 (ENNReal.ofReal p) F := fun j => by
+      calc eLpNorm (rieszTransform d j (steinOperator d (D j))) (ENNReal.ofReal p) volume
+          ≤ CR j * eLpNorm (steinOperator d (D j)) (ENNReal.ofReal p) volume :=
+            (hCR j _ (eLpNorm_steinOperator_le hp1 (hDm j)).1).2
+        _ ≤ CR j * (2 * MemW.norm 1 (ENNReal.ofReal p) F) := by
+            gcongr
+            exact (eLpNorm_steinOperator_le hp1 (hDm j)).2.trans
+              (by gcongr; exact eLpNorm_le_memW_norm (hord1 j) (hD j))
+        _ = 2 * (CR j : ℝ≥0∞) * MemW.norm 1 (ENNReal.ofReal p) F := by ring
+    calc _ ≤ MemW.norm 1 (ENNReal.ofReal p) F +
+          ∑ j, 2 * (CR j : ℝ≥0∞) * MemW.norm 1 (ENNReal.ofReal p) F :=
+          add_le_add h1 ((hsum _).trans (Finset.sum_le_sum fun j _ => h2 j))
+      _ = K * MemW.norm 1 (ENNReal.ofReal p) F := by
+          rw [hKdef, ← Finset.sum_mul]; push_cast; ring
+  -- smooth approximants and their densities (T5.2)
+  obtain ⟨ψ, hψ, hlim⟩ := exists_smooth_tendsto_memW hp.le hF
+  set dψ : ℕ → Fin d → Rd d → ℝ := fun n j x => fderiv ℝ (ψ n) x (Rd.basisVec j) with hdψ
+  have hψm : ∀ n, MemLp (ψ n) (ENNReal.ofReal p) := fun n =>
+    (hψ n).1.continuous.memLp_of_hasCompactSupport (hψ n).2
+  have hdψm : ∀ n j, MemLp (dψ n j) (ENNReal.ofReal p) := fun n j =>
+    (((hψ n).1.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_of_hasCompactSupport
+      ((hψ n).2.fderiv_apply (𝕜 := ℝ) _)
+  have hψu : ∀ n, ψ n =ᵐ[volume] BesselSpace.potential d 1 (S (ψ n) (dψ n)) := fun n =>
+    eq_potential_of_smooth_any_dim (hψ n).1 (hψ n).2
+  have hWd : ∀ n j, eLpNorm (fun x => dψ n j x - D j x) (ENNReal.ofReal p) volume ≤
+      MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) := fun n j => by
+    have h := isWeakDerivative_add
+      (isWeakDerivative_single_of_contDiff ((hψ n).1.of_le (by exact_mod_cast le_top)) j)
+      (isWeakDerivative_neg (hD j))
+    have e1 : ψ n - F = ψ n + -F := sub_eq_add_neg _ _
+    have e2 : (fun x => dψ n j x - D j x) =
+        (fun x => fderiv ℝ (ψ n) x (Rd.basisVec j)) + -D j := by
+      funext x; simp [hdψ, sub_eq_add_neg]
+    rw [e1, e2]
+    exact eLpNorm_le_memW_norm (hord1 j) h
+  have hun : ∀ n, eLpNorm (fun x => S (ψ n) (dψ n) x - S F D x) (ENNReal.ofReal p) volume ≤
+      K * MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) := fun n => by
+    refine (hdiff _ _ (hψm n) (hdψm n)).trans ?_
+    calc _ ≤ MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) +
+          ∑ j, 2 * (CR j : ℝ≥0∞) * MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) :=
+          add_le_add (hW0 _ ((hψm n).sub hFm)) (Finset.sum_le_sum fun j _ => by
+            gcongr; exact hWd n j)
+      _ = K * MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) := by
+          rw [hKdef, ← Finset.sum_mul]; push_cast; ring
+  -- `F = g_1 ⋆ u` a.e., by letting `n → ∞`
+  have huM := hSm F D hFm hDm
+  have hle : ∀ n, eLpNorm (fun x => F x - BesselSpace.potential d 1 (S F D) x)
+      (ENNReal.ofReal p) volume ≤ MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) +
+        K * MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) := fun n => by
+    have hae : (fun x => F x - BesselSpace.potential d 1 (S F D) x) =ᵐ[volume]
+        (fun x => F x - ψ n x) + fun x => BesselSpace.potential d 1 (S (ψ n) (dψ n)) x -
+          BesselSpace.potential d 1 (S F D) x := by
+      filter_upwards [hψu n] with x hx
+      simp only [Pi.add_apply]; rw [hx]; ring
+    rw [eLpNorm_congr_ae hae]
+    refine (eLpNorm_add_le hp1).trans (add_le_add ?_ ?_)
+    · exact (le_of_eq (eLpNorm_sub_comm F (ψ n) _ _)).trans (hW0 _ ((hψm n).sub hFm))
+    · exact (eLpNorm_potential_one_sub_le hp1 (hSm _ _ (hψm n) (hdψm n)) huM).trans (hun n)
+  have htend : Tendsto (fun n => MemW.norm 1 (ENNReal.ofReal p) (ψ n - F) +
+      K * MemW.norm 1 (ENNReal.ofReal p) (ψ n - F)) atTop (𝓝 0) := by
+    simpa using hlim.add (ENNReal.Tendsto.const_mul hlim (Or.inr ENNReal.coe_ne_top))
+  have h0 := le_antisymm (ge_of_tendsto' htend hle) zero_le
+  have hz := (eLpNorm_eq_zero_iff hP0).1 h0
+  have hFu : F =ᵐ[volume] BesselSpace.potential d 1 (S F D) := by
+    filter_upwards [hz] with x hx
+    exact sub_eq_zero.1 hx
+  exact ⟨⟨S F D, huM, hFu⟩,
+    (show BesselSpace.norm 1 (ENNReal.ofReal p) F ≤ eLpNorm (S F D) (ENNReal.ofReal p) volume
+      from iInf_le_of_le (S F D) (iInf_le_of_le huM (iInf_le_of_le hFu le_rfl))).trans hu⟩
 
 /-! ### T6. Induction on `k` -/
 
