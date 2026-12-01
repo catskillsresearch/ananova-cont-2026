@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T09:10:55Z  
-**`sorry` occurrences:** 72 · 29 open · 53 blocked · 987 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 43, 'provisional': 6, 'done': 909} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T09:12:29Z  
+**`sorry` occurrences:** 72 · 29 open · 53 blocked · 988 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 43, 'provisional': 6, 'done': 910} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -250,6 +250,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div` | subgoal of Theorem 2.6, T2.4c6: `∫_0^X sin u / u du` is bounded uniformly in `X` (T2.4c2, T2.4c3, T2.4c5 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW` | subgoal of Theorem 2.6, T5.1d: cutoff step: compactly supported `W^{1,p}` functions are dense in `W^{1,p}`, `1 ≤ p < ∞` (multiply by `χ(·/R | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq` | subgoal of Theorem 2.6, T5.1d.3: smooth cutoffs `η_n = χ(·/(n+1 | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le` | subgoal of Theorem 2.6, T2.6c, our own argument following [Ste70]; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single` | subgoal of Theorem 2.6, T6.3d: every multi-index `α ≠ 0` is `β + e_j` for some `j`, `β` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq` | subgoal of Theorem 2.6, T1.6d: every Schwartz `ψ` is `g_α ⋆ φ` with `φ` Schwartz: `φ := Re 𝓕⁻¹((1 + 4π²|ξ|² | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto` | subgoal of Theorem 2.6, T4.2: Schwartz functions are dense in `L^p`, `1 ≤ p < ∞` | 0 |

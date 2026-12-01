@@ -3117,6 +3117,47 @@ theorem eLpNorm_two_le_of_fourier_multiplier {d : ℕ} (f : SchwartzMap (Rd d) �
           (Eventually.of_forall fun x => by rw [hfc, Complex.norm_real])]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6c, our own argument following [Ste70]; the paper cites
+[Ste70]): the truncations `c_d ∫_{|y| ≥ r} K_j(y) f(x - y) dy` are bounded on `L²` uniformly in
+`r` for Schwartz `f` (multiplier bounded by `1 + c_d B`: T2.5a, T2.6a, T2.6b). -/
+theorem exists_eLpNorm_two_rieszTruncation_le {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (f : SchwartzMap (Rd d) ℝ) (r : ℝ), 0 < r →
+      eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ y in {y : Rd d | r ≤ ‖y‖}, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * f (x - y)) 2 volume ≤
+        ENNReal.ofReal A * eLpNorm (f : Rd d → ℝ) 2 volume := by
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  have hc0 : 0 ≤ c := div_nonneg (Real.Gamma_nonneg_of_nonneg (by positivity)) (by positivity)
+  obtain ⟨B, hBd⟩ := exists_bound_integral_ball_rieszKernel_sin hd j
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hBd 0 0)
+  refine ⟨1 + c * B, by positivity, fun f r hr => ?_⟩
+  refine eLpNorm_two_le_of_fourier_multiplier f (μ := fun ξ => -(Complex.I *
+    ((Rd.coord j ξ / ‖ξ‖ - c * ∫ y in Metric.ball (0 : Rd d) r,
+      Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ)))
+    ?_ (by positivity) (fun ξ => ?_) (fun x => ?_)
+  · refine (Complex.measurable_ofReal.comp ?_).const_mul _ |>.neg
+    refine Measurable.sub (by unfold Rd.coord; fun_prop) (Measurable.const_mul ?_ c)
+    refine StronglyMeasurable.measurable ?_
+    refine StronglyMeasurable.integral_prod_right (f := fun ξ y : Rd d =>
+      Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫)) ?_
+    refine Measurable.stronglyMeasurable ?_
+    exact ((measurable_rieszKernel j).comp measurable_snd).mul (by fun_prop)
+  · rw [norm_neg, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+    have hle : |Rd.coord j ξ / ‖ξ‖| ≤ 1 := by
+      rw [abs_div, abs_norm]
+      rcases eq_or_ne ξ 0 with rfl | hξ
+      · simp
+      rw [div_le_one (norm_pos_iff.2 hξ)]
+      calc |Rd.coord j ξ| ≤ ‖ξ‖ * ‖Rd.basisVec j‖ := by
+            unfold Rd.coord; exact abs_real_inner_le_norm _ _
+        _ = ‖ξ‖ := by simp [Rd.basisVec]
+    have h2 := hBd r ξ
+    refine (abs_sub _ _).trans ?_
+    rw [abs_mul, abs_of_nonneg hc0]
+    gcongr
+  · have := ofReal_rieszTruncation_eq_integral_fourier hd j f x hr
+    rw [this]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
