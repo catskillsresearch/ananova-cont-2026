@@ -604,7 +604,12 @@ theorem mollify_contDiff_hasCompactSupport {d : ℕ} {u : Rd d → ℝ} (hu : Lo
     (hψc : HasCompactSupport ψ) :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x => ∫ y, u y * ψ (x - y)) ∧
       HasCompactSupport (fun x => ∫ y, u y * ψ (x - y)) := by
-  sorry
+  have hF : (fun x => ∫ y, u y * ψ (x - y)) =
+      convolution u ψ (ContinuousLinearMap.lsmul ℝ ℝ) volume := by
+    funext x; simp [convolution_def, smul_eq_mul]
+  rw [hF]
+  exact ⟨hψc.contDiff_convolution_right (L := ContinuousLinearMap.lsmul ℝ ℝ) hu hψ,
+    hc.convolution _ hψc⟩
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}`
 function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`). -/
