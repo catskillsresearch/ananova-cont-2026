@@ -5171,6 +5171,59 @@ theorem fourier_fderiv_basisVec {d : ℕ} (j : Fin d) (f : SchwartzMap (Rd d) �
   push_cast; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1k, our own argument; the paper cites [Ste70]): for `α > 0` and
+Schwartz `f`, `∂_j (g_α ⋆ f) = g_α ⋆ ∂_j f` pointwise (differentiation under the integral,
+dominated by `g_α ‖Df‖_∞`). -/
+theorem fderiv_potential_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    fderiv ℝ (BesselSpace.potential d α f) x (Rd.basisVec j) =
+      BesselSpace.potential d α (fun z => fderiv ℝ f z (Rd.basisVec j)) x := by
+  set g := besselKernel d α with hgdef
+  have hg : Integrable g := besselKernel.integrable hα
+  have hg0 : ∀ y, 0 ≤ g y := besselKernel.nonneg hα
+  have e : ∀ (φ : Rd d → ℝ) z, BesselSpace.potential d α φ z = ∫ y, g y * φ (z - y) := by
+    intro φ z
+    simp only [BesselSpace.potential, hα.ne', ite_false]
+    rw [← integral_sub_left_eq_self (fun y => g y * φ (z - y)) volume z]
+    simp only [sub_sub_cancel, hgdef]
+  set C := SchwartzMap.seminorm ℝ 0 1 f
+  have hC : ∀ w, ‖fderiv ℝ f w‖ ≤ C := by
+    intro w
+    have := SchwartzMap.le_seminorm ℝ 0 1 f w
+    rwa [pow_zero, one_mul, norm_iteratedFDeriv_one] at this
+  have hfdc : Continuous fun w => fderiv ℝ f w :=
+    (SchwartzMap.fderivCLM ℝ (Rd d) ℝ f).continuous
+  set F' : Rd d → Rd d → Rd d →L[ℝ] ℝ := fun z y => g y • fderiv ℝ f (z - y) with hF'def
+  have hF'm : AEStronglyMeasurable (F' x) volume :=
+    hg.aestronglyMeasurable.smul
+      (hfdc.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+  have hb : ∀ z y, ‖F' z y‖ ≤ g y * C := by
+    intro z y
+    rw [hF'def, norm_smul, Real.norm_of_nonneg (hg0 y)]
+    exact mul_le_mul_of_nonneg_left (hC _) (hg0 y)
+  have hF'i : Integrable (F' x) volume :=
+    Integrable.mono' (hg.mul_const C) hF'm (ae_of_all _ fun y => hb x y)
+  have hS : ∀ z, Integrable (fun y => g y * f (z - y)) := by
+    intro z
+    have := hg.bdd_mul (c := SchwartzMap.seminorm ℝ 0 0 f)
+      (f.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+      (ae_of_all _ fun y => SchwartzMap.norm_le_seminorm ℝ f (z - y))
+    refine this.congr (ae_of_all _ fun y => ?_)
+    simp only [Function.comp_apply, Pi.sub_apply, id]; ring
+  have hD := hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := volume)
+    (F := fun z y => g y * f (z - y)) (F' := F') (x₀ := x) (bound := fun y => g y * C)
+    Filter.univ_mem (Eventually.of_forall fun z => (hS z).aestronglyMeasurable) (hS x) hF'm
+    (ae_of_all _ fun y z _ => hb z y) (hg.mul_const C)
+    (ae_of_all _ fun y z _ => by
+      have h1 : HasFDerivAt (fun z => f (z - y)) (fderiv ℝ f (z - y)) z := by
+        have := f.differentiableAt.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const y)
+        simpa only [ContinuousLinearMap.comp_id, Function.comp_def, id_eq] using this
+      exact h1.const_mul (g y))
+  have hpot : BesselSpace.potential d α f = fun z => ∫ y, g y * f (z - y) := funext (e f)
+  rw [hpot, hD.fderiv, ContinuousLinearMap.integral_apply hF'i, e]
+  rfl
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
