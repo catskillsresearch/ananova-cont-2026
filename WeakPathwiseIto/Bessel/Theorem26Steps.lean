@@ -1094,6 +1094,46 @@ theorem integral_Ioi_sin_mul_exp {u : ℝ} (hu : 0 < u) :
   rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.2 hu), mul_zero, Real.exp_zero]
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c2c: Fubini (T2.4c2a, T2.4c2b):
+`∫_0^X sin u / u du = ∫_0^∞ (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²) dt` for `X ≥ 0`). -/
+theorem integral_sin_div_eq_Ioi {X : ℝ} (hX : 0 ≤ X) :
+    ∫ u in (0 : ℝ)..X, Real.sin u / u =
+      ∫ t in Ioi (0 : ℝ),
+        (1 - Real.exp (-X * t) * (t * Real.sin X + Real.cos X)) / (1 + t ^ 2) := by
+  have hint : Integrable (Function.uncurry fun u t => Real.sin u * Real.exp (-u * t))
+      ((volume.restrict (Ioc 0 X)).prod (volume.restrict (Ioi 0))) := by
+    have hm : AEStronglyMeasurable (Function.uncurry fun u t => Real.sin u * Real.exp (-u * t))
+        ((volume.restrict (Ioc 0 X)).prod (volume.restrict (Ioi 0))) :=
+      (by fun_prop : Continuous fun p : ℝ × ℝ => Real.sin p.1 * Real.exp (-p.1 * p.2))
+        |>.aestronglyMeasurable
+    refine (integrable_prod_iff hm).2 ⟨?_, ?_⟩
+    · refine (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun u hu => ?_)
+      show Integrable (fun t => Real.sin u * Real.exp (-u * t)) _
+      exact (integrableOn_exp_mul_Ioi (neg_lt_zero.2 hu.1) 0).const_mul _
+    · have hb : Integrable (fun u : ℝ => |Real.sin u| / u) (volume.restrict (Ioc 0 X)) := by
+        refine Integrable.mono' (integrable_const (1 : ℝ))
+          ((continuous_abs.comp Real.continuous_sin).measurable.div
+            measurable_id).aestronglyMeasurable
+          ((ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun u hu => ?_))
+        have := Real.abs_sin_le_abs (x := u)
+        rw [abs_of_pos hu.1] at this
+        rw [Real.norm_eq_abs, abs_div, abs_abs, abs_of_pos hu.1]
+        exact div_le_one_of_le₀ this hu.1.le
+      refine hb.congr ((ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun u hu => ?_))
+      simp only [Function.uncurry_apply_pair, Real.norm_eq_abs, abs_mul, Real.abs_exp]
+      rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.2 hu.1), mul_zero, Real.exp_zero]
+      field_simp
+  rw [intervalIntegral.integral_of_le hX]
+  calc ∫ u in Ioc 0 X, Real.sin u / u
+      = ∫ u in Ioc 0 X, ∫ t in Ioi (0 : ℝ), Real.sin u * Real.exp (-u * t) := by
+        refine setIntegral_congr_fun measurableSet_Ioc fun u hu => ?_
+        exact (integral_Ioi_sin_mul_exp hu.1).symm
+    _ = ∫ t in Ioi (0 : ℝ), ∫ u in Ioc 0 X, Real.sin u * Real.exp (-u * t) :=
+        integral_integral_swap hint
+    _ = _ := by
+        congr 1 with t
+        rw [← intervalIntegral.integral_of_le hX, integral_sin_mul_exp_eq]
+
 /-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
 theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by

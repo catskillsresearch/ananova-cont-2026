@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T03:51:13Z",
+ "updated": "2026-12-01T03:52:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 60,
   "blocked": 132,
   "provisional": 19,
-  "done": 807
+  "done": 808
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 119,
   "provisional": 10,
-  "done": 731
+  "done": 732
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 136
+    "theorem": 137
    },
    "paperGoal": false,
    "verified": false,
@@ -8101,6 +8101,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
@@ -10464,6 +10465,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_rieszTransform_mul — subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "label": "integral_sin_div_eq_Ioi",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c2c: Fubini (T2.4c2a, T2.4c2b",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c2c: Fubini (T2.4c2a, T2.4c2b): `∫_0^X sin u / u du = ∫_0^∞ (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²) dt` for `X ≥ 0`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_sin_div_eq_Ioi — subgoal of Theorem 2.6, T2.4c2c: Fubini (T2.4c2a, T2.4c2b (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
@@ -46558,6 +46594,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "kind": "hard"
   },
@@ -50232,6 +50273,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50322,6 +50368,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50355,6 +50406,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
@@ -72373,6 +72429,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "kind": "hard"
   },
@@ -75823,6 +75884,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "kind": "hard"
   },
@@ -77819,6 +77885,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
    "kind": "hard"
   },
   {
@@ -81467,7 +81538,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -81506,6 +81577,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
   },
@@ -81519,7 +81594,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
