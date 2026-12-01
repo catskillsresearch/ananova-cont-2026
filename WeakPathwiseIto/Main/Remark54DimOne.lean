@@ -494,8 +494,23 @@ theorem ae_eq_const_of_deriv_zero {u : ℝ → ℝ} (hu : LocallyIntegrable u)
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, u t * deriv φ t = 0) :
     ∃ c : ℝ, u =ᵐ[volume] fun _ => c := by
-  have := @integral_mul_eq_of_deriv_zero
-  sorry
+  obtain ⟨ψ₀, h1, h2, h3⟩ := exists_test_integral_one
+  set c := ∫ t, u t * ψ₀ t
+  refine ⟨c, ?_⟩
+  have hz := ae_eq_zero_of_integral_contDiff_smul_eq_zero (μ := volume)
+    (f := fun t => u t - c) (hu.sub (locallyIntegrable_const c)) (fun g hg hgc => by
+      have key := integral_mul_eq_of_deriv_zero hu h h1 h2 h3 g hg hgc
+      have ig : Integrable g := hg.continuous.integrable_of_hasCompactSupport hgc
+      have iug : Integrable (fun t => u t * g t) :=
+        (hu.integrable_smul_right_of_hasCompactSupport hg.continuous hgc).congr
+          (Eventually.of_forall fun t => by simp)
+      have e : ∀ t, g t • (u t - c) = u t * g t - c * g t := fun t => by
+        rw [smul_eq_mul]; ring
+      simp_rw [e]
+      rw [integral_sub iug (ig.const_mul c), integral_const_mul, key]
+      ring)
+  filter_upwards [hz] with t ht
+  exact sub_eq_zero.1 ht
 
 /-! ### D5. The primitive `P(t) = ∫_0^t g` (⇒) -/
 
