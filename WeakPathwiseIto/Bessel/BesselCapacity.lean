@@ -1023,7 +1023,47 @@ theorem exists_probabilityMeasure_energy_lt_top {β : ℝ} (hβ : 0 < β) {L : S
     (hL : IsCompact L) (hvol : 0 < volume L) :
     ∃ ν : Measure (Rd d), IsProbabilityMeasure ν ∧ ν Lᶜ = 0 ∧
       ∫⁻ z, measurePotential d β ν z ^ 2 < ⊤ := by
-  sorry
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) :=
+    (lowerSemicontinuous_besselKernel hβ).measurable
+  set K := ∫⁻ z, ENNReal.ofReal (besselKernel d β z) with hK
+  have hKfin : K < ⊤ := (besselKernel.integrable (d := d) hβ).lintegral_lt_top
+  have hLfin : volume L ≠ ⊤ := hL.measure_lt_top.ne
+  set c : ℝ≥0∞ := (volume L)⁻¹ with hc
+  have hcfin : c < ⊤ := ENNReal.inv_lt_top.2 hvol
+  -- step 1: normalized Lebesgue measure on `L`
+  refine ⟨c • volume.restrict L, ⟨?_⟩, ?_, ?_⟩
+  · simp only [Measure.smul_apply, Measure.restrict_apply MeasurableSet.univ, univ_inter,
+      smul_eq_mul, hc]
+    exact ENNReal.inv_mul_cancel hvol.ne' hLfin
+  · simp [Measure.restrict_apply' hL.measurableSet]
+  -- step 2: the potential is bounded by `c K` and has integral `c |L| K`
+  set u := measurePotential d β (c • volume.restrict L) with hu
+  have hum : Measurable u :=
+    (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  have hub : ∀ z, u z ≤ c * K := fun z => by
+    simp only [hu, measurePotential, lintegral_smul_measure, smul_eq_mul]
+    gcongr
+    calc ∫⁻ y in L, ENNReal.ofReal (besselKernel d β (z - y))
+        ≤ ∫⁻ y, ENNReal.ofReal (besselKernel d β (z - y)) := setLIntegral_le_lintegral _ _
+      _ = K := lintegral_sub_left_eq_self (fun y => ENNReal.ofReal (besselKernel d β y)) z
+  have hint : ∫⁻ z, u z = c * (volume L * K) := by
+    simp only [hu, measurePotential, lintegral_smul_measure, smul_eq_mul]
+    have hm : Measurable fun z => ∫⁻ y in L, ENNReal.ofReal (besselKernel d β (z - y)) :=
+      (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+    rw [lintegral_const_mul _ hm, lintegral_lintegral_swap
+      (f := fun z y => ENNReal.ofReal (besselKernel d β (z - y)))
+      ((hgm.comp (measurable_fst.sub measurable_snd)).aemeasurable)]
+    congr 1
+    calc ∫⁻ y in L, ∫⁻ z, ENNReal.ofReal (besselKernel d β (z - y))
+        = ∫⁻ _ in L, K := lintegral_congr fun y =>
+          lintegral_sub_right_eq_self (fun z => ENNReal.ofReal (besselKernel d β z)) y
+      _ = volume L * K := by rw [setLIntegral_const, mul_comm]
+  -- step 3: `u² ≤ c K u`, so the energy is at most `c K · c |L| K < ∞`
+  calc ∫⁻ z, u z ^ 2 ≤ ∫⁻ z, c * K * u z := lintegral_mono fun z => by
+        rw [pow_two]; gcongr; exact hub z
+    _ = c * K * (c * (volume L * K)) := by rw [lintegral_const_mul _ hum, hint]
+    _ < ⊤ := ENNReal.mul_lt_top (ENNReal.mul_lt_top hcfin hKfin)
+        (ENNReal.mul_lt_top hcfin (ENNReal.mul_lt_top hL.measure_lt_top hKfin))
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of
 Thm. 9 (p. 264) and the saddle point of Thm. 16(ii) (p. 276; AM Prop. 1.9), first variation:

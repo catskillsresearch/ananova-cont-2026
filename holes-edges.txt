@@ -1001,6 +1001,7 @@ Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support -u
 Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
@@ -1060,6 +1061,7 @@ Bessel.BesselKernel::besselKernel.fourier_fubini -uses-> Bessel.BesselKernel::be
 Bessel.BesselKernel::besselKernel.fourier_slice -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.fourier_slice -uses-> Bessel.BesselKernel::besselKernel.fourier_eq
 Bessel.BesselKernel::besselKernel.integrable -uses-> Appendix.LemmaB1Steps
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
 Bessel.BesselKernel::besselKernel.integrable -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential
