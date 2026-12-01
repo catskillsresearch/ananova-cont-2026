@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:32:53Z",
+ "updated": "2026-12-01T23:33:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 22,
+ "sorryCount": 21,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 11,
   "provisional": 4,
-  "done": 1339
+  "done": 1340
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 95
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 8,
   "provisional": 1,
-  "done": 1244
+  "done": 1245
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -28784,12 +28784,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "Itô integral"
      ],
@@ -29165,9 +29165,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "isBrownianPolar_union",
     "exists_polar_family",
     "exists_polar_E1"
    ],
@@ -29274,10 +29273,9 @@
    ],
    "blockers": [
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_family",
-    "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union"
+    "Main.Proposition53Proof::proposition_5_3.exists_polar_family"
    ],
-   "detail": "3 sorry: isBrownianPolar_union, exists_polar_family, exists_polar_E1"
+   "detail": "2 sorry: exists_polar_family, exists_polar_E1"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -30150,8 +30148,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_family",
-    "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union"
+    "Main.Proposition53Proof::proposition_5_3.exists_polar_family"
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -30499,10 +30496,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.isBrownianPolar_union"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30511,11 +30506,10 @@
    "doc": "**Subgoal** (P53.C, E1.c): the union of two Brownian-polar sets is Brownian-polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30533,23 +30527,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.isBrownianPolar_union — subgoal of P53.C, E1.c (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "37 tokens; 0 binders; cites 1",
-    "features": {
-     "tokens": 37,
-     "binders": 0,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.isBrownianPolar_union — subgoal of P53.C, E1.c (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand",
@@ -115800,7 +115778,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 6,
    "T4": 5,
    "T5": 1

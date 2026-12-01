@@ -194,7 +194,11 @@ theorem isBrownianPolar_empty : IsBrownianPolar d T (∅ : Set (Rd d)) := by
 /-- **Subgoal** (P53.C, E1.c): the union of two Brownian-polar sets is Brownian-polar. -/
 theorem isBrownianPolar_union {A B : Set (Rd d)} (hA : IsBrownianPolar d T A)
     (hB : IsBrownianPolar d T B) : IsBrownianPolar d T (A ∪ B) := by
-  sorry
+  intro x
+  refine measure_mono_null (fun ω hω => ?_) (measure_union_null (hA x) (hB x))
+  obtain ⟨t, ht, hωt | hωt⟩ := hω
+  · exact Or.inl ⟨t, ht, hωt⟩
+  · exact Or.inr ⟨t, ht, hωt⟩
 
 /-- **Subgoal** (P53.C, E1.d, per-`R` polar sets): for a family `F_R` of measurable functions
 with `∫ F_R < ∞` for `R ≥ 1`, there are Brownian-polar `E_R` with `∫ F_R(x) ν(|x - x₀|) dx < ∞`
