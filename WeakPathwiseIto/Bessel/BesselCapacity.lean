@@ -1088,7 +1088,28 @@ theorem besselCapacity_one_two_superlevel_le {h : Rd d → ℝ} (hm : Measurable
     {a : ℝ≥0∞} (ha0 : a ≠ 0) (hat : a ≠ ⊤) :
     besselCapacity d 1 2 {x | a ≤ BesselSpace.nonnegPotential d 1 h x} ≤
       a⁻¹ ^ (2 : ℝ) * eLpNorm h 2 volume ^ (2 : ℝ) := by
-  sorry
+  set c := a.toReal with hcdef
+  have hc : 0 < c := ENNReal.toReal_pos ha0 hat
+  have hca : ENNReal.ofReal c⁻¹ = a⁻¹ := by
+    rw [ENNReal.ofReal_inv_of_pos hc, hcdef, ENNReal.ofReal_toReal hat]
+  set g : Rd d → ℝ := fun y => c⁻¹ * h y with hg
+  have hpot : ∀ x, BesselSpace.nonnegPotential d 1 g x =
+      a⁻¹ * BesselSpace.nonnegPotential d 1 h x := by
+    intro x
+    simp only [BesselSpace.nonnegPotential, one_ne_zero, ↓reduceIte, hg]
+    rw [← hca, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_congr fun y => ?_
+    rw [ENNReal.ofReal_mul (inv_nonneg.2 hc.le)]; ring
+  have hgn : eLpNorm g 2 volume = a⁻¹ * eLpNorm h 2 volume := by
+    have : g = c⁻¹ • h := by funext y; simp [hg, smul_eq_mul]
+    rw [this, eLpNorm_const_smul, ← hca, Real.enorm_eq_ofReal (inv_nonneg.2 hc.le)]
+  refine iInf_le_of_le g (iInf_le_of_le (hm.const_mul _) (iInf_le_of_le
+    (fun y => mul_nonneg (inv_nonneg.2 hc.le) (h0 y)) (iInf_le_of_le ?_ ?_)))
+  · intro x hx
+    rw [hpot, ← ENNReal.inv_mul_cancel ha0 hat]
+    gcongr
+    exact hx
+  · rw [hgn, ENNReal.toReal_ofNat, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the
 uniqueness in Meyers 1970 Thm. 9, p. 264), in midpoint form:
