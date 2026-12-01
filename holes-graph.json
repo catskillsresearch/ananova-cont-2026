@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:18:47Z",
+ "updated": "2026-12-01T05:20:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 149,
+ "sorryCount": 148,
  "counts": {
   "open": 52,
-  "blocked": 110,
+  "blocked": 109,
   "provisional": 17,
-  "done": 854
+  "done": 855
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 52,
-  "blocked": 97,
+  "blocked": 96,
   "provisional": 8,
-  "done": 778
+  "done": 779
  },
  "untagged": [],
  "legend": {
@@ -15617,10 +15617,9 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 16,
+   "sorryCount": 15,
    "holes": [
     "tendsto_lintegral_energy",
-    "isL2ItoIntegral_unique",
     "lintegral_sq_isL2ItoIntegral",
     "condExp_isL2ItoIntegral",
     "exists_martingale_sample",
@@ -15729,7 +15728,6 @@
     "Main.ItoL2Theory::itoL2.exists_martingale_sample",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
     "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
@@ -15738,7 +15736,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "16 sorry: tendsto_lintegral_energy, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, lintegral_sup_sq_le, tendsto_movingAverage, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "15 sorry: tendsto_lintegral_energy, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, lintegral_sup_sq_le, tendsto_movingAverage, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16043,7 +16041,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -16058,7 +16056,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.condExp_isL2ItoIntegral — subgoal of L2.M, martingale property (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -16493,7 +16490,6 @@
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Theorem52PathSteps"
    ],
@@ -16816,15 +16812,15 @@
    ],
    "detail": "sorry: itoL2.exists_martingale_sample — subgoal of L2.BDG, the sampled process is a discrete martingale (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.3,
+    "score": 79.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "125 tokens; 2 binders; cites 4; 1 more unfinished underneath; heavy: BDG",
+    "reason": "125 tokens; 2 binders; cites 4; heavy: BDG",
     "features": {
      "tokens": 125,
      "binders": 2,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "BDG"
      ],
@@ -17164,10 +17160,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.isL2ItoIntegral_unique"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17176,11 +17170,10 @@
    "doc": "**Subgoal** (L2.M, uniqueness): the `L²` stochastic integral at a time `t ∈ [0, T]` is unique up to `ℙ_x`-null sets.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -17194,26 +17187,8 @@
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.isL2ItoIntegral_unique — subgoal of L2.M, uniqueness (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 41.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "69 tokens; 0 binders; cites 7",
-    "features": {
-     "tokens": 69,
-     "binders": 0,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.isL2ItoIntegral_unique — subgoal of L2.M, uniqueness (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
@@ -17526,15 +17501,15 @@
    ],
    "detail": "sorry: itoL2.lintegral_sup_elementary_le — subgoal of L2.E, Doob for elementary processes (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.8,
+    "score": 80.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "98 tokens; 2 binders; cites 3; 7 more unfinished underneath; heavy: Doob",
+    "reason": "98 tokens; 2 binders; cites 3; 6 more unfinished underneath; heavy: Doob",
     "features": {
      "tokens": 98,
      "binders": 2,
      "uses": 3,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "Doob"
      ],
@@ -17585,15 +17560,15 @@
    ],
    "detail": "sorry: itoL2.lintegral_sup_sq_finite_le — subgoal of L2.BDG, finite time sets (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 74.2,
+    "score": 72.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "112 tokens; 3 binders; cites 2; 2 more unfinished underneath; heavy: BDG, Doob",
+    "reason": "112 tokens; 3 binders; cites 2; 1 more unfinished underneath; heavy: BDG, Doob",
     "features": {
      "tokens": 112,
      "binders": 3,
      "uses": 2,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "BDG",
       "Doob"
@@ -17651,15 +17626,15 @@
    ],
    "detail": "sorry: itoL2.lintegral_sup_sq_le — subgoal of L2.BDG, `p = 2` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 78.8,
+    "score": 77.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "59 tokens; 2 binders; cites 6; 4 more unfinished underneath; heavy: BDG",
+    "reason": "59 tokens; 2 binders; cites 6; 3 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 59,
      "binders": 2,
      "uses": 6,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "BDG"
      ],
@@ -19109,12 +19084,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 29 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 28 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19354,12 +19329,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 85 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 86,
+     "deep": 85,
      "heavy": [
       "Itô integral"
      ],
@@ -19982,7 +19957,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Theorem52PathSteps"
    ],
@@ -20171,15 +20145,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.5,
+    "score": 65.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "129 tokens; 5 binders; cites 5; 5 more unfinished underneath",
+    "reason": "129 tokens; 5 binders; cites 5; 4 more unfinished underneath",
     "features": {
      "tokens": 129,
      "binders": 5,
      "uses": 5,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20242,15 +20216,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.8,
+    "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "95 tokens; 3 binders; cites 3; 5 more unfinished underneath",
+    "reason": "95 tokens; 3 binders; cites 3; 4 more unfinished underneath",
     "features": {
      "tokens": 95,
      "binders": 3,
      "uses": 3,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20319,12 +20293,12 @@
     "score": 96.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "101 tokens; 3 binders; cites 7; 11 more unfinished underneath; heavy: BDG",
+    "reason": "101 tokens; 3 binders; cites 7; 10 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 101,
      "binders": 3,
      "uses": 7,
-     "deep": 11,
+     "deep": 10,
      "heavy": [
       "BDG"
      ],
@@ -20388,15 +20362,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_stopped — subgoal of P53.D, `D_m^R → 0` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 93.3,
+    "score": 91.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "107 tokens; 5 binders; cites 4; 8 more unfinished underneath; heavy: BDG",
+    "reason": "107 tokens; 5 binders; cites 4; 7 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 107,
      "binders": 5,
      "uses": 4,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "BDG"
      ],
@@ -20541,15 +20515,15 @@
    ],
    "detail": "sorry: proposition_5_3.bdg_two — subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 71.3,
+    "score": 69.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "65 tokens; 4 binders; cites 1; 7 more unfinished underneath; heavy: BDG, Burkholder",
+    "reason": "65 tokens; 4 binders; cites 1; 6 more unfinished underneath; heavy: BDG, Burkholder",
     "features": {
      "tokens": 65,
      "binders": 4,
      "uses": 1,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "BDG",
       "Burkholder"
@@ -20786,12 +20760,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 18 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 17 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20859,12 +20833,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 28 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 27 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 28,
+     "deep": 27,
      "heavy": [
       "Itô integral"
      ],
@@ -22508,15 +22482,15 @@
    ],
    "detail": "sorry: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 96.0,
+    "score": 94.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "90 tokens; 6 binders; cites 5; 8 more unfinished underneath; heavy: BDG",
+    "reason": "90 tokens; 6 binders; cites 5; 7 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 90,
      "binders": 6,
      "uses": 5,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "BDG"
      ],
@@ -90737,7 +90711,7 @@
   "blocked": {
    "T1": 1,
    "T2": 9,
-   "T3": 25,
+   "T3": 24,
    "T4": 35,
    "T5": 27
   }

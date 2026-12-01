@@ -955,14 +955,49 @@ up to `ℙ_x`-null sets. -/
 theorem isL2ItoIntegral_unique (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
     (ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (hI' : IsL2ItoIntegral x H t I') : I =ᵐ[CanonicalWienerSpace.P (T := T) x] I' := by
-  have := @lintegral_elementaryIntegral_sub_sq
-  have := @lintegral_sub_sq_le_two_mul.{0}
-  have := @aemeasurable_lintegral_sub_of_isProgressive
-  have := @isProgressive_elementaryValue
-  have := @eLpNorm_two_sq.{0}
-  have := @ae_eq_of_tendsto_eLpNorm.{0}
-  have := @memLp_elementaryIntegral
-  sorry
+  obtain ⟨hH, hI2, -, k, s, ξ, hs, hξ, hξ2, hE, hL⟩ := hI
+  obtain ⟨-, hI2', -, k', s', ξ', hs', hξ', hξ2', hE', hL'⟩ := hI'
+  have hX : ∀ n, AEStronglyMeasurable (IsItoIntegral.elementaryIntegral (s n) (ξ n))
+      (CanonicalWienerSpace.P (T := T) x) := fun n =>
+    (memLp_elementaryIntegral x (hs n).1 (hs n).2.1 (by rw [(hs n).2.2]; exact ht.2) (hξ n)
+      (hξ2 n)).aestronglyMeasurable
+  have hY : ∀ n, AEStronglyMeasurable (IsItoIntegral.elementaryIntegral (s' n) (ξ' n))
+      (CanonicalWienerSpace.P (T := T) x) := fun n =>
+    (memLp_elementaryIntegral x (hs' n).1 (hs' n).2.1 (by rw [(hs' n).2.2]; exact ht.2)
+      (hξ' n) (hξ2' n)).aestronglyMeasurable
+  have hE'' : Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+      ‖H u ω - IsItoIntegral.elementaryValue (s' n) (ξ' n) u ω‖ₑ ^ 2)
+      ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+    simpa only [enorm_sub_rev] using hE'
+  have hbd : ∀ n, eLpNorm (IsItoIntegral.elementaryIntegral (s n) (ξ n) -
+      IsItoIntegral.elementaryIntegral (s' n) (ξ' n)) 2 (CanonicalWienerSpace.P (T := T) x) ^ 2
+      ≤ 2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+          ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
+          ∂CanonicalWienerSpace.P (T := T) x +
+        2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+          ‖H u ω - IsItoIntegral.elementaryValue (s' n) (ξ' n) u ω‖ₑ ^ 2)
+          ∂CanonicalWienerSpace.P (T := T) x := by
+    intro n
+    rw [eLpNorm_two_sq _ _ ((hX n).sub (hY n))]
+    simp only [Pi.sub_apply]
+    rw [lintegral_elementaryIntegral_sub_sq x ht (hs n).1 (hs n).2.1 (hs n).2.2 (hs' n).1
+      (hs' n).2.1 (hs' n).2.2 (hξ n) (hξ' n) (hξ2 n) (hξ2' n)]
+    have hm := aemeasurable_lintegral_sub_of_isProgressive x t
+      (isProgressive_elementaryValue (hξ n)) hH
+    exact lintegral_sub_sq_le_two_mul _ _ hm.1 hm.2
+  have hsq : Tendsto (fun n => eLpNorm (IsItoIntegral.elementaryIntegral (s n) (ξ n) -
+      IsItoIntegral.elementaryIntegral (s' n) (ξ' n)) 2 (CanonicalWienerSpace.P (T := T) x) ^ 2)
+      atTop (𝓝 0) := by
+    have hu := (ENNReal.Tendsto.const_mul hE (a := 2) (Or.inr ENNReal.ofNat_ne_top)).add
+      (ENNReal.Tendsto.const_mul hE'' (a := 2) (Or.inr ENNReal.ofNat_ne_top))
+    simp only [mul_zero, add_zero] at hu
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu
+      (fun n => zero_le) hbd
+  have hXY := ((ENNReal.continuous_rpow_const (y := ((2 : ℕ) : ℝ)⁻¹)).tendsto 0).comp hsq
+  simp only [Function.comp_def, ENNReal.pow_rpow_inv_natCast two_ne_zero] at hXY
+  rw [ENNReal.zero_rpow_of_pos (by norm_num)] at hXY
+  exact ae_eq_of_tendsto_eLpNorm hX hY hI2.aestronglyMeasurable hI2'.aestronglyMeasurable
+    hL hL' hXY
 
 /-- **Subgoal** (L2.M, the isometry for the `L²` integral): `E I(t)² = E ∫_0^t |H(s)|² ds`. -/
 theorem lintegral_sq_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
