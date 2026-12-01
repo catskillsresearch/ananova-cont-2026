@@ -537,11 +537,16 @@ theorem memLp_of_norm_le_rpow {g : Rd 10 → ℝ} (hg : AEStronglyMeasurable g) 
 `0`)). -/
 theorem memLp_counterexample :
     MemLp counterexample 1 ∧ MemLp counterexample (ENNReal.ofReal (3 / 2)) := by
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @counterexample_eq_zero
-  have := @integrableOn_ball_rpow
-  have := @exponents
-  sorry
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 0 (by norm_num)
+  have hb : ∀ x : Rd 10, x ≠ 0 → ‖counterexample x‖ ≤ C * ‖x‖ ^ (-(4 : ℝ)) := fun x hx => by
+    simpa [norm_iteratedFDeriv_zero] using hC x hx
+  have hz : ∀ x : Rd 10, 2 < ‖x‖ → counterexample x = 0 := fun x hx =>
+    counterexample_eq_zero hx.le
+  have hm : AEStronglyMeasurable counterexample :=
+    (bump.contDiff (n := 0)).continuous.measurable.mul
+      (measurable_norm.pow_const _) |>.aestronglyMeasurable
+  refine ⟨?_, memLp_of_norm_le_rpow hm hb hz (by norm_num) (by norm_num)⟩
+  simpa using memLp_of_norm_le_rpow hm hb hz one_pos (by norm_num)
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`)). -/
 theorem memLp_gradient_counterexample (i : Fin 10) :
