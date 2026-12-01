@@ -595,10 +595,7 @@ time `τ_R` for the raw natural filtration (`measurableSet_le_exitTime`, extende
 and joint measurability of the path in `(u, ω)`. -/
 theorem isProgressive_stoppedIntegrand {G : Rd d → Rd d} (hG : Measurable G) (R : ℝ) :
     IsProgressive (stoppedIntegrand (T := T) (fun u ω => G (CanonicalWienerSpace.path ω u)) R) := by
-  have := @measurableSet_le_exitTime
-  have := @isProgressive_comp_path_of_measurable
-  have := @isProgressive_stoppedIntegrand_of
-  sorry
+  exact isProgressive_stoppedIntegrand_of (isProgressive_comp_path_of_measurable hG) R
 
 /-- **Subgoal** (P53.C, stopping twice): for `R ≤ R'`, stopping at `τ_{R'}` and then at `τ_R`
 is stopping at `τ_R`. -/
