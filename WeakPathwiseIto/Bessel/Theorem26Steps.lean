@@ -6410,6 +6410,18 @@ theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
           rw [show (fun x => f x - φ n x) = f - fun x => φ n x from rfl, eLpNorm_sub_comm]
           rw [← mul_assoc, mul_comm (C : ℝ≥0∞) 2]; rfl
 
+/-- **Subgoal** (Theorem 2.6, T4.5a: weak derivatives only see `f` up to a.e. equality: if
+`D^α f = g` weakly and `f₁ = f` a.e., then `D^α f₁ = g` weakly). -/
+theorem isWeakDerivative_congr_ae_left {d : ℕ} {α : Fin d → ℕ} {f f' g : Rd d → ℝ}
+    (h : IsWeakDerivative α f g) (hff' : f' =ᵐ[volume] f) : IsWeakDerivative α f' g := by
+  obtain ⟨hf, hg, hi⟩ := h
+  refine ⟨hf.congr hff'.symm, hg, fun φ hφ hφc => ?_⟩
+  rw [← hi φ hφ hφc]
+  refine integral_congr_ae ?_
+  filter_upwards [hff'] with x hx
+  rw [hx]
+
+
 /-- **Subgoal** (Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}`). -/
 theorem memW_one_of_bessel {d : ℕ} {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0, ∀ F : Rd d → ℝ, F ∈ BesselSpace d 1 (ENNReal.ofReal p) →

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T12:09:42Z  
-**`sorry` occurrences:** 64 · 28 open · 46 blocked · 1052 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 36, 'provisional': 6, 'done': 974} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T12:13:44Z  
+**`sorry` occurrences:** 64 · 28 open · 46 blocked · 1053 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 36, 'provisional': 6, 'done': 975} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -340,6 +340,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz` | subgoal of Theorem 2.6, T2.6i, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add` | subgoal of Theorem 2.6, T5.1b: weak derivatives are additive: if `∂^α f = g` and `∂^α f' = g'` weakly then `∂^α (f + f' | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single` | subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left` | subgoal of Theorem 2.6, T4.5a: weak derivatives only see `f` up to a.e. equality: if `D^α f = g` weakly and `f₁ = f` a.e., then `D^α f₁ = g` weakly | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify` | subgoal of Theorem 2.6, T5.1e.7: for `|α| ≤ 1`, `D^α (f ⋆ ψ | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg` | subgoal of Theorem 2.6, T5.1b2: weak derivatives are odd: `D^α(-f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single` | subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices | 0 |

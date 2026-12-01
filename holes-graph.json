@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:09:42Z",
+ "updated": "2026-12-01T12:13:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 64,
  "counts": {
   "open": 28,
   "blocked": 46,
   "provisional": 16,
-  "done": 1052
+  "done": 1053
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 36,
   "provisional": 6,
-  "done": 974
+  "done": 975
  },
  "untagged": [],
  "legend": {
@@ -8530,7 +8530,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 222
+    "theorem": 223
    },
    "paperGoal": false,
    "verified": false,
@@ -8656,6 +8656,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
@@ -12786,6 +12787,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.isWeakDerivative_add_single — subgoal of Theorem 2.6, T6.2 helper, weak derivatives compose across multi-indices (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "label": "isWeakDerivative_congr_ae_left",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.5a: weak derivatives only see `f` up to a.e. equality: if `D^α f = g` weakly and `f₁ = f` a.e., then `D^α f₁ = g` weakly",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.5a: weak derivatives only see `f` up to a.e. equality: if `D^α f = g` weakly and `f₁ = f` a.e., then `D^α f₁ = g` weakly).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_congr_ae_left — subgoal of Theorem 2.6, T4.5a: weak derivatives only see `f` up to a.e. equality: if `D^α f = g` weakly and `f₁ = f` a.e., then `D^α f₁ = g` weakly (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
@@ -48815,6 +48849,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "hard"
   },
@@ -53487,6 +53526,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
@@ -77190,6 +77234,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "hard"
   },
@@ -81330,6 +81379,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "hard"
   },
@@ -84036,6 +84090,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
    "kind": "hard"
   },
   {
@@ -87209,6 +87268,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg"
   },
   {
@@ -88738,6 +88801,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
@@ -96577,6 +96644,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_neg"
   },
   {
@@ -97294,6 +97365,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
