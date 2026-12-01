@@ -992,12 +992,22 @@ theorem ae_stopped_consistent (x₀ : Rd d) {G : Rd d → Rd d} (hG : Measurable
     (hc' : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => JR' t ω) (Icc 0 T)) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ t ∈ Icc 0 T,
       ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → JR t ω = JR' t ω := by
-  have := @isL2ItoIntegral_sub
-  have := @ae_eq_zero_of_eq_zero_before_exitTime
-  have := @stoppedIntegrand_stoppedIntegrand
-  have := @exitTime_mono
-  have := @ae_forall_of_continuousOn.{0}
-  sorry
+  have hRR' : (R : ℝ) ≤ R' := Nat.cast_le.mpr hRR
+  -- `J^R - J^{R'}` integrates an integrand vanishing on `{u ≤ τ_R}`
+  have hfix : ∀ t ∈ Icc 0 T, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → JR t ω = JR' t ω := by
+    intro t ht
+    have h := itoL2.isL2ItoIntegral_sub x₀ (hJ t ht) (hJ' t ht)
+    have h0 := ae_eq_zero_of_eq_zero_before_exitTime x₀ (R := (R : ℝ)) (fun u ω hu => by
+      have hu' := hu.trans (exitTime_mono hRR' ω)
+      simp only [stoppedIntegrand, hu, hu']
+      simp) ht h
+    filter_upwards [h0] with ω hω hτ
+    have := hω hτ
+    simp only [Pi.sub_apply] at this
+    linarith
+  exact ae_forall_of_continuousOn (T := T)
+    (σ := CanonicalWienerSpace.exitTime (T := T) (R : ℝ)) hc hc' hfix
 
 /-- **Subgoal** (P53.C, gluing): consistent, almost surely continuous `J^R` with `τ_R = ∞` for
 some `R` define a continuous `J` with `J = J^R` on `{t ≤ τ_R}` (take `J := J^{R(ω)}` for the least

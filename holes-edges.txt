@@ -3165,6 +3165,7 @@ Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.Proposition53Pro
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le
+Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -hard-> Main.ItoL2Theory
@@ -3528,7 +3529,6 @@ Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipsch
 Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub
 Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
 Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub -hard-> Main.Proposition53Proof
-Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent
 Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
 Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum
@@ -3601,7 +3601,6 @@ Main.Proposition53Proof::proposition_5_3.path_eq_ite -uses-> Main.Proposition53P
 Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum -uses-> Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq
 Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand -hard-> Main.Proposition53Proof
-Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand -uses-> Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent
 Main.Proposition53Proof::proposition_5_3.summable_mesh -uses-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.Proposition53Proof::proposition_5_3.summable_mesh -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.summable_mesh -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub

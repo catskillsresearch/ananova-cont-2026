@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:12:29Z",
+ "updated": "2026-12-01T08:13:16Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 82,
+ "sorryCount": 81,
  "counts": {
   "open": 28,
-  "blocked": 64,
+  "blocked": 63,
   "provisional": 18,
-  "done": 959
+  "done": 960
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 28,
-  "blocked": 54,
+  "blocked": 53,
   "provisional": 8,
-  "done": 881
+  "done": 882
  },
  "untagged": [],
  "legend": {
@@ -19536,12 +19536,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 47 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 46 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 47,
+     "deep": 46,
      "heavy": [
       "Itô integral"
      ],
@@ -19918,11 +19918,10 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
-    "ae_stopped_consistent",
     "exists_isLocalItoIntegral",
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
@@ -20029,7 +20028,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
@@ -20039,7 +20037,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "8 sorry: exists_polar_E1, lintegral_stopped_le_potential, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
+   "detail": "7 sorry: exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20223,10 +20221,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_stopped_consistent"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20235,24 +20231,22 @@
    "doc": "**Subgoal** (P53.C, consistency of the stopped integrals): for `R ≤ R'`, `J^R = J^{R'}` almost surely on `{t ≤ τ_R}`, simultaneously for `t ∈ [0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
     "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-    "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
@@ -20260,28 +20254,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 59.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "129 tokens; 5 binders; cites 5",
-    "features": {
-     "tokens": 129,
-     "binders": 5,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
@@ -20932,7 +20906,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20956,7 +20930,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -56443,6 +56416,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
    "kind": "uses"
   },
@@ -58258,11 +58236,6 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
    "kind": "uses"
   },
@@ -58620,11 +58593,6 @@
    "from": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
@@ -86699,6 +86667,10 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
    "to": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand"
   },
   {
@@ -86720,10 +86692,6 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
@@ -86875,7 +86843,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent"
+   "to": "Main.Proposition53Proof"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
@@ -92387,15 +92355,15 @@
    "T1": 0,
    "T2": 0,
    "T3": 8,
-   "T4": 17,
-   "T5": 3
+   "T4": 16,
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 12,
    "T4": 23,
-   "T5": 18
+   "T5": 17
   }
  }
 }
