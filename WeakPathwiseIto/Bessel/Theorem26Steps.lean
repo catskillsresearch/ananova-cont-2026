@@ -8326,7 +8326,25 @@ theorem rieszStein_bound {d : ℕ} {p : ℝ} (hp : 1 < p) :
       MemLp (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) ∧
         eLpNorm (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) volume ≤
           C * eLpNorm f (ENNReal.ofReal p) volume := by
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hR : ∀ j : Fin d, ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j f) (ENNReal.ofReal p) ∧
+        eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
+          C * eLpNorm f (ENNReal.ofReal p) volume :=
+    fun j => memLp_rieszTransform (Fin.pos j) j hp
+  choose CR hCR using hR
+  refine ⟨∑ j, 2 * CR j, fun j f hf => ?_⟩
+  obtain ⟨hTm, hTle⟩ := eLpNorm_steinOperator_le hp1 hf
+  obtain ⟨hm, hle⟩ := hCR j _ hTm
+  refine ⟨hm, hle.trans ?_⟩
+  calc (CR j : ℝ≥0∞) * eLpNorm (steinOperator d f) (ENNReal.ofReal p) volume
+      ≤ CR j * (2 * eLpNorm f (ENNReal.ofReal p) volume) := by gcongr
+    _ = ((2 * CR j : ℝ≥0) : ℝ≥0∞) * eLpNorm f (ENNReal.ofReal p) volume := by push_cast; ring
+    _ ≤ _ := by
+        gcongr
+        exact Finset.single_le_sum (f := fun j => 2 * CR j) (fun _ _ => zero_le)
+          (Finset.mem_univ j)
 
 /-- **Subgoal** (Theorem 2.6, T6.6e: `‖F‖_{𝓛^p_{k+1}} ≲ ‖F‖_{W^{k+1,p}}`. With `F = g_k ⋆ f_0`,
 `∂_j F = g_k ⋆ h_j` (induction hypothesis), T5.3 gives `F = g_{k+1} ⋆ w`,
