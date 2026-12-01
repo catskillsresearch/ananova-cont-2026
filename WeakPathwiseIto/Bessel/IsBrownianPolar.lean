@@ -35,6 +35,51 @@ theorem mono {S S' : Set (Rd d)} (h : S ⊆ S') (hS' : IsBrownianPolar d T S') :
   obtain ⟨t, ht, hS⟩ := hω
   exact ⟨t, ht, h hS⟩
 
+/-- **Subgoal** (Thm 4.2.1 route, A1): for `S ⊆ U` with `U` open,
+`ℙ_y(hit S during [0, T]) ≤ e^T e_U(y)` (`hitEvent_mono`, then E4 `hitProb_le_eqPotT`). -/
+theorem hitProb_le_of_subset_isOpen {S U : Set (Rd d)} (hSU : S ⊆ U) (hU : IsOpen U)
+    (y : Rd d) :
+    CanonicalWienerSpace.P (T := T) y (brownianHitting.hitEvent d T S) ≤
+      ENNReal.ofReal (Real.exp T) * brownianHitting.eqPotT T U y := by
+  have := @brownianHitting.hitEvent_mono
+  have := @brownianHitting.hitProb_le_eqPotT
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, A2): for a `(1,2)`-null `S` and `T ≥ 0`, the hitting
+probability is dominated by measurable functions of arbitrarily small `L²` norm. Sketch: G2 with
+`ε e^{-2T}` gives open `U ⊇ S`; take `g = e^T e_U` (E5 measurable, A1 dominates,
+`∫ g² = e^{2T} ∫ e_U² < ε`). -/
+theorem exists_measurable_dominating_hitProb (hT : 0 ≤ T) {S : Set (Rd d)}
+    (h : besselCapacity.IsNull d 1 2 S) {ε : ℝ≥0∞} (hε : 0 < ε) :
+    ∃ g : Rd d → ℝ≥0∞, Measurable g ∧
+      (fun y => CanonicalWienerSpace.P (T := T) y (brownianHitting.hitEvent d T S)) ≤ g ∧
+      ∫⁻ y, g y ^ 2 < ε := by
+  have := @brownianHitting.exists_open_lintegral_eqPotT_lt
+  have := @brownianHitting.measurable_eqPotT
+  have := @hitProb_le_of_subset_isOpen
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, B1): no time in `[0, T]` is `≥ s` when `s > T`, so visiting
+`S` during `[s, T]` is impossible. -/
+theorem hitAfter_eq_empty_of_lt {s : ℝ} (hTs : T < s) (S : Set (Rd d)) :
+    {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} = ∅ := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, B2; Markov property at time `s`): if a Borel `S` is a.e. not
+hit during `[0, T]`, then for `0 < s ≤ T` and every start `x`, `S` is a.s. not visited during
+`[s, T]`. Sketch: P2 rewrites the event as `θ_s⁻¹ hitEvent (T - s) S`; P3 (horizon monotonicity)
+gives a.e. non-hitting on `[0, T - s]`; the hitting event is analytic; P5 concludes. -/
+theorem measure_hitAfter_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
+    (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0)
+    {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) (x : Rd d) :
+    CanonicalWienerSpace.P (T := T) x
+      {ω | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} = 0 := by
+  have := @brownianHitting.hitAfter_eq_preimage_shift
+  have := @brownianHitting.ae_hitting_horizon_mono
+  have := @brownianHitting.analyticSet_hitEvent
+  have := @brownianHitting.measure_shift_preimage_eq_zero
+  sorry
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel
 `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability
 `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion,
@@ -42,11 +87,9 @@ theorem mono {S S' : Set (Rd d)} (h : S ⊆ S') (hS' : IsBrownianPolar d T S') :
 theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : besselCapacity.IsNull d 1 2 S) :
     ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0 := by
-  have := @brownianHitting.exists_open_lintegral_eqPotT_lt
-  have := @brownianHitting.hitProb_le_eqPotT
-  have := @brownianHitting.measurable_eqPotT
+  -- Sketch: `T < 0` is trivial (no times); otherwise G3 with the dominating functions of A2.
+  have := @exists_measurable_dominating_hitProb
   have := @brownianHitting.ae_eq_zero_of_forall_le
-  have := @brownianHitting.hitEvent_mono
   sorry
 
 /-- **Subgoal** (Markov property at a small time `s` and absolute continuity of the law of
@@ -54,11 +97,11 @@ theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
 theorem of_ae_hitting_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0) :
     IsBrownianPolar d T S := by
+  -- Sketch: P1 writes the event as `⋃_n {visit during [1/(n+1), T]}`; each piece is null by B2
+  -- (if `1/(n+1) ≤ T`) or empty by B1; countable union of null sets.
   have := @brownianHitting.hitPos_eq_iUnion
-  have := @brownianHitting.hitAfter_eq_preimage_shift
-  have := @brownianHitting.ae_hitting_horizon_mono
-  have := @brownianHitting.nullMeasurableSet_hitEvent
-  have := @brownianHitting.measure_shift_preimage_eq_zero
+  have := @hitAfter_eq_empty_of_lt
+  have := @measure_hitAfter_eq_zero
   sorry
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11]
