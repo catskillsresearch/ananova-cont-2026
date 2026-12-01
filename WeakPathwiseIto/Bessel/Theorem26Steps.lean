@@ -1277,6 +1277,21 @@ theorem tendsto_integral_sin_mul_div (a : ℝ) :
   · rw [sign_pos ha, SignType.coe_one, mul_one]
     exact tendsto_integral_sin_div.comp (tendsto_id.const_mul_atTop ha)
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π`). -/
+theorem integral_abs_mul_gaussian :
+    ∫ t : ℝ, |t| * Real.exp (-Real.pi * t ^ 2) = 1 / Real.pi := by
+  have h1 : ∫ t : ℝ, |t| * Real.exp (-Real.pi * t ^ 2) =
+      ∫ t : ℝ, (fun s : ℝ => s * Real.exp (-Real.pi * s ^ 2)) |t| := by
+    congr 1 with t; simp only [sq_abs]
+  have h2 : ∫ t in Ioi (0 : ℝ), t * Real.exp (-Real.pi * t ^ 2) =
+      ∫ t in Ioi (0 : ℝ), t ^ (1 : ℝ) * Real.exp (-Real.pi * t ^ (2 : ℝ)) := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
+    simp only [Real.rpow_one, Real.rpow_two]
+  rw [h1, integral_comp_abs (f := fun s : ℝ => s * Real.exp (-Real.pi * s ^ 2))]
+  rw [h2, integral_rpow_mul_exp_neg_mul_rpow two_pos (by norm_num) Real.pi_pos]
+  norm_num [Real.Gamma_one, Real.rpow_neg_one]
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

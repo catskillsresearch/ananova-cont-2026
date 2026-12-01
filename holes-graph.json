@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T03:54:16Z",
+ "updated": "2026-12-01T04:07:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 812
+  "done": 813
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 736
+  "done": 737
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 138
+    "theorem": 139
    },
    "paperGoal": false,
    "verified": false,
@@ -8091,6 +8091,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
@@ -10134,6 +10135,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_Ioi_sin_mul_exp — subgoal of Theorem 2.6, T2.4c2b: `∫_0^∞ sin u e^{-ut} dt = sin u / u` for `u > 0` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "label": "integral_abs_mul_gaussian",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_abs_mul_gaussian — subgoal of Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -46557,6 +46591,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "kind": "hard"
   },
@@ -50289,6 +50328,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -72407,6 +72451,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "kind": "hard"
   },
@@ -75867,6 +75916,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "kind": "hard"
   },
@@ -77873,6 +77927,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
    "kind": "hard"
   },
   {
@@ -80424,6 +80483,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
   },
   {
@@ -81577,6 +81640,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
@@ -88784,6 +88851,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere"
   },
   {
@@ -89409,6 +89480,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
