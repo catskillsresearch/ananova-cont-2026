@@ -1162,7 +1162,37 @@ theorem tendsto_lintegral_of_bounded (x : Rd d) (t : ℝ)
       Tendsto (fun n => f n u ω) atTop (𝓝 (h u ω))) :
     Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖f n u ω - h u ω‖ₑ ^ 2)
       ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  set B : ℝ≥0∞ := (ENNReal.ofReal C + ENNReal.ofReal C) ^ 2
+  have hBt : B ≠ ∞ := by simp [B]
+  have hpt : ∀ n u ω, ‖f n u ω - h u ω‖ₑ ^ 2 ≤ B := fun n u ω => by
+    have h1 : ‖f n u ω‖ₑ ≤ ENNReal.ofReal C := by
+      rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (hfC n u ω)
+    have h2 : ‖h u ω‖ₑ ≤ ENNReal.ofReal C := by
+      rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (hhC u ω)
+    exact pow_le_pow_left' ((enorm_sub_le).trans (add_le_add h1 h2)) 2
+  have hin : ∀ ω, Tendsto (fun n => ∫⁻ u in Ioc 0 t, ‖f n u ω - h u ω‖ₑ ^ 2) atTop (𝓝 0) := by
+    intro ω
+    have := tendsto_lintegral_of_dominated_convergence' (μ := volume.restrict (Ioc 0 t))
+      (F := fun n u => ‖f n u ω - h u ω‖ₑ ^ 2) (f := fun _ => 0) (fun _ => B)
+      (fun n => (aemeasurable_lintegral_sub_of_isProgressive x t (hf n) hh).2 ω)
+      (fun n => ae_of_all _ fun u => hpt n u ω)
+      (by simpa using ENNReal.mul_ne_top hBt ENNReal.ofReal_ne_top) ((hlim ω).mono fun u hu => by
+        have h0 : Tendsto (fun n => f n u ω - h u ω) atTop (𝓝 0) := by
+          simpa using hu.sub_const (h u ω)
+        simpa using (ENNReal.Tendsto.pow (n := 2) (continuous_enorm.tendsto 0 |>.comp h0)))
+    simpa using this
+  have := tendsto_lintegral_of_dominated_convergence' (μ := CanonicalWienerSpace.P (T := T) x)
+    (F := fun n ω => ∫⁻ u in Ioc 0 t, ‖f n u ω - h u ω‖ₑ ^ 2) (f := fun _ => 0)
+    (fun _ => B * volume (Ioc 0 t))
+    (fun n => (aemeasurable_lintegral_sub_of_isProgressive x t (hf n) hh).1)
+    (fun n => ae_of_all _ fun ω => by
+      calc ∫⁻ u in Ioc 0 t, ‖f n u ω - h u ω‖ₑ ^ 2 ≤ ∫⁻ _ in Ioc 0 t, B :=
+            lintegral_mono fun u => hpt n u ω
+        _ = B * volume (Ioc 0 t) := by simp)
+    (by simp [ENNReal.mul_eq_top, hBt])
+    (ae_of_all _ hin)
+  simpa using this
 
 /-- **Subgoal** (L2.E, the moving average `H_n(u) = n ∫_{(u - 1/n) ∨ 0}^u H(v) dv`). -/
 def movingAverage (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
