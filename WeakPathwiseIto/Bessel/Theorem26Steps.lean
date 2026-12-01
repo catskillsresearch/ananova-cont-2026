@@ -6304,6 +6304,33 @@ theorem rieszTransform_sub_ae {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp :
   rw [h.limUnder_eq, hLf.limUnder_eq, hLg.limUnder_eq]
 
 
+/-- **Subgoal** (Theorem 2.6, T4.4d1: for `f ∈ L^p`, `p ≥ 1`, the Stein series
+`∑ A_m (g_{2m} ⋆ f)(x)` converges for a.e. `x` (T3.4a, T3.2; as in T3.4b)). -/
+theorem ae_summable_stein {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ} (hf : MemLp f p) :
+    ∀ᵐ x ∂volume, Summable fun m : ℕ =>
+      steinCoeff m * BesselSpace.potential d (2 * m) f x := by
+  set h : ℕ → Rd d → ℝ := fun m x => steinCoeff m * BesselSpace.potential d (2 * m) f x
+    with hh
+  have hA : HasSum steinCoeff 1 := hasSum_steinCoeff
+  have hnorm : ∀ m, eLpNorm (h m) p volume ≤
+      ENNReal.ofReal (steinCoeff m) * eLpNorm f p volume := by
+    intro m
+    have : h m = steinCoeff m • BesselSpace.potential d (2 * m) f := by
+      funext x; simp [h, smul_eq_mul]
+    rw [this, eLpNorm_const_smul, Real.enorm_eq_ofReal (steinCoeff_nonneg m)]
+    exact mul_le_mul_of_nonneg_left (memLp_potential_two_mul m hp hf).2 zero_le
+  have hsumA : ∑' m, ENNReal.ofReal (steinCoeff m) = 1 := by
+    rw [← ENNReal.ofReal_tsum_of_nonneg steinCoeff_nonneg hA.summable, hA.tsum_eq,
+      ENNReal.ofReal_one]
+  have htsum : ∑' m, eLpNorm (h m) p volume ≤ eLpNorm f p volume := by
+    calc ∑' m, eLpNorm (h m) p volume
+        ≤ ∑' m, ENNReal.ofReal (steinCoeff m) * eLpNorm f p volume := ENNReal.tsum_le_tsum hnorm
+      _ = eLpNorm f p volume := by rw [ENNReal.tsum_mul_right, hsumA, one_mul]
+  filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top hp
+    (htsum.trans_lt hf.eLpNorm_lt_top).ne] with x hx
+  exact hx.of_norm
+
+
 /-- **Subgoal** (Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f) = -R_j (T f)` weakly (T4.1–
 T4.3, T2.9, T3.4)). -/
 theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)

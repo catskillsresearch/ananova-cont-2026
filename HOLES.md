@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:50:36Z  
-**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1045 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 967} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:52:00Z  
+**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1046 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 968} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -229,6 +229,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp` | subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero` | subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.9p, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein` | subgoal of Theorem 2.6, T4.4d1: for `f ∈ L^p`, `p ≥ 1`, the Stein series `∑ A_m (g_{2m} ⋆ f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation` | subgoal of Theorem 2.6, T2.7b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv` | subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. | 0 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one` | subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young | 1 |
