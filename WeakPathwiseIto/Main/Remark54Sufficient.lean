@@ -342,7 +342,28 @@ theorem lintegral_compl_kernel_ge {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈
 theorem tsum_le_of_antitone_step {θ γ : ℝ} (hθ : 0 ≤ θ) (hγ : 0 < γ) (hθγ : γ = 1 + -θ)
     {lam x y : ℝ≥0∞} (hl0 : lam ≠ 0) (hyx : y ≤ x) (hx : x ≠ ⊤) :
     y ^ γ ≤ lam ^ γ * x ^ γ + lam ^ (-θ) * (if x = 0 then 0 else y * x ^ (-θ)) := by
-  sorry
+  by_cases hx0 : x = 0
+  · have : y = 0 := le_antisymm (hx0 ▸ hyx) bot_le
+    simp [this, ENNReal.zero_rpow_of_pos hγ]
+  simp only [hx0, ↓reduceIte]
+  by_cases hy : y < lam * x
+  · calc y ^ γ ≤ (lam * x) ^ γ := ENNReal.rpow_le_rpow hy.le hγ.le
+      _ = lam ^ γ * x ^ γ := ENNReal.mul_rpow_of_nonneg _ _ hγ.le
+      _ ≤ _ := le_self_add
+  · push Not at hy
+    have hlx : lam * x ≠ 0 := mul_ne_zero hl0 hx0
+    have hy0 : y ≠ 0 := fun h => hlx (le_antisymm (h ▸ hy) bot_le)
+    have hyt : y ≠ ⊤ := ne_top_of_le_ne_top hx hyx
+    have e : y ^ γ = y * y ^ (-θ) := by
+      rw [hθγ, ENNReal.rpow_add _ _ hy0 hyt, ENNReal.rpow_one]
+    have h2 : y ^ (-θ) ≤ (lam * x) ^ (-θ) := by
+      rw [ENNReal.rpow_neg, ENNReal.rpow_neg]
+      exact ENNReal.inv_le_inv.2 (ENNReal.rpow_le_rpow hy hθ)
+    calc y ^ γ = y * y ^ (-θ) := e
+      _ ≤ y * (lam * x) ^ (-θ) := by gcongr
+      _ = lam ^ (-θ) * (y * x ^ (-θ)) := by
+        rw [ENNReal.mul_rpow_of_ne_zero hl0 hx0]; ring
+      _ ≤ _ := le_add_self
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.2b: index shift
 `∑_k f_k T^k = T ∑_k f_{k+1} T^k` over `ℤ`). -/
