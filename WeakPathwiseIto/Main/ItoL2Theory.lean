@@ -1030,7 +1030,15 @@ theorem iSup_Icc_eq_iSup_dyadic {f : ℝ → ℝ} (hT : 0 ≤ T) (hf : Continuou
 /-- **Subgoal** (L2.BDG, the dyadic maxima increase with `n`; the grids are nested). -/
 theorem monotone_iSup_dyadic (f : ℝ → ℝ) :
     Monotone fun n : ℕ => ⨆ j : Fin (2 ^ n + 1), ‖f (((j : ℕ) : ℝ) * T / 2 ^ n)‖ₑ ^ 2 := by
-  sorry
+  refine monotone_nat_of_le_succ fun n => iSup_le fun j => ?_
+  have hj : 2 * (j : ℕ) < 2 ^ (n + 1) + 1 := by
+    have := Nat.lt_succ_iff.mp j.2
+    rw [pow_succ]; omega
+  refine le_iSup_of_le ⟨2 * (j : ℕ), hj⟩ (le_of_eq ?_)
+  congr 3
+  push_cast
+  rw [pow_succ]
+  field_simp
 
 /-- **Subgoal** (L2.BDG, `(max_j a_j)² = max_j a_j²`). -/
 theorem iSup_sq_eq {N : ℕ} (a : Fin (N + 1) → ℝ≥0∞) : (⨆ j, a j) ^ 2 = ⨆ j, a j ^ 2 := by
