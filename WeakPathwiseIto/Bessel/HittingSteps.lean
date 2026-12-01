@@ -509,6 +509,23 @@ theorem indepFun_shift_past {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'
   rw [hcoe ℝ≥0, hcoe (Iic s0), MeasurableSpace.comap_comp, MeasurableSpace.comap_comp]
   exact h
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4.3): the coordinate paths `W^1, …, W^d`, as
+`C(ℝ≥0, ℝ)`-valued random variables, are independent. Sketch: the Borel σ-algebra of
+`C(ℝ≥0, ℝ)` is the cylinder σ-algebra, so the generated σ-algebras are unchanged. -/
+theorem iIndepFun_continuousMap {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'}
+    {W : Fin d → ℝ≥0 → Ω' → ℝ}
+    (hW : ∀ i ω', Continuous fun t => W i t ω')
+    (hind : ProbabilityTheory.iIndepFun (fun i ω' t => W i t ω') Q) :
+    ProbabilityTheory.iIndepFun (fun i ω' => (⟨fun t => W i t ω', hW i ω'⟩ : C(ℝ≥0, ℝ))) Q := by
+  have hcoe : (ContinuousMap.measurableSpace : MeasurableSpace C(ℝ≥0, ℝ)) =
+      MeasurableSpace.comap (fun c : C(ℝ≥0, ℝ) => (c : ℝ≥0 → ℝ)) MeasurableSpace.pi := by
+    rw [ContinuousMap.measurableSpace_eq_iSup_comap_eval]
+    simp only [MeasurableSpace.pi, MeasurableSpace.comap_iSup, MeasurableSpace.comap_comp]
+    rfl
+  rw [ProbabilityTheory.iIndepFun_iff_iIndep] at hind ⊢
+  simp only [hcoe, MeasurableSpace.comap_comp]
+  exact hind
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
 theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
