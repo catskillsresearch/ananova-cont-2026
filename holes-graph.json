@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:21:32Z",
+ "updated": "2026-12-01T04:22:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 820
+  "done": 821
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 744
+  "done": 745
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 146
+    "theorem": 147
    },
    "paperGoal": false,
    "verified": false,
@@ -8100,6 +8100,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
@@ -10466,6 +10467,43 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_besselKernel_dim_zero — subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "label": "integral_coord_sign_gaussian",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8i: `∫ x_j sign⟨x,ξ⟩ e^{-π|x|²} dx = ξ_j / (π|ξ|",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8i: `∫ x_j sign⟨x,ξ⟩ e^{-π|x|²} dx = ξ_j / (π|ξ|)` (T2.4c8f, T2.4c8g, T2.4c8h)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.mul_sign_real",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_coord_sign_gaussian — subgoal of Theorem 2.6, T2.4c8i: `∫ x_j sign⟨x,ξ⟩ e^{-π|x|²} dx = ξ_j / (π|ξ| (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
@@ -46876,6 +46914,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "kind": "hard"
   },
@@ -50555,6 +50598,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50630,6 +50678,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50680,9 +50733,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -51258,6 +51321,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.mul_sign_real",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.mul_sign_real",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",
@@ -72816,6 +72884,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "kind": "hard"
   },
@@ -76316,6 +76389,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "kind": "hard"
   },
@@ -78362,6 +78440,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "kind": "hard"
   },
   {
@@ -82064,7 +82147,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
@@ -82100,7 +82183,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
@@ -82123,8 +82206,12 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -82372,7 +82459,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mul_sign_real",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero",

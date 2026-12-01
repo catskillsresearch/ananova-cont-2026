@@ -1418,6 +1418,59 @@ theorem integrable_norm_mul_gaussian {d : ℕ} (hd : 0 < d) :
   simp only [smul_eq_mul]
   rw [Real.rpow_natCast, Real.rpow_two, ← mul_assoc, ← pow_succ, Nat.sub_add_cancel hd]
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8i: `∫ x_j sign⟨x,ξ⟩ e^{-π|x|²} dx = ξ_j / (π|ξ|)`
+(T2.4c8f, T2.4c8g, T2.4c8h)). -/
+theorem integral_coord_sign_gaussian {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    ∫ x : Rd d, Rd.coord j x * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2) = Rd.coord j ξ / (Real.pi * ‖ξ‖) := by
+  have hn : 0 < ‖ξ‖ := norm_pos_iff.2 hξ
+  set a := Rd.coord j ξ / ‖ξ‖ ^ 2
+  set v : Rd d := Rd.basisVec j - a • ξ
+  have hv : ⟪v, ξ⟫ = 0 := by
+    simp only [v, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq, a]
+    rw [real_inner_comm]
+    unfold Rd.coord
+    field_simp
+    ring
+  have hdec : ∀ x : Rd d, Rd.coord j x * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2) =
+      a * (|⟪x, ξ⟫| * Real.exp (-Real.pi * ‖x‖ ^ 2)) +
+        ⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) * Real.exp (-Real.pi * ‖x‖ ^ 2) := by
+    intro x
+    have : Rd.coord j x = a * ⟪x, ξ⟫ + ⟪x, v⟫ := by
+      simp only [v, inner_sub_right, real_inner_smul_right]; unfold Rd.coord; ring
+    rw [this, ← mul_sign_real]
+    ring
+  have hG := integrable_norm_mul_gaussian hd
+  have hm : Measurable fun x : Rd d => Real.exp (-Real.pi * ‖x‖ ^ 2) := by fun_prop
+  have hs : Measurable fun x : Rd d => ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) :=
+    measurable_sign_real.comp (by fun_prop)
+  have hI1 : Integrable fun x : Rd d => |⟪x, ξ⟫| * Real.exp (-Real.pi * ‖x‖ ^ 2) := by
+    refine (hG.const_mul ‖ξ‖).mono' (by fun_prop) (Eventually.of_forall fun x => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_abs, abs_of_pos (Real.exp_pos _), ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right
+      ((abs_real_inner_le_norm x ξ).trans_eq (mul_comm _ _)) (Real.exp_pos _).le
+  have hI2 : Integrable fun x : Rd d => ⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2) := by
+    refine (hG.const_mul ‖v‖).mono'
+      (((by fun_prop : Measurable fun x : Rd d => ⟪x, v⟫).mul hs).mul hm).aestronglyMeasurable
+      (Eventually.of_forall fun x => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), ← mul_assoc]
+    refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+    have h1 : |((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ)| ≤ 1 := by
+      rcases lt_trichotomy ⟪x, ξ⟫ 0 with h | h | h
+      · simp [sign_neg h]
+      · simp [h]
+      · simp [sign_pos h]
+    calc |⟪x, v⟫| * |((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ)| ≤ |⟪x, v⟫| * 1 :=
+          mul_le_mul_of_nonneg_left h1 (abs_nonneg _)
+      _ ≤ ‖v‖ * ‖x‖ := by rw [mul_one, mul_comm]; exact abs_real_inner_le_norm x v
+  simp only [hdec]
+  rw [integral_add (hI1.const_mul a) hI2, integral_const_mul,
+    integral_abs_inner_gaussian hd, integral_inner_sign_gaussian_eq_zero ξ v hv, add_zero]
+  simp only [a]
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
