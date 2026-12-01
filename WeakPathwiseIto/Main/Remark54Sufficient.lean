@@ -369,7 +369,12 @@ theorem tsum_le_of_antitone_step {θ γ : ℝ} (hθ : 0 ≤ θ) (hγ : 0 < γ) (
 `∑_k f_k T^k = T ∑_k f_{k+1} T^k` over `ℤ`). -/
 theorem tsum_zpow_shift (f : ℤ → ℝ≥0∞) {t : ℝ≥0∞} (ht0 : t ≠ 0) (htt : t ≠ ⊤) :
     ∑' k : ℤ, f k * t ^ k = t * ∑' k : ℤ, f (k + 1) * t ^ k := by
-  sorry
+  rw [← ENNReal.tsum_mul_left, ← (Equiv.addRight (1 : ℤ)).tsum_eq]
+  congr 1
+  funext k
+  simp only [Equiv.coe_addRight]
+  rw [ENNReal.zpow_add ht0 htt, zpow_one]
+  ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a`
 vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail)). -/
