@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:44:36Z",
+ "updated": "2026-12-01T10:46:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1022
+  "done": 1023
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 944
+  "done": 945
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 197
+    "theorem": 198
    },
    "paperGoal": false,
    "verified": false,
@@ -8694,6 +8694,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier_of_integrable",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
@@ -14140,6 +14141,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_potential_eq_convolution — subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "label": "ofReal_potential_eq_integral_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1l, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1l, our own argument; the paper cites [Ste70]): for `α > 0` and Schwartz `h`, `g_α ⋆ h (x) = ∫ e^{2πi⟨ξ,x⟩} (1 + 4π²|ξ|²)^{-α/2} ĥ(ξ) dξ` pointwise (Fourier inversion: `g_α ⋆ h` is continuous by T4.1g, integrable, with transform T1.5).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_potential_eq_integral_fourier — subgoal of Theorem 2.6, T4.1l, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
@@ -48219,6 +48253,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "hard"
   },
@@ -53031,6 +53070,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
@@ -76184,6 +76228,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "hard"
   },
@@ -80199,6 +80248,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "hard"
   },
@@ -82780,6 +82834,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
    "kind": "hard"
   },
   {
@@ -85735,6 +85794,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier"
   },
   {
@@ -87348,6 +87411,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
@@ -94867,6 +94934,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier"
   },
   {
@@ -95552,6 +95623,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier_of_integrable"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

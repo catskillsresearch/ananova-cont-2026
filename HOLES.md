@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T10:44:36Z  
-**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1022 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 944} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T10:46:42Z  
+**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1023 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 945} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -373,6 +373,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier` | subgoal of Theorem 2.6, T2.5b, our own argument following [Ste70]; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier_of_integrable` | subgoal of Theorem 2.6, T4.1d, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution` | subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier` | subgoal of Theorem 2.6, T4.1l, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier` | subgoal of Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz` | subgoal of Theorem 2.6, T4.1f, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq` | subgoal of Theorem 2.6, T4.1i, our own argument; the paper cites [Ste70] | 0 |

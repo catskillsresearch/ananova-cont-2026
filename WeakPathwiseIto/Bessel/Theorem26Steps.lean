@@ -5224,6 +5224,64 @@ theorem fderiv_potential_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) (j : Fin d
   rfl
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1l, our own argument; the paper cites [Ste70]): for `α > 0` and
+Schwartz `h`, `g_α ⋆ h (x) = ∫ e^{2πi⟨ξ,x⟩} (1 + 4π²|ξ|²)^{-α/2} ĥ(ξ) dξ` pointwise (Fourier
+inversion: `g_α ⋆ h` is continuous by T4.1g, integrable, with transform T1.5). -/
+theorem ofReal_potential_eq_integral_fourier {d : ℕ} {α : ℝ} (hα : 0 < α)
+    (h : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    (BesselSpace.potential d α h x : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(α / 2)) : ℝ) : ℂ) *
+        𝓕 (fun z => (h z : ℂ)) ξ := by
+  set P := BesselSpace.potential d α h with hPdef
+  set M := SchwartzMap.seminorm ℝ 0 1 h
+  have hPL := fun a b => (norm_potential_sub_le hα h.continuous (schwartz_norm_sub_le h)
+    (SchwartzMap.norm_le_seminorm ℝ h) a b).1
+  have hPc : Continuous P := by
+    refine continuous_iff_continuousAt.2 fun x => tendsto_iff_norm_sub_tendsto_zero.2 ?_
+    refine squeeze_zero (fun _ => norm_nonneg _) (fun y => hPL y x) ?_
+    have := (((continuous_id.sub (continuous_const (y := x))).norm.tendsto x).const_mul M)
+    simpa using this
+  have hPi : Integrable P := by
+    rw [hPdef, potential_eq_convolution hα.ne']
+    exact (besselKernel.integrable hα).integrable_convolution _ (h.integrable (μ := volume))
+  set m : Rd d → ℝ := fun ξ => (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(α / 2)) with hmdef
+  have hm : ∀ ξ, 0 ≤ m ξ ∧ m ξ ≤ 1 := by
+    intro ξ
+    refine ⟨by positivity, Real.rpow_le_one_of_one_le_of_nonpos ?_ ?_⟩
+    · have : 0 ≤ 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 := by positivity
+      linarith
+    · linarith
+  have hmc : Continuous m := by
+    refine Continuous.rpow_const (by fun_prop) fun ξ => Or.inl ?_
+    positivity
+  set hc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM h
+  have hhc : (hc : Rd d → ℂ) = fun z => (h z : ℂ) := rfl
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (h z : ℂ)) with hFh
+  have hFS : Fh = ⇑(𝓕 hc : SchwartzMap (Rd d) ℂ) := by rw [hFh, ← hhc, SchwartzMap.fourier_coe]
+  have hFc : Continuous Fh := by rw [hFS]; exact (𝓕 hc : SchwartzMap (Rd d) ℂ).continuous
+  have hFi : Integrable Fh := by rw [hFS]; exact (𝓕 hc : SchwartzMap (Rd d) ℂ).integrable
+  have hFP : 𝓕 (fun z => (P z : ℂ)) = fun ξ => (m ξ : ℂ) * Fh ξ := by
+    funext ξ
+    rw [fourier_eq_integral_exp, hFh, fourier_eq_integral_exp, hPdef,
+      fourier_potential hα (h.integrable (μ := volume)) ξ]
+  have hFPi : Integrable (𝓕 (fun z => (P z : ℂ))) := by
+    rw [hFP]
+    refine Integrable.mono' hFi.norm
+      ((Complex.continuous_ofReal.comp hmc).mul hFc).aestronglyMeasurable
+      (ae_of_all _ fun ξ => ?_)
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hm ξ).1]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hm ξ).2
+  have hcc : Continuous fun z => (P z : ℂ) := by fun_prop
+  have hinv := hcc.fourierInv_fourier_eq hPi.ofReal hFPi
+  have := congrFun hinv x
+  rw [Real.fourierInv_eq'] at this
+  rw [← this, hFP]
+  congr 1 with ξ
+  simp only [smul_eq_mul]
+  ring
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
