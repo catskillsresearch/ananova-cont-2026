@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:30:10Z  
-**`sorry` occurrences:** 107 · 35 open · 83 blocked · 928 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 72, 'provisional': 8, 'done': 850} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:31:08Z  
+**`sorry` occurrences:** 106 · 34 open · 83 blocked · 929 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 34, 'blocked': 72, 'provisional': 8, 'done': 851} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -456,7 +456,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq` | subgoal of L2.M, the isometry for differences | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul` | subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds | 0 |
-| open | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 1 |
+| done | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 0 |
 | done | `Main.ItoL2Theory::itoL2.measurable_B_naturalSigma` | subgoal of L2.M, helper | 0 |
@@ -1098,7 +1098,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 3 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.Theorem52PathSteps` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 2 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.Theorem52PathSteps` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |

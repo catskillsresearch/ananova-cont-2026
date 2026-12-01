@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:30:10Z",
+ "updated": "2026-12-01T07:31:08Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 107,
+ "sorryCount": 106,
  "counts": {
-  "open": 35,
+  "open": 34,
   "blocked": 83,
   "provisional": 17,
-  "done": 928
+  "done": 929
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 35,
+  "open": 34,
   "blocked": 72,
   "provisional": 8,
-  "done": 850
+  "done": 851
  },
  "untagged": [],
  "legend": {
@@ -16146,9 +16146,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "lintegral_sup_elementary_le",
     "exists_tendstoUniformlyOn_of_fast",
     "exists_continuous_isL2ItoIntegral"
    ],
@@ -16238,10 +16237,9 @@
    "blockers": [
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "3 sorry: lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "2 sorry: exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16951,7 +16949,6 @@
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -17791,10 +17788,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.lintegral_sup_elementary_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17803,11 +17798,10 @@
    "doc": "**Subgoal** (L2.E, Doob for elementary processes): for an adapted elementary `H` on a grid of `[0, T]`, `E sup_{t ≤ T} |∫_0^t H dB|² ≤ 4 E ∫_0^T |H|²`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -17817,28 +17811,8 @@
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.lintegral_sup_elementary_le — subgoal of L2.E, Doob for elementary processes (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 71.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "98 tokens; 2 binders; cites 3; heavy: Doob",
-    "features": {
-     "tokens": 98,
-     "binders": 2,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [
-      "Doob"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.lintegral_sup_elementary_le — subgoal of L2.E, Doob for elementary processes (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
@@ -19312,12 +19286,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 16 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 15 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19557,12 +19531,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 70 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 69 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 70,
+     "deep": 69,
      "heavy": [
       "Itô integral"
      ],
@@ -20983,15 +20957,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 48.5,
+    "score": 47.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "78 tokens; 4 binders; cites 3; 5 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 4 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21059,12 +21033,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 15 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 14 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 15,
+     "deep": 14,
      "heavy": [
       "Itô integral"
      ],
@@ -92310,7 +92284,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 20,
+   "T4": 19,
    "T5": 3
   },
   "blocked": {

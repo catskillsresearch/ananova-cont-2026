@@ -1961,10 +1961,10 @@ theorem lintegral_sup_elementary_le (x : Rd d) {k : ℕ} {s : Fin (k + 1) → �
         ∂CanonicalWienerSpace.P (T := T) x ≤
       4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @lintegral_sup_sq_le
-  have := @isL2ItoIntegral_elementary
-  have := @continuousOn_elementaryIntegral_min
-  sorry
+  exact lintegral_sup_sq_le x (H := IsItoIntegral.elementaryValue s ξ)
+      (I := fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ)
+      (fun _ ht => isL2ItoIntegral_elementary x ht hs hs0 (hsT ▸ ht.2) hsT.le hξ hξ2)
+      (Eventually.of_forall fun ω => continuousOn_elementaryIntegral_min ω)
 
 /-- **Subgoal** (L2.E, Borel–Cantelli along a fast subsequence): if
 `E sup_{t ≤ T} |X_{k+1}(t) - X_k(t)|² ≤ 8^{-k}`, then almost surely `X_k` converges uniformly
