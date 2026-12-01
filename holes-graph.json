@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:30:57Z",
+ "updated": "2026-12-01T09:34:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 993
+  "done": 994
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 915
+  "done": 916
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 171
+    "theorem": 172
    },
    "paperGoal": false,
    "verified": false,
@@ -8633,6 +8633,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
@@ -11814,6 +11815,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.isProbabilityMeasure_volume_dim_zero — subgoal of Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure, `|ℝ⁰| = 1` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "label": "isTwoSidedKernel_riesz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6i, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6i, our own argument; the paper cites [Ste70]): the Riesz kernel `k(x, y) = c_d (x - y)_j / |x - y|^{d+1}` is a two-sided Calderón–Zygmund kernel in Carleson's sense (`IsTwoSidedKernel a`) for all large `a`: size bound from T2.1 and smoothness from T2.6g, matched to `C_K a = 2^{a^3}` and `vol(x, y) = V |x - y|^d` (T2.6h).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isTwoSidedKernel_riesz — subgoal of Theorem 2.6, T2.6i, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
@@ -47049,6 +47086,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "kind": "hard"
   },
@@ -50338,6 +50380,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51278,6 +51325,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51949,6 +52001,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "kind": "uses"
   },
@@ -52416,6 +52473,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -74524,6 +74586,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "kind": "hard"
   },
@@ -78409,6 +78476,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "kind": "hard"
   },
@@ -80860,6 +80932,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
    "kind": "hard"
   },
   {
@@ -84820,7 +84897,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -85221,6 +85298,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
@@ -85732,7 +85813,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",

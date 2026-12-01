@@ -3412,6 +3412,125 @@ theorem vol_eq_mul_dist_pow {d : ℕ} (hd : 0 < d) :
   rw [Real.vol, measureReal_def, ← vol, h1, ENNReal.toReal_ofReal (by positivity)]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6i, our own argument; the paper cites [Ste70]): the Riesz
+kernel `k(x, y) = c_d (x - y)_j / |x - y|^{d+1}` is a two-sided Calderón–Zygmund kernel in
+Carleson's sense (`IsTwoSidedKernel a`) for all large `a`: size bound from T2.1 and smoothness
+from T2.6g, matched to `C_K a = 2^{a^3}` and `vol(x, y) = V |x - y|^d` (T2.6h). -/
+theorem isTwoSidedKernel_riesz {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → IsTwoSidedKernel a (fun x y : Rd d =>
+      ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ)) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  obtain ⟨C₁, hC₁0, hC₁⟩ := abs_rieszKernel_sub_le hd j
+  obtain ⟨V, hV0, hvol⟩ := vol_eq_mul_dist_pow hd
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  have hc : 0 < c := div_pos (Real.Gamma_pos_of_pos (by positivity)) (by positivity)
+  set k : Rd d → ℝ := fun z => c * (Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)) with hkdef
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  set M := c * (C + C₁) * V with hM
+  refine ⟨max 4 ⌈M⌉₊, fun a ha => ?_⟩
+  have ha4 : 4 ≤ a := le_trans (le_max_left _ _) ha
+  have hCK : M ≤ (C_K a : ℝ) := by
+    have h1 : M ≤ a := (Nat.le_ceil M).trans (by exact_mod_cast le_trans (le_max_right _ _) ha)
+    have h2 : (a : ℝ) ≤ 2 ^ (a : ℝ) := by
+      rw [Real.rpow_natCast]; exact_mod_cast (Nat.lt_two_pow_self).le
+    have h3 : (2 : ℝ) ^ (a : ℝ) ≤ 2 ^ ((a : ℝ) ^ 3) := by
+      apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
+      have : (1 : ℝ) ≤ a := by exact_mod_cast (show 1 ≤ a by omega)
+      have : (a : ℝ) * 1 ≤ a * a := by gcongr
+      have : (a : ℝ) * a * 1 ≤ a * a * a := by gcongr
+      nlinarith
+    simp only [C_K, NNReal.coe_rpow, NNReal.coe_ofNat]
+    linarith
+  have hk0 : k 0 = 0 := by simp [hkdef, Rd.coord]
+  have hsize : ∀ z : Rd d, |k z| ≤ C_K a / (V * ‖z‖ ^ d) := by
+    intro z
+    rcases eq_or_ne z 0 with rfl | hz
+    · simp [hk0, zero_pow hd.ne']
+    have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
+    have h := (hC z hz).1
+    rw [Real.rpow_neg hz0.le, Real.rpow_natCast] at h
+    rw [le_div_iff₀ (by positivity), hkdef, abs_mul, abs_of_pos hc]
+    calc c * |Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)| * (V * ‖z‖ ^ d)
+        ≤ c * (C * (‖z‖ ^ d)⁻¹) * (V * ‖z‖ ^ d) := by gcongr
+      _ = c * C * V := by field_simp
+      _ ≤ M := by rw [hM]; gcongr; linarith
+      _ ≤ _ := hCK
+  have hsmooth : ∀ z z' : Rd d, 2 * ‖z' - z‖ ≤ ‖z‖ →
+      |k z' - k z| ≤ (‖z' - z‖ / ‖z‖) ^ (a : ℝ)⁻¹ * (C_K a / (V * ‖z‖ ^ d)) := by
+    intro z z' hzz
+    rcases eq_or_ne z 0 with rfl | hz
+    · have : z' = 0 := by
+        have := norm_nonneg z'; simp at hzz; exact norm_eq_zero.1 (by linarith)
+      subst this; simp only [sub_self, abs_zero, norm_zero]; positivity
+    have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
+    set t := ‖z' - z‖ / ‖z‖ with ht
+    have ht0 : 0 ≤ t := by positivity
+    have ht1 : t ≤ 1 := by rw [ht, div_le_one hz0]; linarith [norm_nonneg (z' - z)]
+    have hta : t ≤ t ^ (a : ℝ)⁻¹ := by
+      conv_lhs => rw [← Real.rpow_one t]
+      apply Real.rpow_le_rpow_of_exponent_ge' ht0 ht1 (by positivity)
+      apply inv_le_one_of_one_le₀; exact_mod_cast (show 1 ≤ a by omega)
+    have h := hC₁ z z' hzz
+    have e : ‖z‖ ^ (-(d : ℝ) - 1) = (‖z‖ ^ d)⁻¹ * ‖z‖⁻¹ := by
+      rw [Real.rpow_sub hz0, Real.rpow_neg hz0.le, Real.rpow_natCast, Real.rpow_one,
+        div_eq_mul_inv]
+    rw [e] at h
+    have hkk : k z' - k z = c * (Rd.coord j z' / ‖z'‖ ^ ((d : ℝ) + 1) -
+        Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)) := by rw [hkdef]; ring
+    rw [hkk, abs_mul, abs_of_pos hc]
+    have hCKV : c * C₁ * V ≤ C_K a := by
+      refine le_trans ?_ hCK; rw [hM]; gcongr; linarith
+    calc c * |Rd.coord j z' / ‖z'‖ ^ ((d : ℝ) + 1) - Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)|
+        ≤ c * (C₁ * ‖z' - z‖ * ((‖z‖ ^ d)⁻¹ * ‖z‖⁻¹)) := by gcongr
+      _ = t * (c * C₁ * V / (V * ‖z‖ ^ d)) := by rw [ht]; field_simp
+      _ ≤ t ^ (a : ℝ)⁻¹ * (C_K a / (V * ‖z‖ ^ d)) := by
+          gcongr
+  have hmeas : Measurable (Function.uncurry fun x y : Rd d => ((k (x - y) : ℝ) : ℂ)) :=
+    Complex.measurable_ofReal.comp
+      ((measurable_const.mul (measurable_rieszKernel j)).comp (measurable_fst.sub measurable_snd))
+  have hreal : ∀ x y : Rd d, Real.vol x y = V * ‖x - y‖ ^ d := fun x y => by
+    rw [(hvol x y).2, dist_eq_norm]
+  exact
+  { measurable_K := hmeas
+    norm_K_le_vol_inv := fun x y => by
+      simp only [Complex.norm_real, Real.norm_eq_abs, hreal]
+      exact hsize (x - y)
+    norm_K_sub_le := fun {x y y'} h => by
+      rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_sub_comm, hreal,
+        dist_eq_norm, dist_eq_norm]
+      rw [dist_eq_norm, dist_eq_norm] at h
+      have e : (x - y') - (x - y) = y - y' := by abel
+      have := hsmooth (x - y) (x - y') (by rw [e]; exact h)
+      rwa [e] at this
+    enorm_K_sub_le' := fun {x x' y} h => by
+      have hr : ‖((k (x - y) : ℝ) : ℂ) - ((k (x' - y) : ℝ) : ℂ)‖ ≤
+          (dist x x' / dist x y) ^ (a : ℝ)⁻¹ * (C_K a / Real.vol x y) := by
+        rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_sub_comm, hreal,
+          dist_eq_norm, dist_eq_norm]
+        rw [dist_eq_norm, dist_eq_norm] at h
+        have e : (x' - y) - (x - y) = x' - x := by abel
+        have := hsmooth (x - y) (x' - y) (by rw [e, norm_sub_rev]; exact h)
+        rwa [e, norm_sub_rev] at this
+      simp_rw [← ofReal_norm, ← ofReal_vol, ← ENNReal.ofReal_coe_nnreal, edist_dist]
+      calc
+        _ ≤ ENNReal.ofReal ((dist x x' / dist x y) ^ (a : ℝ)⁻¹ * (C_K a / Real.vol x y)) := by
+          gcongr
+        _ ≤ _ := by
+          rw [ENNReal.ofReal_mul']; swap
+          · exact div_nonneg NNReal.zero_le_coe measureReal_nonneg
+          gcongr
+          · rw [← ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity)]
+            gcongr
+            apply ENNReal.ofReal_div_le (by positivity)
+          · exact ENNReal.ofReal_div_le measureReal_nonneg }
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
