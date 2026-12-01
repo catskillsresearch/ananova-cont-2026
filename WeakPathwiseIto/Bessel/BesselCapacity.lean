@@ -1600,6 +1600,52 @@ theorem measurePotential_reflect_le {e : Rd d} (he : ‖e‖ = 1) {c : ℝ}
     nlinarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2e, the bisector step in the proof of [AM71]
+Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then
+`g_1 ⋆ (g_1 ⋆ ν)(x) ≤ g_1 ⋆ (g_1 ⋆ ν)(x')`. Sketch: that set is the closed half-space on the
+side of `x'` of the bisector `⟪y, e⟫ = c` of `x, x'`, `e = (x' - x)/|x' - x|`, whose
+reflection `σ` sends `x'` to `x`; apply the reflection lemma S2b at `x'` with `f = g_1 ⋆ ν`,
+whose hypothesis is S2d). -/
+theorem lintegral_potential_le_of_nearer {ν : Measure (Rd d)} [IsFiniteMeasure ν]
+    {x x' : Rd d} (hν : ∀ᵐ w ∂ν, ‖w - x'‖ ≤ ‖w - x‖) :
+    ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z ≤
+      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x' - z)) * measurePotential d 1 ν z := by
+  rcases eq_or_ne x x' with rfl | hxx
+  · exact le_rfl
+  -- step 1: the bisector `⟪y, e⟫ = c` of `x, x'`, with `e = (x' - x)/|x' - x|`
+  set r := ‖x' - x‖ with hr
+  have hr0 : 0 < r := norm_pos_iff.2 (sub_ne_zero.2 hxx.symm)
+  set e : Rd d := r⁻¹ • (x' - x) with he
+  have he1 : ‖e‖ = 1 := by
+    rw [he, norm_smul, norm_inv, norm_norm, ← hr, inv_mul_cancel₀ hr0.ne']
+  set c : ℝ := r⁻¹ * ((‖x'‖ ^ 2 - ‖x‖ ^ 2) / 2) with hc
+  have hin : ∀ y, ⟪y, e⟫ = r⁻¹ * ⟪y, x' - x⟫ := fun y => by
+    rw [he, real_inner_smul_right]
+  -- step 2: `|w - x'| ≤ |w - x|` iff `w` lies on the side `⟪w, e⟫ ≥ c` of `x'`
+  have hside : ∀ w : Rd d, ‖w - x'‖ ≤ ‖w - x‖ → c ≤ ⟪w, e⟫ := by
+    intro w hw
+    have h2 : ‖w - x'‖ ^ 2 ≤ ‖w - x‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hw 2
+    rw [norm_sub_sq_real, norm_sub_sq_real] at h2
+    rw [hin, hc, inner_sub_right]
+    exact mul_le_mul_of_nonneg_left (by linarith) (inv_nonneg.2 hr0.le)
+  have hσx : x' - (2 * (⟪x', e⟫ - c)) • e = x := by
+    have hk : 2 * (⟪x', e⟫ - c) = r := by
+      rw [hin, hc, inner_sub_right, real_inner_self_eq_norm_sq]
+      have h3 : ‖x' - x‖ ^ 2 = ‖x'‖ ^ 2 - 2 * ⟪x', x⟫ + ‖x‖ ^ 2 := norm_sub_sq_real _ _
+      rw [← hr] at h3
+      field_simp
+      nlinarith [real_inner_comm x x']
+    rw [hk, he, smul_smul, mul_inv_cancel₀ hr0.ne', one_smul]; abel
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel one_pos).measurable
+  have hpm : Measurable (measurePotential d 1 ν) :=
+    (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  -- step 3: the reflection lemma S2b at `x'`, fed by S2d
+  have := lintegral_besselKernel_reflect_le one_pos he1 hpm
+    (measurePotential_reflect_le he1 (hν.mono fun w hw => hside w hw))
+    (hside x' (by rw [sub_self, norm_zero]; exact norm_nonneg _))
+  rwa [hσx] at this
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
 pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
 `u = g_1 ⋆ (g_1 ⋆ ν) ≤ M` on `supp ν` gives `u ≤ Q M` everywhere. Sketch: at `x`, split `ν`
@@ -1616,6 +1662,7 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
   have := @lintegral_besselKernel_reflect_le
   have := @exists_cone_partition
   have := @measurePotential_reflect_le
+  have := @lintegral_potential_le_of_nearer
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
