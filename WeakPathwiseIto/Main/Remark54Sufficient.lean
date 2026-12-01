@@ -1048,9 +1048,79 @@ theorem exists_bounded_approx {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
         ∀ n, (∫⁻ x, ∫⁻ y, ‖v n x - v n y‖ₑ ^ p / edist x y ^ (s * p + d)) ≤
           C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
             eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
-  have := @gagliardo_clamp_le
-  have := @gagliardo_mul_cutoff_le
-  sorry
+  have hp0 : 0 < p := by linarith
+  obtain ⟨C, hC⟩ := gagliardo_mul_cutoff_le (d := d) hs hp 1
+  refine ⟨C, fun u hu => ?_⟩
+  -- a measurable representative `u'` of `u`
+  set u' := hu.aestronglyMeasurable.mk u with hu'
+  have hu'm : Measurable u' := hu.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have huu' : u =ᵐ[volume] u' := hu.aestronglyMeasurable.ae_eq_mk
+  have hGag : (∫⁻ x, ∫⁻ y, ‖u' x - u' y‖ₑ ^ p / edist x y ^ (s * p + d)) =
+      ∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+    refine lintegral_congr_ae (huu'.mono fun x hx => ?_)
+    refine lintegral_congr_ae (huu'.mono fun y hy => ?_)
+    simp only [hx, hy]
+  have hLp : eLpNorm u' (ENNReal.ofReal p) volume = eLpNorm u (ENNReal.ofReal p) volume :=
+    eLpNorm_congr_ae huu'.symm
+  have hu'L : MemLp u' (ENNReal.ofReal p) := hu.ae_eq huu'
+  -- truncation at height `n` and cutoff at radius `n`
+  set w : ℕ → Rd d → ℝ := fun n x => max (min (u' x) n) (-n) with hw
+  set ψ : ℕ → Rd d → ℝ := fun n x => max 0 (min 1 ((n : ℝ) + 1 - ‖x‖)) with hψ
+  have hψL : ∀ n, LipschitzWith 1 (ψ n) := fun n => by
+    have h1 : LipschitzWith 1 fun x : Rd d => (n : ℝ) + 1 - ‖x‖ := by
+      simpa using (LipschitzWith.const ((n : ℝ) + 1)).sub lipschitzWith_one_norm
+    simpa using ((LipschitzWith.const (1 : ℝ)).min h1).const_max 0
+  have hψ01 : ∀ n x, 0 ≤ ψ n x ∧ ψ n x ≤ 1 := fun n x =>
+    ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
+  have hwle : ∀ n x, |w n x| ≤ |u' x| := fun n x => by
+    have h : |max (min (u' x) n) (-n) - max (min (0 : ℝ) n) (-n)| ≤ |u' x - 0| :=
+      (abs_max_sub_max_le_abs _ _ _).trans ((abs_min_sub_min_le_max _ _ _ _).trans (by simp))
+    have h0 : max (min (0 : ℝ) n) (-n) = 0 := by
+      rw [min_eq_left (Nat.cast_nonneg n), max_eq_left (by simp)]
+    rw [h0, sub_zero, sub_zero] at h
+    exact h
+  have hwm : ∀ n, Measurable (w n) := fun n => by simp only [hw]; fun_prop
+  have hwL : ∀ n, MemLp (w n) (ENNReal.ofReal p) := fun n =>
+    hu'L.mono (hwm n).aestronglyMeasurable (Eventually.of_forall fun x => by
+      simpa [Real.norm_eq_abs] using hwle n x)
+  refine ⟨fun n x => ψ n x * w n x, fun n => ⟨?_, ?_, ⟨n, fun x => ?_⟩⟩, ?_, fun n => ?_⟩
+  · exact (hψL n).continuous.measurable.mul (hwm n)
+  · refine HasCompactSupport.intro (isCompact_closedBall (0 : Rd d) ((n : ℝ) + 1))
+      fun x hx => ?_
+    have : (n : ℝ) + 1 < ‖x‖ := by simpa [Metric.mem_closedBall, dist_zero_right] using hx
+    have h0 : ψ n x = 0 := by
+      simp only [hψ]
+      exact max_eq_left (min_le_of_right_le (by linarith))
+    simp [h0]
+  · rw [abs_mul, abs_of_nonneg (hψ01 n x).1]
+    have hwn : |w n x| ≤ n := by
+      simp only [hw]; rw [abs_le]
+      exact ⟨le_max_right _ _, max_le (min_le_right _ _) (by
+        linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])⟩
+    calc ψ n x * |w n x| ≤ 1 * n := mul_le_mul (hψ01 n x).2 hwn (abs_nonneg _) zero_le_one
+      _ = n := one_mul _
+  · filter_upwards [huu'] with x hx
+    refine tendsto_atTop_of_eventually_const (i₀ := ⌈max ‖x‖ |u x|⌉₊) fun n hn => ?_
+    have hn' : max ‖x‖ |u x| ≤ n := (Nat.le_ceil _).trans (by exact_mod_cast hn)
+    have h1 : ψ n x = 1 := by
+      simp only [hψ]
+      rw [min_eq_left (by linarith [le_max_left ‖x‖ |u x|]), max_eq_right zero_le_one]
+    have h2 : w n x = u x := by
+      simp only [hw]; rw [← hx]
+      have := le_max_right ‖x‖ |u x|
+      rw [min_eq_left (by linarith [le_abs_self (u x)]),
+        max_eq_left (by linarith [neg_abs_le (u x)])]
+    simp [h1, h2]
+  · calc (∫⁻ x, ∫⁻ y, ‖ψ n x * w n x - ψ n y * w n y‖ₑ ^ p / edist x y ^ (s * p + d))
+        ≤ C * ((∫⁻ x, ∫⁻ y, ‖w n x - w n y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+            eLpNorm (w n) (ENNReal.ofReal p) volume ^ p) := hC _ (hψL n) (hψ01 n) _ (hwL n)
+      _ ≤ C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+            eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
+          refine mul_le_mul' le_rfl (add_le_add ?_ ?_)
+          · rw [← hGag]; exact gagliardo_clamp_le hp0 u' n
+          · rw [← hLp]
+            exact ENNReal.rpow_le_rpow (eLpNorm_mono (hwm n).aestronglyMeasurable fun x => by
+              simpa [Real.norm_eq_abs] using hwle n x) hp0.le
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding
 `W^{s,p}(ℝ^d) ⊂ L^{dp/(d - sp)}(ℝ^d)` for `sp < d`). -/
