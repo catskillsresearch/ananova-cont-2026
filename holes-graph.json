@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:00:46Z",
+ "updated": "2026-12-01T14:07:39Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1078
+  "done": 1079
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 1000
+  "done": 1001
  },
  "untagged": [],
  "legend": {
@@ -2923,7 +2923,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 54
+    "theorem": 55
    },
    "paperGoal": false,
    "verified": false,
@@ -2967,6 +2967,7 @@
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
     "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
@@ -3357,6 +3358,7 @@
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -3364,14 +3366,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.besselKernel_conv_eq_of_ne — subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.7,
+    "score": 66.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "43 tokens; 1 binders; cites 1; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+    "reason": "43 tokens; 1 binders; cites 2; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
     "features": {
      "tokens": 43,
      "binders": 1,
-     "uses": 1,
+     "uses": 2,
      "deep": 0,
      "heavy": [
       "AM71",
@@ -4344,6 +4346,39 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.lintegral_Ioo_beta_half — subgoal of Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "label": "lintegral_Ioo_rpow_neg_half_mul_sub",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a)^{-1/2} da = π` for `s > 0`, by `a = s t` and S0a).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub — subgoal of Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
@@ -48475,6 +48510,21 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49317,6 +49367,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
    "kind": "hard"
   },
   {
@@ -52671,6 +52726,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "kind": "hard"
   },
@@ -53022,6 +53082,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
    "kind": "hard"
   },
   {
@@ -88403,6 +88468,10 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
   },
   {

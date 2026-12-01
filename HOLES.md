@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T14:00:46Z  
-**`sorry` occurrences:** 63 · 29 open · 44 blocked · 1078 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 34, 'provisional': 5, 'done': 1000} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T14:07:39Z  
+**`sorry` occurrences:** 63 · 29 open · 44 blocked · 1079 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 34, 'provisional': 5, 'done': 1001} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -133,6 +133,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half` | subgoal of Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub` | subgoal of Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |

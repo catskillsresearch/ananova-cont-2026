@@ -913,6 +913,57 @@ theorem lintegral_Ioo_beta_half :
     ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
       (Eventually.of_forall hnn))]
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral
+`∫_0^s a^{-1/2} (s - a)^{-1/2} da = π` for `s > 0`, by `a = s t` and S0a). -/
+theorem lintegral_Ioo_rpow_neg_half_mul_sub {s : ℝ} (hs : 0 < s) :
+    ∫⁻ a in Ioo (0 : ℝ) s, ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * (s - a) ^ (-(1 / 2) : ℝ)) =
+      ENNReal.ofReal Real.pi := by
+  set f : ℝ → ℝ := fun t => t ^ (-(1 / 2) : ℝ) * (1 - t) ^ (-(1 / 2) : ℝ) with hf
+  set fs : ℝ → ℝ := fun a => a ^ (-(1 / 2) : ℝ) * (s - a) ^ (-(1 / 2) : ℝ) with hfs
+  have h01 : ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (f t) = ENNReal.ofReal Real.pi :=
+    lintegral_Ioo_beta_half
+  have h01' : ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (f t) = ENNReal.ofReal Real.pi := by
+    rw [← Measure.restrict_congr_set Ioo_ae_eq_Ioc]; exact h01
+  have hnn : ∀ t ∈ Ioc (0 : ℝ) 1, 0 ≤ f t := fun t ht =>
+    mul_nonneg (Real.rpow_nonneg ht.1.le _) (Real.rpow_nonneg (by linarith [ht.2]) _)
+  have hint1 : ∫ t in Ioc (0 : ℝ) 1, f t = Real.pi := by
+    have hfi : IntegrableOn f (Ioc 0 1) := by
+      refine ⟨(by fun_prop : Measurable f).aestronglyMeasurable, ?_⟩
+      rw [hasFiniteIntegral_iff_ofReal ((ae_restrict_iff' measurableSet_Ioc).2
+        (Eventually.of_forall hnn)), h01']
+      exact ENNReal.ofReal_lt_top
+    have := ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
+      (Eventually.of_forall hnn))
+    rw [h01'] at this
+    exact (ENNReal.ofReal_eq_ofReal_iff (setIntegral_nonneg measurableSet_Ioc hnn)
+      Real.pi_pos.le).1 this
+  have hscale : ∀ a ∈ Ioc (0 : ℝ) s, fs a = s⁻¹ * f (a / s) := by
+    intro a ha
+    have ha0 : 0 < a := ha.1
+    have hsa : 0 ≤ s - a := by linarith [ha.2]
+    simp only [hf, hfs]
+    rw [Real.div_rpow ha0.le hs.le, show 1 - a / s = (s - a) / s by field_simp,
+      Real.div_rpow hsa hs.le, Real.rpow_neg hs.le, div_inv_eq_mul, div_inv_eq_mul]
+    have : s ^ (1 / 2 : ℝ) * s ^ (1 / 2 : ℝ) = s := by
+      rw [← Real.rpow_add hs]; norm_num
+    calc _ = s⁻¹ * (s ^ (1 / 2 : ℝ) * s ^ (1 / 2 : ℝ)) *
+          (a ^ (-(1 / 2) : ℝ) * (s - a) ^ (-(1 / 2) : ℝ)) := by
+          rw [this, inv_mul_cancel₀ hs.ne', one_mul]
+      _ = _ := by ring
+  have hints : ∫ a in Ioc (0 : ℝ) s, fs a = Real.pi := by
+    rw [setIntegral_congr_fun measurableSet_Ioc hscale, integral_const_mul,
+      ← intervalIntegral.integral_of_le hs.le, intervalIntegral.integral_comp_div f hs.ne',
+      zero_div, div_self hs.ne', intervalIntegral.integral_of_le zero_le_one, hint1, smul_eq_mul,
+      ← mul_assoc, inv_mul_cancel₀ hs.ne', one_mul]
+  have hnns : ∀ a ∈ Ioc (0 : ℝ) s, 0 ≤ fs a := fun a ha =>
+    mul_nonneg (Real.rpow_nonneg ha.1.le _) (Real.rpow_nonneg (by linarith [ha.2]) _)
+  have hfi : IntegrableOn fs (Ioc 0 s) := by
+    refine Integrable.of_integral_ne_zero ?_
+    rw [hints]; exact Real.pi_ne_zero
+  rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc, ← hints,
+    ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
+      (Eventually.of_forall hnns))]
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
@@ -921,6 +972,7 @@ theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
     ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (besselKernel d 1 y) =
       ENNReal.ofReal (besselKernel d 2 x) := by
   have := @lintegral_Ioo_beta_half
+  have := @lintegral_Ioo_rpow_neg_half_mul_sub
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
