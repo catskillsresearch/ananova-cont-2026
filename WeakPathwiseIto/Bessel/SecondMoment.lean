@@ -195,8 +195,64 @@ theorem lintegral_B_mul_B_eq {t u : ℝ} (ht : 0 ≤ t) (htu : t < u) (huT : u �
         ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω, f (CanonicalWienerSpace.B t ω) * heatSemigroup d (u - t) g (CanonicalWienerSpace.B t ω)
         ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @setLIntegral_B_eq_heatSemigroup
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have htI : t ∈ Icc 0 T := ⟨ht, htu.le.trans huT⟩
+  have huI : u ∈ Icc 0 T := ⟨by linarith, huT⟩
+  have hpm : Measurable (fun (ω : CanonicalWienerSpace d T)
+      (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t}) => ω v) :=
+    measurable_pi_iff.2 fun v => ContinuousMap.measurable_eval v.1
+  have hm : IsItoIntegral.naturalSigma d T t ≤
+      (inferInstance : MeasurableSpace (CanonicalWienerSpace d T)) := hpm.comap_le
+  -- `B_t` is `𝓕_t`-measurable; `B_t`, `B_u` are measurable
+  have hBt : Measurable[IsItoIntegral.naturalSigma d T t]
+      (CanonicalWienerSpace.B (d := d) (T := T) t) := by
+    have h : CanonicalWienerSpace.B (d := d) (T := T) t = fun ω =>
+        (fun (ω : CanonicalWienerSpace d T) (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t}) => ω v) ω
+          ⟨⟨t, htI⟩, le_rfl⟩ := by
+      funext ω
+      simp [CanonicalWienerSpace.B, htI]
+    rw [h]
+    exact (measurable_pi_apply (⟨⟨t, htI⟩, le_rfl⟩ : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t})).comp
+      (comap_measurable (fun (ω : CanonicalWienerSpace d T)
+        (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ t}) => ω v))
+  have hBu : Measurable (CanonicalWienerSpace.B (d := d) (T := T) u) := by
+    unfold CanonicalWienerSpace.B
+    simp only [huI, dite_true]
+    exact ContinuousMap.measurable_eval _
+  -- the heat semigroup of a measurable function is measurable
+  have hPg : Measurable (heatSemigroup d (u - t) g) := by
+    have hk : Continuous (heatKernel d (u - t)) := by
+      unfold heatKernel; fun_prop
+    refine Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d =>
+      ENNReal.ofReal (heatKernel d (u - t) (p.2 - p.1)) * g p.2) ?_
+    exact (ENNReal.measurable_ofReal.comp (hk.measurable.comp
+      (measurable_snd.sub measurable_fst))).mul (hg.comp measurable_snd)
+  have hX : Measurable fun ω => g (CanonicalWienerSpace.B u ω) := hg.comp hBu
+  have hY : Measurable fun ω => heatSemigroup d (u - t) g (CanonicalWienerSpace.B t ω) :=
+    hPg.comp (hBt.mono hm le_rfl)
+  have hF : Measurable[IsItoIntegral.naturalSigma d T t] fun ω =>
+      f (CanonicalWienerSpace.B t ω) := hf.comp hBt
+  -- the two densities define the same measure on `𝓕_t`
+  have heq : (P.withDensity fun ω => g (CanonicalWienerSpace.B u ω)).trim hm =
+      (P.withDensity fun ω => heatSemigroup d (u - t) g (CanonicalWienerSpace.B t ω)).trim hm := by
+    refine @Measure.ext _ (IsItoIntegral.naturalSigma d T t) _ _ fun A hA => ?_
+    rw [trim_measurableSet_eq hm hA, trim_measurableSet_eq hm hA,
+      withDensity_apply _ (hm _ hA), withDensity_apply _ (hm _ hA)]
+    exact setLIntegral_B_eq_heatSemigroup ht htu huT hA hg x
+  have h1 := lintegral_withDensity_eq_lintegral_mul P hX (hF.mono hm le_rfl)
+  have h2 := lintegral_withDensity_eq_lintegral_mul P hY (hF.mono hm le_rfl)
+  calc ∫⁻ ω, f (CanonicalWienerSpace.B t ω) * g (CanonicalWienerSpace.B u ω) ∂P
+      = ∫⁻ ω, f (CanonicalWienerSpace.B t ω)
+          ∂(P.withDensity fun ω => g (CanonicalWienerSpace.B u ω)) := by
+        rw [h1]; congr 1; funext ω; simp [mul_comm]
+    _ = ∫⁻ ω, f (CanonicalWienerSpace.B t ω)
+          ∂((P.withDensity fun ω => g (CanonicalWienerSpace.B u ω)).trim hm) :=
+        (lintegral_trim hm hF).symm
+    _ = ∫⁻ ω, f (CanonicalWienerSpace.B t ω) ∂((P.withDensity fun ω =>
+          heatSemigroup d (u - t) g (CanonicalWienerSpace.B t ω)).trim hm) := by rw [heq]
+    _ = _ := by
+        rw [lintegral_trim hm hF, h2]; congr 1; funext ω; simp [mul_comm]
+
 
 /-! ### P3.3–P3.4: the two moments of `Z_ε` -/
 
