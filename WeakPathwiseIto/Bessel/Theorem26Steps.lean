@@ -8525,19 +8525,9 @@ theorem norm_equiv_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
           C₁ * MemW.norm (k + 1) (ENNReal.ofReal p) F ∧
         MemW.norm (k + 1) (ENNReal.ofReal p) F ≤
           C₂ * BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F := by
-  have := @memW_norm_succ_equiv
-  have := @norm_potential
-  have := @memW_one_of_bessel
-  have := @bessel_of_memW_one
-  have := @mem_iff_succ
-  have := @bessel_succ_iff
-  have := @memW_norm_le_succ
-  have := @memW_norm_lt_top
-  have := @exists_rep_of_norm_lt_top
-  have := @rieszStein_bound
-  have := @bessel_norm_succ_le
-  have := @memW_norm_succ_le
-  sorry
+  obtain ⟨C₁, h1, hA⟩ := bessel_norm_succ_le hk hp ih
+  obtain ⟨C₂, h2, hB⟩ := memW_norm_succ_le hk hp ih
+  exact ⟨C₁, C₂, h1, h2, fun F hF => ⟨hA F hF, hB F hF⟩⟩
 
 /-! ### T7. Dimension zero and assembly -/
 

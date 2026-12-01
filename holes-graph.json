@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:19:35Z",
+ "updated": "2026-12-01T17:20:55Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 54,
+ "sorryCount": 53,
  "counts": {
   "open": 26,
-  "blocked": 37,
+  "blocked": 36,
   "provisional": 13,
-  "done": 1118
+  "done": 1119
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 26,
-  "blocked": 28,
+  "blocked": 27,
   "provisional": 4,
-  "done": 1038
+  "done": 1039
  },
  "untagged": [],
  "legend": {
@@ -9728,9 +9728,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "norm_equiv_succ",
     "mem_iff",
     "norm_equiv"
    ],
@@ -9998,10 +9997,9 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
-    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
-    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
+    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
    ],
-   "detail": "3 sorry: norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "2 sorry: mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -15876,7 +15874,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -15887,9 +15885,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 47.0,
@@ -15918,10 +15914,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.norm_equiv_succ"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15930,47 +15924,20 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
-    "Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
-    "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-    "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
-    "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.norm_equiv_succ — subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 66.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "209 tokens; 4 binders; cites 12",
-    "features": {
-     "tokens": 209,
-     "binders": 4,
-     "uses": 12,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.norm_equiv_succ — subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
@@ -55143,11 +55110,6 @@
    "kind": "uses"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55155,11 +55117,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -55660,11 +55617,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -56823,11 +56775,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -56835,11 +56782,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -56865,11 +56807,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -56905,11 +56842,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -56955,11 +56887,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -57065,11 +56992,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -57415,11 +57337,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
   },
   {
@@ -91985,7 +91902,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
@@ -92773,7 +92690,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top",
@@ -92800,6 +92717,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le"
   },
@@ -92818,10 +92739,6 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
@@ -101588,14 +101505,14 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 10,
-   "T4": 14,
+   "T3": 11,
+   "T4": 13,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 7,
+   "T3": 6,
    "T4": 10,
    "T5": 10
   }
