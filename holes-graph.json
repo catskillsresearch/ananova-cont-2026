@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:12:29Z",
+ "updated": "2026-12-01T09:15:00Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 988
+  "done": 989
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 910
+  "done": 911
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 166
+    "theorem": 167
    },
    "paperGoal": false,
    "verified": false,
@@ -8655,6 +8655,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -12625,6 +12626,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.memLp_tsum_stein — subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "label": "memLp_two_rieszKernel_truncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6d, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6d, our own argument; the paper cites [Ste70]): the truncated kernel `K_j 1_{|y| ≥ r}` is in `L²` (`|K_j(y)| ≤ C |y|^{-d}`, T2.1).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.memLp_two_rieszKernel_truncation — subgoal of Theorem 2.6, T2.6d, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -46984,6 +47020,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -51299,6 +51340,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
    "kind": "uses"
   },
@@ -51361,6 +51407,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -51710,6 +51761,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
    "kind": "uses"
   },
   {
@@ -74384,6 +74440,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -78244,6 +78305,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
    "kind": "hard"
   },
@@ -80670,6 +80736,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
    "kind": "hard"
   },
   {
@@ -84995,6 +85066,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
   },
   {
@@ -85020,6 +85095,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -85176,6 +85255,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
