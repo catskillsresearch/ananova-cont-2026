@@ -3319,7 +3319,14 @@ Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positiv
 at most countably many, and singletons are Lebesgue-null). -/
 theorem ae_measure_singleton_eq_zero (hd : 0 < d) (ν : Measure (Rd d)) [IsFiniteMeasure ν] :
     ∀ᵐ y : Rd d, ν {y} = 0 := by
-  sorry
+  have : Nontrivial (Rd d) :=
+    ⟨⟨EuclideanSpace.single (⟨0, hd⟩ : Fin d) 1, 0, by simp⟩⟩
+  have hc : Set.Countable {y : Rd d | 0 < ν {y}} :=
+    Measure.countable_meas_pos_of_disjoint_iUnion (fun y => measurableSet_singleton y)
+      (fun y z hyz => disjoint_singleton.2 hyz)
+  rw [ae_iff]
+  refine measure_mono_null (fun y hy => ?_) (hc.measure_zero volume)
+  exact pos_iff_ne_zero.2 hy
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
 mass `1`). -/

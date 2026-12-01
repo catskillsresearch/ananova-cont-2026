@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T16:59:59Z",
+ "updated": "2026-12-01T17:01:11Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 63,
+ "sorryCount": 62,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 39,
   "provisional": 14,
-  "done": 1108
+  "done": 1109
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 30,
   "provisional": 5,
-  "done": 1028
+  "done": 1029
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 25 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 24 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 25,
+     "deep": 24,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 26 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 25 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 26,
+     "deep": 25,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 28 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 27 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 28,
+     "deep": 27,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 30 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 29 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 30,
+     "deep": 29,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,11 +2912,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
     "hausdorff_null_of_two_p",
     "lintegral_besselKernel_two_eq",
-    "ae_measure_singleton_eq_zero",
     "besselCapacity_one_two_le_two_one",
     "IsNull.one_two_of_two_p"
    ],
@@ -3011,12 +3010,11 @@
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq"
    ],
-   "detail": "5 sorry: hausdorff_null_of_two_p, lintegral_besselKernel_two_eq, ae_measure_singleton_eq_zero, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
+   "detail": "4 sorry: hausdorff_null_of_two_p, lintegral_besselKernel_two_eq, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3161,10 +3159,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.ae_measure_singleton_eq_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3173,34 +3169,17 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.ae_measure_singleton_eq_zero — subgoal of Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 17.2,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "34 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 34,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.ae_measure_singleton_eq_zero — subgoal of Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
@@ -3375,7 +3354,6 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq"
    ],
    "detail": "sorry: besselCapacity.besselCapacity_one_two_le_two_one — subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -23697,12 +23675,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 32 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 31 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 32,
+     "deep": 31,
      "heavy": [
       "Itô integral"
      ],
@@ -25069,12 +25047,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 26 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 25 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -101622,7 +101600,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 3,
+   "T1": 2,
    "T2": 4,
    "T3": 12,
    "T4": 14,
