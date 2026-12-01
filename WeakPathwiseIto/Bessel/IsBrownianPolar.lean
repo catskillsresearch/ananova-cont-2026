@@ -53,10 +53,22 @@ theorem exists_measurable_dominating_hitProb (hT : 0 ≤ T) {S : Set (Rd d)}
     ∃ g : Rd d → ℝ≥0∞, Measurable g ∧
       (fun y => CanonicalWienerSpace.P (T := T) y (brownianHitting.hitEvent d T S)) ≤ g ∧
       ∫⁻ y, g y ^ 2 < ε := by
-  have := @brownianHitting.exists_open_lintegral_eqPotT_lt
-  have := @brownianHitting.measurable_eqPotT
-  have := @hitProb_le_of_subset_isOpen
-  sorry
+  set c : ℝ≥0∞ := ENNReal.ofReal (Real.exp T) with hc
+  have hc0 : c ^ 2 ≠ 0 := pow_ne_zero _ (by simp [hc, Real.exp_pos])
+  have hct : c ^ 2 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
+  obtain ⟨U, hU, hSU, hUε⟩ := brownianHitting.exists_open_lintegral_eqPotT_lt hT h
+    (ENNReal.div_pos hε.ne' hct)
+  refine ⟨fun y => c * brownianHitting.eqPotT T U y,
+    (brownianHitting.measurable_eqPotT hU).const_mul c,
+    fun y => hitProb_le_of_subset_isOpen hSU hU y, ?_⟩
+  have e : ∫⁻ y, (c * brownianHitting.eqPotT T U y) ^ 2 =
+      c ^ 2 * ∫⁻ y, brownianHitting.eqPotT T U y ^ 2 := by
+    rw [← lintegral_const_mul _ ((brownianHitting.measurable_eqPotT hU).pow_const 2)]
+    congr 1 with y; ring
+  rw [e]
+  calc c ^ 2 * ∫⁻ y, brownianHitting.eqPotT T U y ^ 2 < c ^ 2 * (ε / c ^ 2) :=
+        ENNReal.mul_lt_mul_right hc0 hct hUε
+    _ = ε := ENNReal.mul_div_cancel hc0 hct
 
 /-- **Subgoal** (Thm 4.2.1 route, B1): no time in `[0, T]` is `≥ s` when `s > T`, so visiting
 `S` during `[s, T]` is impossible. -/
