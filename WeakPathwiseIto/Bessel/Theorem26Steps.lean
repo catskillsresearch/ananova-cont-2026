@@ -484,8 +484,9 @@ theorem norm_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ} (hp : 1 < p
     (hf : MemLp f (ENNReal.ofReal p)) {F : Rd d → ℝ}
     (hF : F =ᵐ[volume] BesselSpace.potential d α f) :
     BesselSpace.norm α (ENNReal.ofReal p) F = eLpNorm f (ENNReal.ofReal p) volume := by
-  have := @potential_injective
-  sorry
+  refine le_antisymm (iInf_le_of_le f (iInf_le_of_le hf (iInf_le_of_le hF le_rfl))) ?_
+  refine le_iInf fun g => le_iInf fun hg => le_iInf fun hgF => ?_
+  exact (eLpNorm_congr_ae (potential_injective hα hp hf hg (hF.symm.trans hgF))).le
 
 /-! ### T2. Riesz transforms -/
 
