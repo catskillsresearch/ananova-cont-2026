@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:11:18Z",
+ "updated": "2026-12-01T18:12:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 48,
+ "sorryCount": 47,
  "counts": {
-  "open": 23,
-  "blocked": 32,
+  "open": 24,
+  "blocked": 30,
   "provisional": 11,
-  "done": 1139
+  "done": 1140
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 23,
-  "blocked": 25,
+  "open": 24,
+  "blocked": 23,
   "provisional": 3,
-  "done": 1056
+  "done": 1057
  },
  "untagged": [],
  "legend": {
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 21 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 20 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 21,
+     "deep": 20,
      "heavy": [
       "AM71"
      ],
@@ -1903,12 +1903,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 22 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 21 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 22,
+     "deep": 21,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 24 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 23 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 24,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 26 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 25 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6253,14 +6253,13 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 18,
+   "sorryCount": 17,
    "holes": [
     "exists_weakGradient_potential_one",
     "plancherel_potential_one",
     "energyOne_potential_le",
     "capOneOpen_superlevel_le",
     "exists_open_capOneOpen_lt",
-    "markov_property",
     "measurable_eqPotT",
     "supermartingale_of_isOneExcessive",
     "optional_stopping_dyadicHit",
@@ -6362,6 +6361,7 @@
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
@@ -6376,7 +6376,6 @@
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
     "Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
-    "Bessel.HittingSteps::brownianHitting.markov_property",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
@@ -6385,7 +6384,7 @@
     "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae"
    ],
-   "detail": "18 sorry: exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, markov_property, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, measure_shift_preimage_eq_zero"
+   "detail": "17 sorry: exists_weakGradient_potential_one, plancherel_potential_one, energyOne_potential_le, capOneOpen_superlevel_le, exists_open_capOneOpen_lt, measurable_eqPotT, supermartingale_of_isOneExcessive, optional_stopping_dyadicHit, eqPotT_le_of_isOneExcessive, exists_energy_minimizer, minimizer_supermedian, tendsto_heatSemigroup_ae, exists_isOneExcessive_version, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt, measure_shift_preimage_eq_zero"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -6816,15 +6815,15 @@
    ],
    "detail": "sorry: brownianHitting.eqPotT_le_of_isOneExcessive — subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 75.3,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "65 tokens; 1 binders; cites 5; 2 more unfinished underneath; heavy: equilibrium",
+    "score": 73.8,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "65 tokens; 1 binders; cites 5; 1 more unfinished underneath; heavy: equilibrium",
     "features": {
      "tokens": 65,
      "binders": 1,
      "uses": 5,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "equilibrium"
      ],
@@ -7196,12 +7195,12 @@
     "score": 76.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "60 tokens; 2 binders; cites 2; 13 more unfinished underneath; heavy: equilibrium",
+    "reason": "60 tokens; 2 binders; cites 2; 12 more unfinished underneath; heavy: equilibrium",
     "features": {
      "tokens": 60,
      "binders": 2,
      "uses": 2,
-     "deep": 13,
+     "deep": 12,
      "heavy": [
       "equilibrium"
      ],
@@ -7973,15 +7972,15 @@
    ],
    "detail": "sorry: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 36.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "36 tokens; 1 binders; cites 2; 7 more unfinished underneath",
+    "score": 34.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "36 tokens; 1 binders; cites 2; 6 more unfinished underneath",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -8294,23 +8293,20 @@
    "parentGoal": "Bessel.HittingSteps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.markov_property"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`.",
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. Sketch: realize `ℙ_y` as the law of `y + ∑_i W^i e_i`; the event `A` and `B(s)` are functions of the past `(W^i(t))_{t ≤ s}`, which is independent of the increment paths `W^i(s + ·) - W^i(s)` (M4.1–M4.3); `θ_s B = B(s) + (increment path)` (M4.5) and the increment path realizes `ℙ_x` (M4.4), so Fubini on the product law gives the identity.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -8318,30 +8314,11 @@
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
     "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
-    "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.markov_property — subgoal of [Fuk93, Thm 4.2.1] route, M4 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 74.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "87 tokens; 1 binders; cites 2; heavy: Markov property; cites literature/standard",
-    "features": {
-     "tokens": 87,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [
-      "Markov property"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: brownianHitting.markov_property — subgoal of [Fuk93, Thm 4.2.1] route, M4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
@@ -8650,7 +8627,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -8662,9 +8639,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.HittingSteps::brownianHitting.markov_property"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.measure_shift_preimage_eq_zero — subgoal of Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute continuity of the law of `B(s (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 57.2,
@@ -9084,15 +9059,15 @@
    ],
    "detail": "sorry: brownianHitting.optional_stopping_dyadicHit — subgoal of [Fuk93, Thm 4.2.1] route, E7 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 75.7,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "88 tokens; 1 binders; cites 2; 1 more unfinished underneath; heavy: stopping time; cites literature/standard",
+    "score": 74.2,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "88 tokens; 1 binders; cites 2; heavy: stopping time; cites literature/standard",
     "features": {
      "tokens": 88,
      "binders": 1,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "stopping time"
      ],
@@ -9331,7 +9306,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -9343,9 +9318,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.HittingSteps::brownianHitting.markov_property"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.supermartingale_of_isOneExcessive — subgoal of [Fuk93, Thm 4.2.1] route, E6 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 75.8,
@@ -9625,12 +9598,12 @@
     "score": 61.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "32 tokens; 1 binders; cites 5; 15 more unfinished underneath; cites literature/standard",
+    "reason": "32 tokens; 1 binders; cites 5; 14 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 32,
      "binders": 1,
      "uses": 5,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -9718,12 +9691,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 18 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 17 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -9863,15 +9836,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.5,
+    "score": 66.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "27 tokens; 1 binders; cites 5; 1 more unfinished underneath; heavy: Markov property",
+    "reason": "27 tokens; 1 binders; cites 5; heavy: Markov property",
     "features": {
      "tokens": 27,
      "binders": 1,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "Markov property"
      ],
@@ -23677,12 +23650,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 28 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 27 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 28,
+     "deep": 27,
      "heavy": [
       "Itô integral"
      ],
@@ -25049,12 +25022,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 22 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 21 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 22,
+     "deep": 21,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -59654,6 +59627,11 @@
   },
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
+   "to": "Bessel.HittingSteps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
    "kind": "uses"
   },
@@ -59820,11 +59798,6 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
    "to": "Bessel.HittingSteps::brownianHitting.map_restrictPath",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
-   "to": "Bessel.HittingSteps::brownianHitting.markov_property",
    "kind": "uses"
   },
   {
@@ -102236,14 +102209,14 @@
    "T2": 2,
    "T3": 10,
    "T4": 11,
-   "T5": 0
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
-   "T3": 5,
-   "T4": 9,
-   "T5": 10
+   "T2": 2,
+   "T3": 4,
+   "T4": 10,
+   "T5": 7
   }
  }
 }

@@ -563,18 +563,6 @@ theorem shiftPath_ofCoords {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) (y : Rd d) (
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [sub_smul, add_sub_cancel]
 
-/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
-filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
-theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
-    (hA : MeasurableSet[IsItoIntegral.naturalSigma d T s] A)
-    {f : CanonicalWienerSpace d (T - s) → ℝ≥0∞} (hf : Measurable f) (y : Rd d) :
-    ∫⁻ ω in A, f (shiftPath s hs ω) ∂CanonicalWienerSpace.P (T := T) y =
-      ∫⁻ ω in A, (∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) (CanonicalWienerSpace.B s ω))
-        ∂CanonicalWienerSpace.P (T := T) y := by
-  have := @CanonicalWienerSpace.isLaw_P
-  have := @CanonicalWienerSpace.isLaw_unique
-  sorry
-
 /-- **Subgoal** (Thm 4.2.1 route, M5.1): translation invariance,
 `ℙ_y = (ω ↦ ω + y)_* ℙ_0`. -/
 theorem P_eq_map_add (y : Rd d) :
@@ -615,6 +603,170 @@ theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf
     measurable_of_eval fun s => ((ContinuousMap.measurable_eval s).comp measurable_snd).add
         measurable_fst
   exact (hf.comp hj).lintegral_prod_right'
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
+filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. Sketch: realize `ℙ_y` as the
+law of `y + ∑_i W^i e_i`; the event `A` and `B(s)` are functions of the past `(W^i(t))_{t ≤ s}`,
+which is independent of the increment paths `W^i(s + ·) - W^i(s)` (M4.1–M4.3);
+`θ_s B = B(s) + (increment path)` (M4.5) and the increment path realizes `ℙ_x` (M4.4), so
+Fubini on the product law gives the identity. -/
+theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
+    (hA : MeasurableSet[IsItoIntegral.naturalSigma d T s] A)
+    {f : CanonicalWienerSpace d (T - s) → ℝ≥0∞} (hf : Measurable f) (y : Rd d) :
+    ∫⁻ ω in A, f (shiftPath s hs ω) ∂CanonicalWienerSpace.P (T := T) y =
+      ∫⁻ ω in A, (∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) (CanonicalWienerSpace.B s ω))
+        ∂CanonicalWienerSpace.P (T := T) y := by
+  obtain ⟨S, hS, rfl⟩ := hA
+  obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
+  set s0 : ℝ≥0 := s.toNNReal with hs0
+  have hsI : s ∈ Icc (0 : ℝ) T := ⟨hs, hsT⟩
+  have : CompactSpace (Iic s0) :=
+    isCompact_iff_compactSpace.1 (by rw [← Set.Icc_bot]; exact isCompact_Icc)
+  -- the path map and its pieces
+  set X : Ω' → CanonicalWienerSpace d T := fun ω' => CanonicalWienerSpace.ofCoords y
+    (fun i t => W i t ω') fun i => hW i ω' with hXdef
+  have hX : AEMeasurable X Q := by
+    refine CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun r => ?_
+    simp only [hXdef, CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
+  set Xc : Fin d → Ω' → C(ℝ≥0, ℝ) := fun i ω' => ⟨fun t => W i t ω', hW i ω'⟩ with hXc
+  have hXcm : ∀ i, AEMeasurable (Xc i) Q := fun i =>
+    CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval fun t =>
+      (hB i).toIsPreBrownianReal.aemeasurable t
+  set φ : C(ℝ≥0, ℝ) → C(ℝ≥0, ℝ) := fun c => ⟨fun t => c (s0 + t) - c s0,
+    (c.continuous.comp (continuous_const.add continuous_id)).sub continuous_const⟩ with hφdef
+  set ψ : C(ℝ≥0, ℝ) → C(Iic s0, ℝ) := fun c => ⟨fun t : Iic s0 => c t,
+    c.continuous.comp continuous_subtype_val⟩ with hψdef
+  have hφ : Measurable φ := ContinuousMap.measurable_iff_eval.2 fun t =>
+    (ContinuousMap.measurable_eval _).sub (ContinuousMap.measurable_eval _)
+  have hψ : Measurable ψ := ContinuousMap.measurable_iff_eval.2 fun t =>
+    ContinuousMap.measurable_eval _
+  set Φ : Ω' → Fin d → C(ℝ≥0, ℝ) := fun ω' i => φ (Xc i ω') with hΦdef
+  set Ψ : Ω' → Fin d → C(Iic s0, ℝ) := fun ω' i => ψ (Xc i ω') with hΨdef
+  have hΦm : AEMeasurable Φ Q := AEMeasurable.of_eval fun i => hφ.comp_aemeasurable (hXcm i)
+  have hΨm : AEMeasurable Ψ Q := AEMeasurable.of_eval fun i => hψ.comp_aemeasurable (hXcm i)
+  have hI : ProbabilityTheory.IndepFun Ψ Φ Q :=
+    (indepFun_pi_of_iIndepFun hXcm (iIndepFun_continuousMap hW hind) hφ hψ fun i =>
+      indepFun_shift_past (hW i) (hB i) s0).symm
+  -- the deterministic maps
+  have hmemI : ∀ v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s}, ((v : ℝ)).toNNReal ∈ Iic s0 :=
+    fun v => Real.toNNReal_le_toNNReal v.2
+  set Λ : (Fin d → C(Iic s0, ℝ)) → ({v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} → Rd d) :=
+    fun p v => y + ∑ i, p i ⟨((v : ℝ)).toNNReal, hmemI v⟩ • Rd.basisVec i with hΛdef
+  have hΛ : Measurable Λ := by
+    refine measurable_pi_iff.2 fun v => ?_
+    exact measurable_const.add (Finset.measurable_sum _ fun i _ =>
+      ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).smul_const _)
+  set Pz : (Fin d → C(Iic s0, ℝ)) → Rd d :=
+    fun p => y + ∑ i, p i ⟨s0, Set.mem_Iic.2 le_rfl⟩ • Rd.basisVec i with hPzdef
+  have hPz : Measurable Pz := measurable_const.add (Finset.measurable_sum _ fun i _ =>
+    ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).smul_const _)
+  set Ξ : Rd d × (Fin d → C(ℝ≥0, ℝ)) → CanonicalWienerSpace d (T - s) :=
+    fun q => CanonicalWienerSpace.ofCoords q.1 (fun i => q.2 i) fun i => (q.2 i).continuous
+    with hΞdef
+  have hΞ : Measurable Ξ := by
+    refine measurable_of_eval fun u => ?_
+    simp only [hΞdef, CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
+    exact measurable_fst.add (Finset.measurable_sum _ fun i _ =>
+      ((ContinuousMap.measurable_eval _).comp ((measurable_pi_apply i).comp
+        measurable_snd)).smul_const _)
+  -- pointwise identities
+  have e1 : ∀ ω', (fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => X ω' v) = Λ (Ψ ω') := by
+    intro ω'
+    rfl
+  have e2 : ∀ ω', CanonicalWienerSpace.B s (X ω') = Pz (Ψ ω') := by
+    intro ω'
+    simp only [CanonicalWienerSpace.B, dif_pos hsI]
+    rfl
+  have e3 : ∀ ω', shiftPath s hs (X ω') = Ξ (CanonicalWienerSpace.B s (X ω'), Φ ω') := by
+    intro ω'
+    exact shiftPath_ofCoords hs hsT y (fun i t => W i t ω') fun i => hW i ω'
+  -- measurability on path space
+  have hev : Measurable fun ω : CanonicalWienerSpace d T =>
+      fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v :=
+    measurable_pi_iff.2 fun v => ContinuousMap.measurable_eval _
+  have hAm : MeasurableSet ((fun ω : CanonicalWienerSpace d T =>
+      fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S) := hev hS
+  have hshift : Measurable (shiftPath (d := d) (T := T) s hs) :=
+    measurable_of_eval fun u => ContinuousMap.measurable_eval _
+  have hBs : Measurable (CanonicalWienerSpace.B (d := d) (T := T) s) := by
+    have : CanonicalWienerSpace.B (d := d) (T := T) s = fun ω => ω ⟨s, hsI⟩ := by
+      funext ω
+      simp only [CanonicalWienerSpace.B, dif_pos hsI]
+    rw [this]
+    exact ContinuousMap.measurable_eval _
+  set E : Rd d → ℝ≥0∞ := fun x => ∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) x with hEdef
+  have hE : Measurable E := measurable_lintegral_P hf
+  have hEx : ∀ x, ∫⁻ c, f (Ξ (x, c)) ∂(Q.map Φ) = E x := by
+    intro x
+    have hm : Measurable fun c => f (Ξ (x, c)) :=
+      hf.comp (hΞ.comp (measurable_const.prodMk measurable_id))
+    have hmapeq : CanonicalWienerSpace.P (T := T - s) x = Q.map fun a => Ξ (x, Φ a) := by
+      rw [P_eq_map_shift (T' := T - s) hW hQ hB hind s0 x]
+      congr 1
+    rw [lintegral_map' hm.aemeasurable hΦm]
+    show _ = ∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) x
+    have hmeas : AEMeasurable (fun a => Ξ (x, Φ a)) Q :=
+      (hΞ.comp (measurable_const.prodMk measurable_id)).comp_aemeasurable hΦm
+    rw [hmapeq]
+    exact (lintegral_map' hf.aemeasurable hmeas).symm
+  have : IsProbabilityMeasure (Q.map Φ) := (Measure.isProbabilityMeasure_map_iff hΦm).2 hQ
+  have : IsProbabilityMeasure (Q.map Ψ) := (Measure.isProbabilityMeasure_map_iff hΨm).2 hQ
+  set G : (Fin d → C(Iic s0, ℝ)) × (Fin d → C(ℝ≥0, ℝ)) → ℝ≥0∞ :=
+    fun q => (Λ ⁻¹' S).indicator 1 q.1 * f (Ξ (Pz q.1, q.2)) with hGdef
+  have hG : Measurable G :=
+    ((measurable_one.indicator (hΛ hS)).comp measurable_fst).mul
+      (hf.comp (hΞ.comp ((hPz.comp measurable_fst).prodMk measurable_snd)))
+  have hL : Measurable (((fun ω : CanonicalWienerSpace d T =>
+      fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S).indicator
+        (fun ω => f (shiftPath s hs ω))) := (hf.comp hshift).indicator hAm
+  have hR : Measurable (((fun ω : CanonicalWienerSpace d T =>
+      fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S).indicator
+        (fun ω => E (CanonicalWienerSpace.B s ω))) := (hE.comp hBs).indicator hAm
+  rw [← lintegral_indicator hAm, ← lintegral_indicator hAm, hP,
+    lintegral_map' hL.aemeasurable hX, lintegral_map' hR.aemeasurable hX]
+  calc ∫⁻ ω', ((fun ω : CanonicalWienerSpace d T =>
+          fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S).indicator
+          (fun ω => f (shiftPath s hs ω)) (X ω') ∂Q
+      = ∫⁻ ω', G (Ψ ω', Φ ω') ∂Q := by
+        refine lintegral_congr fun ω' => ?_
+        simp only [hGdef, indicator, mem_preimage, Pi.one_apply]
+        have hiff : X ω' ∈ (fun ω : CanonicalWienerSpace d T =>
+            fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S ↔ Ψ ω' ∈ Λ ⁻¹' S :=
+          Iff.rfl
+        simp only [hiff, e3 ω', e2 ω']
+        by_cases h : Ψ ω' ∈ Λ ⁻¹' S
+        · rw [if_pos h, one_mul]
+          exact if_pos h
+        · rw [if_neg h, zero_mul]
+          exact if_neg h
+    _ = ∫⁻ q, G q ∂(Q.map fun ω' => (Ψ ω', Φ ω')) :=
+        (lintegral_map' hG.aemeasurable (hΨm.prodMk hΦm)).symm
+    _ = ∫⁻ p, ∫⁻ c, G (p, c) ∂(Q.map Φ) ∂(Q.map Ψ) := by
+        rw [(ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map hΨm hΦm).1 hI,
+          lintegral_prod _ hG.aemeasurable]
+    _ = ∫⁻ p, (Λ ⁻¹' S).indicator 1 p * E (Pz p) ∂(Q.map Ψ) := by
+        refine lintegral_congr fun p => ?_
+        simp only [hGdef]
+        have hm : Measurable fun c => f (Ξ (Pz p, c)) :=
+          hf.comp (hΞ.comp (measurable_const.prodMk measurable_id))
+        rw [lintegral_const_mul _ hm, hEx]
+    _ = ∫⁻ ω', (Λ ⁻¹' S).indicator 1 (Ψ ω') * E (Pz (Ψ ω')) ∂Q :=
+        lintegral_map' (((measurable_one.indicator (hΛ hS))).mul
+          (hE.comp hPz)).aemeasurable hΨm
+    _ = _ := by
+        refine lintegral_congr fun ω' => ?_
+        simp only [indicator, mem_preimage, Pi.one_apply]
+        have hiff : X ω' ∈ (fun ω : CanonicalWienerSpace d T =>
+            fun v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s} => ω v) ⁻¹' S ↔ Ψ ω' ∈ Λ ⁻¹' S :=
+          Iff.rfl
+        simp only [hiff, e2 ω']
+        by_cases h : Ψ ω' ∈ Λ ⁻¹' S
+        · rw [if_pos h, one_mul]
+          exact (if_pos h).symm
+        · rw [if_neg h, zero_mul]
+          exact (if_neg h).symm
 
 /-! ### E: equilibrium potentials are dominated by `1`-excessive functions -/
 
