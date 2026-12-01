@@ -2330,11 +2330,109 @@ theorem exists_isOneExcessive_version {U : Set (Rd d)} (hU : IsOpen U) {w : Rd d
       heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y ≤ ENNReal.ofReal (w y)) :
     ∃ v : Rd d → ℝ≥0∞, IsOneExcessive v ∧ (v =ᵐ[volume] fun x => ENNReal.ofReal (w x)) ∧
       ∀ x ∈ U, 1 ≤ v x := by
-  have := @lowerSemicontinuous_heatSemigroup
-  have := @heatSemigroup_add
-  have := @tendsto_heatSemigroup_indicator
-  have := @tendsto_heatSemigroup_ae
-  sorry
+  -- Step 1: pass to a measurable version `g = (w')⁺` of `w⁺`; `P_t` does not see the change.
+  set wm : Rd d → ℝ := hw2.aestronglyMeasurable.mk w with hwmdef
+  have hwmm : Measurable wm := hw2.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have hwe : w =ᵐ[volume] wm := hw2.aestronglyMeasurable.ae_eq_mk
+  set g : Rd d → ℝ≥0∞ := fun x => ENNReal.ofReal (wm x) with hgdef
+  have hgm : Measurable g := ENNReal.measurable_ofReal.comp hwmm
+  have hge : (fun x => ENNReal.ofReal (w x)) =ᵐ[volume] g := hwe.mono fun x hx => by
+    simp only [hgdef, hx]
+  have hP : ∀ t y, heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y = heatSemigroup d t g y :=
+    fun t y => lintegral_congr_ae (hge.mono fun z hz => by simp only at hz ⊢; rw [hz])
+  have hsup' : ∀ r : ℝ, 0 < r → ∀ᵐ y, ENNReal.ofReal (Real.exp (-r)) * heatSemigroup d r g y ≤
+      g y := fun r hr => by
+    filter_upwards [hsup r hr, hge] with y hy hy'
+    rw [← hP, ← hy']; exact hy
+  -- Step 2: `v = sup_n e^{-t_n} P_{t_n} g` with `t_n = 1/(n+1) ↓ 0`; the terms increase (O3.5).
+  set τ : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1) with hτ
+  have hτ0 : ∀ n, 0 < τ n := fun n => by positivity
+  set f : ℕ → Rd d → ℝ≥0∞ := fun n y =>
+    ENNReal.ofReal (Real.exp (-τ n)) * heatSemigroup d (τ n) g y with hfdef
+  have hfmono : Monotone f := by
+    intro n m hnm y
+    refine heatSemigroup_antitone_of_supermedian hgm hsup' (hτ0 m) ?_ y
+    simp only [hτ]
+    gcongr
+  have hconst : ∀ (c : ℝ≥0∞) (t : ℝ) (k : Rd d → ℝ≥0∞) (y : Rd d), c ≠ ⊤ →
+      heatSemigroup d t (fun z => c * k z) y = c * heatSemigroup d t k y := by
+    intro c t k y hc
+    unfold heatSemigroup
+    rw [← lintegral_const_mul' _ _ hc]
+    congr 1 with z
+    ring
+  have hflsc : ∀ n, LowerSemicontinuous (f n) := by
+    intro n
+    have he : f n = heatSemigroup d (τ n) (fun z => ENNReal.ofReal (Real.exp (-τ n)) * g z) :=
+      funext fun y => (hconst _ _ _ _ ENNReal.ofReal_ne_top).symm
+    rw [he]
+    exact lowerSemicontinuous_heatSemigroup (hτ0 n) (measurable_const.mul hgm).aemeasurable
+  have hfm : ∀ n, Measurable (f n) := fun n => (hflsc n).measurable
+  set v : Rd d → ℝ≥0∞ := fun y => ⨆ n, f n y with hvdef
+  have hτlim : Tendsto τ atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      tendsto_one_div_add_atTop_nhds_zero_nat (Eventually.of_forall hτ0)
+  have hexp : Tendsto (fun n => ENNReal.ofReal (Real.exp (-τ n))) atTop (𝓝 1) := by
+    have h0 : Tendsto τ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+    have := ((ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp continuous_neg)).tendsto
+      0).comp h0
+    simpa [Function.comp_def] using this
+  refine ⟨v, ⟨?_, fun s hs y => ?_⟩, ?_, fun x hx => ?_⟩
+  · -- Step 3: `v` is lower semicontinuous (a supremum of lsc functions, O3.1).
+    exact lowerSemicontinuous_iSup hflsc
+  · -- Step 4: excessivity: `e^{-s} P_s f_n = e^{-(s + t_n)} P_{s + t_n} g ≤ f_n` (O3.2, O3.5).
+    have hPv : heatSemigroup d s v y = ⨆ n, heatSemigroup d s (f n) y := by
+      unfold heatSemigroup
+      simp only [hvdef, ENNReal.mul_iSup]
+      refine lintegral_iSup (fun n => ?_) fun n m hnm z => ?_
+      · have hk : Measurable fun z : Rd d => ENNReal.ofReal (heatKernel d s (z - y)) := by
+          unfold heatKernel; fun_prop
+        exact hk.mul (hfm n)
+      · gcongr; exact hfmono hnm z
+    rw [hPv, ENNReal.mul_iSup]
+    refine iSup_le fun n => ?_
+    have h1 : ENNReal.ofReal (Real.exp (-s)) * heatSemigroup d s (f n) y =
+        ENNReal.ofReal (Real.exp (-(s + τ n))) * heatSemigroup d (s + τ n) g y := by
+      rw [show f n = fun z => ENNReal.ofReal (Real.exp (-τ n)) * heatSemigroup d (τ n) g z
+          from rfl, hconst _ _ _ _ ENNReal.ofReal_ne_top, heatSemigroup_add hs (hτ0 n) hgm,
+        show -(s + τ n) = -s + -τ n by ring, Real.exp_add, ENNReal.ofReal_mul (Real.exp_pos _).le,
+        mul_assoc]
+    rw [h1]
+    exact (heatSemigroup_antitone_of_supermedian hgm hsup' (hτ0 n) (by linarith) y).trans
+      (le_iSup (fun m => f m y) n)
+  · -- Step 5: `v = g` a.e.: `f_n ≤ g` a.e. for each `n`, and `f_n → g` a.e. (O3.4).
+    refine EventuallyEq.trans ?_ hge.symm
+    filter_upwards [ae_all_iff.2 fun n => hsup' (τ n) (hτ0 n), tendsto_heatSemigroup_ae hw2,
+      hge] with y hle hlim hy
+    refine le_antisymm (iSup_le hle) ?_
+    have hl : Tendsto (fun n => f n y) atTop (𝓝 (g y)) := by
+      have h2 : Tendsto (fun n => heatSemigroup d (τ n) g y) atTop (𝓝 (g y)) := by
+        have := hlim.comp hτlim
+        simp only [Function.comp_def, hP, hy] at this
+        exact this
+      have := ENNReal.Tendsto.mul hexp (Or.inl one_ne_zero) h2 (Or.inr ENNReal.one_ne_top)
+      simpa only [one_mul] using this
+    exact le_of_tendsto' hl fun n => le_iSup (fun m => f m y) n
+  · -- Step 6: `v ≥ 1` on `U`: `g ≥ 1_U` a.e. and `P_t 1_U(x) → 1` for `x ∈ U` (O3.3).
+    have hgU : ∀ᵐ z, U.indicator 1 z ≤ g z := by
+      have := (ae_restrict_iff' hU.measurableSet).1 hw
+      filter_upwards [this, hwe] with z hz hzw
+      by_cases hzU : z ∈ U
+      · rw [Set.indicator_of_mem hzU, Pi.one_apply]
+        show (1 : ℝ≥0∞) ≤ ENNReal.ofReal (wm z)
+        rw [← hzw, ← ENNReal.ofReal_one]
+        exact ENNReal.ofReal_le_ofReal (hz hzU)
+      · rw [Set.indicator_of_notMem hzU]; exact bot_le
+    have hl : Tendsto (fun n => ENNReal.ofReal (Real.exp (-τ n)) *
+        heatSemigroup d (τ n) (U.indicator 1) x) atTop (𝓝 1) := by
+      have := ENNReal.Tendsto.mul hexp (Or.inl one_ne_zero)
+        ((tendsto_heatSemigroup_indicator hU hx).comp hτlim) (Or.inr ENNReal.one_ne_top)
+      simpa [Function.comp_def] using this
+    refine le_of_tendsto' hl fun n => le_trans ?_ (le_iSup (fun m => f m x) n)
+    simp only [hfdef]
+    gcongr
+    unfold heatSemigroup
+    exact lintegral_mono_ae (hgU.mono fun z hz => by gcongr)
 
 /-- **Subgoal** (Thm 4.2.1 route, O4): finite energy gives `w ∈ L²`. -/
 theorem memLp_two_of_energyOne_lt_top {w : Rd d → ℝ} {W : Rd d → Rd d}

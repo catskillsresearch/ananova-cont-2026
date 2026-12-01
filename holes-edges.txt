@@ -1762,7 +1762,6 @@ Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc -uses-> Bessel.HittingStep
 Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq -uses-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.heatSemigroup_add -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.heatSemigroup_add -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian
 Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled -hard-> Bessel.HittingSteps
@@ -1814,7 +1813,6 @@ Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz -uses->
 Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi -uses-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.map_restrictPath -hard-> Bessel.HittingSteps
@@ -1879,9 +1877,7 @@ Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive -hard-> B
 Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous -hard-> Bessel.HittingSteps
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1
