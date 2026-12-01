@@ -182,10 +182,9 @@ theorem lintegral_mul_eq_toReal {f : Rd d → ℝ≥0∞} (hf : ∀ᵐ x, f x < 
 theorem exists_polar_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
     (hfi : ∫⁻ x, f x < ∞) : ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @integrable_toReal_of_lintegral_lt_top
-  have := @lintegral_mul_eq_toReal
-  have := @lemma_B_1.proof
-  sorry
+  obtain ⟨hi, hae⟩ := integrable_toReal_of_lintegral_lt_top hf hfi
+  obtain ⟨E, hE, hb⟩ := lemma_B_1.proof T hi
+  exact ⟨E, hE, fun x₀ hx₀ => by rw [lintegral_mul_eq_toReal hae]; exact hb x₀ hx₀⟩
 
 /-- **Subgoal** (P53.C, E1.b): the empty set is Brownian-polar. -/
 theorem isBrownianPolar_empty : IsBrownianPolar d T (∅ : Set (Rd d)) := by
