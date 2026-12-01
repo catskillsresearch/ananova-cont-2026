@@ -360,10 +360,32 @@ theorem besselKernel_two_le_zero (hd : d ≤ 1) (x : Rd d) :
 `g_2 ⋆ h ≤ g_2(0) ‖h‖_1`). -/
 theorem eq_empty_of_isNull_two_one_low (hd : d ≤ 1) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
     S = ∅ := by
-  have := @besselKernel_two_le_zero
-  have := @exists_feasible_lt
-  have := @eLpNorm_rpow_eq
-  sorry
+  by_contra hne
+  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 hne
+  set M := besselKernel d 2 0
+  have hM : 0 ≤ M := besselKernel.nonneg (by norm_num) 0
+  have hc : besselCapacity d 2 1 S < ENNReal.ofReal (1 / (M + 1)) := by
+    rw [show besselCapacity d 2 1 S = 0 from h]
+    exact ENNReal.ofReal_pos.2 (by positivity)
+  obtain ⟨g, hm, h0, hS, hlt⟩ := exists_feasible_lt hc
+  rw [eLpNorm_rpow_eq (by simp) hm] at hlt
+  have hX : ∫⁻ y, ‖g y‖ₑ ^ (1 : ℝ≥0∞).toReal = ∫⁻ y, ENNReal.ofReal (g y) :=
+    lintegral_congr fun y => by simp [Real.enorm_of_nonneg (h0 y)]
+  rw [hX] at hlt
+  have hpot := hS x hx
+  simp only [BesselSpace.nonnegPotential, OfNat.ofNat_ne_zero, ↓reduceIte] at hpot
+  have hb : ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * ENNReal.ofReal (g y) ≤
+      ENNReal.ofReal M * ∫⁻ y, ENNReal.ofReal (g y) := by
+    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine lintegral_mono fun y => ?_
+    gcongr
+    exact besselKernel_two_le_zero hd _
+  have : (1 : ℝ≥0∞) < 1 :=
+    calc (1 : ℝ≥0∞) ≤ ENNReal.ofReal M * ∫⁻ y, ENNReal.ofReal (g y) := hpot.trans hb
+      _ ≤ ENNReal.ofReal M * ENNReal.ofReal (1 / (M + 1)) := by gcongr
+      _ = ENNReal.ofReal (M * (1 / (M + 1))) := (ENNReal.ofReal_mul hM).symm
+      _ < 1 := ENNReal.ofReal_lt_one.2 (by rw [mul_one_div, div_lt_one (by linarith)]; linarith)
+  exact lt_irrefl _ this
 
 /-- **Subgoal** (Definition 2.7, L3: the empty set is `(α,2)`-null, witnessed by `h = 0`). -/
 theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
