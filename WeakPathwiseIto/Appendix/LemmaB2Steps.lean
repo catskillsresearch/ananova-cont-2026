@@ -896,8 +896,61 @@ theorem lintegral_An_le_kernel (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd
           ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
             ∫⁻ t in Ioc (Q.left i) (Q.right i),
               ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) := by
-  have := @lintegral_An_le
-  sorry
+  refine (lintegral_An_le Q x₀ R hh).trans (le_of_eq ?_)
+  set K := Metric.ball (0 : Rd d) (R : ℝ)
+  have hk : Measurable fun p : ℝ × Rd d => ENNReal.ofReal (heatKernel d p.1 p.2) := by
+    unfold heatKernel; fun_prop
+  have hhe : Measurable fun p : Rd d × Rd d => ‖h p.1 - h p.2‖ₑ :=
+    ((hh.comp measurable_fst).sub (hh.comp measurable_snd)).enorm
+  have hG : ∀ a : ℝ, Measurable fun q : (ℝ × Rd d) × Rd d =>
+      ‖h q.1.2 - h q.2‖ₑ * ENNReal.ofReal (heatKernel d a (q.1.2 - x₀)) *
+        ENNReal.ofReal (heatKernel d (q.1.1 - a) (q.2 - q.1.2)) := fun a =>
+    ((hhe.comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)).mul
+      (hk.comp (measurable_const.prodMk
+        ((measurable_snd.comp measurable_fst).sub measurable_const)))).mul
+      (hk.comp (((measurable_fst.comp measurable_fst).sub measurable_const).prodMk
+        (measurable_snd.sub (measurable_snd.comp measurable_fst))))
+  have hT' : ∀ a b : ℝ, Measurable fun q : (Rd d × Rd d) × ℝ =>
+      ENNReal.ofReal (heatKernel d (q.2 - a) (q.1.2 - q.1.1)) := fun a b =>
+    hk.comp ((measurable_snd.sub measurable_const).prodMk
+      ((measurable_snd.comp measurable_fst).sub (measurable_fst.comp measurable_fst)))
+  have hF : ∀ i : Fin Q.m, Measurable fun p : Rd d × Rd d => ‖h p.1 - h p.2‖ₑ *
+      (ENNReal.ofReal (heatKernel d (Q.left i) (p.1 - x₀)) *
+        ∫⁻ t in Ioc (Q.left i) (Q.right i),
+          ENNReal.ofReal (heatKernel d (t - Q.left i) (p.2 - p.1))) := fun i =>
+    hhe.mul ((hk.comp (measurable_const.prodMk (measurable_fst.sub measurable_const))).mul
+      (hT' (Q.left i) (Q.right i)).lintegral_prod_right')
+  have hi : ∀ i : Fin Q.m, ∫⁻ t in Ioc (Q.left i) (Q.right i), ∫⁻ x in K, ∫⁻ y in K,
+      ‖h x - h y‖ₑ * ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+        ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) =
+      ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ *
+        (ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+          ∫⁻ t in Ioc (Q.left i) (Q.right i),
+            ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x))) := by
+    intro i
+    rw [lintegral_lintegral_swap ((hG (Q.left i)).lintegral_prod_right').aemeasurable]
+    refine lintegral_congr fun x => ?_
+    have hGx : Measurable fun q : ℝ × Rd d =>
+        ‖h x - h q.2‖ₑ * ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+          ENNReal.ofReal (heatKernel d (q.1 - Q.left i) (q.2 - x)) :=
+      by unfold heatKernel; fun_prop
+    rw [lintegral_lintegral_swap (f := fun t y => ‖h x - h y‖ₑ *
+      ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+        ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x))) hGx.aemeasurable]
+    refine lintegral_congr fun y => ?_
+    rw [← mul_assoc, ← lintegral_const_mul]
+    unfold heatKernel; fun_prop
+  rw [Finset.sum_congr rfl fun i _ => hi i,
+    ← lintegral_finsetSum _ fun i _ => (hF i).lintegral_prod_right']
+  refine lintegral_congr fun x => ?_
+  simp only
+  rw [← lintegral_finsetSum (f := fun i y => ‖h x - h y‖ₑ *
+      (ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+        ∫⁻ t in Ioc (Q.left i) (Q.right i),
+          ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)))) _
+      fun i _ => (hF i).comp measurable_prodMk_left]
+  refine lintegral_congr fun y => ?_
+  rw [Finset.mul_sum]
 
 /-- **Subgoal** (Lemma B.2, N.2; no measurability needed): `∑_n ∫ f_n ≤ ∫ ∑_n f_n` in `[0, ∞]`. -/
 theorem tsum_lintegral_le_lintegral_tsum {α : Type*} [MeasurableSpace α] (μ : Measure α)
