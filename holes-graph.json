@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T18:51:41Z",
+ "updated": "2026-12-01T18:54:26Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 38,
+ "sorryCount": 42,
  "counts": {
-  "open": 21,
-  "blocked": 24,
+  "open": 23,
+  "blocked": 26,
   "provisional": 11,
   "done": 1157
  },
@@ -15,8 +15,8 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 21,
-  "blocked": 17,
+  "open": 23,
+  "blocked": 19,
   "provisional": 3,
   "done": 1074
  },
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 11 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 15 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 11,
+     "deep": 15,
      "heavy": [
       "AM71"
      ],
@@ -1903,12 +1903,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 12 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 16 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 12,
+     "deep": 16,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 14 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 18 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 14,
+     "deep": 18,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 16 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 20 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 16,
+     "deep": 20,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -9616,16 +9616,20 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 4,
+   "sorryCount": 8,
    "holes": [
     "ae_hitting_eq_zero_of_isNull",
     "of_ae_hitting_eq_zero",
+    "exists_isCompact_besselCapacity_ne_zero",
+    "exists_measure_energy_lt_top",
+    "exists_hitting_pos_of_energy",
+    "isNull_of_isBrownianPolar_of_measurableSet",
     "isNull_of_isBrownianPolar",
     "iff_isNull"
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 6
+    "theorem": 10
    },
    "paperGoal": false,
    "verified": false,
@@ -9636,20 +9640,28 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
-   "detail": "4 sorry: ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, isNull_of_isBrownianPolar, iff_isNull"
+   "detail": "8 sorry: ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, isNull_of_isBrownianPolar, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -9704,6 +9716,167 @@
      "binders": 1,
      "uses": 5,
      "deep": 5,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "label": "exists_hitting_pos_of_energy",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 1,
+   "holes": [
+    "IsBrownianPolar.exists_hitting_pos_of_energy"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method): if a compact `K` carries a nonzero finite measure of finite energy, Brownian motion hits `K` at positive times with positive probability from some starting point. Sketch: put `Z = ∫_0^T ∫ 1_{|B_t - y| < ε} dμ(y) dt / vol(B_ε)`. Then `𝔼_x Z` is bounded below and `𝔼_x Z²` is bounded above by the energy, since the `T`-truncated Green kernel is dominated by a multiple of `g_1 ⋆ g_1`. Paley–Zygmund then bounds `ℙ_x(Z > 0)` below uniformly in `ε`, and `ε → 0` gives `ℙ_x(hit K) > 0`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps"
+   ],
+   "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 39.3,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "89 tokens; 3 binders; cites 0; cites literature/standard",
+    "features": {
+     "tokens": 89,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "label": "exists_isCompact_besselCapacity_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 1,
+   "holes": [
+    "IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem): a Borel set of positive `(1,2)`-capacity contains a compact set of positive capacity. Sketch: `B_{1,2}` is a Choquet capacity (monotone, continuous along increasing sequences of sets and along decreasing sequences of compact sets), and Choquet's capacitability theorem makes every Borel set inner regular.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps"
+   ],
+   "detail": "sorry: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 57.8,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "38 tokens; 1 binders; cites 0; heavy: capacitab; cites literature/standard",
+    "features": {
+     "tokens": 38,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [
+      "capacitab"
+     ],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "label": "exists_measure_energy_lt_top",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 1,
+   "holes": [
+    "IsBrownianPolar.exists_measure_energy_lt_top"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]): a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy `∫ (g_1 ⋆ μ)² < ∞`. Sketch: the minimax theorem gives `B_{1,2}(K)^{1/2} = sup {μ(K) : supp μ ⊂ K, ‖g_1 ⋆ μ‖_2 ≤ 1}`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps"
+   ],
+   "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 36.3,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "71 tokens; 3 binders; cites 0; cites literature/standard",
+    "features": {
+     "tokens": 71,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -9788,15 +9961,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 52.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 8 more unfinished underneath; cites literature/standard",
+    "score": 55.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "26 tokens; 0 binders; cites 4; 12 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 8,
+     "deep": 12,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -9823,40 +9996,104 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential `ℙ_y(hit K)` is positive on a set of positive measure; capacitability).",
+   "doc": "**Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg. **Open divergence:** P4 covers Borel sets. Fukushima's polar sets are contained in (nearly) Borel polar sets, whereas Definition 2.8 as formalized uses the outer measure of the hitting event for an arbitrary `S`, and we have no proof that such an `S` lies in a Borel polar set.",
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "blockers": [
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 54.8,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "29 tokens; 0 binders; cites 0; heavy: equilibrium, capacitab; cites literature/standard",
+    "score": 63.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "29 tokens; 0 binders; cites 1; 3 more unfinished underneath; heavy: Fukushima, Adams, equilibrium; cites literature/standard",
     "features": {
      "tokens": 29,
      "binders": 0,
-     "uses": 0,
-     "deep": 0,
+     "uses": 1,
+     "deep": 3,
      "heavy": [
+      "Fukushima",
+      "Adams",
       "equilibrium",
       "capacitab"
      ],
      "cite": true,
      "assembly": false,
      "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "label": "isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 1,
+   "holes": [
+    "IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P4; the Borel case): for `T > 0`, a Borel polar set is `(1,2)`-null. Sketch: otherwise P1 gives a compact `K ⊆ A` of positive capacity and P2 a finite-energy measure on it. P3 then gives a start `x` from which `K` is hit at positive times with positive probability, so `A ⊇ K` is not polar (monotonicity).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+   ],
+   "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 26.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "35 tokens; 0 binders; cites 4; cites literature/standard; looks like bookkeeping",
+    "features": {
+     "tokens": 35,
+     "binders": 0,
+     "uses": 4,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": true
     }
    }
   },
@@ -23751,12 +23988,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 18 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 22 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 18,
+     "deep": 22,
      "heavy": [
       "Itô integral"
      ],
@@ -25123,12 +25360,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 12 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 16 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 12,
+     "deep": 16,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -49138,6 +49375,21 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "kind": "hard"
   },
@@ -49149,6 +49401,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "hard"
   },
   {
@@ -52803,6 +53060,21 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "kind": "hard"
   },
@@ -52814,6 +53086,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "hard"
   },
   {
@@ -53033,6 +53310,21 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "kind": "hard"
   },
@@ -53044,6 +53336,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "hard"
   },
   {
@@ -54207,6 +54504,36 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "uses"
@@ -54262,6 +54589,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
    "to": "Bessel.IsBrownianPolar",
    "kind": "subgoal"
@@ -54269,6 +54606,11 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "uses"
   },
   {
@@ -92246,11 +92588,19 @@
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
   },
   {
    "from": "Bessel.HittingSteps",
@@ -92725,6 +93075,18 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "to": "Bessel.IsBrownianPolar"
   },
@@ -92737,8 +93099,12 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
@@ -102877,15 +103243,15 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 9,
-   "T4": 11,
+   "T3": 10,
+   "T4": 12,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 6,
+   "T2": 2,
+   "T3": 3,
+   "T4": 8,
    "T5": 6
   }
  }

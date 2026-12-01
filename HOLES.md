@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:51:41Z  
-**`sorry` occurrences:** 38 · 21 open · 24 blocked · 1157 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 21, 'blocked': 17, 'provisional': 3, 'done': 1074} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:54:26Z  
+**`sorry` occurrences:** 42 · 23 open · 26 blocked · 1157 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 19, 'provisional': 3, 'done': 1074} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -274,9 +274,13 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx` | subgoal of Thm 4.2.1 route, O3.4d; pointwise approximation | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous` | subgoal of Thm 4.2.1 route, O3.4a | 0 |
 | blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull` | subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting | 1 |
+| open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy` | subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method | 1 |
+| open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero` | subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem | 1 |
+| open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top` | subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] | 1 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.iUnion` | subgoal of Definition 2.8, countable unions | 0 |
 | blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull` | subgoal of Definition 2.8, [Fuk93, p. 25] | 1 |
-| open | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar` | subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero | 1 |
+| blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar` | subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero | 1 |
+| blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet` | subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case | 1 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
 | blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 1 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
@@ -1193,7 +1197,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | blocked | `Bessel.HittingSteps` |  | 8 | `Bessel.HittingSteps::brownianHitting.exists_energy_minimizer`, `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.measurable_eqPotT`, `Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero`, `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` |
-| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.HittingSteps`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
+| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 8 | `Bessel.HittingSteps`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |

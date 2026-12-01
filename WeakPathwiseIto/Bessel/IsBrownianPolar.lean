@@ -61,14 +61,66 @@ theorem of_ae_hitting_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
   have := @brownianHitting.measure_shift_preimage_eq_zero
   sorry
 
-/-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
-set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
-`ℙ_y(hit K)` is positive on a set of positive measure; capacitability). -/
-theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianPolar d T S) :
-    besselCapacity.IsNull d 1 2 S := by
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11]
+via Choquet's theorem): a Borel set of positive `(1,2)`-capacity contains a compact set of
+positive capacity. Sketch: `B_{1,2}` is a Choquet capacity (monotone, continuous along increasing
+sequences of sets and along decreasing sequences of compact sets), and Choquet's capacitability
+theorem makes every Borel set inner regular. -/
+theorem exists_isCompact_besselCapacity_ne_zero {A : Set (Rd d)} (hA : MeasurableSet A)
+    (hpos : besselCapacity d 1 2 A ≠ 0) :
+    ∃ K ⊆ A, IsCompact K ∧ besselCapacity d 1 2 K ≠ 0 := by
   sorry
 
-/-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is `(1, 2)`-polar. -/
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]):
+a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy
+`∫ (g_1 ⋆ μ)² < ∞`. Sketch: the minimax theorem gives
+`B_{1,2}(K)^{1/2} = sup {μ(K) : supp μ ⊂ K, ‖g_1 ⋆ μ‖_2 ≤ 1}`. -/
+theorem exists_measure_energy_lt_top {K : Set (Rd d)} (hK : IsCompact K)
+    (hpos : besselCapacity d 1 2 K ≠ 0) :
+    ∃ μ : Measure (Rd d), IsFiniteMeasure μ ∧ μ Kᶜ = 0 ∧ μ ≠ 0 ∧
+      ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤ := by
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method): if a compact `K` carries a
+nonzero finite measure of finite energy, Brownian motion hits `K` at positive times with
+positive probability from some starting point. Sketch: put
+`Z = ∫_0^T ∫ 1_{|B_t - y| < ε} dμ(y) dt / vol(B_ε)`. Then `𝔼_x Z` is bounded below and `𝔼_x Z²`
+is bounded above by the energy, since the `T`-truncated Green kernel is dominated by a multiple
+of `g_1 ⋆ g_1`. Paley–Zygmund then bounds `ℙ_x(Z > 0)` below uniformly in `ε`, and `ε → 0`
+gives `ℙ_x(hit K) > 0`. -/
+theorem exists_hitting_pos_of_energy (hT : 0 < T) {K : Set (Rd d)} (hK : IsCompact K)
+    {μ : Measure (Rd d)} [IsFiniteMeasure μ] (hμK : μ Kᶜ = 0) (hμ : μ ≠ 0)
+    (hE : ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤) :
+    ∃ x, CanonicalWienerSpace.P (T := T) x
+      {ω | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ K} ≠ 0 := by
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; the Borel case): for `T > 0`, a Borel polar set
+is `(1,2)`-null. Sketch: otherwise P1 gives a compact `K ⊆ A` of positive capacity and P2 a
+finite-energy measure on it. P3 then gives a start `x` from which `K` is hit at positive times
+with positive probability, so `A ⊇ K` is not polar (monotonicity). -/
+theorem isNull_of_isBrownianPolar_of_measurableSet (hT : 0 < T) {A : Set (Rd d)}
+    (hA : MeasurableSet A) (h : IsBrownianPolar d T A) : besselCapacity.IsNull d 1 2 A := by
+  have := @exists_isCompact_besselCapacity_ne_zero
+  have := @exists_measure_energy_lt_top
+  have := @exists_hitting_pos_of_energy
+  have := @mono
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
+set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
+`ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no
+proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg.
+**Open divergence:** P4 covers Borel sets. Fukushima's polar sets are contained in (nearly)
+Borel polar sets, whereas Definition 2.8 as formalized uses the outer measure of the hitting
+event for an arbitrary `S`, and we have no proof that such an `S` lies in a Borel polar set. -/
+theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianPolar d T S) :
+    besselCapacity.IsNull d 1 2 S := by
+  have := @isNull_of_isBrownianPolar_of_measurableSet
+  sorry
+
+/-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is `(1,
+2)`-polar. -/
 theorem iff_isNull (hT : 0 < T) (S : Set (Rd d)) :
     IsBrownianPolar d T S ↔ besselCapacity.IsNull d 1 2 S := by
   have := @mono
