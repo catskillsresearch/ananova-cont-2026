@@ -664,7 +664,29 @@ theorem lintegral_Ioc_heatKernel_le_avg (hd : 0 < d) {w : Rd d} (hw : w ≠ 0) {
     (ha : 0 < a) (haδ : a ≤ δ) (hδ : δ ≤ M * a) :
     ∫⁻ u in Ioc 0 a, ENNReal.ofReal (heatKernel d u w) ≤
       ENNReal.ofReal (M * a) * ENNReal.ofReal (δ⁻¹ * ∫ u in (0 : ℝ)..δ, heatKernel d u w) := by
-  sorry
+  have hδ0 : 0 < δ := ha.trans_le haδ
+  have hfi := heatKernel.integrableOn_Ioc hd hw δ
+  have hp : ∀ u ∈ Ioc (0 : ℝ) δ, 0 ≤ heatKernel d u w := fun u hu => by
+    have : (0 : ℝ) < u := hu.1
+    unfold heatKernel; positivity
+  have hnn : 0 ≤ᵐ[volume.restrict (Ioc 0 δ)] fun u => heatKernel d u w := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu using hp u hu
+  have hI : 0 ≤ ∫ u in (0 : ℝ)..δ, heatKernel d u w := by
+    rw [intervalIntegral.integral_of_le hδ0.le]
+    exact setIntegral_nonneg measurableSet_Ioc hp
+  calc ∫⁻ u in Ioc 0 a, ENNReal.ofReal (heatKernel d u w)
+      ≤ ∫⁻ u in Ioc 0 δ, ENNReal.ofReal (heatKernel d u w) :=
+        lintegral_mono_set (Ioc_subset_Ioc_right haδ)
+    _ = ENNReal.ofReal (∫ u in Ioc 0 δ, heatKernel d u w) :=
+        (ofReal_integral_eq_lintegral_ofReal hfi hnn).symm
+    _ = ENNReal.ofReal (δ * (δ⁻¹ * ∫ u in (0 : ℝ)..δ, heatKernel d u w)) := by
+        rw [intervalIntegral.integral_of_le hδ0.le, ← mul_assoc, mul_inv_cancel₀ hδ0.ne',
+          one_mul]
+    _ ≤ ENNReal.ofReal (M * a * (δ⁻¹ * ∫ u in (0 : ℝ)..δ, heatKernel d u w)) :=
+        ENNReal.ofReal_le_ofReal
+          (mul_le_mul_of_nonneg_right hδ (mul_nonneg (inv_nonneg.2 hδ0.le) hI))
+    _ = _ := ENNReal.ofReal_mul (by linarith)
+
 
 /-- **Subgoal** (Lemma B.2, An.4a; estimate (35), An.3 and the geometric decay bound): for
 `x ≠ x₀` and `y ≠ x`, `∑_n ∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt
