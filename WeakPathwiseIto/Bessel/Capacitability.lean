@@ -154,7 +154,36 @@ theorem exists_tendsto_of_cauchySeq {h : ℕ → Rd d → ℝ} (h0 : ∀ n, 0 �
     (hL2 : ∀ n, MemLp (h n) 2 volume) (hc : CauchySeq fun n => (hL2 n).toLp (h n)) :
     ∃ g : Rd d → ℝ, Measurable g ∧ 0 ≤ g ∧ MemLp g 2 volume ∧
       Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0) := by
-  sorry
+  -- the `L²` limit `F` and a Borel version `g₀` of it
+  obtain ⟨F, hF⟩ := cauchySeq_tendsto_of_complete hc
+  have hFm := Lp.aestronglyMeasurable F
+  set g₀ : Rd d → ℝ := hFm.mk F with hg₀
+  have hg₀m : Measurable g₀ := hFm.stronglyMeasurable_mk.measurable
+  have hlim₀ : Tendsto (fun n => eLpNorm (h n - g₀) 2 volume) atTop (𝓝 0) := by
+    have := (Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ F).1 hF
+    refine this.congr fun n => eLpNorm_congr_ae ?_
+    exact ((hL2 n).coeFn_toLp).sub hFm.ae_eq_mk
+  -- its positive part is closer to every `h_n ≥ 0`
+  refine ⟨fun x => max (g₀ x) 0, hg₀m.max measurable_const, fun x => le_max_right _ _, ?_, ?_⟩
+  · rw [memLp_iff]
+    calc eLpNorm (fun x => max (g₀ x) 0) 2 volume ≤ eLpNorm g₀ 2 volume :=
+          eLpNorm_mono (hg₀m.max measurable_const).aestronglyMeasurable fun x => by
+            simp only [Real.norm_eq_abs]
+            rcases le_total (g₀ x) 0 with hx | hx
+            · simp [max_eq_right hx]
+            · simp [max_eq_left hx]
+      _ = eLpNorm F 2 volume := eLpNorm_congr_ae hFm.ae_eq_mk.symm
+      _ < ⊤ := Lp.eLpNorm_lt_top F
+  · refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim₀
+      (fun _ => zero_le) fun n => eLpNorm_mono
+        ((hL2 n).aestronglyMeasurable.sub (hg₀m.max measurable_const).aestronglyMeasurable)
+        fun x => ?_
+    simp only [Pi.sub_apply, Real.norm_eq_abs]
+    have := h0 n x
+    rcases le_total (g₀ x) 0 with hx | hx
+    · rw [max_eq_right hx, sub_zero, abs_of_nonneg this]
+      exact (le_abs_self _).trans' (by linarith)
+    · rw [max_eq_left hx]
 
 /-- **Subgoal** (P1.2g; fast subsequence): `L²` convergence gives a strictly increasing
 subsequence with `‖h_{n_j} - g‖₂ ≤ (1/4)^j`. -/
