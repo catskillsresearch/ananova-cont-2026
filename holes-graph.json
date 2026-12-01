@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:40:00Z",
+ "updated": "2026-12-01T20:40:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 38,
+ "sorryCount": 37,
  "counts": {
-  "open": 20,
+  "open": 19,
   "blocked": 25,
   "provisional": 13,
-  "done": 1223
+  "done": 1224
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 20,
+  "open": 19,
   "blocked": 18,
   "provisional": 5,
-  "done": 1140
+  "done": 1141
  },
  "untagged": [],
  "legend": {
@@ -20978,9 +20978,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
-    "proof_zero",
     "besselCapacity_superlevel_approx_le",
     "tsum_besselCapacity_superlevel_lt_top",
     "isLebesguePoint_of_not_mem_limsup",
@@ -21034,10 +21033,9 @@
     "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
-    "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
     "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
    ],
-   "detail": "6 sorry: proof_zero, besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, isLebesguePoint_of_not_mem_limsup, nonLebesgue_subset_limsup, proof_pos"
+   "detail": "5 sorry: besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, isLebesguePoint_of_not_mem_limsup, nonLebesgue_subset_limsup, proof_pos"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -21651,8 +21649,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
-    "Bessel.Theorem29Steps::theorem_2_9.proof_zero"
+    "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -21731,10 +21728,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.proof_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21743,11 +21738,10 @@
    "doc": "**Subgoal** (Theorem 2.9, T9.1, case `k = 0`): `F ∈ L^p` is locally integrable, so its non-Lebesgue points form a Lebesgue-null set (`volume_nonLebesgue_eq_zero`), which is `(0, p)`-null (`isNull_zero_of_volume_eq_zero`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -21760,23 +21754,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.proof_zero — subgoal of Theorem 2.9, T9.1, case `k = 0` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "59 tokens; 0 binders; cites 2",
-    "features": {
-     "tokens": 59,
-     "binders": 0,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_9.proof_zero — subgoal of Theorem 2.9, T9.1, case `k = 0` (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
@@ -109429,7 +109407,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 8,
    "T4": 9,
    "T5": 0

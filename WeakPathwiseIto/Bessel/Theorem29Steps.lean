@@ -512,9 +512,13 @@ non-Lebesgue points form a Lebesgue-null set (`volume_nonLebesgue_eq_zero`), whi
 theorem proof_zero {k : ℕ} (hk : k = 0) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
     (hF : MemW k (ENNReal.ofReal p) F) :
     besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
-  have := @volume_nonLebesgue_eq_zero
-  have := @isNull_zero_of_volume_eq_zero
-  sorry
+  subst hk
+  have hloc : LocallyIntegrable F :=
+    hF.1.locallyIntegrable (by simpa using ENNReal.ofReal_le_ofReal hp.le)
+  have := isNull_zero_of_volume_eq_zero (d := d) (zero_lt_one.trans hp)
+    (volume_nonLebesgue_eq_zero hloc)
+  simpa using this
+
 
 /-- **Subgoal** (Theorem 2.9, T9.2, linearity): for `k ≥ 1`, `f ∈ L^p` and continuous
 compactly supported `f_j`, `g_k ⋆ f - g_k ⋆ f_j = g_k ⋆ (f - f_j)` a.e. (T1.6a, `f_j ∈ L^p`). -/
