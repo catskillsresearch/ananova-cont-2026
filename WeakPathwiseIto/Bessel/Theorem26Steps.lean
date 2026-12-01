@@ -10,6 +10,7 @@ public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.Theorem21First
 public import Carleson.TwoSidedCarleson.WeakCalderonZygmund
+public import Carleson.ToMathlib.RealInterpolation.Main
 
 /-! # Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition
 
@@ -3820,6 +3821,39 @@ theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
       tendsto_one_div_add_atTop_nhds_zero_nat (Eventually.of_forall fun n => hr n)
   exact hL.comp hseq
+
+/-- **Subgoal** (Theorem 2.6, T2.7a, our own argument; the paper cites [Ste70]): for `r > 0`
+and `g ∈ L¹ ∪ L²`, `z ↦ K_j(z) g(x - z)` is integrable on `{|z| ≥ r}` (`K_j` is bounded there by
+T2.1 for `L¹`; T2.6d, T2.6e for `L²`), so the truncated operator is additive on `L¹ ∪ L²`. -/
+theorem integrableOn_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ} (hr : 0 < r)
+    {g : Rd d → ℝ}
+    (hg : MemLp g 1 volume ∨ MemLp g 2 volume) (x : Rd d) :
+    IntegrableOn (fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z))
+      {z : Rd d | r ≤ ‖z‖} volume := by
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  rcases hg with hg1 | hg2
+  · obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+    have hgi : IntegrableOn (fun z => g (x - z)) S volume :=
+      ((memLp_one_iff_integrable.1 hg1).comp_sub_left x).integrableOn
+    refine hgi.bdd_mul (c := |C| * r ^ (-(d : ℝ)))
+      (measurable_rieszKernel j).aestronglyMeasurable ?_
+    refine (ae_restrict_iff' hSm).2 (Eventually.of_forall fun z hz => ?_)
+    have hz : r ≤ ‖z‖ := hz
+    have hz0 : z ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le hr hz)
+    rw [Real.norm_eq_abs]
+    refine (hC z hz0).1.trans ?_
+    calc C * ‖z‖ ^ (-(d : ℝ)) ≤ |C| * ‖z‖ ^ (-(d : ℝ)) := by
+          gcongr; exact le_abs_self C
+      _ ≤ |C| * r ^ (-(d : ℝ)) :=
+          mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hr hz
+            (show -(d : ℝ) ≤ 0 by linarith [(d.cast_nonneg : (0:ℝ) ≤ d)])) (abs_nonneg C)
+  · have hint := (integrable_mul_sub_and_enorm_le (memLp_two_rieszKernel_truncation hd j hr)
+      hg2 x).1
+    refine (integrable_indicator_iff hSm).1 ?_
+    convert hint using 1
+    funext z; by_cases hz : r ≤ ‖z‖ <;> simp [hS, indicator, hz]
+
 
 /-- **Subgoal** (Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5:
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`)). -/

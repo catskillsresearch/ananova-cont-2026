@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T09:49:28Z  
-**`sorry` occurrences:** 71 · 29 open · 52 blocked · 1000 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 42, 'provisional': 6, 'done': 922} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T09:54:40Z  
+**`sorry` occurrences:** 71 · 29 open · 52 blocked · 1001 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 42, 'provisional': 6, 'done': 923} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -276,6 +276,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single` | subgoal of Theorem 2.6, T6.3b: if `D = ∂_j F` weakly, the `D^{β+e_j} F` term of the Sobolev norm equals the `D^β D` term | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero` | subgoal of Theorem 2.6, T6.3c: the `α = 0` term of the Sobolev norm is `‖F‖_p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin` | subgoal of Theorem 2.6, T2.4d2: `K_j(y | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation` | subgoal of Theorem 2.6, T2.7a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport` | subgoal of Theorem 2.6, T5.1d.1: a locally integrable function times a continuous compactly supported one is integrable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift` | subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le` | subgoal of Theorem 2.6, T2.6e, our own argument; the paper cites [Ste70] | 0 |

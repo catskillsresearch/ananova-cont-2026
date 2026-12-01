@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:49:28Z",
+ "updated": "2026-12-01T09:54:40Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 71,
  "counts": {
   "open": 29,
   "blocked": 52,
   "provisional": 16,
-  "done": 1000
+  "done": 1001
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 42,
   "provisional": 6,
-  "done": 922
+  "done": 923
  },
  "untagged": [],
  "legend": {
@@ -8537,7 +8537,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 177
+    "theorem": 178
    },
    "paperGoal": false,
    "verified": false,
@@ -8598,6 +8598,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+    "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
@@ -10668,6 +10669,43 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrableOn_rieszKernel_sin — subgoal of Theorem 2.6, T2.4d2: `K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "label": "integrableOn_rieszTruncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.7a, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.7a, our own argument; the paper cites [Ste70]): for `r > 0` and `g ∈ L¹ ∪ L²`, `z ↦ K_j(z) g(x - z)` is integrable on `{|z| ≥ r}` (`K_j` is bounded there by T2.1 for `L¹`; T2.6d, T2.6e for `L²`), so the truncated operator is additive on `L¹ ∪ L²`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrableOn_rieszTruncation — subgoal of Theorem 2.6, T2.7a, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -47064,6 +47102,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -51133,6 +51176,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51156,6 +51204,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -51759,6 +51812,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
    "kind": "uses"
   },
@@ -51841,6 +51899,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -52185,6 +52248,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
    "kind": "uses"
   },
   {
@@ -74639,6 +74707,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -78554,6 +78627,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "kind": "hard"
   },
@@ -81035,6 +81113,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
    "kind": "hard"
   },
   {
@@ -85450,6 +85533,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single"
   },
@@ -85459,7 +85546,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -85767,7 +85854,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
