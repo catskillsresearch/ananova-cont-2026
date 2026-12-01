@@ -935,6 +935,7 @@ Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
+Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
@@ -1679,6 +1680,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
+Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
@@ -1729,6 +1731,7 @@ Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
+Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
@@ -1976,6 +1979,7 @@ Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -hard-> Bes
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
+Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
 Bessel.IsBrownianPolar::IsBrownianPolar.iUnion -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
@@ -3205,6 +3209,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appe
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_elementaryIntegral

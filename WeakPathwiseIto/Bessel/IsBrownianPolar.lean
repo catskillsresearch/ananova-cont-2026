@@ -107,6 +107,33 @@ theorem isNull_of_isBrownianPolar_of_measurableSet (hT : 0 < T) {A : Set (Rd d)}
   have := @mono
   sorry
 
+/-- **Subgoal** (P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d)`):
+an outer-null set of paths `E` is avoided by a compact set of paths `K` with `ℙ_x(Kᶜ) < ε`. Sketch:
+take a measurable null hull `M ⊇ E`; `ℙ_x` is inner regular (finite measure on a complete separable
+metric space), so `Mᶜ` contains a compact `K` with `ℙ_x(Mᶜ \ K) < ε`, and `Kᶜ ⊆ M ∪ (Mᶜ \ K)`. -/
+theorem exists_isCompact_disjoint_compl_lt {x : Rd d} {E : Set (CanonicalWienerSpace d T)}
+    (hE : CanonicalWienerSpace.P (T := T) x E = 0) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K, IsCompact K ∧ Disjoint K E ∧ CanonicalWienerSpace.P (T := T) x Kᶜ < ε := by
+  have hP := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x
+  set M := toMeasurable (CanonicalWienerSpace.P (T := T) x) E with hMdef
+  have hM0 : CanonicalWienerSpace.P (T := T) x M = 0 := by
+    rw [hMdef, measure_toMeasurable]; exact hE
+  -- Step 1: inner regularity (Polish path space) inside the full-measure set `Mᶜ`.
+  have hMc : MeasurableSet Mᶜ := (measurableSet_toMeasurable _ E).compl
+  obtain ⟨K, hKM, hK, hlt⟩ := hMc.exists_isCompact_sdiff_lt
+    (measure_ne_top (CanonicalWienerSpace.P (T := T) x) _) hε
+  refine ⟨K, hK, Set.disjoint_left.2 fun ω hωK hωE =>
+    hKM hωK (hMdef ▸ subset_toMeasurable (CanonicalWienerSpace.P (T := T) x) _ hωE), ?_⟩
+  -- Step 2: `Kᶜ ⊆ M ∪ (Mᶜ \ K)`.
+  calc CanonicalWienerSpace.P (T := T) x Kᶜ
+      ≤ CanonicalWienerSpace.P (T := T) x (M ∪ (Mᶜ \ K)) := measure_mono fun ω hω => by
+        by_cases h : ω ∈ M
+        · exact Or.inl h
+        · exact Or.inr ⟨h, hω⟩
+    _ ≤ CanonicalWienerSpace.P (T := T) x M + CanonicalWienerSpace.P (T := T) x (Mᶜ \ K) :=
+        measure_union_le _ _
+    _ < ε := by rw [hM0, zero_add]; exact hlt
+
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no

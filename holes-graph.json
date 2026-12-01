@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:15:34Z",
+ "updated": "2026-12-01T19:22:45Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 40,
  "counts": {
   "open": 21,
   "blocked": 26,
   "provisional": 11,
-  "done": 1166
+  "done": 1167
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 21,
   "blocked": 19,
   "provisional": 3,
-  "done": 1083
+  "done": 1084
  },
  "untagged": [],
  "legend": {
@@ -9846,7 +9846,7 @@
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 10
+    "theorem": 11
    },
    "paperGoal": false,
    "verified": false,
@@ -9859,6 +9859,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -10047,6 +10048,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "label": "exists_isCompact_disjoint_compl_lt",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d)`): an outer-null set of paths `E` is avoided by a compact set of paths `K` with `ℙ_x(Kᶜ) < ε`. Sketch: take a measurable null hull `M ⊇ E`; `ℙ_x` is inner regular (finite measure on a complete separable metric space), so `Mᶜ` contains a compact `K` with `ℙ_x(Mᶜ \\ K) < ε`, and `Kᶜ ⊆ M ∪ (Mᶜ \\ K)`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
+   ],
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.exists_isCompact_disjoint_compl_lt — subgoal of P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -49672,6 +49706,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
    "kind": "hard"
   },
@@ -53392,6 +53431,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
    "kind": "hard"
   },
@@ -53638,6 +53682,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
    "kind": "hard"
   },
   {
@@ -54874,6 +54923,11 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -61018,6 +61072,11 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
    "to": "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
    "kind": "uses"
   },
   {
@@ -93143,6 +93202,10 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
   },
   {
@@ -93664,6 +93727,10 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "to": "Bessel.IsBrownianPolar"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
