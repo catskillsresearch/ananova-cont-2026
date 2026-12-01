@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:14:54Z",
+ "updated": "2026-12-01T10:18:01Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 70,
  "counts": {
   "open": 29,
   "blocked": 51,
   "provisional": 16,
-  "done": 1009
+  "done": 1010
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 41,
   "provisional": 6,
-  "done": 931
+  "done": 932
  },
  "untagged": [],
  "legend": {
@@ -8536,7 +8536,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 185
+    "theorem": 186
    },
    "paperGoal": false,
    "verified": false,
@@ -8571,6 +8571,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+    "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -9693,6 +9694,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.enorm_integral_mul_le — subgoal of Theorem 2.6, T2.8c1, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
+   "label": "enorm_integral_mul_le_of_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.8c3, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.8c3, our own argument; the paper cites [Ste70]): density extension. If `h ∈ L^P` and `‖∫ h g‖ ≤ M ‖g‖_Q` for every Schwartz `g` (`P, Q` conjugate, `1 ≤ Q < ∞`), the same bound holds for every `G ∈ L^Q`: approximate `G` by Schwartz functions in `L^Q` and pass to the limit using T2.8c1.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.enorm_integral_mul_le_of_schwartz — subgoal of Theorem 2.6, T2.8c3, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
@@ -47195,6 +47230,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -51145,6 +51185,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -74935,6 +74985,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -78890,6 +78945,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
    "kind": "hard"
   },
@@ -81411,6 +81471,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
    "kind": "hard"
   },
   {
@@ -85885,6 +85950,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
    "to": "Bessel.Theorem26Steps"
   },
   {

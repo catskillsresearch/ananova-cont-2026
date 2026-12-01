@@ -4240,6 +4240,69 @@ theorem eLpNorm_le_of_dual {d : ℕ} {p : ℝ} (hp : 1 < p) {h : Rd d → ℝ}
   exact le_of_mul_le_mul_right key' hpos
 
 
+/-- **Subgoal** (Theorem 2.6, T2.8c3, our own argument; the paper cites [Ste70]): density
+extension. If `h ∈ L^P` and `‖∫ h g‖ ≤ M ‖g‖_Q` for every Schwartz `g` (`P, Q` conjugate,
+`1 ≤ Q < ∞`), the same bound holds for every `G ∈ L^Q`: approximate `G` by Schwartz functions
+in `L^Q` and pass to the limit using T2.8c1. -/
+theorem enorm_integral_mul_le_of_schwartz {d : ℕ} {P Q : ℝ≥0∞} [ENNReal.HolderConjugate P Q]
+    (hQ : Q ≠ ⊤)
+    [Fact (1 ≤ Q)] {h : Rd d → ℝ} (hh : MemLp h P volume) {M : ℝ≥0∞}
+    (hM : ∀ g : SchwartzMap (Rd d) ℝ,
+      ‖∫ x, h x * g x‖ₑ ≤ M * eLpNorm (g : Rd d → ℝ) Q volume)
+    (G : Rd d → ℝ) (hG : MemLp G Q volume) :
+    ‖∫ x, h x * G x‖ₑ ≤ M * eLpNorm G Q volume := by
+  have hQ0 : Q ≠ 0 := (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ Q)).ne'
+  by_cases hMt : M = ⊤
+  · by_cases hG0 : eLpNorm G Q volume = 0
+    · have hGae := (eLpNorm_eq_zero_iff hQ0).1 hG0
+      have : ∫ x, h x * G x = 0 := by
+        rw [integral_congr_ae (g := fun _ => (0 : ℝ))]
+        · simp
+        · filter_upwards [hGae] with x hx; simp [hx]
+      simp [this]
+    · simp [hMt, hG0]
+  have hden := SchwartzMap.denseRange_toLpCLM (E := Rd d) (F := ℝ) (p := Q) hQ
+    (μ := volume)
+  obtain ⟨u, hu_mem, hu_lim⟩ := mem_closure_iff_seq_limit.1 (hden (hG.toLp G))
+  choose φ hφ using hu_mem
+  have h1 : Tendsto (fun n => eLpNorm (⇑(φ n) - G) Q volume) atTop (𝓝 0) := by
+    have := (Lp.tendsto_Lp_iff_tendsto_eLpNorm' u (hG.toLp G)).1 hu_lim
+    refine this.congr fun n => eLpNorm_congr_ae ?_
+    rw [← hφ n, SchwartzMap.toLpCLM_apply]
+    filter_upwards [(φ n).coeFn_toLp Q volume, hG.coeFn_toLp] with x hx hx'
+    simp only [Pi.sub_apply, hx, hx']
+  have hφm : ∀ n, MemLp (φ n : Rd d → ℝ) Q volume := fun n => (φ n).memLp Q
+  have hb : ∀ n, ‖∫ x, h x * G x‖ₑ ≤ M * (eLpNorm G Q volume +
+      eLpNorm (⇑(φ n) - G) Q volume) + eLpNorm h P volume * eLpNorm (⇑(φ n) - G) Q volume := by
+    intro n
+    have hi1 : Integrable (fun x => h x * φ n x) volume := hh.integrable_mul (hφm n)
+    have hi2 : Integrable (fun x => h x * G x) volume := hh.integrable_mul hG
+    have hd : ‖(∫ x, h x * φ n x) - ∫ x, h x * G x‖ₑ ≤
+        eLpNorm h P volume * eLpNorm (⇑(φ n) - G) Q volume := by
+      rw [← integral_sub hi1 hi2]
+      refine le_of_eq_of_le ?_ (enorm_integral_mul_le (P := P) (Q := Q)
+        hh.aestronglyMeasurable ((hφm n).sub hG).aestronglyMeasurable)
+      congr 2 with x
+      simp only [Pi.sub_apply]; ring
+    have hn : eLpNorm (φ n : Rd d → ℝ) Q volume ≤
+        eLpNorm G Q volume + eLpNorm (⇑(φ n) - G) Q volume := by
+      have := eLpNorm_add_le (μ := volume) (p := Q) (f := G) (g := ⇑(φ n) - G)
+        (Fact.out : (1 : ℝ≥0∞) ≤ Q)
+      simpa only [add_sub_cancel] using this
+    calc ‖∫ x, h x * G x‖ₑ
+        = ‖(∫ x, h x * φ n x) - ((∫ x, h x * φ n x) - ∫ x, h x * G x)‖ₑ := by
+          rw [sub_sub_cancel]
+      _ ≤ ‖∫ x, h x * φ n x‖ₑ + ‖(∫ x, h x * φ n x) - ∫ x, h x * G x‖ₑ := enorm_sub_le
+      _ ≤ _ := add_le_add ((hM (φ n)).trans (mul_le_mul_of_nonneg_left hn bot_le)) hd
+  have hT : Tendsto (fun n => M * (eLpNorm G Q volume + eLpNorm (⇑(φ n) - G) Q volume) +
+      eLpNorm h P volume * eLpNorm (⇑(φ n) - G) Q volume) atTop
+      (𝓝 (M * (eLpNorm G Q volume + 0) + eLpNorm h P volume * 0)) :=
+    (ENNReal.Tendsto.const_mul (tendsto_const_nhds.add h1) (Or.inr hMt)).add
+      (ENNReal.Tendsto.const_mul h1 (Or.inr hh.eLpNorm_ne_top))
+  simp only [add_zero, mul_zero] at hT
+  exact ge_of_tendsto' hT hb
+
+
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
 theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
