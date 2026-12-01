@@ -1049,8 +1049,18 @@ theorem memLp_loc_iterate {d : ℕ} (hd : 2 ≤ d) {F : Rd d → ℝ} {G : Rd d 
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ k : ℕ, 2 * k ≤ d + 1 → ∀ K : Set (Rd d), IsCompact K →
       MemLp F (ENNReal.ofReal (d / (d - k))) (volume.restrict K) := by
-  have := @memLp_loc_step
-  sorry
+  intro k
+  induction k with
+  | zero =>
+    intro _ K hK
+    have hd0 : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+    have hli : LocallyIntegrable F := (hG ⟨0, by omega⟩).1
+    simp only [Nat.cast_zero, sub_zero, div_self hd0, ENNReal.ofReal_one]
+    exact memLp_one_iff_integrable.2 (hli.integrableOn_isCompact hK)
+  | succ k ih =>
+    intro hk K hK
+    have := memLp_loc_step (k := k) (by omega) (by omega) hG hG2 (ih (by omega)) K hK
+    simpa [Nat.cast_add, Nat.cast_one] using this
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
 theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
