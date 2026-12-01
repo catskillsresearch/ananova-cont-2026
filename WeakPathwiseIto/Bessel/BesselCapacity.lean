@@ -415,7 +415,73 @@ theorem exists_cover_log_of_isNull_two_one {S : Set (Rd 2)} (h : IsNull 2 2 1 S)
 /-- **Subgoal** ([AM71] in dimension 2, L4.3: `g_1(z) ≥ c₀/|z|` for `0 < |z| ≤ 2` in `ℝ²`). -/
 theorem besselKernel_one_ge_inv : ∃ c₀ : ℝ, 0 < c₀ ∧
     ∀ z : Rd 2, z ≠ 0 → ‖z‖ ≤ 2 → c₀ / ‖z‖ ≤ besselKernel 2 1 z := by
-  sorry
+  set K : ℝ := ((4 * Real.pi) ^ ((1 : ℝ) / 2) * Real.Gamma ((1 : ℝ) / 2))⁻¹ *
+    Real.pi ^ (((1 : ℝ) - ((2 : ℕ) : ℝ)) / 2) with hK_def
+  have hK : 0 < K := mul_pos (inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num)))) (Real.rpow_pos_of_pos Real.pi_pos _)
+  refine ⟨K * (Real.exp (-3) / 2), by positivity, fun z hz hz2 => ?_⟩
+  have hm := besselKernel.mul_eq_integral (d := 2) (α := 1) hz
+  have e1 : ((2 : ℕ) : ℝ) - 1 = 1 := by norm_num
+  rw [e1, Real.rpow_one] at hm
+  have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
+  set r := ‖z‖ with hr_def
+  set F : ℝ → ℝ := fun u => Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) *
+    u ^ ((1 : ℝ) / 2 - 1) with hF
+  have hFnn : ∀ u, 0 < u → 0 ≤ F u := fun u hu => by
+    simp only [hF]; exact mul_nonneg (by positivity) (Real.rpow_nonneg hu.le _)
+  have hInt : IntegrableOn F (Ioi 0) := by
+    refine Integrable.mono' (Real.GammaIntegral_convergent (s := 1 / 2) (by norm_num))
+      (show Measurable F by simp only [hF]; fun_prop).aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    have hu' : (0 : ℝ) < u := hu
+    rw [Real.norm_of_nonneg (hFnn u hu')]
+    simp only [hF]
+    have h1 : Real.exp (-r ^ 2 / (4 * u)) ≤ 1 :=
+      Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by nlinarith) (by positivity))
+    have h2 := Real.rpow_nonneg hu'.le ((1 : ℝ) / 2 - 1)
+    have h3 := (Real.exp_pos (-u)).le
+    calc Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ ((1 : ℝ) / 2 - 1)
+        ≤ Real.exp (-u) * 1 * u ^ ((1 : ℝ) / 2 - 1) := by gcongr
+      _ = Real.exp (-u) * u ^ ((1 : ℝ) / 2 - 1) := by ring
+  have hsub : Icc (1 : ℝ) 2 ⊆ Ioi 0 := fun u hu => lt_of_lt_of_le one_pos hu.1
+  have hlow : ∀ u ∈ Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ F u := by
+    intro u hu
+    have hu0 : 0 < u := hsub hu
+    simp only [hF]
+    have h1 : Real.exp (-2) ≤ Real.exp (-u) := Real.exp_le_exp.2 (by linarith [hu.2])
+    have h2 : Real.exp (-1) ≤ Real.exp (-r ^ 2 / (4 * u)) := by
+      apply Real.exp_le_exp.2
+      rw [neg_div, neg_le_neg_iff, div_le_iff₀ (by positivity)]
+      nlinarith [hu.1, norm_nonneg z]
+    have h3 : (2 : ℝ) ^ ((1 : ℝ) / 2 - 1) ≤ u ^ ((1 : ℝ) / 2 - 1) :=
+      Real.rpow_le_rpow_of_nonpos hu0 hu.2 (by norm_num)
+    have h4 : (1 : ℝ) / 2 ≤ (2 : ℝ) ^ ((1 : ℝ) / 2 - 1) := by
+      have := Real.rpow_le_rpow_of_exponent_le (x := 2) (by norm_num)
+        (show (-1 : ℝ) ≤ 1 / 2 - 1 by norm_num)
+      rw [Real.rpow_neg_one] at this
+      linarith
+    have h5 : Real.exp (-3) = Real.exp (-2) * Real.exp (-1) := by
+      rw [← Real.exp_add]; norm_num
+    rw [h5]
+    calc Real.exp (-2) * Real.exp (-1) / 2 = Real.exp (-2) * Real.exp (-1) * (1 / 2) := by ring
+      _ ≤ Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ ((1 : ℝ) / 2 - 1) := by
+        gcongr
+        exact h4.trans h3
+  have hI : Real.exp (-3) / 2 ≤ ∫ u in Ioi 0, F u := by
+    have hstep1 : ∫ u in Icc (1 : ℝ) 2, F u ≤ ∫ u in Ioi 0, F u :=
+      setIntegral_mono_set hInt
+        (by filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu; exact hFnn u hu)
+        (Eventually.of_forall hsub)
+    have hstep2 : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ ∫ u in Icc (1 : ℝ) 2, F u :=
+      setIntegral_mono_on (continuousOn_const.integrableOn_compact isCompact_Icc)
+        (hInt.mono_set hsub) measurableSet_Icc hlow
+    have hval : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 = Real.exp (-3) / 2 := by
+      simp; norm_num
+    linarith
+  have hm' : r * besselKernel 2 1 z = K * ∫ u in Ioi 0, F u := by rw [hm, hK_def]
+  have hKI := mul_le_mul_of_nonneg_left hI hK.le
+  rw [div_le_iff₀ hr]
+  linarith [hm', hKI]
 
 /-- **Subgoal** ([AM71] in dimension 2, L4.4: small balls have `(1,2)`-capacity
 `≲ (log(1/r))⁻¹`, tested with `h = (π c₀ log(1/r))⁻¹ |y - c|⁻¹ 1_{r ≤ |y - c| ≤ 1}`). -/
