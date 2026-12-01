@@ -747,6 +747,37 @@ theorem lintegral_Ioc_heatKernel_le_avg (hd : 0 < d) {w : Rd d} (hw : w ≠ 0) {
     _ = _ := ENNReal.ofReal_mul (by linarith)
 
 
+/-- **Subgoal** (Lemma B.2, An.4b; time shift): `∫_{(a,b]} F(t - a) dt = ∫_{(0,b-a]} F(u) du`. -/
+theorem lintegral_Ioc_comp_sub (F : ℝ → ℝ≥0∞) (a b : ℝ) :
+    ∫⁻ t in Ioc a b, F (t - a) = ∫⁻ u in Ioc 0 (b - a), F u := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.4c): for `y ≠ x`, `C / |y - x|^d` in `[0, ∞]` is
+`C / edist(x, y)^d`. -/
+theorem ofReal_div_norm_pow_eq (C : ℝ) (x y : Rd d) (hxy : y ≠ x) :
+    ENNReal.ofReal (C / ‖y - x‖ ^ d) = ENNReal.ofReal C / edist x y ^ (d : ℝ) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.4d): the potential profile `ν(r)` is nonnegative for `r ≥ 0`. -/
+theorem potentialProfile_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ potentialProfile d r := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1`):
+`∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt ≤
+M_1 (∑_{i ≥ 1} p_{t_i}(x - x₀) Δ_i) · |π|⁻¹ ∫_0^{|π|} p_u(y - x) du`. -/
+theorem sum_kernel_le_avg (hd : 0 < d) (Q : Partition T) {M₁ : ℝ} (hQ : Q.mesh / Q.minGap ≤ M₁)
+    (x₀ x y : Rd d) (hyx : y ≠ x) :
+    ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+        ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+          ∫⁻ t in Ioc (Q.left i) (Q.right i),
+            ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) ≤
+      ENNReal.ofReal M₁ * ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          heatKernel d (Q.left i) (x - x₀) * (Q.right i - Q.left i)) *
+        ENNReal.ofReal (Q.mesh⁻¹ * ∫ u in (0 : ℝ)..Q.mesh, heatKernel d u (y - x)) := by
+  have := @lintegral_Ioc_comp_sub
+  have := @lintegral_Ioc_heatKernel_le_avg
+  sorry
+
 /-- **Subgoal** (Lemma B.2, An.4a; estimate (35), An.3 and the geometric decay bound): for
 `x ≠ x₀` and `y ≠ x`, `∑_n ∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt
 ≤ C ν(|x - x₀|) / |x - y|^d` (partitions `π_{n+1}`). -/
@@ -759,8 +790,35 @@ theorem tsum_kernel_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : BalancedPar
             ENNReal.ofReal (heatKernel d (t - (π (n + 1)).left i) (y - x)) ≤
         C * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) / edist x y ^ (d : ℝ) := by
   have := @sum_heatKernel_le_potential
-  have := @lintegral_Ioc_heatKernel_le_avg
+  have := @sum_kernel_le_avg
   have := @tsum_avg_heatKernel_le
+  have := @ofReal_div_norm_pow_eq
+  have := @potentialProfile_nonneg
+  sorry
+
+/-- **Subgoal** (Lemma B.2, N.1; An.2 with Tonelli):
+`E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∫_{K_R} ∫_{K_R} |h(x) - h(y)|
+∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt dy dx`. -/
+theorem lintegral_An_le_kernel (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd d → ℝ}
+    (hh : Measurable h) :
+    ∫⁻ ω, {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+        CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+        (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          ∫ t in Q.left i..Q.right i, (h (CanonicalWienerSpace.path ω (Q.left i)) -
+            h (CanonicalWienerSpace.path ω t))‖ₑ) ω
+        ∂CanonicalWienerSpace.P (T := T) x₀ ≤
+      ∫⁻ x in Metric.ball (0 : Rd d) R, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖h x - h y‖ₑ *
+        ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+            ∫⁻ t in Ioc (Q.left i) (Q.right i),
+              ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) := by
+  have := @lintegral_An_le
+  sorry
+
+/-- **Subgoal** (Lemma B.2, N.2; no measurability needed): `∑_n ∫ f_n ≤ ∫ ∑_n f_n` in `[0, ∞]`. -/
+theorem tsum_lintegral_le_lintegral_tsum {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    (f : ℕ → α → ℝ≥0∞) :
+    ∑' n, ∫⁻ a, f n a ∂μ ≤ ∫⁻ a, ∑' n, f n a ∂μ := by
   sorry
 
 /-- **Subgoal** (Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h)|] ≤ C_R ∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx`),
@@ -778,7 +836,8 @@ theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balan
           ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
           ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @lintegral_An_le
+  have := @lintegral_An_le_kernel
+  have := @tsum_lintegral_le_lintegral_tsum.{0}
   have := @tsum_kernel_le
   sorry
 
