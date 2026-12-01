@@ -218,8 +218,20 @@ theorem lintegral_stopped_le_closedBall (R : ℝ) (f : Rd d → ℝ≥0∞)
         then f (CanonicalWienerSpace.path ω u) else 0) ≤
       ∫⁻ u in Ioc 0 T, (Metric.closedBall (0 : Rd d) R).indicator f
         (CanonicalWienerSpace.path ω u) := by
-  have := @le_exitTime_iff
-  sorry
+  refine setLIntegral_mono' measurableSet_Ioc fun u hu => ?_
+  split_ifs with h
+  · have hlt := (le_exitTime_iff R hu.1.le ω).1 h
+    -- `|B(u)| ≤ R` by continuity from the left on `[0, u)`
+    have hc : ContinuousOn (fun s => ‖CanonicalWienerSpace.path ω s‖) (Icc 0 u) :=
+      (theorem_5_2.continuousOn_path ω).norm.mono (Icc_subset_Icc_right hu.2)
+    have hcl := hc.preimage_isClosed_of_isClosed isClosed_Icc (isClosed_Iic (a := R))
+    have hsub : Ico 0 u ⊆ Icc 0 u ∩ (fun s => ‖CanonicalWienerSpace.path ω s‖) ⁻¹' Iic R :=
+      fun s hs => ⟨Ico_subset_Icc_self hs, (hlt s hs.1 hs.2).le⟩
+    have hu' : u ∈ closure (Ico 0 u) := by
+      rw [closure_Ico hu.1.ne]; exact ⟨hu.1.le, le_rfl⟩
+    have hR : ‖CanonicalWienerSpace.path ω u‖ ≤ R := (closure_minimal hsub hcl hu').2
+    rw [indicator_of_mem (by simpa using hR)]
+  · exact bot_le
 
 /-- **Subgoal** (P53.C, Tonelli and the Gaussian law of `B(u)` under `ℙ_{x₀}`, density
 `p_u(x - x₀)`): `E_{x₀} ∫_0^T g(B(u)) du = ∫ g(x) ∫_0^T p_u(x - x₀) du dx`. -/

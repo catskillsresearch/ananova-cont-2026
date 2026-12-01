@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:45:00Z",
+ "updated": "2026-12-01T07:46:05Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 101,
+ "sorryCount": 100,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 79,
   "provisional": 18,
-  "done": 936
+  "done": 937
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 69,
   "provisional": 8,
-  "done": 858
+  "done": 859
  },
  "untagged": [],
  "legend": {
@@ -19411,15 +19411,15 @@
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_sq_lt_top — subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 28.5,
+    "score": 27.0,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "114 tokens; 5 binders; cites 1; 2 more unfinished underneath; looks like bookkeeping",
+    "reason": "114 tokens; 5 binders; cites 1; 1 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 114,
      "binders": 5,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19539,12 +19539,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 65 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 64 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 65,
+     "deep": 64,
      "heavy": [
       "Itô integral"
      ],
@@ -19840,15 +19840,15 @@
    ],
    "detail": "sorry: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 55.2,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "157 tokens; 8 binders; cites 1; 2 more unfinished underneath",
+    "score": 53.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "157 tokens; 8 binders; cites 1; 1 more unfinished underneath",
     "features": {
      "tokens": 157,
      "binders": 8,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19921,11 +19921,10 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 27,
+   "sorryCount": 26,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
-    "lintegral_stopped_le_closedBall",
     "lintegral_path_eq_heatKernel",
     "lintegral_stopped_le_potential",
     "le_exitTime_iff_rat",
@@ -20053,7 +20052,6 @@
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
@@ -20064,7 +20062,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "27 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_closedBall, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "26 sorry: bdg_two, exists_polar_E1, lintegral_path_eq_heatKernel, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -22420,10 +22418,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_stopped_le_closedBall"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22432,11 +22428,10 @@
    "doc": "**Subgoal** (P53.C, before `τ_R` the path stays in `B̄_R`): pathwise, the stopped integral of `f(B)` over `(0, T]` is at most the integral of `1_{B̄_R} f` along the path (for `0 < u ≤ T` with `u ≤ τ_R`, continuity of the path gives `|B(u)| ≤ R`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22449,32 +22444,13 @@
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
+    "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
     "Smooth.FollmerIntegral",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_stopped_le_closedBall — subgoal of P53.C, before `τ_R` the path stays in `B̄_R` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 29.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "74 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 74,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_stopped_le_closedBall — subgoal of P53.C, before `τ_R` the path stays in `B̄_R` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -22526,7 +22502,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_le_potential — subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -64385,6 +64360,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -92289,7 +92269,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 9,
    "T4": 20,
    "T5": 2
@@ -92297,8 +92277,8 @@
   "blocked": {
    "T1": 1,
    "T2": 4,
-   "T3": 15,
-   "T4": 30,
+   "T3": 16,
+   "T4": 29,
    "T5": 19
   }
  }
