@@ -1,23 +1,59 @@
 {
- "updated": "2026-12-01T23:11:37Z",
+ "updated": "2026-12-01T23:15:31Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 8,
+   "T2": 3,
+   "T3": 6,
+   "T4": 6,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 7,
    "T5": 3
   }
  },
  "open": [
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
+   "score": 20.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "61 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 61,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile",
+   "score": 24.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "60 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 60,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, B2.36b; eq. (32"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -73,6 +109,27 @@
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
+   "score": 51.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "49 tokens; 2 binders; cites 0; heavy: Gaussian law, Tonelli and the Gaussian",
+   "features": {
+    "tokens": 49,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "Gaussian law",
+     "Tonelli and the Gaussian"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
    "score": 52.2,
    "tier": "T3",
@@ -111,6 +168,26 @@
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
+   "score": 53.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "73 tokens; 1 binders; cites 0; heavy: joint density",
+   "features": {
+    "tokens": 73,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "joint density"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, B2.Mb; the joint density of `(B(s"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "score": 59.0,
    "tier": "T4",
@@ -147,48 +224,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
-   "score": 62.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "74 tokens; 4 binders; cites 1; heavy: Gaussian law, estimate (3",
-   "features": {
-    "tokens": 74,
-    "binders": 4,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [
-     "Gaussian law",
-     "estimate (3"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, estimate (36"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-   "score": 63.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "113 tokens; 3 binders; cites 0; heavy: Markov property, joint density",
-   "features": {
-    "tokens": 113,
-    "binders": 3,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "Markov property",
-     "joint density"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, Markov property and the joint density of `(B(s"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
@@ -269,24 +304,6 @@
  ],
  "blocked": [
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-   "score": 58.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 2 more unfinished underneath",
-   "features": {
-    "tokens": 124,
-    "binders": 6,
-    "uses": 4,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
-  },
-  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -307,22 +324,82 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-   "score": 65.5,
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "score": 60.2,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "188 tokens; 9 binders; cites 3",
+   "reason": "124 tokens; 6 binders; cites 4; 3 more unfinished underneath",
+   "features": {
+    "tokens": 124,
+    "binders": 6,
+    "uses": 4,
+    "deep": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
+   "score": 66.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "74 tokens; 4 binders; cites 2; heavy: Gaussian law, estimate (3",
+   "features": {
+    "tokens": 74,
+    "binders": 4,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [
+     "Gaussian law",
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, estimate (36"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "score": 67.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "188 tokens; 9 binders; cites 3; 1 more unfinished underneath",
    "features": {
     "tokens": 188,
     "binders": 9,
     "uses": 3,
-    "deep": 0,
+    "deep": 1,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
+   "score": 67.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "113 tokens; 3 binders; cites 1; heavy: Markov property, joint density",
+   "features": {
+    "tokens": 113,
+    "binders": 3,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "Markov property",
+     "joint density"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, Markov property and the joint density of `(B(s"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -347,15 +424,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
-   "score": 71.7,
+   "score": 74.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "58 tokens; 4 binders; cites 4; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 2 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 0,
+    "deep": 2,
     "heavy": [
      "estimate (3"
     ],
@@ -367,15 +444,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 91.0,
+   "score": 95.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; 4 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 4,
+    "deep": 7,
     "heavy": [],
     "cite": false,
     "assembly": true,

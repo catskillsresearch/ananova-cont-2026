@@ -41,7 +41,8 @@ theorem exists_subseq_summable {h : ℕ → Rd d → ℝ}
     (hL1 : Tendsto (fun m => eLpNorm (h m) 1 volume) atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ k, 1 ≤ φ k) ∧ ∑' k, eLpNorm (h (φ k)) 1 volume < ∞ := by
   have hev : ∀ n, ∀ᶠ k in atTop, eLpNorm (h k) 1 volume ≤ (2⁻¹ : ℝ≥0∞) ^ n ∧ 1 ≤ k :=
-    fun n => (hL1.eventually (ge_mem_nhds (ENNReal.pow_pos (by simp) n))).and (eventually_ge_atTop 1)
+    fun n => (hL1.eventually (ge_mem_nhds (ENNReal.pow_pos (by simp) n))).and
+      (eventually_ge_atTop 1)
   obtain ⟨φ, hφm, hφ⟩ := extraction_forall_of_eventually hev
   refine ⟨φ, hφm, fun k => (hφ k).2, ?_⟩
   calc ∑' k, eLpNorm (h (φ k)) 1 volume ≤ ∑' k, (2⁻¹ : ℝ≥0∞) ^ k :=
@@ -61,6 +62,23 @@ theorem exists_ball_path (ω : CanonicalWienerSpace d T) :
     _ ≤ ⌈‖ω‖⌉₊ := Nat.le_ceil _
     _ < (⌈‖ω‖⌉₊ + 1 : ℕ) := by push_cast; linarith
 
+/-- **Subgoal** (Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t)` (M2)): for measurable
+`F ≥ 0`, `E_{x₀} ∫_0^T F(B(t)) dt = ∫ F(x) ∫_0^T p_t(x - x₀) dt dx`. -/
+theorem lintegral_path_eq_heatKernel (x₀ : Rd d) {F : Rd d → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ ω, (∫⁻ t in Ioc 0 T, F (CanonicalWienerSpace.path ω t))
+        ∂CanonicalWienerSpace.P (T := T) x₀ =
+      ∫⁻ x, F x * ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t (x - x₀)) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, B2.36b; eq. (32) in `ℝ≥0∞` form): for `d ≥ 1`, `w ≠ 0`, `|w| ≤ R`,
+`∫_0^T p_t(w) dt ≤ C ν(|w|)` (`heatKernel.integral_le_potentialProfile` and integrability of
+`t ↦ p_t(w)` on `(0, T]`). -/
+theorem lintegral_heatKernel_le_potentialProfile (hd : 1 ≤ d) (R : ℝ) :
+    ∃ C : ℝ≥0, ∀ w : Rd d, w ≠ 0 → ‖w‖ ≤ R →
+      ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t w) ≤
+        C * ENNReal.ofReal (potentialProfile d ‖w‖) := by
+  sorry
+
 /-- **Subgoal** (Lemma B.2, estimate (36)): for `d ≥ 1`,
 `E_{x₀} ∫_0^T f(B(t)) 1_{K_R}(B(t)) dt = ∫_{K_R} f(x) ∫_0^T p_t(x - x₀) dt dx
 ≤ C_R ∫_{K_R} f(x) ν(|x - x₀|) dx` (Gaussian law of `B(t)` and eq. (32)). -/
@@ -70,7 +88,8 @@ theorem lintegral_path_indicator_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : 
           (CanonicalWienerSpace.path ω t)) ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R,
           f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @heatKernel.integral_le_potentialProfile
+  have := @lintegral_path_eq_heatKernel
+  have := @lintegral_heatKernel_le_potentialProfile
   sorry
 
 /-- **Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's
@@ -87,6 +106,29 @@ theorem exists_polar_lintegral_path_lt_top {f : Rd d → ℝ≥0∞} (hf : Measu
   have := @IsBrownianPolar.iUnion
   sorry
 
+/-- **Subgoal** (Lemma B.2, B2.Ma; P3.2b and M2 on rectangles): for `0 < s < t ≤ T`,
+`P_{x₀}(B(s) ∈ A, B(t) ∈ A') = ∫_A p_s(x - x₀) ∫_{A'} p_{t-s}(y - x) dy dx`. -/
+theorem measure_pair_mem_prod (x₀ : Rd d) {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T)
+    {A A' : Set (Rd d)} (hA : MeasurableSet A) (hA' : MeasurableSet A') :
+    CanonicalWienerSpace.P (T := T) x₀ {ω | (CanonicalWienerSpace.path ω s,
+        CanonicalWienerSpace.path ω t) ∈ A ×ˢ A'} =
+      ∫⁻ x in A, ENNReal.ofReal (heatKernel d s (x - x₀)) *
+        ∫⁻ y in A', ENNReal.ofReal (heatKernel d (t - s) (y - x)) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, B2.Mb; the joint density of `(B(s), B(t))`): for `0 < s < t ≤ T` and
+measurable `F ≥ 0` on `ℝ^d × ℝ^d`,
+`E_{x₀} F(B(s), B(t)) = ∫ p_s(x - x₀) ∫ p_{t-s}(y - x) F(x, y) dy dx`. Sketch: the law of
+`(B(s), B(t))` and the measure `p_s(x - x₀) dx ⊗ p_{t-s}(y - x) dy` are finite and agree on
+rectangles (B2.Ma), a π-system generating the product σ-algebra. -/
+theorem lintegral_pair_eq (x₀ : Rd d) {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T)
+    {F : Rd d × Rd d → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ ω, F (CanonicalWienerSpace.path ω s, CanonicalWienerSpace.path ω t)
+        ∂CanonicalWienerSpace.P (T := T) x₀ =
+      ∫⁻ x, ENNReal.ofReal (heatKernel d s (x - x₀)) *
+        ∫⁻ y, ENNReal.ofReal (heatKernel d (t - s) (y - x)) * F (x, y) := by
+  sorry
+
 /-- **Subgoal** (Lemma B.2, Markov property and the joint density of `(B(s), B(t))`): for
 `0 < s < t ≤ T`, on `Ω_R = {B([0, T]) ⊂ K_R}`,
 `E_{x₀}[1_{Ω_R} |h(B(s)) - h(B(t))|]
@@ -100,6 +142,7 @@ theorem lintegral_indicator_increment_le (x₀ : Rd d) (R : ℕ) {h : Rd d → �
       ∫⁻ x in Metric.ball (0 : Rd d) R, ∫⁻ y in Metric.ball (0 : Rd d) R,
         ‖h x - h y‖ₑ * ENNReal.ofReal (heatKernel d s (x - x₀)) *
           ENNReal.ofReal (heatKernel d (t - s) (y - x)) := by
+  have := @lintegral_pair_eq
   sorry
 
 /-- **Subgoal** (Lemma B.2, estimate (35) under Assumption 1): the left Riemann sums of
@@ -275,7 +318,8 @@ theorem lintegral_profile_lt_top (hd : 1 ≤ d) :
         linarith) one_pos).const_mul c
     calc ∫⁻ u in Ioi 1, ENNReal.ofReal (q u)
         ≤ ∫⁻ u in Ioi 1, ENNReal.ofReal (c * u ^ (-(d : ℝ) / 2 - 1)) := by
-          refine setLIntegral_mono' measurableSet_Ioi fun u (hu : 1 < u) => ENNReal.ofReal_le_ofReal ?_
+          refine setLIntegral_mono' measurableSet_Ioi fun u (hu : 1 < u) =>
+            ENNReal.ofReal_le_ofReal ?_
           have hu0 : 0 < u := one_pos.trans hu
           rw [hqform u hu0, Real.rpow_sub hu0, Real.rpow_one]
           have he : Real.exp (-1 / (2 * u)) ≤ 1 := Real.exp_le_one_iff.2 (by
@@ -338,12 +382,14 @@ theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
     _ ≤ ∫⁻ s in Ioi 0, ENNReal.ofReal K * ENNReal.ofReal (heatKernel d s z / s) := by
           refine setLIntegral_mono' measurableSet_Ioi fun s (hs : 0 < s) => ?_
           simp only [hg]
-          rw [ENNReal.tsum_mul_right, ← ENNReal.ofReal_mul hK0, mul_div_assoc', ← div_mul_eq_mul_div,
+          rw [ENNReal.tsum_mul_right, ← ENNReal.ofReal_mul hK0, mul_div_assoc',
+            ← div_mul_eq_mul_div,
             ENNReal.ofReal_mul (div_nonneg hK0 hs.le)]
           gcongr
           exact tsum_inv_indicator_le hM hδ hdec hs
     _ = ENNReal.ofReal K * (ENNReal.ofReal (1 / ‖z‖ ^ d) * J) := by
-          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_heatKernel_div_eq_scaled z hz]
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            lintegral_heatKernel_div_eq_scaled z hz]
     _ = ENNReal.ofReal (K * J.toReal / ‖z‖ ^ d) := by
           rw [← ENNReal.ofReal_toReal hJt, ← ENNReal.ofReal_mul (by positivity),
             ← ENNReal.ofReal_mul hK0]
