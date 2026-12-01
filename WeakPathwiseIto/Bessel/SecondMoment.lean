@@ -95,9 +95,30 @@ theorem setLIntegral_B_eq_heatSemigroup {t u : ℝ} (ht : 0 ≤ t) (htu : t < u)
     ∫⁻ ω in A, g (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω in A, heatSemigroup d (u - t) g (CanonicalWienerSpace.B t ω)
         ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @markov_property
-  have := @lintegral_B_eq_heatSemigroup
-  sorry
+  have htT : t ≤ T := htu.le.trans huT
+  have h1 : u - t ∈ Icc 0 (T - t) := ⟨by linarith, by linarith⟩
+  have h2 : u ∈ Icc 0 T := ⟨by linarith, huT⟩
+  -- `B_{u-t}` of the path shifted by `t` is `B_u`
+  have hBm : Measurable (CanonicalWienerSpace.B (d := d) (T := T - t) (u - t)) := by
+    unfold CanonicalWienerSpace.B
+    simp only [h1, dite_true]
+    exact ContinuousMap.measurable_eval _
+  have hshift : ∀ ω : CanonicalWienerSpace d T,
+      CanonicalWienerSpace.B (u - t) (shiftPath t ht ω) = CanonicalWienerSpace.B u ω := by
+    intro ω
+    simp only [CanonicalWienerSpace.B, h1, h2, dite_true, shiftPath, ContinuousMap.coe_mk]
+    congr 1
+    ext
+    simp
+  -- Markov property at time `t` with `F = g ∘ B_{u-t}`, then the law of `B_{u-t}`
+  have hL : ∫⁻ ω in A, g (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x =
+      ∫⁻ ω in A, (fun ω' => g (CanonicalWienerSpace.B (u - t) ω')) (shiftPath t ht ω)
+        ∂CanonicalWienerSpace.P (T := T) x := by
+    simp only [hshift]
+  rw [hL, markov_property ht htT hA
+    (f := fun ω' => g (CanonicalWienerSpace.B (u - t) ω')) (hg.comp hBm) x]
+  refine lintegral_congr fun ω => ?_
+  exact lintegral_B_eq_heatSemigroup (T := T - t) (sub_pos.2 htu) h1.2 hg _
 
 /-- **Subgoal** (P3.2b; P3.2a extended from indicators): for `0 ≤ t < u ≤ T`,
 `𝔼_x[f(B_t) g(B_u)] = 𝔼_x[f(B_t) P_{u-t} g(B_t)]`. Sketch: `f ∘ B_t` is `𝓕_t`-measurable;
