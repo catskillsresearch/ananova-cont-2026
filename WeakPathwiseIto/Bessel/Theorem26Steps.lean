@@ -5003,6 +5003,47 @@ theorem ofReal_rieszTransform_eq_integral_fourier_of_lipschitz {d : ℕ} (hd : 0
   push_cast; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1g, our own argument; the paper cites [Ste70]): for `α > 0`
+the potential `g_α ⋆ f` of a continuous `M`-Lipschitz `f` bounded by `S` is `M`-Lipschitz and
+bounded by `S` (`g_α ≥ 0`, `∫ g_α = 1`, T1.1). -/
+theorem norm_potential_sub_le {d : ℕ} {α : ℝ} (hα : 0 < α)
+    {f : Rd d → ℝ} (hfc : Continuous f)
+    {M S : ℝ} (hfL : ∀ a b, ‖f a - f b‖ ≤ M * ‖a - b‖) (hfS : ∀ x, ‖f x‖ ≤ S) (a b : Rd d) :
+    ‖BesselSpace.potential d α f a - BesselSpace.potential d α f b‖ ≤ M * ‖a - b‖ ∧
+      ‖BesselSpace.potential d α f a‖ ≤ S := by
+  set g := besselKernel d α with hgdef
+  have hg : Integrable g := besselKernel.integrable hα
+  have hg0 : ∀ y, 0 ≤ g y := besselKernel.nonneg hα
+  have hg1 : ∫ y, g y = 1 := integral_besselKernel hα
+  have e : ∀ z, BesselSpace.potential d α f z = ∫ y, g y * f (z - y) := by
+    intro z
+    simp only [BesselSpace.potential, hα.ne', ite_false]
+    rw [← integral_sub_left_eq_self (fun y => g y * f (z - y)) volume z]
+    simp only [sub_sub_cancel, hgdef]
+  have hi : ∀ z, Integrable (fun y => g y * f (z - y)) := by
+    intro z
+    have := hg.bdd_mul (c := S)
+      (hfc.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+      (ae_of_all _ fun y => hfS (z - y))
+    refine this.congr (ae_of_all _ fun y => ?_)
+    simp only [Function.comp_apply, Pi.sub_apply, id]; ring
+  constructor
+  · rw [e, e, ← integral_sub (hi a) (hi b)]
+    calc ‖∫ y, (g y * f (a - y) - g y * f (b - y))‖
+        ≤ ∫ y, g y * (M * ‖a - b‖) := by
+          refine norm_integral_le_of_norm_le (hg.mul_const _) (ae_of_all _ fun y => ?_)
+          rw [← mul_sub, norm_mul, Real.norm_of_nonneg (hg0 y)]
+          refine mul_le_mul_of_nonneg_left ((hfL _ _).trans (le_of_eq ?_)) (hg0 y)
+          congr 2; abel
+      _ = M * ‖a - b‖ := by rw [integral_mul_const, hg1, one_mul]
+  · rw [e]
+    calc ‖∫ y, g y * f (a - y)‖ ≤ ∫ y, g y * S := by
+          refine norm_integral_le_of_norm_le (hg.mul_const _) (ae_of_all _ fun y => ?_)
+          rw [norm_mul, Real.norm_of_nonneg (hg0 y)]
+          exact mul_le_mul_of_nonneg_left (hfS _) (hg0 y)
+      _ = S := by rw [integral_mul_const, hg1, one_mul]
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)

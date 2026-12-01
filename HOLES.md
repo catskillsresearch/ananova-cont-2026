@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T10:33:18Z  
-**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1017 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 939} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T10:35:31Z  
+**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1018 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 940} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -363,6 +363,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` | subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 | 1 |
 | blocked | `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` | subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.norm_potential` | subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6 | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le` | subgoal of Theorem 2.6, T4.1g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le` | subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz` | subgoal of Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq` | subgoal of Theorem 2.6, T1.3c: the convolution integral `∫ g_α(x - y | 0 |

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:33:18Z",
+ "updated": "2026-12-01T10:35:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1017
+  "done": 1018
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 939
+  "done": 940
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 192
+    "theorem": 193
    },
    "paperGoal": false,
    "verified": false,
@@ -8543,6 +8543,7 @@
    "status": "blocked",
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
+    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const",
@@ -8683,6 +8684,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
     "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -13796,6 +13798,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.norm_potential — subgoal of Theorem 2.6, T1.7: `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p` (T1.6 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
+   "label": "norm_potential_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1g, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1g, our own argument; the paper cites [Ste70]): for `α > 0` the potential `g_α ⋆ f` of a continuous `M`-Lipschitz `f` bounded by `S` is `M`-Lipschitz and bounded by `S` (`g_α ≥ 0`, `∫ g_α = 1`, T1.1).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.norm_potential_sub_le — subgoal of Theorem 2.6, T4.1g, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
@@ -47071,6 +47106,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "kind": "uses"
   },
@@ -47982,6 +48022,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
    "kind": "hard"
   },
   {
@@ -52738,6 +52783,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
@@ -75866,6 +75916,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "kind": "hard"
   },
@@ -79856,6 +79911,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "kind": "hard"
   },
@@ -82412,6 +82472,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
    "kind": "hard"
   },
   {
@@ -85364,6 +85429,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz"
   },
   {
@@ -86941,6 +87010,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
@@ -94448,6 +94521,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz"
   },
   {
@@ -95121,6 +95198,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

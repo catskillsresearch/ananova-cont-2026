@@ -1062,6 +1062,7 @@ Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCa
 Bessel.BesselKernel::besselKernel.nonneg -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.Theorem29Steps
@@ -1245,6 +1246,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_z
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
@@ -2196,6 +2198,7 @@ Bessel.Theorem26Steps::theorem_2_6.norm_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
+Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
@@ -6821,6 +6824,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
@@ -7619,6 +7623,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.multiIndices_d
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
@@ -8131,6 +8136,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.multiIndi
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
