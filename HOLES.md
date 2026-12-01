@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:09:31Z  
-**`sorry` occurrences:** 48 · 23 open · 32 blocked · 1137 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 25, 'provisional': 3, 'done': 1054} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:10:25Z  
+**`sorry` occurrences:** 48 · 23 open · 32 blocked · 1138 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 25, 'provisional': 3, 'done': 1055} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -192,6 +192,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le` | subgoal of Definition 2.5, Young's inequality | 0 |
 | done | `Bessel.BesselSpace::BesselSpace.enorm_potential_le` | subgoal of Definition 2.5, Young: pointwise bound `|g_α ⋆ f(x | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_add` | subgoal of Thm 4.2.1 route, M5.1 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.P_eq_map_shift` | subgoal of [Fuk93, Thm 4.2.1] route, M4.4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_B_zero` | subgoal of Thm 4.2.1 route, M1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le` | subgoal of Thm 4.2.1 route, G3; Chebyshev | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono` | subgoal of Thm 4.2.1 route, P3 | 0 |

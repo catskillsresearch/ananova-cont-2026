@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:09:31Z",
+ "updated": "2026-12-01T18:10:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 48,
  "counts": {
   "open": 23,
   "blocked": 32,
   "provisional": 11,
-  "done": 1137
+  "done": 1138
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 23,
   "blocked": 25,
   "provisional": 3,
-  "done": 1054
+  "done": 1055
  },
  "untagged": [],
  "legend": {
@@ -6276,7 +6276,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 72
+    "theorem": 73
    },
    "paperGoal": false,
    "verified": false,
@@ -6287,6 +6287,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
+    "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
     "Bessel.HittingSteps::brownianHitting.ae_B_zero",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
@@ -6423,6 +6424,44 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.P_eq_map_add — subgoal of Thm 4.2.1 route, M5.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "label": "P_eq_map_shift",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4.4",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, M4.4): the shifted coordinates `W^i(s₀ + ·) - W^i(s₀)` are again independent Brownian motions (Mathlib's `IsBrownianReal.shift`), so `x + ∑_i (W^i(s₀ + ·) - W^i(s₀)) e_i` has law `ℙ_x` on `C([0, T'], ℝ^d)` (uniqueness of the law).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.P_eq_map_shift — subgoal of [Fuk93, Thm 4.2.1] route, M4.4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
@@ -44558,6 +44597,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "hard"
   },
@@ -48523,6 +48567,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "hard"
   },
@@ -52138,6 +52187,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "hard"
   },
@@ -52765,6 +52819,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
    "to": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
@@ -54979,6 +55038,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
    "kind": "hard"
   },
   {
@@ -58763,6 +58827,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "hard"
   },
@@ -59613,6 +59682,11 @@
   },
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_P",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "uses"
   },
@@ -59669,6 +59743,11 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
    "kind": "uses"
   },
   {
@@ -61259,6 +61338,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
    "kind": "hard"
   },
   {
@@ -77583,6 +77667,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "kind": "hard"
   },
@@ -89233,6 +89322,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero"
   },
   {
@@ -90250,6 +90343,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -91548,6 +91645,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_B_zero",
    "to": "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit"
   },
@@ -92178,6 +92279,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -93965,6 +94070,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_B_zero"
   },
   {
@@ -94498,6 +94607,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_shift"
   },
   {
    "from": "Main.IsItoIntegral",

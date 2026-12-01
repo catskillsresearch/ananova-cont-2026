@@ -526,6 +526,25 @@ theorem iIndepFun_continuousMap {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure
   simp only [hcoe, MeasurableSpace.comap_comp]
   exact hind
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4.4): the shifted coordinates
+`W^i(s₀ + ·) - W^i(s₀)` are again independent Brownian motions (Mathlib's
+`IsBrownianReal.shift`), so `x + ∑_i (W^i(s₀ + ·) - W^i(s₀)) e_i` has law `ℙ_x` on
+`C([0, T'], ℝ^d)` (uniqueness of the law). -/
+theorem P_eq_map_shift {T' : ℝ} {Ω' : Type} [MeasurableSpace Ω'] {Q : Measure Ω'}
+    {W : Fin d → ℝ≥0 → Ω' → ℝ} (hW : ∀ i ω', Continuous fun t => W i t ω')
+    (hQ : IsProbabilityMeasure Q) (hB : ∀ i, ProbabilityTheory.IsBrownianReal (W i) Q)
+    (hind : ProbabilityTheory.iIndepFun (fun i ω' t => W i t ω') Q) (s0 : ℝ≥0) (x : Rd d) :
+    CanonicalWienerSpace.P (T := T') x = Q.map fun ω' => CanonicalWienerSpace.ofCoords x
+      (fun i t => W i (s0 + t) ω' - W i s0 ω')
+      (fun i => ((hW i ω').comp (continuous_const.add continuous_id)).sub continuous_const) := by
+  have hind' : ProbabilityTheory.iIndepFun
+      (fun i ω' (t : ℝ≥0) => W i (s0 + t) ω' - W i s0 ω') Q :=
+    hind.comp (fun _ g t => g (s0 + t) - g s0) fun _ => by fun_prop
+  exact CanonicalWienerSpace.isLaw_unique (CanonicalWienerSpace.isLaw_P x)
+    ⟨Ω', inferInstance, Q, fun i t ω' => W i (s0 + t) ω' - W i s0 ω',
+      fun i ω' => ((hW i ω').comp (continuous_const.add continuous_id)).sub continuous_const,
+      hQ, fun i => (hB i).shift s0, hind', rfl⟩
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
 theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
