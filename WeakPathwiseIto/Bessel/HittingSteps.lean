@@ -182,8 +182,28 @@ theorem nonnegPotential_eq_ofReal_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 
 theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (hm : Measurable h)
     (h2 : MemLp h 2 volume) :
     ∃ G : Rd d → Rd d, IsWeakGradient (BesselSpace.potential d 1 h) G ∧ MemLp G 2 volume := by
-  have := @theorem_2_6.memW_one_of_bessel
-  sorry
+  -- Step 1: Theorem 2.6 (T4.5) with `p = 2` puts `g_1 ⋆ h` in `W^{1,2}`.
+  obtain ⟨C, hC⟩ := theorem_2_6.memW_one_of_bessel (d := d) (p := 2) one_lt_two
+  have hp : ENNReal.ofReal 2 = 2 := by norm_num
+  have hF : BesselSpace.potential d 1 h ∈ BesselSpace d 1 (ENNReal.ofReal 2) :=
+    ⟨h, by rw [hp]; exact h2, Filter.EventuallyEq.rfl⟩
+  have hW := (hC _ hF).1
+  rw [hp] at hW
+  -- Step 2: pick the first-order weak derivatives `∂_i (g_1 ⋆ h) ∈ L²`.
+  have hex : ∀ i : Fin d, ∃ g : Rd d → ℝ,
+      IsWeakDerivative (Pi.single i 1) (BesselSpace.potential d 1 h) g ∧ MemLp g 2 volume := by
+    intro i
+    refine hW.2 _ ?_
+    simp [IsWeakDerivative.order]
+  choose g hg using hex
+  -- Step 3: assemble `G = ∑_i g_i e_i`.
+  refine ⟨fun x => ∑ i, g i x • Rd.basisVec i, fun j => ?_, ?_⟩
+  · have hc : (fun x => Rd.coord j (∑ i, g i x • Rd.basisVec i)) = g j := by
+      funext x
+      simp [Rd.coord, Rd.basisVec, sum_inner, inner_smul_left, EuclideanSpace.inner_single_right]
+    rw [hc]
+    exact (hg j).1
+  · exact memLp_finsetSum _ fun i _ => (hg i).2.smul (memLp_top_const (Rd.basisVec i))
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
