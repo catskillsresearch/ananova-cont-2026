@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T19:58:37Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1188 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1105} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:03:03Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1200 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1117} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -193,6 +193,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace::BesselSpace.enorm_potential_le` | subgoal of Definition 2.5, Young: pointwise bound `|g_α ⋆ f(x | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_add` | subgoal of Thm 4.2.1 route, M5.1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_shift` | subgoal of [Fuk93, Thm 4.2.1] route, M4.4 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.abs_heatConv_le` | subgoal of O2.7j | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_B_zero` | subgoal of Thm 4.2.1 route, M1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le` | subgoal of Thm 4.2.1 route, G3; Chebyshev | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal` | subgoal of Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c | 0 |
@@ -217,9 +218,15 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one` | subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2` | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc` | subgoal of Thm 4.2.1 route, E3 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp` | subgoal of O2.4a, bookkeeping | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.fourier_L2_heatConv` | subgoal of [Fuk93, Thm 4.2.1] route, O2.7; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2` | subgoal of [Fuk93, Thm 4.2.1] route, O2.4; our own argument | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.fourier_heatConv` | subgoal of [Fuk93, Thm 4.2.1] route, O2.7f | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.fourier_heatKernel` | subgoal of [Fuk93, Thm 4.2.1] route, O2.7b; standard | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative` | subgoal of [Fuk93, Thm 4.2.1] route, O2.5; our own argument | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp` | subgoal of O2.7a, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq` | subgoal of Thm 4.2.1 route, O3.2b; completing the square | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.heatKernel_nonneg` | subgoal of O2.7h, bookkeeping | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm` | subgoal of O2.7c, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_add` | subgoal of Thm 4.2.1 route, O3.2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian` | subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled` | subgoal of Thm 4.2.1 route, O3.3b; translation and Brownian scaling `z = y + √t v` | 0 |
@@ -232,8 +239,12 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset` | subgoal of Thm 4.2.1 route, P4.2c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun` | subgoal of [Fuk93, Thm 4.2.1] route, M4.1; independence of vector functionals | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_shift_past` | subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integrable_heatConv` | subgoal of O2.7i | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel` | subgoal of O2.7e, bookkeeping | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex` | subgoal of O2.7d, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier` | subgoal of O2.4b, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2` | subgoal of O2.4c, our own argument | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integral_heatKernel` | subgoal of O2.7g, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative` | subgoal of O2.5a, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative` | subgoal of [Fuk93, Thm 4.2.1] route, O2.2; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs` | subgoal of Thm 4.2.1 route, P4.2b | 0 |
@@ -267,6 +278,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.measurable_of_eval` | subgoal of Thm 4.2.1 route, M0 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded` | subgoal of Thm 4.2.1 route, P4.2a; Lusin via inner compact approximation | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero` | subgoal of Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute continuity of the law of `B(s | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.memLp_two_heatConv` | subgoal of O2.7k | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top` | subgoal of Thm 4.2.1 route, O4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne` | subgoal of O1.6 | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` | subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction | 1 |

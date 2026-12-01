@@ -2341,6 +2341,147 @@ theorem isWeakDerivative_of_fourier {j : Fin d} {u g : Rd d → ℝ} (hu : MemLp
   rw [this]
   simp only [neg_neg]
 
+/-- **Subgoal** (O2.7a, bookkeeping): the heat kernel as a complex Gaussian,
+`p_s(x) = (2πs)^{-d/2} exp(-(2s)⁻¹ ‖x‖²)`. -/
+theorem heatKernel_eq_cexp {s : ℝ} (x : Rd d) :
+    ((heatKernel d s x : ℝ) : ℂ) = ((2 * Real.pi * s) ^ (-(d : ℝ) / 2) : ℝ) *
+      Complex.exp (-((2 * s)⁻¹ : ℂ) * ‖x‖ ^ 2) := by
+  unfold heatKernel
+  push_cast
+  congr 2
+  field_simp
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.7b; standard): the Fourier transform of the heat
+kernel, `p̂_s(ξ) = exp(-2π² s ‖ξ‖²)` (Mathlib's Gaussian Fourier transform). -/
+theorem fourier_heatKernel {s : ℝ} (hs : 0 < s) (ξ : Rd d) :
+    𝓕 (fun x => ((heatKernel d s x : ℝ) : ℂ)) ξ =
+      Complex.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2 : ℝ)) := by
+  have hb : 0 < ((2 * s)⁻¹ : ℂ).re := by
+    rw [← Complex.ofReal_ofNat, ← Complex.ofReal_mul, ← Complex.ofReal_inv, Complex.ofReal_re]
+    positivity
+  simp_rw [heatKernel_eq_cexp]
+  set c : ℂ := (((2 * Real.pi * s) ^ (-(d : ℝ) / 2) : ℝ) : ℂ)
+  have hlin : 𝓕 (fun x : Rd d => c * Complex.exp (-((2 * s)⁻¹ : ℂ) * ‖x‖ ^ 2)) ξ =
+      c * 𝓕 (fun x : Rd d => Complex.exp (-((2 * s)⁻¹ : ℂ) * ‖x‖ ^ 2)) ξ := by
+    rw [Real.fourier_eq', Real.fourier_eq', ← integral_const_mul]
+    congr 1 with x
+    simp only [smul_eq_mul]
+    ring
+  rw [hlin, fourier_gaussian_innerProductSpace hb ξ, finrank_euclideanSpace, Fintype.card_fin]
+  have hne : ((2 * Real.pi * s : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast (show (2 * Real.pi * s) ≠ 0 by positivity)
+  have h2 : (Real.pi : ℂ) / (2 * (s : ℂ))⁻¹ = ((2 * Real.pi * s : ℝ) : ℂ) := by
+    push_cast; field_simp
+  have hc : c * ((2 * Real.pi * s : ℝ) : ℂ) ^ ((d : ℂ) / 2) = 1 := by
+    simp only [c]
+    rw [Complex.ofReal_cpow (by positivity), ← Complex.cpow_add _ _ hne]
+    push_cast
+    ring_nf
+    exact Complex.cpow_zero _
+  rw [h2, ← mul_assoc, hc, one_mul]
+  congr 1
+  push_cast
+  field_simp
+
+/-- **Subgoal** (O2.7c, bookkeeping): `p_s(x - y) = p_s(y - x)`. -/
+theorem heatKernel_sub_comm (s : ℝ) (x y : Rd d) :
+    heatKernel d s (x - y) = heatKernel d s (y - x) := by
+  unfold heatKernel; rw [norm_sub_rev]
+
+/-- **Subgoal** (O2.7d, bookkeeping): the heat kernel is integrable (complex form). -/
+theorem integrable_heatKernel_complex {s : ℝ} (hs : 0 < s) :
+    Integrable (fun x : Rd d => ((heatKernel d s x : ℝ) : ℂ)) := by
+  have hb : 0 < ((2 * s)⁻¹ : ℂ).re := by
+    rw [← Complex.ofReal_ofNat, ← Complex.ofReal_mul, ← Complex.ofReal_inv, Complex.ofReal_re]
+    positivity
+  have := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : Rd d)).const_mul
+    (((2 * Real.pi * s) ^ (-(d : ℝ) / 2) : ℝ) : ℂ)
+  simp only [zero_mul, add_zero] at this
+  simp_rw [heatKernel_eq_cexp]
+  exact this
+
+/-- **Subgoal** (O2.7e, bookkeeping): the heat kernel is integrable. -/
+theorem integrable_heatKernel {s : ℝ} (hs : 0 < s) :
+    Integrable (fun x : Rd d => heatKernel d s x) := by
+  simpa using (integrable_heatKernel_complex (d := d) hs).re
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.7f): for integrable `f`, the Fourier transform of
+`P_s f = ∫ p_s(z - ·) f(z) dz` is `exp(-2π² s ‖ξ‖²) f̂(ξ)` (convolution theorem). -/
+theorem fourier_heatConv {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Integrable f) (ξ : Rd d) :
+    𝓕 (fun y => ((∫ z, heatKernel d s (z - y) * f z : ℝ) : ℂ)) ξ =
+      Complex.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2 : ℝ)) * 𝓕 (fun x => (f x : ℂ)) ξ := by
+  have hfc : Integrable (fun x => (f x : ℂ)) := hf.ofReal
+  have hconv : (fun y => ((∫ z, heatKernel d s (z - y) * f z : ℝ) : ℂ)) =
+      convolution (fun x => (f x : ℂ)) (fun x => ((heatKernel d s x : ℝ) : ℂ))
+        (ContinuousLinearMap.mul ℂ ℂ) volume := by
+    funext y
+    rw [convolution_def, ← integral_complex_ofReal]
+    congr 1 with z
+    rw [heatKernel_sub_comm]
+    simp only [ContinuousLinearMap.mul_apply']
+    push_cast; ring
+  rw [hconv, Real.fourier_mul_convolution_eq hfc (integrable_heatKernel_complex hs),
+    fourier_heatKernel hs, mul_comm]
+
+/-- **Subgoal** (O2.7g, bookkeeping): `∫ p_s = 1` (O2.7b at `ξ = 0`). -/
+theorem integral_heatKernel {s : ℝ} (hs : 0 < s) : ∫ x : Rd d, heatKernel d s x = 1 := by
+  have h := fourier_heatKernel (d := d) hs 0
+  rw [Real.fourier_eq'] at h
+  simp only [inner_zero_right, norm_zero] at h
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
+    Complex.ofReal_zero, neg_zero, Complex.exp_zero, zero_mul, one_smul] at h
+  rw [integral_complex_ofReal] at h
+  exact_mod_cast h
+
+/-- **Subgoal** (O2.7h, bookkeeping): `p_s ≥ 0`. -/
+theorem heatKernel_nonneg (s : ℝ) (hs : 0 < s) (x : Rd d) : 0 ≤ heatKernel d s x := by
+  unfold heatKernel; positivity
+
+/-- **Subgoal** (O2.7i): `P_s f` is integrable for integrable `f` (Young, `L¹ ⋆ L¹`). -/
+theorem integrable_heatConv {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Integrable f) :
+    Integrable (fun y => ∫ z, heatKernel d s (z - y) * f z) := by
+  have := hf.integrable_convolution (L := ContinuousLinearMap.mul ℝ ℝ) (integrable_heatKernel hs)
+  refine this.congr (Eventually.of_forall fun y => ?_)
+  simp only [convolution_def, ContinuousLinearMap.mul_apply']
+  congr 1 with z
+  rw [heatKernel_sub_comm, mul_comm]
+
+/-- **Subgoal** (O2.7j): `|P_s f| ≤ C` when `|f| ≤ C` (`∫ p_s = 1`). -/
+theorem abs_heatConv_le {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} {C : ℝ} (hC : ∀ x, |f x| ≤ C)
+    (y : Rd d) : |∫ z, heatKernel d s (z - y) * f z| ≤ C := by
+  have hpi : Integrable (fun z => heatKernel d s (z - y)) :=
+    (integrable_heatKernel hs).comp_sub_right y
+  calc |∫ z, heatKernel d s (z - y) * f z| ≤ ∫ z, heatKernel d s (z - y) * C := by
+        rw [← Real.norm_eq_abs]
+        refine norm_integral_le_of_norm_le (hpi.mul_const C) (Eventually.of_forall fun z => ?_)
+        rw [norm_mul, Real.norm_of_nonneg (heatKernel_nonneg s hs _), Real.norm_eq_abs]
+        exact mul_le_mul_of_nonneg_left (hC z) (heatKernel_nonneg s hs _)
+    _ = C := by
+        rw [integral_mul_const, integral_sub_right_eq_self (fun z => heatKernel d s z),
+          integral_heatKernel hs, one_mul]
+
+/-- **Subgoal** (O2.7k): `P_s f ∈ L²` for bounded integrable `f` (`L¹ ∩ L^∞ ⊆ L²`). -/
+theorem memLp_two_heatConv {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Integrable f) {C : ℝ}
+    (hC : ∀ x, |f x| ≤ C) : MemLp (fun y => ∫ z, heatKernel d s (z - y) * f z) 2 volume := by
+  have hi := integrable_heatConv hs hf
+  rw [memLp_two_iff_integrable_sq hi.aestronglyMeasurable]
+  refine (hi.norm.const_mul C).mono' (hi.aestronglyMeasurable.pow 2)
+    (Eventually.of_forall fun y => ?_)
+  have h1 := abs_heatConv_le hs hC y
+  rw [Real.norm_eq_abs, abs_pow, Real.norm_eq_abs, sq]
+  exact mul_le_mul_of_nonneg_right h1 (abs_nonneg _)
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.7; our own argument): for bounded integrable `f`
+the `L²` Fourier transform of `P_s f` is `exp(-2π² s ‖ξ‖²) f̂(ξ)` a.e. (O2.7f and O2.4). -/
+theorem fourier_L2_heatConv {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Integrable f)
+    (hg : MemLp (fun y => ∫ z, heatKernel d s (z - y) * f z) 2 volume) :
+    ((𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ)
+      =ᵐ[volume] fun ξ => Complex.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2 : ℝ)) *
+        𝓕 (fun x => (f x : ℂ)) ξ := by
+  have := fourier_ae_eq_L2 (integrable_heatConv hs hf).ofReal (hg.ofReal (K := ℂ))
+  filter_upwards [this] with ξ hξ
+  exact hξ.symm.trans (fourier_heatConv hs hf ξ)
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
