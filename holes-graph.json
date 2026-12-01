@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:01:09Z",
+ "updated": "2026-12-01T08:03:40Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 84,
  "counts": {
   "open": 28,
   "blocked": 66,
   "provisional": 18,
-  "done": 953
+  "done": 954
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 56,
   "provisional": 8,
-  "done": 875
+  "done": 876
  },
  "untagged": [],
  "legend": {
@@ -19933,7 +19933,7 @@
     "ae_stopped_eq_sub"
    ],
    "declKinds": {
-    "theorem": 59
+    "theorem": 60
    },
    "paperGoal": false,
    "verified": false,
@@ -19960,6 +19960,7 @@
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
     "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
+    "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
     "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
     "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq",
     "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top",
@@ -20646,6 +20647,50 @@
    ],
    "blockers": [],
    "detail": "proved: proposition_5_3.bdg_two — subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "label": "cell_le_of_sub_dyadicGrid",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.Ca, mesh of a refinement of the dyadic grid",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.Ca, mesh of a refinement of the dyadic grid): a grid of `[0, t]` containing every point of the `n`-th dyadic grid has all cells of length `≤ t / 2^n`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.dyadicGrid",
+    "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.cell_le_of_sub_dyadicGrid — subgoal of P53.Ca, mesh of a refinement of the dyadic grid (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
@@ -41054,6 +41099,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "hard"
   },
@@ -41690,6 +41740,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -53924,6 +53979,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "hard"
   },
@@ -55239,6 +55299,11 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "hard"
   },
@@ -55540,6 +55605,11 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -55935,6 +56005,11 @@
   {
    "from": "Main.ItoL2Theory::itoL2.dyadicGrid",
    "to": "Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.dyadicGrid",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "uses"
   },
   {
@@ -56623,6 +56698,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.ItoL2Theory::itoL2.notMem_between_refinement",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "uses"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
@@ -56810,6 +56890,11 @@
   {
    "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -57110,6 +57195,11 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -57746,6 +57836,11 @@
    "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
    "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
@@ -58735,6 +58830,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -61774,6 +61874,11 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "hard"
   },
@@ -63610,6 +63715,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -68204,6 +68314,11 @@
   },
   {
    "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
    "kind": "hard"
   },
@@ -70850,6 +70965,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -75305,6 +75425,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
    "kind": "hard"
   },
   {
@@ -85078,6 +85203,10 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
   },
   {
@@ -85195,6 +85324,10 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -85714,6 +85847,10 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum"
   },
   {
@@ -85827,6 +85964,10 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid"
   },
   {
    "from": "Main.PartitionEta",
@@ -86115,6 +86256,10 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid",
+   "to": "Main.Proposition53Proof"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum",
@@ -90499,6 +90644,10 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.bdg_two"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid"
   },
   {
    "from": "Sobolev.MemWLoc",

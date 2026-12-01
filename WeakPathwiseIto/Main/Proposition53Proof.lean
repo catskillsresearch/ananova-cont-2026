@@ -616,6 +616,47 @@ theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T 
     IsL2ItoIntegral x (fun u ω => H u ω - H' u ω) t (I - I') := by
   exact itoL2.isL2ItoIntegral_sub x hI hI'
 
+/-- **Subgoal** (P53.Ca, mesh of a refinement of the dyadic grid): a grid of `[0, t]` containing
+every point of the `n`-th dyadic grid has all cells of length `≤ t / 2^n`. -/
+theorem cell_le_of_sub_dyadicGrid {t : ℝ} (ht : 0 ≤ t) (n : ℕ) {k : ℕ} {s : Fin (k + 1) → ℝ}
+    (hs : Monotone s) (hs0 : s 0 = 0) (hst : s (Fin.last k) = t)
+    (hsub : ∀ j, ∃ i, s i = itoL2.dyadicGrid t n j) (i : Fin k) :
+    s i.succ - s i.castSucc ≤ t / 2 ^ n := by
+  by_contra hlt
+  push Not at hlt
+  have ha : 0 ≤ s i.castSucc := hs0 ▸ hs (Fin.zero_le _)
+  have hb : s i.succ ≤ t := hst ▸ hs (Fin.le_last _)
+  have hpos : 0 < t / 2 ^ n := by
+    rcases eq_or_lt_of_le ht with h0 | h0
+    · rw [← h0] at hb hlt; simp at hlt; linarith
+    · positivity
+  -- a dyadic point strictly inside the cell
+  set h' : ℝ := t / 2 ^ n with hh'
+  set m : ℕ := ⌊s i.castSucc / h'⌋₊ + 1 with hm
+  have hfl := Nat.lt_floor_add_one (s i.castSucc / h')
+  have hfl' := Nat.floor_le (div_nonneg ha hpos.le)
+  have hp1 : s i.castSucc < m * h' := by
+    rw [hm]; push_cast
+    rwa [div_lt_iff₀ hpos] at hfl
+  have hp2 : (m : ℝ) * h' < s i.succ := by
+    rw [hm]; push_cast
+    have : (⌊s i.castSucc / h'⌋₊ : ℝ) * h' ≤ s i.castSucc := by
+      rwa [le_div_iff₀ hpos] at hfl'
+    nlinarith
+  have hmn : m < 2 ^ n + 1 := by
+    have h1 : (m : ℝ) * h' < t := hp2.trans_le hb
+    rw [hh', mul_div_assoc', div_lt_iff₀ (by positivity)] at h1
+    have h2 : (m : ℝ) < 2 ^ n := by
+      have := (mul_lt_mul_iff_left₀ (a := t) (by linarith)).1
+        (by linarith : (m : ℝ) * t < 2 ^ n * t)
+      exact this
+    have h3 : m < 2 ^ n := by exact_mod_cast h2
+    omega
+  have hd : itoL2.dyadicGrid t n ⟨m, hmn⟩ = m * h' := by
+    unfold itoL2.dyadicGrid; simp only [hh']; ring
+  exact itoL2.notMem_between_refinement hs hsub ⟨m, hmn⟩ i ⟨hd ▸ hp1, hd ▸ hp2⟩
+
+
 /-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
 `u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
 and use `{t ≤ τ_R} ∈ 𝓕_t`). -/

@@ -113,6 +113,7 @@ Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -241,6 +242,7 @@ Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -2687,6 +2689,7 @@ Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_tend
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -2950,6 +2953,7 @@ Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_tend
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -3011,6 +3015,7 @@ Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -3090,6 +3095,7 @@ Main.ItoL2Theory::itoL2.dyadicGrid -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.dyadicGrid_props
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic
+Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.ItoL2Theory::itoL2.dyadicGrid_props -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid_props -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -hard-> Main.ItoL2Theory
@@ -3227,6 +3233,7 @@ Main.ItoL2Theory::itoL2.norm_truncate_le -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.norm_truncate_le -uses-> Main.ItoL2Theory::itoL2.exists_bounded_approx
 Main.ItoL2Theory::itoL2.notMem_between_refinement -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.notMem_between_refinement -uses-> Main.ItoL2Theory::itoL2.exists_refine_elementary
+Main.ItoL2Theory::itoL2.notMem_between_refinement -uses-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
 Main.ItoL2Theory::itoL2.sum_indicator_Ioc_telescope -hard-> Main.ItoL2Theory
@@ -3265,6 +3272,7 @@ Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_s
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -3325,6 +3333,7 @@ Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_su
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -3452,6 +3461,7 @@ Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc -uses-> Main.Prop
 Main.Proposition53Proof::proposition_5_3.bdg_two -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.bdg_two -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped
 Main.Proposition53Proof::proposition_5_3.bdg_two -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
+Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
@@ -3650,6 +3660,7 @@ Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tend
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -4257,6 +4268,7 @@ Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -4625,6 +4637,7 @@ Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tend
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -5543,6 +5556,7 @@ Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_tends
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -6073,6 +6087,7 @@ Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_tends
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
@@ -6964,6 +6979,7 @@ Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.bdg_two
+Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top

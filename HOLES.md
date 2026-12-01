@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:01:09Z  
-**`sorry` occurrences:** 84 · 28 open · 66 blocked · 953 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 56, 'provisional': 8, 'done': 875} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:03:40Z  
+**`sorry` occurrences:** 84 · 28 open · 66 blocked · 954 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 56, 'provisional': 8, 'done': 876} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -516,6 +516,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of P53.D, Tonelli step | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc` | subgoal of P53.D, measurability of the running supremum | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.bdg_two` | subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` | 0 |
+| done | `Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid` | subgoal of P53.Ca, mesh of a refinement of the dyadic grid | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum` | subgoal of P53.D, `S` has continuous paths on `[0, T]` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq` | subgoal of P53.D, the integrand `g(B(η(u | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top` | subgoal of P53.D, `τ_R > T` for some `R` | 0 |
