@@ -398,21 +398,60 @@ theorem lintegral_sq_eq_two_mul {a b : ℝ} {F : ℝ → ℝ≥0∞} (hF : Measu
     lintegral_add_left hAm, setLIntegral_congr_fun measurableSet_Ioo h3, h4, two_mul]
 
 
+/-- **Subgoal** (P3.4b0; measurability): `z ↦ f_ε(z) = μ(B(z,ε))/|B(0,ε)|` is measurable
+(`μ(B(z,ε)) = ∫ 1_{|y - z| < ε} dμ(y)`, Tonelli measurability). -/
+theorem measurable_mollified (ε : ℝ) (μ : Measure (Rd d)) [IsFiniteMeasure μ] :
+    Measurable (mollified ε μ) := by
+  sorry
+
+/-- **Subgoal** (P3.4b1; joint measurability of the coordinate process): `(t, ω) ↦ B_t(ω)` is
+measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`). -/
+theorem measurable_B_uncurry (hT : 0 ≤ T) :
+    Measurable fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2 := by
+  sorry
+
+/-- **Subgoal** (P3.4b2; MP5; time shift): for `t ≥ 0`,
+`∫_t^T p_{u-t}(w) du ≤ ∫_0^T p_r(w) dr` (substitute `r = u - t`, and `T - t ≤ T`). -/
+theorem lintegral_Ioo_heatKernel_sub_le {t : ℝ} (ht : 0 ≤ t) (w : Rd d) :
+    ∫⁻ u in Ioo t T, ENNReal.ofReal (heatKernel d (u - t) w) ≤
+      ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r w) := by
+  sorry
+
+/-- **Subgoal** (P3.4b3; MP4; P3.2b, M2, P3.1b): for `0 < s ≤ t < u ≤ T`,
+`𝔼_x[f(B_t) f(B_u)] ≤ (2πs)^{-d/2} ∫ f(z) ∫ f(z') p_{u-t}(z' - z) dz' dz`. -/
+theorem lintegral_f_B_mul_f_B_le {s t u : ℝ} (hs : 0 < s) (hst : s ≤ t) (htu : t < u)
+    (huT : u ≤ T) {f : Rd d → ℝ≥0∞} (hf : Measurable f) (x : Rd d) :
+    ∫⁻ ω, f (CanonicalWienerSpace.B t ω) * f (CanonicalWienerSpace.B u ω)
+        ∂CanonicalWienerSpace.P (T := T) x ≤
+      ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+        ∫⁻ z, f z * ∫⁻ z', f z' * ENNReal.ofReal (heatKernel d (u - t) (z' - z)) := by
+  sorry
+
+/-- **Subgoal** (P3.4b4; MP3; P3.4a + Tonelli):
+`𝔼_x Z_ε² = 2 ∫_s^T ∫_t^T 𝔼_x[f_ε(B_t) f_ε(B_u)] du dt`. -/
+theorem lintegral_occupation_sq_eq {s : ℝ} (hs : 0 < s) (hsT : s < T) {ε : ℝ}
+    {μ : Measure (Rd d)} [IsFiniteMeasure μ] (x : Rd d) :
+    ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x =
+      2 * ∫⁻ t in Ioo s T, ∫⁻ u in Ioo t T, ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω) *
+        mollified ε μ (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x := by
+  sorry
+
 /-- **Subgoal** (P3.4b; MP4; Tonelli, P3.2b, P3.1b): the second moment is controlled by the
-truncated
-Green kernel: `𝔼_x Z_ε² ≤ 2 (2πs)^{-d/2} ∫∫ f_ε(z) f_ε(z') ∫_0^T p_r(z' - z) dr dz' dz`. Sketch:
-P3.4a, then `𝔼_x[f(B_t) f(B_u)] = ∫ p_t(z - x) f(z) ∫ p_{u-t}(z' - z) f(z') dz' dz` (P3.2b, M2),
+truncated Green kernel:
+`𝔼_x Z_ε² ≤ 2 (T - s) (2πs)^{-d/2} ∫∫ f_ε(z) f_ε(z') ∫_0^T p_r(z' - z) dr dz' dz` (the factor
+`T - s` from the outer time integral was missing in the first stub). Sketch: P3.4a, then
+`𝔼_x[f(B_t) f(B_u)] = ∫ p_t(z - x) f(z) ∫ p_{u-t}(z' - z) f(z') dz' dz` (P3.2b, M2),
 `p_t ≤ (2πs)^{-d/2}` for `t ≥ s` (P3.1b), and `∫_t^T p_{u-t} du ≤ ∫_0^T p_r dr`. -/
 theorem lintegral_occupation_sq_le {s : ℝ} (hs : 0 < s) (hsT : s < T) {ε : ℝ}
     {μ : Measure (Rd d)} [IsFiniteMeasure μ] (x : Rd d) :
     ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x ≤
-      2 * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+      2 * ENNReal.ofReal (T - s) * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
         ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' *
           ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r (z' - z)) := by
-  have := @lintegral_sq_eq_two_mul
-  have := @lintegral_B_mul_B_eq
-  have := @lintegral_B_eq_heatSemigroup
-  have := @heatKernel_le
+  have := @lintegral_occupation_sq_eq
+  have := @lintegral_f_B_mul_f_B_le
+  have := @lintegral_Ioo_heatKernel_sub_le
+  have := @measurable_mollified
   sorry
 
 /-- **Subgoal** (P3.4c; MP5; Tonelli and `g_1(-v) = g_1(v)`):
@@ -440,7 +479,7 @@ theorem lintegral_conv_mollified_sq_le {ε : ℝ} (hε : 0 < ε) {μ : Measure (
 theorem lintegral_occupation_sq_le_energy {s : ℝ} (hs : 0 < s) (hsT : s < T)
     {μ : Measure (Rd d)} [IsFiniteMeasure μ] (x : Rd d) {ε : ℝ} (hε : 0 < ε) :
     ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x ≤
-      2 * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+      2 * ENNReal.ofReal (T - s) * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
         ENNReal.ofReal (2 * Real.exp (T / 2)) *
           ∫⁻ w, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (w - y)) ∂μ) ^ 2 := by
   have := @lintegral_occupation_sq_le
