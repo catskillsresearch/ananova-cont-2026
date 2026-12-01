@@ -104,7 +104,25 @@ theorem lintegral_heatKernel_le_potentialProfile (hd : 1 ≤ d) (R : ℝ) :
     ∃ C : ℝ≥0, ∀ w : Rd d, w ≠ 0 → ‖w‖ ≤ R →
       ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t w) ≤
         C * ENNReal.ofReal (potentialProfile d ‖w‖) := by
-  sorry
+  obtain ⟨C', hC'⟩ := heatKernel.integral_le_potentialProfile (d := d) T R
+  refine ⟨(max C' 0).toNNReal, fun w hw hwR => ?_⟩
+  have hν : 0 ≤ potentialProfile d ‖w‖ := by
+    unfold potentialProfile
+    split_ifs
+    · exact zero_le_one
+    · exact add_nonneg zero_le_one (le_max_left _ _)
+    · exact Real.rpow_nonneg (norm_nonneg _) _
+  rw [← ofReal_integral_eq_lintegral_ofReal (heatKernel.integrableOn_Ioc hd hw T)]
+  · calc ENNReal.ofReal (∫ t in Ioc 0 T, heatKernel d t w)
+        ≤ ENNReal.ofReal (C' * potentialProfile d ‖w‖) := ENNReal.ofReal_le_ofReal (hC' w hw hwR)
+      _ ≤ ENNReal.ofReal (max C' 0 * potentialProfile d ‖w‖) :=
+          ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hν)
+      _ = _ := by rw [ENNReal.ofReal_mul (le_max_right _ _)]; rfl
+  · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    have : (0 : ℝ) < t := ht.1
+    unfold heatKernel
+    positivity
+
 
 /-- **Subgoal** (Lemma B.2, estimate (36)): for `d ≥ 1`,
 `E_{x₀} ∫_0^T f(B(t)) 1_{K_R}(B(t)) dt = ∫_{K_R} f(x) ∫_0^T p_t(x - x₀) dt dx
