@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:08:07Z",
+ "updated": "2026-12-01T12:09:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 65,
+ "sorryCount": 64,
  "counts": {
   "open": 28,
-  "blocked": 47,
+  "blocked": 46,
   "provisional": 16,
-  "done": 1051
+  "done": 1052
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 28,
-  "blocked": 37,
+  "blocked": 36,
   "provisional": 6,
-  "done": 973
+  "done": 974
  },
  "untagged": [],
  "legend": {
@@ -8519,10 +8519,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "memW_one_of_bessel",
-    "eq_potential_of_smooth",
     "bessel_of_memW_one",
     "mem_iff_succ",
     "norm_equiv_succ",
@@ -8774,14 +8773,13 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
    ],
-   "detail": "7 sorry: memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "6 sorry: memW_one_of_bessel, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -9085,7 +9083,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -9098,9 +9096,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.bessel_of_memW_one — subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 43.7,
@@ -10195,10 +10191,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.eq_potential_of_smooth"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -10207,17 +10201,12 @@
    "doc": "**Subgoal** (Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F))` (Fourier: `(1 + 4π²|ξ|²)^{1/2} = (1 + 4π²|ξ|²)^{-1/2} + ∑_j (-iξ_j/|ξ|) · 2π|ξ|(1 + 4π²|ξ|²)^{-1/2} · 2πiξ_j`)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
-    "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
-    "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
-    "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
     "Sobolev.MemW",
@@ -10225,25 +10214,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.eq_potential_of_smooth — subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 80.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "94 tokens; 3 binders; cites 6; heavy: Fourier",
-    "features": {
-     "tokens": 94,
-     "binders": 3,
-     "uses": 6,
-     "deep": 0,
-     "heavy": [
-      "Fourier"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.eq_potential_of_smooth — subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
@@ -14039,15 +14010,15 @@
    ],
    "detail": "sorry: theorem_2_6.mem_iff — subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 38.2,
+    "score": 36.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4; 1 more unfinished underneath",
+    "reason": "55 tokens; 1 binders; cites 4",
     "features": {
      "tokens": 55,
      "binders": 1,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14100,15 +14071,15 @@
    ],
    "detail": "sorry: theorem_2_6.mem_iff_succ — subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.8,
+    "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 6; 1 more unfinished underneath",
+    "reason": "92 tokens; 2 binders; cites 6",
     "features": {
      "tokens": 92,
      "binders": 2,
      "uses": 6,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14325,15 +14296,15 @@
    ],
    "detail": "sorry: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.0,
+    "score": 48.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "108 tokens; 2 binders; cites 4; 2 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4; 1 more unfinished underneath",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -14387,15 +14358,15 @@
    ],
    "detail": "sorry: theorem_2_6.norm_equiv_succ — subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.5,
+    "score": 66.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "209 tokens; 4 binders; cites 6; 1 more unfinished underneath",
+    "reason": "209 tokens; 4 binders; cites 6",
     "features": {
      "tokens": 209,
      "binders": 4,
      "uses": 6,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -17271,15 +17242,15 @@
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 56.5,
+    "score": 55.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "54 tokens; 0 binders; cites 9; 5 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 4 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -52913,29 +52884,14 @@
    "kind": "subgoal"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
@@ -54231,11 +54187,6 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -88510,15 +88461,15 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
@@ -89130,10 +89081,6 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_potential"
   },
   {
@@ -89231,6 +89178,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -89351,6 +89302,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
@@ -97681,14 +97636,14 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 10,
+   "T3": 11,
    "T4": 15,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 2,
-   "T3": 9,
+   "T3": 8,
    "T4": 15,
    "T5": 11
   }

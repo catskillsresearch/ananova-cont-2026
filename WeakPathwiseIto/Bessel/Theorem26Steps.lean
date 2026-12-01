@@ -7181,11 +7181,40 @@ theorem eq_potential_of_smooth {d : ℕ} (hd : 0 < d) {F : Rd d → ℝ}
     F =ᵐ[volume] BesselSpace.potential d 1 (fun x => BesselSpace.potential d 1 F x +
       ∑ j : Fin d, rieszTransform d j
         (steinOperator d (fun y => fderiv ℝ F y (Rd.basisVec j))) x) := by
-  have := @fourier_potential
-  have := @fourier_rieszTransform
-  have := @fourier_steinOperator
-  have := @potential_injective
-  sorry
+  set φ : SchwartzMap (Rd d) ℝ := hFc.toSchwartzMap hF with hφdef
+  change ⇑φ =ᵐ[volume] BesselSpace.potential d 1 (fun x => BesselSpace.potential d 1 φ x +
+      ∑ j : Fin d, rieszTransform d j
+        (steinOperator d (fun y => fderiv ℝ φ y (Rd.basisVec j))) x)
+  set D : Fin d → SchwartzMap (Rd d) ℝ := fun j => LineDeriv.lineDerivOp (Rd.basisVec j) φ
+    with hDdef
+  have hD : ∀ j, (fun z => fderiv ℝ φ z (Rd.basisVec j)) = ⇑(D j) := fun j => by
+    funext z; rw [hDdef, SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  set DD : Fin d → SchwartzMap (Rd d) ℝ := fun j => LineDeriv.lineDerivOp (Rd.basisVec j) (D j)
+    with hDDdef
+  have hDD : ∀ j, (fun z => fderiv ℝ (fun y => fderiv ℝ φ y (Rd.basisVec j)) z
+      (Rd.basisVec j)) = ⇑(DD j) := fun j => by
+    funext z; rw [hDDdef, hD j]; simp only [SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  set L : SchwartzMap (Rd d) ℝ := φ - ∑ j, DD j with hLdef
+  have hL : (fun y => φ y - ∑ j : Fin d,
+      fderiv ℝ (fun z => fderiv ℝ φ z (Rd.basisVec j)) y (Rd.basisVec j)) = ⇑L := by
+    funext y
+    simp only [hLdef, sub_apply, sum_apply, ← hDD]
+  have hLDD : ⇑L = fun y => φ y - ∑ j, DD j y := by
+    funext y; simp only [hLdef, sub_apply, sum_apply]
+  have hin : (fun x => BesselSpace.potential d 1 φ x + ∑ j : Fin d, rieszTransform d j
+      (steinOperator d (fun y => fderiv ℝ φ y (Rd.basisVec j))) x) =
+      BesselSpace.potential d 1 ⇑L := by
+    funext x
+    rw [hLDD, ← potential_sub_sum_schwartz one_pos φ DD x, sub_eq_add_neg,
+      ← Finset.sum_neg_distrib]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [rieszTransform_steinOperator_fderiv_eq hd j φ x, hDD j]
+  rw [hin]
+  have hpp := potential_potential (d := d) one_pos one_pos (p := 1) le_rfl (L.memLp 1)
+  rw [show (1 : ℝ) + 1 = 2 by norm_num] at hpp
+  filter_upwards [hpp] with x hx
+  rw [hx, ← hL, potential_two_sub_laplacian_schwartz φ x]
 
 /-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
 (T5.1, T5.2, T2.9, T3.4, Young)). -/
