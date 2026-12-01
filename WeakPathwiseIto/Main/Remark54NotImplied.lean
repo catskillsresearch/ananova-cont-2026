@@ -465,6 +465,58 @@ theorem integral_fderiv_eq_zero {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 
     (fun x _ => differentiableAt_const _) (fun x _ => (hu.differentiable one_ne_zero) x)
   simpa using key
 
+/-- **Subgoal** (Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function
+`ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ`). -/
+theorem integral_mul_fderiv_of_vanish {d : ℕ} {f : Rd d → ℝ} (hf : ContDiffOn ℝ 1 f {0}ᶜ)
+    (hfl : LocallyIntegrable f) (i : Fin d)
+    (hgl : LocallyIntegrable (fun x => fderiv ℝ f x (Rd.basisVec i))) {ψ : Rd d → ℝ}
+    (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ) {ε : ℝ} (hε : 0 < ε)
+    (hψ0 : ∀ x, ‖x‖ < ε → ψ x = 0) :
+    ∫ x, f x * fderiv ℝ ψ x (Rd.basisVec i) = -∫ x, fderiv ℝ f x (Rd.basisVec i) * ψ x := by
+  set e := Rd.basisVec (d := d) i
+  set u : Rd d → ℝ := fun x => ψ x * f x with hu_def
+  have hloc : ∀ x, ‖x‖ < ε → (u =ᶠ[𝓝 x] fun _ => 0) ∧ (ψ =ᶠ[𝓝 x] fun _ => 0) := by
+    intro x hx
+    have hn := (isOpen_lt continuous_norm continuous_const).mem_nhds hx
+    refine ⟨?_, ?_⟩ <;> filter_upwards [hn] with y hy <;> simp [u, hψ0 y hy]
+  have hcf : ∀ x, ¬ ‖x‖ < ε → ContDiffAt ℝ 1 f x := fun x hx => by
+    have hx0 : x ≠ 0 := by
+      rintro rfl
+      exact hx (by simpa using hε)
+    exact hf.contDiffAt (isOpen_compl_singleton.mem_nhds hx0)
+  have hu : ContDiff ℝ 1 u := contDiff_iff_contDiffAt.2 fun x => by
+    by_cases hx : ‖x‖ < ε
+    · exact contDiffAt_const.congr_of_eventuallyEq (hloc x hx).1
+    · exact hψ.contDiffAt.mul (hcf x hx)
+  have huc : HasCompactSupport u := hψc.mul_right
+  have hpt : ∀ x, fderiv ℝ u x e = fderiv ℝ ψ x e * f x + ψ x * fderiv ℝ f x e := by
+    intro x
+    by_cases hx : ‖x‖ < ε
+    · rw [(hloc x hx).1.fderiv_eq, (hloc x hx).2.fderiv_eq]
+      simp [hψ0 x hx]
+    · rw [hu_def, fderiv_fun_mul (hψ.differentiable (by norm_num) x)
+        ((hcf x hx).differentiableAt (by norm_num))]
+      simp only [add_apply, smul_apply, smul_eq_mul]
+      ring
+  have h0 : ∫ x, fderiv ℝ u x e = 0 := integral_fderiv_eq_zero hu huc i
+  rw [show (fun x => fderiv ℝ u x e) = fun x =>
+    fderiv ℝ ψ x e * f x + ψ x * fderiv ℝ f x e from funext hpt] at h0
+  have hc1 : Continuous fun x => fderiv ℝ ψ x e :=
+    (hψ.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hk1 : HasCompactSupport fun x => fderiv ℝ ψ x e :=
+    (hψc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L e) (by simp)
+  have I1 : Integrable fun x => fderiv ℝ ψ x e * f x := by
+    simpa [smul_eq_mul] using hfl.integrable_smul_left_of_hasCompactSupport hc1 hk1
+  have I2 : Integrable fun x => ψ x * fderiv ℝ f x e := by
+    simpa [smul_eq_mul] using hgl.integrable_smul_left_of_hasCompactSupport hψ.continuous hψc
+  rw [integral_add I1 I2] at h0
+  have h1 : ∫ x, f x * fderiv ℝ ψ x e = ∫ x, fderiv ℝ ψ x e * f x := by
+    simp_rw [mul_comm (f _)]
+  have h2 : ∫ x, fderiv ℝ f x e * ψ x = ∫ x, ψ x * fderiv ℝ f x e := by
+    simp_rw [mul_comm (fderiv ℝ f _ e)]
+  rw [h1, h2]
+  linarith
+
 /-- **Subgoal** (Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`,
 `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with
 `a + 1 < d`, the classical partial `∂_i f` is the weak derivative). -/

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T04:54:35Z  
-**`sorry` occurrences:** 163 · 54 open · 122 blocked · 838 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 54, 'blocked': 109, 'provisional': 8, 'done': 762} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T04:57:25Z  
+**`sorry` occurrences:** 163 · 54 open · 122 blocked · 839 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 54, 'blocked': 109, 'provisional': 8, 'done': 763} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -626,6 +626,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm` | subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero` | subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c` | 0 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish` | subgoal of Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ` | 0 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero` | subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative | 1 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample` | subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` | 1 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample` | subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` | 1 |

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:54:35Z",
+ "updated": "2026-12-01T04:57:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 163,
  "counts": {
   "open": 54,
   "blocked": 122,
   "provisional": 17,
-  "done": 838
+  "done": 839
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 54,
   "blocked": 109,
   "provisional": 8,
-  "done": 762
+  "done": 763
  },
  "untagged": [],
  "legend": {
@@ -26007,7 +26007,7 @@
    ],
    "declKinds": {
     "def": 2,
-    "theorem": 34
+    "theorem": 35
    },
    "paperGoal": false,
    "verified": false,
@@ -26028,6 +26028,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
     "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -26630,6 +26631,40 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.integral_fderiv_eq_zero — subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "label": "integral_mul_fderiv_of_vanish",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ`",
+   "parentGoal": "Main.Remark54NotImplied",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Sobolev.IsWeakGradient",
+    "Sobolev.IsWeakHessian",
+    "Sobolev.MemW",
+    "Sobolev.MemW2Plus",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.not_implied.integral_mul_fderiv_of_vanish — subgoal of Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
@@ -60658,6 +60693,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "to": "Main.Remark54NotImplied",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
@@ -70659,6 +70699,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
    "kind": "hard"
   },
@@ -71220,6 +71265,11 @@
   {
    "from": "Sobolev.IsWeakHessian",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakHessian",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
    "kind": "hard"
   },
   {
@@ -73229,6 +73279,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
    "kind": "hard"
   },
@@ -74005,6 +74060,11 @@
   {
    "from": "Sobolev.MemW2Plus",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2Plus",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
    "kind": "hard"
   },
   {
@@ -75115,6 +75175,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
    "kind": "hard"
   },
   {
@@ -85537,6 +85602,10 @@
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "to": "Main.Remark54NotImplied"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample"
   },
@@ -88238,6 +88307,10 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near"
   },
   {
@@ -88599,6 +88672,10 @@
   {
    "from": "Sobolev.MemW2Plus",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero"
+  },
+  {
+   "from": "Sobolev.MemW2Plus",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish"
   },
   {
    "from": "Sobolev.MemW2Plus",
@@ -89019,6 +89096,10 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish"
   },
   {
    "from": "Sobolev.MemWLoc",
