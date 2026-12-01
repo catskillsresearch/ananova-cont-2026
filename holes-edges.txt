@@ -1302,6 +1302,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_e
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
@@ -1909,6 +1910,7 @@ Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation -hard-> Bes
 Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
@@ -2300,6 +2302,7 @@ Bessel.Theorem26Steps::theorem_2_6.potential_potential -hard-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
+Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin
@@ -2389,6 +2392,8 @@ Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
+Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
+Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub
 Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner -hard-> Bessel.Theorem26Steps
@@ -6964,6 +6969,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
@@ -7788,6 +7794,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_i
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
@@ -8326,6 +8333,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify

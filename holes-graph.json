@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:52:00Z",
+ "updated": "2026-12-01T11:53:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 66,
  "counts": {
   "open": 28,
   "blocked": 48,
   "provisional": 16,
-  "done": 1046
+  "done": 1047
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 38,
   "provisional": 6,
-  "done": 968
+  "done": 969
  },
  "untagged": [],
  "legend": {
@@ -8532,7 +8532,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 218
+    "theorem": 219
    },
    "paperGoal": false,
    "verified": false,
@@ -8737,6 +8737,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
     "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
@@ -15688,6 +15689,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.steinOperator — subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "label": "steinOperator_sub_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.4d: `T` is linear a.e. on `L^p`, `p ≥ 1`: `T f - T g = T (f - g",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.4d: `T` is linear a.e. on `L^p`, `p ≥ 1`: `T f - T g = T (f - g)` a.e. (T1.6a, T4.4d1)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.steinOperator_sub_ae — subgoal of Theorem 2.6, T4.4d: `T` is linear a.e. on `L^p`, `p ≥ 1`: `T f - T g = T (f - g (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
@@ -49112,6 +49149,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
    "kind": "hard"
   },
@@ -52146,6 +52188,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -54101,6 +54148,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -54544,6 +54596,16 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
@@ -77422,6 +77484,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
    "kind": "hard"
   },
@@ -81542,6 +81609,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
    "kind": "hard"
   },
@@ -84228,6 +84300,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
    "kind": "hard"
   },
   {
@@ -87966,7 +88043,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_summable_stein",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
@@ -88869,6 +88946,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le"
   },
@@ -89075,6 +89156,14 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",

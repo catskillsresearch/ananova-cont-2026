@@ -6331,6 +6331,29 @@ theorem ae_summable_stein {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d �
   exact hx.of_norm
 
 
+/-- **Subgoal** (Theorem 2.6, T4.4d: `T` is linear a.e. on `L^p`, `p ≥ 1`:
+`T f - T g = T (f - g)` a.e. (T1.6a, T4.4d1)). -/
+theorem steinOperator_sub_ae {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {f g : Rd d → ℝ}
+    (hf : MemLp f p) (hg : MemLp g p) :
+    (fun x => steinOperator d f x - steinOperator d g x) =ᵐ[volume]
+      steinOperator d (fun x => f x - g x) := by
+  have hm : ∀ m : ℕ, ∀ᵐ x ∂volume, BesselSpace.potential d (2 * m) f x -
+      BesselSpace.potential d (2 * m) g x =
+        BesselSpace.potential d (2 * m) (fun y => f y - g y) x := by
+    intro m
+    rcases Nat.eq_zero_or_pos m with rfl | hm0
+    · exact Eventually.of_forall fun x => by simp [BesselSpace.potential]
+    · exact potential_sub_ae (by positivity) hp hf hg
+  filter_upwards [ae_summable_stein hp hf, ae_summable_stein hp hg, ae_all_iff.2 hm]
+    with x hsf hsg hx
+  simp only [steinOperator]
+  rw [show ∀ a b c e : ℝ, a - b - (c - e) = (a - c) - (b - e) from fun _ _ _ _ => by ring,
+    ← hsf.tsum_sub hsg]
+  congr 1
+  refine tsum_congr fun m => ?_
+  rw [← mul_sub, hx m]
+
+
 /-- **Subgoal** (Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f) = -R_j (T f)` weakly (T4.1–
 T4.3, T2.9, T3.4)). -/
 theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)

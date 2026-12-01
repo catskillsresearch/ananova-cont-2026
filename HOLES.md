@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:52:00Z  
-**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1046 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 968} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:53:23Z  
+**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1047 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 969} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -419,6 +419,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff` | subgoal of Theorem 2.6, T3.0: Stein's coefficients `A_m` of `√(1 - t | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg` | subgoal of Theorem 2.6, T3.1: `A_m ≥ 0` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinOperator` | subgoal of Theorem 2.6, T3.0': Stein's operator `T f := f - ∑_{m ≥ 1} A_m g_{2m} ⋆ f`, with Fourier multiplier `2π|ξ| (1 + 4π²|ξ|² | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae` | subgoal of Theorem 2.6, T4.4d: `T` is linear a.e. on `L^p`, `p ≥ 1`: `T f - T g = T (f - g | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub` | subgoal of Theorem 2.6, T2.4d3: inner part of the interchange: `∫_{B_R} K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner` | subgoal of Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify` | subgoal of Theorem 2.6, T5.1e.14: `L^p` convergence of mollifiers: `‖f ⋆ ψ_n - f‖_p → 0`, `1 ≤ p < ∞` (T5.1e.9, T5.1e.13 and density of `C_c` in `L^p` | 0 |
