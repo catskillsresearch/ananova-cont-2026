@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:22:34Z",
+ "updated": "2026-12-01T04:23:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 821
+  "done": 822
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 745
+  "done": 746
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 147
+    "theorem": 148
    },
    "paperGoal": false,
    "verified": false,
@@ -8102,6 +8102,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
@@ -10537,6 +10538,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_inner_sign_gaussian_eq_zero — subgoal of Theorem 2.6, T2.4c8g: for `v ⊥ ξ`, `∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "label": "integral_mul_homogeneous_polar",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8j: polar coordinates for `h` homogeneous of degree `0`: `∫_{ℝ^d} f(|x|",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8j: polar coordinates for `h` homogeneous of degree `0`: `∫_{ℝ^d} f(|x|) h(x) dx = ∫_{S^{d-1}} h dσ · ∫_0^∞ y^{d-1} f(y) dy`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_mul_homogeneous_polar — subgoal of Theorem 2.6, T2.4c8j: polar coordinates for `h` homogeneous of degree `0`: `∫_{ℝ^d} f(|x| (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -46924,6 +46958,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -50746,6 +50785,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -72894,6 +72938,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -76399,6 +76448,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -78450,6 +78504,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
    "kind": "hard"
   },
   {
@@ -81019,6 +81078,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate"
   },
   {
@@ -82212,6 +82275,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -89439,6 +89506,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate"
   },
   {
@@ -90088,6 +90159,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

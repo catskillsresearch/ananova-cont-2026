@@ -1471,6 +1471,42 @@ theorem integral_coord_sign_gaussian {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd
   simp only [a]
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8j: polar coordinates for `h` homogeneous of degree `0`:
+`∫_{ℝ^d} f(|x|) h(x) dx = ∫_{S^{d-1}} h dσ · ∫_0^∞ y^{d-1} f(y) dy`). -/
+theorem integral_mul_homogeneous_polar {d : ℕ} (hd : 0 < d) (f : ℝ → ℝ) (h : Rd d → ℝ)
+    (hh : ∀ r : ℝ, 0 < r → ∀ x : Rd d, h (r • x) = h x) :
+    ∫ x : Rd d, f ‖x‖ * h x =
+      (∫ ω, h (ω : Rd d) ∂(volume : Measure (Rd d)).toSphere) *
+        ∫ y in Ioi (0 : ℝ), y ^ (d - 1) * f y := by
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hfin : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+  calc ∫ x : Rd d, f ‖x‖ * h x
+      = ∫ x : ({(0 : Rd d)}ᶜ : Set (Rd d)), f ‖x.1‖ * h x.1
+          ∂(volume.comap (Subtype.val : ({(0 : Rd d)}ᶜ : Set (Rd d)) → Rd d)) := by
+        rw [integral_subtype_comap (measurableSet_singleton _).compl (fun x => f ‖x‖ * h x),
+          restrict_compl_singleton]
+    _ = ∫ p, h (p.1 : Rd d) * f p.2 ∂((volume : Measure (Rd d)).toSphere.prod
+          (Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1))) := by
+        rw [← ((volume : Measure (Rd d)).measurePreserving_homeomorphUnitSphereProd).integral_comp
+          (Homeomorph.measurableEmbedding _)]
+        congr 1 with x
+        have hx : 0 < ‖(x : Rd d)‖ := by simpa [-Subtype.coe_prop] using x.2
+        rw [homeomorphUnitSphereProd_apply_fst_coe, homeomorphUnitSphereProd_apply_snd_coe,
+          hh _ (inv_pos.2 hx), mul_comm]
+    _ = (∫ ω, h (ω : Rd d) ∂(volume : Measure (Rd d)).toSphere) *
+          ∫ y : Ioi (0 : ℝ), f y ∂(Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1)) :=
+        integral_prod_mul (fun ω : Metric.sphere (0 : Rd d) 1 => h (ω : Rd d))
+          (fun y : Ioi (0 : ℝ) => f y)
+    _ = _ := by
+        congr 1
+        rw [hfin]
+        simp only [Measure.volumeIoiPow, ENNReal.ofReal]
+        rw [integral_withDensity_eq_integral_smul,
+          integral_subtype_comap measurableSet_Ioi fun a => Real.toNNReal (a ^ (d - 1)) • f a,
+          setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_]
+        · rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg hx.out.le _), smul_eq_mul]
+        · exact (measurable_subtype_coe.pow_const _).real_toNNReal
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
