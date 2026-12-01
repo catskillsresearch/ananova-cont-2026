@@ -633,7 +633,10 @@ theorem enorm_sum_integral_increment_le (Q : Partition T) (ω : ℝ → Rd d) (h
         ∫ t in Q.left i..Q.right i, (h (ω (Q.left i)) - h (ω t))‖ₑ ≤
       ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
         ∫⁻ t in Ioc (Q.left i) (Q.right i), ‖h (ω (Q.left i)) - h (ω t)‖ₑ := by
-  sorry
+  refine (enorm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [intervalIntegral.integral_of_le (Q.left_lt_right i).le]
+  exact enorm_integral_le_lintegral_enorm _
+
 
 /-- **Subgoal** (Lemma B.2, An.2; An.1, Tonelli and the increment bound): for one partition `Q`,
 `E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} ∫_{K_R} ∫_{K_R} |h(x) - h(y)|

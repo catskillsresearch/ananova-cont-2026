@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:25:49Z",
+ "updated": "2026-12-01T23:27:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 22,
+ "sorryCount": 21,
  "counts": {
   "open": 13,
-  "blocked": 12,
+  "blocked": 11,
   "provisional": 4,
-  "done": 1335
+  "done": 1336
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 9,
+  "blocked": 8,
   "provisional": 1,
-  "done": 1240
+  "done": 1241
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,10 +1659,9 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "exists_polar_lintegral_path_lt_top",
-    "enorm_sum_integral_increment_le",
     "lintegral_An_le",
     "lintegral_Ioc_heatKernel_le_avg",
     "tsum_kernel_le",
@@ -1711,7 +1710,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
@@ -1720,7 +1718,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
-   "detail": "8 sorry: exists_polar_lintegral_path_lt_top, enorm_sum_integral_increment_le, lintegral_An_le, lintegral_Ioc_heatKernel_le_avg, tsum_kernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "7 sorry: exists_polar_lintegral_path_lt_top, lintegral_An_le, lintegral_Ioc_heatKernel_le_avg, tsum_kernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1768,10 +1766,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.enorm_sum_integral_increment_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1780,11 +1776,10 @@
    "doc": "**Subgoal** (Lemma B.2, An.1; pathwise): `|A_n(h)| ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} |h(ω(t_i)) - h(ω(t))| dt` (triangle inequality for sums and integrals).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -1794,23 +1789,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.enorm_sum_integral_increment_le — subgoal of Lemma B.2, An.1; pathwise (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 39.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "123 tokens; 6 binders; cites 0",
-    "features": {
-     "tokens": 123,
-     "binders": 6,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.enorm_sum_integral_increment_le — subgoal of Lemma B.2, An.1; pathwise (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
@@ -1987,15 +1966,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 61.7,
+    "score": 60.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 4 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 3 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2064,7 +2043,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2075,9 +2054,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.lintegral_An_le — subgoal of Lemma B.2, An.2; An.1, Tonelli and the increment bound (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 47.8,
@@ -2490,15 +2467,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 92.5,
+    "score": 91.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 4 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2754,15 +2731,15 @@
    ],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 64.5,
+    "score": 63.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "188 tokens; 9 binders; cites 2; 2 more unfinished underneath",
+    "reason": "188 tokens; 9 binders; cites 2; 1 more unfinished underneath",
     "features": {
      "tokens": 188,
      "binders": 9,
      "uses": 2,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -115265,7 +115242,7 @@
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 4,
    "T5": 4
   }
