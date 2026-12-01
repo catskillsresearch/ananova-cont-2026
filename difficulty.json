@@ -1,23 +1,149 @@
 {
- "updated": "2026-12-01T21:07:53Z",
+ "updated": "2026-12-01T21:13:47Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 6,
-   "T4": 8,
+   "T1": 4,
+   "T2": 8,
+   "T3": 7,
+   "T4": 7,
    "T5": 0
   },
   "blocked": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 1,
-   "T4": 5,
-   "T5": 5
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 6,
+   "T5": 6
   }
  },
  "open": [
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "score": 8.8,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "65 tokens; 2 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 65,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P1.2a; unfolding the infimum"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "score": 12.5,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "78 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 78,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P1.2g; fast subsequence"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "score": 16.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "37 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.5a"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "score": 18.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "48 tokens; 0 binders; cites 0",
+   "features": {
+    "tokens": 48,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.4; Borel sets are analytic for the closed paving of the ball"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "score": 20.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "56 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 56,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2i; potentials are subadditive under perturbation"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "score": 24.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "80 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 80,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2b; potentials are additive"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "score": 25.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "65 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 65,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.1b; compactness"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -35,6 +161,78 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "score": 28.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "74 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 74,
+    "binders": 4,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2d; parallelogram law in `L²`"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "score": 29.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "49 tokens; 1 binders; cites 0; cites literature/standard",
+   "features": {
+    "tokens": 49,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5]"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "score": 32.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "92 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 92,
+    "binders": 5,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2f; completeness of `L²` with a nonnegative Borel limit"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "score": 33.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "114 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 114,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2h; the limit's norm"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -109,6 +307,24 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method"
   },
   {
+   "id": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "score": 44.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "115 tokens; 5 binders; cites 2",
+   "features": {
+    "tokens": 115,
+    "binders": 5,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2j; exceptional sets have small capacity"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
    "score": 52.2,
    "tier": "T3",
@@ -145,26 +361,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
-  },
-  {
-   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
-   "score": 57.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "38 tokens; 1 binders; cites 0; heavy: capacitab; cites literature/standard",
-   "features": {
-    "tokens": 38,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "capacitab"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -307,6 +503,42 @@
  ],
  "blocked": [
   {
+   "id": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "score": 16.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "51 tokens; 3 binders; cites 2; looks like bookkeeping",
+   "features": {
+    "tokens": 51,
+    "binders": 3,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P1.1"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "score": 26.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "29 tokens; 0 binders; cites 3; 13 more unfinished underneath; looks like bookkeeping",
+   "features": {
+    "tokens": 29,
+    "binders": 0,
+    "uses": 3,
+    "deep": 13,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets"
+  },
+  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "score": 26.8,
    "tier": "T2",
@@ -325,22 +557,94 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case"
   },
   {
-   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-   "score": 46.3,
+   "id": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "score": 30.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "39 tokens; 2 binders; cites 7; 4 more unfinished underneath; looks like bookkeeping",
+   "features": {
+    "tokens": 39,
+    "binders": 2,
+    "uses": 7,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P1.2"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "score": 36.2,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "26 tokens; 0 binders; cites 4; 4 more unfinished underneath; cites literature/standard",
+   "reason": "34 tokens; 1 binders; cites 1; 11 more unfinished underneath",
+   "features": {
+    "tokens": 34,
+    "binders": 1,
+    "uses": 1,
+    "deep": 11,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.6; reduction to a ball"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "score": 40.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "129 tokens; 3 binders; cites 1",
+   "features": {
+    "tokens": 129,
+    "binders": 3,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2c; midpoints stay admissible"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "score": 44.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "26 tokens; 0 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": true,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "score": 51.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "169 tokens; 6 binders; cites 1",
+   "features": {
+    "tokens": 169,
+    "binders": 6,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2k; the limit is admissible off the exceptional set"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
@@ -363,6 +667,42 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
+   "id": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "score": 61.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "168 tokens; 9 binders; cites 2; 1 more unfinished underneath",
+   "features": {
+    "tokens": 168,
+    "binders": 9,
+    "uses": 2,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2e; near-optimal admissible functions are Cauchy"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "score": 64.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
+   "features": {
+    "tokens": 124,
+    "binders": 6,
+    "uses": 4,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -379,24 +719,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-   "score": 66.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 7 more unfinished underneath",
-   "features": {
-    "tokens": 124,
-    "binders": 6,
-    "uses": 4,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -421,15 +743,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-   "score": 73.8,
+   "score": 72.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "152 tokens; 11 binders; cites 4; 5 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 4 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 5,
+    "deep": 4,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -438,16 +760,36 @@
    "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
   },
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
-   "score": 79.2,
+   "id": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "score": 76.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 5 more unfinished underneath; heavy: estimate (3",
+   "reason": "48 tokens; 1 binders; cites 3; 15 more unfinished underneath; heavy: capacitab",
+   "features": {
+    "tokens": 48,
+    "binders": 1,
+    "uses": 3,
+    "deep": 15,
+    "heavy": [
+     "capacitab"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.5; capacitability in a ball"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "score": 77.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "58 tokens; 4 binders; cites 4; 4 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 5,
+    "deep": 4,
     "heavy": [
      "estimate (3"
     ],
@@ -459,15 +801,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 98.5,
+   "score": 97.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 9 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
-    "uses": 6,
-    "deep": 9,
+    "uses": 7,
+    "deep": 8,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -477,15 +819,15 @@
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
-   "score": 100.0,
+   "score": 99.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 4 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 7; 3 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
-    "uses": 6,
-    "deep": 4,
+    "uses": 7,
+    "deep": 3,
     "heavy": [
      "AM71"
     ],
@@ -500,12 +842,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 11 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 11,
+    "deep": 10,
     "heavy": [
      "Itô integral"
     ],

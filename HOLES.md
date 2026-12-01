@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T21:07:53Z  
-**`sorry` occurrences:** 27 · 15 open · 17 blocked · 1245 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 5, 'provisional': 7, 'done': 86} · subgoals {'open': 15, 'blocked': 12, 'provisional': 4, 'done': 1159} · 5 file(s) with `sorry`.
+**Updated:** 2026-12-01T21:13:47Z  
+**`sorry` occurrences:** 47 · 26 open · 26 blocked · 1247 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 86} · subgoals {'open': 26, 'blocked': 20, 'provisional': 6, 'done': 1161} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -191,6 +191,28 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential` | subgoal of Definition 2.5, Young: `g_α ⋆ f` is a.e. strongly measurable | 0 |
 | done | `Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le` | subgoal of Definition 2.5, Young's inequality | 0 |
 | done | `Bessel.BesselSpace::BesselSpace.enorm_potential_le` | subgoal of Definition 2.5, Young: pointwise bound `|g_α ⋆ f(x | 0 |
+| blocked | `Bessel.Capacitability::besselCapacity.ballCapacity` | subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets | 2 |
+| open | `Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le` | subgoal of P1.2j; exceptional sets have small capacity | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.cauchySeq_admissible` | subgoal of P1.2e; near-optimal admissible functions are Cauchy | 1 |
+| open | `Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto` | subgoal of P1.2h; the limit's norm | 1 |
+| open | `Bessel.Capacitability::besselCapacity.exists_admissible_lt` | subgoal of P1.2a; unfolding the infimum | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.exists_ball_ne_zero` | subgoal of P1.6; reduction to a ball | 1 |
+| open | `Bessel.Capacitability::besselCapacity.exists_fast_subseq` | subgoal of P1.2g; fast subsequence | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball` | subgoal of P1.5; capacitability in a ball | 1 |
+| open | `Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact` | subgoal of P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5] | 1 |
+| open | `Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact` | subgoal of P1.1b; compactness | 1 |
+| open | `Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq` | subgoal of P1.2f; completeness of `L²` with a nonnegative Borel limit | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact` | subgoal of P1.1 | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.iUnion_monotone` | subgoal of P1.2 | 1 |
+| open | `Bessel.Capacitability::besselCapacity.integral_sq_half_sub` | subgoal of P1.2d; parallelogram law in `L²` | 1 |
+| open | `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure` | subgoal of P1.5a | 1 |
+| open | `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball` | subgoal of P1.4; Borel sets are analytic for the closed paving of the ball | 1 |
+| blocked | `Bessel.Capacitability::besselCapacity.le_midpoint` | subgoal of P1.2c; midpoints stay admissible | 1 |
+| open | `Bessel.Capacitability::besselCapacity.nonnegPotential_add` | subgoal of P1.2b; potentials are additive | 1 |
+| open | `Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub` | subgoal of P1.2i; potentials are subadditive under perturbation | 1 |
+| done | `Bessel.Capacitability::besselCapacity.on` | subgoal of Bessel.Capacitability (untagged) | 0 |
+| blocked | `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` | subgoal of P1.2k; the limit is admissible off the exceptional set | 1 |
+| done | `Bessel.Capacitability::is` | subgoal of Bessel.Capacitability (untagged) | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_add` | subgoal of Thm 4.2.1 route, M5.1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_shift` | subgoal of [Fuk93, Thm 4.2.1] route, M4.4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.abs_heatConv_le` | subgoal of O2.7j | 0 |
@@ -332,7 +354,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath` | subgoal of P0b | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar` | subgoal of P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide | 0 |
 | open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy` | subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method | 1 |
-| open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero` | subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem | 1 |
+| provisional | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero` | subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt` | subgoal of P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb` | subgoal of Thm 4.2.1 route, A2 | 0 |
 | open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top` | subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] | 1 |
@@ -347,6 +369,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup` | subgoal of P0c; Markov property at time `s` | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 0 |
+| provisional | `Bessel.IsBrownianPolar::IsBrownianPolar.on` | subgoal of Definition 2.8 (untagged) | 0 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le` | subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const` | subgoal of Theorem 2.6, T2.8a, our own argument; the paper cites [Ste70] | 0 |
@@ -1267,8 +1290,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
+| blocked | `Bessel.Capacitability` |  | 21 | `Bessel.Capacitability::besselCapacity.ballCapacity`, `Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le`, `Bessel.Capacitability::besselCapacity.cauchySeq_admissible`, `Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto`, `Bessel.Capacitability::besselCapacity.exists_admissible_lt`, `Bessel.Capacitability::besselCapacity.exists_ball_ne_zero`, `Bessel.Capacitability::besselCapacity.exists_fast_subseq`, `Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball`, `Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact`, `Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq`, `Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.iUnion_monotone`, `Bessel.Capacitability::besselCapacity.integral_sq_half_sub`, `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure`, `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball`, `Bessel.Capacitability::besselCapacity.le_midpoint`, `Bessel.Capacitability::besselCapacity.nonnegPotential_add`, `Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub`, `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` |
 | done | `Bessel.HittingSteps` |  | 0 |  |
-| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 5 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet` |
+| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.Capacitability`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.on` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |

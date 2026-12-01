@@ -1,26 +1,30 @@
 {
- "updated": "2026-12-01T21:07:53Z",
+ "updated": "2026-12-01T21:13:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 27,
+ "sorryCount": 47,
  "counts": {
-  "open": 15,
-  "blocked": 17,
-  "provisional": 11,
-  "done": 1245
+  "open": 26,
+  "blocked": 26,
+  "provisional": 13,
+  "done": 1247
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 5,
+  "blocked": 6,
   "provisional": 7,
   "done": 86
  },
  "subgoalCounts": {
-  "open": 15,
-  "blocked": 12,
-  "provisional": 4,
-  "done": 1159
+  "open": 26,
+  "blocked": 20,
+  "provisional": 6,
+  "done": 1161
  },
- "untagged": [],
+ "untagged": [
+  "Bessel.Capacitability::besselCapacity.on",
+  "Bessel.Capacitability::is",
+  "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+ ],
  "legend": {
   "open": "All imported modules done — prove / verify next",
   "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that is not done yet)",
@@ -1588,7 +1592,8 @@
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-    "Bessel.NonnegPotentialBasic"
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
    "blockers": [
     "Bessel.IsBrownianPolar",
@@ -1596,15 +1601,15 @@
    ],
    "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 100.0,
+    "score": 99.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 4 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 3 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
-     "uses": 6,
-     "deep": 4,
+     "uses": 7,
+     "deep": 3,
      "heavy": [
       "AM71"
      ],
@@ -1900,15 +1905,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 79.2,
+    "score": 77.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 5 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 4 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "estimate (3"
      ],
@@ -1965,15 +1970,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.2,
+    "score": 64.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 7 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2244,6 +2249,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
+    "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
@@ -2257,15 +2263,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 98.5,
+    "score": 97.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 9 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
-     "uses": 6,
-     "deep": 9,
+     "uses": 7,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6245,6 +6251,1222 @@
    ],
    "blockers": [],
    "detail": "Verified (builds, no sorry)."
+  },
+  {
+   "id": "Bessel.Capacitability",
+   "label": "Capacitability",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": null,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 21,
+   "holes": [
+    "exists_isOpen_lt_of_isCompact",
+    "exists_subset_of_antitone_isCompact",
+    "iInter_antitone_isCompact",
+    "exists_admissible_lt",
+    "nonnegPotential_add",
+    "le_midpoint",
+    "integral_sq_half_sub",
+    "cauchySeq_admissible",
+    "exists_tendsto_of_cauchySeq",
+    "exists_fast_subseq",
+    "eLpNorm_sq_le_of_tendsto",
+    "nonnegPotential_le_add_abs_sub",
+    "besselCapacity_iUnion_exceptional_le",
+    "one_le_nonnegPotential_off_exceptional",
+    "iUnion_monotone",
+    "ballCapacity",
+    "isPavingAnalytic_ball",
+    "isClosed_of_mem_countableInfClosure",
+    "exists_isCompact_of_ball",
+    "exists_ball_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 19,
+    "def": 1
+   },
+   "paperGoal": false,
+   "verified": false,
+   "kind": "goal",
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.ballCapacity",
+    "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+    "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+    "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+    "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+    "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+    "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+    "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+    "Bessel.Capacitability::besselCapacity.le_midpoint",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+    "Bessel.Capacitability::besselCapacity.on",
+    "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+    "Bessel.Capacitability::is",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.ballCapacity",
+    "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+    "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+    "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+    "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+    "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+    "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+    "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+    "Bessel.Capacitability::besselCapacity.le_midpoint",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+    "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional"
+   ],
+   "detail": "21 sorry: exists_isOpen_lt_of_isCompact, exists_subset_of_antitone_isCompact, iInter_antitone_isCompact, exists_admissible_lt, nonnegPotential_add, le_midpoint, integral_sq_half_sub, cauchySeq_admissible, exists_tendsto_of_cauchySeq, exists_fast_subseq, eLpNorm_sq_le_of_tendsto, nonnegPotential_le_add_abs_sub, besselCapacity_iUnion_exceptional_le, one_le_nonnegPotential_off_exceptional, iUnion_monotone, ballCapacity, isPavingAnalytic_ball, isClosed_of_mem_countableInfClosure, exists_isCompact_of_ball, exists_ball_ne_zero"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "label": "ballCapacity",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 2,
+   "holes": [
+    "besselCapacity.ballCapacity"
+   ],
+   "declKinds": {
+    "def": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets): `S ↦ B_{1,2}(S)` (on the image in `ℝ^d`) is monotone, continuous along increasing sequences (P1.2) and along decreasing closed — hence compact — sets (P1.1; the inclusion is injective, so images commute with intersections).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.mono",
+    "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+   ],
+   "detail": "sorry: besselCapacity.ballCapacity — subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 26.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "29 tokens; 0 binders; cites 3; 13 more unfinished underneath; looks like bookkeeping",
+    "features": {
+     "tokens": 29,
+     "binders": 0,
+     "uses": 3,
+     "deep": 13,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "label": "besselCapacity_iUnion_exceptional_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2j; exceptional sets have small capacity",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.besselCapacity_iUnion_exceptional_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2j; exceptional sets have small capacity): if `‖u_j‖₂ ≤ (1/4)^j`, the sets `E_j = {g_1 ⋆ |u_j| > (1/2)^j}` satisfy `B(⋃_{j ≥ J} E_j) ≤ ∑_j 4^{-(j+J)}` (countable subadditivity `iUnion_le` and the Chebyshev bound `theorem_2_9.besselCapacity_superlevel_le`: `B(E_j) ≤ 4^j ‖u_j‖₂² ≤ 4^{-j}`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps",
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.besselCapacity_iUnion_exceptional_le — subgoal of P1.2j; exceptional sets have small capacity (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 44.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "115 tokens; 5 binders; cites 2",
+    "features": {
+     "tokens": 115,
+     "binders": 5,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "label": "cauchySeq_admissible",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2e; near-optimal admissible functions are Cauchy",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.cauchySeq_admissible"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2e; near-optimal admissible functions are Cauchy): for increasing `A_n` with `B(A_n) ≤ L < ∞`, admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` form a Cauchy sequence in `L²`. Sketch: for `n ≤ m`, P1.2c and P1.2d give `‖(h_n - h_m)/2‖² ≤ (B(A_n) + B(A_m))/2 + 1/(n+1) - B(A_n)`, which tends to `0` because `B(A_n)` increases to a finite limit.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+    "Bessel.Capacitability::besselCapacity.le_midpoint",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+    "Bessel.Capacitability::besselCapacity.le_midpoint"
+   ],
+   "detail": "sorry: besselCapacity.cauchySeq_admissible — subgoal of P1.2e; near-optimal admissible functions are Cauchy (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 61.0,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "168 tokens; 9 binders; cites 2; 1 more unfinished underneath",
+    "features": {
+     "tokens": 168,
+     "binders": 9,
+     "uses": 2,
+     "deep": 1,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "label": "eLpNorm_sq_le_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2h; the limit's norm",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.eLpNorm_sq_le_of_tendsto"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2h; the limit's norm): if `‖h_n‖₂² ≤ b_n` and `h_n → g` in `L²`, then `‖g‖₂² ≤ liminf b_n`; stated with an eventual bound `b_n ≤ L + 1/(n+1)` (continuity of the `L²` norm).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.eLpNorm_sq_le_of_tendsto — subgoal of P1.2h; the limit's norm (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 33.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "114 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 114,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "label": "exists_admissible_lt",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2a; unfolding the infimum",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_admissible_lt"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2a; unfolding the infimum): `B_{1,2}(S) < c` gives an admissible measurable `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and `‖h‖₂² < c`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.exists_admissible_lt — subgoal of P1.2a; unfolding the infimum (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 8.8,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "65 tokens; 2 binders; cites 0; looks like bookkeeping",
+    "features": {
+     "tokens": 65,
+     "binders": 2,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "label": "exists_ball_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.6; reduction to a ball",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_ball_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.6; reduction to a ball): positive capacity of `A` is already seen on some `A ∩ closedBall 0 R` (P1.2 with `A_R = A ∩ closedBall 0 R`, whose union is `A`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+   ],
+   "detail": "sorry: besselCapacity.exists_ball_ne_zero — subgoal of P1.6; reduction to a ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 36.2,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "34 tokens; 1 binders; cites 1; 11 more unfinished underneath",
+    "features": {
+     "tokens": 34,
+     "binders": 1,
+     "uses": 1,
+     "deep": 11,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "label": "exists_fast_subseq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2g; fast subsequence",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_fast_subseq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2g; fast subsequence): `L²` convergence gives a strictly increasing subsequence with `‖h_{n_j} - g‖₂ ≤ (1/4)^j`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.exists_fast_subseq — subgoal of P1.2g; fast subsequence (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 12.5,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "78 tokens; 3 binders; cites 0; looks like bookkeeping",
+    "features": {
+     "tokens": 78,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "label": "exists_isCompact_of_ball",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.5; capacitability in a ball",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_isCompact_of_ball"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.5; capacitability in a ball): if the trace `A ∩ closedBall 0 R` of a Borel `A` has positive capacity, `A` contains a compact set of positive capacity. Sketch: Choquet's theorem (`IsPavingAnalytic.isCapacitable` with P1.3, P1.4) gives a countable intersection `t` of closed subsets of the ball inside the trace with `B(t) ≥ a > 0`; `t` is closed (P1.5a) in a compact space, so its image is compact.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.ballCapacity",
+    "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.ballCapacity",
+    "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball"
+   ],
+   "detail": "sorry: besselCapacity.exists_isCompact_of_ball — subgoal of P1.5; capacitability in a ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 76.5,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "48 tokens; 1 binders; cites 3; 15 more unfinished underneath; heavy: capacitab",
+    "features": {
+     "tokens": 48,
+     "binders": 1,
+     "uses": 3,
+     "deep": 15,
+     "heavy": [
+      "capacitab"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "label": "exists_isOpen_lt_of_isCompact",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5]",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_isOpen_lt_of_isCompact"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5]): if `B_{1,2}(K) < c` for a compact `K`, some open `U ⊇ K` has `B_{1,2}(U) < c`. Sketch: pick an admissible `h` with `‖h‖₂² < c`, then `s > 1` with `s² ‖h‖₂² < c`; `U = {g_1 ⋆ h > 1/s}` is open (lower semicontinuity) and contains `K`, and `s h` is admissible for `U` (`nonnegPotential_const_mul`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.exists_isOpen_lt_of_isCompact — subgoal of P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5] (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 29.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "49 tokens; 1 binders; cites 0; cites literature/standard",
+    "features": {
+     "tokens": 49,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "label": "exists_subset_of_antitone_isCompact",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.1b; compactness",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_subset_of_antitone_isCompact"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.1b; compactness): if decreasing compacts have intersection inside an open `U`, one of them already lies in `U` (finite intersection property).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.exists_subset_of_antitone_isCompact — subgoal of P1.1b; compactness (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 25.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "65 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 65,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "label": "exists_tendsto_of_cauchySeq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2f; completeness of `L²` with a nonnegative Borel limit",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_tendsto_of_cauchySeq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2f; completeness of `L²` with a nonnegative Borel limit): an `L²`-Cauchy sequence of nonnegative functions converges in `L²` to a measurable `h ≥ 0` (`Lp` is complete; take a Borel version of the limit and its positive part, which is a.e. equal).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.exists_tendsto_of_cauchySeq — subgoal of P1.2f; completeness of `L²` with a nonnegative Borel limit (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 32.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "92 tokens; 5 binders; cites 0",
+    "features": {
+     "tokens": 92,
+     "binders": 5,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "label": "iInter_antitone_isCompact",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.1",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.iInter_antitone_isCompact"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.1): `B_{1,2}` is continuous along decreasing sequences of compact sets. Sketch: `≤` by monotonicity; for `c > B(⋂ K_n)` take `U` from P1.1a and `n` from P1.1b.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+    "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact"
+   ],
+   "detail": "sorry: besselCapacity.iInter_antitone_isCompact — subgoal of P1.1 (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 16.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "51 tokens; 3 binders; cites 2; looks like bookkeeping",
+    "features": {
+     "tokens": 51,
+     "binders": 3,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "label": "iUnion_monotone",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.iUnion_monotone"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2): `B_{1,2}` is continuous along increasing sequences of arbitrary sets. Sketch: `≥` by monotonicity. If `L = sup B(A_n) < ∞`, pick near-optimal `h_n` (P1.2a), which are Cauchy (P1.2e) with a limit `g` (P1.2f) of norm `‖g‖² ≤ L` (P1.2h); along a fast subsequence (P1.2g), `g` is admissible off `⋃_{j ≥ J} E_j` (P1.2k), whose capacity is small (P1.2j); by subadditivity `B(⋃ A_n) ≤ L + ∑_j 4^{-(j+J)}` for every `J`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+    "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+    "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+    "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+    "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+    "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+    "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+    "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+    "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+    "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+    "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+    "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+    "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional"
+   ],
+   "detail": "sorry: besselCapacity.iUnion_monotone — subgoal of P1.2 (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 30.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "39 tokens; 2 binders; cites 7; 4 more unfinished underneath; looks like bookkeeping",
+    "features": {
+     "tokens": 39,
+     "binders": 2,
+     "uses": 7,
+     "deep": 4,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "label": "integral_sq_half_sub",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2d; parallelogram law in `L²`",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.integral_sq_half_sub"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2d; parallelogram law in `L²`): `‖(f - g)/2‖² = (‖f‖² + ‖g‖²)/2 - ‖(f + g)/2‖²`, as real integrals of squares.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.integral_sq_half_sub — subgoal of P1.2d; parallelogram law in `L²` (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 28.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "74 tokens; 4 binders; cites 0",
+    "features": {
+     "tokens": 74,
+     "binders": 4,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "label": "isClosed_of_mem_countableInfClosure",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.5a",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.isClosed_of_mem_countableInfClosure"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.5a): countable intersections of closed sets are closed (members of `countableInfClosure` of the closed paving).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.isClosed_of_mem_countableInfClosure — subgoal of P1.5a (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 16.2,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "37 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 37,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "label": "isPavingAnalytic_ball",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.4; Borel sets are analytic for the closed paving of the ball",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.isPavingAnalytic_ball"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.4; Borel sets are analytic for the closed paving of the ball): the trace on `closedBall 0 R` of a Borel set is `IsPavingAnalytic` for the closed sets (the ball is Polish, Borel sets are analytic, `AnalyticSet.isPavingAnalytic_isClosed`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.isPavingAnalytic_ball — subgoal of P1.4; Borel sets are analytic for the closed paving of the ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 18.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "48 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 48,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "label": "le_midpoint",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2c; midpoints stay admissible",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.le_midpoint"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2c; midpoints stay admissible): if `h₁` is admissible for `S₁` and `h₂` for `S₂ ⊇ S₁`, then `(h₁ + h₂)/2` is admissible for `S₁`, so `B(S₁) ≤ ‖(h₁ + h₂)/2‖₂²` (P1.2b, `nonnegPotential_const_mul`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_add"
+   ],
+   "detail": "sorry: besselCapacity.le_midpoint — subgoal of P1.2c; midpoints stay admissible (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 40.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "129 tokens; 3 binders; cites 1",
+    "features": {
+     "tokens": 129,
+     "binders": 3,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "label": "nonnegPotential_add",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2b; potentials are additive",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.nonnegPotential_add"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2b; potentials are additive): `g_1 ⋆ (h₁ + h₂) = g_1 ⋆ h₁ + g_1 ⋆ h₂` for measurable `h₁, h₂ ≥ 0` (`lintegral_add_left`, `ofReal_add`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.nonnegPotential_add — subgoal of P1.2b; potentials are additive (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 24.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "80 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 80,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "label": "nonnegPotential_le_add_abs_sub",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2i; potentials are subadditive under perturbation",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.nonnegPotential_le_add_abs_sub"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2i; potentials are subadditive under perturbation): `g_1 ⋆ h' ≤ g_1 ⋆ h + g_1 ⋆ |h' - h|` pointwise, for measurable `h, h'` (`ofReal` is subadditive, then `lintegral_add_right`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.nonnegPotential_le_add_abs_sub — subgoal of P1.2i; potentials are subadditive under perturbation (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 20.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "56 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 56,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.on",
+   "label": "on",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Bessel.Capacitability",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "",
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.on — subgoal of Bessel.Capacitability (in Bessel.Capacitability) [UNTAGGED: add **Subgoal** (…) to its docstring]"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "label": "one_le_nonnegPotential_off_exceptional",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.2k; the limit is admissible off the exceptional set",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.one_le_nonnegPotential_off_exceptional"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.2k; the limit is admissible off the exceptional set): with `h_{n_j} → g` as in P1.2g, every `x ∈ ⋃ A_n` outside `⋃_{j ≥ J} E_j` has `g_1 ⋆ g(x) ≥ 1` (for large `j`, `g_1 ⋆ g(x) ≥ g_1 ⋆ h_{n_j}(x) - (1/2)^j ≥ 1 - (1/2)^j`, P1.2i).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub"
+   ],
+   "detail": "sorry: besselCapacity.one_le_nonnegPotential_off_exceptional — subgoal of P1.2k; the limit is admissible off the exceptional set (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 51.2,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "169 tokens; 6 binders; cites 1",
+    "features": {
+     "tokens": 169,
+     "binders": 6,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Capacitability::is",
+   "label": "is",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Bessel.Capacitability",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "",
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.Capacitability::besselCapacity.on",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps",
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le"
+   ],
+   "blockers": [],
+   "detail": "proved: is — subgoal of Bessel.Capacitability (in Bessel.Capacitability) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
   {
    "id": "Bessel.HittingSteps",
@@ -11567,9 +12789,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
-    "exists_isCompact_besselCapacity_ne_zero",
     "exists_measure_energy_lt_top",
     "exists_hitting_pos_of_energy",
     "isNull_of_isBrownianPolar_of_measurableSet",
@@ -11586,6 +12807,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
@@ -11608,17 +12830,20 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.on"
    ],
    "blockers": [
+    "Bessel.Capacitability",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.on"
    ],
-   "detail": "5 sorry: exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
+   "detail": "4 sorry: exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -11637,7 +12862,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion, `‖g_1 ⋆ h‖_{H¹} = ‖h‖_2`).",
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion, `‖g_1 ⋆ h‖_{H¹} = ‖h‖_2`).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -11647,6 +12872,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb"
@@ -11681,6 +12907,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -11713,6 +12940,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
    ],
@@ -11749,9 +12977,12 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Bessel.Capacitability"
+   ],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 39.3,
@@ -11780,10 +13011,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -11796,32 +13025,17 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "provisional",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
-   "blockers": [],
-   "detail": "sorry: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 57.8,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "38 tokens; 1 binders; cites 0; heavy: capacitab; cites literature/standard",
-    "features": {
-     "tokens": 38,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "capacitab"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [
+    "Bessel.Capacitability"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
@@ -11850,6 +13064,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
@@ -11883,6 +13098,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
@@ -11921,9 +13137,12 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
-   "blockers": [],
+   "blockers": [
+    "Bessel.Capacitability"
+   ],
    "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 36.3,
@@ -11969,6 +13188,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -12001,6 +13221,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -12033,6 +13254,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT"
@@ -12068,6 +13290,7 @@
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -12103,6 +13326,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -12110,19 +13334,20 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
+    "Bessel.Capacitability",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 46.3,
+    "score": 44.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 4 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -12159,11 +13384,13 @@
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "blockers": [
+    "Bessel.Capacitability",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -12198,6 +13425,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
@@ -12205,6 +13433,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
    ],
    "blockers": [
+    "Bessel.Capacitability",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
@@ -12254,6 +13483,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
@@ -12290,6 +13520,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.markov_property",
@@ -12327,6 +13558,7 @@
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -12359,6 +13591,7 @@
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
@@ -12366,6 +13599,41 @@
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "label": "on",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Definition 2.8",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": false,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "",
+   "status": "provisional",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Capacitability",
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+    "Bessel.Capacitability::besselCapacity.on",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [
+    "Bessel.Capacitability",
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.on — subgoal of Definition 2.8 (in Bessel.IsBrownianPolar) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
   {
    "id": "Bessel.NonnegPotential",
@@ -26333,12 +27601,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 11 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 11,
+     "deep": 10,
      "heavy": [
       "Itô integral"
      ],
@@ -27702,15 +28970,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 73.8,
+    "score": 72.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 4; 5 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 4 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -51567,6 +52835,121 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::is",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps",
    "kind": "hard"
   },
@@ -52357,6 +53740,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29",
    "kind": "hard"
   },
@@ -52917,6 +54305,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
    "kind": "uses"
   },
@@ -53298,6 +54691,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mono",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.mono",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
    "kind": "uses"
   },
   {
@@ -56417,6 +57815,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.WienerLawExists",
    "kind": "hard"
   },
@@ -56611,6 +58014,336 @@
    "kind": "hard"
   },
   {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "to": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "to": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "to": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.on",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.on",
+   "to": "Bessel.Capacitability::is",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.on",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Capacitability::is",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar",
    "kind": "hard"
@@ -56708,6 +58441,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
    "kind": "hard"
   },
   {
@@ -58801,6 +60539,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity",
    "kind": "hard"
@@ -59673,6 +61416,121 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::is",
    "kind": "hard"
   },
   {
@@ -63932,6 +65790,121 @@
   },
   {
    "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::is",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
    "to": "Bessel.Theorem29",
    "kind": "hard"
   },
@@ -63953,6 +65926,16 @@
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
    "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "to": "Bessel.Capacitability::is",
    "kind": "uses"
   },
   {
@@ -64063,6 +66046,16 @@
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Appendix.LemmaB1Steps::lemma_B_1.proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "uses"
   },
   {
@@ -98389,6 +100382,146 @@
    "to": "Main.ItoRiemannSum"
   },
   {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+  },
+  {
+   "from": "Bessel.Capacitability",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.ballCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_admissible_lt",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "to": "Bessel.Capacitability"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+   "to": "Bessel.Capacitability"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "to": "Bessel.Capacitability::besselCapacity.ballCapacity"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
+   "to": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.le_midpoint",
+   "to": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
+   "to": "Bessel.Capacitability::besselCapacity.le_midpoint"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
+   "to": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.on",
+   "to": "Bessel.Capacitability::is"
+  },
+  {
+   "from": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
+   "to": "Bessel.Capacitability::besselCapacity.iUnion_monotone"
+  },
+  {
+   "from": "Bessel.Capacitability::is",
+   "to": "Bessel.Capacitability"
+  },
+  {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
   },
@@ -98431,6 +100564,10 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -99287,6 +101424,10 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.IsBrownianPolar"
   },
   {
    "from": "Bessel.NonnegPotential",
@@ -101287,6 +103428,58 @@
   {
    "from": "Bessel.Theorem29",
    "to": "Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_admissible_lt"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_fast_subseq"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_add"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.on"
   },
   {
    "from": "Bessel.Theorem29Steps",
@@ -109727,18 +111920,18 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 6,
-   "T4": 8,
+   "T1": 4,
+   "T2": 8,
+   "T3": 7,
+   "T4": 7,
    "T5": 0
   },
   "blocked": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 1,
-   "T4": 5,
-   "T5": 5
+   "T1": 1,
+   "T2": 3,
+   "T3": 4,
+   "T4": 6,
+   "T5": 6
   }
  }
 }

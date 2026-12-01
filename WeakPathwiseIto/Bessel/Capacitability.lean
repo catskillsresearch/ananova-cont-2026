@@ -1,0 +1,254 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import BrownianMotion.Choquet.Capacity
+public import BrownianMotion.Choquet.AnalyticSetPolish
+public import WeakPathwiseIto.Bessel.BesselCapacity
+public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
+public import WeakPathwiseIto.Bessel.Theorem29Steps
+
+/-!
+# Capacitability of the Bessel capacity `B_{1,2}` ([AH96, Thm 2.3.11])
+
+Step P1 of the polar-implies-null chain (`IsBrownianPolar.isNull_of_isBrownianPolar`): a Borel
+set of positive `(1,2)`-capacity contains a compact set of positive capacity.
+
+Route: `B_{1,2}` is a Choquet capacity for the paving of compact sets (P1.1: continuity along
+decreasing compacts, from outer regularity on compacts; P1.2: continuity along increasing
+sequences, from the uniform convexity of `L²`). Choquet's capacitability theorem is reused from
+the vendored `BrownianMotion.Choquet.Capacity` (`MeasureTheory.IsPavingAnalytic.isCapacitable`,
+R. Degenne, pruned copy of RemyDegenne/brownian-motion `497e5e2`, see `PROVENANCE.md`), applied on
+the compact Polish space `closedBall 0 R`, where closed sets are compact (P1.3–P1.5). The
+Chebyshev-type capacity bound is reused from `theorem_2_9.besselCapacity_superlevel_le`.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace besselCapacity
+
+variable {d : ℕ}
+
+/-! ### P1.1: continuity along decreasing sequences of compact sets -/
+
+/-- **Subgoal** (P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5]): if
+`B_{1,2}(K) < c` for a compact `K`, some open `U ⊇ K` has `B_{1,2}(U) < c`. Sketch: pick an
+admissible `h` with `‖h‖₂² < c`, then `s > 1` with `s² ‖h‖₂² < c`; `U = {g_1 ⋆ h > 1/s}` is open
+(lower semicontinuity) and contains `K`, and `s h` is admissible for `U`
+(`nonnegPotential_const_mul`). -/
+theorem exists_isOpen_lt_of_isCompact {K : Set (Rd d)} (hK : IsCompact K) {c : ℝ≥0∞}
+    (hc : besselCapacity d 1 2 K < c) :
+    ∃ U, IsOpen U ∧ K ⊆ U ∧ besselCapacity d 1 2 U < c := by
+  sorry
+
+/-- **Subgoal** (P1.1b; compactness): if decreasing compacts have intersection inside an open
+`U`, one of them already lies in `U` (finite intersection property). -/
+theorem exists_subset_of_antitone_isCompact {K : ℕ → Set (Rd d)} (hK : Antitone K)
+    (hKc : ∀ n, IsCompact (K n)) {U : Set (Rd d)} (hU : IsOpen U) (hKU : ⋂ n, K n ⊆ U) :
+    ∃ n, K n ⊆ U := by
+  sorry
+
+/-- **Subgoal** (P1.1): `B_{1,2}` is continuous along decreasing sequences of compact sets.
+Sketch: `≤` by monotonicity; for `c > B(⋂ K_n)` take `U` from P1.1a and `n` from P1.1b. -/
+theorem iInter_antitone_isCompact {K : ℕ → Set (Rd d)} (hK : Antitone K)
+    (hKc : ∀ n, IsCompact (K n)) :
+    besselCapacity d 1 2 (⋂ n, K n) = ⨅ n, besselCapacity d 1 2 (K n) := by
+  have := @exists_isOpen_lt_of_isCompact
+  have := @exists_subset_of_antitone_isCompact
+  sorry
+
+/-! ### P1.2: continuity along increasing sequences ([AH96, Prop 2.3.12]) -/
+
+/-- **Subgoal** (P1.2a; unfolding the infimum): `B_{1,2}(S) < c` gives an admissible
+measurable `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and `‖h‖₂² < c`. -/
+theorem exists_admissible_lt {S : Set (Rd d)} {c : ℝ≥0∞} (hc : besselCapacity d 1 2 S < c) :
+    ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧ (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
+      eLpNorm h 2 volume ^ (2 : ℝ) < c := by
+  sorry
+
+/-- **Subgoal** (P1.2b; potentials are additive): `g_1 ⋆ (h₁ + h₂) = g_1 ⋆ h₁ + g_1 ⋆ h₂` for
+measurable `h₁, h₂ ≥ 0` (`lintegral_add_left`, `ofReal_add`). -/
+theorem nonnegPotential_add {h₁ h₂ : Rd d → ℝ} (hm₁ : Measurable h₁) (hm₂ : Measurable h₂)
+    (h0₁ : 0 ≤ h₁) (h0₂ : 0 ≤ h₂) (x : Rd d) :
+    BesselSpace.nonnegPotential d 1 (fun y => h₁ y + h₂ y) x =
+      BesselSpace.nonnegPotential d 1 h₁ x + BesselSpace.nonnegPotential d 1 h₂ x := by
+  sorry
+
+/-- **Subgoal** (P1.2c; midpoints stay admissible): if `h₁` is admissible for `S₁` and `h₂` for
+`S₂ ⊇ S₁`, then `(h₁ + h₂)/2` is admissible for `S₁`, so `B(S₁) ≤ ‖(h₁ + h₂)/2‖₂²`
+(P1.2b, `nonnegPotential_const_mul`). -/
+theorem le_midpoint {S₁ S₂ : Set (Rd d)} (hS : S₁ ⊆ S₂) {h₁ h₂ : Rd d → ℝ}
+    (hm₁ : Measurable h₁) (hm₂ : Measurable h₂) (h0₁ : 0 ≤ h₁) (h0₂ : 0 ≤ h₂)
+    (ha₁ : ∀ x ∈ S₁, 1 ≤ BesselSpace.nonnegPotential d 1 h₁ x)
+    (ha₂ : ∀ x ∈ S₂, 1 ≤ BesselSpace.nonnegPotential d 1 h₂ x) :
+    besselCapacity d 1 2 S₁ ≤ eLpNorm (fun y => (h₁ y + h₂ y) / 2) 2 volume ^ (2 : ℝ) := by
+  have := @nonnegPotential_add
+  sorry
+
+/-- **Subgoal** (P1.2d; parallelogram law in `L²`):
+`‖(f - g)/2‖² = (‖f‖² + ‖g‖²)/2 - ‖(f + g)/2‖²`, as real integrals of squares. -/
+theorem integral_sq_half_sub {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
+    ∫ x, ((f x - g x) / 2) ^ 2 =
+      ((∫ x, f x ^ 2) + ∫ x, g x ^ 2) / 2 - ∫ x, ((f x + g x) / 2) ^ 2 := by
+  sorry
+
+/-- **Subgoal** (P1.2e; near-optimal admissible functions are Cauchy): for increasing `A_n` with
+`B(A_n) ≤ L < ∞`, admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` form a Cauchy sequence in
+`L²`. Sketch: for `n ≤ m`, P1.2c and P1.2d give
+`‖(h_n - h_m)/2‖² ≤ (B(A_n) + B(A_m))/2 + 1/(n+1) - B(A_n)`, which tends to `0` because `B(A_n)`
+increases to a finite limit. -/
+theorem cauchySeq_admissible {A : ℕ → Set (Rd d)} (hA : Monotone A) {L : ℝ≥0∞} (hL : L ≠ ⊤)
+    (hAL : ∀ n, besselCapacity d 1 2 (A n) ≤ L) {h : ℕ → Rd d → ℝ}
+    (hm : ∀ n, Measurable (h n)) (h0 : ∀ n, 0 ≤ h n)
+    (ha : ∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x)
+    (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
+      besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹) :
+    ∃ hL2 : ∀ n, MemLp (h n) 2 volume, CauchySeq fun n => (hL2 n).toLp (h n) := by
+  have := @le_midpoint
+  have := @integral_sq_half_sub
+  sorry
+
+/-- **Subgoal** (P1.2f; completeness of `L²` with a nonnegative Borel limit): an `L²`-Cauchy
+sequence of nonnegative functions converges in `L²` to a measurable `h ≥ 0` (`Lp` is complete;
+take a Borel version of the limit and its positive part, which is a.e. equal). -/
+theorem exists_tendsto_of_cauchySeq {h : ℕ → Rd d → ℝ} (h0 : ∀ n, 0 ≤ h n)
+    (hL2 : ∀ n, MemLp (h n) 2 volume) (hc : CauchySeq fun n => (hL2 n).toLp (h n)) :
+    ∃ g : Rd d → ℝ, Measurable g ∧ 0 ≤ g ∧ MemLp g 2 volume ∧
+      Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (P1.2g; fast subsequence): `L²` convergence gives a strictly increasing
+subsequence with `‖h_{n_j} - g‖₂ ≤ (1/4)^j`. -/
+theorem exists_fast_subseq {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
+    (hlim : Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0)) :
+    ∃ n : ℕ → ℕ, StrictMono n ∧ ∀ j, eLpNorm (h (n j) - g) 2 volume ≤ (1 / 4 : ℝ≥0∞) ^ j := by
+  sorry
+
+/-- **Subgoal** (P1.2h; the limit's norm): if `‖h_n‖₂² ≤ b_n` and `h_n → g` in `L²`, then
+`‖g‖₂² ≤ liminf b_n`; stated with an eventual bound `b_n ≤ L + 1/(n+1)`
+(continuity of the `L²` norm). -/
+theorem eLpNorm_sq_le_of_tendsto {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
+    (hL2 : ∀ n, MemLp (h n) 2 volume) (hg : MemLp g 2 volume)
+    (hlim : Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0)) {L : ℝ≥0∞}
+    (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤ L + ((n : ℝ≥0∞) + 1)⁻¹) :
+    eLpNorm g 2 volume ^ (2 : ℝ) ≤ L := by
+  sorry
+
+/-- **Subgoal** (P1.2i; potentials are subadditive under perturbation):
+`g_1 ⋆ h' ≤ g_1 ⋆ h + g_1 ⋆ |h' - h|` pointwise, for measurable `h, h'` (`ofReal` is
+subadditive, then `lintegral_add_right`). -/
+theorem nonnegPotential_le_add_abs_sub {h h' : Rd d → ℝ} (hm : Measurable h)
+    (hm' : Measurable h') (x : Rd d) :
+    BesselSpace.nonnegPotential d 1 h' x ≤
+      BesselSpace.nonnegPotential d 1 h x +
+        BesselSpace.nonnegPotential d 1 (fun y => |h' y - h y|) x := by
+  sorry
+
+/-- **Subgoal** (P1.2j; exceptional sets have small capacity): if `‖u_j‖₂ ≤ (1/4)^j`, the sets
+`E_j = {g_1 ⋆ |u_j| > (1/2)^j}` satisfy `B(⋃_{j ≥ J} E_j) ≤ ∑_j 4^{-(j+J)}` (countable
+subadditivity `iUnion_le` and the Chebyshev bound `theorem_2_9.besselCapacity_superlevel_le`:
+`B(E_j) ≤ 4^j ‖u_j‖₂² ≤ 4^{-j}`). -/
+theorem besselCapacity_iUnion_exceptional_le {u : ℕ → Rd d → ℝ} (hm : ∀ j, Measurable (u j))
+    (hu : ∀ j, eLpNorm (u j) 2 volume ≤ (1 / 4 : ℝ≥0∞) ^ j) (J : ℕ) :
+    besselCapacity d 1 2 (⋃ j, {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J)) <
+      BesselSpace.nonnegPotential d 1 (fun y => |u (j + J) y|) x}) ≤
+      ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J) := by
+  have := @iUnion_le
+  have := @theorem_2_9.besselCapacity_superlevel_le
+  sorry
+
+/-- **Subgoal** (P1.2k; the limit is admissible off the exceptional set): with `h_{n_j} → g` as
+in P1.2g, every `x ∈ ⋃ A_n` outside `⋃_{j ≥ J} E_j` has `g_1 ⋆ g(x) ≥ 1`
+(for large `j`, `g_1 ⋆ g(x) ≥ g_1 ⋆ h_{n_j}(x) - (1/2)^j ≥ 1 - (1/2)^j`, P1.2i). -/
+theorem one_le_nonnegPotential_off_exceptional {A : ℕ → Set (Rd d)} (hA : Monotone A)
+    {h : ℕ → Rd d → ℝ} (hm : ∀ n, Measurable (h n))
+    (ha : ∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x) {g : Rd d → ℝ}
+    (hg : Measurable g) {n : ℕ → ℕ} (hn : StrictMono n) (J : ℕ) {x : Rd d}
+    (hx : x ∈ ⋃ k, A k)
+    (hxE : x ∉ ⋃ j, {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J)) <
+      BesselSpace.nonnegPotential d 1 (fun y => |h (n (j + J)) y - g y|) x}) :
+    1 ≤ BesselSpace.nonnegPotential d 1 g x := by
+  have := @nonnegPotential_le_add_abs_sub
+  sorry
+
+/-- **Subgoal** (P1.2): `B_{1,2}` is continuous along increasing sequences of arbitrary sets.
+Sketch: `≥` by monotonicity. If `L = sup B(A_n) < ∞`, pick near-optimal `h_n` (P1.2a), which
+are Cauchy (P1.2e) with a limit `g` (P1.2f) of norm `‖g‖² ≤ L` (P1.2h); along a fast subsequence
+(P1.2g), `g` is admissible off `⋃_{j ≥ J} E_j` (P1.2k), whose capacity is small (P1.2j); by
+subadditivity `B(⋃ A_n) ≤ L + ∑_j 4^{-(j+J)}` for every `J`. -/
+theorem iUnion_monotone {A : ℕ → Set (Rd d)} (hA : Monotone A) :
+    besselCapacity d 1 2 (⋃ n, A n) = ⨆ n, besselCapacity d 1 2 (A n) := by
+  have := @exists_admissible_lt
+  have := @cauchySeq_admissible
+  have := @exists_tendsto_of_cauchySeq
+  have := @eLpNorm_sq_le_of_tendsto
+  have := @exists_fast_subseq
+  have := @besselCapacity_iUnion_exceptional_le
+  have := @one_le_nonnegPotential_off_exceptional
+  sorry
+
+/-! ### P1.3–P1.5: Choquet's theorem on a closed ball -/
+
+/-- **Subgoal** (P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of
+closed sets): `S ↦ B_{1,2}(S)` (on the image in `ℝ^d`) is monotone, continuous along increasing
+sequences (P1.2) and along decreasing closed — hence compact — sets (P1.1; the inclusion is
+injective, so images commute with intersections). -/
+def ballCapacity (R : ℝ) :
+    MeasureTheory.Capacity {F : Set (Metric.closedBall (0 : Rd d) R) | IsClosed F} where
+  capacityOf S := besselCapacity d 1 2 (Subtype.val '' S)
+  mono' S T hST := mono (image_mono hST)
+  capacityOf_iUnion f hf := by
+    have := @iUnion_monotone
+    sorry
+  capacityOf_iInter f hf hp := by
+    have := @iInter_antitone_isCompact
+    sorry
+
+/-- **Subgoal** (P1.4; Borel sets are analytic for the closed paving of the ball): the trace on
+`closedBall 0 R` of a Borel set is `IsPavingAnalytic` for the closed sets (the ball is Polish,
+Borel sets are analytic, `AnalyticSet.isPavingAnalytic_isClosed`). -/
+theorem isPavingAnalytic_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : ℝ) :
+    IsPavingAnalytic {F : Set (Metric.closedBall (0 : Rd d) R) | IsClosed F}
+      (Subtype.val ⁻¹' A) := by
+  sorry
+
+/-- **Subgoal** (P1.5a): countable intersections of closed sets are closed (members of
+`countableInfClosure` of the closed paving). -/
+theorem isClosed_of_mem_countableInfClosure {X : Type*} [TopologicalSpace X] {t : Set X}
+    (ht : t ∈ countableInfClosure {F : Set X | IsClosed F}) : IsClosed t := by
+  sorry
+
+/-- **Subgoal** (P1.5; capacitability in a ball): if the trace `A ∩ closedBall 0 R` of a Borel
+`A` has positive capacity, `A` contains a compact set of positive capacity. Sketch: Choquet's
+theorem (`IsPavingAnalytic.isCapacitable` with P1.3, P1.4) gives a countable intersection `t` of
+closed subsets of the ball inside the trace with `B(t) ≥ a > 0`; `t` is closed (P1.5a) in a
+compact space, so its image is compact. -/
+theorem exists_isCompact_of_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : ℝ)
+    (hpos : besselCapacity d 1 2 (A ∩ Metric.closedBall 0 R) ≠ 0) :
+    ∃ K ⊆ A, IsCompact K ∧ besselCapacity d 1 2 K ≠ 0 := by
+  have := @ballCapacity
+  have := @isPavingAnalytic_ball
+  have := @isClosed_of_mem_countableInfClosure (Metric.closedBall (0 : Rd d) R)
+  have := @MeasureTheory.IsPavingAnalytic.isCapacitable (Metric.closedBall (0 : Rd d) R)
+  sorry
+
+/-- **Subgoal** (P1.6; reduction to a ball): positive capacity of `A` is already seen on some
+`A ∩ closedBall 0 R` (P1.2 with `A_R = A ∩ closedBall 0 R`, whose union is `A`). -/
+theorem exists_ball_ne_zero {A : Set (Rd d)} (hpos : besselCapacity d 1 2 A ≠ 0) :
+    ∃ R : ℕ, besselCapacity d 1 2 (A ∩ Metric.closedBall 0 R) ≠ 0 := by
+  have := @iUnion_monotone
+  sorry
+
+end besselCapacity
+
+end WeakPathwiseIto

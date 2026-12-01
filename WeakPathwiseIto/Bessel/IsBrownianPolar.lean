@@ -8,6 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.HittingSteps
+public import WeakPathwiseIto.Bessel.Capacitability
 
 @[expose] public section
 
@@ -94,7 +95,7 @@ theorem measure_hitAfter_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
   exact brownianHitting.measure_shift_preimage_eq_zero hs hsT
     (brownianHitting.analyticSet_hitEvent hS) h' x
 
-/-- **Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel
+/-- **Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a
 `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability
 `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion,
 `‖g_1 ⋆ h‖_{H¹} = ‖h‖_2`). -/
@@ -134,7 +135,9 @@ theorem makes every Borel set inner regular. -/
 theorem exists_isCompact_besselCapacity_ne_zero {A : Set (Rd d)} (hA : MeasurableSet A)
     (hpos : besselCapacity d 1 2 A ≠ 0) :
     ∃ K ⊆ A, IsCompact K ∧ besselCapacity d 1 2 K ≠ 0 := by
-  sorry
+  -- Reduce to a ball (P1.6), then Choquet's theorem on the ball (P1.5).
+  obtain ⟨R, hR⟩ := besselCapacity.exists_ball_ne_zero hpos
+  exact besselCapacity.exists_isCompact_of_ball hA R hR
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]):
 a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy
