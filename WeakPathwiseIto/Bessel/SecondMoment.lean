@@ -70,7 +70,18 @@ def occupation (s ε : ℝ) (μ : Measure (Rd d)) (ω : CanonicalWienerSpace d T
 theorem heatKernel_ge {s t R : ℝ} (hs : 0 < s) (hst : s ≤ t) (htT : t ≤ T) {w : Rd d}
     (hw : ‖w‖ ≤ R) :
     (2 * Real.pi * T) ^ (-(d : ℝ) / 2) * Real.exp (-R ^ 2 / (2 * s)) ≤ heatKernel d t w := by
-  sorry
+  have ht : 0 < t := hs.trans_le hst
+  unfold heatKernel
+  have h1 : (2 * Real.pi * T) ^ (-(d : ℝ) / 2) ≤ (2 * Real.pi * t) ^ (-(d : ℝ) / 2) :=
+    Real.rpow_le_rpow_of_nonpos (by positivity) (by gcongr)
+      (by have : (0 : ℝ) ≤ d := Nat.cast_nonneg d; linarith)
+  have hw2 : ‖w‖ ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ (norm_nonneg w) hw 2
+  have h2 : Real.exp (-R ^ 2 / (2 * s)) ≤ Real.exp (-‖w‖ ^ 2 / (2 * t)) := by
+    apply Real.exp_le_exp.2
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [sq_nonneg ‖w‖, sq_nonneg R]
+  exact mul_le_mul h1 h2 (Real.exp_pos _).le (by positivity)
+
 
 /-- **Subgoal** (P3.1b; MP4): for `0 < s ≤ t`, `p_t(w) ≤ (2πs)^{-d/2}`. Sketch: `e^{-|w|²/2t} ≤ 1`
 and `(2πt)^{-d/2} ≤ (2πs)^{-d/2}`. -/
