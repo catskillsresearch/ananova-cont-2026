@@ -542,11 +542,62 @@ theorem lintegral_occupation_sq_le {s : ℝ} (hs : 0 < s) (hsT : s < T) {ε : �
       2 * ENNReal.ofReal (T - s) * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
         ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' *
           ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r (z' - z)) := by
-  have := @lintegral_occupation_sq_eq
-  have := @lintegral_f_B_mul_f_B_le
-  have := @lintegral_Ioo_heatKernel_sub_le
-  have := @measurable_mollified
-  sorry
+  have hf : Measurable (mollified ε μ) := measurable_mollified ε μ
+  have hK : Measurable fun q : ℝ × Rd d => ENNReal.ofReal (heatKernel d q.1 q.2) := by
+    unfold heatKernel; fun_prop
+  have hinner : ∀ t ∈ Ioo s T, ∫⁻ u in Ioo t T, ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω) *
+      mollified ε μ (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x ≤
+      ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+        ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' *
+          ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r (z' - z)) := by
+    intro t ht
+    have ht0 : 0 ≤ t := hs.le.trans ht.1.le
+    have h3 : Measurable fun p : (ℝ × Rd d) × Rd d =>
+        mollified ε μ p.2 * ENNReal.ofReal (heatKernel d (p.1.1 - t) (p.2 - p.1.2)) :=
+      (hf.comp measurable_snd).mul
+        (hK.comp (f := fun p : (ℝ × Rd d) × Rd d => (p.1.1 - t, p.2 - p.1.2)) (by fun_prop))
+    set k : ℝ → Rd d → Rd d → ℝ≥0∞ := fun u z z' =>
+      ENNReal.ofReal (heatKernel d (u - t) (z' - z)) with hk
+    have h2 : Measurable fun p : ℝ × Rd d =>
+        mollified ε μ p.2 * ∫⁻ z', mollified ε μ z' * k p.1 p.2 z' :=
+      (hf.comp measurable_snd).mul h3.lintegral_prod_right'
+    have h1 : ∀ z, Measurable fun p : ℝ × Rd d => mollified ε μ p.2 * k p.1 z p.2 := fun z =>
+      (hf.comp measurable_snd).mul
+        (hK.comp (f := fun p : ℝ × Rd d => (p.1 - t, p.2 - z)) (by fun_prop))
+    calc _ ≤ ∫⁻ u in Ioo t T, ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+          ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' * k u z z' :=
+          setLIntegral_mono' measurableSet_Ioo fun u hu =>
+            lintegral_f_B_mul_f_B_le hs ht.1.le hu.1 hu.2.le hf x
+      _ = ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+          ∫⁻ z, ∫⁻ u in Ioo t T, mollified ε μ z * ∫⁻ z', mollified ε μ z' * k u z z' := by
+          rw [lintegral_const_mul _ h2.lintegral_prod_right',
+            lintegral_lintegral_swap h2.aemeasurable]
+      _ = ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+          ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' * ∫⁻ u in Ioo t T, k u z z' := by
+          congr 1
+          refine lintegral_congr fun z => ?_
+          rw [lintegral_const_mul _ (Measurable.lintegral_prod_right'
+              (f := fun p : ℝ × Rd d => mollified ε μ p.2 * k p.1 z p.2) (h1 z)),
+            lintegral_lintegral_swap (h1 z).aemeasurable]
+          congr 1
+          refine lintegral_congr fun z' => ?_
+          dsimp only
+          exact lintegral_const_mul (f := fun u => k u z z') _
+            (hK.comp (f := fun u : ℝ => (u - t, z' - z)) (by fun_prop))
+      _ ≤ _ := by
+          exact mul_le_mul' le_rfl (lintegral_mono fun z => mul_le_mul' le_rfl
+            (lintegral_mono fun z' => mul_le_mul' le_rfl (lintegral_Ioo_heatKernel_sub_le ht0 _)))
+  rw [lintegral_occupation_sq_eq hs hsT x]
+  calc 2 * ∫⁻ t in Ioo s T, ∫⁻ u in Ioo t T, ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω) *
+        mollified ε μ (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x
+      ≤ 2 * ∫⁻ t in Ioo s T, ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+        ∫⁻ z, mollified ε μ z * ∫⁻ z', mollified ε μ z' *
+          ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r (z' - z)) :=
+        by gcongr 2 * ?_; exact setLIntegral_mono' measurableSet_Ioo hinner
+    _ = _ := by
+        rw [setLIntegral_const, Real.volume_Ioo]
+        ring
+
 
 /-- **Subgoal** (P3.4c; MP5; Tonelli and `g_1(-v) = g_1(v)`):
 `∫∫ f(z) f(z') (g_1 ⋆ g_1)(z' - z) dz' dz = ∫ (g_1 ⋆ f)²`. Sketch: expand the convolution,
