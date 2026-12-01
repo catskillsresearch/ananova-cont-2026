@@ -10,6 +10,7 @@ public import BrownianMotion.Choquet.AnalyticSetPolish
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
 public import WeakPathwiseIto.Bessel.Theorem29Steps
+public import WeakPathwiseIto.Bessel.HittingSteps
 
 /-!
 # Capacitability of the Bessel capacity `B_{1,2}` ([AH96, Thm 2.3.11])
@@ -162,6 +163,48 @@ theorem integral_sq_half_sub {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : 
   congr 1 with x
   ring
 
+/-- **Subgoal** (P1.2e0; `L²` norm as a real integral): for `f ∈ L²`,
+`‖f‖₂² = ∫ f²` (`brownianHitting.eLpNorm_two_sq`, `lintegral_enorm_sq_eq_ofReal`). -/
+theorem eLpNorm_rpow_two_eq_ofReal_integral {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
+    eLpNorm f 2 volume ^ (2 : ℝ) = ENNReal.ofReal (∫ x, f x ^ 2) := by
+  have := @brownianHitting.eLpNorm_two_sq d ℝ
+  have := @brownianHitting.lintegral_enorm_sq_eq_ofReal d ℝ
+  sorry
+
+/-- **Subgoal** (P1.2e1; the uniform-convexity estimate): for `n ≤ m`, near-optimal admissible
+`h_n, h_m` satisfy `∫ ((h_n - h_m)/2)² ≤ (B(A_m) - B(A_n))/2 + 1/(n+1)`. Sketch: P1.2c gives
+`B(A_n) ≤ ∫ ((h_n + h_m)/2)²`; P1.2d gives `∫ ((h_n - h_m)/2)² = (∫ h_n² + ∫ h_m²)/2 -
+∫ ((h_n + h_m)/2)²`; and `∫ h_k² ≤ B(A_k) + 1/(k+1)` (P1.2e0), with `1/(m+1) ≤ 1/(n+1)`. -/
+theorem integral_sq_half_sub_le {A : ℕ → Set (Rd d)} (hA : Monotone A) {h : ℕ → Rd d → ℝ}
+    (hm : ∀ n, Measurable (h n)) (h0 : ∀ n, 0 ≤ h n)
+    (ha : ∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x)
+    (hL2 : ∀ n, MemLp (h n) 2 volume) (hfin : ∀ n, besselCapacity d 1 2 (A n) ≠ ⊤)
+    (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
+      besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹) {n m : ℕ} (hnm : n ≤ m) :
+    ∫ x, ((h n x - h m x) / 2) ^ 2 ≤
+      ((besselCapacity d 1 2 (A m)).toReal - (besselCapacity d 1 2 (A n)).toReal) / 2 +
+        1 / ((n : ℝ) + 1) := by
+  have := @le_midpoint
+  have := @integral_sq_half_sub
+  have := @eLpNorm_rpow_two_eq_ofReal_integral
+  sorry
+
+/-- **Subgoal** (P1.2e2; `L²` distance of the classes): for `f, g ∈ L²`,
+`dist (f, g)² = 4 ∫ ((f - g)/2)²` in `Lp ℝ 2` (`Lp.dist_def`, `toLp_sub`, P1.2e0). -/
+theorem dist_toLp_sq {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
+    dist (hf.toLp f) (hg.toLp g) ^ 2 = 4 * ∫ x, ((f x - g x) / 2) ^ 2 := by
+  have := @eLpNorm_rpow_two_eq_ofReal_integral
+  sorry
+
+/-- **Subgoal** (P1.2e3; a Cauchy criterion): if `b` is monotone and bounded above and
+`dist (F n, F m)² ≤ 2 (b m - b n) + 4/(n+1)` for `n ≤ m`, then `F` is Cauchy. Sketch: `b`
+converges, so `b m - b n → 0` uniformly in `m ≥ n` (`Metric.cauchySeq_iff'`). -/
+theorem cauchySeq_of_sq_dist_le {E : Type*} [PseudoMetricSpace E] {F : ℕ → E} {b : ℕ → ℝ}
+    (hb : Monotone b) (hbd : BddAbove (range b))
+    (hF : ∀ n m, n ≤ m → dist (F n) (F m) ^ 2 ≤ 2 * (b m - b n) + 4 / ((n : ℝ) + 1)) :
+    CauchySeq F := by
+  sorry
+
 /-- **Subgoal** (P1.2e; near-optimal admissible functions are Cauchy): for increasing `A_n` with
 `B(A_n) ≤ L < ∞`, admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` form a Cauchy sequence in
 `L²`. Sketch: for `n ≤ m`, P1.2c and P1.2d give
@@ -174,8 +217,9 @@ theorem cauchySeq_admissible {A : ℕ → Set (Rd d)} (hA : Monotone A) {L : ℝ
     (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
       besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹) :
     ∃ hL2 : ∀ n, MemLp (h n) 2 volume, CauchySeq fun n => (hL2 n).toLp (h n) := by
-  have := @le_midpoint
-  have := @integral_sq_half_sub
+  have := @integral_sq_half_sub_le
+  have := @dist_toLp_sq
+  have := @cauchySeq_of_sq_dist_le (Lp ℝ 2 (volume : Measure (Rd d)))
   sorry
 
 /-- **Subgoal** (P1.2f; completeness of `L²` with a nonnegative Borel limit): an `L²`-Cauchy
