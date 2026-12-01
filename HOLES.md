@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:36:58Z  
-**`sorry` occurrences:** 54 · 26 open · 36 blocked · 1127 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 26, 'blocked': 28, 'provisional': 3, 'done': 1045} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:40:18Z  
+**`sorry` occurrences:** 53 · 25 open · 36 blocked · 1128 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 25, 'blocked': 28, 'provisional': 3, 'done': 1046} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -113,7 +113,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le` | subgoal of Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing, `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow` | subgoal of [AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded below by the Riesz kernel, `g_1(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le` | subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow` | subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow` | subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero` | subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off the origin | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq` | subgoal of Definition 2.7, countable subadditivity, step 2 | 0 |
@@ -1175,7 +1175,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 5 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 4 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

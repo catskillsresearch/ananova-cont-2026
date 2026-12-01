@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:36:58Z",
+ "updated": "2026-12-01T17:40:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 54,
+ "sorryCount": 53,
  "counts": {
-  "open": 26,
+  "open": 25,
   "blocked": 36,
   "provisional": 11,
-  "done": 1127
+  "done": 1128
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 82
  },
  "subgoalCounts": {
-  "open": 26,
+  "open": 25,
   "blocked": 28,
   "provisional": 3,
-  "done": 1045
+  "done": 1046
  },
  "untagged": [],
  "legend": {
@@ -2911,9 +2911,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
-    "besselKernel_two_le_rpow",
     "lintegral_far_le",
     "lintegral_potential_two_le_of_balls",
     "hausdorff_null_of_two_p",
@@ -3015,12 +3014,11 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
-   "detail": "5 sorry: besselKernel_two_le_rpow, lintegral_far_le, lintegral_potential_two_le_of_balls, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
+   "detail": "4 sorry: lintegral_far_le, lintegral_potential_two_le_of_balls, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3134,15 +3132,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.5,
+    "score": 65.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 3 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 2 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "AM71"
      ],
@@ -3632,10 +3630,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.besselKernel_two_le_rpow"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3644,36 +3640,18 @@
    "doc": "**Subgoal** ([AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z) ≤ C |z|^{2-d}` for `z ≠ 0`. Sketch: drop `e^{-δ/4π} ≤ 1` in the subordination integral; `∫_0^∞ e^{-π|z|²/δ} δ^{(2-d)/2} dδ/δ = Γ((d-2)/2) (π|z|²)^{(2-d)/2}`, bounded by splitting at `δ = π|z|²` and using `e^{-a/δ} ≤ n! (δ/a)^n` below).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.besselKernel_two_le_rpow — subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 60.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "44 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 44,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.besselKernel_two_le_rpow — subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
@@ -4415,7 +4393,6 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
@@ -49511,6 +49488,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "to": "Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel",
    "kind": "uses"
   },
@@ -90589,6 +90571,10 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "to": "Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel"
   },
   {
@@ -90882,10 +90868,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -91930,10 +91912,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -101901,7 +101879,7 @@
    "T1": 0,
    "T2": 2,
    "T3": 9,
-   "T4": 14,
+   "T4": 13,
    "T5": 1
   },
   "blocked": {

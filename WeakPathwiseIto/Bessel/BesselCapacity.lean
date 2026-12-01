@@ -320,146 +320,6 @@ theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
     simpa using this
   exact le_antisymm (ge_of_tendsto' hlim hbound) bot_le
 
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian
-kernel, `g_2(z) ≤ C |z|^{2-d}` for `z ≠ 0`. Sketch: drop `e^{-δ/4π} ≤ 1` in the subordination
-integral; `∫_0^∞ e^{-π|z|²/δ} δ^{(2-d)/2} dδ/δ = Γ((d-2)/2) (π|z|²)^{(2-d)/2}`, bounded by
-splitting at `δ = π|z|²` and using `e^{-a/δ} ≤ n! (δ/a)^n` below). -/
-theorem besselKernel_two_le_rpow (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
-    ∀ z : Rd d, z ≠ 0 → besselKernel d 2 z ≤ C * ‖z‖ ^ (2 - (d : ℝ)) := by
-  sorry
-
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by
-`‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e)` for a unit `e`
-(S2a), so `∫_{|z|>1} g_2^{p'} ≤ g_2(e)^{p'-1} ∫ g_2 = g_2(e)^{p'-1}`). -/
-theorem lintegral_far_le (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) : ∃ A : ℝ≥0∞, A ≠ ⊤ ∧
-    ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ x : Rd d,
-      ∫⁻ y in (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
-        A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
-  sorry
-
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2c: Hölder on a ball,
-`∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p)^{1/p}`). -/
-theorem lintegral_closedBall_le_holder {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ≥0∞}
-    (hf : Measurable f) (x : Rd d) (r : ℝ) :
-    ∫⁻ y in Metric.closedBall x r, f y ≤ volume (Metric.closedBall x r) ^ (1 - 1 / p) *
-      (∫⁻ y in Metric.closedBall x r, f y ^ p) ^ (1 / p) := by
-  set q := p.conjExponent
-  have hpq : p.HolderConjugate q := Real.HolderConjugate.conjExponent hp
-  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Metric.closedBall x r))
-    hpq.symm (f := fun _ => (1 : ℝ≥0∞)) (g := f) aemeasurable_const hf.aemeasurable
-  simp only [Pi.mul_apply, one_mul, ENNReal.one_rpow, lintegral_const,
-    Measure.restrict_apply_univ] at h
-  have hq : 1 / q = 1 - 1 / p := by
-    have := hpq.inv_add_inv_eq_one
-    rw [one_div, one_div]
-    linarith
-  rwa [hq] at h
-
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k})} f^p ≤
-η 2^{-k(d-2)}` for all `k ≥ 0`, then `g_2 ⋆ f(x) ≤ K η^{1/p} + A ‖f‖_p`. Sketch: split
-`ℝ^d` into `{x}` (null), the dyadic shells `2^{-k-1} < |x - y| ≤ 2^{-k}` and `|x - y| > 1`
-(H2b); on the `k`-th shell `g_2 ≤ C 2^{(k+1)(d-2)}` (H2a), and Hölder on `B(x, 2^{-k})` (H2c)
-bounds its contribution by `C' η^{1/p} 2^{-2k(1 - 1/p)}`, a geometric series as `p > 1`). -/
-theorem lintegral_potential_two_le_of_balls (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) :
-    ∃ K A : ℝ≥0∞, K ≠ ⊤ ∧ A ≠ ⊤ ∧ ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ (x : Rd d) (η : ℝ≥0∞),
-      (∀ k : ℕ, ∫⁻ y in Metric.closedBall x ((1 / 2 : ℝ) ^ k), f y ^ p ≤
-        η * ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ ((d : ℝ) - 2))) →
-      ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
-        K * η ^ (1 / p) + A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
-  sorry
-
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius
-`0 < r(x) ≤ R` with `η r(x)^s ≤ ∫_{B(x, r(x))} F`, a countable disjoint subfamily of the
-balls has `5×` enlargements covering `S` and `η ∑ r^s ≤ ∫ F`). -/
-theorem exists_disjoint_cover {S : Set (Rd d)} {F : Rd d → ℝ≥0∞} {r : Rd d → ℝ} {R s : ℝ}
-    {η : ℝ≥0∞} (hr : ∀ x ∈ S, 0 < r x ∧ r x ≤ R)
-    (hη : ∀ x ∈ S, η * ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y in Metric.closedBall x (r x), F y) :
-    ∃ u ⊆ S, u.Countable ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (5 * r x) ∧
-      η * ∑' x : u, ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y, F y := by
-  obtain ⟨u, huS, hdisj, hcov⟩ := Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall
-    S id r R (fun x hx => (hr x hx).2) 5 (by norm_num)
-  have hc : u.Countable := hdisj.countable_of_nonempty_interior fun a ha =>
-    (Metric.nonempty_ball.2 (hr a (huS ha)).1).mono Metric.ball_subset_interior_closedBall
-  have : Countable u := hc.to_subtype
-  refine ⟨u, huS, hc, fun x hx => ?_, ?_⟩
-  · obtain ⟨b, hb, hsub⟩ := hcov x hx
-    exact mem_iUnion₂.2 ⟨b, hb, hsub (Metric.mem_closedBall_self (hr x hx).1.le)⟩
-  calc η * ∑' x : u, ENNReal.ofReal (r x ^ s) = ∑' x : u, η * ENNReal.ofReal (r x ^ s) :=
-        ENNReal.tsum_mul_left.symm
-    _ ≤ ∑' x : u, ∫⁻ y in Metric.closedBall (x : Rd d) (r x), F y :=
-        ENNReal.tsum_le_tsum fun x => hη x (huS x.2)
-    _ = ∫⁻ y in ⋃ x : u, Metric.closedBall (x : Rd d) (r x), F y :=
-        (lintegral_iUnion (s := fun x : u => Metric.closedBall (x : Rd d) (r x))
-          (fun x => Metric.isClosed_closedBall.measurableSet)
-          (fun (i j : u) hij => hdisj i.2 j.2 (Subtype.val_injective.ne hij)) F).symm
-    _ ≤ ∫⁻ y, F y := setLIntegral_le_lintegral _ _
-
-/-- **Subgoal** ([AM71] for `d ≥ 3`, H2f: `𝓗^s(S) = 0` if `S` has countable covers by closed
-balls of radii `≤ R` with `∑ ρ^s ≤ ε`, for all `ε, R > 0` (the definition of `𝓗^s` via
-`δ`-covers, `diam B(x, ρ) ≤ 2ρ`)). -/
-theorem hausdorffMeasure_eq_zero_of_covers {s : ℝ} (hs : 0 < s) {S : Set (Rd d)}
-    (h : ∀ ε : ℝ, 0 < ε → ∀ R : ℝ, 0 < R → ∃ (u : Set (Rd d)) (ρ : Rd d → ℝ), u.Countable ∧
-      (∀ x ∈ u, 0 ≤ ρ x ∧ ρ x ≤ R) ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (ρ x) ∧
-      ∑' x : u, ENNReal.ofReal (ρ x ^ s) ≤ ENNReal.ofReal ε) :
-    μH[s] S = 0 := by
-  have hR : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
-  choose u ρ hu hρ hcov hsum using fun n : ℕ => h _ (hR n) _ (hR n)
-  have : ∀ n, Countable (u n) := fun n => (hu n).to_subtype
-  have hdiam : ∀ (c : Rd d) (r : ℝ), Metric.ediam (Metric.closedBall c r) ≤
-      ENNReal.ofReal (2 * r) := fun c r => Metric.ediam_le fun a ha b hb => by
-    rw [edist_dist]
-    refine ENNReal.ofReal_le_ofReal ?_
-    have h1 := Metric.mem_closedBall.1 ha
-    have h2 := Metric.mem_closedBall.1 hb
-    linarith [dist_triangle_right a b c]
-  have htr : Tendsto (fun n : ℕ => 2 * (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
-    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2
-  have hle := Measure.hausdorffMeasure_le_liminf_tsum (ι := fun n => u n) s S (l := atTop)
-    (fun n => ENNReal.ofReal (2 * (1 / ((n : ℝ) + 1)))) (by simpa using ENNReal.tendsto_ofReal htr)
-    (fun n i => Metric.closedBall (i : Rd d) (ρ n i))
-    (Eventually.of_forall fun n i => (hdiam _ _).trans
-      (ENNReal.ofReal_le_ofReal (by linarith [(hρ n i i.2).2])))
-    (Eventually.of_forall fun n => (hcov n).trans fun x hx => by
-      simp only [mem_iUnion] at hx ⊢
-      obtain ⟨i, hi, hx⟩ := hx
-      exact ⟨⟨i, hi⟩, hx⟩)
-  have hb : ∀ n : ℕ, ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s ≤
-      ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)) := fun n => by
-    calc ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s
-        ≤ ∑' i : u n, ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (ρ n i ^ s) := by
-          refine ENNReal.tsum_le_tsum fun i => ?_
-          have h0 := (hρ n i i.2).1
-          refine (ENNReal.rpow_le_rpow (hdiam _ _) hs.le).trans (le_of_eq ?_)
-          rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) hs.le,
-            Real.mul_rpow (by norm_num) h0, ENNReal.ofReal_mul (by positivity)]
-      _ = ENNReal.ofReal (2 ^ s) * ∑' i : u n, ENNReal.ofReal (ρ n i ^ s) :=
-          ENNReal.tsum_mul_left
-      _ ≤ _ := by gcongr; exact hsum n
-  have h0 : Tendsto (fun n : ℕ => ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)))
-      atTop (𝓝 0) := by
-    have := ENNReal.Tendsto.const_mul (ENNReal.tendsto_ofReal
-      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
-      (Or.inr (ENNReal.ofReal_ne_top (r := 2 ^ s)))
-    simpa using this
-  refine le_antisymm (hle.trans ?_) zero_le
-  exact (liminf_le_liminf (Eventually.of_forall hb)).trans (le_of_eq h0.liminf_eq)
-
-/-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
-particular `𝓗^{d-2}`-null for `d ≥ 3`). Sketch (the standard capacity–content comparison;
-the paper cites [AM71]): take a test function `h` with `g_2 ⋆ h ≥ 1` on `S` and `‖h‖_p^p = m`
-small; by H2d (with `η` fixed so that `K η^{1/p} ≤ 1/4`) every `x ∈ S` has a dyadic radius `r`
-with `η r^{d-2} < ∫_{B(x,r)} h^p ≤ m`; the Vitali cover H2e gives `5×` balls of radius
-`≤ 5 (m/η)^{1/(d-2)}` with `∑ (5r)^{d-2} ≤ 5^{d-2} m / η`, and H2f concludes as `m → 0`. -/
-theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
-    (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
-  have := @besselKernel_two_le_rpow
-  have := @lintegral_far_le
-  have := @lintegral_closedBall_le_holder
-  have := @lintegral_potential_two_le_of_balls
-  have := @exists_disjoint_cover
-  have := @hausdorffMeasure_eq_zero_of_covers
-  sorry
-
 /-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/
 theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
     besselCapacity d α p S ≤ besselCapacity d α p T := by
@@ -4190,6 +4050,248 @@ theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull
         iSup_le fun j => (hQ _ (hKo j) (hKb j)).trans (by gcongr; exact mono (hKcl j))
     _ ≤ Q * ε' := by gcongr
     _ ≤ ε := by exact_mod_cast hQε
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian
+kernel, `g_2(z) ≤ C |z|^{2-d}` for `z ≠ 0`. Sketch: drop `e^{-δ/4π} ≤ 1` in the subordination
+integral; `∫_0^∞ e^{-π|z|²/δ} δ^{(2-d)/2} dδ/δ = Γ((d-2)/2) (π|z|²)^{(2-d)/2}`, bounded by
+splitting at `δ = π|z|²` and using `e^{-a/δ} ≤ n! (δ/a)^n` below). -/
+theorem besselKernel_two_le_rpow (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
+    ∀ z : Rd d, z ≠ 0 → besselKernel d 2 z ≤ C * ‖z‖ ^ (2 - (d : ℝ)) := by
+  have hd3 : (3 : ℝ) ≤ d := by exact_mod_cast hd
+  set β : ℝ := ((d : ℝ) - 2) / 2 with hβ
+  have hβ0 : 0 < β := by rw [hβ]; linarith
+  set n : ℕ := ⌊β⌋₊ + 1 with hn
+  have hnβ : β < n := by rw [hn]; push_cast; exact Nat.lt_floor_add_one β
+  set c : ℝ := ((4 * Real.pi) ^ ((2 : ℝ) / 2) * Real.Gamma ((2 : ℝ) / 2))⁻¹ with hc
+  have hc0 : 0 < c := inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num)))
+  set K : ℝ := (n.factorial : ℝ) / (n - β) + 1 / β with hK
+  have hK0 : 0 < K := by
+    have : 0 < (n : ℝ) - β := by linarith
+    positivity
+  refine ⟨c * K * Real.pi ^ (-β), by positivity, fun z hz => ?_⟩
+  have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
+  set a : ℝ := Real.pi * ‖z‖ ^ 2 with ha
+  have ha0 : 0 < a := by positivity
+  set k : ℝ → ℝ := fun δ => Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ ((2 - (d : ℝ)) / 2) / δ with hk
+  have hdef : besselKernel d 2 z = c * ∫ δ in Ioi (0 : ℝ), k δ := rfl
+  have hint : IntegrableOn k (Ioi 0) := integrableOn_besselKernel_slice two_pos hz
+  have hexp : (2 - (d : ℝ)) / 2 = -β := by rw [hβ]; ring
+  -- pointwise bounds
+  have hk1 : ∀ δ ∈ Ioc (0 : ℝ) a, k δ ≤ (n.factorial : ℝ) / a ^ n * δ ^ ((n : ℝ) - β - 1) := by
+    intro δ hδ
+    have hδ0 := hδ.1
+    have hx := Real.pow_div_factorial_le_exp (a / δ) (by positivity) n
+    have he : Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) ≤ (n.factorial : ℝ) * δ ^ n / a ^ n := by
+      rw [show -Real.pi * ‖z‖ ^ 2 / δ = -(a / δ) by rw [ha]; ring, Real.exp_neg]
+      calc (Real.exp (a / δ))⁻¹ ≤ ((a / δ) ^ n / n.factorial)⁻¹ :=
+            inv_anti₀ (by positivity) hx
+        _ = (n.factorial : ℝ) * δ ^ n / a ^ n := by rw [div_pow]; field_simp
+    have hp : δ ^ ((n : ℝ) - β - 1) = δ ^ n * (δ ^ (-β) / δ) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_sub_one hδ0.ne', ← Real.rpow_add hδ0]
+      ring_nf
+    simp only [hk, hexp]
+    rw [hp]
+    have h1 : Real.exp (-δ / (4 * Real.pi)) ≤ 1 := Real.exp_le_one_iff.2 (by
+      have := Real.pi_pos; apply div_nonpos_of_nonpos_of_nonneg <;> linarith)
+    have h2 : 0 ≤ δ ^ (-β) / δ := by positivity
+    calc Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ (-β) / δ
+        ≤ (n.factorial : ℝ) * δ ^ n / a ^ n * 1 * δ ^ (-β) / δ := by gcongr
+      _ = (n.factorial : ℝ) / a ^ n * (δ ^ n * (δ ^ (-β) / δ)) := by ring
+  have hk2 : ∀ δ ∈ Ioi a, k δ ≤ δ ^ (-β - 1) := by
+    intro δ hδ
+    have hδ0 : 0 < δ := ha0.trans hδ
+    simp only [hk, hexp]
+    rw [Real.rpow_sub_one hδ0.ne']
+    have h1 : Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) ≤ 1 := Real.exp_le_one_iff.2 (by
+      have := Real.pi_pos; apply div_nonpos_of_nonpos_of_nonneg <;> nlinarith [sq_nonneg ‖z‖])
+    have h2 : Real.exp (-δ / (4 * Real.pi)) ≤ 1 := Real.exp_le_one_iff.2 (by
+      have := Real.pi_pos; apply div_nonpos_of_nonpos_of_nonneg <;> linarith)
+    have h3 : 0 ≤ δ ^ (-β) / δ := by positivity
+    calc Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ (-β) / δ
+        = Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) *
+            (δ ^ (-β) / δ) := by ring
+      _ ≤ 1 * 1 * (δ ^ (-β) / δ) := by gcongr
+      _ = δ ^ (-β) / δ := by ring
+  -- the two power integrals
+  have hr1 : -1 < (n : ℝ) - β - 1 := by linarith
+  have hI1i : IntegrableOn (fun δ : ℝ => (n.factorial : ℝ) / a ^ n * δ ^ ((n : ℝ) - β - 1))
+      (Ioc 0 a) :=
+    ((intervalIntegral.intervalIntegrable_rpow' (a := 0) (b := a) hr1).1).const_mul _
+  have hI2i : IntegrableOn (fun δ : ℝ => δ ^ (-β - 1)) (Ioi a) :=
+    integrableOn_Ioi_rpow_of_lt (by linarith) ha0
+  have hI1 : ∫ δ in Ioc 0 a, (n.factorial : ℝ) / a ^ n * δ ^ ((n : ℝ) - β - 1) =
+      (n.factorial : ℝ) / (n - β) * a ^ (-β) := by
+    rw [integral_const_mul, ← intervalIntegral.integral_of_le ha0.le,
+      integral_rpow (Or.inl hr1), Real.zero_rpow (by linarith)]
+    have e : (n : ℝ) - β - 1 + 1 = n - β := by ring
+    rw [e, Real.rpow_sub ha0, Real.rpow_natCast]
+    have : (n : ℝ) - β ≠ 0 := by linarith
+    have : a ^ n ≠ 0 := by positivity
+    rw [Real.rpow_neg ha0.le]
+    field_simp
+    ring
+  have hI2 : ∫ δ in Ioi a, δ ^ (-β - 1) = 1 / β * a ^ (-β) := by
+    rw [integral_Ioi_rpow_of_lt (by linarith) ha0]
+    have e : -β - 1 + 1 = -β := by ring
+    rw [e]
+    field_simp
+  -- assemble
+  have hsplit : ∫ δ in Ioi (0 : ℝ), k δ = (∫ δ in Ioc 0 a, k δ) + ∫ δ in Ioi a, k δ := by
+    rw [← Ioc_union_Ioi_eq_Ioi ha0.le, setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
+      (hint.mono_set Ioc_subset_Ioi_self) (hint.mono_set (Ioi_subset_Ioi ha0.le))]
+  have hle : ∫ δ in Ioi (0 : ℝ), k δ ≤ K * a ^ (-β) := by
+    rw [hsplit]
+    calc (∫ δ in Ioc 0 a, k δ) + ∫ δ in Ioi a, k δ
+        ≤ (∫ δ in Ioc 0 a, (n.factorial : ℝ) / a ^ n * δ ^ ((n : ℝ) - β - 1)) +
+            ∫ δ in Ioi a, δ ^ (-β - 1) := by
+          refine add_le_add ?_ ?_
+          · exact setIntegral_mono_on (hint.mono_set Ioc_subset_Ioi_self) hI1i
+              measurableSet_Ioc hk1
+          · exact setIntegral_mono_on (hint.mono_set (Ioi_subset_Ioi ha0.le)) hI2i
+              measurableSet_Ioi hk2
+      _ = K * a ^ (-β) := by rw [hI1, hI2, hK]; ring
+  have ha' : a ^ (-β) = Real.pi ^ (-β) * ‖z‖ ^ (2 - (d : ℝ)) := by
+    rw [ha, Real.mul_rpow Real.pi_pos.le (by positivity), ← Real.rpow_natCast,
+      ← Real.rpow_mul (norm_nonneg _)]
+    congr 2
+    rw [hβ]; push_cast; ring
+  rw [hdef]
+  calc c * ∫ δ in Ioi (0 : ℝ), k δ ≤ c * (K * a ^ (-β)) := by gcongr
+    _ = c * K * Real.pi ^ (-β) * ‖z‖ ^ (2 - (d : ℝ)) := by rw [ha']; ring
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by
+`‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e)` for a unit `e`
+(S2a), so `∫_{|z|>1} g_2^{p'} ≤ g_2(e)^{p'-1} ∫ g_2 = g_2(e)^{p'-1}`). -/
+theorem lintegral_far_le (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) : ∃ A : ℝ≥0∞, A ≠ ⊤ ∧
+    ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ x : Rd d,
+      ∫⁻ y in (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+        A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2c: Hölder on a ball,
+`∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p)^{1/p}`). -/
+theorem lintegral_closedBall_le_holder {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ≥0∞}
+    (hf : Measurable f) (x : Rd d) (r : ℝ) :
+    ∫⁻ y in Metric.closedBall x r, f y ≤ volume (Metric.closedBall x r) ^ (1 - 1 / p) *
+      (∫⁻ y in Metric.closedBall x r, f y ^ p) ^ (1 / p) := by
+  set q := p.conjExponent
+  have hpq : p.HolderConjugate q := Real.HolderConjugate.conjExponent hp
+  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Metric.closedBall x r))
+    hpq.symm (f := fun _ => (1 : ℝ≥0∞)) (g := f) aemeasurable_const hf.aemeasurable
+  simp only [Pi.mul_apply, one_mul, ENNReal.one_rpow, lintegral_const,
+    Measure.restrict_apply_univ] at h
+  have hq : 1 / q = 1 - 1 / p := by
+    have := hpq.inv_add_inv_eq_one
+    rw [one_div, one_div]
+    linarith
+  rwa [hq] at h
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k})} f^p ≤
+η 2^{-k(d-2)}` for all `k ≥ 0`, then `g_2 ⋆ f(x) ≤ K η^{1/p} + A ‖f‖_p`. Sketch: split
+`ℝ^d` into `{x}` (null), the dyadic shells `2^{-k-1} < |x - y| ≤ 2^{-k}` and `|x - y| > 1`
+(H2b); on the `k`-th shell `g_2 ≤ C 2^{(k+1)(d-2)}` (H2a), and Hölder on `B(x, 2^{-k})` (H2c)
+bounds its contribution by `C' η^{1/p} 2^{-2k(1 - 1/p)}`, a geometric series as `p > 1`). -/
+theorem lintegral_potential_two_le_of_balls (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) :
+    ∃ K A : ℝ≥0∞, K ≠ ⊤ ∧ A ≠ ⊤ ∧ ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ (x : Rd d) (η : ℝ≥0∞),
+      (∀ k : ℕ, ∫⁻ y in Metric.closedBall x ((1 / 2 : ℝ) ^ k), f y ^ p ≤
+        η * ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ ((d : ℝ) - 2))) →
+      ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+        K * η ^ (1 / p) + A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius
+`0 < r(x) ≤ R` with `η r(x)^s ≤ ∫_{B(x, r(x))} F`, a countable disjoint subfamily of the
+balls has `5×` enlargements covering `S` and `η ∑ r^s ≤ ∫ F`). -/
+theorem exists_disjoint_cover {S : Set (Rd d)} {F : Rd d → ℝ≥0∞} {r : Rd d → ℝ} {R s : ℝ}
+    {η : ℝ≥0∞} (hr : ∀ x ∈ S, 0 < r x ∧ r x ≤ R)
+    (hη : ∀ x ∈ S, η * ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y in Metric.closedBall x (r x), F y) :
+    ∃ u ⊆ S, u.Countable ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (5 * r x) ∧
+      η * ∑' x : u, ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y, F y := by
+  obtain ⟨u, huS, hdisj, hcov⟩ := Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall
+    S id r R (fun x hx => (hr x hx).2) 5 (by norm_num)
+  have hc : u.Countable := hdisj.countable_of_nonempty_interior fun a ha =>
+    (Metric.nonempty_ball.2 (hr a (huS ha)).1).mono Metric.ball_subset_interior_closedBall
+  have : Countable u := hc.to_subtype
+  refine ⟨u, huS, hc, fun x hx => ?_, ?_⟩
+  · obtain ⟨b, hb, hsub⟩ := hcov x hx
+    exact mem_iUnion₂.2 ⟨b, hb, hsub (Metric.mem_closedBall_self (hr x hx).1.le)⟩
+  calc η * ∑' x : u, ENNReal.ofReal (r x ^ s) = ∑' x : u, η * ENNReal.ofReal (r x ^ s) :=
+        ENNReal.tsum_mul_left.symm
+    _ ≤ ∑' x : u, ∫⁻ y in Metric.closedBall (x : Rd d) (r x), F y :=
+        ENNReal.tsum_le_tsum fun x => hη x (huS x.2)
+    _ = ∫⁻ y in ⋃ x : u, Metric.closedBall (x : Rd d) (r x), F y :=
+        (lintegral_iUnion (s := fun x : u => Metric.closedBall (x : Rd d) (r x))
+          (fun x => Metric.isClosed_closedBall.measurableSet)
+          (fun (i j : u) hij => hdisj i.2 j.2 (Subtype.val_injective.ne hij)) F).symm
+    _ ≤ ∫⁻ y, F y := setLIntegral_le_lintegral _ _
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2f: `𝓗^s(S) = 0` if `S` has countable covers by closed
+balls of radii `≤ R` with `∑ ρ^s ≤ ε`, for all `ε, R > 0` (the definition of `𝓗^s` via
+`δ`-covers, `diam B(x, ρ) ≤ 2ρ`)). -/
+theorem hausdorffMeasure_eq_zero_of_covers {s : ℝ} (hs : 0 < s) {S : Set (Rd d)}
+    (h : ∀ ε : ℝ, 0 < ε → ∀ R : ℝ, 0 < R → ∃ (u : Set (Rd d)) (ρ : Rd d → ℝ), u.Countable ∧
+      (∀ x ∈ u, 0 ≤ ρ x ∧ ρ x ≤ R) ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (ρ x) ∧
+      ∑' x : u, ENNReal.ofReal (ρ x ^ s) ≤ ENNReal.ofReal ε) :
+    μH[s] S = 0 := by
+  have hR : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+  choose u ρ hu hρ hcov hsum using fun n : ℕ => h _ (hR n) _ (hR n)
+  have : ∀ n, Countable (u n) := fun n => (hu n).to_subtype
+  have hdiam : ∀ (c : Rd d) (r : ℝ), Metric.ediam (Metric.closedBall c r) ≤
+      ENNReal.ofReal (2 * r) := fun c r => Metric.ediam_le fun a ha b hb => by
+    rw [edist_dist]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 := Metric.mem_closedBall.1 ha
+    have h2 := Metric.mem_closedBall.1 hb
+    linarith [dist_triangle_right a b c]
+  have htr : Tendsto (fun n : ℕ => 2 * (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2
+  have hle := Measure.hausdorffMeasure_le_liminf_tsum (ι := fun n => u n) s S (l := atTop)
+    (fun n => ENNReal.ofReal (2 * (1 / ((n : ℝ) + 1)))) (by simpa using ENNReal.tendsto_ofReal htr)
+    (fun n i => Metric.closedBall (i : Rd d) (ρ n i))
+    (Eventually.of_forall fun n i => (hdiam _ _).trans
+      (ENNReal.ofReal_le_ofReal (by linarith [(hρ n i i.2).2])))
+    (Eventually.of_forall fun n => (hcov n).trans fun x hx => by
+      simp only [mem_iUnion] at hx ⊢
+      obtain ⟨i, hi, hx⟩ := hx
+      exact ⟨⟨i, hi⟩, hx⟩)
+  have hb : ∀ n : ℕ, ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s ≤
+      ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)) := fun n => by
+    calc ∑' i : u n, Metric.ediam (Metric.closedBall (i : Rd d) (ρ n i)) ^ s
+        ≤ ∑' i : u n, ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (ρ n i ^ s) := by
+          refine ENNReal.tsum_le_tsum fun i => ?_
+          have h0 := (hρ n i i.2).1
+          refine (ENNReal.rpow_le_rpow (hdiam _ _) hs.le).trans (le_of_eq ?_)
+          rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) hs.le,
+            Real.mul_rpow (by norm_num) h0, ENNReal.ofReal_mul (by positivity)]
+      _ = ENNReal.ofReal (2 ^ s) * ∑' i : u n, ENNReal.ofReal (ρ n i ^ s) :=
+          ENNReal.tsum_mul_left
+      _ ≤ _ := by gcongr; exact hsum n
+  have h0 : Tendsto (fun n : ℕ => ENNReal.ofReal (2 ^ s) * ENNReal.ofReal (1 / ((n : ℝ) + 1)))
+      atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.const_mul (ENNReal.tendsto_ofReal
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
+      (Or.inr (ENNReal.ofReal_ne_top (r := 2 ^ s)))
+    simpa using this
+  refine le_antisymm (hle.trans ?_) zero_le
+  exact (liminf_le_liminf (Eventually.of_forall hb)).trans (le_of_eq h0.liminf_eq)
+
+/-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
+particular `𝓗^{d-2}`-null for `d ≥ 3`). Sketch (the standard capacity–content comparison;
+the paper cites [AM71]): take a test function `h` with `g_2 ⋆ h ≥ 1` on `S` and `‖h‖_p^p = m`
+small; by H2d (with `η` fixed so that `K η^{1/p} ≤ 1/4`) every `x ∈ S` has a dyadic radius `r`
+with `η r^{d-2} < ∫_{B(x,r)} h^p ≤ m`; the Vitali cover H2e gives `5×` balls of radius
+`≤ 5 (m/η)^{1/(d-2)}` with `∑ (5r)^{d-2} ≤ 5^{d-2} m / η`, and H2f concludes as `m → 0`. -/
+theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
+    (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
+  have := @besselKernel_two_le_rpow
+  have := @lintegral_far_le
+  have := @lintegral_closedBall_le_holder
+  have := @lintegral_potential_two_le_of_balls
+  have := @exists_disjoint_cover
+  have := @hausdorffMeasure_eq_zero_of_covers
+  sorry
 
 /-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes
 [AM71, Thm. 1], as used in Appendix C:
