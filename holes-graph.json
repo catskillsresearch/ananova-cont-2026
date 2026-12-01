@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:23:49Z",
+ "updated": "2026-12-01T07:26:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 111,
+ "sorryCount": 110,
  "counts": {
-  "open": 35,
+  "open": 34,
   "blocked": 87,
   "provisional": 17,
-  "done": 924
+  "done": 925
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 35,
+  "open": 34,
   "blocked": 76,
   "provisional": 8,
-  "done": 846
+  "done": 847
  },
  "untagged": [],
  "legend": {
@@ -27505,9 +27505,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
-    "eLpNorm_rpow_le_gagliardo_of_bounded",
     "gagliardo_mul_cutoff_le",
     "exists_bounded_approx",
     "memLp_of_gagliardo",
@@ -27589,14 +27588,13 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo"
    ],
-   "detail": "6 sorry: eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
+   "detail": "5 sorry: gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -27684,10 +27682,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27696,15 +27692,12 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
     "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
@@ -27715,25 +27708,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded — subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 79.5,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
-    "features": {
-     "tokens": 135,
-     "binders": 6,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [
-      "Gagliardo"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded — subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
@@ -27886,15 +27861,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.5,
+    "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 4 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 3 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28448,15 +28423,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.5,
+    "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 3 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 2 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29052,7 +29027,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx"
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_gagliardo — subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -61800,11 +61774,6 @@
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "uses"
   },
@@ -62087,11 +62056,6 @@
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
@@ -87194,6 +87158,10 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
   },
   {
@@ -87954,10 +87922,6 @@
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level"
   },
   {
@@ -88094,7 +88058,7 @@
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
+   "to": "Main.Remark54Sufficient"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
@@ -88363,6 +88327,10 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
   },
   {
    "from": "Main.Theorem52Mollify",
@@ -90922,6 +90890,10 @@
   },
   {
    "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
   },
   {
@@ -92407,7 +92379,7 @@
    "T2": 0,
    "T3": 12,
    "T4": 18,
-   "T5": 5
+   "T5": 4
   },
   "blocked": {
    "T1": 1,

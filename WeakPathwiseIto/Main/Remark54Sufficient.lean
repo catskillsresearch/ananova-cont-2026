@@ -705,9 +705,152 @@ theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}
     ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, Measurable f → HasCompactSupport f → (∃ M, ∀ x, |f x| ≤ M) →
       eLpNorm f (ENNReal.ofReal (d * p / (d - s * p))) volume ^ p ≤
         C * ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by
-  have := @lintegral_compl_kernel_ge
-  have := @tsum_le_of_antitone
-  sorry
+  have hp0 : 0 < p := by linarith
+  have hd' : (0 : ℝ) < d := by exact_mod_cast hd
+  have hsp0 : 0 < s * p := mul_pos hs.1 hp0
+  set q : ℝ := d * p / (d - s * p) with hqdef
+  have hq0 : 0 < q := div_pos (by positivity) (by linarith)
+  set γ : ℝ := ((d : ℝ) - s * p) / d with hγdef
+  set θ : ℝ := s * p / d with hθdef
+  have hγ0 : 0 < γ := div_pos (by linarith) hd'
+  have hγ1 : γ ≤ 1 := by rw [hγdef, div_le_one hd']; linarith
+  have hθ0 : 0 ≤ θ := by positivity
+  have hdsp : (d : ℝ) - s * p ≠ 0 := by linarith
+  have hqγ : q * γ = p := by
+    rw [hqdef, hγdef]; field_simp; exact div_self (by linarith)
+  have hpq : 1 / q * p = γ := by rw [hqdef, hγdef]; field_simp
+  set T : ℝ := 2 ^ p with hTdef
+  have hT : 1 < T := Real.one_lt_rpow (by norm_num) hp0
+  set τ := ENNReal.ofReal T with hτ
+  have hτ0 : τ ≠ 0 := by rw [hτ]; exact ENNReal.ofReal_ne_zero_iff.2 (by linarith)
+  have hτt : τ ≠ ⊤ := ENNReal.ofReal_ne_top
+  obtain ⟨C1, hC1pos, hC1⟩ := gagliardo_ge_tsum_level hd hs hp
+  obtain ⟨C2, hC2⟩ := tsum_le_of_antitone hd hs hp hsp hT
+  have hgt : (1 - τ⁻¹)⁻¹ ≠ ⊤ := by
+    rw [ENNReal.inv_ne_top, ne_eq, tsub_eq_zero_iff_le, not_le, ENNReal.inv_lt_one, hτ,
+      ← ENNReal.ofReal_one]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 hT
+  have hC1t : ((C1 : ℝ≥0∞))⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.2 (by exact_mod_cast hC1pos.ne')
+  refine ⟨(τ * C2 * (1 - τ⁻¹)⁻¹ * (C1 : ℝ≥0∞)⁻¹).toNNReal, fun f hf hfc hfb => ?_⟩
+  rw [ENNReal.coe_toNNReal (by
+    exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top hτt ENNReal.coe_ne_top)
+      hgt) hC1t)]
+  set A : ℤ → Set (Rd d) := fun k => {x | (2 : ℝ) ^ k < |f x|} with hAdef
+  have hAm : ∀ k, MeasurableSet (A k) := fun k => measurableSet_lt measurable_const hf.abs
+  have hAsupp : ∀ k, A k ⊆ tsupport f := fun k x hx => by
+    refine subset_tsupport f ?_
+    intro h0
+    have hx' : (2 : ℝ) ^ k < |f x| := hx
+    rw [h0, abs_zero] at hx'
+    exact absurd hx' (not_lt.2 (zpow_pos (by norm_num : (0 : ℝ) < 2) k).le)
+  have hsuppt : volume (tsupport f) < ⊤ := hfc.isCompact.measure_lt_top
+  have hAfin : ∀ k, volume (A k) < ⊤ := fun k => (measure_mono (hAsupp k)).trans_lt hsuppt
+  set a : ℤ → ℝ≥0 := fun k => (volume (A k)).toNNReal with hadef
+  have hacoe : ∀ k, (a k : ℝ≥0∞) = volume (A k) := fun k => ENNReal.coe_toNNReal (hAfin k).ne
+  have hanti : Antitone a := by
+    intro k l hkl
+    refine ENNReal.toNNReal_mono (hAfin k).ne (measure_mono fun x hx => ?_)
+    have hx' : (2 : ℝ) ^ l < |f x| := hx
+    exact lt_of_le_of_lt (zpow_le_zpow_right₀ (by norm_num) hkl) hx'
+  obtain ⟨M, hM⟩ := hfb
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M (by norm_num : (1 : ℝ) < 2)
+  have hzero : ∀ k : ℤ, (n : ℤ) ≤ k → a k = 0 := by
+    intro k hk
+    have : A k = ∅ := by
+      ext x
+      refine ⟨fun hx => ?_, fun h => h.elim⟩
+      have hx' : (2 : ℝ) ^ k < |f x| := hx
+      have h1 : (2 : ℝ) ^ (n : ℤ) ≤ 2 ^ k := zpow_le_zpow_right₀ (by norm_num) hk
+      rw [zpow_natCast] at h1
+      linarith [hM x]
+    simp [hadef, this]
+  have hbdd : ∃ B : ℝ≥0, ∀ k, a k ≤ B :=
+    ⟨(volume (tsupport f)).toNNReal, fun k =>
+      ENNReal.toNNReal_mono hsuppt.ne (measure_mono (hAsupp k))⟩
+  -- level-set covering for S4.3d
+  have hsum : ∀ k : ℤ, (a (k + 1) : ℝ≥0∞) ≤ ∑' l : ℤ,
+      if k + 1 ≤ l then volume (A l \ A (l + 1)) else 0 := by
+    intro k
+    rw [hacoe]
+    calc volume (A (k + 1))
+        ≤ volume (⋃ l : ℤ, if k + 1 ≤ l then A l \ A (l + 1) else ∅) := by
+          refine measure_mono fun x hx => ?_
+          have hx' : (2 : ℝ) ^ (k + 1) < |f x| := hx
+          have hpos : 0 < |f x| := lt_trans (zpow_pos (by norm_num) _) hx'
+          set l : ℤ := ⌈Real.logb 2 |f x|⌉ - 1 with hl
+          have hlt : (2 : ℝ) ^ l < |f x| := by
+            have h1 : (l : ℝ) < Real.logb 2 |f x| := by
+              have := Int.ceil_lt_add_one (Real.logb 2 |f x|)
+              rw [hl]; push_cast; linarith
+            rw [← Real.rpow_intCast]
+            exact (Real.lt_logb_iff_rpow_lt (by norm_num) hpos).1 h1
+          have hle : |f x| ≤ (2 : ℝ) ^ (l + 1) := by
+            have h1 : Real.logb 2 |f x| ≤ ((l + 1 : ℤ) : ℝ) := by
+              rw [hl]; push_cast; simpa using Int.le_ceil (Real.logb 2 |f x|)
+            rw [← Real.rpow_intCast]
+            exact (Real.logb_le_iff_le_rpow (by norm_num) hpos).1 h1
+          have hkl : k + 1 ≤ l := by
+            by_contra h
+            have : (2 : ℝ) ^ (l + 1) ≤ 2 ^ (k + 1) :=
+              zpow_le_zpow_right₀ (by norm_num) (by omega)
+            linarith
+          refine mem_iUnion.2 ⟨l, ?_⟩
+          rw [ite_eq_left hkl]
+          exact ⟨hlt, not_lt.2 hle⟩
+      _ ≤ ∑' l : ℤ, volume (if k + 1 ≤ l then A l \ A (l + 1) else ∅) := measure_iUnion_le _
+      _ = ∑' l : ℤ, if k + 1 ≤ l then volume (A l \ A (l + 1)) else 0 :=
+          tsum_congr fun l => by split_ifs <;> simp
+  have hS3 := tsum_level_shift_le hθ0 hT a hanti (fun l => volume (A l \ A (l + 1))) hsum
+  have hS1 := hC1 f hf hAfin
+  have hS2 := hC2 n a hanti hbdd hzero
+  -- the `L^q` norm through the level sets
+  have hcz : ∀ (r : ℝ), 0 < r → ∀ m : ℤ,
+      ENNReal.ofReal (2 ^ r) ^ m = ENNReal.ofReal (((2 : ℝ) ^ m) ^ r) := by
+    intro r hr m
+    rw [ENNReal.ofReal, ENNReal.ofReal, ← ENNReal.coe_zpow (by positivity),
+      ← Real.toNNReal_zpow (by positivity), ← Real.rpow_intCast, ← Real.rpow_intCast,
+      ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num), mul_comm]
+  have hterm : ∀ k : ℤ, (ENNReal.ofReal (2 ^ q) ^ (k + 1) * volume (A k)) ^ γ =
+      τ * ((a k : ℝ≥0∞) ^ γ * τ ^ k) := by
+    intro k
+    rw [ENNReal.mul_rpow_of_nonneg _ _ hγ0.le, hcz q hq0, ENNReal.ofReal_rpow_of_nonneg
+      (by positivity) hγ0.le, ← Real.rpow_mul (by positivity), hqγ, ← hcz p hp0, hacoe,
+      ENNReal.zpow_add hτ0 hτt, zpow_one]
+    ring
+  have hnorm : eLpNorm f (ENNReal.ofReal q) volume ^ p =
+      (∫⁻ x, ‖f x‖ₑ ^ q) ^ γ := by
+    rw [eLpNorm_eq_eLpNorm' (by simpa using hq0) ENNReal.ofReal_ne_top
+      hf.aestronglyMeasurable, eLpNorm', ENNReal.toReal_ofReal hq0.le, ← ENNReal.rpow_mul, hpq]
+  have hshift : (∑' l : ℤ, τ ^ (l - 1) * volume (A l \ A (l + 1)) *
+      (a (l - 1) : ℝ≥0∞) ^ (-θ)) ≤ (C1 : ℝ≥0∞)⁻¹ *
+        ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+    calc (∑' l : ℤ, τ ^ (l - 1) * volume (A l \ A (l + 1)) * (a (l - 1) : ℝ≥0∞) ^ (-θ))
+        = (C1 : ℝ≥0∞)⁻¹ * ((C1 : ℝ≥0∞) * ∑' l : ℤ, τ ^ (l - 1) * volume (A l \ A (l + 1)) *
+            (a (l - 1) : ℝ≥0∞) ^ (-θ)) := by
+          rw [← mul_assoc, ENNReal.inv_mul_cancel (by exact_mod_cast hC1pos.ne')
+            ENNReal.coe_ne_top, one_mul]
+      _ ≤ _ := by
+          gcongr
+          simpa only [hacoe] using hS1
+  calc eLpNorm f (ENNReal.ofReal q) volume ^ p
+      = (∫⁻ x, ‖f x‖ₑ ^ q) ^ γ := hnorm
+    _ ≤ (∑' k : ℤ, ENNReal.ofReal (2 ^ q) ^ (k + 1) * volume (A k)) ^ γ :=
+        ENNReal.rpow_le_rpow (lintegral_rpow_le_tsum_level hq0 f hf) hγ0.le
+    _ ≤ ∑' k : ℤ, (ENNReal.ofReal (2 ^ q) ^ (k + 1) * volume (A k)) ^ γ :=
+        rpow_tsum_le_tsum_rpow _ hγ0 hγ1
+    _ = τ * ∑' k : ℤ, (a k : ℝ≥0∞) ^ γ * τ ^ k := by
+        rw [← ENNReal.tsum_mul_left]; exact tsum_congr hterm
+    _ ≤ τ * (C2 * ∑' k : ℤ, (if a k = 0 then 0 else
+          (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ) * τ ^ k)) := by
+        gcongr
+    _ ≤ τ * (C2 * ((1 - τ⁻¹)⁻¹ * ∑' l : ℤ, τ ^ (l - 1) * volume (A l \ A (l + 1)) *
+          (a (l - 1) : ℝ≥0∞) ^ (-θ))) := by
+        gcongr
+    _ ≤ τ * (C2 * ((1 - τ⁻¹)⁻¹ * ((C1 : ℝ≥0∞)⁻¹ *
+          ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d)))) := by
+        gcongr
+    _ = τ * C2 * (1 - τ⁻¹)⁻¹ * (C1 : ℝ≥0∞)⁻¹ *
+          ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.4: truncation `max (min u M) (-M)` does not increase
 the Gagliardo seminorm). -/
