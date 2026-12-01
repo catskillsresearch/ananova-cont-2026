@@ -8630,11 +8630,14 @@ theorem dim_zero {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
 `k = 1` (T4.5, T5.3, T6.5)). -/
 theorem mem_iff {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     ∀ F : Rd d → ℝ, F ∈ BesselSpace d k (ENNReal.ofReal p) ↔ MemW k (ENNReal.ofReal p) F := by
-  have := @dim_zero
-  have := @memW_one_of_bessel
-  have := @bessel_of_memW_one
-  have := @mem_iff_succ
-  sorry
+  induction k, hk using Nat.le_induction with
+  | base =>
+    obtain ⟨C1, hC1⟩ := memW_one_of_bessel (d := d) hp
+    obtain ⟨C2, hC2⟩ := bessel_of_memW_one (d := d) hp
+    intro F
+    simp only [Nat.cast_one]
+    exact ⟨fun h => (hC1 F h).1, fun h => (hC2 F h).1⟩
+  | succ n hn ih => exact mem_iff_succ hn hp ih
 
 /-- **Subgoal** (Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5,
 T5.3, T6.6)). -/

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:20:55Z",
+ "updated": "2026-12-01T17:22:45Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 53,
+ "sorryCount": 52,
  "counts": {
-  "open": 26,
+  "open": 25,
   "blocked": 36,
-  "provisional": 13,
-  "done": 1119
+  "provisional": 12,
+  "done": 1121
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 26,
+  "open": 25,
   "blocked": 27,
-  "provisional": 4,
-  "done": 1039
+  "provisional": 3,
+  "done": 1041
  },
  "untagged": [],
  "legend": {
@@ -9716,7 +9716,6 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps",
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
@@ -9728,9 +9727,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "mem_iff",
     "norm_equiv"
    ],
    "declKinds": {
@@ -9996,10 +9994,9 @@
     "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
    ],
    "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
    ],
-   "detail": "2 sorry: mem_iff, norm_equiv"
+   "detail": "1 sorry: norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -15589,10 +15586,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.mem_iff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15601,15 +15596,13 @@
    "doc": "**Subgoal** (Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Sobolev.MemW",
@@ -15617,23 +15610,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.mem_iff — subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 36.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "55 tokens; 1 binders; cites 4",
-    "features": {
-     "tokens": 55,
-     "binders": 1,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.mem_iff — subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
@@ -18440,7 +18417,6 @@
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
@@ -18640,11 +18616,10 @@
    "doc": "**Subgoal** (Theorem 2.9, Bessel representation via Theorem 2.6): for `k ≥ 1`, `F ∈ W^{k,p}` is `g_k ⋆ f` a.e. for some `f ∈ L^p`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -18655,12 +18630,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity",
-    "Bessel.Theorem26",
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_9.exists_potential_rep — subgoal of Theorem 2.9, Bessel representation via Theorem 2.6 (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: theorem_2_9.exists_potential_rep — subgoal of Theorem 2.9, Bessel representation via Theorem 2.6 (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
@@ -18916,21 +18887,20 @@
     "Bessel.BesselCapacity",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.5,
+    "score": 49.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "54 tokens; 0 binders; cites 9; 1 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -55208,11 +55178,6 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
-   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -91946,10 +91911,6 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
   },
   {
@@ -101505,7 +101466,7 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 11,
+   "T3": 10,
    "T4": 13,
    "T5": 0
   },
