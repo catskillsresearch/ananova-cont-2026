@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T11:45:22Z",
+ "updated": "2026-12-01T11:46:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 66,
  "counts": {
@@ -17881,7 +17881,6 @@
    ],
    "status": "done",
    "deps": [
-    "Main.Eq18::theorem_5_1.eq_18",
     "Main.WeakCovariation",
     "Occupation.Lemma42",
     "Smooth.FollmerItoFormula",
@@ -39411,7 +39410,6 @@
     "Occupation.Lemma42::lemma_4_2.norm_increment_le",
     "Occupation.Lemma42::lemma_4_2.tendsto_sum_sq",
     "Smooth.FollmerIntegral",
-    "Smooth.FollmerItoFormula::follmer_ito_formula",
     "Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le",
     "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
     "Smooth.HasQuadraticVariation",
@@ -56774,11 +56772,6 @@
   },
   {
    "from": "Main.Eq18::theorem_5_1.eq_18",
-   "to": "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Eq18::theorem_5_1.eq_18",
    "to": "Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le",
    "kind": "uses"
   },
@@ -72016,11 +72009,6 @@
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula",
    "to": "Smooth.FollmerItoFormula",
    "kind": "subgoal"
-  },
-  {
-   "from": "Smooth.FollmerItoFormula::follmer_ito_formula",
-   "to": "Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_remainder",
-   "kind": "uses"
   },
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le",
@@ -89634,7 +89622,7 @@
   },
   {
    "from": "Main.Eq18::theorem_5_1.eq_18",
-   "to": "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le"
+   "to": "Main.Eq18"
   },
   {
    "from": "Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le",
@@ -93598,6 +93586,10 @@
   },
   {
    "from": "Main.WeakCovariation",
+   "to": "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le"
+  },
+  {
+   "from": "Main.WeakCovariation",
    "to": "Main.Eq18::theorem_5_1.eq_18.eventually_hessian_close"
   },
   {
@@ -94598,6 +94590,10 @@
   },
   {
    "from": "Smooth.FollmerItoFormula",
+   "to": "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le"
+  },
+  {
+   "from": "Smooth.FollmerItoFormula",
    "to": "Main.Eq18::theorem_5_1.eq_18.eventually_hessian_close"
   },
   {
@@ -94626,7 +94622,7 @@
   },
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula",
-   "to": "Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_remainder"
+   "to": "Smooth.FollmerItoFormula"
   },
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le",
@@ -94635,6 +94631,10 @@
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
    "to": "Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_hessian_left"
+  },
+  {
+   "from": "Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient",
+   "to": "Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_remainder"
   },
   {
    "from": "Smooth.FollmerItoFormula::follmer_ito_formula.hessian_symm",
@@ -95043,6 +95043,10 @@
   {
    "from": "Sobolev.IsWeakHessian",
    "to": "Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le"
+  },
+  {
+   "from": "Sobolev.IsWeakHessian",
+   "to": "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le"
   },
   {
    "from": "Sobolev.IsWeakHessian",

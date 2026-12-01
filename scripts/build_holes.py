@@ -303,7 +303,11 @@ def declarations(raw: str):
         prefix = ".".join(x for x in stack if x != LIB)
         full = f"{prefix}.{m.group('name')}" if prefix else m.group("name")
         doc = " ".join((m.group("doc") or "").split())
-        out.append((m.group("kind"), full, doc, strip_lean_comments(raw[start:end])))
+        body = strip_lean_comments(raw[start:end])
+        # `end X` / `namespace X` / `section X` lines are scoping, not references (a trailing
+        # `end eq_18` once created a spurious subgoal -> goal edge and a cycle).
+        body = re.sub(r"(?m)^[ \t]*(?:end|namespace|section)\b.*$", "", body)
+        out.append((m.group("kind"), full, doc, body))
     return out
 
 

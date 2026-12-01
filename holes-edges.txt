@@ -2849,7 +2849,6 @@ Main.Eq18 -hard-> Main.Theorem51Steps::theorem_5_1.pathwiseCovariation_sub
 Main.Eq18 -hard-> Main.Theorem51Steps::theorem_5_1.tendsto_covariation
 Main.Eq18 -hard-> Main.Theorem51Steps::theorem_5_1.tendsto_integral
 Main.Eq18::theorem_5_1.eq_18 -hard-> Main.Eq18
-Main.Eq18::theorem_5_1.eq_18 -uses-> Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le
 Main.Eq18::theorem_5_1.eq_18 -uses-> Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le
 Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le -hard-> Main.Eq18
 Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le -uses-> Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le_lintegral
@@ -5898,7 +5897,6 @@ Smooth.FollmerItoFormula -hard-> Smooth.Corollary32
 Smooth.FollmerItoFormula -hard-> Smooth.Corollary32::corollary_3_2.pathwiseCovariation_eq
 Smooth.FollmerItoFormula::follmer_ito_formula -uses-> Smooth.Corollary32
 Smooth.FollmerItoFormula::follmer_ito_formula -hard-> Smooth.FollmerItoFormula
-Smooth.FollmerItoFormula::follmer_ito_formula -uses-> Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_remainder
 Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le -uses-> Main.SmoothItoAt::theorem_5_1.ito_at.abs_trapezoid_le
 Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le -hard-> Smooth.FollmerItoFormula
 Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le -uses-> Smooth.FollmerItoFormula::follmer_ito_formula.tendsto_remainder
