@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:38:41Z  
-**`sorry` occurrences:** 39 · 20 open · 26 blocked · 1222 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 20, 'blocked': 19, 'provisional': 5, 'done': 1139} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:40:00Z  
+**`sorry` occurrences:** 38 · 20 open · 25 blocked · 1223 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 20, 'blocked': 18, 'provisional': 5, 'done': 1140} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -582,7 +582,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz` | subgoal of Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto` | subgoal of Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le` | subgoal of Theorem 2.9, capacitary weak-type estimate | 0 |
-| blocked | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le` | subgoal of Theorem 2.9, T9.3, capacity of one superlevel set | 1 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le` | subgoal of Theorem 2.9, T9.3, capacity of one superlevel set | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le` | subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7 | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.continuous_potential` | subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx` | subgoal of Theorem 2.9, density | 0 |
@@ -594,7 +594,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero` | subgoal of Theorem 2.9, `k = 0` | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le` | subgoal of Theorem 2.9, maximal function of a potential | 0 |
 | blocked | `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup` | subgoal of Theorem 2.9, T9.6, inclusion | 1 |
-| open | `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae` | subgoal of Theorem 2.9, T9.2, linearity | 1 |
+| done | `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae` | subgoal of Theorem 2.9, T9.2, linearity | 0 |
 | provisional | `Bessel.Theorem29Steps::theorem_2_9.proof` | subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` | 0 |
 | blocked | `Bessel.Theorem29Steps::theorem_2_9.proof_pos` | subgoal of Theorem 2.9, T9.7, case `k ≥ 1` | 1 |
 | open | `Bessel.Theorem29Steps::theorem_2_9.proof_zero` | subgoal of Theorem 2.9, T9.1, case `k = 0` | 1 |
@@ -1267,7 +1267,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
-| blocked | `Bessel.Theorem29Steps` |  | 7 | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le`, `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup`, `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup`, `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.proof_pos`, `Bessel.Theorem29Steps::theorem_2_9.proof_zero`, `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` |
+| blocked | `Bessel.Theorem29Steps` |  | 6 | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le`, `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup`, `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.proof_pos`, `Bessel.Theorem29Steps::theorem_2_9.proof_zero`, `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
 

@@ -522,8 +522,9 @@ theorem potential_sub_approx_ae {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) 
     (hf : MemLp f (ENNReal.ofReal p)) (hg : Continuous g) (hgc : HasCompactSupport g) :
     (BesselSpace.potential d k f - BesselSpace.potential d k g) =ᵐ[volume]
       BesselSpace.potential d k (f - g) := by
-  have := @theorem_2_6.potential_sub_ae
-  sorry
+  have hg' : MemLp g (ENNReal.ofReal p) := hg.memLp_of_hasCompactSupport hgc
+  exact theorem_2_6.potential_sub_ae (by exact_mod_cast hk)
+    (by simpa using ENNReal.ofReal_le_ofReal hp.le) hf hg'
 
 /-- **Subgoal** (Theorem 2.9, T9.3, capacity of one superlevel set): with
 `S_j = {M_1(g_k ⋆ f - g_k ⋆ f_j) > 2^{-j}}` and `‖f - f_j‖_p ≤ 4^{-j}`,
