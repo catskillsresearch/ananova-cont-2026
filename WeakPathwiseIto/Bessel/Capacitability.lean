@@ -74,7 +74,9 @@ measurable `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and `‖h‖₂² < c`. -/
 theorem exists_admissible_lt {S : Set (Rd d)} {c : ℝ≥0∞} (hc : besselCapacity d 1 2 S < c) :
     ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧ (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
       eLpNorm h 2 volume ^ (2 : ℝ) < c := by
-  sorry
+  simp only [besselCapacity, iInf_lt_iff, ENNReal.toReal_ofNat] at hc
+  obtain ⟨h, hm, h0, ha, hlt⟩ := hc
+  exact ⟨h, hm, h0, ha, hlt⟩
 
 /-- **Subgoal** (P1.2b; potentials are additive): `g_1 ⋆ (h₁ + h₂) = g_1 ⋆ h₁ + g_1 ⋆ h₂` for
 measurable `h₁, h₂ ≥ 0` (`lintegral_add_left`, `ofReal_add`). -/
