@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:14:36Z",
+ "updated": "2026-12-01T08:15:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 80,
+ "sorryCount": 79,
  "counts": {
   "open": 29,
-  "blocked": 61,
+  "blocked": 60,
   "provisional": 18,
-  "done": 961
+  "done": 962
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 29,
-  "blocked": 51,
+  "blocked": 50,
   "provisional": 8,
-  "done": 883
+  "done": 884
  },
  "untagged": [],
  "legend": {
@@ -19535,12 +19535,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 45 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 44 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 45,
+     "deep": 44,
      "heavy": [
       "Itô integral"
      ],
@@ -19916,11 +19916,10 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
     "exists_polar_E1",
     "exists_isLocalItoIntegral",
-    "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub",
     "ae_tendsto_sup_stopped"
@@ -20029,11 +20028,10 @@
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "6 sorry: exists_polar_E1, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
+   "detail": "5 sorry: exists_polar_E1, exists_isLocalItoIntegral, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20350,7 +20348,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
@@ -21288,10 +21285,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21300,11 +21295,10 @@
    "doc": "**Subgoal** (P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -21326,30 +21320,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz — subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 74.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "77 tokens; 1 binders; cites 6; heavy: BDG",
-    "features": {
-     "tokens": 77,
-     "binders": 1,
-     "uses": 6,
-     "deep": 0,
-     "heavy": [
-      "BDG"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz — subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
@@ -22286,7 +22258,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22310,7 +22282,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.lintegral_sup_itoRiemannSum_sub_le — subgoal of P53.D, BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -92331,15 +92302,15 @@
    "T1": 0,
    "T2": 1,
    "T3": 9,
-   "T4": 15,
-   "T5": 4
+   "T4": 14,
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 11,
    "T4": 23,
-   "T5": 17
+   "T5": 16
   }
  }
 }

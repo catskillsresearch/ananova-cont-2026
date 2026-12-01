@@ -1492,13 +1492,24 @@ theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
     {g : Rd d → Rd d} {K : ℝ≥0} (hg : LipschitzWith K g) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω (π.eta u))) t
       (itoRiemannSum π g t) := by
-  have := @itoRiemannSum_eq_elementaryIntegral
-  have := @elementaryValue_eta_ae_eq
-  have := @isProgressive_comp_eta
-  have := @isL2ItoIntegral_congr_integrand
-  have := @itoL2.isL2ItoIntegral_elementary
-  have := @memLp_comp_path_of_lipschitz
-  sorry
+  have hmem : ∀ j : Fin π.m, π.t j.castSucc ∈ Icc 0 T := fun j => π.t_mem _
+  have hξ : ∀ j : Fin π.m, Measurable[IsItoIntegral.naturalSigma d T (π.t j.castSucc)]
+      (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) :=
+    fun j => (memLp_comp_path_of_lipschitz x hg (hmem j)).1
+  have hξ2 : ∀ j : Fin π.m, MemLp
+      (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) 2
+      (CanonicalWienerSpace.P (T := T) x) := fun j =>
+    (memLp_comp_path_of_lipschitz x hg (hmem j)).2
+  have hI := itoL2.isL2ItoIntegral_elementary x ht π.strictMono.monotone π.t_zero
+    (π.t_last.symm ▸ ht.2) π.t_last.le hξ hξ2
+  have he : itoRiemannSum π g t = IsItoIntegral.elementaryIntegral (fun j => min (π.t j) t)
+      (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) :=
+    funext (itoRiemannSum_eq_elementaryIntegral π g t)
+  rw [he]
+  exact isL2ItoIntegral_congr_integrand x hI (isProgressive_comp_eta π hg.continuous) fun ω =>
+    ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
+      (elementaryValue_eta_ae_eq π g ω)
+
 /-- **Subgoal** (P53.D, `S` has continuous paths on `[0, T]`). -/
 theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
     (ω : CanonicalWienerSpace d T) :
