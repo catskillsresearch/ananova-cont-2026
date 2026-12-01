@@ -8050,6 +8050,38 @@ theorem memLp_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (hp
   rw [eLpNorm_besselKernel hα, one_mul] at hle
   exact memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top)
 
+/-- **Subgoal** (Theorem 2.6, T6.5b, our own argument; the paper cites [Ste70]: `R_j T` commutes
+with `g_α ⋆` on `L^p`, `p > 1`: `-R_j T(g_α ⋆ h)` and `g_α ⋆ (-R_j T h)` are both `∂_j` of
+`g_{1+α} ⋆ h` weakly (T4.4, T6.1, T1.4), so they agree a.e.). -/
+theorem rieszTransform_steinOperator_potential {d : ℕ} (hd : 0 < d) (j : Fin d) {α : ℝ}
+    (hα : 0 < α) {p : ℝ} (hp : 1 < p)
+    {h : Rd d → ℝ} (hh : MemLp h (ENNReal.ofReal p)) :
+    rieszTransform d j (steinOperator d (BesselSpace.potential d α h)) =ᵐ[volume]
+      BesselSpace.potential d α (rieszTransform d j (steinOperator d h)) := by
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hgh := memLp_potential hα hp1 hh
+  have h1h := memLp_potential one_pos hp1 hh
+  obtain ⟨C, hC⟩ := memLp_rieszTransform hd j hp
+  have hRT : MemLp (fun x => -rieszTransform d j (steinOperator d h) x) (ENNReal.ofReal p) :=
+    (hC _ (eLpNorm_steinOperator_le hp1 hh).1).1.neg
+  -- `∂_j (g_1 ⋆ (g_α ⋆ h)) = -R_j T (g_α ⋆ h)` (T4.4)
+  have hA := isWeakDerivative_potential_one hd j hp hgh
+  -- `∂_j (g_α ⋆ (g_1 ⋆ h)) = g_α ⋆ (-R_j T h)` (T4.4, T6.1)
+  have hB := isWeakDerivative_potential hα hp h1h hRT (isWeakDerivative_potential_one hd j hp hh)
+  -- both functions are `g_{1+α} ⋆ h` a.e.
+  have hAB : BesselSpace.potential d 1 (BesselSpace.potential d α h) =ᵐ[volume]
+      BesselSpace.potential d α (BesselSpace.potential d 1 h) :=
+    (potential_potential one_pos hα hp1 hh).trans
+      (by rw [add_comm]; exact (potential_potential hα one_pos hp1 hh).symm)
+  have hu := IsWeakDerivative.ae_unique hA (isWeakDerivative_congr_ae_left hB hAB)
+  filter_upwards [hu] with x hx
+  have hneg : BesselSpace.potential d α (fun x => -rieszTransform d j (steinOperator d h) x) x =
+      -BesselSpace.potential d α (rieszTransform d j (steinOperator d h)) x := by
+    simp only [BesselSpace.potential, hα.ne', ite_false, mul_neg, integral_neg]
+  rw [hneg] at hx
+  exact neg_inj.1 hx
+
 /-- **Subgoal** (Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies
 `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3)). -/
 theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
@@ -8063,6 +8095,7 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
   have := @memW_one_of_bessel
   have := @bessel_of_memW_one
   have := @memLp_potential
+  have := @rieszTransform_steinOperator_potential
   sorry
 
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,

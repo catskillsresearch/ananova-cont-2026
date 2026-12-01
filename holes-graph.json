@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:46:34Z",
+ "updated": "2026-12-01T15:00:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 62,
  "counts": {
   "open": 28,
   "blocked": 44,
   "provisional": 15,
-  "done": 1084
+  "done": 1085
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 34,
   "provisional": 5,
-  "done": 1006
+  "done": 1007
  },
  "untagged": [],
  "legend": {
@@ -9324,7 +9324,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 228
+    "theorem": 229
    },
    "paperGoal": false,
    "verified": false,
@@ -9529,6 +9529,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
@@ -15028,6 +15029,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
@@ -15038,11 +15040,11 @@
     "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 7",
+    "reason": "92 tokens; 2 binders; cites 8",
     "features": {
      "tokens": 92,
      "binders": 2,
-     "uses": 7,
+     "uses": 8,
      "deep": 0,
      "heavy": [],
      "cite": false,
@@ -16361,6 +16363,49 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszTransform_steinOperator_fderiv_eq — subgoal of Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "label": "rieszTransform_steinOperator_potential",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.5b, our own argument; the paper cites [Ste70]: `R_j T` commutes with `g_α ⋆` on `L^p`, `p > 1`: `-R_j T(g_α ⋆ h",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.5b, our own argument; the paper cites [Ste70]: `R_j T` commutes with `g_α ⋆` on `L^p`, `p > 1`: `-R_j T(g_α ⋆ h)` and `g_α ⋆ (-R_j T h)` are both `∂_j` of `g_{1+α} ⋆ h` weakly (T4.4, T6.1, T1.4), so they agree a.e.).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszTransform_steinOperator_potential — subgoal of Theorem 2.6, T6.5b, our own argument; the paper cites [Ste70]: `R_j T` commutes with `g_α ⋆` on `L^p`, `p > 1`: `-R_j T(g_α ⋆ h (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
@@ -50605,6 +50650,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -54304,6 +54354,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55189,6 +55244,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55249,6 +55309,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55256,6 +55321,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
   {
@@ -55474,6 +55544,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55516,6 +55591,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
   {
@@ -55899,6 +55979,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -56170,6 +56255,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "uses"
   },
@@ -56202,6 +56292,16 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
@@ -56421,6 +56521,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
   {
@@ -79315,6 +79420,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -83485,6 +83595,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -86225,6 +86340,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -87181,6 +87301,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
   {
@@ -90805,7 +90930,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
@@ -90833,11 +90958,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
@@ -90953,7 +91078,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
@@ -91160,6 +91285,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le"
   },
@@ -91326,6 +91455,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
