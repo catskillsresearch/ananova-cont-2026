@@ -41,15 +41,53 @@ variable {d : ℕ}
 
 /-! ### P1.1: continuity along decreasing sequences of compact sets -/
 
-/-- **Subgoal** (P1.1a; outer regularity on compacts, [AH96, Prop 2.3.5]): if
-`B_{1,2}(K) < c` for a compact `K`, some open `U ⊇ K` has `B_{1,2}(U) < c`. Sketch: pick an
+/-- **Subgoal** (P1.2a; unfolding the infimum): `B_{1,2}(S) < c` gives an admissible
+measurable `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and `‖h‖₂² < c`. -/
+theorem exists_admissible_lt {S : Set (Rd d)} {c : ℝ≥0∞} (hc : besselCapacity d 1 2 S < c) :
+    ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧ (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
+      eLpNorm h 2 volume ^ (2 : ℝ) < c := by
+  simp only [besselCapacity, iInf_lt_iff, ENNReal.toReal_ofNat] at hc
+  obtain ⟨h, hm, h0, ha, hlt⟩ := hc
+  exact ⟨h, hm, h0, ha, hlt⟩
+
+/-- **Subgoal** (P1.1a; outer regularity, [AH96, Prop 2.3.5]): if `B_{1,2}(K) < c`, some open
+`U ⊇ K` has `B_{1,2}(U) < c` (compactness of `K` is not needed). Sketch: pick an
 admissible `h` with `‖h‖₂² < c`, then `s > 1` with `s² ‖h‖₂² < c`; `U = {g_1 ⋆ h > 1/s}` is open
 (lower semicontinuity) and contains `K`, and `s h` is admissible for `U`
 (`nonnegPotential_const_mul`). -/
-theorem exists_isOpen_lt_of_isCompact {K : Set (Rd d)} (hK : IsCompact K) {c : ℝ≥0∞}
+theorem exists_isOpen_lt_of_isCompact {K : Set (Rd d)} {c : ℝ≥0∞}
     (hc : besselCapacity d 1 2 K < c) :
     ∃ U, IsOpen U ∧ K ⊆ U ∧ besselCapacity d 1 2 U < c := by
-  sorry
+  obtain ⟨h, hm, h0, ha, hlt⟩ := exists_admissible_lt hc
+  set a := eLpNorm h 2 volume ^ (2 : ℝ) with ha_def
+  have hat : a ≠ ⊤ := (hlt.trans_le le_top).ne
+  -- scaling factor `r⁻¹` with `r < 1` close to `1`
+  have hcont : Tendsto (fun r : ℝ => ENNReal.ofReal r⁻¹ ^ (2 : ℝ) * a) (𝓝 1)
+      (𝓝 (ENNReal.ofReal (1 : ℝ)⁻¹ ^ (2 : ℝ) * a)) := by
+    refine ENNReal.Tendsto.mul_const ?_ (Or.inr hat)
+    exact ((ENNReal.continuous_rpow_const.comp ENNReal.continuous_ofReal).tendsto _).comp
+      (tendsto_inv₀ one_ne_zero)
+  simp only [inv_one, ENNReal.ofReal_one, ENNReal.one_rpow, one_mul] at hcont
+  have hev : ∀ᶠ r in 𝓝[<] (1 : ℝ), ENNReal.ofReal r⁻¹ ^ (2 : ℝ) * a < c ∧ r ∈ Ioo 0 1 :=
+    ((hcont.eventually (gt_mem_nhds hlt)).filter_mono nhdsWithin_le_nhds).and
+      (Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1))
+  obtain ⟨r, hr, hr0, hr1⟩ := hev.exists
+  have hr0' : 0 ≤ r⁻¹ := inv_nonneg.2 hr0.le
+  refine ⟨{x | ENNReal.ofReal r < BesselSpace.nonnegPotential d 1 h x},
+    (lowerSemicontinuous_nonnegPotential one_pos hm h0).isOpen_preimage _,
+    fun x hx => (ENNReal.ofReal_lt_one.2 hr1).trans_le (ha x hx), lt_of_le_of_lt ?_ hr⟩
+  -- `r⁻¹ h` is admissible for the superlevel set
+  refine iInf_le_of_le (fun y => r⁻¹ * h y) (iInf_le_of_le (measurable_const.mul hm)
+    (iInf_le_of_le (fun y => mul_nonneg hr0' (h0 y)) (iInf_le_of_le ?_ (le_of_eq ?_))))
+  · intro x hx
+    rw [BesselSpace.nonnegPotential_const_mul one_ne_zero hr0']
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal r⁻¹ * ENNReal.ofReal r := by
+          rw [← ENNReal.ofReal_mul hr0', inv_mul_cancel₀ hr0.ne', ENNReal.ofReal_one]
+      _ ≤ _ := by show _ ≤ ENNReal.ofReal r⁻¹ * _; gcongr; exact le_of_lt hx
+  · have hs : (fun y => r⁻¹ * h y) = r⁻¹ • h := rfl
+    rw [hs, eLpNorm_const_smul, ENNReal.toReal_ofNat,
+      ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2),
+      Real.enorm_of_nonneg hr0']
 
 /-- **Subgoal** (P1.1b; compactness): if decreasing compacts have intersection inside an open
 `U`, one of them already lies in `U` (finite intersection property). -/
@@ -68,15 +106,6 @@ theorem iInter_antitone_isCompact {K : ℕ → Set (Rd d)} (hK : Antitone K)
   sorry
 
 /-! ### P1.2: continuity along increasing sequences ([AH96, Prop 2.3.12]) -/
-
-/-- **Subgoal** (P1.2a; unfolding the infimum): `B_{1,2}(S) < c` gives an admissible
-measurable `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and `‖h‖₂² < c`. -/
-theorem exists_admissible_lt {S : Set (Rd d)} {c : ℝ≥0∞} (hc : besselCapacity d 1 2 S < c) :
-    ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧ (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
-      eLpNorm h 2 volume ^ (2 : ℝ) < c := by
-  simp only [besselCapacity, iInf_lt_iff, ENNReal.toReal_ofNat] at hc
-  obtain ⟨h, hm, h0, ha, hlt⟩ := hc
-  exact ⟨h, hm, h0, ha, hlt⟩
 
 /-- **Subgoal** (P1.2b; potentials are additive): `g_1 ⋆ (h₁ + h₂) = g_1 ⋆ h₁ + g_1 ⋆ h₂` for
 measurable `h₁, h₂ ≥ 0` (`lintegral_add_left`, `ofReal_add`). -/

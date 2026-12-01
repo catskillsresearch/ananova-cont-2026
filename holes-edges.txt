@@ -1287,6 +1287,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.Capacitability
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
@@ -1988,6 +1989,7 @@ Bessel.Capacitability::besselCapacity.cauchySeq_admissible -uses-> Bessel.Capaci
 Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_admissible_lt -hard-> Bessel.Capacitability
+Bessel.Capacitability::besselCapacity.exists_admissible_lt -uses-> Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact
 Bessel.Capacitability::besselCapacity.exists_admissible_lt -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_ball_ne_zero -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.exists_ball_ne_zero -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
@@ -2741,6 +2743,7 @@ Bessel.NonnegPotentialBasic -hard-> Bessel.Theorem29Steps::theorem_2_9.volume_no
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one
+Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Bessel.Capacitability
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Bessel.Capacitability::besselCapacity.le_midpoint
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -hard-> Bessel.NonnegPotentialBasic
 Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le
