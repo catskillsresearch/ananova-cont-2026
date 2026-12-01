@@ -99,8 +99,20 @@ theorem le_midpoint {S₁ S₂ : Set (Rd d)} (hS : S₁ ⊆ S₂) {h₁ h₂ : R
     (ha₁ : ∀ x ∈ S₁, 1 ≤ BesselSpace.nonnegPotential d 1 h₁ x)
     (ha₂ : ∀ x ∈ S₂, 1 ≤ BesselSpace.nonnegPotential d 1 h₂ x) :
     besselCapacity d 1 2 S₁ ≤ eLpNorm (fun y => (h₁ y + h₂ y) / 2) 2 volume ^ (2 : ℝ) := by
-  have := @nonnegPotential_add
-  sorry
+  have hk : (fun y => (h₁ y + h₂ y) / 2) = fun y => (1 / 2 : ℝ) * (h₁ y + h₂ y) := by
+    funext y; ring
+  refine iInf_le_of_le (fun y => (h₁ y + h₂ y) / 2) (iInf_le_of_le
+    ((hm₁.add hm₂).div_const 2) (iInf_le_of_le
+    (fun y => div_nonneg (add_nonneg (h0₁ y) (h0₂ y)) zero_le_two) (iInf_le_of_le ?_ le_rfl)))
+  intro x hx
+  rw [hk, BesselSpace.nonnegPotential_const_mul one_ne_zero (by norm_num)]
+  simp only
+  rw [nonnegPotential_add hm₁ h0₁ h0₂]
+  calc (1 : ℝ≥0∞) = ENNReal.ofReal (1 / 2) * (1 + 1) := by
+        rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one zero_le_one,
+          ← ENNReal.ofReal_mul (by norm_num)]
+        norm_num
+    _ ≤ _ := by gcongr; exacts [ha₁ x hx, ha₂ x (hS hx)]
 
 /-- **Subgoal** (P1.2d; parallelogram law in `L²`):
 `‖(f - g)/2‖² = (‖f‖² + ‖g‖²)/2 - ‖(f + g)/2‖²`, as real integrals of squares. -/

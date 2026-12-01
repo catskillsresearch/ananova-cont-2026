@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T21:26:01Z  
-**`sorry` occurrences:** 73 · 42 open · 38 blocked · 1248 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 42, 'blocked': 30, 'provisional': 5, 'done': 1162} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T21:27:45Z  
+**`sorry` occurrences:** 72 · 42 open · 37 blocked · 1249 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 42, 'blocked': 29, 'provisional': 5, 'done': 1163} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -193,7 +193,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace::BesselSpace.enorm_potential_le` | subgoal of Definition 2.5, Young: pointwise bound `|g_α ⋆ f(x | 0 |
 | blocked | `Bessel.Capacitability::besselCapacity.ballCapacity` | subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets | 2 |
 | open | `Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le` | subgoal of P1.2j; exceptional sets have small capacity | 1 |
-| blocked | `Bessel.Capacitability::besselCapacity.cauchySeq_admissible` | subgoal of P1.2e; near-optimal admissible functions are Cauchy | 1 |
+| open | `Bessel.Capacitability::besselCapacity.cauchySeq_admissible` | subgoal of P1.2e; near-optimal admissible functions are Cauchy | 1 |
 | open | `Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto` | subgoal of P1.2h; the limit's norm | 1 |
 | open | `Bessel.Capacitability::besselCapacity.exists_admissible_lt` | subgoal of P1.2a; unfolding the infimum | 1 |
 | blocked | `Bessel.Capacitability::besselCapacity.exists_ball_ne_zero` | subgoal of P1.6; reduction to a ball | 1 |
@@ -207,7 +207,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Capacitability::besselCapacity.integral_sq_half_sub` | subgoal of P1.2d; parallelogram law in `L²` | 0 |
 | open | `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure` | subgoal of P1.5a | 1 |
 | open | `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball` | subgoal of P1.4; Borel sets are analytic for the closed paving of the ball | 1 |
-| open | `Bessel.Capacitability::besselCapacity.le_midpoint` | subgoal of P1.2c; midpoints stay admissible | 1 |
+| done | `Bessel.Capacitability::besselCapacity.le_midpoint` | subgoal of P1.2c; midpoints stay admissible | 0 |
 | done | `Bessel.Capacitability::besselCapacity.nonnegPotential_add` | subgoal of P1.2b; potentials are additive | 0 |
 | done | `Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub` | subgoal of P1.2i; potentials are subadditive under perturbation | 0 |
 | open | `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` | subgoal of P1.2k; the limit is admissible off the exceptional set | 1 |
@@ -1316,7 +1316,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
-| blocked | `Bessel.Capacitability` |  | 18 | `Bessel.Capacitability::besselCapacity.ballCapacity`, `Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le`, `Bessel.Capacitability::besselCapacity.cauchySeq_admissible`, `Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto`, `Bessel.Capacitability::besselCapacity.exists_admissible_lt`, `Bessel.Capacitability::besselCapacity.exists_ball_ne_zero`, `Bessel.Capacitability::besselCapacity.exists_fast_subseq`, `Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball`, `Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact`, `Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq`, `Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.iUnion_monotone`, `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure`, `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball`, `Bessel.Capacitability::besselCapacity.le_midpoint`, `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` |
+| blocked | `Bessel.Capacitability` |  | 17 | `Bessel.Capacitability::besselCapacity.ballCapacity`, `Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le`, `Bessel.Capacitability::besselCapacity.cauchySeq_admissible`, `Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto`, `Bessel.Capacitability::besselCapacity.exists_admissible_lt`, `Bessel.Capacitability::besselCapacity.exists_ball_ne_zero`, `Bessel.Capacitability::besselCapacity.exists_fast_subseq`, `Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball`, `Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact`, `Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq`, `Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact`, `Bessel.Capacitability::besselCapacity.iUnion_monotone`, `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure`, `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball`, `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` |
 | blocked | `Bessel.FiniteEnergy` |  | 10 | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae`, `Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening`, `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq`, `Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero`, `Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening`, `Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos` |
 | done | `Bessel.HittingSteps` |  | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.Capacitability`, `Bessel.FiniteEnergy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
