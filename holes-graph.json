@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:15:17Z",
+ "updated": "2026-12-01T03:50:13Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 179,
  "counts": {
   "open": 60,
   "blocked": 132,
   "provisional": 19,
-  "done": 805
+  "done": 806
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 60,
   "blocked": 119,
   "provisional": 10,
-  "done": 729
+  "done": 730
  },
  "untagged": [],
  "legend": {
@@ -8032,7 +8032,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 134
+    "theorem": 135
    },
    "paperGoal": false,
    "verified": false,
@@ -8102,6 +8102,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
     "Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split",
     "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
@@ -10495,6 +10496,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_sin_mul_div_eq — subgoal of Theorem 2.6, T2.4c4: substitution `u = a r`: `∫_0^M sin(a r (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "label": "integral_sin_mul_exp_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du = (1 - e^{-Xt}(t sin X + cos X",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du = (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²)`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_sin_mul_exp_eq — subgoal of Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du = (1 - e^{-Xt}(t sin X + cos X (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
@@ -46495,6 +46529,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "kind": "hard"
   },
@@ -50267,6 +50306,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
@@ -72290,6 +72334,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "kind": "hard"
   },
@@ -75730,6 +75779,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
    "kind": "hard"
   },
@@ -77716,6 +77770,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
    "kind": "hard"
   },
   {
@@ -80225,6 +80284,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
   },
   {
@@ -81386,6 +81449,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign",
@@ -88561,6 +88628,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign"
   },
   {
@@ -89178,6 +89249,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

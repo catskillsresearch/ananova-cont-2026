@@ -1063,6 +1063,31 @@ theorem integral_ball_rieszKernel_sin_eq_sphere {d : ℕ} (hd : 0 < d) (j : Fin 
     (volume : Measure (Rd d))
   sorry
 
+/-- **Subgoal** (Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du =
+(1 - e^{-Xt}(t sin X + cos X)) / (1 + t²)`). -/
+theorem integral_sin_mul_exp_eq (t X : ℝ) :
+    ∫ u in (0 : ℝ)..X, Real.sin u * Real.exp (-u * t) =
+      (1 - Real.exp (-X * t) * (t * Real.sin X + Real.cos X)) / (1 + t ^ 2) := by
+  have h1 : 0 < 1 + t ^ 2 := by positivity
+  have hd : ∀ u ∈ Set.uIcc 0 X, HasDerivAt
+      (fun u => -(Real.exp (-u * t) * (t * Real.sin u + Real.cos u)) / (1 + t ^ 2))
+      (Real.sin u * Real.exp (-u * t)) u := by
+    intro u _
+    have := ((((hasDerivAt_id u).neg.mul_const t).exp).mul
+      (((Real.hasDerivAt_sin u).const_mul t).add (Real.hasDerivAt_cos u))).neg.div_const
+        (1 + t ^ 2)
+    convert this using 1
+    · rfl
+    · simp only [Pi.add_apply, Pi.neg_apply, id]
+      field_simp
+      ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous fun u => Real.sin u * Real.exp (-u * t)).intervalIntegrable _ _)]
+  simp only [neg_zero, zero_mul, Real.exp_zero, Real.sin_zero, Real.cos_zero, mul_zero, zero_add,
+    one_mul]
+  field_simp
+  ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
 theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by

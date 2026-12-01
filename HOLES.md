@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-11-29T01:15:17Z  
-**`sorry` occurrences:** 179 · 60 open · 132 blocked · 805 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 119, 'provisional': 10, 'done': 729} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T03:50:13Z  
+**`sorry` occurrences:** 179 · 60 open · 132 blocked · 806 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 60, 'blocked': 119, 'provisional': 10, 'done': 730} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -269,6 +269,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul` | subgoal of Theorem 2.6, T2.3: antisymmetry `∫ (R_j f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg` | subgoal of Theorem 2.6, T2.4c5: `∫_0^{-X} sin u / u du = -∫_0^X sin u / u du` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq` | subgoal of Theorem 2.6, T2.4c4: substitution `u = a r`: `∫_0^M sin(a r | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_exp_eq` | subgoal of Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du = (1 - e^{-Xt}(t sin X + cos X | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign` | subgoal of Theorem 2.6, T2.4c8: spherical identity `c_d ∫_{S^{d-1}} ω_j (π/2 | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_sub_setIntegral_split` | subgoal of Theorem 2.6, T2.4d5: splitting `∫ k J - ∫_B k s = ∫_B k (J - s | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero` | subgoal of Theorem 2.6, T7.1a: Lebesgue measure on the point `ℝ⁰` is a probability measure, `|ℝ⁰| = 1` | 0 |
