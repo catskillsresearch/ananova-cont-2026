@@ -321,8 +321,50 @@ theorem le_exitTime_iff_rat (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) (ω : Canon
     ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
       ∀ n : ℕ, ∃ m : ℕ, ∀ q : ℚ, 0 ≤ (q : ℝ) → (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
         ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1) := by
-  have := @le_exitTime_iff
-  sorry
+  rw [le_exitTime_iff R ht.1 ω]
+  have hp := theorem_5_2.continuousOn_path ω
+  have hpos : ∀ k : ℕ, (0 : ℝ) < 1 / ((k : ℝ) + 1) := fun k => Nat.one_div_pos_of_nat
+  constructor
+  · intro h n
+    set a : ℝ := t - 1 / ((n : ℝ) + 1) with ha
+    have hat : a < t := by rw [ha]; linarith [hpos n]
+    rcases lt_or_ge a 0 with ha0 | ha0
+    · exact ⟨0, fun q hq hqa => absurd (hq.trans hqa) (not_le.2 ha0)⟩
+    -- the maximum of `|B|` on the compact `[0, a] ⊆ [0, t)` is `< R`
+    have hsub : Icc 0 a ⊆ Icc 0 T := Icc_subset_Icc_right (hat.le.trans ht.2)
+    obtain ⟨s, hs, hmax⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.2 ha0)
+      ((hp.mono hsub).norm)
+    have hM : ‖CanonicalWienerSpace.path ω s‖ < R := h s hs.1 (hs.2.trans_lt hat)
+    obtain ⟨m, hm⟩ := exists_nat_one_div_lt (sub_pos.2 hM)
+    refine ⟨m, fun q hq hqa => ?_⟩
+    have := hmax ⟨hq, hqa⟩
+    change ‖CanonicalWienerSpace.path ω q‖ ≤ _
+    simp only [mem_ofPred_eq] at this
+    linarith
+  · intro h s hs hst
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 hst)
+    obtain ⟨m, hm⟩ := h n
+    set a : ℝ := t - 1 / ((n : ℝ) + 1) with ha
+    have hsa : s < a := by rw [ha]; linarith
+    have ha0 : 0 < a := hs.trans_lt hsa
+    have hsub : Icc 0 a ⊆ Icc 0 T :=
+      Icc_subset_Icc_right ((by rw [ha]; linarith [hpos n] : a ≤ t).trans
+        ht.2)
+    -- rational times are dense in `[0, a]`, and `|B|` is continuous there
+    have hcl := ((hp.mono hsub).norm).preimage_isClosed_of_isClosed isClosed_Icc
+      (isClosed_Iic (a := R - 1 / ((m : ℝ) + 1)))
+    have hQ : Icc 0 a ∩ range ((↑) : ℚ → ℝ) ⊆
+        Icc 0 a ∩ (fun u => ‖CanonicalWienerSpace.path ω u‖) ⁻¹' Iic (R - 1 / ((m : ℝ) + 1)) := by
+      rintro u ⟨hu, q, rfl⟩
+      exact ⟨hu, hm q hu.1 hu.2⟩
+    have hd : Icc 0 a ⊆ closure (Icc 0 a ∩ range ((↑) : ℚ → ℝ)) := by
+      have h1 : closure (Ioo 0 a) ⊆ closure (Icc 0 a ∩ range ((↑) : ℚ → ℝ)) := by
+        refine closure_minimal ?_ isClosed_closure
+        refine (Rat.denseRange_cast.open_subset_closure_inter isOpen_Ioo).trans ?_
+        exact closure_mono (inter_subset_inter_left _ Ioo_subset_Icc_self)
+      rwa [closure_Ioo ha0.ne] at h1
+    have hs' := (closure_minimal hQ hcl) (hd ⟨hs, hsa.le⟩)
+    exact lt_of_le_of_lt hs'.2 (by linarith [hpos m])
 
 /-- **Subgoal** (P53.C, `τ_R` is a stopping time): `{t ≤ τ_R} ∈ 𝓕_t` for `t ∈ [0, T]` (it is
 `⋂_{s < t rational} {|B(s)| < R}` up to the path's continuity). -/
