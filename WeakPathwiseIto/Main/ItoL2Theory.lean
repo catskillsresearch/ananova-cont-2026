@@ -2064,6 +2064,76 @@ theorem isL2ItoIntegral_congr_ae (x : Rd d) {H : ℝ → CanonicalWienerSpace d 
   filter_upwards [h] with ω hω
   simp only [Pi.sub_apply, hω]
 
+/-- **Subgoal** (L2.Ea, linearity of the `L²` integral): `∫_0^t H dB = I` and
+`∫_0^t H' dB = I'` give `∫_0^t (H - H') dB = I - I'` (merged-grid approximants). -/
+theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
+    {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
+    (hI' : IsL2ItoIntegral x H' t I') :
+    IsL2ItoIntegral x (fun u ω => H u ω - H' u ω) t (I - I') := by
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  obtain ⟨hH, hI2, hE, k, s, ξ, hs, hξ, hξ2, hD, hL⟩ := hI
+  obtain ⟨hH', hI2', hE', k', s', ξ', hs', hξ', hξ2', hD', hL'⟩ := hI'
+  choose k'' s'' ξ'' hm h0 hl hξ'' hξ2'' hInt hVal using fun n =>
+    exists_elementary_sub x (hs n).1 (hs n).2.1 (hs n).2.2 (hs' n).1 (hs' n).2.1 (hs' n).2.2
+      (hξ n) (hξ' n) (hξ2 n) (hξ2' n)
+  have hHH : IsProgressive (fun u ω => H u ω - H' u ω) := fun r hr => (hH r hr).sub (hH' r hr)
+  have h0p : IsProgressive (fun (_ : ℝ) (_ : CanonicalWienerSpace d T) => (0 : Rd d)) :=
+    fun _ _ => measurable_const
+  -- squared triangle inequality in `L²(dℙ ⊗ ds)` on `(0, t]`
+  have htri : ∀ {f g h : ℝ → CanonicalWienerSpace d T → Rd d}, IsProgressive f →
+      IsProgressive g →
+      ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖f u ω - h u ω‖ₑ ^ 2) ∂P ≤
+        2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖f u ω - g u ω‖ₑ ^ 2) ∂P +
+          2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖g u ω - h u ω‖ₑ ^ 2) ∂P := by
+    intro f g h hf hg
+    have hm := aemeasurable_lintegral_sub_of_isProgressive x t hf hg
+    exact lintegral_sub_sq_le_two_mul P (volume.restrict (Ioc 0 t)) hm.1 hm.2
+  refine ⟨hHH, hI2.sub hI2', ?_, k'', s'', ξ'', fun n => ⟨hm n, h0 n, hl n⟩, hξ'', hξ2'', ?_, ?_⟩
+  · -- finite energy
+    refine lt_of_le_of_lt (htri (g := fun _ _ => 0) hH h0p) ?_
+    have f1 : ∀ ω, (∫⁻ u in Ioc 0 t, ‖H u ω - 0‖ₑ ^ 2) = ∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2 :=
+      fun ω => by simp
+    have f2 : ∀ ω, (∫⁻ u in Ioc 0 t, ‖(0 : Rd d) - H' u ω‖ₑ ^ 2) =
+        ∫⁻ u in Ioc 0 t, ‖H' u ω‖ₑ ^ 2 := fun ω => by simp
+    simp only [f1, f2]
+    exact ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top (by simp) hE,
+      ENNReal.mul_lt_top (by simp) hE'⟩
+  · -- the integrands converge
+    have hb : ∀ n, ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue (s'' n) (ξ'' n) u ω -
+        (H u ω - H' u ω)‖ₑ ^ 2) ∂P ≤
+        2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω -
+          H u ω‖ₑ ^ 2) ∂P +
+        2 * ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue (s' n) (ξ' n) u ω -
+          H' u ω‖ₑ ^ 2) ∂P := by
+      intro n
+      have h := htri (f := IsItoIntegral.elementaryValue (s'' n) (ξ'' n))
+        (g := fun u ω => H u ω - IsItoIntegral.elementaryValue (s' n) (ξ' n) u ω)
+        (h := fun u ω => H u ω - H' u ω) (isProgressive_elementaryValue (hξ'' n))
+        (fun r hr => (hH r hr).sub (isProgressive_elementaryValue (hξ' n) r hr))
+      refine h.trans (le_of_eq ?_)
+      congr 2
+      · refine lintegral_congr fun ω => lintegral_congr fun u => ?_
+        rw [hVal n u ω]; congr 2; abel
+      · refine lintegral_congr fun ω => lintegral_congr fun u => ?_
+        rw [enorm_sub_rev]; congr 2; abel
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => bot_le) hb
+    simpa using (ENNReal.Tendsto.const_mul hD (Or.inr (by norm_num : (2 : ℝ≥0∞) ≠ ⊤))).add
+      (ENNReal.Tendsto.const_mul hD' (Or.inr (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)))
+  · -- the integrals converge
+    have hb : ∀ n, eLpNorm (IsItoIntegral.elementaryIntegral (s'' n) (ξ'' n) - (I - I')) 2 P ≤
+        eLpNorm (IsItoIntegral.elementaryIntegral (s n) (ξ n) - I) 2 P +
+          eLpNorm (IsItoIntegral.elementaryIntegral (s' n) (ξ' n) - I') 2 P := by
+      intro n
+      have he : IsItoIntegral.elementaryIntegral (s'' n) (ξ'' n) - (I - I') =
+          (IsItoIntegral.elementaryIntegral (s n) (ξ n) - I) -
+            (IsItoIntegral.elementaryIntegral (s' n) (ξ' n) - I') := by
+        funext ω; simp only [Pi.sub_apply, hInt n ω]; ring
+      rw [he]
+      exact eLpNorm_sub_le one_le_two
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => bot_le) hb
+    simpa using hL.add hL'
+
+
 /-- **Subgoal** (L2.E, continuous version): the `L²` integral process has a version with
 continuous paths on `[0, T]` (elementary integral processes are continuous; Doob's `L²`
 inequality and Borel–Cantelli along a fast subsequence give uniform convergence). -/

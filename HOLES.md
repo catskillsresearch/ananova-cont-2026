@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:33:50Z  
-**`sorry` occurrences:** 105 · 34 open · 82 blocked · 930 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 34, 'blocked': 71, 'provisional': 8, 'done': 852} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:37:10Z  
+**`sorry` occurrences:** 105 · 34 open · 82 blocked · 931 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 34, 'blocked': 71, 'provisional': 8, 'done': 853} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -448,6 +448,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.iSup_sq_eq` | subgoal of L2.BDG, `(max_j a_j | 0 |
 | done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae` | subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary` | subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB` | 0 |
+| done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub` | subgoal of L2.Ea, linearity of the `L²` integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique` | subgoal of L2.M, uniqueness | 0 |
 | done | `Main.ItoL2Theory::itoL2.isProgressive_elementaryValue` | subgoal of L2.M, elementary integrands are progressive | 0 |
 | done | `Main.ItoL2Theory::itoL2.isProgressive_movingAverage` | subgoal of L2.E, the moving average of a bounded progressive process is progressive | 0 |

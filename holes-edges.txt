@@ -2573,6 +2573,7 @@ Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.iSup_sq_eq
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
+Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isProgressive_elementaryValue
 Main.DoobL2 -hard-> Main.ItoL2Theory::itoL2.isProgressive_movingAverage
@@ -2896,6 +2897,7 @@ Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.iSup_sq_eq
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
+Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isProgressive_elementaryValue
 Main.IsL2ItoIntegral -hard-> Main.ItoL2Theory::itoL2.isProgressive_movingAverage
@@ -3137,6 +3139,8 @@ Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.ItoL2Theory::ito
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz
+Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -hard-> Main.ItoL2Theory
+Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
@@ -3598,6 +3602,7 @@ Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.iSup_sq_eq
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
+Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isProgressive_elementaryValue
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.isProgressive_movingAverage
@@ -4571,6 +4576,7 @@ Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.iSup_sq_eq
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
+Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isProgressive_elementaryValue
 Main.Theorem52PathSteps -hard-> Main.ItoL2Theory::itoL2.isProgressive_movingAverage
