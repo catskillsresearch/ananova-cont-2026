@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:05:12Z  
-**`sorry` occurrences:** 116 · 38 open · 90 blocked · 913 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 38, 'blocked': 78, 'provisional': 9, 'done': 836} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:06:51Z  
+**`sorry` occurrences:** 115 · 37 open · 90 blocked · 914 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 37, 'blocked': 78, 'provisional': 9, 'done': 837} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -639,7 +639,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero` | subgoal of Remark 5.4 not implied, N3.2: `F = 0` off `B_2` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff` | subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.exponents` | subgoal of Remark 5.4 not implied, N1.1: the exponents: `p(6 + s | 0 |
-| open | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top` | subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p | 1 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top` | subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p | 0 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top` | subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 | 1 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm` | subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d` | 0 |
@@ -1103,7 +1103,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54NotImplied`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample`, `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
-| blocked | `Main.Remark54NotImplied` |  | 4 | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` |
+| blocked | `Main.Remark54NotImplied` |  | 3 | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` |
 | blocked | `Main.Remark54Sufficient` |  | 6 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |

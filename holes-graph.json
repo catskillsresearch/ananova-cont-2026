@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:05:12Z",
+ "updated": "2026-12-01T07:06:51Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 116,
+ "sorryCount": 115,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 90,
   "provisional": 18,
-  "done": 913
+  "done": 914
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 78,
   "provisional": 9,
-  "done": 836
+  "done": 837
  },
  "untagged": [],
  "legend": {
@@ -25940,10 +25940,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
     "gagliardo_near_lt_top",
-    "gagliardo_far_lt_top",
     "memW2PlusS_counterexample",
     "memW2Plus_counterexample"
    ],
@@ -26007,12 +26006,11 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample"
    ],
-   "detail": "4 sorry: gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample"
+   "detail": "3 sorry: gagliardo_near_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26367,10 +26365,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.gagliardo_far_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26379,17 +26375,12 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p)`, N1.4 with `σ = sp = 3/4`, N6.1, `|x|^{-9 - 0.75}` integrable)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -26400,25 +26391,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.gagliardo_far_lt_top — subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 75.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "73 tokens; 2 binders; cites 5; heavy: Gagliardo",
-    "features": {
-     "tokens": 73,
-     "binders": 2,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "Gagliardo"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.gagliardo_far_lt_top — subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
@@ -27071,7 +27044,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27136,15 +27108,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2Plus_counterexample — subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 22.3,
+    "score": 20.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "8 tokens; 0 binders; cites 2; 2 more unfinished underneath",
+    "reason": "8 tokens; 0 binders; cites 2; 1 more unfinished underneath",
     "features": {
      "tokens": 8,
      "binders": 0,
      "uses": 2,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -61116,11 +61088,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
    "kind": "uses"
   },
@@ -61158,11 +61125,6 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
@@ -61243,11 +61205,6 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
@@ -61418,11 +61375,6 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
@@ -87437,6 +87389,10 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le"
   },
   {
@@ -87465,10 +87421,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
   },
   {
@@ -87482,10 +87434,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
@@ -87526,10 +87474,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
@@ -87598,10 +87542,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
@@ -92178,7 +92118,7 @@
    "T2": 0,
    "T3": 12,
    "T4": 18,
-   "T5": 8
+   "T5": 7
   },
   "blocked": {
    "T1": 1,

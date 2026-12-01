@@ -1184,11 +1184,92 @@ theorem gagliardo_far_lt_top :
     (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖},
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
           (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
-  have := @norm_hessian_counterexample_le
-  have := @lintegral_kernel_tail
-  have := @integrableOn_ball_rpow
-  have := @exponents
-  sorry
+  have hAm : Measurable (fderiv ℝ (gradient counterexample)) := measurable_fderiv ℝ _
+  set e : ℝ := (1 / 2 : ℝ) * (3 / 2) + 10 with hedef
+  set a : Rd 10 → ℝ≥0∞ := fun z => ‖fderiv ℝ (gradient counterexample) z‖ₑ ^ (3 / 2 : ℝ)
+    with hadef
+  have ham : Measurable a := hAm.enorm.pow_const _
+  set S : Set (Rd 10 × Rd 10) := {q | ‖q.1‖ / 2 ≤ ‖q.2 - q.1‖} with hSdef
+  have hSm : MeasurableSet S :=
+    measurableSet_le (measurable_fst.norm.div_const _) (measurable_snd.sub measurable_fst).norm
+  have hkm : Measurable fun q : Rd 10 × Rd 10 => ‖q.2 - q.1‖ₑ ^ (-e) :=
+    (measurable_snd.sub measurable_fst).enorm.pow_const _
+  set Φ1 : Rd 10 × Rd 10 → ℝ≥0∞ := S.indicator fun q => a q.1 * ‖q.2 - q.1‖ₑ ^ (-e) with hΦ1
+  set Φ2 : Rd 10 × Rd 10 → ℝ≥0∞ := S.indicator fun q => a q.2 * ‖q.2 - q.1‖ₑ ^ (-e) with hΦ2
+  have hΦ1m : Measurable Φ1 := ((ham.comp measurable_fst).mul hkm).indicator hSm
+  have hΦ2m : Measurable Φ2 := ((ham.comp measurable_snd).mul hkm).indicator hSm
+  set k : ℝ≥0∞ := 2 ^ ((3 / 2 : ℝ) - 1) with hkdef
+  have hk : k ≠ ⊤ := by simp [hkdef]
+  -- pointwise: `|A x - A y|^p ≤ 2^{p-1} (|A x|^p + |A y|^p)`
+  have hpt : ∀ x y : Rd 10, {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖}.indicator (fun y =>
+      ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ e) y ≤ k * (Φ1 (x, y) + Φ2 (x, y)) := by
+    intro x y
+    by_cases hy : y ∈ {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖}
+    · have hq : (x, y) ∈ S := hy
+      rw [indicator_of_mem hy, hΦ1, hΦ2, indicator_of_mem hq, indicator_of_mem hq]
+      simp only
+      rw [edist_eq_enorm_sub, enorm_sub_rev x y, div_eq_mul_inv, ← ENNReal.rpow_neg,
+        ← add_mul, ← mul_assoc]
+      gcongr
+      calc ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+            (3 / 2 : ℝ)
+          ≤ (a x ^ (2 / 3 : ℝ) + a y ^ (2 / 3 : ℝ)) ^ (3 / 2 : ℝ) := by
+            gcongr
+            simp only [hadef, ← ENNReal.rpow_mul]
+            norm_num
+            exact enorm_sub_le
+        _ ≤ k * ((a x ^ (2 / 3 : ℝ)) ^ (3 / 2 : ℝ) + (a y ^ (2 / 3 : ℝ)) ^ (3 / 2 : ℝ)) :=
+            ENNReal.rpow_add_le_mul_rpow_add_rpow _ _ (by norm_num)
+        _ = k * (a x + a y) := by
+            simp only [← ENNReal.rpow_mul]; norm_num
+    · rw [indicator_of_notMem hy]; exact bot_le
+  -- the two halves
+  have hT1 : ∫⁻ x, ∫⁻ y, Φ1 (x, y) < ⊤ := by
+    refine lt_of_le_of_lt (le_of_eq ?_) (lintegral_hessian_mul_tail_lt_top (c := 2) two_pos)
+    refine lintegral_congr fun x => ?_
+    have hSx : MeasurableSet {w : Rd 10 | ‖x‖ / 2 ≤ ‖w - x‖} :=
+      measurableSet_le measurable_const (measurable_norm.comp (measurable_id.sub_const x))
+    rw [← lintegral_const_mul' _ _
+      (ENNReal.rpow_ne_top_of_nonneg (by norm_num) enorm_ne_top), ← lintegral_indicator hSx]
+    refine lintegral_congr fun y => ?_
+    by_cases hy : y ∈ {w : Rd 10 | ‖x‖ / 2 ≤ ‖w - x‖}
+    · rw [hΦ1, indicator_of_mem (show (x, y) ∈ S from hy), indicator_of_mem hy]
+    · rw [hΦ1, indicator_of_notMem (show (x, y) ∉ S from hy), indicator_of_notMem hy]
+  have hT2 : ∫⁻ x, ∫⁻ y, Φ2 (x, y) < ⊤ := by
+    rw [lintegral_lintegral_swap (f := fun x y => Φ2 (x, y)) (by exact hΦ2m.aemeasurable)]
+    refine lt_of_le_of_lt ?_ (lintegral_hessian_mul_tail_lt_top (c := 3) three_pos)
+    refine lintegral_mono fun y => ?_
+    have hSy : MeasurableSet {w : Rd 10 | ‖y‖ / 3 ≤ ‖w - y‖} :=
+      measurableSet_le measurable_const (measurable_norm.comp (measurable_id.sub_const y))
+    rw [← lintegral_const_mul' _ _
+      (ENNReal.rpow_ne_top_of_nonneg (by norm_num) enorm_ne_top), ← lintegral_indicator hSy]
+    refine lintegral_mono fun x => ?_
+    by_cases hx : (x, y) ∈ S
+    · have hx' : x ∈ {w : Rd 10 | ‖y‖ / 3 ≤ ‖w - y‖} := by
+        have h1 : ‖x‖ / 2 ≤ ‖y - x‖ := hx
+        have h2 := norm_sub_le_norm_sub_add_norm_sub y x 0
+        simp only [sub_zero] at h2
+        show ‖y‖ / 3 ≤ ‖x - y‖
+        rw [norm_sub_rev x y]; linarith
+      rw [hΦ2, indicator_of_mem hx, indicator_of_mem hx', enorm_sub_rev y x]
+    · rw [hΦ2, indicator_of_notMem hx]; exact bot_le
+  calc (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖},
+        ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ e)
+      ≤ ∫⁻ x, ∫⁻ y, k * (Φ1 (x, y) + Φ2 (x, y)) := by
+        refine lintegral_mono fun x => ?_
+        have hSx : MeasurableSet {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖} :=
+          measurableSet_le measurable_const (measurable_norm.comp (measurable_id.sub_const x))
+        rw [← lintegral_indicator hSx]
+        exact lintegral_mono fun y => hpt x y
+    _ = k * ((∫⁻ x, ∫⁻ y, Φ1 (x, y)) + ∫⁻ x, ∫⁻ y, Φ2 (x, y)) := by
+        rw [← lintegral_add_left (f := fun x => ∫⁻ y, Φ1 (x, y)) hΦ1m.lintegral_prod_right',
+          ← lintegral_const_mul' _ _ hk]
+        refine lintegral_congr fun x => ?_
+        rw [lintegral_const_mul' _ _ hk,
+          lintegral_add_left (f := fun y => Φ1 (x, y)) (hΦ1m.comp measurable_prodMk_left)]
+    _ < ⊤ := ENNReal.mul_lt_top hk.lt_top (ENNReal.add_lt_top.2 ⟨hT1, hT2⟩)
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10})`). -/
 theorem memW2PlusS_counterexample : MemW2PlusS (1 / 2) (3 / 2) counterexample := by
