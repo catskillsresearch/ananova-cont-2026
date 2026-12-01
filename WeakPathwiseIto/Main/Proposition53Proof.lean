@@ -841,11 +841,104 @@ theorem ae_eq_zero_of_eq_zero_before_exitTime (x : Rd d) {H : ℝ → CanonicalW
     {t : ℝ} (ht : t ∈ Icc 0 T) {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω → I ω = 0 := by
-  have := @measurableSet_le_exitTime
-  have := @itoL2.exists_truncated_elementary
-  have := @itoL2.isL2ItoIntegral_unique
-  have := @itoL2.condExp_isL2ItoIntegral
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hHp := hI.1
+  have hI2 := hI.2.1
+  have hE := hI.2.2.1
+  -- fine approximations, then stop them at `τ_R`
+  obtain ⟨k, s, ξ, hs, hξ, hξ2, hmesh, hD, hL⟩ := exists_fine_elementary x ht.1 hI
+  choose ξ' hξ' hξ2' hzero hval using fun n =>
+    exists_stopped_elementary x hH (hs n).1 (hs n).2.1 (hs n).2.2 (hmesh n) (hξ n) (hξ2 n)
+  set A : Set (CanonicalWienerSpace d T) :=
+    {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω} with hAdef
+  have hA : MeasurableSet A := itoL2.naturalSigma_le t _ (measurableSet_le_exitTime R ht)
+  set E : ℕ → CanonicalWienerSpace d T → ℝ := fun n =>
+    IsItoIntegral.elementaryIntegral (s n) (ξ n) with hEdef
+  set E' : ℕ → CanonicalWienerSpace d T → ℝ := fun n =>
+    IsItoIntegral.elementaryIntegral (s n) (ξ' n) with hE'def
+  set V : ℕ → ℝ → CanonicalWienerSpace d T → Rd d := fun n =>
+    IsItoIntegral.elementaryValue (s n) (ξ n) with hVdef
+  set V' : ℕ → ℝ → CanonicalWienerSpace d T → Rd d := fun n =>
+    IsItoIntegral.elementaryValue (s n) (ξ' n) with hV'def
+  set D : ℕ → ℝ≥0∞ := fun n =>
+    ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖V n u ω - H u ω‖ₑ ^ 2) ∂P with hDdef
+  set W : ℕ → ℝ≥0∞ := fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+    (if CanonicalWienerSpace.exitTime R ω < ENNReal.ofReal u ∧
+        ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω + ENNReal.ofReal (t / 2 ^ n)
+      then ‖H u ω‖ₑ ^ 2 else 0)) ∂P with hWdef
+  have hδ : Tendsto (fun n : ℕ => t / 2 ^ n) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
+  have hW : Tendsto W atTop (𝓝 0) := tendsto_lintegral_exitTime_window x R hHp hE hδ
+  have hEm : ∀ n, MemLp (E n) 2 P := fun n =>
+    itoL2.memLp_elementaryIntegral x (hs n).1 (hs n).2.1 ((hs n).2.2.le.trans ht.2) (hξ n)
+      (hξ2 n)
+  have he : Tendsto (fun n => ∫⁻ ω, ‖E n ω - I ω‖ₑ ^ 2 ∂P) atTop (𝓝 0) := by
+    have h := ((ENNReal.continuous_pow 2).tendsto 0).comp hL
+    simp only [Function.comp_def, zero_pow two_ne_zero] at h
+    refine h.congr fun n => ?_
+    rw [itoL2.eLpNorm_two_sq P _ ((hEm n).sub hI2).aestronglyMeasurable]
+    rfl
+  -- `E ∫_A |I|² ≤ 2 E|E_n - I|² + 2 (2 D_n + 2 (D_n + W_n))`
+  set c : ℝ≥0∞ := ∫⁻ ω, A.indicator (fun ω => ‖I ω‖ₑ ^ 2) ω ∂P with hc
+  have hb : ∀ n, c ≤ 2 * ∫⁻ ω, ‖E n ω - I ω‖ₑ ^ 2 ∂P + 2 * (2 * D n + 2 * (D n + W n)) := by
+    intro n
+    have h1 : ∀ ω, A.indicator (fun ω => ‖I ω‖ₑ ^ 2) ω ≤
+        2 * ‖E n ω - I ω‖ₑ ^ 2 + 2 * ‖E n ω - E' n ω‖ₑ ^ 2 := by
+      intro ω
+      by_cases hω : ω ∈ A
+      · rw [indicator_of_mem hω]
+        have h0 : E' n ω = 0 := hzero n ω hω
+        have hle : ‖I ω‖ₑ ≤ ‖E n ω - I ω‖ₑ + ‖E n ω - E' n ω‖ₑ := by
+          calc ‖I ω‖ₑ = ‖(E n ω - E' n ω) - (E n ω - I ω)‖ₑ := by rw [h0]; ring_nf
+            _ ≤ ‖E n ω - E' n ω‖ₑ + ‖E n ω - I ω‖ₑ := enorm_sub_le
+            _ = _ := add_comm _ _
+        exact (pow_le_pow_left₀ bot_le hle 2).trans (itoL2.ennreal_add_sq_le _ _)
+      · rw [indicator_of_notMem hω]; exact bot_le
+    have hmE : AEMeasurable (fun ω => 2 * ‖E n ω - I ω‖ₑ ^ 2) P :=
+      (((hEm n).sub hI2).aestronglyMeasurable.aemeasurable.enorm.pow_const 2).const_mul _
+    have h2 : ∫⁻ ω, ‖E n ω - E' n ω‖ₑ ^ 2 ∂P =
+        ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖V n u ω - V' n u ω‖ₑ ^ 2) ∂P :=
+      itoL2.lintegral_elementaryIntegral_sub_sq x ht (hs n).1 (hs n).2.1 (hs n).2.2 (hs n).1
+        (hs n).2.1 (hs n).2.2 (hξ n) (hξ' n) (hξ2 n) (hξ2' n)
+    have hm := itoL2.aemeasurable_lintegral_sub_of_isProgressive x t
+      (itoL2.isProgressive_elementaryValue (hξ n)) hHp
+    have h3 := itoL2.lintegral_sub_sq_le_two_mul P (volume.restrict (Ioc 0 t))
+      (f := V n) (g := H) (h := V' n) hm.1 hm.2
+    have h4 : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω - V' n u ω‖ₑ ^ 2) ∂P ≤ D n + W n := by
+      calc ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω - V' n u ω‖ₑ ^ 2) ∂P
+          ≤ ∫⁻ ω, (∫⁻ u in Ioc 0 t, (‖V n u ω - H u ω‖ₑ ^ 2 +
+              (if CanonicalWienerSpace.exitTime R ω < ENNReal.ofReal u ∧
+                ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω + ENNReal.ofReal (t / 2 ^ n)
+              then ‖H u ω‖ₑ ^ 2 else 0))) ∂P := by
+            refine lintegral_mono fun ω => lintegral_mono fun u => ?_
+            rw [enorm_sub_rev]
+            exact hval n u ω
+        _ = D n + W n := by
+            rw [← lintegral_add_left' hm.1]
+            refine lintegral_congr fun ω => ?_
+            exact lintegral_add_left' (hm.2 ω) _
+    calc c ≤ ∫⁻ ω, (2 * ‖E n ω - I ω‖ₑ ^ 2 + 2 * ‖E n ω - E' n ω‖ₑ ^ 2) ∂P :=
+          lintegral_mono h1
+      _ = 2 * ∫⁻ ω, ‖E n ω - I ω‖ₑ ^ 2 ∂P + 2 * ∫⁻ ω, ‖E n ω - E' n ω‖ₑ ^ 2 ∂P := by
+          rw [lintegral_add_left' hmE, lintegral_const_mul' _ _ (by simp),
+            lintegral_const_mul' _ _ (by simp)]
+      _ ≤ _ := by
+          rw [h2]
+          gcongr
+          exact h3.trans (by gcongr)
+  have hlim : Tendsto (fun n => 2 * ∫⁻ ω, ‖E n ω - I ω‖ₑ ^ 2 ∂P +
+      2 * (2 * D n + 2 * (D n + W n))) atTop (𝓝 0) := by
+    have h2 : (2 : ℝ≥0∞) ≠ ⊤ := by simp
+    simpa using (ENNReal.Tendsto.const_mul he (Or.inr h2)).add
+      (ENNReal.Tendsto.const_mul ((ENNReal.Tendsto.const_mul hD (Or.inr h2)).add
+        (ENNReal.Tendsto.const_mul (hD.add hW) (Or.inr h2))) (Or.inr h2))
+  have hc0 : c = 0 := le_antisymm (ge_of_tendsto' hlim hb) bot_le
+  have hmI : AEMeasurable (A.indicator fun ω => ‖I ω‖ₑ ^ 2) P :=
+    (hI2.aestronglyMeasurable.aemeasurable.enorm.pow_const 2).indicator hA
+  filter_upwards [(lintegral_eq_zero_iff' hmI).1 hc0] with ω hω hωA
+  rw [Pi.zero_apply, indicator_of_mem (show ω ∈ A from hωA)] at hω
+  simpa using hω
 
 /-- **Subgoal** (P53.C/D, indistinguishability from fixed times): two almost surely continuous
 processes that agree almost surely on `{t ≤ σ}` for each `t ∈ [0, T]` agree almost surely
