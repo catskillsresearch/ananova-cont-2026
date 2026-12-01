@@ -153,6 +153,43 @@ theorem lintegral_path_indicator_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : 
   · simp [indicator_of_notMem hxK]
 
 
+/-- **Subgoal** (Lemma B.2, P0.a; Lemma B.1 for `[0, ∞]`-valued `f`): for measurable `f`
+with `∫ f < ∞`, there is a polar `E` with `∫ f(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E`
+(B.1 applied to `f.toReal`). -/
+theorem exists_polar_lintegral_potential_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
+    (hfi : ∫⁻ x, f x < ∞) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+      ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+  have := @lemma_B_1.proof
+  sorry
+
+/-- **Subgoal** (Lemma B.2, P0.b; estimate (36) and Markov): for `d ≥ 1`, if
+`∫_{K_R} f ν(|x - x₀|) < ∞` then `∫_0^T 1_{K_R} f(B(t)) dt < ∞` `P_{x₀}`-almost surely. -/
+theorem ae_lintegral_path_ball_lt_top (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) {f : Rd d → ℝ≥0∞}
+    (hf : Measurable f) (hfin : ∫⁻ x in Metric.ball (0 : Rd d) R,
+      f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
+        (CanonicalWienerSpace.path ω t) < ∞ := by
+  have := @lintegral_path_indicator_le_potential
+  sorry
+
+/-- **Subgoal** (Lemma B.2, P0.c): on `Ω_R` (the path stays in `K_R`),
+`∫_0^T f(B) = ∫_0^T 1_{K_R} f(B)`. -/
+theorem lintegral_path_eq_indicator_ball (ω : CanonicalWienerSpace d T) (R : ℕ) (f : Rd d → ℝ≥0∞)
+    (hω : ∀ t ∈ Icc 0 T, CanonicalWienerSpace.path ω t ∈ Metric.ball (0 : Rd d) R) :
+    ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) =
+      ∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
+        (CanonicalWienerSpace.path ω t) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, P0.d; `d = 0`): `ℝ^0` is a point, so `∫ f < ∞` forces `f(0) < ∞` and
+`∫_0^T f(B(t)) dt = T f(0) < ∞` for every path. -/
+theorem lintegral_path_lt_top_of_dim_zero (hd : d = 0) {f : Rd d → ℝ≥0∞} (hfi : ∫⁻ x, f x < ∞)
+    (ω : CanonicalWienerSpace d T) :
+    ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
+  sorry
+
 /-- **Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's
 `h̃`), `∫_0^T f(B(t)) dt < ∞` almost surely for every starting point outside a polar set
 `E⁰ = ⋃_R E⁰_R` (Lemma B.1 for `f 1_{K_R}` and estimate (36)). -/
@@ -161,10 +198,11 @@ theorem exists_polar_lintegral_path_lt_top {f : Rd d → ℝ≥0∞} (hf : Measu
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
         ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
-  have := @lintegral_path_indicator_le_potential
+  have := @exists_polar_lintegral_potential_lt_top
+  have := @ae_lintegral_path_ball_lt_top
+  have := @lintegral_path_eq_indicator_ball
+  have := @lintegral_path_lt_top_of_dim_zero
   have := @exists_ball_path
-  have := @lemma_B_1.proof
-  have := @IsBrownianPolar.iUnion
   sorry
 
 /-- **Subgoal** (Lemma B.2, B2.Ma; P3.2b and M2 on rectangles): for `0 < s < t ≤ T`,

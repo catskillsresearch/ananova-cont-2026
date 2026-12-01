@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T23:54:44Z",
+ "updated": "2026-12-01T23:57:23Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 1,
+   "T2": 3,
    "T3": 4,
    "T4": 6,
    "T5": 0
@@ -14,10 +14,46 @@
    "T2": 0,
    "T3": 0,
    "T4": 2,
-   "T5": 3
+   "T5": 4
   }
  },
  "open": [
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball",
+   "score": 13.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "85 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 85,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, P0.c"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero",
+   "score": 21.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "53 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 53,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, P0.d; `d = 0`"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -35,6 +71,24 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "71 tokens; 4 binders; cites 1",
+   "features": {
+    "tokens": 71,
+    "binders": 4,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, P0.a; Lemma B.1 for `[0, ∞]`-valued `f`"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -147,6 +201,26 @@
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "score": 59.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 1; heavy: estimate (3",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, P0.b; estimate (36"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "score": 61.2,
    "tier": "T4",
@@ -203,26 +277,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
-   "score": 71.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "58 tokens; 4 binders; cites 4; heavy: estimate (3",
-   "features": {
-    "tokens": 58,
-    "binders": 4,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [
-     "estimate (3"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, first claim"
   }
  ],
  "blocked": [
@@ -268,16 +322,36 @@
    "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
   },
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 85.0,
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "score": 75.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; assembly step",
+   "reason": "58 tokens; 4 binders; cites 5; heavy: estimate (3",
+   "features": {
+    "tokens": 58,
+    "binders": 4,
+    "uses": 5,
+    "deep": 0,
+    "heavy": [
+     "estimate (3"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, first claim"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
+   "score": 91.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "206 tokens; 13 binders; cites 7; 4 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 0,
+    "deep": 4,
     "heavy": [],
     "cite": false,
     "assembly": true,
