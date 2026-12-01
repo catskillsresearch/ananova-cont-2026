@@ -1238,6 +1238,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKe
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
@@ -2174,6 +2175,7 @@ Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
@@ -2182,6 +2184,7 @@ Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein
+Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
@@ -2276,6 +2279,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTruncation_mul
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
@@ -6862,6 +6866,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
@@ -7675,6 +7680,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_rie
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
@@ -8202,6 +8208,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.measurabl
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le

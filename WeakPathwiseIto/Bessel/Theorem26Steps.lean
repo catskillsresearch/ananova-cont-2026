@@ -4735,6 +4735,60 @@ theorem eLpNorm_nontangentialSup_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
     _ = _ := by push_cast; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9j, our own argument; the paper cites [Ste70]): the truncated
+kernel `K_j 1_{|y| ≥ r}` is in `L^q` for every `1 < q < ∞` (`|K_j(y)| ≤ C |y|^{-d}`, T2.1). -/
+theorem memLp_rieszKernel_truncation {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ} (hr : 0 < r)
+    {q : ℝ} (hq : 1 < q) :
+    MemLp ({y : Rd d | r ≤ ‖y‖}.indicator fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))
+      (ENNReal.ofReal q) volume := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  set g0 : Rd d → ℝ := fun y => (1 + ‖y‖) ^ (-(d : ℝ)) with hg0
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  have hq0 : ENNReal.ofReal q ≠ 0 := by simp; linarith
+  have hg0m : MemLp g0 (ENNReal.ofReal q) volume := by
+    rw [← integrable_norm_rpow_iff (by fun_prop) hq0 ENNReal.ofReal_ne_top,
+      ENNReal.toReal_ofReal (by linarith)]
+    have hi := integrable_one_add_norm (E := Rd d) (μ := volume) (r := d * q)
+      (by rw [hfin]; have : (0 : ℝ) < d := by exact_mod_cast hd
+          nlinarith)
+    refine hi.congr (Eventually.of_forall fun y => ?_)
+    have hp : 0 < 1 + ‖y‖ := by positivity
+    simp only [hg0]
+    rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg hp.le _), ← Real.rpow_mul hp.le]
+    ring_nf
+  set A : ℝ := C * (1 + 1 / r) ^ d with hA
+  refine (hg0m.const_mul A).of_le
+    ((measurable_rieszKernel j).indicator (measurableSet_le measurable_const measurable_norm)
+      |>.aestronglyMeasurable) (Eventually.of_forall fun y => ?_)
+  by_cases hy : y ∈ {y : Rd d | r ≤ ‖y‖}
+  · rw [indicator_of_mem hy]
+    have hyr : r ≤ ‖y‖ := hy
+    have hy0 : 0 < ‖y‖ := hr.trans_le hyr
+    have hyne : y ≠ 0 := norm_pos_iff.1 hy0
+    have hp : 0 < 1 + ‖y‖ := by positivity
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_of_nonneg (by positivity : 0 ≤ A),
+      abs_of_nonneg (Real.rpow_nonneg hp.le _)]
+    refine (hC y hyne).1.trans ?_
+    have h1 : 1 + ‖y‖ ≤ (1 + 1 / r) * ‖y‖ := by
+      have : 1 ≤ ‖y‖ / r := by rw [le_div_iff₀ hr]; linarith
+      rw [add_mul, one_mul, div_mul_eq_mul_div, one_mul]
+      linarith
+    rw [Real.rpow_neg hy0.le, Real.rpow_natCast, Real.rpow_neg hp.le, Real.rpow_natCast,
+      mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ hC0
+    rw [← div_eq_mul_inv, le_div_iff₀ (by positivity), ← div_eq_inv_mul,
+      div_le_iff₀ (by positivity), ← mul_pow]
+    exact pow_le_pow_left₀ hp.le h1 d
+  · rw [indicator_of_notMem hy, norm_zero]
+    positivity
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
