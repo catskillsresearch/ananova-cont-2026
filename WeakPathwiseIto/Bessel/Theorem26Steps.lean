@@ -7310,6 +7310,25 @@ theorem eq_potential_of_smooth {d : ℕ} (hd : 0 < d) {F : Rd d → ℝ}
   filter_upwards [hpp] with x hx
   rw [hx, ← hL, potential_two_sub_laplacian_schwartz φ x]
 
+/-- **Subgoal** (Theorem 2.6, T5.3a: any weak derivative of order `|α| ≤ k` is bounded in `L^p`
+by the Sobolev norm: `‖g‖_p ≤ ‖F‖_{W^{k,p}}` when `D^α F = g` weakly). -/
+theorem eLpNorm_le_memW_norm {d k : ℕ} {p : ℝ≥0∞} {α : Fin d → ℕ}
+    (hα : IsWeakDerivative.order α ≤ k) {F g : Rd d → ℝ} (hg : IsWeakDerivative α F g) :
+    eLpNorm g p volume ≤ MemW.norm k p F := by
+  have hmem : α ∈ MemW.multiIndices d k := by
+    unfold MemW.multiIndices
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_image.2 ⟨fun i => ⟨α i, ?_⟩, Finset.mem_univ _, rfl⟩, hα⟩
+    have : α i ≤ IsWeakDerivative.order α :=
+      Finset.single_le_sum (f := α) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+    omega
+  unfold MemW.norm
+  refine le_trans ?_ (Finset.single_le_sum (f := fun α =>
+    ⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g p volume)
+    (fun _ _ => zero_le) hmem)
+  exact le_iInf₂ fun g' hg' => (eLpNorm_congr_ae (IsWeakDerivative.ae_unique hg hg')).le
+
+
 /-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
 (T5.1, T5.2, T2.9, T3.4, Young)). -/
 theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
