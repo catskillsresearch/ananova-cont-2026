@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:50:44Z  
-**`sorry` occurrences:** 23 · 15 open · 10 blocked · 1347 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 15, 'blocked': 8, 'provisional': 1, 'done': 1251} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:51:14Z  
+**`sorry` occurrences:** 22 · 14 open · 10 blocked · 1348 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 14, 'blocked': 8, 'provisional': 1, 'done': 1252} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -93,7 +93,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths` | subgoal of Lemma B.2, An.2a; `Ω_R` is an event | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry` | subgoal of Lemma B.2, An.2b; joint measurability for Tonelli | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod` | subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles | 0 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq` | subgoal of Lemma B.2, An.4c | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq` | subgoal of Lemma B.2, An.4c | 0 |
 | open | `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg` | subgoal of Lemma B.2, An.4d | 1 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 0 |
@@ -1442,6 +1442,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 10 | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel`, `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq`, `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum` |
+| blocked | `Appendix.LemmaB2Steps` |  | 9 | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel`, `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

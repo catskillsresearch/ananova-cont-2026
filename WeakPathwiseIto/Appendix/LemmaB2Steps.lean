@@ -763,7 +763,9 @@ theorem lintegral_Ioc_comp_sub (F : ℝ → ℝ≥0∞) (a b : ℝ) :
 `C / edist(x, y)^d`. -/
 theorem ofReal_div_norm_pow_eq (C : ℝ) (x y : Rd d) (hxy : y ≠ x) :
     ENNReal.ofReal (C / ‖y - x‖ ^ d) = ENNReal.ofReal C / edist x y ^ (d : ℝ) := by
-  sorry
+  have hpos : 0 < ‖y - x‖ := norm_pos_iff.2 (sub_ne_zero.2 hxy)
+  rw [edist_dist, dist_comm, dist_eq_norm, ENNReal.ofReal_rpow_of_nonneg hpos.le (by positivity),
+    Real.rpow_natCast, ENNReal.ofReal_div_of_pos (by positivity)]
 
 /-- **Subgoal** (Lemma B.2, An.4d): the potential profile `ν(r)` is nonnegative for `r ≥ 0`. -/
 theorem potentialProfile_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ potentialProfile d r := by
