@@ -75,7 +75,10 @@ theorem nonempty_of_besselCapacity_ne_zero {K : Set (Rd d)} (h : besselCapacity 
 Sketch: it contains an open ball `B(x, δ)`, which has positive Lebesgue measure. -/
 theorem volume_cthickening_pos {K : Set (Rd d)} (hK : K.Nonempty) {δ : ℝ} (hδ : 0 < δ) :
     0 < volume (Metric.cthickening δ K) := by
-  sorry
+  obtain ⟨x, hx⟩ := hK
+  exact (Metric.measure_ball_pos volume x hδ).trans_le (measure_mono
+    ((Metric.ball_subset_thickening hx δ).trans (Metric.thickening_subset_cthickening δ K)))
+
 
 /-- **Subgoal** (P2.2c): `K` lies in the interior of its closed `δ`-neighbourhood. Sketch:
 `K ⊆ thickening δ K`, which is open and contained in `cthickening δ K`. -/
