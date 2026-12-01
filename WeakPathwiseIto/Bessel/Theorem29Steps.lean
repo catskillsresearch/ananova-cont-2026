@@ -586,9 +586,9 @@ theorem nonLebesgue_subset_limsup {k : ℕ} {F f : Rd d → ℝ} {fj : ℕ → R
     {x | ¬ IsLebesguePoint F x} ⊆ Filter.limsup (fun j => {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) <
       localMaximalFunction 1 (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x})
       atTop := by
-  have := @isLebesguePoint_of_not_mem_limsup
-  have := @isLebesguePoint_congr_ae
-  sorry
+  intro x hx
+  by_contra hn
+  exact hx ((isLebesguePoint_congr_ae hF x).2 (isLebesguePoint_of_not_mem_limsup hFj hn))
 
 /-- **Subgoal** (Theorem 2.9, T9.7, case `k ≥ 1`): `F = g_k ⋆ f` a.e. (`exists_potential_rep`),
 `f_j` from `exists_continuous_approx`, `F_j = g_k ⋆ f_j` continuous (`continuous_potential`);

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:42:21Z",
+ "updated": "2026-12-01T20:43:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 36,
+ "sorryCount": 35,
  "counts": {
-  "open": 19,
+  "open": 18,
   "blocked": 24,
   "provisional": 13,
-  "done": 1225
+  "done": 1226
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 19,
+  "open": 18,
   "blocked": 17,
   "provisional": 5,
-  "done": 1142
+  "done": 1143
  },
  "untagged": [],
  "legend": {
@@ -20978,11 +20978,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
     "besselCapacity_superlevel_approx_le",
     "tsum_besselCapacity_superlevel_lt_top",
-    "nonLebesgue_subset_limsup",
     "proof_pos"
    ],
    "declKinds": {
@@ -21028,12 +21027,11 @@
    ],
    "blockers": [
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
-    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
     "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
    ],
-   "detail": "4 sorry: besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, nonLebesgue_subset_limsup, proof_pos"
+   "detail": "3 sorry: besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, proof_pos"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -21505,10 +21503,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.nonLebesgue_subset_limsup"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21517,11 +21513,10 @@
    "doc": "**Subgoal** (Theorem 2.9, T9.6, inclusion): if `F = g_k ⋆ f` a.e., every non-Lebesgue point of `F` lies in `limsup S_j` (T9.5 and `isLebesguePoint_congr_ae`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -21534,23 +21529,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.nonLebesgue_subset_limsup — subgoal of Theorem 2.9, T9.6, inclusion (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 38.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "106 tokens; 2 binders; cites 2",
-    "features": {
-     "tokens": 106,
-     "binders": 2,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_9.nonLebesgue_subset_limsup — subgoal of Theorem 2.9, T9.6, inclusion (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
@@ -21674,7 +21653,6 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
    ],
    "detail": "sorry: theorem_2_9.proof_pos — subgoal of Theorem 2.9, T9.7, case `k ≥ 1` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -109385,7 +109363,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 9,
+   "T3": 8,
    "T4": 9,
    "T5": 0
   },

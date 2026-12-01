@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T20:42:21Z",
+ "updated": "2026-12-01T20:43:27Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 9,
+   "T3": 8,
    "T4": 9,
    "T5": 0
   },
@@ -71,24 +71,6 @@
     "light": true
    },
    "paper": "subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\""
-  },
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
-   "score": 38.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "106 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 106,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.9, T9.6, inclusion"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
