@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-01T07:56:58Z",
+ "updated": "2026-12-01T07:57:58Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 0,
    "T3": 8,
-   "T4": 18,
+   "T4": 17,
    "T5": 3
   },
   "blocked": {
-   "T1": 1,
+   "T1": 0,
    "T2": 3,
    "T3": 13,
    "T4": 25,
@@ -18,6 +18,24 @@
   }
  },
  "open": [
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
+   "score": 12.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "46 tokens; 1 binders; cites 2; looks like bookkeeping",
+   "features": {
+    "tokens": 46,
+    "binders": 1,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.C, the stopped clock is adapted"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
    "score": 38.5,
@@ -252,26 +270,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
-   "score": 61.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "35 tokens; 0 binders; cites 4; heavy: stopping time",
-   "features": {
-    "tokens": 35,
-    "binders": 0,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [
-     "stopping time"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, the stopping time past `T`"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
@@ -598,40 +596,40 @@
  ],
  "blocked": [
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
-   "score": 12.2,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "46 tokens; 1 binders; cites 2; looks like bookkeeping",
-   "features": {
-    "tokens": 46,
-    "binders": 1,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of P53.C, the stopped clock is adapted"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
-   "score": 22.3,
+   "score": 20.8,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "32 tokens; 0 binders; cites 1; 2 more unfinished underneath",
+   "reason": "32 tokens; 0 binders; cites 1; 1 more unfinished underneath",
    "features": {
     "tokens": 32,
     "binders": 0,
     "uses": 1,
-    "deep": 2,
+    "deep": 1,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of P53.C, stopping at `τ_R` preserves progressivity"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
+   "score": 25.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "67 tokens; 0 binders; cites 1",
+   "features": {
+    "tokens": 67,
+    "binders": 0,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, `1_{u ≤ τ_R}` is progressive"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -650,24 +648,6 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
-   "score": 26.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "67 tokens; 0 binders; cites 1; 1 more unfinished underneath",
-   "features": {
-    "tokens": 67,
-    "binders": 0,
-    "uses": 1,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, `1_{u ≤ τ_R}` is progressive"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one",
@@ -1016,6 +996,29 @@
    "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
+   "score": 59.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "28 tokens; 0 binders; cites 3; 2 more unfinished underneath; heavy: stopping time, first exit, exit time",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 3,
+    "deep": 2,
+    "heavy": [
+     "stopping time",
+     "first exit",
+     "exit time",
+     "joint measurab"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the stopped integrand is progressive"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -1034,29 +1037,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
-   "score": 61.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "28 tokens; 0 binders; cites 3; 3 more unfinished underneath; heavy: stopping time, first exit, exit time",
-   "features": {
-    "tokens": 28,
-    "binders": 0,
-    "uses": 3,
-    "deep": 3,
-    "heavy": [
-     "stopping time",
-     "first exit",
-     "exit time",
-     "joint measurab"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, the stopped integrand is progressive"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -1171,6 +1151,24 @@
    "paper": "subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9`"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
+   "score": 65.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "120 tokens; 6 binders; cites 5; 4 more unfinished underneath",
+   "features": {
+    "tokens": 120,
+    "binders": 6,
+    "uses": 5,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `J_m → J` uniformly"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -1187,24 +1185,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
-   "score": 66.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 5 more unfinished underneath",
-   "features": {
-    "tokens": 120,
-    "binders": 6,
-    "uses": 5,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, `J_m → J` uniformly"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -1607,15 +1587,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
-   "score": 85.7,
+   "score": 84.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 5 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 4 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 5,
+    "deep": 4,
     "heavy": [
      "Itô integral"
     ],
@@ -1708,12 +1688,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 54 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 53 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 54,
+    "deep": 53,
     "heavy": [
      "Itô integral"
     ],

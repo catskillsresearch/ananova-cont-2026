@@ -405,11 +405,57 @@ is "the path stays in `B_R` on `[0, T]`, and `0 < R`", which lies in `𝓕_T ⊆
 theorem measurableSet_le_exitTime_of_nonneg (R : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     MeasurableSet[IsItoIntegral.naturalSigma d T t]
       {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
-  have := @measurableSet_le_exitTime
-  have := @le_exitTime_iff
-  have := @itoL2.naturalSigma_mono
-  have := @itoL2.measurable_path_naturalSigma
-  sorry
+  rcases le_or_gt t T with htT | htT
+  · exact measurableSet_le_exitTime R ⟨ht, htT⟩
+  have hB0 : ∀ (s : ℝ) (ω : CanonicalWienerSpace d T), T < s → CanonicalWienerSpace.B s ω = 0 :=
+    fun s ω hs => by
+      unfold CanonicalWienerSpace.B
+      exact dite_eq_right_iff.2 fun h => absurd h.2 (not_le.2 hs)
+  -- split the event at time `T`: the part on `[0, T]` and a deterministic part on `(T, t)`
+  set A : Set (CanonicalWienerSpace d T) :=
+    {ω | ∀ s : ℝ, 0 ≤ s → s ≤ T → ‖CanonicalWienerSpace.B s ω‖ < R} with hA
+  have hE : {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} =
+      A ∩ {_ω | ∀ s : ℝ, 0 ≤ s → T < s → s < t → ‖(0 : Rd d)‖ < R} := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_inter_iff, hA]
+    rw [le_exitTime_iff R ht ω]
+    constructor
+    · intro h
+      refine ⟨fun s hs hsT => h s hs (hsT.trans_lt htT), fun s hs hTs hst => ?_⟩
+      have := h s hs hst
+      rwa [hB0 s ω hTs] at this
+    · rintro ⟨hA', hP⟩ s hs hst
+      by_cases hsT : s ≤ T
+      · exact hA' s hs hsT
+      · rw [hB0 s ω (not_le.1 hsT)]
+        exact hP s hs (not_le.1 hsT) hst
+  rw [hE]
+  refine MeasurableSet.inter ?_ (MeasurableSet.const _)
+  rcases lt_or_ge T 0 with hT | hT
+  · have hAu : A = univ := by
+      ext ω
+      simp only [hA, mem_ofPred_eq, mem_univ, iff_true]
+      exact fun s hs hsT => absurd (hs.trans hsT) (not_le.2 hT)
+    rw [hAu]
+    exact MeasurableSet.univ
+  have hA2 : A = {ω | ENNReal.ofReal T ≤ CanonicalWienerSpace.exitTime (T := T) R ω} ∩
+      {ω | ‖CanonicalWienerSpace.B T ω‖ < R} := by
+    ext ω
+    simp only [hA, mem_ofPred_eq, mem_inter_iff]
+    rw [le_exitTime_iff R hT ω]
+    constructor
+    · intro h
+      exact ⟨fun s hs hsT => h s hs hsT.le, h T hT le_rfl⟩
+    · rintro ⟨h, hT'⟩ s hs hsT
+      rcases eq_or_lt_of_le hsT with rfl | hlt
+      · exact hT'
+      · exact h s hs hlt
+  rw [hA2]
+  have hm : Measurable[IsItoIntegral.naturalSigma d T T]
+      (fun ω : CanonicalWienerSpace d T => ‖CanonicalWienerSpace.B T ω‖) :=
+    measurable_norm.comp (itoL2.measurable_path_naturalSigma hT le_rfl)
+  exact itoL2.naturalSigma_mono htT.le _
+    ((measurableSet_le_exitTime R ⟨hT, le_rfl⟩).inter (measurableSet_lt hm measurable_const))
 
 /-- **Subgoal** (P53.C, the stopped clock is adapted): for `r ≥ 0`, `ω ↦ τ_R(ω) ∧ r` is
 `𝓕_r`-measurable (its sets `{c ≤ τ_R ∧ r}`, `c ≤ r`, lie in `𝓕_c ⊆ 𝓕_r`). -/
