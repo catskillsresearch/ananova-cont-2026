@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:55:50Z  
-**`sorry` occurrences:** 65 · 28 open · 47 blocked · 1048 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 37, 'provisional': 6, 'done': 970} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T12:05:16Z  
+**`sorry` occurrences:** 65 · 28 open · 47 blocked · 1049 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 37, 'provisional': 6, 'done': 971} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -409,6 +409,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add` | subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd` | subgoal of Theorem 2.6, T2.3a: the principal value equals `c_d ∫ K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz` | subgoal of Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq` | subgoal of Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae` | subgoal of Theorem 2.6, T4.4c, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ` | subgoal of Theorem 2.6, T3.3a: `(m+1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le` | subgoal of Theorem 2.6, T2.2b: a Schwartz function is Lipschitz with constant its `(0, 1 | 0 |

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:55:50Z",
+ "updated": "2026-12-01T12:05:16Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 65,
  "counts": {
   "open": 28,
   "blocked": 47,
   "provisional": 16,
-  "done": 1048
+  "done": 1049
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 37,
   "provisional": 6,
-  "done": 970
+  "done": 971
  },
  "untagged": [],
  "legend": {
@@ -8531,7 +8531,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 219
+    "theorem": 220
    },
    "paperGoal": false,
    "verified": false,
@@ -8726,6 +8726,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
@@ -15325,6 +15326,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszTransform_eq_odd_of_lipschitz — subgoal of Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "label": "rieszTransform_steinOperator_fderiv_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70]): for Schwartz `φ`, `R_j T (∂_j φ) = -g_1 ⋆ ∂_j² φ` pointwise (T4.1 and T4.1k applied to `∂_j φ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszTransform_steinOperator_fderiv_eq — subgoal of Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
@@ -49079,6 +49115,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -54359,6 +54400,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "uses"
   },
@@ -54389,6 +54435,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -54590,6 +54641,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "kind": "uses"
   },
   {
@@ -77434,6 +77490,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -81559,6 +81620,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
@@ -84250,6 +84316,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "kind": "hard"
   },
   {
@@ -89059,6 +89130,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae"
   },
   {
@@ -89075,6 +89150,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -89148,6 +89227,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",

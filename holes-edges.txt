@@ -1292,6 +1292,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
@@ -2348,6 +2349,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add -hard-> Bessel.Theorem26Steps
@@ -2355,6 +2357,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ -hard-> Bessel.Theorem26Steps
@@ -2395,6 +2398,7 @@ Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
+Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
@@ -6963,6 +6967,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
@@ -7788,6 +7793,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
@@ -8327,6 +8333,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTran
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_fderiv_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le

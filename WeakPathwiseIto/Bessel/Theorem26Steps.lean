@@ -7054,6 +7054,22 @@ theorem exists_smooth_tendsto_memW {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {F : Rd d 
         memW_norm_sub_le 1 hp' _ _ _
     _ ≤ _ := add_le_add_left (hψG n) _
 
+/-- **Subgoal** (Theorem 2.6, T5.2a, our own argument; the paper cites [Ste70]): for Schwartz
+`φ`, `R_j T (∂_j φ) = -g_1 ⋆ ∂_j² φ` pointwise (T4.1 and T4.1k applied to `∂_j φ`). -/
+theorem rieszTransform_steinOperator_fderiv_eq {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (φ : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    rieszTransform d j (steinOperator d fun y => fderiv ℝ φ y (Rd.basisVec j)) x =
+      -BesselSpace.potential d 1 (fun z =>
+        fderiv ℝ (fun y => fderiv ℝ φ y (Rd.basisVec j)) z (Rd.basisVec j)) x := by
+  set h : SchwartzMap (Rd d) ℝ := LineDeriv.lineDerivOp (Rd.basisVec j) φ with hhdef
+  have hh : (fun z => fderiv ℝ φ z (Rd.basisVec j)) = ⇑h := by
+    funext z; rw [hhdef, SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  rw [hh]
+  have h1 := fderiv_potential_one_schwartz hd j h x
+  rw [fderiv_potential_schwartz one_pos j h x] at h1
+  linarith
+
+
 /-- **Subgoal** (Theorem 2.6, T5.2: for smooth compactly supported `F`,
 `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F))` (Fourier: `(1 + 4π²|ξ|²)^{1/2} = (1 + 4π²|ξ|²)^{-1/2}
 + ∑_j (-iξ_j/|ξ|) · 2π|ξ|(1 + 4π²|ξ|²)^{-1/2} · 2πiξ_j`)). -/
