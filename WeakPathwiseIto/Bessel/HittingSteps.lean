@@ -3920,17 +3920,21 @@ theorem exists_isOneExcessive_majorant {U : Set (Rd d)} (hU : IsOpen U) {u : Rd 
     {G : Rd d → Rd d} (hG : IsWeakGradient u G) (hu : ∀ᵐ x ∂volume.restrict U, 1 ≤ u x) :
     ∃ v : Rd d → ℝ≥0∞, IsOneExcessive v ∧ (∀ x ∈ U, 1 ≤ v x) ∧
       ∫⁻ x, v x ^ 2 ≤ energyOne u G := by
-  -- Sketch: if `𝓔_1(u,u) = ⊤` take `v = ⊤` (O5.1). Otherwise take the obstacle minimizer `w`
-  -- (O1), which is a.e. supermedian (O2) and in `L²` (O4), and its excessive version `v` (O3);
-  -- then `∫ v² = ∫ (w⁺)² ≤ 𝓔_1(w,w) ≤ 𝓔_1(u,u)` (O5.3, O5.2).
-  have := @isOneExcessive_top
-  have := @exists_energy_minimizer
-  have := @minimizer_supermedian
-  have := @exists_isOneExcessive_version
-  have := @memLp_two_of_energyOne_lt_top
-  have := @lintegral_sq_eq_of_ae_eq
-  have := @lintegral_ofReal_sq_le_energyOne
-  sorry
+  -- Case `𝓔_1(u,u) = ⊤`: take `v = ⊤` (O5.1).
+  by_cases hE : energyOne u G = ⊤
+  · exact ⟨fun _ => ⊤, isOneExcessive_top, fun _ _ => le_top, by rw [hE]; exact le_top⟩
+  have hE' : energyOne u G < ⊤ := lt_top_iff_ne_top.2 hE
+  -- Obstacle minimizer `w` (O1), a.e. supermedian (O2), in `L²` (O4).
+  obtain ⟨w, W, hW, hw, hmin⟩ := exists_energy_minimizer hG hu hE'
+  have hwu : energyOne w W ≤ energyOne u G := hmin u G hG hu
+  have hwE : energyOne w W < ⊤ := lt_of_le_of_lt hwu hE'
+  have hw2 := memLp_two_of_energyOne_lt_top hW hwE
+  -- Excessive version `v` (O3); `∫ v² = ∫ (w⁺)² ≤ 𝓔_1(w,w) ≤ 𝓔_1(u,u)` (O5.3, O5.2).
+  obtain ⟨v, hv, hvw, hvU⟩ := exists_isOneExcessive_version hU hw2 hw
+    (fun t ht => minimizer_supermedian hW hw hmin hwE ht)
+  refine ⟨v, hv, hvU, ?_⟩
+  rw [lintegral_sq_eq_of_ae_eq hvw]
+  exact (lintegral_ofReal_sq_le_energyOne w W).trans hwu
 
 /-! ### G: assembly -/
 
