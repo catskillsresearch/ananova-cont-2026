@@ -5013,6 +5013,77 @@ theorem exists_tendsto_of_approx {l : Filter ℝ} [l.NeBot] {g : ℝ → ℝ}
   exact abs_sub_lt_iff.2 ⟨by linarith, by linarith⟩
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9p, our own argument; the paper cites [Ste70]): for real
+`f ∈ L^p`, `1 < p`, the truncations `T_ε f(x)` converge as `ε → 0⁺` for a.e. `x` (Banach
+principle: Schwartz density T4.2, convergence T2.2, weak bound T2.9n, Cauchy step T2.9o). -/
+theorem ae_exists_tendsto_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
+    {f : Rd d → ℝ}
+    (hf : MemLp f (ENNReal.ofReal p) volume) :
+    ∀ᵐ x ∂volume, ∃ L : ℝ, Tendsto (fun ε => Real.Gamma (((d : ℝ) + 1) / 2) /
+      Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z))
+      (𝓝[>] 0) (𝓝 L) := by
+  obtain ⟨C, hC⟩ := volume_maximalTruncation_gt_le hd j hp
+  obtain ⟨φ, hφ⟩ := exists_schwartz_tendsto hp.le hf
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set T : ℝ → (Rd d → ℝ) → Rd d → ℝ := fun R h y => c *
+    ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * h (y - z) with hT
+  set Ts : (Rd d → ℝ) → Rd d → ℝ≥0∞ := fun h x => ⨆ (R : ℝ) (_ : 0 < R), ‖T R h x‖ₑ with hTs
+  set B : ℕ → Set (Rd d) := fun k =>
+    {x | ∀ n, ENNReal.ofReal (1 / ((k : ℝ) + 1)) < Ts (fun y => f y - φ n y) x} with hB
+  have hφp : ∀ n, MemLp (φ n : Rd d → ℝ) (ENNReal.ofReal p) volume := fun n => (φ n).memLp _
+  have hdiff : ∀ n : ℕ, MemLp (fun y => f y - φ n y) (ENNReal.ofReal p) volume :=
+    fun n => hf.sub (hφp n)
+  -- each `B k` is null
+  have hBk : ∀ k, volume (B k) = 0 := by
+    intro k
+    set t : ℝ≥0 := (1 / ((k : ℝ) + 1)).toNNReal with ht
+    have ht0 : t ≠ 0 := by
+      rw [ht]; exact (Real.toNNReal_pos.2 (by positivity)).ne'
+    have hle : ∀ n, volume (B k) ≤
+        (t : ℝ≥0∞)⁻¹ ^ p * (C * eLpNorm (fun y => f y - φ n y) (ENNReal.ofReal p) volume) ^ p := by
+      intro n
+      refine (measure_mono fun x hx => ?_).trans (hC _ (hdiff n) t ht0)
+      exact hx n
+    have hlim : Tendsto (fun n : ℕ => (t : ℝ≥0∞)⁻¹ ^ p *
+        (C * eLpNorm (fun y => f y - φ n y) (ENNReal.ofReal p) volume) ^ p) atTop
+        (𝓝 ((t : ℝ≥0∞)⁻¹ ^ p * ((C : ℝ≥0∞) * 0) ^ p)) := by
+      refine ENNReal.Tendsto.const_mul ?_ (Or.inr (by
+        exact (ENNReal.rpow_lt_top_of_nonneg (by linarith)
+          (ENNReal.inv_ne_top.2 (by simpa using ht0))).ne))
+      refine (ENNReal.continuous_rpow_const.tendsto _).comp ?_
+      refine ENNReal.Tendsto.const_mul ?_ (Or.inr ENNReal.coe_ne_top)
+      refine hφ.congr fun n => ?_
+      exact eLpNorm_sub_comm (φ n : Rd d → ℝ) f _ _
+    rw [mul_zero, ENNReal.zero_rpow_of_pos (by linarith), mul_zero] at hlim
+    exact le_antisymm (ge_of_tendsto' hlim hle) bot_le
+  -- outside `⋃ k, B k` the truncations converge
+  refine ae_iff.2 (measure_mono_null (fun x hx => ?_) (measure_iUnion_null hBk))
+  simp only [mem_ofPred_eq] at hx
+  by_contra hxB
+  simp only [mem_iUnion, hB, mem_ofPred_eq, not_exists, not_forall, not_lt] at hxB
+  apply hx
+  refine exists_tendsto_of_approx fun δ hδ => ?_
+  obtain ⟨k, hk⟩ := exists_nat_one_div_lt hδ
+  obtain ⟨n, hn⟩ := hxB k
+  obtain ⟨L, hL⟩ := tendsto_rieszTruncation hd j (φ n) x
+  refine ⟨fun ε => T ε (φ n) x, ⟨L, hL⟩, ?_⟩
+  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+  obtain ⟨hi1, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε hf x
+  obtain ⟨hi2, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε (hφp n) x
+  have hlin : T ε (fun y => f y - φ n y) x = c *
+      (∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)) -
+      T ε (φ n) x := by
+    simp only [hT]
+    rw [← mul_sub, ← integral_sub hi1 hi2]
+    congr 2 with z; ring
+  have h1 : ‖T ε (fun y => f y - φ n y) x‖ₑ ≤ ENNReal.ofReal (1 / ((k : ℝ) + 1)) :=
+    (le_iSup₂ (f := fun R (_ : 0 < R) => ‖T R (fun y => f y - φ n y) x‖ₑ) ε hε).trans hn
+  rw [hlin, ← ofReal_norm, ENNReal.ofReal_le_ofReal_iff (by positivity),
+    Real.norm_eq_abs] at h1
+  exact h1.trans hk.le
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :

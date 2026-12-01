@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:27:23Z",
+ "updated": "2026-12-01T11:30:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1039
+  "done": 1040
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 961
+  "done": 962
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 213
+    "theorem": 214
    },
    "paperGoal": false,
    "verified": false,
@@ -8548,6 +8548,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const",
     "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -8916,6 +8917,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ae_eq_zero_of_fourier_eq_zero — subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "label": "ae_exists_tendsto_rieszTruncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9p, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9p, our own argument; the paper cites [Ste70]): for real `f ∈ L^p`, `1 < p`, the truncations `T_ε f(x)` converge as `ε → 0⁺` for a.e. `x` (Banach principle: Schwartz density T4.2, convergence T2.2, weak bound T2.9n, Cauchy step T2.9o).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+    "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ae_exists_tendsto_rieszTruncation — subgoal of Theorem 2.6, T2.9p, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
@@ -48031,6 +48067,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "kind": "hard"
   },
@@ -51975,6 +52016,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52473,6 +52519,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -54503,6 +54554,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -76241,6 +76297,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "kind": "hard"
   },
@@ -80336,6 +80397,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "kind": "hard"
   },
@@ -82997,6 +83063,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
    "kind": "hard"
   },
   {
@@ -87652,6 +87723,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
   },
@@ -87858,6 +87933,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -88801,7 +88880,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
