@@ -2573,6 +2573,33 @@ theorem fourier_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzM
     by ring]
   exact h.congr fun R => (integral_ball_rieszTransform hd j f ξ R).symm
 
+/-- **Subgoal** (Theorem 2.6, T2.5a, our own argument following [Ste70, Ch. II §4.2]; the paper
+cites [Ste70]): `|∫_{B_M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy|` is bounded uniformly in `M` and
+`ξ` (polar formula T2.4c1 and the uniform bound T2.4c6 on `∫_0^X sin u / u du`). -/
+theorem exists_bound_integral_ball_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ B : ℝ, ∀ (M : ℝ) (ξ : Rd d), |∫ y in Metric.ball (0 : Rd d) M,
+        Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫)| ≤ B := by
+  set σ := (volume : Measure (Rd d)).toSphere
+  obtain ⟨C, hC⟩ := exists_bound_integral_sin_div
+  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC 0)
+  have hcoord : ∀ ω : Metric.sphere (0 : Rd d) 1, |Rd.coord j (ω : Rd d)| ≤ 1 := by
+    intro ω
+    have h1 : ‖(ω : Rd d)‖ = 1 := by simp
+    calc |Rd.coord j (ω : Rd d)| ≤ ‖(ω : Rd d)‖ * ‖Rd.basisVec j‖ := by
+          unfold Rd.coord; exact abs_real_inner_le_norm _ _
+      _ = 1 := by rw [h1, one_mul]; simp [Rd.basisVec]
+  refine ⟨C * σ.real univ, fun M ξ => ?_⟩
+  rcases le_or_gt M 0 with hM | hM
+  · rw [Metric.ball_eq_empty.2 hM, Measure.restrict_empty, integral_zero_measure, abs_zero]
+    positivity
+  rw [integral_ball_rieszKernel_sin_eq_sphere hd j ξ hM, ← Real.norm_eq_abs]
+  refine norm_integral_le_of_norm_le_const (Eventually.of_forall fun ω => ?_)
+  rw [integral_sin_mul_div_eq, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+  calc |Rd.coord j (ω : Rd d)| * |∫ u in (0 : ℝ)..(2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * M),
+        Real.sin u / u| ≤ 1 * C := mul_le_mul (hcoord ω) (hC _) (abs_nonneg _) zero_le_one
+    _ = C := one_mul C
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)

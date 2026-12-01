@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:44:34Z",
+ "updated": "2026-12-01T08:48:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 73,
  "counts": {
   "open": 29,
   "blocked": 54,
   "provisional": 16,
-  "done": 977
+  "done": 978
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 44,
   "provisional": 6,
-  "done": 899
+  "done": 900
  },
  "untagged": [],
  "legend": {
@@ -8539,7 +8539,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 156
+    "theorem": 157
    },
    "paperGoal": false,
    "verified": false,
@@ -8569,6 +8569,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
@@ -9575,6 +9576,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "label": "exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.5a, our own argument following [Ste70, Ch. II §4.2]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.5a, our own argument following [Ste70, Ch. II §4.2]; the paper cites [Ste70]): `|∫_{B_M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy|` is bounded uniformly in `M` and `ξ` (polar formula T2.4c1 and the uniform bound T2.4c6 on `∫_0^X sin u / u du`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.exists_bound_integral_ball_rieszKernel_sin — subgoal of Theorem 2.6, T2.5a, our own argument following [Ste70, Ch. II §4.2]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
@@ -46230,6 +46267,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "kind": "hard"
   },
@@ -50024,9 +50066,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
@@ -50430,6 +50482,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "uses"
   },
@@ -50572,6 +50629,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
@@ -73505,6 +73567,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "kind": "hard"
   },
@@ -77315,6 +77382,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "kind": "hard"
   },
@@ -79691,6 +79763,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "kind": "hard"
   },
   {
@@ -83968,6 +84045,14 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin"
   },
@@ -84137,6 +84222,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin"
   },
   {
@@ -84194,6 +84283,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_neg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_sin_mul_div_eq",
