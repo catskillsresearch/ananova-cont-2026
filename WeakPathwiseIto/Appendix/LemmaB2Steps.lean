@@ -663,8 +663,10 @@ fixed `a`, `(t, ω) ↦ |h(B(a)) - h(B(t))|` is measurable. -/
 theorem measurable_increment_uncurry (hT : 0 ≤ T) {h : Rd d → ℝ} (hh : Measurable h) (a : ℝ) :
     Measurable fun p : ℝ × CanonicalWienerSpace d T =>
       ‖h (CanonicalWienerSpace.path p.2 a) - h (CanonicalWienerSpace.path p.2 p.1)‖ₑ := by
-  have := @brownianHitting.measurable_B_uncurry
-  sorry
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT
+  have ha : Measurable fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B a p.2 :=
+    hB.comp (measurable_const.prodMk measurable_snd)
+  exact ((hh.comp ha).sub (hh.comp hB)).enorm
 
 /-- **Subgoal** (Lemma B.2, An.2; An.1, Tonelli and the increment bound): for one partition `Q`,
 `E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} ∫_{K_R} ∫_{K_R} |h(x) - h(y)|
