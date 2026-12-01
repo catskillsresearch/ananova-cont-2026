@@ -10,6 +10,7 @@ public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.MemW2Plus
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Sobolev.Theorem21First
+public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 
 /-! # Remark 5.4, no automatic implication: subgoal decomposition
@@ -845,12 +846,75 @@ theorem isWeakGradient_counterexample :
 (N4.3 applied to `∂_j F` with `a = 5`)). -/
 theorem isWeakHessian_counterexample :
     IsWeakHessian counterexample (fun x => fderiv ℝ (gradient counterexample) x) := by
-  have := @isWeakDerivative_of_smooth_off_zero
-  have := @isWeakGradient_counterexample
-  have := @contDiffOn_counterexample
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @integrableOn_ball_rpow
-  sorry
+  have hetop : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  have hfl : LocallyIntegrable counterexample :=
+    (memLp_one_iff_integrable.1 memLp_counterexample.1).locallyIntegrable
+  have hae : ∀ᵐ x : Rd 10, x ≠ 0 := by
+    rw [ae_iff]; simp [measure_singleton]
+  let L : StrongDual ℝ (Rd 10) ≃ₗᵢ[ℝ] Rd 10 := (InnerProductSpace.toDual ℝ (Rd 10)).symm
+  have hg : gradient counterexample = L ∘ fderiv ℝ counterexample := rfl
+  have hcoord : ∀ k : Fin 10, (fun x => Rd.coord k (gradient counterexample x)) =
+      fun x => fderiv ℝ counterexample x (Rd.basisVec k) := fun k => by
+    funext x
+    simp only [Rd.coord, gradient, InnerProductSpace.toDual_symm_apply]
+  have hcd : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fderiv ℝ counterexample) {0}ᶜ :=
+    contDiffOn_counterexample.fderiv_of_isOpen isOpen_compl_singleton (by simp)
+  intro i j
+  set g : Rd 10 → ℝ := fun x => fderiv ℝ counterexample x (Rd.basisVec i) with hg_def
+  have hgi : IsWeakDerivative (Pi.single i 1) counterexample g := by
+    have := isWeakGradient_counterexample i
+    rwa [hcoord] at this
+  have hgcd : ContDiffOn ℝ 1 g {0}ᶜ := (hcd.of_le hetop).clm_apply contDiffOn_const
+  have hgl : LocallyIntegrable g := by
+    rw [hg_def, ← hcoord]
+    exact (memLp_one_iff_integrable.1 (memLp_gradient_counterexample i).1).locallyIntegrable
+  have hpt : ∀ x : Rd 10, x ≠ 0 →
+      Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)) =
+        fderiv ℝ g x (Rd.basisVec j) := fun x hx => by
+    have hd : DifferentiableAt ℝ (fderiv ℝ counterexample) x :=
+      ((hcd.contDiffAt (isOpen_compl_singleton.mem_nhds hx)).of_le hetop).differentiableAt
+        (by simp)
+    rw [hg, L.comp_fderiv, hg_def, fderiv_clm_apply hd (differentiableAt_const _)]
+    change ⟪(InnerProductSpace.toDual ℝ (Rd 10)).symm _, _⟫ = _
+    rw [InnerProductSpace.toDual_symm_apply]
+    simp
+  have hHl : LocallyIntegrable fun x =>
+      Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)) :=
+    (memLp_one_iff_integrable.1 (memLp_hessian_counterexample i j).1).locallyIntegrable
+  have hgl2 : LocallyIntegrable fun x => fderiv ℝ g x (Rd.basisVec j) :=
+    hHl.congr (hae.mono fun x hx => hpt x hx)
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 1 (by norm_num)
+  have hgij : IsWeakDerivative (Pi.single j 1) g fun x => fderiv ℝ g x (Rd.basisVec j) := by
+    refine isWeakDerivative_of_smooth_off_zero (a := 5) (by norm_num) hgcd hgl
+      ⟨C, fun x hx _ => ?_⟩ j hgl2
+    have h := hC x hx
+    rw [norm_iteratedFDeriv_one] at h
+    have he : ‖Rd.basisVec (d := 10) i‖ = 1 := by simp [Rd.basisVec]
+    calc |g x| = ‖fderiv ℝ counterexample x (Rd.basisVec i)‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ‖fderiv ℝ counterexample x‖ * ‖Rd.basisVec (d := 10) i‖ := (fderiv ℝ _ x).le_opNorm _
+      _ ≤ C * ‖x‖ ^ (-(5 : ℝ)) := by
+        rw [he, mul_one]; convert h using 3; norm_num
+  refine ⟨hfl, hHl, fun φ hφ hφc => ?_⟩
+  have hord : IsWeakDerivative.order (Pi.single i 1 + Pi.single j 1 : Fin 10 → ℕ) = 2 := by
+    simp [IsWeakDerivative.order, Finset.sum_add_distrib]
+  simp_rw [PathwiseSobolevSpace.testDeriv_single_add_single hφ i j, hord]
+  set χ : Rd 10 → ℝ := fun y => fderiv ℝ φ y (Rd.basisVec j) with hχ
+  have hχs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ :=
+    (hφ.fderiv_right (m := (⊤ : ℕ∞)) (by exact_mod_cast le_rfl)).clm_apply contDiff_const
+  have hχc : HasCompactSupport χ :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd 10 →L[ℝ] ℝ => L (Rd.basisVec j)) (by simp)
+  have h1 := hgi.2.2 χ hχs hχc
+  have h2 := hgij.2.2 φ hφ hφc
+  have ho1 : IsWeakDerivative.order (Pi.single i 1 : Fin 10 → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  have ho2 : IsWeakDerivative.order (Pi.single j 1 : Fin 10 → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  simp only [theorem_2_1_first.testDeriv_single, ho1, ho2] at h1 h2
+  rw [h1, h2, integral_congr_ae (hae.mono fun x hx => by
+    show fderiv ℝ g x (Rd.basisVec j) * φ x =
+      Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)) * φ x
+    rw [hpt x hx])]
+  ring
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`,
 `e_i + e_j`). -/

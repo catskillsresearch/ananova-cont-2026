@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-01T05:08:21Z",
+ "updated": "2026-12-01T05:08:45Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 3,
    "T3": 21,
    "T4": 26,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
-   "T2": 12,
+   "T2": 10,
    "T3": 30,
    "T4": 34,
    "T5": 29
@@ -37,22 +37,40 @@
    "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
-   "score": 34.5,
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "score": 30.8,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "18 tokens; 1 binders; cites 6",
+   "reason": "5 tokens; 0 binders; cites 7",
    "features": {
-    "tokens": 18,
-    "binders": 1,
-    "uses": 6,
+    "tokens": 5,
+    "binders": 0,
+    "uses": 7,
     "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5`"
+   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "11 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 7,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -1134,6 +1152,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10}"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "score": 23.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "8 tokens; 0 binders; cites 2; 3 more unfinished underneath",
+   "features": {
+    "tokens": 8,
+    "binders": 0,
+    "uses": 2,
+    "deep": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10}"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
    "score": 24.8,
    "tier": "T2",
@@ -1150,24 +1186,6 @@
     "light": false
    },
    "paper": "subgoal of P53.D, `g(B(u"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
-   "score": 25.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "8 tokens; 0 binders; cites 2; 4 more unfinished underneath",
-   "features": {
-    "tokens": 8,
-    "binders": 0,
-    "uses": 2,
-    "deep": 4,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
@@ -1224,24 +1242,6 @@
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
-   "score": 30.8,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "5 tokens; 0 binders; cites 7",
-   "features": {
-    "tokens": 5,
-    "binders": 0,
-    "uses": 7,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
    "score": 31.2,
    "tier": "T2",
@@ -1276,24 +1276,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
-   "score": 31.8,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "11 tokens; 0 binders; cites 7",
-   "features": {
-    "tokens": 11,
-    "binders": 0,
-    "uses": 7,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
