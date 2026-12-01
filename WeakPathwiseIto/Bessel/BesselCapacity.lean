@@ -397,7 +397,9 @@ theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
 /-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/
 theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
     besselCapacity d α p S ≤ besselCapacity d α p T := by
-  sorry
+  unfold besselCapacity
+  refine iInf_mono fun g => iInf_mono fun _ => iInf_mono fun _ => ?_
+  exact iInf_mono' fun hT => ⟨fun x hx => hT x (hST hx), le_rfl⟩
 
 /-- **Subgoal** ([AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content
 comparison: a `(2,1)`-null set of `ℝ²` has zero Hausdorff content for the gauge
