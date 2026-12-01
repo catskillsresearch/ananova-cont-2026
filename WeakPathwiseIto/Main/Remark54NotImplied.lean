@@ -979,13 +979,8 @@ theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
 /-- **Subgoal** (Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10})`). -/
 theorem memW_two_three_halves_counterexample :
     MemW 2 (ENNReal.ofReal (3 / 2)) counterexample := by
-  have := @multiIndex_cases_two
-  have := @isWeakGradient_counterexample
-  have := @isWeakHessian_counterexample
-  have := @memLp_counterexample
-  have := @memLp_gradient_counterexample
-  have := @memLp_hessian_counterexample
-  sorry
+  exact memW_two_of_memLp memLp_counterexample.2 (fun i => (memLp_gradient_counterexample i).2)
+    fun i j => (memLp_hessian_counterexample i j).2
 
 /-! ### N6. The Gagliardo seminorm of `∇²F` (`s = 1/2`, `p = 3/2`) -/
 
