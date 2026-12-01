@@ -2969,6 +2969,88 @@ theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
           f.continuous.aestronglyMeasurable
           (Eventually.of_forall fun x => by rw [hfc, Complex.norm_real])
 
+/-- **Subgoal** (Theorem 2.6, T2.6a, our own argument following [Ste70]; the paper cites
+[Ste70]): the truncation `c_d ∫_{|y| ≥ r} K_j(y) f(x - y) dy` is the inverse Fourier integral of
+`-i (ξ_j/|ξ| - c_d ∫_{B_r} K_j(y) sin(2π⟨y,ξ⟩) dy) f̂(ξ)` (full odd integral minus the ball
+part: T2.2e, T2.3a, T2.5c, T2.5d). -/
+theorem ofReal_rieszTruncation_eq_integral_fourier {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (x : Rd d) {r : ℝ} (hr : 0 < r) :
+    ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ y in {y : Rd d | r ≤ ‖y‖}, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * f (x - y) : ℝ) : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((Rd.coord j ξ / ‖ξ‖ - Real.Gamma (((d : ℝ) + 1) / 2) /
+          Real.pi ^ (((d : ℝ) + 1) / 2) * ∫ y in Metric.ball (0 : Rd d) r,
+          Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ))) *
+        𝓕 (fun z => (f z : ℂ)) ξ := by
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K : Rd d → ℝ := fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hKdef
+  set g : Rd d → ℝ := fun y => K y * ((f (x - y) - f (x + y)) / 2) with hgdef
+  have hg : Integrable g := integrable_rieszOdd hd j f x
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFh
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  have hFS : Fh = ⇑(𝓕 fc : SchwartzMap (Rd d) ℂ) := by rw [hFh, ← hfc, SchwartzMap.fourier_coe]
+  have hFi : Integrable Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable
+  have hFc : Continuous Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).continuous
+  have hset : {y : Rd d | r ≤ ‖y‖} = (Metric.ball (0 : Rd d) r)ᶜ := by
+    ext y; simp
+  -- the truncation is the full odd integral minus the ball part
+  have h1 : ∫ y in {y : Rd d | r ≤ ‖y‖}, K y * f (x - y) = (∫ y, g y) -
+      ∫ y in Metric.ball (0 : Rd d) r, g y := by
+    rw [setIntegral_rieszTruncation_eq_half hd j f x hr, hset]
+    rw [eq_sub_iff_add_eq, add_comm]
+    exact integral_add_compl measurableSet_ball hg
+  have hR := ofReal_rieszTransform_eq_integral_fourier hd j f x
+  rw [rieszTransform_eq_odd hd j f x] at hR
+  have hB := integral_ball_rieszOdd_eq_fourier hd j f x r
+  -- integrability of the two Fourier integrands
+  obtain ⟨B, hBd⟩ := exists_bound_integral_ball_rieszKernel_sin hd j
+  have hS : Integrable fun ξ => Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+      (-(Complex.I * ((∫ y in Metric.ball (0 : Rd d) r,
+        K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ))) * Fh ξ := by
+    refine Integrable.mono' (hFi.norm.const_mul B) ?_ (Eventually.of_forall fun ξ => ?_)
+    · refine ((by fun_prop : Continuous fun ξ : Rd d =>
+        Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I)).aestronglyMeasurable.mul
+          ?_).mul hFc.aestronglyMeasurable
+      refine (Complex.continuous_ofReal.comp_aestronglyMeasurable ?_).const_mul _ |>.neg
+      refine StronglyMeasurable.aestronglyMeasurable ?_
+      refine StronglyMeasurable.integral_prod_right (f := fun ξ y : Rd d =>
+        K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫)) ?_
+      refine Measurable.stronglyMeasurable ?_
+      exact ((measurable_rieszKernel j).comp measurable_snd).mul (by fun_prop)
+    · rw [norm_mul, norm_mul, norm_neg, norm_mul, Complex.norm_I, Complex.norm_exp_ofReal_mul_I,
+        Complex.norm_real, Real.norm_eq_abs]
+      have := hBd r ξ
+      calc 1 * (1 * |∫ y in Metric.ball (0 : Rd d) r,
+            K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫)|) * ‖Fh ξ‖ ≤ 1 * (1 * B) * ‖Fh ξ‖ := by
+            gcongr
+        _ = B * ‖Fh ξ‖ := by ring
+  have hM : Integrable fun ξ => Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+      (-(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ))) * Fh ξ := by
+    refine Integrable.mono' hFi.norm ?_ (Eventually.of_forall fun ξ => ?_)
+    · refine ((by fun_prop : Continuous fun ξ : Rd d =>
+        Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I)).aestronglyMeasurable.mul
+          ?_).mul hFc.aestronglyMeasurable
+      refine Measurable.aestronglyMeasurable ?_
+      unfold Rd.coord
+      fun_prop
+    · rw [norm_mul, norm_mul, norm_neg, norm_mul, Complex.norm_I, Complex.norm_exp_ofReal_mul_I,
+        Complex.norm_real, Real.norm_eq_abs, abs_div, abs_norm]
+      have hle : |Rd.coord j ξ| / ‖ξ‖ ≤ 1 := by
+        rcases eq_or_ne ξ 0 with rfl | hξ
+        · simp
+        rw [div_le_one (norm_pos_iff.2 hξ)]
+        calc |Rd.coord j ξ| ≤ ‖ξ‖ * ‖Rd.basisVec j‖ := by
+              unfold Rd.coord; exact abs_real_inner_le_norm _ _
+          _ = ‖ξ‖ := by simp [Rd.basisVec]
+      calc 1 * (1 * (|Rd.coord j ξ| / ‖ξ‖)) * ‖Fh ξ‖ ≤ 1 * (1 * 1) * ‖Fh ξ‖ := by gcongr
+        _ = ‖Fh ξ‖ := by ring
+  rw [h1, mul_sub, Complex.ofReal_sub, hR, Complex.ofReal_mul, hB, ← integral_const_mul,
+    ← integral_sub hM (hS.const_mul (c : ℂ))]
+  congr 1 with ξ
+  push_cast; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

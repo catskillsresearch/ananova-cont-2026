@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:05:06Z",
+ "updated": "2026-12-01T09:08:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 985
+  "done": 986
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 907
+  "done": 908
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 163
+    "theorem": 164
    },
    "paperGoal": false,
    "verified": false,
@@ -8673,6 +8673,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
@@ -13368,6 +13369,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_rieszTransform_eq_integral_fourier — subgoal of Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
+   "label": "ofReal_rieszTruncation_eq_integral_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6a, our own argument following [Ste70]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6a, our own argument following [Ste70]; the paper cites [Ste70]): the truncation `c_d ∫_{|y| ≥ r} K_j(y) f(x - y) dy` is the inverse Fourier integral of `-i (ξ_j/|ξ| - c_d ∫_{B_r} K_j(y) sin(2π⟨y,ξ⟩) dy) f̂(ξ)` (full odd integral minus the ball part: T2.2e, T2.3a, T2.5c, T2.5d).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier — subgoal of Theorem 2.6, T2.6a, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -46972,6 +47006,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -51477,6 +51516,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -74342,6 +74386,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -78187,6 +78236,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -80598,6 +80652,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "kind": "hard"
   },
   {
@@ -83454,6 +83513,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -84930,6 +84993,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -92306,6 +92373,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single"
   },
   {
@@ -92935,6 +93006,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
