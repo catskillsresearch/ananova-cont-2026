@@ -3334,7 +3334,11 @@ theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := b
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
 mass `1`). -/
 theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
-  sorry
+  have h := (PiLp.volume_preserving_ofLp (ι := Fin 0)).measure_preimage
+    (s := (univ : Set (Fin 0 → ℝ))) MeasurableSet.univ.nullMeasurableSet
+  rw [preimage_univ] at h
+  rw [h, MeasureTheory.volume_pi, Measure.pi_univ]
+  simp
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):

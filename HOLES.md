@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T16:53:57Z  
-**`sorry` occurrences:** 66 · 36 open · 39 blocked · 1105 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 36, 'blocked': 30, 'provisional': 5, 'done': 1025} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T16:56:10Z  
+**`sorry` occurrences:** 65 · 35 open · 39 blocked · 1106 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 35, 'blocked': 30, 'provisional': 5, 'done': 1026} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -168,7 +168,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.supFn` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.supFn_props` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total mass `1` | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total mass `1` | 0 |
 | done | `Bessel.BesselKernel::besselKernel.asymptotic_origin` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_eq` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_fubini` | subgoal of Definition 2.4, Fourier transform step 2: Fubini | 0 |
@@ -1169,7 +1169,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 8 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq`, `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 7 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
