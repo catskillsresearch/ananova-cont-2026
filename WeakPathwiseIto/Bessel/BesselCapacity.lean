@@ -1750,16 +1750,97 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
       ≤ ∑ _i : Fin N, M := Finset.sum_le_sum fun i _ => hpiece i
     _ = ((N : ℝ≥0) : ℝ≥0∞) * M := by simp
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off
+the origin), used for `ψ_ε ⋆ g_α → g_α` in Prop. 2.1: `g_α` is continuous at every `x ≠ 0`.
+Sketch: for `|y| ≥ |x|/2` the subordination integrand is dominated by the slice at `x/2`,
+which is integrable (`integrableOn_besselKernel_slice`); continuity of parametric integrals). -/
+theorem continuousAt_besselKernel {α : ℝ} (hα : 0 < α) {x : Rd d} (hx : x ≠ 0) :
+    ContinuousAt (besselKernel d α) x := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for
+`k = g_α`, `k(r) ~ r^{-n} ∫_0^r k(t) t^{n-1} dt` as `r → 0` (p. 879), upper half, in volume
+form: `∫_{B(0,R)} g_α ≤ Q₀ R^d g_α(R)` for `0 < R ≤ 1`. Sketch (our own derivation, uniform
+in `α` vs `d`): by subordination and Tonelli, `∫_{B_R} g_α = c ∫_0^∞ e^{-δ/4π} δ^{(α-d)/2-1}
+∫_{B_R} e^{-π|x|²/δ} dx dδ`; bound the inner integral by `δ^{d/2}` for `δ < R²` (Gaussian
+integral) and by `|B_R| = |B_1| R^d` for `δ ≥ R²`. The first part is `≤ c R^α / (α/2)`, the
+second `≤ e^π |B_1| R^d g_α(R)` since `e^{-πR²/δ} ≥ e^{-π}` there; and
+`g_α(R) ≥ c e^{-π-1} R^{α-d} ∫_1^2 t^{(α-d)/2-1} dt` from `δ ∈ [R², 2R²]`). -/
+theorem lintegral_ball_besselKernel_le {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ≥0∞, Q ≠ ⊤ ∧
+    ∀ w : Rd d, 0 < ‖w‖ → ‖w‖ ≤ 1 →
+      ∫⁻ x in Metric.ball 0 ‖w‖, ENNReal.ofReal (besselKernel d α x) ≤
+        Q * ENNReal.ofReal (‖w‖ ^ d) * ENNReal.ofReal (besselKernel d α w) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71]
+Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is
+`Q` with `g_α(y) ≤ Q g_α(w)` whenever `y ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if
+`|y| ≥ |w|` use S2a; else `g_α(y) |B_{|w|/2}| ≤ ∫_{B_{|w|/2}} g_α ≤ ∫_{B_{|w|}} g_α` (S2a,
+radial monotonicity) and S3b, with `|B_{|w|/2}| = 2^{-d} |B_1| |w|^d`). -/
+theorem besselKernel_le_mul_of_norm_le_two_mul {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ, 0 < Q ∧
+    ∀ y w : Rd d, y ≠ 0 → ‖w‖ ≤ 1 → ‖w‖ ≤ 2 * ‖y‖ →
+      besselKernel d α y ≤ Q * besselKernel d α w := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1,
+p. 878, `g_α(x) ~ |x|^{(α-n-1)/2} e^{-|x|}` as `|x| → ∞`, in the ratio form needed for
+dominated convergence in Prop. 2.1 away from the vertex: there is `Q` with
+`g_α(y) ≤ Q g_α(w)` whenever `|w| ≥ 1` and `|w - y| ≤ 1/2`. Sketch: by S2a it suffices to
+compare radii `s` and `s + 1/2`, `s ≥ 1/2`. Substituting `δ = 2πs t`,
+`g_α(s) = c (2πs)^β H(s)`, `β = (α-d)/2`, `H(s) = ∫_0^∞ e^{-s c(t)} t^{β-1} dt`,
+`c(t) = (t + 1/t)/2 ≥ 1`. On `{c ≤ 2}`, `e^{-c/2} ≥ e^{-1}`; on `{c > 2}`,
+`e^{-s c} ≤ e^{-2s} e^{-(c-2)/2}` while `∫_{c ≤ 3/2} e^{-s c} t^{β-1} ≥ m e^{-3s/2}`; so
+`H(s) ≤ Q' H(s + 1/2)` and `((s+1/2)/s)^{|β|} ≤ 2^{|β|}` (our own derivation of the ratio
+bound from the subordination formula)). -/
+theorem besselKernel_le_mul_of_one_le_norm {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ, 0 < Q ∧
+    ∀ y w : Rd d, 1 ≤ ‖w‖ → ‖w - y‖ ≤ 1 / 2 → besselKernel d α y ≤ Q * besselKernel d α w := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of
+[AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1)` of positive measure (in
+particular a truncated right circular cone with vertex `0`):
+`∫_{εΓ} g_α(w + h) dh ≤ Q |εΓ| g_α(w)` for `0 < ε ≤ 1/4`, `w ≠ 0`. Sketch: AM's three
+ranges. `|w| ≤ 2ε`: `w + εΓ ⊆ B(0, 3ε)`, S3b and `g_α(3ε) ≤ g_α(w)` (S2a), with
+`|εΓ| = ε^d |Γ|`. `2ε < |w| ≤ 1`: `|w + h| ≥ |w|/2`, S3c. `|w| > 1`: `|h| ≤ 1/2`, S3d
+(AM only treat `|w| < r₀`; the decay range is our completion of their dominated convergence
+step)). -/
+theorem lintegral_smul_besselKernel_le {α : ℝ} (hα : 0 < α) {Γ : Set (Rd d)}
+    (hΓm : MeasurableSet Γ) (hΓ : Γ ⊆ Metric.ball 0 1) (hΓ0 : volume Γ ≠ 0) :
+    ∃ Q : ℝ≥0∞, Q ≠ ⊤ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 4 → ∀ w : Rd d, w ≠ 0 →
+      ∫⁻ h in (ε • ·) '' Γ, ENNReal.ofReal (besselKernel d α (w + h)) ≤
+        Q * volume ((ε • ·) '' Γ) * ENNReal.ofReal (besselKernel d α w) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x) → g_α(x)` for `x ≠ 0` in the
+proof of [AM71] Prop. 2.1, p. 880: for `Γ ⊆ B(0,1)` of positive measure and `w ≠ 0`,
+`|εΓ|⁻¹ ∫_{εΓ} g_α(w + h) dh → g_α(w)` as `ε → 0⁺`. Sketch: continuity of `g_α` at `w`
+(S3a): for `|h| < ε` small, `|g_α(w + h) - g_α(w)| < η`, so the average is within `η`). -/
+theorem tendsto_lintegral_smul_besselKernel {α : ℝ} (hα : 0 < α) {Γ : Set (Rd d)}
+    (hΓm : MeasurableSet Γ) (hΓ : Γ ⊆ Metric.ball 0 1) (hΓ0 : volume Γ ≠ 0) {w : Rd d}
+    (hw : w ≠ 0) :
+    Tendsto (fun ε : ℝ => (volume ((ε • ·) '' Γ))⁻¹ *
+      ∫⁻ h in (ε • ·) '' Γ, ENNReal.ofReal (besselKernel d α (w + h))) (𝓝[>] 0)
+        (𝓝 (ENNReal.ofReal (besselKernel d α w))) := by
+  sorry
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
 if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`.
-Sketch: at `x₀ ∈ U` average over truncated cones `Γ_ε ⊆ U` with vertex `x₀`; with
-`ψ_ε = |Γ_ε|⁻¹ 1_{Γ_ε}`, `ψ_ε ⋆ g_α → g_α` and `ψ_ε ⋆ g_α ≤ Q g_α`, using
-`r^{-d} ∫_0^r g_α(t) t^{d-1} dt ≤ Q₀ g_α(r)` near `0` and exponential decay at `∞`; dominated
-convergence gives `g_α ⋆ f(x₀) = lim ψ_ε ⋆ (g_α ⋆ f)(x₀) ≥ 1`). -/
+Sketch (AM's proof): at `x₀ ∈ U` with `g_α ⋆ f(x₀) < ∞` take the truncated right circular
+cone `Γ = {h : |h| < 1, |h| < 2⟪h, v⟫}` and `Γ_ε = εΓ`, so `x₀ + Γ_ε ⊆ U` for small `ε`;
+with `ψ_ε = |Γ_ε|⁻¹ 1_{Γ_ε}`, `1 ≤ ψ_ε ⋆ (g_α ⋆ f)(x₀) = ∫ (ψ_ε ⋆ g_α)(x₀ - z) f(z) dz`
+(Tonelli). `ψ_ε ⋆ g_α → g_α` off `0` (S3f) and `ψ_ε ⋆ g_α ≤ Q g_α` (S3e, from the
+asymptotics S3b–S3d of `g_α` near `0` and at `∞`), so dominated convergence gives
+`g_α ⋆ f(x₀) ≥ 1`). -/
 theorem one_le_lintegral_besselKernel_of_ae {α : ℝ} (hα : 0 < α) {f : Rd d → ℝ≥0∞}
     (hf : Measurable f) {U : Set (Rd d)} (hU : IsOpen U)
     (h : ∀ᵐ x, x ∈ U → 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z) :
     ∀ x ∈ U, 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z := by
+  have := @continuousAt_besselKernel
+  have := @lintegral_ball_besselKernel_le
+  have := @besselKernel_le_mul_of_norm_le_two_mul
+  have := @besselKernel_le_mul_of_one_le_norm
+  have := @lintegral_smul_besselKernel_le
+  have := @tendsto_lintegral_smul_besselKernel
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13
