@@ -482,6 +482,33 @@ theorem indepFun_pi_of_iIndepFun {Ω ι γ α β : Type*} [MeasurableSpace Ω] [
       (AEMeasurable.of_eval hpX)]
   rfl
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate): for a
+real Brownian motion `W` with continuous paths, the increment path `t ↦ W(s₀+t) - W(s₀)` and the
+past `(W(t))_{t ≤ s₀}` are independent as `C`-valued random variables. Sketch: Mathlib's
+`IsPreBrownianReal.indepFun_shift` for the product-valued versions, and the Borel σ-algebra of
+`C(X, ℝ)` is the cylinder σ-algebra (`X` second countable, locally compact). -/
+theorem indepFun_shift_past {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'} {W : ℝ≥0 → Ω' → ℝ}
+    (hW : ∀ ω', Continuous fun t => W t ω') (hB : ProbabilityTheory.IsBrownianReal W Q)
+    (s0 : ℝ≥0) :
+    ProbabilityTheory.IndepFun
+      (fun ω' => (⟨fun t => W (s0 + t) ω' - W s0 ω',
+        ((hW ω').comp (continuous_const.add continuous_id)).sub continuous_const⟩ : C(ℝ≥0, ℝ)))
+      (fun ω' => (⟨fun t : Iic s0 => W t ω', (hW ω').comp continuous_subtype_val⟩ :
+        C(Iic s0, ℝ))) Q := by
+  have hcoe : ∀ (X : Type) [TopologicalSpace X] [SecondCountableTopology X]
+      [LocallyCompactSpace X], (ContinuousMap.measurableSpace : MeasurableSpace C(X, ℝ)) =
+        MeasurableSpace.comap (fun c : C(X, ℝ) => (c : X → ℝ)) MeasurableSpace.pi := by
+    intro X _ _ _
+    rw [ContinuousMap.measurableSpace_eq_iSup_comap_eval]
+    simp only [MeasurableSpace.pi, MeasurableSpace.comap_iSup, MeasurableSpace.comap_comp]
+    rfl
+  have : CompactSpace (Iic s0) :=
+    isCompact_iff_compactSpace.1 (by rw [← Set.Icc_bot]; exact isCompact_Icc)
+  have h := hB.toIsPreBrownianReal.indepFun_shift s0
+  rw [ProbabilityTheory.IndepFun_iff_Indep] at h ⊢
+  rw [hcoe ℝ≥0, hcoe (Iic s0), MeasurableSpace.comap_comp, MeasurableSpace.comap_comp]
+  exact h
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
 theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}

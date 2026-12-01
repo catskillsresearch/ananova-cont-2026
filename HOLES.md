@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:07:12Z  
-**`sorry` occurrences:** 48 · 23 open · 32 blocked · 1135 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 25, 'provisional': 3, 'done': 1052} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:08:22Z  
+**`sorry` occurrences:** 48 · 23 open · 32 blocked · 1136 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 25, 'provisional': 3, 'done': 1053} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -219,6 +219,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT` | subgoal of Thm 4.2.1 route, E4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset` | subgoal of Thm 4.2.1 route, P4.2c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun` | subgoal of [Fuk93, Thm 4.2.1] route, M4.1; independence of vector functionals | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.indepFun_shift_past` | subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs` | subgoal of Thm 4.2.1 route, P4.2b | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential` | subgoal of Thm 4.2.1 route, C1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul` | subgoal of Thm 4.2.1 route, C4.1 | 0 |

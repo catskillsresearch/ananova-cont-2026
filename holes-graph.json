@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:07:12Z",
+ "updated": "2026-12-01T18:08:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 48,
  "counts": {
   "open": 23,
   "blocked": 32,
   "provisional": 11,
-  "done": 1135
+  "done": 1136
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 23,
   "blocked": 25,
   "provisional": 3,
-  "done": 1052
+  "done": 1053
  },
  "untagged": [],
  "legend": {
@@ -6276,7 +6276,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 70
+    "theorem": 71
    },
    "paperGoal": false,
    "verified": false,
@@ -6314,6 +6314,7 @@
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
     "Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset",
     "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun",
+    "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
     "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
@@ -7628,6 +7629,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.indepFun_pi_of_iIndepFun — subgoal of [Fuk93, Thm 4.2.1] route, M4.1; independence of vector functionals (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "label": "indepFun_shift_past",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate): for a real Brownian motion `W` with continuous paths, the increment path `t ↦ W(s₀+t) - W(s₀)` and the past `(W(t))_{t ≤ s₀}` are independent as `C`-valued random variables. Sketch: Mathlib's `IsPreBrownianReal.indepFun_shift` for the product-valued versions, and the Borel σ-algebra of `C(X, ℝ)` is the cylinder σ-algebra (`X` second countable, locally compact).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.indepFun_shift_past — subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
@@ -44619,6 +44656,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
@@ -48574,6 +48616,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
@@ -52179,6 +52226,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
@@ -52934,6 +52986,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
   },
@@ -55000,6 +55057,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
    "kind": "hard"
   },
   {
@@ -58774,6 +58836,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
@@ -61260,6 +61327,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
    "kind": "hard"
   },
   {
@@ -77574,6 +77646,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "kind": "hard"
   },
@@ -89131,6 +89208,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
   },
   {
@@ -90140,6 +90221,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -91494,6 +91579,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
    "to": "Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset"
   },
@@ -92052,6 +92141,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -93831,6 +93924,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs"
   },
   {
@@ -94356,6 +94453,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
   },
   {
    "from": "Main.IsItoIntegral",
