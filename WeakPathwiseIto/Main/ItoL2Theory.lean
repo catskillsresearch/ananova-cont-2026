@@ -1664,12 +1664,13 @@ theorem exists_continuous_approx_of_bounded (x : Rd d) {t : ℝ} (ht : t ∈ Icc
       (∀ n u ω, ‖Hn n u ω‖ ≤ C) ∧ (∀ n ω, Continuous fun u => Hn n u ω) ∧
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖Hn n u ω - H u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  have := @isProgressive_movingAverage
-  have := @norm_movingAverage_le
-  have := @continuous_movingAverage
-  have := @tendsto_movingAverage
-  have := @tendsto_lintegral_of_bounded
-  sorry
+  have hC0 : 0 ≤ C := by
+    obtain ⟨ω⟩ := (inferInstance : Nonempty (CanonicalWienerSpace d T))
+    exact (norm_nonneg _).trans (hC 0 ω)
+  refine ⟨movingAverage H, fun n => isProgressive_movingAverage hH hC n,
+    norm_movingAverage_le hC0 hC, fun n ω => continuous_movingAverage hH hC n ω, ?_⟩
+  exact tendsto_lintegral_of_bounded x t (fun n => isProgressive_movingAverage hH hC n) hH
+    (norm_movingAverage_le hC0 hC) hC (fun ω => tendsto_movingAverage hH hC t ω)
 
 /-- **Subgoal** (L2.E, truncation): a progressive `H` with `E ∫_0^t |H|² < ∞` is the
 `L²(dℙ ⊗ ds)` limit on `(0, t]` of its bounded truncations. -/

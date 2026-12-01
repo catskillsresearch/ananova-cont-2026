@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:41:15Z",
+ "updated": "2026-12-01T06:42:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 122,
+ "sorryCount": 121,
  "counts": {
-  "open": 42,
+  "open": 41,
   "blocked": 92,
   "provisional": 19,
-  "done": 903
+  "done": 904
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 42,
+  "open": 41,
   "blocked": 80,
   "provisional": 10,
-  "done": 826
+  "done": 827
  },
  "untagged": [],
  "legend": {
@@ -16160,13 +16160,12 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "exists_martingale_sample",
     "lintegral_sup_sq_finite_le",
     "lintegral_sup_sq_le",
     "exists_elementary_approx_of_continuous",
-    "exists_continuous_approx_of_bounded",
     "exists_elementary_approx",
     "exists_isL2ItoIntegral",
     "lintegral_sup_elementary_le",
@@ -16257,7 +16256,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
@@ -16269,7 +16267,7 @@
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "10 sorry: exists_martingale_sample, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "9 sorry: exists_martingale_sample, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, exists_elementary_approx_of_continuous, exists_elementary_approx, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16905,10 +16903,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.exists_continuous_approx_of_bounded"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16917,42 +16913,24 @@
    "doc": "**Subgoal** (L2.E, bounded progressive ⇒ continuous in time): a bounded progressive `H` is the `L²(dℙ ⊗ ds)` limit on `(0, t]` of the bounded progressive processes with continuous paths `H_n(u) = n ∫_{(u - 1/n) ∨ 0}^u H(v) dv`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.continuous_movingAverage",
     "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
+    "Main.ItoL2Theory::itoL2.movingAverage",
     "Main.ItoL2Theory::itoL2.norm_movingAverage_le",
     "Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded",
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.exists_continuous_approx_of_bounded — subgoal of L2.E, bounded progressive ⇒ continuous in time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 68.8,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "152 tokens; 9 binders; cites 5",
-    "features": {
-     "tokens": 152,
-     "binders": 9,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.exists_continuous_approx_of_bounded — subgoal of L2.E, bounded progressive ⇒ continuous in time (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
@@ -17006,15 +16984,15 @@
    ],
    "detail": "sorry: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 79.3,
+    "score": 77.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 5 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 4 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -17098,7 +17076,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
     "Main.Theorem52PathSteps"
    ],
@@ -17264,15 +17241,15 @@
    ],
    "detail": "sorry: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 47.0,
+    "score": 45.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 2 binders; cites 8; 2 more unfinished underneath",
+    "reason": "66 tokens; 2 binders; cites 8; 1 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 2,
      "uses": 8,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19504,12 +19481,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 23 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 22 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 23,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19749,12 +19726,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 80 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 79 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 80,
+     "deep": 79,
      "heavy": [
       "Itô integral"
      ],
@@ -21179,12 +21156,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 12 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 11 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21252,12 +21229,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 22 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 21 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 22,
+     "deep": 21,
      "heavy": [
       "Itô integral"
      ],
@@ -57177,6 +57154,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.movingAverage",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.movingAverage",
    "to": "Main.ItoL2Theory::itoL2.isProgressive_movingAverage",
    "kind": "uses"
   },
@@ -92101,7 +92083,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 22,
+   "T4": 21,
    "T5": 8
   },
   "blocked": {
