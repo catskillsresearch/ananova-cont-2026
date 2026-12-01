@@ -1404,6 +1404,20 @@ theorem integral_inner_sign_gaussian_eq_zero {d : ℕ} (ξ v : Rd d) (hv : ⟪v,
   simp only [k1, k2, LinearIsometryEquiv.norm_map, hneg, integral_neg] at h
   linarith
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8h: `|x| e^{-π|x|²}` is integrable on `ℝ^d`). -/
+theorem integrable_norm_mul_gaussian {d : ℕ} (hd : 0 < d) :
+    Integrable fun x : Rd d => ‖x‖ * Real.exp (-Real.pi * ‖x‖ ^ 2) := by
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hfin : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+  refine (integrable_fun_norm_addHaar (volume : Measure (Rd d))
+    (f := fun r : ℝ => r * Real.exp (-Real.pi * r ^ 2))).2 ?_
+  rw [hfin]
+  have hq : (-1 : ℝ) < d := by have : (0 : ℝ) ≤ d := Nat.cast_nonneg d; linarith
+  refine (integrableOn_rpow_mul_exp_neg_mul_rpow hq two_pos Real.pi_pos).congr_fun
+    (fun y _ => ?_) measurableSet_Ioi
+  simp only [smul_eq_mul]
+  rw [Real.rpow_natCast, Real.rpow_two, ← mul_assoc, ← pow_succ, Nat.sub_add_cancel hd]
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

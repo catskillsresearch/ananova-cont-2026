@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:20:31Z",
+ "updated": "2026-12-01T04:21:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 819
+  "done": 820
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 743
+  "done": 744
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 145
+    "theorem": 146
    },
    "paperGoal": false,
    "verified": false,
@@ -8086,6 +8086,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner",
@@ -9969,6 +9970,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_mul_testDeriv — subgoal of Theorem 2.6, T5.1a: a locally integrable function times the derivative `∂^α φ` of a smooth compactly supported test function is integrable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "label": "integrable_norm_mul_gaussian",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8h: `|x| e^{-π|x|²}` is integrable on `ℝ^d`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8h: `|x| e^{-π|x|²}` is integrable on `ℝ^d`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_norm_mul_gaussian — subgoal of Theorem 2.6, T2.4c8h: `|x| e^{-π|x|²}` is integrable on `ℝ^d` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
@@ -46772,6 +46806,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
    "kind": "hard"
   },
@@ -50509,6 +50548,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
@@ -72702,6 +72746,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
    "kind": "hard"
   },
@@ -76197,6 +76246,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
    "kind": "hard"
   },
@@ -78238,6 +78292,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
    "kind": "hard"
   },
   {
@@ -80845,6 +80904,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian"
   },
   {
@@ -81998,6 +82061,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
@@ -89253,6 +89320,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian"
   },
   {
@@ -89898,6 +89969,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
