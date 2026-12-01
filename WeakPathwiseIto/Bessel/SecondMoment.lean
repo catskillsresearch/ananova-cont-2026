@@ -544,7 +544,26 @@ theorem iInter_near_subset {s : ℝ} {K : Set (Rd d)} (hK : IsCompact K) :
     (⋂ n : ℕ, {ω : CanonicalWienerSpace d T |
       ∃ t : Icc (0 : ℝ) T, s ≤ (t : ℝ) ∧ ∃ y ∈ K, dist (ω t) y < 1 / ((n : ℝ) + 1)}) ⊆
       {ω | ∃ t : Icc (0 : ℝ) T, s ≤ (t : ℝ) ∧ ω t ∈ K} := by
-  sorry
+  intro ω hω
+  have hω' := mem_iInter.1 hω
+  choose t hst y hyK hdist using fun n => hω' n
+  set S : Set (Icc (0 : ℝ) T × Rd d) := {p | s ≤ (p.1 : ℝ)} ∩ (univ ×ˢ K)
+  have hS : IsCompact S := by
+    refine (isCompact_univ.prod hK).inter_left ?_
+    exact isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)
+  obtain ⟨⟨t₀, y₀⟩, hp, φ, hφ, hlim⟩ :=
+    hS.tendsto_subseq (x := fun n => (t n, y n)) fun n => ⟨hst n, mem_univ _, hyK n⟩
+  refine ⟨t₀, hp.1, ?_⟩
+  have hd : Tendsto (fun n => dist (ω (t (φ n))) (y (φ n))) atTop (𝓝 (dist (ω t₀) y₀)) :=
+    ((ω.continuous.tendsto t₀).comp (continuous_fst.tendsto _ |>.comp hlim)).dist
+      ((continuous_snd.tendsto _).comp hlim)
+  have h0 : Tendsto (fun n => 1 / ((φ n : ℝ) + 1)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop
+  have hle : dist (ω t₀) y₀ ≤ 0 :=
+    le_of_tendsto_of_tendsto hd h0 (Eventually.of_forall fun n => (hdist (φ n)).le)
+  rw [dist_le_zero.1 hle]
+  exact hp.2.2
+
 
 /-- **Subgoal** (P3.7; MP7; P3.3–P3.6, P3.7a–b): with `s = T/2`, the path visits `K` during `[s, T]`
 with positive probability. Sketch: by P3.5, P3.6b and P3.3–P3.4, each event of P3.7b has

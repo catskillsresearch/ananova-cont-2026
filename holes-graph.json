@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:35:18Z",
+ "updated": "2026-12-01T22:36:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 38,
+ "sorryCount": 37,
  "counts": {
-  "open": 20,
+  "open": 19,
   "blocked": 25,
   "provisional": 11,
-  "done": 1294
+  "done": 1295
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 87
  },
  "subgoalCounts": {
-  "open": 20,
+  "open": 19,
   "blocked": 18,
   "provisional": 4,
-  "done": 1207
+  "done": 1208
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1602,12 +1602,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 15 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 14 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 15,
+     "deep": 14,
      "heavy": [
       "AM71"
      ],
@@ -1906,12 +1906,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 16 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 15 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 16,
+     "deep": 15,
      "heavy": [
       "estimate (3"
      ],
@@ -1971,12 +1971,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 18 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 17 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 18,
+     "deep": 17,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2264,12 +2264,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 20 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 19 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -13284,15 +13284,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 52.3,
+    "score": 50.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "89 tokens; 3 binders; cites 1; 6 more unfinished underneath; cites literature/standard",
+    "reason": "89 tokens; 3 binders; cites 1; 5 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 89,
      "binders": 3,
      "uses": 1,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13668,12 +13668,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 15 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 14 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13774,12 +13774,12 @@
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 12 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 11 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -14021,14 +14021,13 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "exists_le_lintegral_occupation",
     "lintegral_occupation_sq_le",
     "lintegral_mul_conv_eq_sq",
     "lintegral_conv_mollified_sq_le",
     "lintegral_occupation_sq_le_energy",
-    "iInter_near_subset",
     "measure_visit_pos"
    ],
    "declKinds": {
@@ -14065,14 +14064,13 @@
    ],
    "blockers": [
     "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
-    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
     "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
     "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
-   "detail": "7 sorry: exists_le_lintegral_occupation, lintegral_occupation_sq_le, lintegral_mul_conv_eq_sq, lintegral_conv_mollified_sq_le, lintegral_occupation_sq_le_energy, iInter_near_subset, measure_visit_pos"
+   "detail": "6 sorry: exists_le_lintegral_occupation, lintegral_occupation_sq_le, lintegral_mul_conv_eq_sq, lintegral_conv_mollified_sq_le, lintegral_occupation_sq_le_energy, measure_visit_pos"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
@@ -14293,10 +14291,8 @@
    "parentGoal": "Bessel.SecondMoment",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.iInter_near_subset"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14305,33 +14301,16 @@
    "doc": "**Subgoal** (P3.7b; MP7; compactness): a path that comes within `1/(n+1)` of the compact `K` during `[s, T]` for every `n` visits `K` during `[s, T]`. Sketch: pick times `t_n` and points `y_n ∈ K`; extract a subsequence with `t_n → t ∈ [s, T]` and `y_n → y ∈ K` (compactness); continuity gives `ω t = y`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.iInter_near_subset — subgoal of P3.7b; MP7; compactness (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 18.3,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "104 tokens; 4 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 104,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: brownianHitting.iInter_near_subset — subgoal of P3.7b; MP7; compactness (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.isOpen_near",
@@ -14773,7 +14752,6 @@
    ],
    "blockers": [
     "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
-    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
    ],
    "detail": "sorry: brownianHitting.measure_visit_pos — subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28744,12 +28722,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 22 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 21 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 22,
+     "deep": 21,
      "heavy": [
       "Itô integral"
      ],
@@ -30116,12 +30094,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 16 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 15 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 16,
+     "deep": 15,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -114550,7 +114528,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 6,
    "T3": 6,
    "T4": 7,
