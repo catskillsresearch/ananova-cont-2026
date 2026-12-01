@@ -259,12 +259,43 @@ theorem isWeakDerivative_single_iff {u w : ℝ → ℝ} :
       LocallyIntegrable u ∧ LocallyIntegrable w ∧
         ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
           ∫ t, u t * deriv φ t = -∫ t, w t * φ t := by
-  have := @testDeriv_single_eq_deriv
-  have := @integral_comp_coord_zero
-  have := @test_comp_single
-  have := @test_comp_coord_zero
-  have := @locallyIntegrable_comp_coord_zero_iff
-  sorry
+  have h1 : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  constructor
+  · rintro ⟨hu, hw, hI⟩
+    refine ⟨locallyIntegrable_comp_coord_zero_iff.1 hu,
+      locallyIntegrable_comp_coord_zero_iff.1 hw, fun φ hφ hφc => ?_⟩
+    obtain ⟨hψ, hψc⟩ := test_comp_coord_zero hφ hφc
+    have h := hI _ hψ hψc
+    have hT : ∀ v, IsWeakDerivative.testDeriv (Pi.single 0 1)
+        (fun v : Rd 1 => φ (Rd.coord 0 v)) v = deriv φ (Rd.coord 0 v) := by
+      intro v
+      rw [testDeriv_single_eq_deriv (hψ.of_le h1)]
+      simp only [coord_zero_single]
+    simp only [hT, order_eq_apply_zero, Pi.single_eq_same, pow_one, neg_one_mul] at h
+    have e1 := integral_comp_coord_zero (fun t => u t * deriv φ t)
+    have e2 := integral_comp_coord_zero (fun t => w t * φ t)
+    rw [e1, e2] at h
+    exact h
+  · rintro ⟨hu, hw, hI⟩
+    refine ⟨locallyIntegrable_comp_coord_zero_iff.2 hu,
+      locallyIntegrable_comp_coord_zero_iff.2 hw, fun ψ hψ hψc => ?_⟩
+    obtain ⟨hφ, hφc⟩ := test_comp_single hψ hψc
+    have hψe : ∀ v, ψ v = (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) (Rd.coord 0 v) :=
+      fun v => by simp only [single_coord_zero]
+    have hT : ∀ v, IsWeakDerivative.testDeriv (Pi.single 0 1) ψ v =
+        deriv (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) (Rd.coord 0 v) :=
+      fun v => testDeriv_single_eq_deriv (hψ.of_le h1) v
+    simp only [hT, order_eq_apply_zero, Pi.single_eq_same, pow_one, neg_one_mul]
+    have e2 : ∫ x, w (Rd.coord 0 x) * ψ x = ∫ x, w (Rd.coord 0 x) *
+        (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) (Rd.coord 0 x) :=
+      integral_congr_ae (Eventually.of_forall fun x => by
+        simp only [single_coord_zero])
+    have e1 := integral_comp_coord_zero
+      (fun t => u t * deriv (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) t)
+    have e3 := integral_comp_coord_zero
+      (fun t => w t * (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) t)
+    rw [e2, e1, e3]
+    exact hI _ hφ hφc
 
 /-! ### D3. Locally absolutely continuous functions (⇐) -/
 

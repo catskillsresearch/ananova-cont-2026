@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:18:16Z",
+ "updated": "2026-12-01T05:18:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 150,
+ "sorryCount": 149,
  "counts": {
-  "open": 51,
-  "blocked": 112,
+  "open": 52,
+  "blocked": 110,
   "provisional": 17,
-  "done": 853
+  "done": 854
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 51,
-  "blocked": 99,
+  "open": 52,
+  "blocked": 97,
   "provisional": 8,
-  "done": 777
+  "done": 778
  },
  "untagged": [],
  "legend": {
@@ -24055,9 +24055,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
-    "isWeakDerivative_single_iff",
     "isWeakDerivative_deriv_of_ac",
     "memWLoc_of_ac",
     "integral_mul_eq_of_deriv_zero",
@@ -24132,10 +24131,9 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac"
    ],
-   "detail": "9 sorry: isWeakDerivative_single_iff, isWeakDerivative_deriv_of_ac, memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "8 sorry: isWeakDerivative_deriv_of_ac, memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -24549,15 +24547,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_ac_of_memWLoc — subgoal of Remark 5.4 dim one, D5.9: (⇒ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.0,
+    "score": 48.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 4 binders; cites 9; 2 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 9; 1 more unfinished underneath",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 9,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -24606,8 +24604,7 @@
    ],
    "blockers": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
+    "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero"
    ],
    "detail": "sorry: remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative — subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -24747,7 +24744,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
@@ -24756,9 +24753,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.exists_weakDeriv_real — subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 53.7,
@@ -25070,7 +25065,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
@@ -25082,9 +25077,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 49.8,
@@ -25113,10 +25106,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.isWeakDerivative_single_iff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -25125,14 +25116,16 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+    "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+    "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single",
@@ -25140,23 +25133,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_single_iff — subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ` (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 53.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "93 tokens; 5 binders; cites 5",
-    "features": {
-     "tokens": 93,
-     "binders": 5,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.isWeakDerivative_single_iff — subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ` (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
@@ -25594,15 +25571,15 @@
    ],
    "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 48.5,
+    "score": 47.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "66 tokens; 4 binders; cites 7; 1 more unfinished underneath",
+    "reason": "66 tokens; 4 binders; cites 7",
     "features": {
      "tokens": 66,
      "binders": 4,
      "uses": 7,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27899,12 +27876,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 15 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 14 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 15,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28559,15 +28536,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.3,
+    "score": 47.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "77 tokens; 2 binders; cites 4; 5 more unfinished underneath",
+    "reason": "77 tokens; 2 binders; cites 4; 4 more unfinished underneath",
     "features": {
      "tokens": 77,
      "binders": 2,
      "uses": 4,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29194,15 +29171,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 39.3,
+    "score": 37.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "86 tokens; 4 binders; cites 3; 8 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 7 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29254,15 +29231,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one — subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 29.8,
+    "score": 28.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "41 tokens; 1 binders; cites 1; 5 more unfinished underneath",
+    "reason": "41 tokens; 1 binders; cites 1; 4 more unfinished underneath",
     "features": {
      "tokens": 41,
      "binders": 1,
      "uses": 1,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -59722,6 +59699,11 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero",
    "kind": "uses"
   },
@@ -60142,6 +60124,11 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
    "kind": "uses"
   },
@@ -60149,6 +60136,11 @@
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero",
@@ -85907,6 +85899,10 @@
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases"
   },
   {
@@ -90734,14 +90730,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 18,
+   "T3": 19,
    "T4": 27,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
    "T2": 9,
-   "T3": 27,
+   "T3": 25,
    "T4": 35,
    "T5": 27
   }
