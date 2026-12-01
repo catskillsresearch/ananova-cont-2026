@@ -1679,13 +1679,76 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
     (∀ x ∈ ν.support,
       ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z ≤ M) →
     ∀ x, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z ≤ Q * M := by
-  have := @besselKernel_le_of_norm_le
-  have := @lintegral_besselKernel_reflect_le
-  have := @exists_cone_partition
-  have := @measurePotential_reflect_le
-  have := @lintegral_potential_le_of_nearer
-  have := @norm_sub_le_max_of_mem_closure
-  sorry
+  obtain ⟨N, C, hCm, hCd, hCu, hCg⟩ := exists_cone_partition (d := d)
+  refine ⟨N, fun ν _ M hM x => ?_⟩
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel one_pos).measurable
+  have hpm : ∀ (ρ : Measure (Rd d)) [SFinite ρ], Measurable (measurePotential d 1 ρ) :=
+    fun ρ _ => (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  -- step 1: split `ν` over the translated cones `T_i = x + C_i` (S2c)
+  set T : Fin N → Set (Rd d) := fun i => (fun w => w - x) ⁻¹' C i with hT
+  have hTm : ∀ i, MeasurableSet (T i) := fun i => (hCm i).preimage (measurable_id.sub_const x)
+  have hTd : Pairwise (Function.onFun Disjoint T) := fun i j hij =>
+    (hCd hij).preimage (fun w => w - x)
+  have hTu : (⋃ i, T i) = univ := by
+    simp only [hT, ← preimage_iUnion, hCu, preimage_univ]
+  have hνsum : ν = Measure.sum fun i => ν.restrict (T i) := by
+    rw [← Measure.restrict_iUnion hTd hTm, hTu, Measure.restrict_univ]
+  have hpot : ∀ z, measurePotential d 1 ν z =
+      ∑ i, measurePotential d 1 (ν.restrict (T i)) z := by
+    intro z
+    conv_lhs => rw [measurePotential, hνsum]
+    rw [lintegral_sum_measure, tsum_fintype]; rfl
+  have hsplit : ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z =
+      ∑ i, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) *
+        measurePotential d 1 (ν.restrict (T i)) z := by
+    simp_rw [hpot, Finset.mul_sum]
+    exact lintegral_finsetSum _ fun i _ =>
+      (hgm.comp (measurable_const.sub measurable_id)).mul (hpm _)
+  rw [hsplit]
+  -- step 2: each piece is at most `M`
+  have hpiece : ∀ i, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) *
+      measurePotential d 1 (ν.restrict (T i)) z ≤ M := by
+    intro i
+    set νi := ν.restrict (T i) with hνi
+    by_cases hK : (T i ∩ ν.support).Nonempty
+    · -- step 2a: a point `x'` of `K = closure (T_i ∩ supp ν)` nearest to `x`
+      set K := closure (T i ∩ ν.support) with hKdef
+      obtain ⟨x', hx'K, hx'⟩ := isClosed_closure.exists_infDist_eq_dist
+        (hK.mono subset_closure) x
+      have hKs : K ⊆ ν.support := closure_minimal inter_subset_right Measure.isClosed_support
+      have hKc : K ⊆ (fun w => w - x) ⁻¹' closure (C i) :=
+        closure_minimal (fun w hw => subset_closure hw.1)
+          (isClosed_closure.preimage (continuous_id.sub continuous_const))
+      -- step 2b: every `w ∈ K` is at least as close to `x'` as to `x` (S2f)
+      have hnear : ∀ w ∈ K, ‖w - x'‖ ≤ ‖w - x‖ := by
+        intro w hw
+        have hd : ‖x' - x‖ ≤ ‖w - x‖ := by
+          rw [← dist_eq_norm, ← dist_eq_norm, dist_comm x', dist_comm w, ← hx']
+          exact Metric.infDist_le_dist_of_mem hw
+        have := norm_sub_le_max_of_mem_closure (hCg i) (hKc hx'K) (hKc hw)
+        rw [sub_sub_sub_cancel_right, max_eq_right hd] at this
+        exact this
+      have hae : ∀ᵐ w ∂νi, ‖w - x'‖ ≤ ‖w - x‖ := by
+        have hs : ∀ᵐ w ∂ν, w ∈ ν.support := Measure.support_mem_ae
+        filter_upwards [ae_restrict_of_ae hs, ae_restrict_mem (hTm i)] with w hws hwT
+        exact hnear w (subset_closure ⟨hwT, hws⟩)
+      -- step 2c: S2e, then `νi ≤ ν` and the hypothesis at `x' ∈ supp ν`
+      refine (lintegral_potential_le_of_nearer hae).trans ((lintegral_mono fun z => ?_).trans
+        (hM x' (hKs hx'K)))
+      gcongr
+      exact lintegral_mono' Measure.restrict_le_self le_rfl
+    · -- step 2d: `T_i` misses `supp ν`, so `νi = 0`
+      have h0 : νi = 0 := by
+        rw [hνi, Measure.restrict_eq_zero]
+        exact measure_mono_null (fun w hw => (fun hws => hK ⟨w, hw, hws⟩ : w ∉ ν.support))
+          Measure.measure_compl_support
+      simp [h0, measurePotential]
+  -- step 3: sum over the `N` cones
+  calc ∑ i, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) *
+        measurePotential d 1 (ν.restrict (T i)) z
+      ≤ ∑ _i : Fin N, M := Finset.sum_le_sum fun i _ => hpiece i
+    _ = ((N : ℝ≥0) : ℝ≥0∞) * M := by simp
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
 if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`.
