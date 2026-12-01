@@ -598,7 +598,23 @@ theorem lintegral_exp_slice_rpow {δ q : ℝ} (hδ : 0 < δ) (hq : 0 < q) :
 theorem lintegral_profile_rpow_lt_top (hd : d ≤ 2) {q : ℝ} (hq : 1 ≤ q) :
     ∫⁻ δ in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
       δ ^ ((2 - (d : ℝ)) / 2) / δ * (δ / q) ^ ((d : ℝ) / 2 / q)) < ⊤ := by
-  sorry
+  have hq0 : 0 < q := by linarith
+  have hdR : (d : ℝ) ≤ 2 := by exact_mod_cast hd
+  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  have hs : -1 < (2 - (d : ℝ)) / 2 + (d : ℝ) / 2 / q - 1 := by
+    rcases lt_or_eq_of_le hdR with h | h
+    · have : 0 ≤ (d : ℝ) / 2 / q := by positivity
+      linarith
+    · rw [h]; have : 0 < (2 : ℝ) / 2 / q := by positivity
+      linarith
+  have hI := (integrableOn_rpow_mul_exp_neg_mul_rpow hs one_pos
+    (show 0 < 1 / (4 * Real.pi) by positivity)).const_mul (q ^ (-((d : ℝ) / 2 / q)))
+  refine Integrable.lintegral_lt_top (IntegrableOn.congr_fun hI (fun δ hδ => ?_) measurableSet_Ioi)
+  have hδ' : (0 : ℝ) < δ := hδ
+  rw [Real.div_rpow hδ'.le hq0.le, Real.rpow_neg hq0.le, Real.rpow_one,
+    show -(1 / (4 * Real.pi)) * δ = -δ / (4 * Real.pi) by ring, Real.rpow_sub_one hδ'.ne',
+    Real.rpow_add hδ']
+  field_simp
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every
 `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a

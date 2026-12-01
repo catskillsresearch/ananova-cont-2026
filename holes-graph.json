@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:16:47Z",
+ "updated": "2026-12-01T06:17:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 136,
+ "sorryCount": 135,
  "counts": {
-  "open": 49,
+  "open": 48,
   "blocked": 99,
-  "provisional": 21,
-  "done": 885
+  "provisional": 20,
+  "done": 887
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 49,
+  "open": 48,
   "blocked": 87,
-  "provisional": 12,
-  "done": 808
+  "provisional": 11,
+  "done": 810
  },
  "untagged": [],
  "legend": {
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 12,
+   "sorryCount": 11,
    "holes": [
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
@@ -2921,7 +2921,6 @@
     "exists_cover_of_hausdorff_null",
     "exists_cover_log_of_isNull_two_one",
     "besselCapacity_closedBall_le_log",
-    "lintegral_profile_rpow_lt_top",
     "nonnegPotential_two_le_holder",
     "eq_empty_of_isNull_two_p_low",
     "IsNull.one_two_of_two_one",
@@ -2990,14 +2989,12 @@
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "12 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, lintegral_profile_rpow_lt_top, nonnegPotential_two_le_holder, eq_empty_of_isNull_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "11 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, nonnegPotential_two_le_holder, eq_empty_of_isNull_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3517,7 +3514,6 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder"
    ],
    "detail": "sorry: besselCapacity.eq_empty_of_isNull_two_p_low — subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -3986,18 +3982,17 @@
    "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.lintegral_besselKernel_two_rpow_lt_top — subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "detail": "proved: besselCapacity.lintegral_besselKernel_two_rpow_lt_top — subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
@@ -4042,10 +4037,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.lintegral_profile_rpow_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4054,36 +4047,17 @@
    "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π)} δ^{(2-d)/2 - 1} (δ/q)^{d/(2q)} dδ < ∞` as `(2-d)/2 + d/(2q) > 0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lintegral_profile_rpow_lt_top — subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 64.5,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "78 tokens; 1 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 78,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.lintegral_profile_rpow_lt_top — subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
@@ -92255,7 +92229,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 29,
+   "T4": 28,
    "T5": 8
   },
   "blocked": {

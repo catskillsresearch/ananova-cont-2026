@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:16:47Z  
-**`sorry` occurrences:** 136 · 49 open · 99 blocked · 885 done + 21 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 49, 'blocked': 87, 'provisional': 12, 'done': 808} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:17:41Z  
+**`sorry` occurrences:** 135 · 48 open · 99 blocked · 887 done + 20 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 48, 'blocked': 87, 'provisional': 11, 'done': 810} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -118,9 +118,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_empty_two` | subgoal of Definition 2.7, L3: the empty set is `(α,2 | 0 |
 | provisional | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
-| provisional | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel` | subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential` | subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.mono` | subgoal of Definition 2.7, L4.1: the capacity is monotone in the set | 0 |
@@ -1029,7 +1029,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 12 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log`, `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow`, `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top`, `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top`, `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 11 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log`, `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow`, `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff`, `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
