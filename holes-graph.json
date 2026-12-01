@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T13:51:22Z",
+ "updated": "2026-12-01T14:00:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1077
+  "done": 1078
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 999
+  "done": 1000
  },
  "untagged": [],
  "legend": {
@@ -2923,7 +2923,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 53
+    "theorem": 54
    },
    "paperGoal": false,
    "verified": false,
@@ -2966,6 +2966,7 @@
     "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
     "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
@@ -3355,6 +3356,7 @@
    ],
    "status": "open",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -3362,14 +3364,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.besselKernel_conv_eq_of_ne — subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 58.7,
+    "score": 62.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "43 tokens; 1 binders; cites 0; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+    "reason": "43 tokens; 1 binders; cites 1; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
     "features": {
      "tokens": 43,
      "binders": 1,
-     "uses": 0,
+     "uses": 1,
      "deep": 0,
      "heavy": [
       "AM71",
@@ -4310,6 +4312,38 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.le_lintegral_ae_of_isMin — subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "label": "lintegral_Ioo_beta_half",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2) = Γ(1/2)² / Γ(1) = π`, as `∫_0^1 t^{-1/2} (1 - t)^{-1/2} dt = π`, used for the semigroup law `g_1 ⋆ g_1 = g_2` (S0)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.lintegral_Ioo_beta_half — subgoal of Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
@@ -48431,6 +48465,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49268,6 +49312,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
    "kind": "hard"
   },
   {
@@ -52617,6 +52666,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "kind": "hard"
   },
@@ -52963,6 +53017,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
    "kind": "hard"
   },
   {
@@ -88343,6 +88402,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support"
   },
@@ -88528,10 +88591,6 @@
   },
   {
    "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
-  },
-  {
-   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow"
   },
   {
@@ -88581,6 +88640,10 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -89532,10 +89595,6 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow"
   },
   {
@@ -89585,6 +89644,10 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",

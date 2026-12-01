@@ -878,6 +878,41 @@ capacities for potentials of functions in Lebesgue classes", Math. Scand. 26 (19
 def measurePotential (d : ℕ) (β : ℝ) (μ : Measure (Rd d)) (z : Rd d) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal (besselKernel d β (z - y)) ∂μ
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0a, our own step: the Beta integral
+`B(1/2, 1/2) = Γ(1/2)² / Γ(1) = π`, as `∫_0^1 t^{-1/2} (1 - t)^{-1/2} dt = π`, used for the
+semigroup law `g_1 ⋆ g_1 = g_2` (S0)). -/
+theorem lintegral_Ioo_beta_half :
+    ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (t ^ (-(1 / 2) : ℝ) * (1 - t) ^ (-(1 / 2) : ℝ)) =
+      ENNReal.ofReal Real.pi := by
+  set f : ℝ → ℝ := fun t => t ^ (-(1 / 2) : ℝ) * (1 - t) ^ (-(1 / 2) : ℝ) with hf
+  have hB : Complex.betaIntegral (1 / 2) (1 / 2) = Real.pi := by
+    have h := Complex.Gamma_mul_Gamma_eq_betaIntegral (s := 1 / 2) (t := 1 / 2)
+      (by norm_num) (by norm_num)
+    rw [show (1 / 2 : ℂ) + 1 / 2 = 1 by norm_num, Complex.Gamma_one, one_mul,
+      Complex.Gamma_one_half_eq, ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.2
+        Real.pi_ne_zero), show (1 / 2 : ℂ) + 1 / 2 = 1 by norm_num, Complex.cpow_one] at h
+    exact h.symm
+  have hint : ∫ t in Ioc (0 : ℝ) 1, f t = Real.pi := by
+    have h2 : (Complex.betaIntegral (1 / 2) (1 / 2)) = ((∫ t in Ioc (0 : ℝ) 1, f t : ℝ) : ℂ) := by
+      rw [Complex.betaIntegral, intervalIntegral.integral_of_le zero_le_one,
+        ← integral_complex_ofReal]
+      refine setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
+      have ht0 : 0 ≤ t := ht.1.le
+      have ht1 : 0 ≤ 1 - t := by linarith [ht.2]
+      simp only [hf, Complex.ofReal_mul]
+      rw [Complex.ofReal_cpow ht0, Complex.ofReal_cpow ht1]
+      push_cast; ring_nf
+    rw [hB] at h2
+    exact_mod_cast h2.symm
+  have hfi : IntegrableOn f (Ioc 0 1) := by
+    refine Integrable.of_integral_ne_zero ?_
+    rw [hint]; exact Real.pi_ne_zero
+  have hnn : ∀ t ∈ Ioc (0 : ℝ) 1, 0 ≤ f t := fun t ht =>
+    mul_nonneg (Real.rpow_nonneg ht.1.le _) (Real.rpow_nonneg (by linarith [ht.2]) _)
+  rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc, ← hint,
+    ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
+      (Eventually.of_forall hnn))]
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
@@ -885,6 +920,7 @@ the profile integral defining `g_2(x)`, finite for `x ≠ 0` ([AM71] §1, p. 875
 theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
     ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (besselKernel d 1 y) =
       ENNReal.ofReal (besselKernel d 2 x) := by
+  have := @lintegral_Ioo_beta_half
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
