@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:06:51Z",
+ "updated": "2026-12-01T07:09:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 115,
+ "sorryCount": 114,
  "counts": {
   "open": 37,
-  "blocked": 90,
+  "blocked": 89,
   "provisional": 18,
-  "done": 914
+  "done": 915
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 37,
-  "blocked": 78,
+  "blocked": 77,
   "provisional": 9,
-  "done": 837
+  "done": 838
  },
  "untagged": [],
  "legend": {
@@ -25940,9 +25940,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "gagliardo_near_lt_top",
     "memW2PlusS_counterexample",
     "memW2Plus_counterexample"
    ],
@@ -26006,11 +26005,10 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample"
    ],
-   "detail": "3 sorry: gagliardo_near_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample"
+   "detail": "2 sorry: memW2PlusS_counterexample, memW2Plus_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26403,10 +26401,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.gagliardo_near_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26415,15 +26411,12 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
@@ -26437,25 +26430,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.gagliardo_near_lt_top — subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 75.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "73 tokens; 2 binders; cites 6; heavy: Gagliardo",
-    "features": {
-     "tokens": 73,
-     "binders": 2,
-     "uses": 6,
-     "deep": 0,
-     "heavy": [
-      "Gagliardo"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.gagliardo_near_lt_top — subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
@@ -27027,7 +27002,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
@@ -27043,9 +27018,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 31.8,
@@ -27108,15 +27081,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2Plus_counterexample — subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 20.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "8 tokens; 0 binders; cites 2; 1 more unfinished underneath",
+    "score": 19.3,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "8 tokens; 0 binders; cites 2",
     "features": {
      "tokens": 8,
      "binders": 0,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -61087,11 +61060,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
@@ -61125,11 +61093,6 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
@@ -87421,7 +87384,7 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
+   "to": "Main.Remark54NotImplied"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
@@ -87434,10 +87397,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
@@ -92115,14 +92074,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 12,
    "T4": 18,
-   "T5": 7
+   "T5": 6
   },
   "blocked": {
-   "T1": 1,
-   "T2": 7,
+   "T1": 2,
+   "T2": 5,
    "T3": 14,
    "T4": 34,
    "T5": 22

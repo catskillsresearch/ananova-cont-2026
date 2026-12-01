@@ -1094,12 +1094,111 @@ theorem gagliardo_near_lt_top :
     (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2},
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
           (3 / 2 : ℝ) / edist x y ^ ((1 / 2 : ℝ) * (3 / 2) + 10)) < ⊤ := by
-  have := @norm_hessian_sub_le_near
-  have := @norm_hessian_counterexample_le
-  have := @lintegral_kernel_near
-  have := @integrableOn_ball_rpow
-  have := @exponents
-  sorry
+  obtain ⟨C1, hC1⟩ := norm_hessian_sub_le_near
+  obtain ⟨C, hC⟩ := norm_hessian_counterexample_le
+  obtain ⟨Kn, hKn⟩ := lintegral_kernel_near (d := 10) (by norm_num) (β := 3 / 4) (by norm_num)
+  set C' : ℝ := max C1 0 with hC'
+  have hC'0 : 0 ≤ C' := le_max_right _ _
+  set K0 : ℝ := C' ^ (3 / 2 : ℝ) with hK0
+  have hK00 : 0 ≤ K0 := by positivity
+  set M : ℝ := K0 * Kn * (1 / 2 : ℝ) ^ (3 / 4 : ℝ) with hMdef
+  have hM0 : 0 ≤ M := by positivity
+  set e : ℝ := (1 / 2 : ℝ) * (3 / 2) + 10 with hedef
+  -- pointwise bound near the diagonal (N6.2)
+  have hpt : ∀ x y : Rd 10, x ≠ 0 → ‖y - x‖ < ‖x‖ / 2 →
+      ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ e ≤
+        ENNReal.ofReal (K0 * ‖x‖ ^ (-(21 / 2 : ℝ))) *
+          ‖y - x‖ₑ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ)) := by
+    intro x y hx hxy
+    have hx0 : 0 < ‖x‖ := norm_pos_iff.2 hx
+    by_cases hyx : y = x
+    · subst hyx
+      rw [sub_self, (enorm_eq_zero (E := Rd 10 →L[ℝ] Rd 10)).2 rfl,
+        ENNReal.zero_rpow_of_pos (by norm_num), ENNReal.zero_div]
+      exact bot_le
+    have ht : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 (Ne.symm hyx))
+    have hA := (hC1 x y hx hxy).trans (by gcongr; exact le_max_left _ _ :
+      C1 * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ ≤ C' * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖)
+    rw [edist_eq_enorm_sub, enorm_sub_rev y x, ← ofReal_norm, ← ofReal_norm,
+      ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
+      ENNReal.ofReal_rpow_of_pos ht, ENNReal.ofReal_rpow_of_pos ht,
+      ← ENNReal.ofReal_div_of_pos (Real.rpow_pos_of_pos ht _),
+      ← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [div_le_iff₀ (Real.rpow_pos_of_pos ht _), mul_assoc, ← Real.rpow_add ht]
+    calc ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ ^
+          (3 / 2 : ℝ) ≤ (C' * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖) ^ (3 / 2 : ℝ) :=
+          Real.rpow_le_rpow (norm_nonneg _) hA (by norm_num)
+      _ = K0 * ‖x‖ ^ (-(21 / 2 : ℝ)) * ‖x - y‖ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ) + e) := by
+          rw [Real.mul_rpow (by positivity) ht.le, Real.mul_rpow hC'0 (by positivity),
+            ← Real.rpow_mul hx0.le, hedef]
+          norm_num
+          exact Or.inl (Or.inl rfl)
+  -- the inner kernel integral, by translation (N1.5)
+  have hin : ∀ x : Rd 10, x ≠ 0 →
+      ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, ‖y - x‖ₑ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ)) ≤
+        Kn * ENNReal.ofReal (‖x‖ / 2) ^ (3 / 4 : ℝ) := by
+    intro x hx
+    have hS' : MeasurableSet {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2} :=
+      measurableSet_lt (measurable_norm.comp (measurable_id.sub_const x)) measurable_const
+    set G : Rd 10 → ℝ≥0∞ := (Metric.ball (0 : Rd 10) (‖x‖ / 2)).indicator
+      (fun h => ‖h‖ₑ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ))) with hGdef
+    rw [← lintegral_indicator hS']
+    have h1 : (fun y : Rd 10 => {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}.indicator
+        (fun y => ‖y - x‖ₑ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ))) y) = fun y => G (y - x) := by
+      funext y
+      by_cases hy : ‖y - x‖ < ‖x‖ / 2
+      · rw [indicator_of_mem (show y ∈ {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2} from hy), hGdef,
+          indicator_of_mem (by rwa [mem_ball_zero_iff])]
+      · rw [indicator_of_notMem (show y ∉ {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2} from hy), hGdef,
+          indicator_of_notMem (by rwa [mem_ball_zero_iff])]
+    rw [h1, lintegral_sub_right_eq_self G x, hGdef, lintegral_indicator measurableSet_ball]
+    exact hKn _ (by have := norm_pos_iff.2 hx; positivity)
+  have hint : IntegrableOn (fun z : Rd 10 => M * ‖z‖ ^ (-(39 / 4 : ℝ))) (Metric.ball 0 5) :=
+    (integrableOn_ball_rpow (d := 10) (a := 39 / 4) (by norm_num) 5).const_mul M
+  refine lt_of_le_of_lt ?_ hint.lintegral_lt_top
+  rw [← lintegral_indicator measurableSet_ball]
+  refine lintegral_mono_ae ?_
+  filter_upwards [Measure.ae_ne volume 0] with x hx
+  have hx0 : 0 < ‖x‖ := norm_pos_iff.2 hx
+  have hSx : MeasurableSet {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2} :=
+    measurableSet_lt (measurable_norm.comp (measurable_id.sub_const x)) measurable_const
+  by_cases h4 : 4 < ‖x‖
+  · -- both Hessians vanish: `|y| > |x|/2 > 2`
+    have hz : ∀ y ∈ {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2},
+        ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ e = 0 := by
+      intro y hy
+      have hy' : ‖y - x‖ < ‖x‖ / 2 := hy
+      have h2 := norm_sub_norm_le x y
+      rw [norm_sub_rev x y] at h2
+      rw [(hC x).2 (by linarith), (hC y).2 (by linarith), sub_self,
+        (enorm_eq_zero (E := Rd 10 →L[ℝ] Rd 10)).2 rfl,
+        ENNReal.zero_rpow_of_pos (by norm_num), ENNReal.zero_div]
+    rw [setLIntegral_congr_fun hSx hz, lintegral_zero]
+    exact bot_le
+  have hx5 : x ∈ Metric.ball (0 : Rd 10) 5 := by
+    rw [mem_ball_zero_iff]; linarith
+  rw [indicator_of_mem hx5]
+  calc (∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2},
+        ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
+          (3 / 2 : ℝ) / edist x y ^ e)
+      ≤ ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, ENNReal.ofReal (K0 * ‖x‖ ^ (-(21 / 2 : ℝ))) *
+          ‖y - x‖ₑ ^ ((3 / 4 : ℝ) - ((10 : ℕ) : ℝ)) :=
+        setLIntegral_mono' hSx fun y hy => hpt x y hx hy
+    _ ≤ ENNReal.ofReal (K0 * ‖x‖ ^ (-(21 / 2 : ℝ))) *
+          (Kn * ENNReal.ofReal (‖x‖ / 2) ^ (3 / 4 : ℝ)) := by
+        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        gcongr; exact hin x hx
+    _ = ENNReal.ofReal (M * ‖x‖ ^ (-(39 / 4 : ℝ))) := by
+        rw [ENNReal.ofReal_rpow_of_pos (by positivity), ← ENNReal.ofReal_coe_nnreal,
+          ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+        congr 1
+        rw [hMdef, Real.div_rpow hx0.le (by norm_num), Real.div_rpow zero_le_one (by norm_num),
+          Real.one_rpow, show (-(39 / 4 : ℝ)) = -(21 / 2) + 3 / 4 by norm_num, Real.rpow_add hx0]
+        norm_num
+        ring
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.4a: for `c > 0`,
 `∫ |∇²F(z)|^p ∫_{|w - z| ≥ |z|/c} |w - z|^{-(d + sp)} dw dz < ∞`, by N1.4 with `σ = sp = 3/4`,
