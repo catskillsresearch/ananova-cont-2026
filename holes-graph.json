@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:44:21Z",
+ "updated": "2026-12-01T18:45:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 42,
  "counts": {
   "open": 22,
   "blocked": 27,
   "provisional": 11,
-  "done": 1151
+  "done": 1152
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 20,
   "provisional": 3,
-  "done": 1068
+  "done": 1069
  },
  "untagged": [],
  "legend": {
@@ -6270,7 +6270,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 80
+    "theorem": 81
    },
    "paperGoal": false,
    "verified": false,
@@ -6350,6 +6350,7 @@
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+    "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
     "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
     "Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball",
@@ -9245,6 +9246,55 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "label": "plancherel_potential_one_rieszStein",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, C3.2c; extension to `L²` by density",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, C3.2c; extension to `L²` by density): for `d > 0` and `h ∈ L²`, `‖g_1 ⋆ h‖²_2 + Σ_j ‖R_j T h‖²_2 = ‖h‖²_2`. Sketch: take Schwartz `φ_n → h` in `L²` (T4.2). Then `g_1 ⋆ φ_n → g_1 ⋆ h` (contraction, T5.3c) and `R_j T φ_n → R_j T h` (T5.3b) in `L²`, and `g_1 ⋆ ∂_j φ_n = ∂_j (g_1 ⋆ φ_n) = -R_j T φ_n` (T4.1k, T4.1). So C3.2b passes to the limit, since `L²` convergence gives convergence of the norms.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+    "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+    "Bessel.Theorem26Steps",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+    "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.plancherel_potential_one_rieszStein — subgoal of Thm 4.2.1 route, C3.2c; extension to `L²` by density (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
@@ -45056,6 +45106,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
@@ -49061,6 +49116,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
@@ -52716,6 +52776,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
@@ -53108,6 +53173,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
@@ -53760,9 +53830,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
@@ -55626,6 +55706,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
@@ -55836,6 +55921,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -56011,6 +56101,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -56028,6 +56123,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
@@ -56311,6 +56411,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -56356,12 +56461,22 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "uses"
   },
   {
@@ -57341,6 +57456,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -57382,6 +57502,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "uses"
   },
   {
@@ -58021,6 +58146,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -58032,6 +58162,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "uses"
   },
   {
@@ -58392,6 +58527,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "uses"
   },
   {
@@ -59457,6 +59597,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "hard"
   },
   {
@@ -62012,6 +62157,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "hard"
   },
   {
@@ -78376,6 +78526,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
@@ -92133,7 +92288,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
@@ -92404,8 +92559,12 @@
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le"
   },
   {
-   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "to": "Bessel.HittingSteps"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",

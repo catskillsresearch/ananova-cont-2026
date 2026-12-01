@@ -375,6 +375,87 @@ theorem plancherel_potential_one_schwartz (φ : SchwartzMap (Rd d) ℝ) :
     exact (((Complex.continuous_ofReal.comp hsc).mul (((continuous_const.mul
       (Complex.continuous_ofReal.comp hcj)).mul hFc))).measurable.enorm.pow_const 2).aemeasurable
 
+/-- **Subgoal** (Thm 4.2.1 route, C3.2c; extension to `L²` by density): for `d > 0` and
+`h ∈ L²`, `‖g_1 ⋆ h‖²_2 + Σ_j ‖R_j T h‖²_2 = ‖h‖²_2`. Sketch: take Schwartz `φ_n → h` in `L²`
+(T4.2). Then `g_1 ⋆ φ_n → g_1 ⋆ h` (contraction, T5.3c) and `R_j T φ_n → R_j T h` (T5.3b) in
+`L²`, and `g_1 ⋆ ∂_j φ_n = ∂_j (g_1 ⋆ φ_n) = -R_j T φ_n` (T4.1k, T4.1). So C3.2b passes to the
+limit, since `L²` convergence gives convergence of the norms. -/
+theorem plancherel_potential_one_rieszStein (hd : 0 < d) {h : Rd d → ℝ} (h2 : MemLp h 2 volume) :
+    (∫⁻ x, ‖BesselSpace.potential d 1 h x‖ₑ ^ 2) +
+        ∑ j : Fin d, ∫⁻ x, ‖theorem_2_6.rieszTransform d j (theorem_2_6.steinOperator d h) x‖ₑ ^ 2 =
+      eLpNorm h 2 volume ^ 2 := by
+  have hp2 : ENNReal.ofReal 2 = 2 := by norm_num
+  have hp1 : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have h2' : MemLp h (ENNReal.ofReal 2) volume := by rw [hp2]; exact h2
+  -- Step 1: `L²` convergence of `f_n → g` gives convergence of `‖f_n‖²_2`.
+  have hconv : ∀ {f : ℕ → Rd d → ℝ} {g : Rd d → ℝ} (hf : ∀ n, MemLp (f n) 2 volume)
+      (hg : MemLp g 2 volume), Tendsto (fun n => eLpNorm (f n - g) 2 volume) atTop (𝓝 0) →
+      Tendsto (fun n => eLpNorm (f n) 2 volume ^ 2) atTop (𝓝 (eLpNorm g 2 volume ^ 2)) := by
+    intro f g hf hg hlim
+    have hL := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' f hf g hg).2 hlim
+    have hn := (continuous_norm.tendsto _).comp hL
+    have e : ∀ {k : Rd d → ℝ} (hk : MemLp k 2 volume),
+        eLpNorm k 2 volume = ENNReal.ofReal ‖hk.toLp k‖ := fun hk => by
+      rw [Lp.norm_toLp, ENNReal.ofReal_toReal hk.eLpNorm_ne_top]
+    have hfe : (fun n => eLpNorm (f n) 2 volume ^ 2) =
+        fun n => ENNReal.ofReal ‖(hf n).toLp (f n)‖ ^ 2 := funext fun n => by rw [e (hf n)]
+    rw [hfe, e hg]
+    exact ENNReal.Tendsto.pow ((ENNReal.continuous_ofReal.tendsto _).comp hn)
+  -- Step 2: Schwartz approximants `φ_n → h` in `L²` (T4.2).
+  obtain ⟨φ, hφ⟩ := theorem_2_6.exists_schwartz_tendsto (p := 2) one_le_two h2'
+  rw [hp2] at hφ
+  have hφm : ∀ n, MemLp (fun x => φ n x) 2 volume := fun n => (φ n).memLp _
+  have hφm' : ∀ n, MemLp (fun x => φ n x) (ENNReal.ofReal 2) volume := fun n => (φ n).memLp _
+  obtain ⟨C, hC⟩ := theorem_2_6.rieszStein_bound (d := d) (p := 2) one_lt_two
+  have hRm : ∀ j (f : Rd d → ℝ), MemLp f (ENNReal.ofReal 2) volume →
+      MemLp (theorem_2_6.rieszTransform d j (theorem_2_6.steinOperator d f)) 2 volume :=
+    fun j f hf => by have := (hC j f hf).1; rw [hp2] at this; exact this
+  -- Step 3: the potentials and the `R_j T`-gradients converge in `L²` (T5.3b, T5.3c).
+  have hu : Tendsto (fun n => eLpNorm (BesselSpace.potential d 1 fun x => φ n x) 2 volume ^ 2)
+      atTop (𝓝 (eLpNorm (BesselSpace.potential d 1 h) 2 volume ^ 2)) := by
+    refine hconv (fun n => theorem_2_6.memLp_potential one_pos hp1 (hφm n))
+      (theorem_2_6.memLp_potential one_pos hp1 h2) ?_
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hφ
+      (fun n => bot_le) fun n => ?_
+    exact theorem_2_6.eLpNorm_potential_one_sub_le hp1 (hφm n) h2
+  have hR : ∀ j : Fin d, Tendsto (fun n => eLpNorm (theorem_2_6.rieszTransform d j
+      (theorem_2_6.steinOperator d fun x => φ n x)) 2 volume ^ 2) atTop
+      (𝓝 (eLpNorm (theorem_2_6.rieszTransform d j (theorem_2_6.steinOperator d h)) 2 volume ^ 2))
+      := by
+    intro j
+    obtain ⟨C', hC'⟩ := theorem_2_6.memLp_rieszTransform hd j one_lt_two
+    refine hconv (fun n => hRm j _ (hφm' n)) (hRm j _ h2') ?_
+    have h2C : Tendsto (fun n => (2 * (C' : ℝ≥0∞)) *
+        eLpNorm (fun x => φ n x - h x) 2 volume) atTop (𝓝 0) := by
+      simpa using ENNReal.Tendsto.const_mul hφ (Or.inr (by finiteness))
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2C
+      (fun n => bot_le) fun n => ?_
+    have := theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le hd j one_lt_two hC'
+      (hφm' n) h2'
+    rw [hp2] at this
+    exact this
+  -- Step 4: the Schwartz identity (C3.2b), with `∂_j (g_1 ⋆ φ) = g_1 ⋆ ∂_j φ = -R_j T φ`.
+  have hid : ∀ n, eLpNorm (BesselSpace.potential d 1 fun x => φ n x) 2 volume ^ 2 +
+      ∑ j : Fin d, eLpNorm (theorem_2_6.rieszTransform d j
+        (theorem_2_6.steinOperator d fun x => φ n x)) 2 volume ^ 2 =
+      eLpNorm (fun x => φ n x) 2 volume ^ 2 := by
+    intro n
+    rw [← plancherel_potential_one_schwartz (φ n), eLpNorm_two_sq
+        (theorem_2_6.contDiff_potential_schwartz one_pos (φ n)).continuous.aestronglyMeasurable]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [eLpNorm_two_sq (hRm j _ (hφm' n)).aestronglyMeasurable]
+    refine lintegral_congr fun x => ?_
+    rw [← theorem_2_6.fderiv_potential_schwartz one_pos j (φ n) x,
+      theorem_2_6.fderiv_potential_one_schwartz hd j (φ n) x, enorm_neg]
+  -- Step 5: pass to the limit.
+  have hlim := hu.add (tendsto_finsetSum Finset.univ fun j _ => hR j)
+  simp only [hid] at hlim
+  have hφl := hconv hφm h2 (by simpa [Pi.sub_def] using hφ)
+  rw [← eLpNorm_two_sq (theorem_2_6.memLp_potential one_pos hp1 h2).aestronglyMeasurable,
+    Finset.sum_congr rfl fun j _ => (eLpNorm_two_sq (hRm j _ h2').aestronglyMeasurable).symm]
+  exact tendsto_nhds_unique hlim hφl
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)

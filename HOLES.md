@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:44:21Z  
-**`sorry` occurrences:** 42 · 22 open · 27 blocked · 1151 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 22, 'blocked': 20, 'provisional': 3, 'done': 1068} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:45:15Z  
+**`sorry` occurrences:** 42 · 22 open · 27 blocked · 1152 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 22, 'blocked': 20, 'provisional': 3, 'done': 1069} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -261,6 +261,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit` | subgoal of [Fuk93, Thm 4.2.1] route, E7 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity` | subgoal of Thm 4.2.1 route, M2.4 | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one` | subgoal of [Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier `(1 + 4π²|ξ|² | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein` | subgoal of Thm 4.2.1 route, C3.2c; extension to `L²` by density | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz` | subgoal of Thm 4.2.1 route, C3.2b; the identity for Schwartz data | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel` | subgoal of Thm 4.2.1 route, M2.5 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball` | subgoal of Thm 4.2.1 route, O3.4b.1; the heat kernel is radially decreasing | 0 |
