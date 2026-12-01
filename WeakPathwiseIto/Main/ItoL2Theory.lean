@@ -1152,9 +1152,30 @@ theorem lintegral_sup_sq_finite_le (x : Rd d) {H : ℝ → CanonicalWienerSpace 
     (hr : Monotone r) (hr0 : 0 ≤ r 0) (hrT : r (Fin.last N) ≤ T) :
     ∫⁻ ω, (⨆ j, ‖I (r j) ω‖ₑ) ^ 2 ∂CanonicalWienerSpace.P (T := T) x ≤
       4 * ∫⁻ ω, ‖I (r (Fin.last N)) ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @exists_martingale_sample
-  have := @DoobL2.lintegral_sup_sq_le.{0}
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  obtain ⟨𝓕, M, hM, hM2, hMI⟩ := exists_martingale_sample x hI hr hr0 hrT
+  have hall : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      ∀ j : Fin (N + 1), M (j : ℕ) ω = I (r j) ω := ae_all_iff.2 hMI
+  have hD := DoobL2.lintegral_sup_sq_le hM hM2 N
+  calc ∫⁻ ω, (⨆ j, ‖I (r j) ω‖ₑ) ^ 2 ∂CanonicalWienerSpace.P (T := T) x
+      = ∫⁻ ω, (⨆ k ∈ Finset.range (N + 1), ‖M k ω‖ₑ) ^ 2
+          ∂CanonicalWienerSpace.P (T := T) x := by
+        refine lintegral_congr_ae (hall.mono fun ω hω => ?_)
+        dsimp only
+        congr 1
+        refine le_antisymm (iSup_le fun j => ?_) (iSup₂_le fun k hk => ?_)
+        · rw [← hω j]
+          exact le_iSup₂_of_le (f := fun k (_ : k ∈ Finset.range (N + 1)) => ‖M k ω‖ₑ)
+            (j : ℕ) (Finset.mem_range.2 j.2) le_rfl
+        · have hk' : k < N + 1 := Finset.mem_range.1 hk
+          refine le_iSup_of_le (⟨k, hk'⟩ : Fin (N + 1)) ?_
+          rw [← hω ⟨k, hk'⟩]
+    _ ≤ 4 * ∫⁻ ω, ‖M N ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x := hD
+    _ = 4 * ∫⁻ ω, ‖I (r (Fin.last N)) ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x := by
+        congr 1
+        refine lintegral_congr_ae (hall.mono fun ω hω => ?_)
+        dsimp only
+        rw [← hω (Fin.last N), Fin.val_last]
 
 /-- **Subgoal** (L2.BDG, the supremum over `[0, T]` along dyadic times): for `f` continuous on
 `[0, T]`, `T ≥ 0`, `sup_{t ∈ [0, T]} |f t|² = sup_n max_{j ≤ 2^n} |f (j T / 2^n)|²`. -/
