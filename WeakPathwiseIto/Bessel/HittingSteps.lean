@@ -1601,10 +1601,67 @@ in `L²` with the maximal bounds O3.4b, O3.4c controls `limsup |P_t f - f|`). -/
 theorem tendsto_heatSemigroup_ae {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
     ∀ᵐ x, Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
       (𝓝 (ENNReal.ofReal (f x))) := by
-  have := @tendsto_heatSemigroup_of_continuous
-  have := @heatSemigroup_le_maximal
-  have := @meas_maximal_gt_le
-  sorry
+  obtain ⟨C, hC, hPM⟩ := heatSemigroup_le_maximal (d := d)
+  set f' : Rd d → ℝ := hf.aestronglyMeasurable.mk f with hf'def
+  have hf'm : Measurable f' := hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have hff' : f =ᵐ[volume] f' := hf.aestronglyMeasurable.ae_eq_mk
+  have hε : ∀ k : ℕ, ENNReal.ofReal ((1 / 4 : ℝ) ^ k) ≠ 0 := fun k =>
+    (ENNReal.ofReal_pos.2 (by positivity)).ne'
+  choose φ hφc hφε hφcont _ using fun k : ℕ =>
+    hf.exists_hasCompactSupport_eLpNorm_sub_le (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) (hε k)
+  set D : ℕ → Rd d → ℝ≥0∞ := fun k z => ENNReal.ofReal |f' z - φ k z| with hDdef
+  have hDm : ∀ k, Measurable (D k) := fun k =>
+    ENNReal.measurable_ofReal.comp ((hf'm.sub (hφcont k).measurable).abs)
+  have hD2 : ∀ k, ∫⁻ z, D k z ^ 2 ≤ ENNReal.ofReal ((1 / 16 : ℝ) ^ k) := by
+    intro k
+    have h := hφε k
+    rw [eLpNorm_congr_ae (hff'.sub (EventuallyEq.refl _ (φ k))),
+      eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+        (hf'm.sub (hφcont k).measurable).aestronglyMeasurable] at h
+    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two, Pi.sub_apply] at h
+    have h' := pow_le_pow_left₀ zero_le h 2
+    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at h'
+    norm_num at h'
+    refine (le_of_eq (lintegral_congr fun z => ?_)).trans (h'.trans (le_of_eq ?_))
+    · simp only [hDdef, Real.enorm_eq_ofReal_abs]
+    · rw [ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 16), ← pow_mul, mul_comm k 2, pow_mul,
+        ← ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 4)]
+      norm_num
+  have hsmall := ae_eventually_small_maximal hDm hD2
+  set e : ℕ → ℝ≥0∞ := fun k => (1 + C) * ENNReal.ofReal ((1 / 2 : ℝ) ^ k) with hedef
+  have he : Tendsto e atTop (𝓝 0) := by
+    have h0 : Tendsto (fun k : ℕ => ENNReal.ofReal ((1 / 2 : ℝ) ^ k)) atTop (𝓝 0) := by
+      simpa using ENNReal.tendsto_ofReal (tendsto_pow_atTop_nhds_zero_of_lt_one
+        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num))
+    have h1 := ENNReal.Tendsto.const_mul h0 (Or.inr (ENNReal.add_ne_top.2
+      ⟨ENNReal.one_ne_top, hC⟩))
+    rw [mul_zero] at h1
+    exact h1
+  filter_upwards [hsmall, hff'] with x hx hfx
+  have key : Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f' z)) x)
+      (𝓝[>] 0) (𝓝 (ENNReal.ofReal (f' x))) := by
+    refine tendsto_heatSemigroup_of_approx (g := fun z => ENNReal.ofReal (f' z)) x
+      (ψ := fun k z => ENNReal.ofReal (φ k z)) (D := D)
+      (fun k => ENNReal.measurable_ofReal.comp (hφcont k).measurable)
+      (ENNReal.measurable_ofReal.comp hf'm) (fun k z => ?_) (fun k z => ?_)
+      (fun k => tendsto_heatSemigroup_of_continuous (hφcont k) (hφc k) x) he ?_
+    · refine (ENNReal.ofReal_le_ofReal ?_).trans ENNReal.ofReal_add_le
+      linarith [le_abs_self (f' z - φ k z)]
+    · refine (ENNReal.ofReal_le_ofReal ?_).trans ENNReal.ofReal_add_le
+      linarith [neg_abs_le (f' z - φ k z)]
+    · filter_upwards [hx] with k hk
+      refine ⟨hk.1.trans (le_mul_of_one_le_left zero_le le_self_add), fun t ht => ?_⟩
+      refine (hPM t ht (D k) (hDm k) x).trans ?_
+      calc C * _ ≤ C * ENNReal.ofReal ((1 / 2 : ℝ) ^ k) := by gcongr; exact hk.2
+        _ ≤ e k := by
+          show C * _ ≤ (1 + C) * _
+          gcongr
+          exact le_add_self
+  have hP : ∀ t, heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x =
+      heatSemigroup d t (fun z => ENNReal.ofReal (f' z)) x := fun t =>
+    lintegral_congr_ae (hff'.mono fun z hz => by simp only [hz])
+  simp only [hP, hfx]
+  exact key
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O3; excessive regularization
 `v = sup_{t > 0} e^{-t} P_t w`): an a.e. `1`-supermedian `w ∈ L²` with `w ≥ 1` a.e. on the open
