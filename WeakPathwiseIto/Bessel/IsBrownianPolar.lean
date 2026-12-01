@@ -119,8 +119,8 @@ theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianP
   have := @isNull_of_isBrownianPolar_of_measurableSet
   sorry
 
-/-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is `(1,
-2)`-polar. -/
+/-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is
+`(1, 2)`-polar. -/
 theorem iff_isNull (hT : 0 < T) (S : Set (Rd d)) :
     IsBrownianPolar d T S ↔ besselCapacity.IsNull d 1 2 S := by
   have := @mono
