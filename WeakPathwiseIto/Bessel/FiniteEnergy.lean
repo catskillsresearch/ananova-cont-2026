@@ -66,7 +66,10 @@ theorem exists_probabilityMeasure_energy_le {L : Set (Rd d)} (hL : IsCompact L)
 `B_{1,2}(∅) = 0` (`besselCapacity_empty_two`). -/
 theorem nonempty_of_besselCapacity_ne_zero {K : Set (Rd d)} (h : besselCapacity d 1 2 K ≠ 0) :
     K.Nonempty := by
-  sorry
+  rw [Set.nonempty_iff_ne_empty]
+  rintro rfl
+  exact h (isNull_empty_two 1)
+
 
 /-- **Subgoal** (P2.2b): the closed `δ`-neighbourhood of a nonempty set has positive volume.
 Sketch: it contains an open ball `B(x, δ)`, which has positive Lebesgue measure. -/

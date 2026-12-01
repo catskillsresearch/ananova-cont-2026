@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:25:27Z  
-**`sorry` occurrences:** 47 · 27 open · 27 blocked · 1285 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 7, 'done': 87} · subgoals {'open': 27, 'blocked': 20, 'provisional': 4, 'done': 1198} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:28:19Z  
+**`sorry` occurrences:** 46 · 26 open · 27 blocked · 1286 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 7, 'done': 87} · subgoals {'open': 26, 'blocked': 20, 'provisional': 4, 'done': 1199} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -227,7 +227,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening` | subgoal of P2.5; S4a, P2.4, P2.2d | 1 |
 | open | `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq` | subgoal of P2.2d | 1 |
 | open | `Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto` | subgoal of P2.4; portmanteau | 1 |
-| open | `Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero` | subgoal of P2.2a | 1 |
+| done | `Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero` | subgoal of P2.2a | 0 |
 | open | `Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening` | subgoal of P2.2c | 1 |
 | open | `Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos` | subgoal of P2.2b | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_add` | subgoal of Thm 4.2.1 route, M5.1 | 0 |
@@ -1327,7 +1327,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | done | `Bessel.Capacitability` |  | 0 |  |
-| blocked | `Bessel.FiniteEnergy` |  | 10 | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae`, `Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening`, `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq`, `Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero`, `Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening`, `Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos` |
+| blocked | `Bessel.FiniteEnergy` |  | 9 | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae`, `Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening`, `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq`, `Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto`, `Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening`, `Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos` |
 | done | `Bessel.HittingSteps` |  | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.FiniteEnergy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
