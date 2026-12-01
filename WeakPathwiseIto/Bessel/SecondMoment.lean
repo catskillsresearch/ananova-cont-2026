@@ -96,7 +96,47 @@ theorem heatKernel_le {s t : ℝ} (hs : 0 < s) (hst : s ≤ t) (w : Rd d) :
 theorem besselKernel_two_eq_lintegral_heatKernel {w : Rd d} (hw : w ≠ 0) :
     ENNReal.ofReal (besselKernel d 2 w) =
       ∫⁻ r in Ioi (0 : ℝ), ENNReal.ofReal (2⁻¹ * Real.exp (-r / 2) * heatKernel d r w) := by
-  sorry
+  set g : ℝ → ℝ := fun δ => Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ (((2 : ℝ) - d) / 2) / δ with hg
+  have hI : IntegrableOn g (Ioi 0) :=
+    besselCapacity.integrableOn_besselKernel_slice (d := d) two_pos hw
+  have ha : (0 : ℝ) < 2 * Real.pi := by positivity
+  -- the substitution `δ = 2πr`
+  have hpt : ∀ r ∈ Ioi (0 : ℝ), 2⁻¹ * Real.exp (-r / 2) * heatKernel d r w =
+      (4 * Real.pi)⁻¹ * (2 * Real.pi) * g (2 * Real.pi * r) := by
+    intro r hr
+    have hr : (0 : ℝ) < r := hr
+    have hpi := Real.pi_pos
+    have hx : (0 : ℝ) < 2 * Real.pi * r := by positivity
+    simp only [hg, heatKernel]
+    have e1 : -Real.pi * ‖w‖ ^ 2 / (2 * Real.pi * r) = -‖w‖ ^ 2 / (2 * r) := by
+      field_simp
+    have e2 : -(2 * Real.pi * r) / (4 * Real.pi) = -r / 2 := by field_simp; ring
+    have e3 : (2 * Real.pi * r) ^ (((2 : ℝ) - d) / 2) / (2 * Real.pi * r) =
+        (2 * Real.pi * r) ^ (-(d : ℝ) / 2) := by
+      rw [div_eq_mul_inv, ← Real.rpow_neg_one, ← Real.rpow_add hx]; congr 1; ring
+    rw [e1, e2, mul_div_assoc, e3]
+    field_simp
+    norm_num
+  have hcongr : EqOn (fun r => 2⁻¹ * Real.exp (-r / 2) * heatKernel d r w)
+      (fun r => (4 * Real.pi)⁻¹ * (2 * Real.pi) * g (2 * Real.pi * r)) (Ioi 0) := hpt
+  have hI' : IntegrableOn (fun r => 2⁻¹ * Real.exp (-r / 2) * heatKernel d r w) (Ioi 0) := by
+    refine IntegrableOn.congr_fun ?_ hcongr.symm measurableSet_Ioi
+    refine Integrable.const_mul ?_ _
+    have := (integrableOn_Ioi_comp_mul_left_iff g 0 ha).2 (by rwa [mul_zero])
+    exact this
+  rw [← ofReal_integral_eq_lintegral_ofReal hI' ?_]
+  · congr 1
+    rw [setIntegral_congr_fun measurableSet_Ioi hcongr, integral_const_mul,
+      integral_comp_mul_left_Ioi g 0 ha, mul_zero, smul_eq_mul]
+    simp only [besselKernel, hg]
+    field_simp
+    norm_num
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with r hr
+    have hr : (0 : ℝ) < r := hr
+    unfold heatKernel
+    positivity
+
 
 /-- **Subgoal** (P3.1d; MP5; truncated Green kernel): off the origin,
 `∫_0^T p_r(w) dr ≤ 2 e^{T/2} (g_1 ⋆ g_1)(w)`. Sketch: `1 ≤ e^{T/2} e^{-r/2}` on `(0, T)`, P3.1c,

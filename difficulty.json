@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-01T22:15:11Z",
+ "updated": "2026-12-01T22:16:54Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 8,
-   "T2": 11,
+   "T1": 7,
+   "T2": 12,
    "T3": 4,
    "T4": 7,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 5,
    "T4": 8,
    "T5": 7
@@ -143,24 +143,6 @@
     "light": true
    },
    "paper": "subgoal of P3.7b; MP7; compactness"
-  },
-  {
-   "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
-   "score": 19.7,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "49 tokens; 1 binders; cites 0",
-   "features": {
-    "tokens": 49,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P3.1c; MP5; subordination"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
@@ -323,6 +305,24 @@
     "light": false
    },
    "paper": "subgoal of P3.4c; MP5; Tonelli and `g_1(-v"
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "score": 31.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "65 tokens; 2 binders; cites 2",
+   "features": {
+    "tokens": 65,
+    "binders": 2,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P3.1d; MP5; truncated Green kernel"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
@@ -593,24 +593,6 @@
    "paper": "subgoal of P2.5; S4a, P2.4, P2.2d"
   },
   {
-   "id": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
-   "score": 31.8,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "65 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 65,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P3.1d; MP5; truncated Green kernel"
-  },
-  {
    "id": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
    "score": 32.3,
    "tier": "T2",
@@ -683,34 +665,16 @@
    "paper": "subgoal of P3.3; MP2; first moment"
   },
   {
-   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
-   "score": 41.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "35 tokens; 0 binders; cites 4; 27 more unfinished underneath; cites literature/standard; looks like bookkeeping",
-   "features": {
-    "tokens": 35,
-    "binders": 0,
-    "uses": 4,
-    "deep": 27,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case"
-  },
-  {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
-   "score": 43.0,
+   "score": 41.5,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "66 tokens; 1 binders; cites 4; 3 more unfinished underneath",
+   "reason": "66 tokens; 1 binders; cites 4; 2 more unfinished underneath",
    "features": {
     "tokens": 66,
     "binders": 1,
     "uses": 4,
-    "deep": 3,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -719,16 +683,34 @@
    "paper": "subgoal of P3.4; MP5; second moment"
   },
   {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "score": 41.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "35 tokens; 0 binders; cites 4; 26 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+   "features": {
+    "tokens": 35,
+    "binders": 0,
+    "uses": 4,
+    "deep": 26,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case"
+  },
+  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 30 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 29 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -741,12 +723,12 @@
    "score": 58.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "89 tokens; 3 binders; cites 1; 16 more unfinished underneath; cites literature/standard",
+   "reason": "89 tokens; 3 binders; cites 1; 15 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 89,
     "binders": 3,
     "uses": 1,
-    "deep": 16,
+    "deep": 15,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -796,15 +778,15 @@
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
-   "score": 63.3,
+   "score": 61.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "92 tokens; 2 binders; cites 6; 10 more unfinished underneath",
+   "reason": "92 tokens; 2 binders; cites 6; 9 more unfinished underneath",
    "features": {
     "tokens": 92,
     "binders": 2,
     "uses": 6,
-    "deep": 10,
+    "deep": 9,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -856,12 +838,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 33 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 32 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 33,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -874,12 +856,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 31 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 30 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 31,
+    "deep": 30,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -892,12 +874,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 31 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 30 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 31,
+    "deep": 30,
     "heavy": [
      "estimate (3"
     ],
@@ -932,12 +914,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 7; 30 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 7; 29 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 7,
-    "deep": 30,
+    "deep": 29,
     "heavy": [
      "AM71"
     ],
@@ -952,12 +934,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; 35 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 34 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 35,
+    "deep": 34,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -970,12 +952,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 37 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 36 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 37,
+    "deep": 36,
     "heavy": [
      "Itô integral"
     ],
