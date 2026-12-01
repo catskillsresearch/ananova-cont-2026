@@ -69,6 +69,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -873,6 +874,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_o
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -1611,6 +1613,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFu
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -1788,6 +1791,7 @@ Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.Hittin
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
+Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
@@ -2214,6 +2218,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_o
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -2535,6 +2540,7 @@ Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
@@ -2998,6 +3004,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -3512,6 +3519,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_i
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
@@ -6787,6 +6795,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal

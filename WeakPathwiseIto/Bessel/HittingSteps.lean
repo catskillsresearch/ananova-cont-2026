@@ -1639,6 +1639,21 @@ theorem eqPotT_le_of_isOneExcessive (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen
 
 /-! ### O: the obstacle problem gives a `1`-excessive majorant of small `L²` norm -/
 
+/-- **Subgoal** (O1.1; weak gradients are a.e. classes): if `G` is a weak gradient of `u`, `u' = u`
+a.e. and `G' = G` a.e., then `G'` is a weak gradient of `u'`. Sketch: the defining integrals and
+local integrability only see a.e. classes. -/
+theorem isWeakGradient_congr_ae {u u' : Rd d → ℝ} {G G' : Rd d → Rd d} (hG : IsWeakGradient u G)
+    (hu : u' =ᵐ[volume] u) (hGe : G' =ᵐ[volume] G) : IsWeakGradient u' G' := by
+  intro i
+  have h := theorem_2_6.isWeakDerivative_congr_ae_left (hG i) hu
+  obtain ⟨hf, hg, hi⟩ := h
+  have hge : (fun x => Rd.coord i (G' x)) =ᵐ[volume] fun x => Rd.coord i (G x) :=
+    hGe.mono fun x hx => by simp only [hx]
+  refine ⟨hf, hg.congr hge.symm, fun φ hφ hφc => ?_⟩
+  rw [hi φ hφ hφc]
+  congr 1
+  exact integral_congr_ae (hge.mono fun x hx => by simp only [hx])
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}
