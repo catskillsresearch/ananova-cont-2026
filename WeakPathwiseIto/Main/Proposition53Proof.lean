@@ -176,6 +176,37 @@ theorem lintegral_mul_eq_toReal {f : Rd d → ℝ≥0∞} (hf : ∀ᵐ x, f x < 
   show f x * w x = ‖(f x).toReal‖ₑ * w x
   rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hx.ne]
 
+/-- **Subgoal** (P53.C, E1.a, Lemma B.1 for one `ℝ≥0∞`-valued function): a measurable
+`f : ℝ^d → [0, ∞]` with `∫ f < ∞` has a Brownian-polar set `E` with
+`∫ f(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E` (Lemma B.1 applied to `f.toReal`). -/
+theorem exists_polar_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measurable f)
+    (hfi : ∫⁻ x, f x < ∞) : ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+      ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+  have := @integrable_toReal_of_lintegral_lt_top
+  have := @lintegral_mul_eq_toReal
+  have := @lemma_B_1.proof
+  sorry
+
+/-- **Subgoal** (P53.C, E1.b): the empty set is Brownian-polar. -/
+theorem isBrownianPolar_empty : IsBrownianPolar d T (∅ : Set (Rd d)) := by
+  sorry
+
+/-- **Subgoal** (P53.C, E1.c): the union of two Brownian-polar sets is Brownian-polar. -/
+theorem isBrownianPolar_union {A B : Set (Rd d)} (hA : IsBrownianPolar d T A)
+    (hB : IsBrownianPolar d T B) : IsBrownianPolar d T (A ∪ B) := by
+  sorry
+
+/-- **Subgoal** (P53.C, E1.d, per-`R` polar sets): for a family `F_R` of measurable functions
+with `∫ F_R < ∞` for `R ≥ 1`, there are Brownian-polar `E_R` with `∫ F_R(x) ν(|x - x₀|) dx < ∞`
+for `x₀ ∉ E_R`, `R ≥ 1` (E1.a for `R ≥ 1`, `∅` for `R = 0`). -/
+theorem exists_polar_family (F : ℕ → Rd d → ℝ≥0∞) (hFm : ∀ R, Measurable (F R))
+    (hF : ∀ R, 1 ≤ R → ∫⁻ x, F R x < ∞) : ∃ E : ℕ → Set (Rd d),
+      (∀ R, IsBrownianPolar d T (E R)) ∧ ∀ R : ℕ, 1 ≤ R → ∀ x₀ ∉ E R,
+        ∫⁻ x, F R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+  have := @exists_polar_of_lintegral_lt_top
+  have := @isBrownianPolar_empty
+  sorry
+
 /-- **Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`)
 of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with
 `∫ H_R(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R^1` and `∫ G_R(x) ν(|x - x₀|) dx < ∞` for
@@ -186,9 +217,8 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
     ∃ E₁ : Set (Rd d), IsBrownianPolar d T E₁ ∧ ∀ x₀ ∉ E₁, ∀ R : ℕ, 1 ≤ R →
       ∫⁻ x, HR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ ∧
       ∫⁻ x, GR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @integrable_toReal_of_lintegral_lt_top
-  have := @lintegral_mul_eq_toReal
-  have := @lemma_B_1.proof
+  have := @exists_polar_family
+  have := @isBrownianPolar_union
   have := @IsBrownianPolar.iUnion
   sorry
 
