@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:29:49Z",
+ "updated": "2026-12-01T10:31:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1015
+  "done": 1016
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 937
+  "done": 938
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 190
+    "theorem": 191
    },
    "paperGoal": false,
    "verified": false,
@@ -8620,6 +8620,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
@@ -11449,6 +11450,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_ball_rieszOdd_eq_fourier — subgoal of Theorem 2.6, T2.5c, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
+   "label": "integral_ball_rieszOdd_eq_fourier_of_integrable",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1e, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1e, our own argument; the paper cites [Ste70]): T2.5c for a continuous integrable `f` with `f̂`, `|ξ| f̂` integrable and `f̂` continuous (T4.1d and Fubini on the ball).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable — subgoal of Theorem 2.6, T4.1e, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -47602,6 +47636,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -51872,6 +51911,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -75457,6 +75501,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -79437,6 +79486,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
    "kind": "hard"
   },
@@ -81983,6 +82037,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
    "kind": "hard"
   },
   {
@@ -85112,6 +85171,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -86464,6 +86527,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -94180,6 +94247,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel"
   },
   {
@@ -94849,6 +94920,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier_of_integrable"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

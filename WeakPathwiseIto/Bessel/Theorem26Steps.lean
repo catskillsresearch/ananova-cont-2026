@@ -4837,6 +4837,92 @@ theorem ofReal_odd_eq_integral_fourier_of_integrable {d : ℕ} {f : Rd d → ℝ
   linear_combination (A * F * (1 - E ^ 2)) * hI
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1e, our own argument; the paper cites [Ste70]): T2.5c for a
+continuous integrable `f` with `f̂`, `|ξ| f̂` integrable and `f̂` continuous (T4.1d and
+Fubini on the ball). -/
+theorem integral_ball_rieszOdd_eq_fourier_of_integrable {d : ℕ} (hd : 0 < d) (j : Fin d)
+    {f : Rd d → ℝ} (hfc : Continuous f) (hfi : Integrable f)
+    (hF0 : Integrable (𝓕 (fun z => (f z : ℂ))))
+    (hFc : Continuous (𝓕 (fun z => (f z : ℂ))))
+    (hFi : Integrable fun ξ : Rd d => ‖ξ‖ ^ 1 * ‖𝓕 (fun z => (f z : ℂ)) ξ‖)
+    (x : Rd d) (M : ℝ) :
+    ((∫ y in Metric.ball (0 : Rd d) M,
+        Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2) : ℝ) : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((∫ y in Metric.ball (0 : Rd d) M,
+          Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ))) *
+        𝓕 (fun z => (f z : ℂ)) ξ := by
+  set K : Rd d → ℝ := fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hKdef
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFh
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  set k : Rd d → ℝ := fun y => C * (2 * Real.pi) * ‖y‖ ^ (-((d : ℝ) - 1)) with hkdef
+  have hk : IntegrableOn k (Metric.ball (0 : Rd d) M) := by
+    refine integrableOn_ball_of_norm_le_rpow (C := C * (2 * Real.pi)) (α := (d : ℝ) - 1)
+      (by simp; omega) (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+      (by fun_prop)
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  have hKs : ∀ y ξ : Rd d, |K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫)| ≤ k y * ‖ξ‖ := by
+    intro y ξ
+    by_cases hy : y = 0
+    · subst hy; simp [hKdef, Rd.coord, hkdef]
+      positivity
+    have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+    rw [abs_mul]
+    have hs : |Real.sin (2 * Real.pi * ⟪y, ξ⟫)| ≤ 2 * Real.pi * ‖ξ‖ * ‖y‖ := by
+      refine Real.abs_sin_le_abs.trans ?_
+      rw [abs_mul, abs_of_pos Real.two_pi_pos]
+      have := abs_real_inner_le_norm y ξ
+      nlinarith [Real.two_pi_pos]
+    calc |K y| * |Real.sin (2 * Real.pi * ⟪y, ξ⟫)|
+        ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (2 * Real.pi * ‖ξ‖ * ‖y‖) :=
+          mul_le_mul (hC y hy).1 hs (abs_nonneg _) (by positivity)
+      _ = k y * ‖ξ‖ := by
+          simp only [hkdef]
+          rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add hy0, Real.rpow_one]; ring
+  set G : Rd d → Rd d → ℂ := fun y ξ => Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+    (-Complex.I) * Fh ξ * ((K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ) with hGdef
+  have hGi : Integrable (Function.uncurry G)
+      ((volume.restrict (Metric.ball (0 : Rd d) M)).prod volume) := by
+    refine Integrable.mono' (hk.mul_prod hFi) ?_ (Eventually.of_forall fun p => ?_)
+    · refine (Measurable.aestronglyMeasurable ?_)
+      have hKm : Measurable K := measurable_rieszKernel j
+      simp only [hGdef]
+      refine Measurable.mul (by fun_prop) (Complex.measurable_ofReal.comp ?_)
+      exact (hKm.comp measurable_fst).mul (by fun_prop)
+    · obtain ⟨y, ξ⟩ := p
+      simp only [Function.uncurry, hGdef, norm_mul, norm_neg, Complex.norm_I,
+        Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs, pow_one]
+      calc 1 * 1 * ‖Fh ξ‖ * (|K y| * |Real.sin (2 * Real.pi * ⟪y, ξ⟫)|)
+          ≤ 1 * 1 * ‖Fh ξ‖ * (k y * ‖ξ‖) := 
+            mul_le_mul_of_nonneg_left (by rw [← abs_mul]; exact hKs y ξ) (by positivity)
+        _ = k y * (‖ξ‖ * ‖Fh ξ‖) := by ring
+  have hpt : ∀ y : Rd d, ((K y * ((f (x - y) - f (x + y)) / 2) : ℝ) : ℂ) = ∫ ξ, G y ξ := by
+    intro y
+    rw [Complex.ofReal_mul, ofReal_odd_eq_integral_fourier_of_integrable hfc hfi hF0,
+      ← integral_const_mul]
+    congr 1 with ξ
+    simp only [hGdef, hFh]; push_cast; ring
+  have hrhs : ∀ ξ : Rd d, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+      (-(Complex.I * ((∫ y in Metric.ball (0 : Rd d) M,
+        K y * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ))) * Fh ξ =
+      ∫ y in Metric.ball (0 : Rd d) M, G y ξ := by
+    intro ξ
+    simp only [G]
+    rw [integral_const_mul, integral_complex_ofReal]
+    ring
+  simp only [hKdef] at hpt hrhs
+  rw [← integral_complex_ofReal]
+  simp_rw [hpt, hrhs]
+  exact integral_integral_swap hGi
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
