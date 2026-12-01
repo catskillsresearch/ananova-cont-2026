@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:25:32Z",
+ "updated": "2026-12-01T06:25:59Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 130,
+ "sorryCount": 129,
  "counts": {
-  "open": 48,
+  "open": 47,
   "blocked": 94,
   "provisional": 19,
-  "done": 895
+  "done": 896
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 48,
+  "open": 47,
   "blocked": 82,
   "provisional": 10,
-  "done": 818
+  "done": 819
  },
  "untagged": [],
  "legend": {
@@ -24533,8 +24533,7 @@
     "Main.Remark54NotImplied",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
     "Main.Remark54Sufficient",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -27785,7 +27784,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
@@ -27795,8 +27794,7 @@
     "memLp_of_gagliardo",
     "grad_memLp_two_loc_case_a",
     "grad_memLp_two_loc_case_b",
-    "exists_grad_memLp_two_loc",
-    "memLp_two_loc_of_grad"
+    "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
     "theorem": 50
@@ -27877,10 +27875,9 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo"
    ],
-   "detail": "10 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad"
+   "detail": "9 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -29472,10 +29469,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.memLp_two_loc_of_grad"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29484,16 +29479,16 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
     "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
@@ -29504,23 +29499,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "86 tokens; 4 binders; cites 3; looks like bookkeeping",
-    "features": {
-     "tokens": 86,
-     "binders": 4,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
@@ -62206,6 +62185,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
    "to": "Main.Remark54",
    "kind": "uses"
@@ -87977,7 +87961,7 @@
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
-   "to": "Main.Remark54Sufficient"
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
@@ -92275,7 +92259,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 13,
    "T4": 26,
    "T5": 8

@@ -1101,10 +1101,12 @@ theorem memLp_two_loc_of_grad {d : ℕ} {F : Rd d → ℝ} {G : Rd d → Rd d}
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
-  have := @memLp_two_loc_of_grad_dim_one
-  have := @memLp_two_loc_of_grad_dim_two
-  have := @memLp_two_loc_of_grad_three_le
-  sorry
+  rcases Nat.lt_or_ge d 3 with h3 | h3
+  · interval_cases d
+    · exact (memWLoc_dim_zero F).1
+    · exact memLp_two_loc_of_grad_dim_one hG
+    · exact memLp_two_loc_of_grad_dim_two hG hG2
+  · exact memLp_two_loc_of_grad_three_le h3 hG hG2
 
 end sufficient
 
