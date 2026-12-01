@@ -71,7 +71,8 @@ def heatSemigroup (d : ℕ) (t : ℝ) (v : Rd d → ℝ≥0∞) (y : Rd d) : ℝ
 
 /-- `v` is `1`-excessive for Brownian motion: lower semicontinuous and `e^{-t} P_t v ≤ v`. -/
 def IsOneExcessive (v : Rd d → ℝ≥0∞) : Prop :=
-  LowerSemicontinuous v ∧ ∀ t : ℝ, 0 < t → ∀ y, ENNReal.ofReal (Real.exp (-t)) * heatSemigroup d t v y ≤ v y
+  LowerSemicontinuous v ∧ ∀ t : ℝ, 0 < t → ∀ y, ENNReal.ofReal (Real.exp
+      (-t)) * heatSemigroup d t v y ≤ v y
 
 /-- The `1`-order energy `𝓔_1(u,u) = ½ ∫ |∇u|² + ∫ u²` of the Dirichlet form of Brownian
 motion, for `u` with weak gradient `G`. -/
@@ -133,12 +134,15 @@ theorem nonnegPotential_lt_top_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0
     refine lt_of_le_of_lt (lintegral_mono fun y => ?_) this
     simp only [F, ENNReal.toReal_ofNat]
     rw [Real.enorm_eq_ofReal (h0 y)]
-  have hY := BesselSpace.young.lintegral_rpow_conv_le (d := d) (q := 2) (by norm_num) hGm.aemeasurable
+  have hY := BesselSpace.young.lintegral_rpow_conv_le (d := d) (q := 2)
+      (by norm_num) hGm.aemeasurable
     hFm.aemeasurable
   have hfin : ∫⁻ x, (∫⁻ y, K (x - y) * F y) ^ (2 : ℝ) ≠ ⊤ :=
-    (lt_of_le_of_lt hY (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hK.ne) hF)).ne
+    (lt_of_le_of_lt hY (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg
+        (by norm_num) hK.ne) hF)).ne
   have hmeas : Measurable fun x => ∫⁻ y, K (x - y) * F y :=
-    ((hGm.comp (measurable_fst.sub measurable_snd)).mul (hFm.comp measurable_snd)).lintegral_prod_right'
+    ((hGm.comp (measurable_fst.sub measurable_snd)).mul (hFm.comp
+        measurable_snd)).lintegral_prod_right'
   rw [heq]
   filter_upwards [ae_lt_top' (hmeas.pow_const (2 : ℝ)).aemeasurable hfin] with x hx
   exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hx
@@ -149,7 +153,8 @@ theorem nonnegPotential_eq_ofReal_of_lt_top {h : Rd d → ℝ} (hm : Measurable 
     {x : Rd d} (hx : BesselSpace.nonnegPotential d 1 h x < ⊤) :
     BesselSpace.nonnegPotential d 1 h x = ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
   have hGm : Measurable fun z : Rd d => besselKernel d 1 z := by
-    have := (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable.ennreal_toReal
+    have := (besselCapacity.lowerSemicontinuous_besselKernel (d := d)
+        one_pos).measurable.ennreal_toReal
     convert this using 1
     funext z
     simp [ENNReal.toReal_ofReal (besselKernel.nonneg one_pos z)]
@@ -226,7 +231,8 @@ theorem energyOne_const_smul (u : Rd d → ℝ) (G : Rd d → Rd d) (c : ℝ) :
     rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), Real.norm_eq_abs, sq_abs]
   unfold energyOne
   simp_rw [enorm_smul, enorm_mul, mul_pow, hc]
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_const_mul' _ _
+      ENNReal.ofReal_ne_top]
   ring
 
 /-- **Subgoal** (Thm 4.2.1 route, C4): the open superlevel set `{g_1 ⋆ h > 1 - δ}` has
@@ -309,7 +315,8 @@ theorem lintegral_fin_prod_eq_prod {n : ℕ} {E : Fin n → Type*}
         _ = (∫⁻ x, f 0 x ∂μ 0)
             * ∏ i : Fin n, ∫⁻ (x : E (Fin.succ i)), f (Fin.succ i) x ∂(μ i.succ) := by
           rw [← n_ih (fun i => hf i.succ), ← lintegral_prod_mul (hf 0).aemeasurable
-            (Finset.measurable_prod _ fun i _ => (hf i.succ).comp (measurable_pi_apply i)).aemeasurable]
+            (Finset.measurable_prod _ fun i _ => (hf i.succ).comp
+                (measurable_pi_apply i)).aemeasurable]
         _ = ∏ i, ∫⁻ x, f i x ∂(μ i) := by rw [Fin.prod_univ_succ]
 
 /-- **Subgoal** (Thm 4.2.1 route, M2.3; Tonelli over a finite index type): `M2.2` for a general
@@ -319,7 +326,8 @@ theorem lintegral_pi_prod_eq_prod {ι : Type*} [Fintype ι] [DecidableEq ι] {α
     {f : ∀ i, α i → ℝ≥0∞} (hf : ∀ i, Measurable (f i)) :
     ∫⁻ x, ∏ i, f i (x i) ∂Measure.pi μ = ∏ i, ∫⁻ a, f i a ∂μ i := by
   let e := (Fintype.equivFin ι).symm
-  rw [← (measurePreserving_piCongrLeft _ e).lintegral_comp_emb (MeasurableEquiv.measurableEmbedding _)]
+  rw [← (measurePreserving_piCongrLeft _ e).lintegral_comp_emb
+      (MeasurableEquiv.measurableEmbedding _)]
   simp_rw [← e.prod_comp, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_apply]
   exact lintegral_fin_prod_eq_prod fun i => hf (e i)
 
@@ -383,26 +391,33 @@ theorem lintegral_B_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) {g :
     simp [Rd.basisVec, Pi.single_apply]
   have hs0 : s.toNNReal ≠ 0 := by simpa using hs
   have hsr : ((s.toNNReal : ℝ)) = s := Real.coe_toNNReal _ hs.le
-  rw [hP, lintegral_map' (f := fun ω => g (CanonicalWienerSpace.B s ω)) (hg.comp hBm).aemeasurable hG]
+  rw [hP, lintegral_map' (f := fun ω => g (CanonicalWienerSpace.B s ω))
+      (hg.comp hBm).aemeasurable hG]
   simp_rw [hcomp]
-  rw [← lintegral_map' (f := fun v => g (φ v)) (hg.comp hφm).aemeasurable hV, map_W_eval_eq_pi hB hind,
+  rw [← lintegral_map' (f := fun v => g (φ v)) (hg.comp hφm).aemeasurable hV,
+      map_W_eval_eq_pi hB hind,
     pi_gaussianReal_eq_withDensity hs0,
-    lintegral_withDensity_eq_lintegral_mul _ (f := fun x : Fin d → ℝ => ∏ i, ProbabilityTheory.gaussianPDF 0 s.toNNReal (x i))
-      (Finset.measurable_prod _ fun i _ => (ProbabilityTheory.measurable_gaussianPDF _ _).comp (measurable_pi_apply i))
+    lintegral_withDensity_eq_lintegral_mul _ (f := fun x : Fin d → ℝ => ∏ i,
+        ProbabilityTheory.gaussianPDF 0 s.toNNReal (x i))
+      (Finset.measurable_prod _ fun i _ => (ProbabilityTheory.measurable_gaussianPDF _ _).comp
+          (measurable_pi_apply i))
       (show Measurable fun a => g (φ a) from hg.comp hφm)]
   simp only [Pi.mul_apply, prod_gaussianPDF_eq_heatKernel (pos_iff_ne_zero.2 hs0), hsr, hφ]
   have hmp := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin d)).symm
-  rw [show (∫⁻ a : Fin d → ℝ, ENNReal.ofReal (heatKernel d s (WithLp.toLp 2 a)) * g (y + WithLp.toLp 2 a))
+  rw [show (∫⁻ a : Fin d → ℝ, ENNReal.ofReal (heatKernel d s (WithLp.toLp 2 a)) * g
+      (y + WithLp.toLp 2 a))
       = ∫⁻ z : Rd d, ENNReal.ofReal (heatKernel d s z) * g (y + z) from
     hmp.lintegral_comp_emb (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurableEmbedding
       (fun z : Rd d => ENNReal.ofReal (heatKernel d s z) * g (y + z))]
   unfold heatSemigroup
-  rw [← lintegral_add_right_eq_self (fun z : Rd d => ENNReal.ofReal (heatKernel d s (z - y)) * g z) y]
+  rw [← lintegral_add_right_eq_self (fun z : Rd d => ENNReal.ofReal (heatKernel d s
+      (z - y)) * g z) y]
   simp only [add_sub_cancel_right, add_comm y]
 
 /-- **Subgoal** (Thm 4.2.1 route, M0): a map into `C([0,T'], ℝ^d)` is measurable once every
 evaluation is (Borel = cylinder σ-algebra). -/
-theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α → CanonicalWienerSpace d T'}
+theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α → CanonicalWienerSpace d
+    T'}
     (hg : ∀ s, Measurable fun a => g a s) : Measurable g := by
   rw [measurable_iff_comap_le]
   change MeasurableSpace.comap g (inferInstance : MeasurableSpace (CanonicalWienerSpace d T')) ≤ _
@@ -412,7 +427,8 @@ theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α 
 /-- **Subgoal** (Thm 4.2.1 route, M3): restricting `ℙ_y` on `C([0,T])` to `[0,T']` gives
 `ℙ_y` on `C([0,T'])` (uniqueness of the law). -/
 theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
-    (CanonicalWienerSpace.P (T := T) y).map (restrictPath h) = CanonicalWienerSpace.P (T := T') y := by
+    (CanonicalWienerSpace.P (T := T) y).map (restrictPath h) = CanonicalWienerSpace.P
+        (T := T') y := by
   obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
   have hG : AEMeasurable (fun ω' => CanonicalWienerSpace.ofCoords (T := T) y
       (fun i t => W i t ω') fun i => hW i ω') Q := by
@@ -420,7 +436,8 @@ theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
     simp only [CanonicalWienerSpace.ofCoords, ContinuousMap.coe_mk]
     exact aemeasurable_const.add (Finset.aemeasurable_fun_sum _ fun i _ =>
       ((hB i).toIsPreBrownianReal.aemeasurable _).smul_const _)
-  have hr : Measurable (restrictPath (d := d) h) := measurable_of_eval fun s => ContinuousMap.measurable_eval _
+  have hr : Measurable (restrictPath (d := d) h) := measurable_of_eval fun s =>
+      ContinuousMap.measurable_eval _
   refine CanonicalWienerSpace.isLaw_unique ?_ (CanonicalWienerSpace.isLaw_P y)
   refine ⟨Ω', inferInstance, Q, W, hW, hQ, hB, hind, ?_⟩
   rw [hP, AEMeasurable.map_map_of_aemeasurable hr.aemeasurable hG]
@@ -465,7 +482,8 @@ theorem P_eq_map_add (y : Rd d) :
 /-- **Subgoal** (Thm 4.2.1 route, M5): `y ↦ 𝔼_y[F]` is measurable for measurable `F ≥ 0`. -/
 theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf : Measurable f) :
     Measurable fun y : Rd d => ∫⁻ ω, f ω ∂CanonicalWienerSpace.P (T := T) y := by
-  have hadd : ∀ y : Rd d, Measurable fun ω : CanonicalWienerSpace d T => ω + ContinuousMap.const _ y :=
+  have hadd : ∀ y : Rd d, Measurable fun ω : CanonicalWienerSpace d T => ω + ContinuousMap.const _
+      y :=
     fun y => measurable_of_eval fun s => (ContinuousMap.measurable_eval s).add_const _
   have heq : (fun y : Rd d => ∫⁻ ω, f ω ∂CanonicalWienerSpace.P (T := T) y) =
       fun y => ∫⁻ ω, f (ω + ContinuousMap.const _ y) ∂CanonicalWienerSpace.P (T := T) 0 := by
@@ -474,7 +492,8 @@ theorem measurable_lintegral_P {f : CanonicalWienerSpace d T → ℝ≥0∞} (hf
   rw [heq]
   have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) (0 : Rd d)
   have hj : Measurable fun p : Rd d × CanonicalWienerSpace d T => p.2 + ContinuousMap.const _ p.1 :=
-    measurable_of_eval fun s => ((ContinuousMap.measurable_eval s).comp measurable_snd).add measurable_fst
+    measurable_of_eval fun s => ((ContinuousMap.measurable_eval s).comp measurable_snd).add
+        measurable_fst
   exact (hf.comp hj).lintegral_prod_right'
 
 /-! ### E: equilibrium potentials are dominated by `1`-excessive functions -/
@@ -536,7 +555,8 @@ theorem measurable_firstHit {U : Set (Rd d)} (hU : IsOpen U) :
         · exact absurd ⟨s, hsU⟩ hω
         · exact ha
   rw [hset]
-  refine (MeasurableSet.biUnion hDc fun s _ => ?_).union ((measurableSet_hitEvent hU).compl.inter ?_)
+  refine (MeasurableSet.biUnion hDc fun s _ => ?_).union ((measurableSet_hitEvent hU).compl.inter
+      ?_)
   · exact (MeasurableSet.const _).inter ((continuous_eval_const s).measurable hU.measurableSet)
   · exact MeasurableSet.const _
 
@@ -590,12 +610,14 @@ theorem supermartingale_of_isOneExcessive {v : Rd d → ℝ≥0∞} (hv : IsOneE
   have := @lintegral_B_eq_heatSemigroup
   sorry
 
-/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E7): optional stopping at a stopping time for the supermartingale
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E7): optional stopping at a stopping time for the
+supermartingale
 `e^{-t} v(B_t)` at the dyadic first-entrance time (a stopping time with finitely many values). -/
 theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv : IsOneExcessive v)
     (n : ℕ) (U : Set (Rd d)) (hU : IsOpen U) (y : Rd d) :
     ∫⁻ ω in dyadicHitEvent d T n U, ENNReal.ofReal (Real.exp (-dyadicHit n U ω)) *
-        v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) ∂CanonicalWienerSpace.P (T := T) y ≤ v y := by
+        v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) ∂CanonicalWienerSpace.P
+            (T := T) y ≤ v y := by
   have := @supermartingale_of_isOneExcessive
   have := @ae_B_zero
   sorry
@@ -626,7 +648,8 @@ theorem tendsto_dyadicHit (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
       CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U ∧ (k : ℝ) * T / 2 ^ n < sInf H + ε := by
     intro ε hε
     obtain ⟨t, ⟨htI, htU⟩, htlt⟩ := exists_lt_of_csInf_lt hHne (lt_add_of_pos_right (sInf H) hε)
-    have hcont : Continuous fun r : ℝ => ω (projIcc 0 T hT r) := ω.continuous.comp continuous_projIcc
+    have hcont : Continuous fun r : ℝ => ω (projIcc 0 T hT r) := ω.continuous.comp
+        continuous_projIcc
     have hopen : IsOpen ((fun r : ℝ => ω (projIcc 0 T hT r)) ⁻¹' U) := hU.preimage hcont
     have htmem : t ∈ (fun r : ℝ => ω (projIcc 0 T hT r)) ⁻¹' U := by
       simp only [mem_preimage, projIcc_of_mem hT htI]; exact htU
@@ -673,7 +696,8 @@ theorem tendsto_dyadicHit (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)
   -- lower bound
   have hlow : ∀ n, ω ∈ dyadicHitEvent d T n U → sInf H ≤ dyadicHit n U ω := by
     rintro n ⟨k, hk, hkU⟩
-    exact le_csInf ⟨_, k, ⟨hk, hkU⟩, rfl⟩ fun r ⟨j, ⟨hj, hjU⟩, hjr⟩ => hjr ▸ csInf_le hHbdd (hdy n j hj hjU)
+    exact le_csInf ⟨_, k, ⟨hk, hkU⟩, rfl⟩ fun r ⟨j, ⟨hj, hjU⟩,
+        hjr⟩ => hjr ▸ csInf_le hHbdd (hdy n j hj hjU)
   refine ⟨hev, ?_⟩
   rw [hσ]
   refine tendsto_order.2 ⟨fun a ha => ?_, fun a ha => ?_⟩
@@ -806,7 +830,8 @@ theorem lintegral_heatKernel_mul_heatKernel {s t : ℝ} (hs : 0 < s) (ht : 0 < t
     ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) * ENNReal.ofReal (heatKernel d t (w - z)) =
       ENNReal.ofReal (heatKernel d (s + t) (w - y)) := by
   set b := w - y
-  have htr : ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) * ENNReal.ofReal (heatKernel d t (w - z)) =
+  have htr : ∫⁻ z, ENNReal.ofReal (heatKernel d s (z - y)) * ENNReal.ofReal (heatKernel d t
+      (w - z)) =
       ∫⁻ a, ENNReal.ofReal (heatKernel d s a) * ENNReal.ofReal (heatKernel d t (b - a)) := by
     rw [← lintegral_add_left_eq_self _ y]
     congr 1; funext a
@@ -817,20 +842,26 @@ theorem lintegral_heatKernel_mul_heatKernel {s t : ℝ} (hs : 0 < s) (ht : 0 < t
   set K := (2 * Real.pi * s) ^ (-(d : ℝ) / 2) * (2 * Real.pi * t) ^ (-(d : ℝ) / 2) *
         Real.exp (-‖b‖ ^ 2 / (2 * (s + t))) with hK
   have hK0 : 0 ≤ K := by positivity
-  have hpt : ∀ a : Rd d, ENNReal.ofReal (heatKernel d s a) * ENNReal.ofReal (heatKernel d t (b - a)) =
-      ENNReal.ofReal K * ENNReal.ofReal (Real.exp (-((s + t) / (2 * s * t)) * ‖a - (s / (s + t)) • b‖ ^ 2)) := by
+  have hpt : ∀ a : Rd d, ENNReal.ofReal (heatKernel d s a) * ENNReal.ofReal (heatKernel d t
+      (b - a)) =
+      ENNReal.ofReal K * ENNReal.ofReal (Real.exp (-((s + t) / (2 * s * t)) * ‖a - (s /
+          (s + t)) • b‖ ^ 2)) := by
     intro a
-    rw [← ENNReal.ofReal_mul (by unfold heatKernel; positivity), heatKernel_mul_eq hs ht, ENNReal.ofReal_mul hK0]
-  rw [htr, lintegral_congr hpt, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_gaussian_sub hc,
+    rw [← ENNReal.ofReal_mul (by unfold heatKernel; positivity), heatKernel_mul_eq hs ht,
+        ENNReal.ofReal_mul hK0]
+  rw [htr, lintegral_congr hpt, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+      lintegral_gaussian_sub hc,
     ← ENNReal.ofReal_mul hK0]
   congr 1
   unfold heatKernel
   rw [hK, mul_comm _ (Real.exp _), mul_assoc, mul_comm (Real.exp _)]
   congr 1
-  have hpc : Real.pi / ((s + t) / (2 * s * t)) = ((2 * Real.pi * (s + t)) / ((2 * Real.pi * s) * (2 * Real.pi * t)))⁻¹ := by
+  have hpc : Real.pi / ((s + t) / (2 * s * t)) = ((2 * Real.pi * (s + t)) / ((2 * Real.pi * s) *
+      (2 * Real.pi * t)))⁻¹ := by
     field_simp
   rw [hpc, Real.inv_rpow (by positivity), ← Real.rpow_neg (by positivity), neg_div,
-    ← Real.mul_rpow (by positivity) (by positivity), ← Real.mul_rpow (by positivity) (by positivity)]
+    ← Real.mul_rpow (by positivity) (by positivity), ← Real.mul_rpow (by positivity)
+        (by positivity)]
   congr 1
   field_simp
 
@@ -861,7 +892,8 @@ theorem heatSemigroup_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) {f : Rd d → �
         refine lintegral_congr fun w => ?_
         have hm : Measurable fun z : Rd d => ENNReal.ofReal (heatKernel d s (z - y)) *
             ENNReal.ofReal (heatKernel d t (w - z)) :=
-          ((hk s).comp (measurable_id.sub_const y)).mul ((hk t).comp (measurable_const.sub measurable_id))
+          ((hk s).comp (measurable_id.sub_const y)).mul ((hk t).comp
+              (measurable_const.sub measurable_id))
         rw [← lintegral_mul_const _ hm]
         exact lintegral_congr fun z => by ring
     _ = ∫⁻ w, ENNReal.ofReal (heatKernel d (s + t) (w - y)) * f w := by
@@ -899,7 +931,8 @@ theorem heatSemigroup_eq_lintegral_scaled {t : ℝ} (ht : 0 < t) (g : Rd d → �
     have hmap := Measure.map_addHaar_smul (volume : Measure (Rd d)) hr0.ne'
     have : ∫⁻ v, F (r • v) = ∫⁻ w, F w ∂(Measure.map (r • ·) volume) :=
       (lintegral_map_equiv F (MeasurableEquiv.smul₀ r hr0.ne')).symm
-    rw [this, hmap, lintegral_smul_measure, finrank_euclideanSpace, Fintype.card_fin, smul_eq_mul, ← mul_assoc,
+    rw [this, hmap, lintegral_smul_measure, finrank_euclideanSpace, Fintype.card_fin, smul_eq_mul,
+        ← mul_assoc,
       ← ENNReal.ofReal_mul (by positivity), abs_of_pos (by positivity),
       mul_inv_cancel₀ (by positivity), ENNReal.ofReal_one, one_mul]
   have hc : ∀ v : Rd d, ENNReal.ofReal (r ^ d) * F (r • v) =
@@ -945,11 +978,13 @@ theorem tendsto_heatSemigroup_indicator {U : Set (Rd d)} (hU : IsOpen U) {x : Rd
     have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), x + Real.sqrt t • v ∈ U := hc (hU.mem_nhds hx)
     refine tendsto_const_nhds.congr' (hev.mono fun t ht => ?_)
     simp [indicator_of_mem ht]
-  refine tendsto_lintegral_filter_of_dominated_convergence (fun v => ENNReal.ofReal (heatKernel d 1 v))
+  refine tendsto_lintegral_filter_of_dominated_convergence (fun v => ENNReal.ofReal
+      (heatKernel d 1 v))
     (Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ae_of_all _ fun v => ?_)
     (by rw [lintegral_heatKernel_one]; exact ENNReal.one_ne_top) (ae_of_all _ hlim)
   · exact ((ENNReal.continuous_ofReal.comp hk).measurable).mul
-      ((measurable_one.indicator hU.measurableSet).comp (measurable_const.add (measurable_const_smul (Real.sqrt t))))
+      ((measurable_one.indicator hU.measurableSet).comp (measurable_const.add
+          (measurable_const_smul (Real.sqrt t))))
   · calc ENNReal.ofReal (heatKernel d 1 v) * U.indicator 1 (x + Real.sqrt t • v)
         ≤ ENNReal.ofReal (heatKernel d 1 v) * 1 := by
           gcongr; exact indicator_le_self' (fun _ _ => zero_le_one) _
@@ -957,7 +992,8 @@ theorem tendsto_heatSemigroup_indicator {U : Set (Rd d)} (hU : IsOpen U) {x : Rd
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4a): `P_t φ → φ` pointwise as `t ↓ 0` for continuous
 compactly supported `φ` (Brownian scaling and dominated convergence). -/
-theorem tendsto_heatSemigroup_of_continuous {f : Rd d → ℝ} (hf : Continuous f) (hfc : HasCompactSupport f) (x : Rd d) :
+theorem tendsto_heatSemigroup_of_continuous {f : Rd d → ℝ} (hf : Continuous f)
+    (hfc : HasCompactSupport f) (x : Rd d) :
     Tendsto (fun t => heatSemigroup d t (fun z => ENNReal.ofReal (f z)) x) (𝓝[>] 0)
       (𝓝 (ENNReal.ofReal (f x))) := by
   have hk : Continuous fun v : Rd d => heatKernel d 1 v := by
@@ -1124,7 +1160,56 @@ theorem meas_maximal_gt_le : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g : Rd d → 
       volume {x | c < ⨆ r : ℝ, ⨆ (_ : 0 < r),
         (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z} ≤
         C * (∫⁻ z, g z ^ 2) / c ^ 2 := by
-  sorry
+  set K : ℝ≥0 := CMB ((2 : ℝ≥0) ^ Module.finrank ℝ (Rd d)) 2 with hKdef
+  have hK0 : (K : ℝ≥0∞) ≠ 0 := by
+    rw [hKdef, CMB_eq_of_one_lt_q one_lt_two, ENNReal.coe_ne_zero]
+    exact (mul_pos two_pos (NNReal.rpow_pos (mul_pos (div_pos two_pos (by norm_num))
+      (by positivity)))).ne'
+  refine ⟨(K : ℝ≥0∞) ^ 2, ENNReal.pow_ne_top ENNReal.coe_ne_top, fun g hg c hc => ?_⟩
+  set Mf : Rd d → ℝ≥0∞ := globalMaximalFunction volume 1 g with hMf
+  have hle : ∀ x, (⨆ r : ℝ, ⨆ (_ : 0 < r),
+      (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z) ≤ Mf x := by
+    intro x
+    refine iSup₂_le fun r hr => ?_
+    have h := laverage_le_globalMaximalFunction (μ := volume) (u := g) (x := x) (z := x)
+      (r := r) (by rw [dist_self]; exact hr)
+    simp only [enorm_eq_self] at h
+    rwa [setLAverage_eq, div_eq_mul_inv, mul_comm] at h
+  rcases eq_or_ne c ⊤ with rfl | hct
+  · simp
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc
+  have hc2t : c ^ 2 ≠ ⊤ := ENNReal.pow_ne_top hct
+  have hMm : Measurable fun x => Mf x ^ 2 := measurable_maximalFunction.pow_const 2
+  calc volume {x | c < ⨆ r : ℝ, ⨆ (_ : 0 < r),
+        (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, g z}
+      ≤ volume {x | c ^ 2 ≤ Mf x ^ 2} := by
+        refine measure_mono fun x hx => ?_
+        exact pow_le_pow_left₀ zero_le ((le_of_lt hx).trans (hle x)) 2
+    _ ≤ (∫⁻ x, Mf x ^ 2) / c ^ 2 := meas_ge_le_lintegral_div hMm.aemeasurable hc2 hc2t
+    _ ≤ (K : ℝ≥0∞) ^ 2 * (∫⁻ z, g z ^ 2) / c ^ 2 := by
+        gcongr
+        by_cases hfin : ∫⁻ z, g z ^ 2 = ⊤
+        · rw [hfin, ENNReal.mul_top (pow_ne_zero 2 hK0)]
+          exact le_top
+        have hmem : MemLp g 2 volume := by
+          rw [memLp_iff, eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+            hg.aestronglyMeasurable]
+          simp only [enorm_eq_self, ENNReal.toReal_ofNat, ENNReal.rpow_two]
+          exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin
+        have h := (hasStrongType_maximalFunction_one (μ := volume)
+          (𝓑 := (Set.univ : Set (Rd d × ℝ))) (c := Prod.fst) (r := Prod.snd) (ε' := ℝ≥0∞)
+          one_lt_two g (by exact_mod_cast hmem)).2
+        simp only [ENNReal.coe_ofNat] at h
+        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+            measurable_maximalFunction.aestronglyMeasurable,
+          eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+            hg.aestronglyMeasurable] at h
+        simp only [enorm_eq_self, ENNReal.toReal_ofNat, ENNReal.rpow_two] at h
+        have h' := pow_le_pow_left₀ zero_le h 2
+        rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast (_ ^ (1 / 2 : ℝ)),
+          ← ENNReal.rpow_mul, ← ENNReal.rpow_mul] at h'
+        norm_num at h'
+        simpa only [hKdef, hMf, globalMaximalFunction, finrank_euclideanSpace_fin] using h'
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
 `t ↓ 0` for `f ∈ L²` (true for continuous compactly supported `φ` (O3.4a); density of such `φ`
@@ -1264,15 +1349,18 @@ theorem analyticSet_hitEvent {S : Set (Rd d)} (hS : MeasurableSet S) :
     MeasureTheory.AnalyticSet (hitEvent d T S) := by
   have hc : Continuous fun p : Icc (0 : ℝ) T × CanonicalWienerSpace d T => p.2 p.1 :=
     continuous_eval.comp continuous_swap
-  have hE : hitEvent d T S = Prod.snd '' {p : Icc (0 : ℝ) T × CanonicalWienerSpace d T | p.2 p.1 ∈ S} := by
+  have hE : hitEvent d T S = Prod.snd '' {p : Icc (0 : ℝ) T × CanonicalWienerSpace d T | p.2 p.1 ∈
+      S} := by
     ext ω
     exact ⟨fun ⟨t, ht⟩ => ⟨(t, ω), ht, rfl⟩, fun ⟨p, hp, hpω⟩ => hpω ▸ ⟨p.1, hp⟩⟩
   rw [hE]
   exact MeasurableSet.analyticSet_image (hc.measurable hS) measurable_snd
 
 /-- **Subgoal** (Thm 4.2.1 route, P4.2a; Lusin via inner compact approximation): for any
-`f : ℕ^ℕ → X`, `μ(f(S)) = sup_k μ(f(S ∩ {x_m ≤ k}))` (continuity of the outer measure from below). -/
-theorem measure_image_eq_iSup_bounded {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : (ℕ → ℕ) → X)
+`f : ℕ^ℕ → X`, `μ(f(S)) = sup_k μ(f(S ∩ {x_m ≤ k}))` (continuity of the outer measure from below).
+-/
+theorem measure_image_eq_iSup_bounded {X : Type*} [MeasurableSpace X] (μ : Measure X) (f :
+    (ℕ → ℕ) → X)
     (S : Set (ℕ → ℕ)) (m : ℕ) :
     μ (f '' S) = ⨆ k : ℕ, μ (f '' (S ∩ {x | x m ≤ k})) := by
   have hU : f '' S = ⋃ k : ℕ, f '' (S ∩ {x | x m ≤ k}) := by
@@ -1293,11 +1381,13 @@ theorem isCompact_boundedSeqs (k : ℕ → ℕ) : IsCompact {x : ℕ → ℕ | �
 
 /-- **Subgoal** (Thm 4.2.1 route, P4.2e): a set approximable from inside by compact sets up to
 every `ε > 0` (for finite `μ`) is `μ`-null-measurable. -/
-theorem nullMeasurableSet_of_forall_compact {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+theorem nullMeasurableSet_of_forall_compact {X : Type*} [TopologicalSpace X] [T2Space X]
+    [MeasurableSpace X]
     [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
     (h : ∀ ε : ℝ≥0∞, ε ≠ 0 → ∃ K ⊆ s, IsCompact K ∧ μ s ≤ μ K + ε) :
     NullMeasurableSet s μ := by
-  choose K hKs hKc hKμ using fun n : ℕ => h ((n : ℝ≥0∞)⁻¹) (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top n))
+  choose K hKs hKc hKμ using fun n : ℕ => h ((n : ℝ≥0∞)⁻¹) (ENNReal.inv_ne_zero.2
+      (ENNReal.natCast_ne_top n))
   set B := ⋃ n, K n
   have hBm : MeasurableSet B := MeasurableSet.iUnion fun n => (hKc n).isClosed.measurableSet
   have hBs : B ⊆ s := iUnion_subset hKs
@@ -1317,7 +1407,8 @@ theorem nullMeasurableSet_of_forall_compact {X : Type*} [TopologicalSpace X] [T2
 
 /-- **Subgoal** (Thm 4.2.1 route, P4.2c): for continuous `f : ℕ^ℕ → X`, `X` Hausdorff,
 `⋂_m cl f({x_i ≤ k_i, i < m}) ⊆ f({x_i ≤ k_i ∀ i})` (cylinder basis + compactness). -/
-theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X] {f : (ℕ → ℕ) → X} (hf : Continuous f)
+theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X] {f : (ℕ → ℕ) → X}
+    (hf : Continuous f)
     (k : ℕ → ℕ) :
     (⋂ m : ℕ, closure (f '' {x | ∀ i < m, x i ≤ k i})) ⊆ f '' {x | ∀ i, x i ≤ k i} := by
   intro y hy
@@ -1337,7 +1428,8 @@ theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X]
     intro i hi; rw [hz i hi, hxc i hi]
   choose! n hn using hcyl
   obtain ⟨t, htT, htfin, hcover⟩ := hTc.elim_finite_subcover_image (b := T)
-    (c := fun x => PiNat.cylinder x (n x)) (fun x _ => PiNat.isOpen_cylinder (E := fun _ : ℕ => ℕ) x (n x))
+    (c := fun x => PiNat.cylinder x (n x)) (fun x _ => PiNat.isOpen_cylinder
+        (E := fun _ : ℕ => ℕ) x (n x))
     (fun x hx => mem_biUnion hx (PiNat.self_mem_cylinder x (n x)))
   set m := ∑ x ∈ htfin.toFinset, n x
   have hnm : ∀ x ∈ t, n x ≤ m := fun x hx =>
@@ -1366,7 +1458,8 @@ theorem iInter_closure_image_subset {X : Type*} [TopologicalSpace X] [T2Space X]
 
 /-- **Subgoal** (Thm 4.2.1 route, P4.2d): for finite `μ` and `ε > 0` there are bounds `k_i`
 with `μ(range f) ≤ μ(f({x_i ≤ k_i, i < m})) + ε` for every `m`. -/
-theorem exists_bounds_measure_image_ge {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+theorem exists_bounds_measure_image_ge {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [IsFiniteMeasure μ]
     (f : (ℕ → ℕ) → X) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ k : ℕ → ℕ, ∀ m, μ (range f) ≤ μ (f '' {x | ∀ i < m, x i ≤ k i}) + ε := by
   obtain ⟨ε', hε'0, hε'⟩ := ENNReal.exists_pos_sum_of_countable hε ℕ
@@ -1420,7 +1513,8 @@ theorem exists_bounds_measure_image_ge {X : Type*} [MeasurableSpace X] (μ : Mea
 
 /-- **Subgoal** (Thm 4.2.1 route, P4.2f; Lusin–Choquet): an analytic set has compact subsets of
 measure within `ε` of its (outer) measure, for finite Borel `μ` on a Hausdorff space. -/
-theorem exists_compact_subset_measure_ge {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+theorem exists_compact_subset_measure_ge {X : Type*} [TopologicalSpace X] [T2Space X]
+    [MeasurableSpace X]
     [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {s : Set X}
     (hs : AnalyticSet s) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K ⊆ s, IsCompact K ∧ μ s ≤ μ K + ε := by
@@ -1433,7 +1527,8 @@ theorem exists_compact_subset_measure_ge {X : Type*} [TopologicalSpace X] [T2Spa
   set C : ℕ → Set X := fun m => closure (f '' {x | ∀ i < m, x i ≤ k i})
   have hCanti : Antitone C := fun a b hab => closure_mono (image_mono fun x hx i hi =>
     hx i (lt_of_lt_of_le hi hab))
-  have hCm : ∀ m, NullMeasurableSet (C m) μ := fun m => isClosed_closure.measurableSet.nullMeasurableSet
+  have hCm : ∀ m, NullMeasurableSet (C m) μ := fun m =>
+    isClosed_closure.measurableSet.nullMeasurableSet
   have hinter : μ (⋂ m, C m) = ⨅ m, μ (C m) :=
     hCanti.measure_iInter hCm ⟨0, measure_ne_top _ _⟩
   calc μ (range f) ≤ (⨅ m, μ (C m)) + ε := by
