@@ -1158,8 +1158,96 @@ theorem exists_test_functions_cauchy {G : ℕ → Set (Rd d)} (hmono : Monotone 
         eLpNorm (h j) 2 volume ^ (2 : ℝ) ≤
           besselCapacity d 1 2 (G j) + ((j : ℝ≥0∞) + 1)⁻¹) ∧
       ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ i j, N ≤ i → N ≤ j → eLpNorm (h i - h j) 2 volume < ε := by
-  have := @eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq
-  sorry
+  set c : ℕ → ℝ≥0∞ := fun j => besselCapacity d 1 2 (G j) with hcdef
+  set L := ⨆ j, c j with hLdef
+  have hcL : ∀ j, c j ≤ L := le_iSup c
+  have hcfin : ∀ j, c j ≠ ⊤ := fun j => ne_top_of_le_ne_top hL (hcL j)
+  have hmc : Monotone c := fun i j hij => mono (hmono hij)
+  have hδ : ∀ j : ℕ, (0 : ℝ≥0∞) < ((j : ℝ≥0∞) + 1)⁻¹ := fun j =>
+    ENNReal.inv_pos.2 (by simp)
+  have hδa : Antitone fun j : ℕ => ((j : ℝ≥0∞) + 1)⁻¹ := fun i j hij =>
+    ENNReal.inv_le_inv.2 (by gcongr)
+  have hex : ∀ j, ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧
+      (∀ x ∈ G j, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
+      eLpNorm h 2 volume ^ (2 : ℝ≥0∞).toReal < c j + ((j : ℝ≥0∞) + 1)⁻¹ := fun j =>
+    exists_feasible_lt (ENNReal.lt_add_right (hcfin j) (hδ j).ne')
+  choose h hm h0 hG hlt using hex
+  have hle : ∀ j, eLpNorm (h j) 2 volume ^ (2 : ℝ) ≤ c j + ((j : ℝ≥0∞) + 1)⁻¹ := fun j => by
+    have := (hlt j).le; rwa [ENNReal.toReal_ofNat] at this
+  refine ⟨h, fun j => ⟨hm j, h0 j, hG j, hle j⟩, fun ε hε => ?_⟩
+  -- reduce to a finite `ε`
+  obtain ⟨e, he0, heε⟩ : ∃ e : ℝ≥0, 0 < e ∧ (e : ℝ≥0∞) ≤ ε := by
+    rcases eq_or_ne ε ⊤ with rfl | hεt
+    · exact ⟨1, one_pos, le_top⟩
+    · exact ⟨ε.toNNReal, ENNReal.toNNReal_pos hε.ne' hεt, (ENNReal.coe_toNNReal hεt).le⟩
+  set η : ℝ≥0 := e ^ 2 / 16 with hηdef
+  have hη0 : 0 < η := by positivity
+  have h8η : (8 : ℝ≥0∞) * η < (e : ℝ≥0∞) ^ (2 : ℝ) := by
+    rw [ENNReal.rpow_two]
+    have : (8 * η : ℝ≥0) < e ^ 2 := by
+      rw [hηdef]
+      have : (0 : ℝ) < (e : ℝ) := e.coe_pos.2 he0
+      exact NNReal.coe_lt_coe.1 (by push_cast; nlinarith)
+    exact_mod_cast this
+  -- `N` with `L ≤ c N + η` and `1/(N+1) ≤ η`
+  obtain ⟨N1, hN1⟩ : ∃ N1, L ≤ c N1 + η := by
+    rcases eq_or_ne L 0 with hL0 | hL0
+    · exact ⟨0, by rw [hL0]; exact zero_le⟩
+    · obtain ⟨N1, hN1⟩ := lt_iSup_iff.1 (ENNReal.sub_lt_self hL hL0
+        (ENNReal.coe_pos.2 hη0).ne')
+      exact ⟨N1, tsub_le_iff_right.1 hN1.le⟩
+  obtain ⟨N2, hN2⟩ := ENNReal.exists_inv_nat_lt (ENNReal.coe_pos.2 hη0).ne'
+  refine ⟨max N1 N2, fun i j hi hj => ?_⟩
+  set N := max N1 N2 with hNdef
+  have hLN : L ≤ c N + η := hN1.trans (by gcongr; exact hmc (le_max_left _ _))
+  have hδN : ((N : ℝ≥0∞) + 1)⁻¹ ≤ η := by
+    refine le_trans ?_ hN2.le
+    exact ENNReal.inv_le_inv.2 ((Nat.cast_le.2 (le_max_right N1 N2)).trans le_self_add)
+  -- the midpoint tests `G N`
+  set m : Rd d → ℝ := fun x => (h i x + h j x) / 2 with hmdef
+  have hmm : Measurable m := ((hm i).add (hm j)).div_const 2
+  have hm0 : 0 ≤ m := fun x => div_nonneg (add_nonneg (h0 i x) (h0 j x)) zero_le_two
+  have hmG : ∀ x ∈ G N, 1 ≤ BesselSpace.nonnegPotential d 1 m x := by
+    intro x hx
+    have h1 := hG i x (hmono hi hx)
+    have h2 := hG j x (hmono hj hx)
+    simp only [BesselSpace.nonnegPotential, one_ne_zero, ↓reduceIte] at h1 h2 ⊢
+    have e2 : ∀ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (m y) =
+        2⁻¹ * (ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (h i y) +
+          ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (h j y)) := by
+      intro y
+      simp only [hmdef]
+      rw [div_eq_mul_inv, ENNReal.ofReal_mul (add_nonneg (h0 i y) (h0 j y)),
+        ENNReal.ofReal_add (h0 i y) (h0 j y), ENNReal.ofReal_inv_of_pos two_pos,
+        ENNReal.ofReal_ofNat]
+      ring
+    simp_rw [e2]
+    rw [lintegral_const_mul' _ _ (by norm_num)]
+    calc (1 : ℝ≥0∞) = 2⁻¹ * (1 + 1) := by
+          rw [one_add_one_eq_two, ENNReal.inv_mul_cancel (by norm_num) (by norm_num)]
+      _ ≤ _ := by gcongr; exact (add_le_add h1 h2).trans (le_lintegral_add _ _)
+  have hcN : c N ≤ eLpNorm m 2 volume ^ (2 : ℝ) := by
+    have : besselCapacity d 1 2 (G N) ≤ eLpNorm m 2 volume ^ (2 : ℝ≥0∞).toReal :=
+      iInf_le_of_le m (iInf_le_of_le hmm (iInf_le_of_le hm0 (iInf_le_of_le hmG le_rfl)))
+    rwa [ENNReal.toReal_ofNat] at this
+  -- parallelogram
+  have hpar := eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq (hm i) (hm j)
+  have hiL : eLpNorm (h i) 2 volume ^ (2 : ℝ) ≤ L + η :=
+    (hle i).trans (add_le_add (hcL i) ((hδa hi).trans hδN))
+  have hjL : eLpNorm (h j) 2 volume ^ (2 : ℝ) ≤ L + η :=
+    (hle j).trans (add_le_add (hcL j) ((hδa hj).trans hδN))
+  have hA : eLpNorm (h i - h j) 2 volume ^ (2 : ℝ) + 4 * c N ≤ 8 * η + 4 * c N := by
+    calc eLpNorm (h i - h j) 2 volume ^ (2 : ℝ) + 4 * c N
+        ≤ eLpNorm (h i - h j) 2 volume ^ (2 : ℝ) + 4 * eLpNorm m 2 volume ^ (2 : ℝ) := by
+          gcongr
+      _ = 2 * eLpNorm (h i) 2 volume ^ (2 : ℝ) + 2 * eLpNorm (h j) 2 volume ^ (2 : ℝ) := hpar
+      _ ≤ 2 * (L + η) + 2 * (L + η) := by gcongr
+      _ ≤ 2 * (c N + η + η) + 2 * (c N + η + η) := by gcongr
+      _ = 8 * η + 4 * c N := by ring
+  have hA' : eLpNorm (h i - h j) 2 volume ^ (2 : ℝ) < (e : ℝ≥0∞) ^ (2 : ℝ) :=
+    ((ENNReal.add_le_add_iff_right (ENNReal.mul_ne_top (by norm_num) (hcfin N))).1 hA).trans_lt
+      h8η
+  exact ((ENNReal.rpow_lt_rpow_iff (by norm_num : (0 : ℝ) < 2)).1 hA').trans_le heε
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4,
 p. 261, uses a fast subsequence): a Cauchy sequence of measurable `h_j ≥ 0` in `L^2` has a
