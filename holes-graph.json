@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T22:13:19Z",
+ "updated": "2026-12-01T22:13:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 54,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 30,
   "provisional": 11,
-  "done": 1277
+  "done": 1278
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 7,
   "provisional": 7,
-  "done": 86
+  "done": 87
  },
  "subgoalCounts": {
   "open": 31,
@@ -6264,9 +6264,9 @@
     "def": 1
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
@@ -6305,7 +6305,7 @@
     "Bessel.Theorem29Steps"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
@@ -13233,7 +13233,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -13389,7 +13388,6 @@
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.SecondMoment",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
@@ -13562,7 +13560,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
     "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
@@ -13772,7 +13769,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.SecondMoment"
@@ -13832,7 +13828,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.SecondMoment"
@@ -13879,7 +13874,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",

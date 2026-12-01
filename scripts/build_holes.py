@@ -96,6 +96,7 @@ VERIFIED: set[str] = {
     "Bessel.Theorem29Steps",
     "Bessel.Theorem29",
     "Bessel.HittingSteps",
+    "Bessel.Capacitability",
     "Bessel.Theorem26",
     "Bessel.BesselCapacity",
     "Sobolev.Lemma22",
