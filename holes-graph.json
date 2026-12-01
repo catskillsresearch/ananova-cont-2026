@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T23:10:03Z",
+ "updated": "2026-12-01T23:10:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 21,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 11,
-  "provisional": 7,
-  "done": 1323
+  "provisional": 6,
+  "done": 1325
  },
  "goalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 3,
-  "provisional": 6,
-  "done": 90
+  "provisional": 5,
+  "done": 92
  },
  "subgoalCounts": {
   "open": 13,
@@ -1120,19 +1120,17 @@
     "theorem": 1
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1Steps",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.PotentialProfile",
     "Bessel.IsBrownianPolar"
    ],
-   "blockers": [
-    "Appendix.LemmaB1Steps"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Appendix.LemmaB1Steps",
@@ -1147,9 +1145,9 @@
     "theorem": 12
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
@@ -1172,7 +1170,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1703,7 +1701,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -1861,7 +1858,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -1924,7 +1920,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -2050,9 +2045,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.lintegral_indicator_increment_le — subgoal of Lemma B.2, Markov property and the joint density of `(B(s (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 63.3,
@@ -2110,9 +2103,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.lintegral_path_indicator_le_potential — subgoal of Lemma B.2, estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 62.3,
@@ -2212,7 +2203,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
    ],
@@ -2269,9 +2259,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB1"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.sum_heatKernel_le_potential — subgoal of Lemma B.2, estimate (35 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 67.2,
@@ -2437,7 +2425,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential"
    ],
@@ -29003,7 +28990,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Theorem52PathSteps"
@@ -29882,7 +29868,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Theorem52PathSteps"
    ],
@@ -39496,7 +39481,6 @@
     "Sobolev.Theorem21Second"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
     "Main.Theorem52Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."

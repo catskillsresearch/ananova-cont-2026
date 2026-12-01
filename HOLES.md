@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:10:03Z  
-**`sorry` occurrences:** 21 · 15 open · 11 blocked · 1323 done + 7 provisional (goals + subgoals) · goals {'open': 2, 'blocked': 3, 'provisional': 6, 'done': 90} · subgoals {'open': 13, 'blocked': 8, 'provisional': 1, 'done': 1233} · 3 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:10:28Z  
+**`sorry` occurrences:** 21 · 14 open · 11 blocked · 1325 done + 6 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 3, 'provisional': 5, 'done': 92} · subgoals {'open': 13, 'blocked': 8, 'provisional': 1, 'done': 1233} · 3 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -25,7 +25,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 | Module | Paper | `sorry` | Holes |
 |---|---|---|---|
-| `Appendix.LemmaB1Steps` |  | 0 | (review → VERIFIED) |
 | `Main.Theorem52Steps` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
@@ -1399,7 +1398,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |
 | blocked | `Main.Proposition53Assembly` |  | 13 | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le`, `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit`, `Main.Proposition53Proof`, `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 1 | `Appendix.LemmaB1`, `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Theorem52PathSteps` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 1 | `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Theorem52PathSteps` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |
 | done | `Main.Remark54DimOne` |  | 0 |  |
@@ -1410,7 +1409,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Theorem51Steps` |  | 0 |  |
 | provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Main.Theorem52PathSteps`, `Main.Theorem52Steps` |
 | done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
-| provisional | `Main.Theorem52PathSteps` |  | 0 | `Appendix.LemmaB1`, `Main.Theorem52Steps` |
+| provisional | `Main.Theorem52PathSteps` |  | 0 | `Main.Theorem52Steps` |
 | open | `Main.Theorem52Steps` |  | 0 |  |
 | done | `Main.WeakCovariation` | Eq. (15) | 0 |  |
 | done | `Main.WeakPathwiseIntegral` | Eq. (16) | 0 |  |
@@ -1422,9 +1421,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.GaussianMoment` | Lemma A.1 c_{q,d} | 0 |  |
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
-| provisional | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps` |
-| open | `Appendix.LemmaB1Steps` |  | 0 |  |
+| done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
+| done | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 7 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` |
+| blocked | `Appendix.LemmaB2Steps` |  | 7 | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

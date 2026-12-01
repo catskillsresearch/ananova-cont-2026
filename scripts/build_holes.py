@@ -100,6 +100,8 @@ VERIFIED: set[str] = {
     "Bessel.FiniteEnergy",
     "Bessel.SecondMoment",
     "Bessel.IsBrownianPolar",
+    "Appendix.LemmaB1Steps",
+    "Appendix.LemmaB1",
     "Bessel.Theorem26",
     "Bessel.BesselCapacity",
     "Sobolev.Lemma22",
