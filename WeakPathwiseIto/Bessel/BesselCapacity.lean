@@ -4255,7 +4255,146 @@ theorem lintegral_potential_two_le_of_balls (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p
         η * ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ ((d : ℝ) - 2))) →
       ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
         K * η ^ (1 / p) + A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
-  sorry
+  obtain ⟨C, hC0, hC⟩ := besselKernel_two_le_rpow hd
+  obtain ⟨A, hA, hfar⟩ := lintegral_far_le hd hp
+  have hd3 : (3 : ℝ) ≤ d := by exact_mod_cast hd
+  have hp0 : 0 < p := by linarith
+  have : Nontrivial (Rd d) := by
+    refine ⟨⟨EuclideanSpace.single (⟨0, by omega⟩ : Fin d) 1, 0, fun h => ?_⟩⟩
+    have := congrArg (fun v : Rd d => v ⟨0, by omega⟩) h
+    simp at this
+  set V : ℝ≥0∞ := volume (Metric.closedBall (0 : Rd d) 1) with hVdef
+  have hV : V ≠ ⊤ := measure_closedBall_lt_top.ne
+  set t : ℝ := 2 * (1 - 1 / p) with htdef
+  have ht : 0 < t := by
+    rw [htdef]
+    have : 1 / p < 1 := by rw [div_lt_one hp0]; exact hp
+    linarith
+  set ρ : ℝ := (1 / 2 : ℝ) ^ t with hρdef
+  have hρ0 : 0 < ρ := by positivity
+  have hρ1 : ρ < 1 := Real.rpow_lt_one (by norm_num) (by norm_num) ht
+  set c0 : ℝ := C * 2 ^ ((d : ℝ) - 2) * V.toReal ^ (1 - 1 / p) with hc0def
+  have hc0 : 0 ≤ c0 := by positivity
+  refine ⟨ENNReal.ofReal (c0 / (1 - ρ)), A, ENNReal.ofReal_ne_top, hA,
+    fun f hf x η hη => ?_⟩
+  set r : ℕ → ℝ := fun k => (1 / 2 : ℝ) ^ k with hrdef
+  have hr0 : ∀ k, 0 < r k := fun k => by positivity
+  set Sh : ℕ → Set (Rd d) := fun k => {y | r (k + 1) < ‖x - y‖ ∧ ‖x - y‖ ≤ r k} with hSh
+  have hcover : (univ : Set (Rd d)) ⊆ ({x} ∪ ⋃ k, Sh k) ∪ (Metric.closedBall x 1)ᶜ := by
+    intro y _
+    by_cases hyx : y = x
+    · exact Or.inl (Or.inl hyx)
+    by_cases hy1 : ‖x - y‖ ≤ 1
+    · refine Or.inl (Or.inr ?_)
+      have hpos : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 (Ne.symm hyx))
+      have hex : ∃ n : ℕ, r n < ‖x - y‖ := exists_pow_lt_of_lt_one hpos (by norm_num)
+      classical
+      have hn := Nat.find_spec hex
+      have hn0 : Nat.find hex ≠ 0 := by
+        intro h0
+        rw [h0] at hn
+        simp only [hrdef, pow_zero] at hn
+        linarith
+      obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hn0
+      have hk' : ¬ r k < ‖x - y‖ := Nat.find_min hex (by omega)
+      rw [hk] at hn
+      exact mem_iUnion.2 ⟨k, hn, not_lt.1 hk'⟩
+    · right
+      simp only [mem_compl_iff, Metric.mem_closedBall, not_le]
+      rw [dist_eq_norm, norm_sub_rev]
+      exact lt_of_not_ge hy1
+  have hShm : ∀ k, MeasurableSet (Sh k) := fun k =>
+    (measurableSet_lt measurable_const (measurable_const.sub measurable_id).norm).inter
+      (measurableSet_le (measurable_const.sub measurable_id).norm measurable_const)
+  have hshell : ∀ k, ∫⁻ y in Sh k, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+      ENNReal.ofReal (c0 * ρ ^ k) * η ^ (1 / p) := by
+    intro k
+    have hrk := hr0 k
+    set c1 : ℝ := C * 2 ^ ((d : ℝ) - 2) * r k ^ (2 - (d : ℝ)) with hc1
+    have hpt : ∀ y ∈ Sh k, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+        ENNReal.ofReal c1 * f y := by
+      intro y hy
+      have hpos : 0 < ‖x - y‖ := (hr0 (k + 1)).trans hy.1
+      gcongr
+      refine (hC _ (norm_pos_iff.1 hpos)).trans ?_
+      have h1 : ‖x - y‖ ^ (2 - (d : ℝ)) ≤ r (k + 1) ^ (2 - (d : ℝ)) :=
+        Real.rpow_le_rpow_of_nonpos (hr0 _) hy.1.le (by linarith)
+      have h2 : r (k + 1) ^ (2 - (d : ℝ)) = 2 ^ ((d : ℝ) - 2) * r k ^ (2 - (d : ℝ)) := by
+        have : r (k + 1) = r k * 2⁻¹ := by simp only [hrdef, pow_succ]; norm_num
+        rw [this, Real.mul_rpow hrk.le (by norm_num), Real.inv_rpow (by norm_num),
+          ← Real.rpow_neg (by norm_num), neg_sub, mul_comm]
+      rw [hc1, mul_assoc, ← h2]
+      gcongr
+    have hball : volume (Metric.closedBall x (r k)) = ENNReal.ofReal (r k ^ d) * V := by
+      rw [Measure.addHaar_closedBall' _ _ hrk.le, finrank_euclideanSpace_fin]
+    have hreal : c1 * (r k ^ d) ^ (1 - 1 / p) * V.toReal ^ (1 - 1 / p) *
+        (r k ^ ((d : ℝ) - 2)) ^ (1 / p) = c0 * ρ ^ k := by
+      have e1 : (r k ^ d) ^ (1 - 1 / p) = r k ^ ((d : ℝ) * (1 - 1 / p)) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul hrk.le]
+      have e2 : (r k ^ ((d : ℝ) - 2)) ^ (1 / p) = r k ^ (((d : ℝ) - 2) * (1 / p)) := by
+        rw [← Real.rpow_mul hrk.le]
+      have e3 : r k ^ (2 - (d : ℝ)) * r k ^ ((d : ℝ) * (1 - 1 / p)) *
+          r k ^ (((d : ℝ) - 2) * (1 / p)) = r k ^ t := by
+        rw [← Real.rpow_add hrk, ← Real.rpow_add hrk, htdef]
+        congr 1
+        ring
+      have e4 : r k ^ t = ρ ^ k := by
+        show ((1 / 2 : ℝ) ^ k) ^ t = ((1 / 2 : ℝ) ^ t) ^ k
+        rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
+          ← Real.rpow_mul (by norm_num), mul_comm]
+      rw [e1, e2, hc1, hc0def, ← e4, ← e3]
+      ring
+    calc ∫⁻ y in Sh k, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y
+        ≤ ∫⁻ y in Sh k, ENNReal.ofReal c1 * f y := setLIntegral_mono (measurable_const.mul hf) hpt
+      _ = ENNReal.ofReal c1 * ∫⁻ y in Sh k, f y := lintegral_const_mul _ hf
+      _ ≤ ENNReal.ofReal c1 * ∫⁻ y in Metric.closedBall x (r k), f y := by
+          gcongr
+          intro y hy
+          rw [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev]
+          exact hy.2
+      _ ≤ ENNReal.ofReal c1 * (volume (Metric.closedBall x (r k)) ^ (1 - 1 / p) *
+          (∫⁻ y in Metric.closedBall x (r k), f y ^ p) ^ (1 / p)) := by
+          gcongr
+          exact lintegral_closedBall_le_holder hp hf x (r k)
+      _ ≤ ENNReal.ofReal c1 * ((ENNReal.ofReal (r k ^ d) * V) ^ (1 - 1 / p) *
+          (η * ENNReal.ofReal (r k ^ ((d : ℝ) - 2))) ^ (1 / p)) := by
+          rw [hball]
+          gcongr
+          exact hη k
+      _ = ENNReal.ofReal (c0 * ρ ^ k) * η ^ (1 / p) := by
+          have hq0 : 0 ≤ 1 - 1 / p := by linarith
+          have hc1p : 0 ≤ c1 := by rw [hc1]; positivity
+          have hsplit : ENNReal.ofReal (c0 * ρ ^ k) = ENNReal.ofReal c1 *
+              ENNReal.ofReal ((r k ^ d) ^ (1 - 1 / p)) * ENNReal.ofReal (V.toReal ^ (1 - 1 / p)) *
+              ENNReal.ofReal ((r k ^ ((d : ℝ) - 2)) ^ (1 / p)) := by
+            rw [← hreal, ENNReal.ofReal_mul (by positivity : 0 ≤ c1 * _ * _),
+              ENNReal.ofReal_mul (by positivity : 0 ≤ c1 * _), ENNReal.ofReal_mul hc1p]
+          rw [ENNReal.mul_rpow_of_nonneg _ _ hq0, ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+            ← ENNReal.ofReal_toReal hV, ENNReal.ofReal_rpow_of_nonneg (by positivity) hq0,
+            ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg hq0,
+            ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity), hsplit]
+          ring
+  have hsum : Summable fun k : ℕ => c0 * ρ ^ k :=
+    (summable_geometric_of_lt_one hρ0.le hρ1).mul_left c0
+  calc ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y
+      = ∫⁻ y in univ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y :=
+        (setLIntegral_univ _).symm
+    _ ≤ ∫⁻ y in ({x} ∪ ⋃ k, Sh k) ∪ (Metric.closedBall x 1)ᶜ,
+        ENNReal.ofReal (besselKernel d 2 (x - y)) * f y := lintegral_mono_set hcover
+    _ ≤ ((∫⁻ y in {x}, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y) +
+          ∫⁻ y in ⋃ k, Sh k, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y) +
+        ∫⁻ y in (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y :=
+        (lintegral_union_le _ _ _).trans (add_le_add (lintegral_union_le _ _ _) le_rfl)
+    _ ≤ (0 + ∑' k, ENNReal.ofReal (c0 * ρ ^ k) * η ^ (1 / p)) +
+        A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+        refine add_le_add (add_le_add (le_of_eq ?_) ((lintegral_iUnion_le _ _).trans
+          (ENNReal.tsum_le_tsum hshell))) (hfar f hf x)
+        exact setLIntegral_measure_zero _ _ (measure_singleton x)
+    _ = ENNReal.ofReal (c0 / (1 - ρ)) * η ^ (1 / p) + A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+        rw [zero_add, ENNReal.tsum_mul_right,
+          ← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity) hsum, tsum_mul_left,
+          tsum_geometric_of_lt_one hρ0.le hρ1]
+        simp only [div_eq_mul_inv]
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius
 `0 < r(x) ≤ R` with `η r(x)^s ≤ ∫_{B(x, r(x))} F`, a countable disjoint subfamily of the

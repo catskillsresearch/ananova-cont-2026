@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:43:04Z",
+ "updated": "2026-12-01T17:46:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 52,
+ "sorryCount": 51,
  "counts": {
   "open": 24,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 11,
-  "done": 1129
+  "done": 1130
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 24,
-  "blocked": 28,
+  "blocked": 27,
   "provisional": 3,
-  "done": 1047
+  "done": 1048
  },
  "untagged": [],
  "legend": {
@@ -2911,9 +2911,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "lintegral_potential_two_le_of_balls",
     "hausdorff_null_of_two_p",
     "IsNull.one_two_of_two_p"
    ],
@@ -3013,10 +3012,9 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
+    "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
    ],
-   "detail": "3 sorry: lintegral_potential_two_le_of_balls, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
+   "detail": "2 sorry: hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3130,15 +3128,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 63.5,
+    "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 1 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "AM71"
      ],
@@ -4378,7 +4376,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
@@ -4390,9 +4388,7 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
-   ],
+   "blockers": [],
    "detail": "sorry: besselCapacity.hausdorff_null_of_two_p — subgoal of [AM71], `(2,p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 78.7,
@@ -5102,10 +5098,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.lintegral_potential_two_le_of_balls"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5114,36 +5108,19 @@
    "doc": "**Subgoal** ([AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k})} f^p ≤ η 2^{-k(d-2)}` for all `k ≥ 0`, then `g_2 ⋆ f(x) ≤ K η^{1/p} + A ‖f‖_p`. Sketch: split `ℝ^d` into `{x}` (null), the dyadic shells `2^{-k-1} < |x - y| ≤ 2^{-k}` and `|x - y| > 1` (H2b); on the `k`-th shell `g_2 ≤ C 2^{(k+1)(d-2)}` (H2a), and Hölder on `B(x, 2^{-k})` (H2c) bounds its contribution by `C' η^{1/p} 2^{-2k(1 - 1/p)}`, a geometric series as `p > 1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lintegral_potential_two_le_of_balls — subgoal of [AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k} (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 87.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "160 tokens; 7 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 160,
-     "binders": 7,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.lintegral_potential_two_le_of_balls — subgoal of [AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k} (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top",
@@ -49188,6 +49165,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49630,6 +49612,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
    "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls",
    "kind": "uses"
   },
   {
@@ -90449,7 +90436,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
-   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
@@ -90649,7 +90636,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin",
@@ -90954,10 +90941,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -91994,10 +91977,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -101893,7 +101872,7 @@
    "T2": 1,
    "T3": 6,
    "T4": 10,
-   "T5": 11
+   "T5": 10
   }
  }
 }
