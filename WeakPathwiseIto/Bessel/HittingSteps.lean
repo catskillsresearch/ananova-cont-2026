@@ -2482,6 +2482,30 @@ theorem fourier_L2_heatConv {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Inte
   filter_upwards [this] with ξ hξ
   exact hξ.symm.trans (fourier_heatConv hs hf ξ)
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.8; Plancherel): for real `f, g ∈ L²`,
+`∫ conj(f̂) ĝ = ∫ f g` with the `L²` Fourier transform. -/
+theorem integral_conj_fourier_mul_fourier {f g : Rd d → ℝ} (hf : MemLp f 2 volume)
+    (hg : MemLp g 2 volume) :
+    ∫ ξ, (starRingEnd ℂ) ((𝓕 ((hf.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ)
+      * (𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ =
+      ((∫ x, f x * g x : ℝ) : ℂ) := by
+  have h1 := Lp.inner_fourier_eq ((hf.ofReal (K := ℂ)).toLp _) ((hg.ofReal (K := ℂ)).toLp _)
+  rw [MeasureTheory.L2.inner_def, MeasureTheory.L2.inner_def] at h1
+  simp only [RCLike.inner_apply] at h1
+  have e1 : ∫ ξ, (starRingEnd ℂ) ((𝓕 ((hf.ofReal (K := ℂ)).toLp _) :
+      Lp ℂ 2 (volume : Measure (Rd d))) ξ) *
+      (𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ =
+      ∫ ξ, (𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ *
+      (starRingEnd ℂ) ((𝓕 ((hf.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ) :=
+    integral_congr_ae (Eventually.of_forall fun ξ => mul_comm _ _)
+  rw [e1, h1, ← integral_complex_ofReal]
+  refine integral_congr_ae ?_
+  filter_upwards [(hf.ofReal (K := ℂ)).coeFn_toLp, (hg.ofReal (K := ℂ)).coeFn_toLp] with x h1 h2
+  rw [h1, h2]
+  simp only [RCLike.conj_ofReal]
+  push_cast
+  exact mul_comm _ _
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

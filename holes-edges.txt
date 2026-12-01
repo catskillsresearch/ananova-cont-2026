@@ -83,6 +83,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -917,6 +918,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shif
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -1693,6 +1695,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFu
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -1928,6 +1931,7 @@ Bessel.HittingSteps::brownianHitting.integrable_heatKernel -uses-> Bessel.Hittin
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatConv
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
+Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -uses-> Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2 -hard-> Bessel.HittingSteps
@@ -2410,6 +2414,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shif
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -3229,6 +3234,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shi
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -3775,6 +3781,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_p
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
@@ -7079,6 +7086,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shi
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_heatKernel

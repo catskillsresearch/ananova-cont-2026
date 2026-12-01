@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:03:03Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1200 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1117} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:07:08Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1201 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1118} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -242,6 +242,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatConv` | subgoal of O2.7i | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel` | subgoal of O2.7e, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex` | subgoal of O2.7d, bookkeeping | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier` | subgoal of [Fuk93, Thm 4.2.1] route, O2.8; Plancherel | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier` | subgoal of O2.4b, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2` | subgoal of O2.4c, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_heatKernel` | subgoal of O2.7g, bookkeeping | 0 |

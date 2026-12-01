@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:03:03Z",
+ "updated": "2026-12-01T20:07:08Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 34,
  "counts": {
   "open": 18,
   "blocked": 23,
   "provisional": 12,
-  "done": 1200
+  "done": 1201
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 18,
   "blocked": 16,
   "provisional": 4,
-  "done": 1117
+  "done": 1118
  },
  "untagged": [],
  "legend": {
@@ -6262,7 +6262,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 113
+    "theorem": 114
    },
    "paperGoal": false,
    "verified": false,
@@ -6323,6 +6323,7 @@
     "Bessel.HittingSteps::brownianHitting.integrable_heatConv",
     "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
     "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
+    "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
     "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
     "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
     "Bessel.HittingSteps::brownianHitting.integral_heatKernel",
@@ -8342,6 +8343,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.integrable_heatKernel_complex — subgoal of O2.7d, bookkeeping (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "label": "integral_conj_fourier_mul_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.8; Plancherel",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.8; Plancherel): for real `f, g ∈ L²`, `∫ conj(f̂) ĝ = ∫ f g` with the `L²` Fourier transform.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.integral_conj_fourier_mul_fourier — subgoal of [Fuk93, Thm 4.2.1] route, O2.8; Plancherel (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
@@ -46366,6 +46403,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "kind": "hard"
   },
@@ -50536,6 +50578,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "kind": "hard"
   },
@@ -54416,6 +54463,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "kind": "hard"
   },
@@ -55588,6 +55640,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
@@ -57997,6 +58054,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
    "kind": "hard"
   },
   {
@@ -62096,6 +62158,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "kind": "hard"
   },
@@ -64822,6 +64889,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
    "kind": "hard"
   },
   {
@@ -81346,6 +81418,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "kind": "hard"
   },
@@ -93079,6 +93156,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier"
   },
   {
@@ -94192,6 +94273,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -95742,6 +95827,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2"
   },
@@ -96480,6 +96569,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -98363,6 +98456,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier"
   },
   {
@@ -98992,6 +99089,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.indepFun_shift_past"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier"
   },
   {
    "from": "Main.IsItoIntegral",
