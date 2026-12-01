@@ -91,6 +91,7 @@ VERIFIED: set[str] = {
     "Main.Remark54DimOne",
     "Main.Remark54NotImplied",
     "Main.Remark54Sufficient",
+    "Main.Remark54",
     "Sobolev.Lemma22",
     "Occupation.PathwiseSobolevSpace",
     "Occupation.OccupationSeminorm",
