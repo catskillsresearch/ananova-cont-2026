@@ -491,8 +491,24 @@ theorem measurableSet_le_exitTime_prod (R : ℝ) {r : ℝ} (hr : 0 ≤ r) :
       (IsItoIntegral.naturalSigma d T r)]
       {p : Icc (0 : ℝ) r × CanonicalWienerSpace d T |
         ENNReal.ofReal (p.1 : ℝ) ≤ CanonicalWienerSpace.exitTime R p.2} := by
-  have := @measurable_min_exitTime
-  sorry
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  -- for `u ≤ r`, `u ≤ τ_R` iff `u ≤ τ_R ∧ r`
+  have he : {p : Icc (0 : ℝ) r × CanonicalWienerSpace d T |
+      ENNReal.ofReal (p.1 : ℝ) ≤ CanonicalWienerSpace.exitTime R p.2} =
+      {p | ENNReal.ofReal (p.1 : ℝ) ≤
+        min (CanonicalWienerSpace.exitTime R p.2) (ENNReal.ofReal r)} := by
+    ext p
+    simp only [mem_ofPred_eq, le_min_iff]
+    exact ⟨fun h => ⟨h, ENNReal.ofReal_le_ofReal p.1.2.2⟩, fun h => h.1⟩
+  rw [he]
+  have hf : Measurable fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+      ENNReal.ofReal (p.1 : ℝ) :=
+    ENNReal.measurable_ofReal.comp (measurable_subtype_coe.comp measurable_fst)
+  have hg : Measurable fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+      min (CanonicalWienerSpace.exitTime R p.2) (ENNReal.ofReal r) :=
+    (measurable_min_exitTime R hr).comp measurable_snd
+  exact measurableSet_le hf hg
 
 /-- **Subgoal** (P53.C, the path through the clamp to `[0, T]`): for `u ≥ 0`,
 `B(u) = ω(proj_{[0,T]} u)` when `u ≤ T`, and `B(u) = 0` otherwise. -/

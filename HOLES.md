@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:58:53Z  
-**`sorry` occurrences:** 87 · 29 open · 68 blocked · 950 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 58, 'provisional': 8, 'done': 872} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:59:59Z  
+**`sorry` occurrences:** 86 · 29 open · 67 blocked · 951 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 57, 'provisional': 8, 'done': 873} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -534,7 +534,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path` | subgoal of P53.D, `g(B(u | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable` | subgoal of P53.C, `G(B | 0 |
 | blocked | `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand` | subgoal of P53.C, the stopped integrand is progressive | 1 |
-| blocked | `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of` | subgoal of P53.C, stopping at `τ_R` preserves progressivity | 1 |
+| open | `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of` | subgoal of P53.C, stopping at `τ_R` preserves progressivity | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral` | subgoal of P53.D, `S` as an elementary integral | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff` | subgoal of P53.C, `τ_R` is a first exit time | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat` | subgoal of P53.C, first exit of a continuous path from an open ball, countable form | 0 |
@@ -553,7 +553,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` | subgoal of P53.D, BDG bound for `S_n^m - J_m` | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime` | subgoal of P53.C, `τ_R` is a stopping time | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg` | subgoal of P53.C, the stopping time past `T` | 0 |
-| open | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod` | subgoal of P53.C, `1_{u ≤ τ_R}` is progressive | 1 |
+| done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod` | subgoal of P53.C, `1_{u ≤ τ_R}` is progressive | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime` | subgoal of P53.C, the stopped clock is adapted | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.measurable_path_prod` | subgoal of P53.C, joint measurability of `B`, piecewise | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod` | subgoal of P53.C, joint measurability of the clamped path, Carathéodory | 0 |
@@ -1105,7 +1105,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |
 | blocked | `Main.Proposition53Assembly` |  | 13 | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le`, `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit`, `Main.Proposition53Proof`, `Main.Theorem52` |
-| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 13 | `Appendix.LemmaB1`, `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le`, `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod`, `Main.Theorem52PathSteps` |
+| blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 12 | `Appendix.LemmaB1`, `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le`, `Main.Theorem52PathSteps` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
