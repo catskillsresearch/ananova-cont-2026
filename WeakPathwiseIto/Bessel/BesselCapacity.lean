@@ -394,10 +394,55 @@ theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
     (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))
   simp
 
-/-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
-governed by the logarithmic kernel `g_2 ~ log(1/|x|)`). -/
-theorem one_two_of_two_one_dim_two {S : Set (Rd 2)} (h : IsNull 2 2 1 S) : IsNull 2 1 2 S := by
+/-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/
+theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
+    besselCapacity d α p S ≤ besselCapacity d α p T := by
   sorry
+
+/-- **Subgoal** ([AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content
+comparison: a `(2,1)`-null set of `ℝ²` has zero Hausdorff content for the gauge
+`1/g_2(r) ~ (log(1/r))⁻¹`, i.e. it has countable covers by balls of radii `r_n ≤ 1/2` with
+`∑ (log(1/r_n))⁻¹` arbitrarily small). -/
+theorem exists_cover_log_of_isNull_two_one {S : Set (Rd 2)} (h : IsNull 2 2 1 S) {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ (c : ℕ → Rd 2) (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n ≤ 1 / 2) ∧
+      S ⊆ ⋃ n, Metric.closedBall (c n) (r n) ∧
+      ∑' n, ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ < ENNReal.ofReal ε := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimension 2, L4.3: `g_1(z) ≥ c₀/|z|` for `0 < |z| ≤ 2` in `ℝ²`). -/
+theorem besselKernel_one_ge_inv : ∃ c₀ : ℝ, 0 < c₀ ∧
+    ∀ z : Rd 2, z ≠ 0 → ‖z‖ ≤ 2 → c₀ / ‖z‖ ≤ besselKernel 2 1 z := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimension 2, L4.4: small balls have `(1,2)`-capacity
+`≲ (log(1/r))⁻¹`, tested with `h = (π c₀ log(1/r))⁻¹ |y - c|⁻¹ 1_{r ≤ |y - c| ≤ 1}`). -/
+theorem besselCapacity_closedBall_le_log : ∃ C : ℝ, 0 < C ∧
+    ∀ (c : Rd 2) (r : ℝ), 0 < r → r ≤ 1 / 2 →
+      besselCapacity 2 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * (Real.log r⁻¹)⁻¹) := by
+  have := @besselKernel_one_ge_inv
+  sorry
+
+/-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
+governed by the logarithmic kernel `g_2 ~ log(1/|x|)`: cover by balls (L4.2), bound each ball
+(L4.4), and sum by countable subadditivity). -/
+theorem one_two_of_two_one_dim_two {S : Set (Rd 2)} (h : IsNull 2 2 1 S) : IsNull 2 1 2 S := by
+  obtain ⟨C, hC0, hC⟩ := besselCapacity_closedBall_le_log
+  show besselCapacity 2 1 2 S = 0
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
+  rw [zero_add]
+  obtain ⟨c, r, hr, hS, hsum⟩ :=
+    exists_cover_log_of_isNull_two_one h (ε := (ε : ℝ) / C) (by positivity)
+  calc besselCapacity 2 1 2 S ≤ besselCapacity 2 1 2 (⋃ n, Metric.closedBall (c n) (r n)) :=
+        mono hS
+    _ ≤ ∑' n, besselCapacity 2 1 2 (Metric.closedBall (c n) (r n)) := iUnion_le _ _ _
+    _ ≤ ∑' n, ENNReal.ofReal C * ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ :=
+        ENNReal.tsum_le_tsum fun n =>
+          (hC _ _ (hr n).1 (hr n).2).trans (ENNReal.ofReal_mul hC0.le).le
+    _ = ENNReal.ofReal C * ∑' n, ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ := ENNReal.tsum_mul_left
+    _ ≤ ENNReal.ofReal C * ENNReal.ofReal ((ε : ℝ) / C) := by gcongr
+    _ = ε := by
+        rw [← ENNReal.ofReal_mul hC0.le, mul_div_cancel₀ _ hC0.ne', ENNReal.ofReal_coe_nnreal]
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is
 `(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic

@@ -1,23 +1,41 @@
 {
- "updated": "2026-12-01T05:33:02Z",
+ "updated": "2026-12-01T05:35:55Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 0,
-   "T3": 15,
-   "T4": 27,
+   "T3": 14,
+   "T4": 29,
    "T5": 7
   },
   "blocked": {
    "T1": 1,
    "T2": 9,
    "T3": 23,
-   "T4": 35,
+   "T4": 36,
    "T5": 26
   }
  },
  "open": [
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.mono",
+   "score": 2.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "43 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 43,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Definition 2.7, L4.1: the capacity is monotone in the set"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
    "score": 38.5,
@@ -243,26 +261,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
-  },
-  {
-   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
-   "score": 53.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "19 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 19,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [AM71] in dimension 2, L4: `(2,1"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
@@ -506,6 +504,26 @@
    "paper": "subgoal of [AM71], `(2,p"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_inv",
+   "score": 58.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "35 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 35,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimension 2, L4.3: `g_1(z"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
    "score": 59.7,
    "tier": "T4",
@@ -744,6 +762,27 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one",
+   "score": 71.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "93 tokens; 4 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 93,
+    "binders": 4,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content comparison: a `(2,1"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -1586,12 +1625,12 @@
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 31 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 32 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 31,
+    "deep": 32,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -1866,26 +1905,6 @@
    "paper": "subgoal of P53.C, the stopping time past `T`"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
-   "score": 63.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; 1 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 1,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, [AM71]"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
    "score": 63.5,
    "tier": "T4",
@@ -1942,6 +1961,26 @@
     "light": false
    },
    "paper": "subgoal of P53.C, first exit of a continuous path from an open ball, countable form"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log",
+   "score": 65.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "50 tokens; 2 binders; cites 1; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 50,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimension 2, L4.4: small balls have `(1,2"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -2044,6 +2083,26 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
+   "score": 68.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "deep": 4,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, [AM71]"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "score": 68.3,
    "tier": "T4",
@@ -2123,12 +2182,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 41 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 41,
+    "deep": 44,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2505,12 +2564,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 39 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 39,
+    "deep": 42,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2584,12 +2643,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 39 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 39,
+    "deep": 42,
     "heavy": [
      "estimate (3"
     ],
@@ -2704,12 +2763,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 37 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 37,
+    "deep": 40,
     "heavy": [
      "AM71"
     ],
@@ -2724,12 +2783,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 43 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 43,
+    "deep": 46,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -2742,12 +2801,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 84 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 84,
+    "deep": 87,
     "heavy": [
      "Itô integral"
     ],
