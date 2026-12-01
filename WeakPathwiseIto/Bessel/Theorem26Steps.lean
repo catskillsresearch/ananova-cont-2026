@@ -3805,9 +3805,21 @@ theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
     ∃ C : ℝ≥0, ∀ (f : SchwartzMap (Rd d) ℝ) (t : ℝ), 0 < t →
       ENNReal.ofReal t * volume {x | t < |rieszTransform d j f x|} ≤
         C * eLpNorm (f : Rd d → ℝ) 1 volume := by
-  have := @rieszKernel_bounds
-  have := @eLpNorm_two_rieszTransform_le
-  sorry
+  obtain ⟨C, hC⟩ := weakType_one_rieszTruncation_schwartz hd j
+  refine ⟨C, fun f t ht => ?_⟩
+  have hr : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+  refine weak_bound_of_tendsto volume (F := fun n x =>
+    Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+      ∫ z in {z : Rd d | 1 / ((n : ℝ) + 1) ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z))
+    (fun x => ?_) (fun n => hC _ (hr n) f t ht)
+  obtain ⟨L, hL⟩ := tendsto_rieszTruncation hd j f x
+  have hR : rieszTransform d j f x = L := by
+    rw [rieszTransform]; exact hL.limUnder_eq
+  rw [hR]
+  have hseq : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      tendsto_one_div_add_atTop_nhds_zero_nat (Eventually.of_forall fun n => hr n)
+  exact hL.comp hseq
 
 /-- **Subgoal** (Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5:
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`)). -/
