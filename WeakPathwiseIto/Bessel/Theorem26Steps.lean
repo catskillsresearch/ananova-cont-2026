@@ -4530,6 +4530,27 @@ theorem eLpNorm_rieszTruncation_le_of_two_lt {d : ℕ} (hd : 0 < d) (j : Fin d) 
     _ = _ := by ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9d, our own argument; the paper cites [Ste70]): `L^p` bound of
+the truncations for every `1 < p < ∞`, uniformly in `r > 0`, on `L¹ ∩ L² ∩ L^p`
+(T2.7d, T2.6f, T2.9c). -/
+theorem eLpNorm_rieszTruncation_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, MemLp g 1 volume → MemLp g 2 volume →
+      MemLp g (ENNReal.ofReal p) volume →
+      eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z))
+          (ENNReal.ofReal p) volume ≤
+        C * eLpNorm g (ENNReal.ofReal p) volume := by
+  rcases lt_trichotomy p 2 with hp2 | rfl | hp2
+  · obtain ⟨C, hC⟩ := eLpNorm_rieszTruncation_le_of_lt_two hd j hp hp2
+    exact ⟨C, fun r hr g _ _ hgp => hC r hr g hgp⟩
+  · obtain ⟨A, hA0, hA⟩ := exists_eLpNorm_two_rieszTruncation_le_memLp hd j
+    refine ⟨A.toNNReal, fun r hr g _ hg2 _ => ?_⟩
+    rw [ENNReal.ofReal_ofNat, ENNReal.ofNNReal_toNNReal]
+    exact hA r hr g hg2
+  · obtain ⟨C, hC⟩ := eLpNorm_rieszTruncation_le_of_two_lt hd j hp2
+    exact ⟨C, fun r hr g hg1 hg2 _ => hC r hr g hg1 hg2⟩
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :

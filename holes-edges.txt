@@ -1127,6 +1127,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
@@ -1929,10 +1930,13 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> B
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
@@ -1963,6 +1967,7 @@ Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq -uses-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
@@ -6729,6 +6734,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
@@ -7536,6 +7542,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
@@ -8057,6 +8064,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_l
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
