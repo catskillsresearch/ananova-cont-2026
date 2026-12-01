@@ -3952,9 +3952,8 @@ theorem lintegral_eqPotT_sq_le (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U) :
 theorem exists_open_lintegral_eqPotT_lt (hT : 0 ≤ T) {S : Set (Rd d)}
     (h : besselCapacity.IsNull d 1 2 S) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ U, IsOpen U ∧ S ⊆ U ∧ ∫⁻ y, eqPotT T U y ^ 2 < ε := by
-  have := @exists_open_capOneOpen_lt
-  have := @lintegral_eqPotT_sq_le
-  sorry
+  obtain ⟨U, hU, hSU, hcap⟩ := exists_open_capOneOpen_lt h hε
+  exact ⟨U, hU, hSU, lt_of_le_of_lt (lintegral_eqPotT_sq_le hT hU) hcap⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, G3; Chebyshev): a function dominated by measurable
 functions of arbitrarily small `L²` norm vanishes a.e. -/
