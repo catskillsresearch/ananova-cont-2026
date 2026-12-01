@@ -2581,6 +2581,50 @@ theorem energy_pair_fourier {w v : Rd d → ℝ} {W V : Rd d → Rd d} (hW : IsW
   rw [hwv]
   ring
 
+/-- **Subgoal** (O2.10a, bookkeeping): for continuous compactly supported `f`, `f ∈ L¹` and
+`P_s f ∈ L²` (O2.7k). -/
+theorem heatConv_facts_of_compact {s : ℝ} (hs : 0 < s) {f : Rd d → ℝ} (hf : Continuous f)
+    (hfc : HasCompactSupport f) :
+    Integrable f ∧ MemLp (fun y => ∫ z, heatKernel d s (z - y) * f z) 2 volume := by
+  have hi := hf.integrable_of_hasCompactSupport (μ := volume) hfc
+  obtain ⟨C, hC⟩ := hf.bounded_above_of_compact_support hfc
+  exact ⟨hi, memLp_two_heatConv hs hi (C := C) fun x => by simpa using hC x⟩
+
+/-- **Subgoal** (O2.10b, bookkeeping): `(Σ_j c_j e_j)_i = c_i`. -/
+theorem coord_sum_smul_basisVec (c : Fin d → ℝ) (i : Fin d) :
+    Rd.coord i (∑ j, c j • Rd.basisVec j) = c i := by
+  simp [Rd.coord, Rd.basisVec, sum_inner, inner_smul_left, EuclideanSpace.inner_single_right]
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.10; our own argument): for smooth compactly
+supported `φ`, `P_s φ` has weak gradient `P_s ∇φ`.
+
+Sketch: in Fourier variables (O2.7) `(P_s ∂_i φ)^ = e^{-2π² s|ξ|²} 2πi ξ_i φ̂ = 2πi ξ_i (P_s φ)^`,
+so O2.6 applies. -/
+theorem isWeakGradient_heatConv {s : ℝ} (hs : 0 < s) {φ : Rd d → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
+    IsWeakGradient (fun y => ∫ z, heatKernel d s (z - y) * φ z)
+      (fun y => ∑ i, (∫ z, heatKernel d s (z - y) * fderiv ℝ φ z (Rd.basisVec i)) •
+        Rd.basisVec i) := by
+  intro i
+  simp only [coord_sum_smul_basisVec]
+  have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by exact_mod_cast le_top)
+  have hdc : Continuous fun z => fderiv ℝ φ z (Rd.basisVec i) :=
+    (hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hdcs : HasCompactSupport fun z => fderiv ℝ φ z (Rd.basisVec i) :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp)
+  obtain ⟨hi0, hm0⟩ := heatConv_facts_of_compact hs hφ.continuous hφc
+  obtain ⟨hi1, hm1⟩ := heatConv_facts_of_compact hs hdc hdcs
+  refine isWeakDerivative_of_fourier hm0 hm1 ?_
+  have e0 := fourier_L2_heatConv hs hi0 hm0
+  have e1 := fourier_L2_heatConv hs hi1 hm1
+  filter_upwards [e0, e1] with ξ h0 h1
+  rw [h0, h1]
+  have hS := theorem_2_6.fourier_fderiv_basisVec i (hφc.toSchwartzMap hφ) ξ
+  have hcoe : ((hφc.toSchwartzMap hφ : SchwartzMap (Rd d) ℝ) : Rd d → ℝ) = φ := rfl
+  rw [hcoe] at hS
+  rw [hS]
+  ring
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

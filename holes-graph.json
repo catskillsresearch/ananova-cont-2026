@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:08:16Z",
+ "updated": "2026-12-01T20:10:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 34,
  "counts": {
   "open": 18,
   "blocked": 23,
   "provisional": 12,
-  "done": 1203
+  "done": 1206
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 18,
   "blocked": 16,
   "provisional": 4,
-  "done": 1120
+  "done": 1123
  },
  "untagged": [],
  "legend": {
@@ -6262,7 +6262,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 116
+    "theorem": 119
    },
    "paperGoal": false,
    "verified": false,
@@ -6283,6 +6283,7 @@
     "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
+    "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
     "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
     "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
     "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
@@ -6305,6 +6306,7 @@
     "Bessel.HittingSteps::brownianHitting.fourier_heatConv",
     "Bessel.HittingSteps::brownianHitting.fourier_heatKernel",
     "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+    "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
     "Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp",
     "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
     "Bessel.HittingSteps::brownianHitting.heatKernel_nonneg",
@@ -6337,6 +6339,7 @@
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+    "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
@@ -6817,6 +6820,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.capOneOpen_superlevel_le — subgoal of Thm 4.2.1 route, C4 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "label": "coord_sum_smul_basisVec",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O2.10b, bookkeeping",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O2.10b, bookkeeping): `(Σ_j c_j e_j)_i = c_i`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.coord_sum_smul_basisVec — subgoal of O2.10b, bookkeeping (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
@@ -7687,6 +7726,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.fourier_isWeakDerivative — subgoal of [Fuk93, Thm 4.2.1] route, O2.5; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "label": "heatConv_facts_of_compact",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O2.10a, bookkeeping",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O2.10a, bookkeeping): for continuous compactly supported `f`, `f ∈ L¹` and `P_s f ∈ L²` (O2.7k).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.heatConv_facts_of_compact — subgoal of O2.10a, bookkeeping (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp",
@@ -8862,6 +8938,47 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.isWeakGradient_const_smul — subgoal of Thm 4.2.1 route, C4.1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "label": "isWeakGradient_heatConv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.10; our own argument",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.10; our own argument): for smooth compactly supported `φ`, `P_s φ` has weak gradient `P_s ∇φ`. Sketch: in Fourier variables (O2.7) `(P_s ∂_i φ)^ = e^{-2π² s|ξ|²} 2πi ξ_i φ̂ = 2πi ξ_i (P_s φ)^`, so O2.6 applies.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+    "Bessel.HittingSteps::brownianHitting.fourier_L2_heatConv",
+    "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+    "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+    "Bessel.Theorem26Steps",
+    "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.isWeakGradient_heatConv — subgoal of [Fuk93, Thm 4.2.1] route, O2.10; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
@@ -46280,6 +46397,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -46386,6 +46508,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -46546,6 +46673,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -50465,6 +50597,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -50571,6 +50708,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -50731,6 +50873,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -54360,6 +54507,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -54466,6 +54618,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -54626,6 +54783,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -55324,6 +55486,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -55499,6 +55671,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.fourier_L2_heatConv",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -55541,6 +55718,16 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
    "to": "Bessel.HittingSteps::brownianHitting.energy_pair_fourier",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "uses"
   },
   {
@@ -55859,6 +56046,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -55882,6 +56074,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_variational",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
@@ -56187,6 +56384,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
@@ -57990,6 +58192,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -58096,6 +58303,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -58256,6 +58468,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -59271,6 +59488,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
    "to": "Bessel.HittingSteps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "uses"
   },
   {
@@ -62100,6 +62322,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -62206,6 +62433,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -62366,6 +62598,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -64845,6 +65082,11 @@
   },
   {
    "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -64951,6 +65193,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -65111,6 +65358,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -81380,6 +81632,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
@@ -81486,6 +81743,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "kind": "hard"
   },
   {
@@ -81646,6 +81908,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
    "kind": "hard"
   },
   {
@@ -93248,6 +93515,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
   },
   {
@@ -94369,6 +94640,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -95807,6 +96082,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "to": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive"
   },
@@ -95884,7 +96163,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.fourier_L2_heatConv",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2",
@@ -95905,6 +96184,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
    "to": "Bessel.HittingSteps::brownianHitting.energy_pair_fourier"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp",
@@ -96052,7 +96335,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
@@ -96065,6 +96348,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_variational"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_heatConv",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
@@ -96192,7 +96479,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
@@ -96677,6 +96964,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -98568,6 +98859,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
   },
   {
@@ -99205,6 +99500,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.coord_sum_smul_basisVec"
   },
   {
    "from": "Main.IsItoIntegral",
