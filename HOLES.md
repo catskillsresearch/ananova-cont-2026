@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:09:02Z  
-**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1031 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 953} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:10:41Z  
+**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1032 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 954} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -349,6 +349,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_compl_ball_shell_le` | subgoal of Theorem 2.6, T2.4d4a: shell bound `∫_{|y| ≥ R, |y - w| < R} |y|^{-d} dy ≤ |B_1| ((1 + |w|/R | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift` | subgoal of Theorem 2.6, T5.1e.12: Tonelli: `∫∫ F(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.list_get_cons` | subgoal of Theorem 2.6, T6.2 helper | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.measurable_nontangentialSup` | subgoal of Theorem 2.6, T2.9h, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel` | subgoal of Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real` | subgoal of Theorem 2.6, T2.4c8c: `t ↦ sign t` is measurable on `ℝ` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero` | subgoal of Theorem 2.6, T7.1d: every function on `ℝ⁰` is in `L^p` | 0 |

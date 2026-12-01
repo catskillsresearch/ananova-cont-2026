@@ -4666,6 +4666,24 @@ theorem cotlar_rieszTruncation_ball {d : ℕ} (hd : 0 < d) (j : Fin d) :
         exact add_le_add hC hS
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9h, our own argument; the paper cites [Ste70]): the nontangential
+supremum `x ↦ ⨆_{R > r, x' ∈ B(x, R)} ‖φ R x'‖ₑ` is lower semicontinuous, hence measurable (as in
+the vendored Carleson `lowerSemicontinuous_simpleNontangentialOperator`). -/
+theorem measurable_nontangentialSup {d : ℕ} (φ : ℝ → Rd d → ℝ) (r : ℝ) :
+    Measurable fun x : Rd d =>
+      ⨆ (R : ℝ) (_ : r < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R), ‖φ R x'‖ₑ := by
+  refine LowerSemicontinuous.measurable ?_
+  simp_rw [lowerSemicontinuous_iff_isOpen_preimage, preimage, mem_Ioi, lt_iSup_iff,
+    ← iUnion_ofPred, Metric.mem_ball_comm, exists_prop]
+  intro y
+  apply isOpen_iUnion; intro R
+  apply isOpen_iUnion; intro hR
+  apply isOpen_iUnion; intro x'
+  by_cases hx' : y < ‖φ R x'‖ₑ
+  · simp_rw [hx', and_true, ofPred_mem_eq, Metric.isOpen_ball]
+  · simp [hx']
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
