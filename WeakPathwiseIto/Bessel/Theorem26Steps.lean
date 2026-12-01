@@ -3210,6 +3210,27 @@ theorem memLp_two_rieszKernel_truncation {d : ℕ} (hd : 0 < d) (j : Fin d) {r :
     positivity
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6e, our own argument; the paper cites [Ste70]): for `a, h ∈ L²`,
+`y ↦ a(y) h(x - y)` is integrable and `|∫ a(y) h(x - y) dy| ≤ ‖a‖_2 ‖h‖_2` (Hölder). -/
+theorem integrable_mul_sub_and_enorm_le {d : ℕ} {a h : Rd d → ℝ} (ha : MemLp a 2 volume)
+    (hh : MemLp h 2 volume)
+    (x : Rd d) :
+    Integrable (fun y => a y * h (x - y)) ∧
+      ‖∫ y, a y * h (x - y)‖ₑ ≤ eLpNorm a 2 volume * eLpNorm h 2 volume := by
+  have hmp : MeasurePreserving (fun y : Rd d => x - y) volume volume :=
+    (volume : Measure (Rd d)).measurePreserving_sub_left x
+  have hh' : MemLp (fun y => h (x - y)) 2 volume := hh.comp_measurePreserving hmp
+  have hn : eLpNorm (fun y => h (x - y)) 2 volume = eLpNorm h 2 volume :=
+    eLpNorm_comp_measurePreserving hh.aestronglyMeasurable hmp
+  refine ⟨ha.integrable_mul hh', ?_⟩
+  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  rw [← eLpNorm_one_eq_lintegral_enorm, ← hn]
+  have := eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1) ha.aestronglyMeasurable
+    hh'.aestronglyMeasurable (μ := volume)
+  · exact this
+  · exact (ha.integrable_mul hh').aestronglyMeasurable
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

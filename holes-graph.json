@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:15:00Z",
+ "updated": "2026-12-01T09:17:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 989
+  "done": 990
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 911
+  "done": 912
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 167
+    "theorem": 168
    },
    "paperGoal": false,
    "verified": false,
@@ -8597,6 +8597,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_norm_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd",
@@ -10592,6 +10593,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integrable_mul_shift — subgoal of Theorem 2.6, T5.1e.10: `y ↦ f(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "label": "integrable_mul_sub_and_enorm_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6e, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6e, our own argument; the paper cites [Ste70]): for `a, h ∈ L²`, `y ↦ a(y) h(x - y)` is integrable and `|∫ a(y) h(x - y) dy| ≤ ‖a‖_2 ‖h‖_2` (Hölder).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integrable_mul_sub_and_enorm_le — subgoal of Theorem 2.6, T2.6e, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -46730,6 +46764,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -50737,6 +50776,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -74150,6 +74194,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -78015,6 +78064,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
    "kind": "hard"
   },
@@ -80446,6 +80500,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
    "kind": "hard"
   },
   {
@@ -83546,6 +83605,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
   },
   {
@@ -84795,6 +84858,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv",
@@ -92434,6 +92501,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_testDeriv"
   },
   {
@@ -93075,6 +93146,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_shift"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_sub_and_enorm_le"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
