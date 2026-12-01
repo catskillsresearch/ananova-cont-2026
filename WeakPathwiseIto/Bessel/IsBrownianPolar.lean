@@ -184,11 +184,12 @@ finite-energy measure on it. P3 then gives a start `x` from which `K` is hit at 
 with positive probability, so `A ⊇ K` is not polar (monotonicity). -/
 theorem isNull_of_isBrownianPolar_of_measurableSet (hT : 0 < T) {A : Set (Rd d)}
     (hA : MeasurableSet A) (h : IsBrownianPolar d T A) : besselCapacity.IsNull d 1 2 A := by
-  have := @exists_isCompact_besselCapacity_ne_zero
-  have := @exists_measure_energy_lt_top
-  have := @exists_hitting_pos_of_energy
-  have := @mono
-  sorry
+  by_contra hpos
+  obtain ⟨K, hKA, hK, hKpos⟩ := exists_isCompact_besselCapacity_ne_zero hA hpos
+  obtain ⟨μ, hμf, hμK, hμ0, hE⟩ := exists_measure_energy_lt_top hK hKpos
+  obtain ⟨x, hx⟩ := exists_hitting_pos_of_energy hT hK hμK hμ0 hE
+  exact hx (mono hKA h x)
+
 
 /-- **Subgoal** (P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d)`):
 an outer-null set of paths `E` is avoided by a compact set of paths `K` with `ℙ_x(Kᶜ) < ε`. Sketch:
