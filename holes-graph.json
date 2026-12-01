@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:22:14Z",
+ "updated": "2026-12-01T12:23:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 28,
   "blocked": 45,
   "provisional": 16,
-  "done": 1055
+  "done": 1056
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 35,
   "provisional": 6,
-  "done": 977
+  "done": 978
  },
  "untagged": [],
  "legend": {
@@ -8528,7 +8528,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 224
+    "theorem": 225
    },
    "paperGoal": false,
    "verified": false,
@@ -8569,6 +8569,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt",
@@ -9840,6 +9841,44 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_rieszTransform_le_of_two_le — subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "label": "eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.3b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.3b, our own argument; the paper cites [Ste70]): if `R_j` is bounded on `L^p` with constant `C`, then `‖R_j T a - R_j T b‖_p ≤ 2 C ‖a - b‖_p` for `a, b ∈ L^p`, `p > 1` (T2.9, T3.4).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le — subgoal of Theorem 2.6, T5.3b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
@@ -48429,6 +48468,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "kind": "hard"
   },
@@ -52608,6 +52652,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52655,6 +52704,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
    "kind": "uses"
   },
   {
@@ -54419,6 +54473,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "kind": "uses"
   },
@@ -54551,6 +54610,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
@@ -54709,6 +54773,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "kind": "uses"
   },
@@ -54761,6 +54830,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
@@ -76819,6 +76893,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "kind": "hard"
   },
@@ -80969,6 +81048,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "kind": "hard"
   },
@@ -83685,6 +83769,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
    "kind": "hard"
   },
   {
@@ -88428,6 +88517,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le"
   },
@@ -88446,6 +88539,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -89369,6 +89466,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
   },
   {
@@ -89450,6 +89551,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator_sub_ae",

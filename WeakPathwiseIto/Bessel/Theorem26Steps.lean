@@ -7329,6 +7329,36 @@ theorem eLpNorm_le_memW_norm {d k : ℕ} {p : ℝ≥0∞} {α : Fin d → ℕ}
   exact le_iInf₂ fun g' hg' => (eLpNorm_congr_ae (IsWeakDerivative.ae_unique hg hg')).le
 
 
+/-- **Subgoal** (Theorem 2.6, T5.3b, our own argument; the paper cites [Ste70]): if `R_j` is
+bounded on `L^p` with constant `C`, then
+`‖R_j T a - R_j T b‖_p ≤ 2 C ‖a - b‖_p` for `a, b ∈ L^p`, `p > 1` (T2.9, T3.4). -/
+theorem eLpNorm_rieszTransform_steinOperator_sub_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
+    (hp : 1 < p) {C : ℝ≥0}
+    (hC : ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j f) (ENNReal.ofReal p) ∧
+        eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
+          C * eLpNorm f (ENNReal.ofReal p) volume)
+    {a b : Rd d → ℝ} (ha : MemLp a (ENNReal.ofReal p)) (hb : MemLp b (ENNReal.ofReal p)) :
+    eLpNorm (fun x => rieszTransform d j (steinOperator d a) x -
+        rieszTransform d j (steinOperator d b) x) (ENNReal.ofReal p) volume ≤
+      2 * C * eLpNorm (fun x => a x - b x) (ENNReal.ofReal p) volume := by
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hTa := (eLpNorm_steinOperator_le hp1 ha).1
+  have hTb := (eLpNorm_steinOperator_le hp1 hb).1
+  calc eLpNorm (fun x => rieszTransform d j (steinOperator d a) x -
+        rieszTransform d j (steinOperator d b) x) (ENNReal.ofReal p) volume
+      = eLpNorm (rieszTransform d j fun x => steinOperator d a x - steinOperator d b x)
+          (ENNReal.ofReal p) volume := eLpNorm_congr_ae (rieszTransform_sub_ae hd j hp hTa hTb)
+    _ ≤ C * eLpNorm (fun x => steinOperator d a x - steinOperator d b x)
+          (ENNReal.ofReal p) volume := (hC _ (hTa.sub hTb)).2
+    _ = C * eLpNorm (steinOperator d fun x => a x - b x) (ENNReal.ofReal p) volume := by
+          rw [eLpNorm_congr_ae (steinOperator_sub_ae hp1 ha hb)]
+    _ ≤ C * (2 * eLpNorm (fun x => a x - b x) (ENNReal.ofReal p) volume) := by
+          gcongr; exact (eLpNorm_steinOperator_le hp1 (ha.sub hb)).2
+    _ = 2 * C * eLpNorm (fun x => a x - b x) (ENNReal.ofReal p) volume := by ring
+
+
 /-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
 (T5.1, T5.2, T2.9, T3.4, Young)). -/
 theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
