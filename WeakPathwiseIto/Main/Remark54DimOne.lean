@@ -479,10 +479,9 @@ theorem ae_deriv_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :
 theorem integral_primitive_mul_deriv {g : ℝ → ℝ} (hg : LocallyIntegrable g) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
     ∫ t, (∫ s in (0 : ℝ)..t, g s) * deriv φ t = -∫ t, g t * φ t := by
-  have := @ac_primitive
-  have := @ae_deriv_primitive
-  have := @integral_mul_deriv_of_ac
-  sorry
+  rw [integral_mul_deriv_of_ac (ac_primitive hg) hφ hφc]
+  congr 1
+  exact integral_congr_ae ((ae_deriv_primitive hg).mono fun t ht => by simp only [ht])
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by
 a function of zero weak derivative). -/
