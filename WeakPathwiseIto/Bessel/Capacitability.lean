@@ -523,17 +523,31 @@ are Cauchy (P1.2e) with a limit `g` (P1.2f) of norm `‖g‖² ≤ L` (P1.2h); a
 subadditivity `B(⋃ A_n) ≤ L + ∑_j 4^{-(j+J)}` for every `J`. -/
 theorem iUnion_monotone {A : ℕ → Set (Rd d)} (hA : Monotone A) :
     besselCapacity d 1 2 (⋃ n, A n) = ⨆ n, besselCapacity d 1 2 (A n) := by
-  have := @exists_admissible_lt
-  have := @cauchySeq_admissible
-  have := @exists_tendsto_of_cauchySeq
-  have := @eLpNorm_sq_le_of_tendsto
-  have := @exists_fast_subseq
-  have := @besselCapacity_iUnion_exceptional_le
-  have := @one_le_nonnegPotential_off_exceptional
-  have := @le_add_of_admissible_off
-  have := @exists_admissible_seq
-  have := @tendsto_tsum_quarter_pow
-  sorry
+  refine le_antisymm ?_ (iSup_le fun n => mono (subset_iUnion A n))
+  set L := ⨆ n, besselCapacity d 1 2 (A n) with hLdef
+  by_cases hL : L = ⊤
+  · rw [hL]; exact le_top
+  have hAL : ∀ n, besselCapacity d 1 2 (A n) ≤ L := le_iSup (fun n => besselCapacity d 1 2 (A n))
+  have hfin : ∀ n, besselCapacity d 1 2 (A n) ≠ ⊤ := fun n => ne_top_of_le_ne_top hL (hAL n)
+  -- near-optimal admissible functions, their `L²` limit `g` and a fast subsequence
+  obtain ⟨h, hm, h0, ha, hle⟩ := exists_admissible_seq hfin
+  obtain ⟨hL2, hc⟩ := cauchySeq_admissible hA hL hAL hm h0 ha hle
+  obtain ⟨g, hg, g0, -, hlim⟩ := exists_tendsto_of_cauchySeq h0 hL2 hc
+  have hgL : eLpNorm g 2 volume ^ (2 : ℝ) ≤ L :=
+    eLpNorm_sq_le_of_tendsto hlim fun n => (hle n).trans (by gcongr; exact hAL n)
+  obtain ⟨n, hn, hfast⟩ := exists_fast_subseq hlim
+  -- for every `J`, `B(⋃ A) ≤ L + ∑_j 4^{-(j+J)}`
+  have hJ : ∀ J : ℕ, besselCapacity d 1 2 (⋃ k, A k) ≤ L + ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J) := by
+    intro J
+    refine (le_add_of_admissible_off hg g0 fun x hx hxE =>
+      one_le_nonnegPotential_off_exceptional hA ha hg hn J hx hxE).trans ?_
+    gcongr
+    exact besselCapacity_iUnion_exceptional_le (u := fun j => h (n j) - g)
+      (fun j => (hm (n j)).sub hg) hfast J
+  have hT := (tendsto_const_nhds (x := L)).add tendsto_tsum_quarter_pow
+  rw [add_zero] at hT
+  exact ge_of_tendsto' hT hJ
+
 
 /-! ### P1.3–P1.5: Choquet capacitability in a closed ball -/
 

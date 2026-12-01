@@ -1310,6 +1310,7 @@ Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::bessel
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Capacitability::besselCapacity.ballCapacity
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Capacitability::besselCapacity.cauchySeq_admissible
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact
+Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Capacitability::besselCapacity.le_add_of_admissible_off
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
@@ -1996,9 +1997,7 @@ Bessel.Capacitability -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitt
 Bessel.Capacitability::besselCapacity.ballCapacity -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.ballCapacity -uses-> Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball
 Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.besselCapacity_iUnion_exceptional_le -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.cauchySeq_admissible -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.cauchySeq_admissible -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.cauchySeq_of_sq_dist_le -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.cauchySeq_of_sq_dist_le -uses-> Bessel.Capacitability::besselCapacity.cauchySeq_admissible
 Bessel.Capacitability::besselCapacity.dist_toLp_sq -hard-> Bessel.Capacitability
@@ -2007,17 +2006,13 @@ Bessel.Capacitability::besselCapacity.eLpNorm_rpow_two_eq_ofReal_integral -hard-
 Bessel.Capacitability::besselCapacity.eLpNorm_rpow_two_eq_ofReal_integral -uses-> Bessel.Capacitability::besselCapacity.dist_toLp_sq
 Bessel.Capacitability::besselCapacity.eLpNorm_rpow_two_eq_ofReal_integral -uses-> Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le
 Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.eLpNorm_sq_le_of_tendsto -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_admissible_lt -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.exists_admissible_lt -uses-> Bessel.Capacitability::besselCapacity.exists_admissible_seq
 Bessel.Capacitability::besselCapacity.exists_admissible_lt -uses-> Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact
-Bessel.Capacitability::besselCapacity.exists_admissible_lt -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_admissible_seq -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.exists_admissible_seq -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_ball_ne_zero -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.exists_ball_ne_zero -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.Capacitability::besselCapacity.exists_fast_subseq -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.exists_fast_subseq -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact -hard-> Bessel.Capacitability
@@ -2025,7 +2020,6 @@ Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact -uses-> Bess
 Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.exists_subset_of_antitone_isCompact -uses-> Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact
 Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact -uses-> Bessel.Capacitability::besselCapacity.ballCapacity
 Bessel.Capacitability::besselCapacity.iUnion_monotone -hard-> Bessel.Capacitability
@@ -2040,7 +2034,6 @@ Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure -uses-
 Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball -uses-> Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball
 Bessel.Capacitability::besselCapacity.le_add_of_admissible_off -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.le_add_of_admissible_off -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.le_midpoint -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.le_midpoint -uses-> Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le
 Bessel.Capacitability::besselCapacity.le_of_admissible -hard-> Bessel.Capacitability
@@ -2050,9 +2043,7 @@ Bessel.Capacitability::besselCapacity.nonnegPotential_add -uses-> Bessel.Capacit
 Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub -hard-> Bessel.Capacitability
 Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub -uses-> Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional
 Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.Capacitability::besselCapacity.tendsto_tsum_quarter_pow -hard-> Bessel.Capacitability
-Bessel.Capacitability::besselCapacity.tendsto_tsum_quarter_pow -uses-> Bessel.Capacitability::besselCapacity.iUnion_monotone
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.FiniteEnergy -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath
