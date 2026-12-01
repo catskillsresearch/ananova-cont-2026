@@ -717,11 +717,8 @@ theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
 theorem grad_memLp_two_loc_dim_one {s p : ℝ} (hp : 1 < p) {F : Rd 1 → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd 1 → Rd 1} (hG : IsWeakGradient F G) (i : Fin 1) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
-  have := @memLp_two_loc_dim_one
-  have := @exists_weakGradient
-  have := @isWeakDerivative_gradient_coord
-  have := @memLp_hessian_coord
-  sorry
+  obtain ⟨-, H, hH, -⟩ := hF
+  exact memLp_two_loc_dim_one (isWeakDerivative_gradient_coord hG hH i 0)
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3)). -/
 theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 < p)
