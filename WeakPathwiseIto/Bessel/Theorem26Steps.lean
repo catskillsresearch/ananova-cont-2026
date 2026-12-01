@@ -32,8 +32,8 @@ Stein's route (Ch. V §3.2–3.3, using Ch. II §§2–4 and Ch. III §1):
 * T6 induction on `k` through `g_{k+1} = g_1 ⋆ g_k` and `∂_j (g_1 ⋆ F) = g_1 ⋆ ∂_j F`.
 * T7 the dimension `d = 0` (trivial: `g_α = δ`, `W^{k,p} = L^p`) and assembly.
 
-This route does not need the Mikhlin–Hörmander multiplier result. All bodies are `sorry`
-(decomposition only). -/
+This route does not need the Mikhlin–Hörmander multiplier result. All steps T1–T7 are proved
+(no `sorry`; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`). -/
 
 @[expose] public section
 
