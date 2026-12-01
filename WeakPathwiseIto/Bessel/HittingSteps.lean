@@ -41,7 +41,7 @@ Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = �
 noncomputable section
 
 open MeasureTheory Filter Topology Set
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped ENNReal NNReal RealInnerProductSpace FourierTransform
 
 namespace WeakPathwiseIto
 
@@ -204,6 +204,15 @@ theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (hm : Measurable h)
     rw [hc]
     exact (hg j).1
   · exact memLp_finsetSum _ fun i _ => (hg i).2.smul (memLp_top_const (Rd.basisVec i))
+
+/-- **Subgoal** (Thm 4.2.1 route, C3.2.0; bookkeeping): for a.e.-strongly measurable `f`,
+`‖f‖²_{L²} = ∫ |f|²` (unfold `eLpNorm` at `p = 2`). -/
+theorem eLpNorm_two_sq {E : Type*} [NormedAddCommGroup E] {f : Rd d → E}
+    (hf : AEStronglyMeasurable f volume) :
+    eLpNorm f 2 volume ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 := by
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hf,
+    ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
