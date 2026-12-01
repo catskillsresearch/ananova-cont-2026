@@ -956,7 +956,18 @@ theorem lintegral_An_le_kernel (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd
 theorem tsum_lintegral_le_lintegral_tsum {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (f : ℕ → α → ℝ≥0∞) :
     ∑' n, ∫⁻ a, f n a ∂μ ≤ ∫⁻ a, ∑' n, f n a ∂μ := by
-  sorry
+  rw [ENNReal.tsum_eq_iSup_sum]
+  refine iSup_le fun s => ?_
+  have hfin : ∀ s : Finset ℕ, ∑ n ∈ s, ∫⁻ a, f n a ∂μ ≤ ∫⁻ a, ∑ n ∈ s, f n a ∂μ := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert a s ha ih =>
+      rw [Finset.sum_insert ha]
+      refine (add_le_add le_rfl ih).trans ?_
+      simp only [Finset.sum_insert ha]
+      exact le_lintegral_add _ _
+  exact (hfin s).trans (lintegral_mono fun a => ENNReal.sum_le_tsum s)
 
 /-- **Subgoal** (Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h)|] ≤ C_R ∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx`),
 with `A_n(h) = ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} (h(B(t_i)) - h(B(t))) dt` and
