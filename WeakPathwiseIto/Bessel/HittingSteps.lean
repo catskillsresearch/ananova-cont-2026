@@ -898,9 +898,45 @@ theorem supermartingale_of_isOneExcessive {v : Rd d → ℝ≥0∞} (hv : IsOneE
         ∂CanonicalWienerSpace.P (T := T) y ≤
       ∫⁻ ω in A, ENNReal.ofReal (Real.exp (-s)) * v (CanonicalWienerSpace.B s ω)
         ∂CanonicalWienerSpace.P (T := T) y := by
-  have := @markov_property
-  have := @lintegral_B_eq_heatSemigroup
-  sorry
+  rcases hst.eq_or_lt with rfl | hlt
+  · exact le_rfl
+  have hsT : s ≤ T := hst.trans htT
+  have hvm : Measurable v := hv.1.measurable
+  have h1 : t - s ∈ Icc 0 (T - s) := ⟨by linarith, by linarith⟩
+  have h2 : t ∈ Icc 0 T := ⟨by linarith, htT⟩
+  -- Step 1: `B_{t-s}` of the path shifted by `s` is `B_t`.
+  have hBm : Measurable (CanonicalWienerSpace.B (d := d) (T := T - s) (t - s)) := by
+    unfold CanonicalWienerSpace.B
+    simp only [h1, dite_true]
+    exact ContinuousMap.measurable_eval _
+  have hshift : ∀ ω : CanonicalWienerSpace d T,
+      CanonicalWienerSpace.B (t - s) (shiftPath s hs ω) = CanonicalWienerSpace.B t ω := by
+    intro ω
+    simp only [CanonicalWienerSpace.B, h1, h2, dite_true, shiftPath, ContinuousMap.coe_mk]
+    congr 1
+    ext
+    simp
+  -- Step 2: Markov property at time `s` with `f(ω') = e^{-t} v(B_{t-s}(ω'))`.
+  set f : CanonicalWienerSpace d (T - s) → ℝ≥0∞ :=
+    fun ω' => ENNReal.ofReal (Real.exp (-t)) * v (CanonicalWienerSpace.B (t - s) ω') with hfdef
+  have hf : Measurable f := measurable_const.mul (hvm.comp hBm)
+  have hL : ∫⁻ ω in A, ENNReal.ofReal (Real.exp (-t)) * v (CanonicalWienerSpace.B t ω)
+        ∂CanonicalWienerSpace.P (T := T) y =
+      ∫⁻ ω in A, f (shiftPath s hs ω) ∂CanonicalWienerSpace.P (T := T) y := by
+    simp only [hfdef, hshift]
+  rw [hL, markov_property hs hsT hA hf y]
+  -- Step 3: the inner integral is `e^{-t} P_{t-s} v(B_s) ≤ e^{-s} v(B_s)` (excessivity).
+  refine lintegral_mono fun ω => ?_
+  set x := CanonicalWienerSpace.B s ω
+  simp only [hfdef]
+  rw [lintegral_const_mul _ (f := fun ω' => v (CanonicalWienerSpace.B (t - s) ω'))
+      (hvm.comp hBm),
+    lintegral_B_eq_heatSemigroup (T := T - s) (sub_pos.2 hlt) h1.2 hvm x]
+  have he : Real.exp (-t) = Real.exp (-s) * Real.exp (-(t - s)) := by
+    rw [← Real.exp_add]; ring_nf
+  rw [he, ENNReal.ofReal_mul (Real.exp_pos _).le, mul_assoc]
+  gcongr
+  exact hv.2 (t - s) (sub_pos.2 hlt) x
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E7): optional stopping at a stopping time for the
 supermartingale
