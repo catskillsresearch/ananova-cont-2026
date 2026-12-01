@@ -3579,6 +3579,91 @@ theorem czOperator_riesz_ofReal {d : ℕ} (hd : 0 < d) (j : Fin d) {g : Rd d →
     simp only [hφ, indicator_mul_left, hK]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6j, our own argument; the paper cites [Ste70]): the strong
+`(2,2)` hypothesis of Carleson's weak `(1,1)` theorem for the Riesz kernel: real and imaginary
+parts (T2.6j1) and the uniform `L²` bound of the truncations (T2.6f), `2A ≤ C_Ts a`. -/
+theorem hasBoundedStrongType_czOperator_riesz {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℝ, 0 < r →
+      HasBoundedStrongType (czOperator (fun x y : Rd d =>
+        ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ)) r)
+        2 2 volume volume (C_Ts a) := by
+  obtain ⟨A, hA0, hA⟩ := exists_eLpNorm_two_rieszTruncation_le_memLp hd j
+  refine ⟨⌈2 * A⌉₊, fun a ha r hr f hf => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K₂ : Rd d → Rd d → ℂ := fun x y =>
+    ((c * (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) with hK₂
+  set T : (Rd d → ℝ) → Rd d → ℝ := fun g x =>
+    c * ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) with hT
+  have hKm : Measurable (Function.uncurry K₂) :=
+    Complex.measurable_ofReal.comp
+      ((measurable_const.mul (measurable_rieszKernel j)).comp (measurable_fst.sub measurable_snd))
+  have hf2 : MemLp f 2 volume := hf.memLp 2
+  set u : Rd d → ℝ := fun y => (f y).re with hu
+  set v : Rd d → ℝ := fun y => (f y).im with hv
+  have hu2 : MemLp u 2 volume := hf2.re
+  have hv2 : MemLp v 2 volume := hf2.im
+  have hj : ∀ g : Rd d → ℝ, MemLp g 2 volume → ∀ x,
+      IntegrableOn (fun y => K₂ x y * (g y : ℂ)) (Metric.ball x r)ᶜ volume ∧
+        czOperator K₂ r (fun y => (g y : ℂ)) x = (T g x : ℂ) :=
+    fun g hg x => czOperator_riesz_ofReal hd j hg hr x
+  have hTm : ∀ g : Rd d → ℝ, MemLp g 2 volume → AEStronglyMeasurable (T g) volume := by
+    intro g hg
+    have h : AEStronglyMeasurable (fun x => czOperator K₂ r (fun y => (g y : ℂ)) x) volume :=
+      @czOperator_aestronglyMeasurable' (Rd d) d _
+        (InnerProductSpace.DoublingMeasure.mono (by simp)) r K₂ hKm _
+        (Complex.measurable_ofReal.comp_aemeasurable
+          hg.aestronglyMeasurable.aemeasurable).aestronglyMeasurable
+    have h2 := Complex.continuous_re.comp_aestronglyMeasurable h
+    refine h2.congr (Eventually.of_forall fun x => ?_)
+    simp only [(hj g hg x).2, Complex.ofReal_re]
+  have hpt : ∀ x, czOperator K₂ r f x = (T u x : ℂ) + Complex.I * (T v x : ℂ) := by
+    intro x
+    rw [← (hj u hu2 x).2, ← (hj v hv2 x).2, czOperator, czOperator, czOperator,
+      ← integral_const_mul, ← integral_add (hj u hu2 x).1 ((hj v hv2 x).1.const_mul _)]
+    congr 1; funext y
+    conv_lhs => rw [← Complex.re_add_im (f y)]
+    simp only [hu, hv]; ring
+  have hTf : AEStronglyMeasurable (czOperator K₂ r f) volume :=
+    @czOperator_aestronglyMeasurable' (Rd d) d _
+      (InnerProductSpace.DoublingMeasure.mono (by simp)) r K₂ hKm _ hf2.aestronglyMeasurable
+  refine ⟨hTf, ?_⟩
+  have hnorm : ∀ x, ‖czOperator K₂ r f x‖ ≤ ‖T u x‖ + ‖T v x‖ := by
+    intro x
+    rw [hpt]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Complex.norm_real]
+  have hre : eLpNorm u 2 volume ≤ eLpNorm f 2 volume :=
+    eLpNorm_mono hu2.aestronglyMeasurable fun y => by
+      rw [Real.norm_eq_abs]; exact Complex.abs_re_le_norm _
+  have him : eLpNorm v 2 volume ≤ eLpNorm f 2 volume :=
+    eLpNorm_mono hv2.aestronglyMeasurable fun y => by
+      rw [Real.norm_eq_abs]; exact Complex.abs_im_le_norm _
+  have hC : ENNReal.ofReal A + ENNReal.ofReal A ≤ (C_Ts a : ℝ≥0∞) := by
+    rw [← ENNReal.ofReal_add hA0 hA0, ← two_mul]
+    have h1 : 2 * A ≤ a := (Nat.le_ceil _).trans (by exact_mod_cast ha)
+    have h2 : a ≤ 2 ^ a ^ 3 :=
+      (Nat.lt_two_pow_self).le.trans (Nat.pow_le_pow_right (by norm_num)
+        (Nat.le_self_pow (by norm_num) a))
+    calc ENNReal.ofReal (2 * A) ≤ ENNReal.ofReal a := ENNReal.ofReal_le_ofReal h1
+      _ = (a : ℝ≥0∞) := ENNReal.ofReal_natCast a
+      _ ≤ ((2 ^ a ^ 3 : ℕ) : ℝ≥0∞) := by exact_mod_cast h2
+      _ = (C_Ts a : ℝ≥0∞) := by simp [C_Ts]
+  calc eLpNorm (czOperator K₂ r f) 2 volume
+      ≤ eLpNorm (fun x => ‖T u x‖ + ‖T v x‖) 2 volume :=
+        eLpNorm_mono_real hTf fun x => hnorm x
+    _ ≤ eLpNorm (fun x => ‖T u x‖) 2 volume + eLpNorm (fun x => ‖T v x‖) 2 volume :=
+        eLpNorm_add_le (f := fun x => ‖T u x‖) (g := fun x => ‖T v x‖) (by norm_num)
+    _ = eLpNorm (T u) 2 volume + eLpNorm (T v) 2 volume := by
+        rw [eLpNorm_norm _ (hTm u hu2), eLpNorm_norm _ (hTm v hv2)]
+    _ ≤ ENNReal.ofReal A * eLpNorm u 2 volume + ENNReal.ofReal A * eLpNorm v 2 volume :=
+        add_le_add (hA r hr u hu2) (hA r hr v hv2)
+    _ ≤ ENNReal.ofReal A * eLpNorm f 2 volume + ENNReal.ofReal A * eLpNorm f 2 volume := by
+        gcongr
+    _ = (ENNReal.ofReal A + ENNReal.ofReal A) * eLpNorm f 2 volume := by ring
+    _ ≤ (C_Ts a : ℝ≥0∞) * eLpNorm f 2 volume := by gcongr
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

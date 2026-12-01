@@ -1149,6 +1149,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_bes
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
@@ -1918,6 +1919,7 @@ Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq -uses-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp
 Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq -hard-> Bessel.Theorem26Steps
@@ -1948,6 +1950,7 @@ Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
+Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -hard-> Bessel.Theorem26Steps
@@ -6651,6 +6654,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKer
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
@@ -7430,6 +7434,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
@@ -7923,6 +7928,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_o
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel

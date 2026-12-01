@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:37:36Z",
+ "updated": "2026-12-01T09:41:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 995
+  "done": 996
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 917
+  "done": 918
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 173
+    "theorem": 174
    },
    "paperGoal": false,
    "verified": false,
@@ -8590,6 +8590,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+    "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
@@ -10358,6 +10359,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.fourier_steinOperator — subgoal of Theorem 2.6, T3.5: the Fourier multiplier of `T` on `L¹` (T1.5, T3.3 with `t = (1 + 4π²|ξ|² (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "label": "hasBoundedStrongType_czOperator_riesz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6j, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6j, our own argument; the paper cites [Ste70]): the strong `(2,2)` hypothesis of Carleson's weak `(1,1)` theorem for the Riesz kernel: real and imaginary parts (T2.6j1) and the uniform `L²` bound of the truncations (T2.6f), `2A ≤ C_Ts a`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.hasBoundedStrongType_czOperator_riesz — subgoal of Theorem 2.6, T2.6j, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
@@ -46905,6 +46940,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
    "kind": "hard"
   },
@@ -50749,6 +50789,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50897,6 +50942,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
@@ -74415,6 +74465,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
    "kind": "hard"
   },
@@ -78310,6 +78365,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
    "kind": "hard"
   },
@@ -80771,6 +80831,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
    "kind": "hard"
   },
   {
@@ -85100,7 +85165,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
@@ -85165,6 +85230,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
