@@ -219,8 +219,14 @@ theorem integral_sq_half_sub_le {A : ℕ → Set (Rd d)} (hA : Monotone A) {h : 
 `dist (f, g)² = 4 ∫ ((f - g)/2)²` in `Lp ℝ 2` (`Lp.dist_def`, `toLp_sub`, P1.2e0). -/
 theorem dist_toLp_sq {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
     dist (hf.toLp f) (hg.toLp g) ^ 2 = 4 * ∫ x, ((f x - g x) / 2) ^ 2 := by
-  have := @eLpNorm_rpow_two_eq_ofReal_integral
-  sorry
+  have hfg : MemLp (f - g) 2 volume := MemLp.sub hf hg
+  rw [dist_eq_norm, ← MemLp.toLp_sub hf hg, Lp.norm_toLp,
+    ← ENNReal.toReal_pow, ← ENNReal.rpow_natCast, Nat.cast_ofNat,
+    eLpNorm_rpow_two_eq_ofReal_integral hfg,
+    ENNReal.toReal_ofReal (integral_nonneg fun x => sq_nonneg _), ← integral_const_mul]
+  congr 1 with x
+  simp only [Pi.sub_apply]
+  ring
 
 /-- **Subgoal** (P1.2e3; a Cauchy criterion): if `b` is monotone and bounded above and
 `dist (F n, F m)² ≤ 2 (b m - b n) + 4/(n+1)` for `n ≤ m`, then `F` is Cauchy. Sketch: `b`
