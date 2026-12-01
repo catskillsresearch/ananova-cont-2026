@@ -192,8 +192,8 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
   have := @IsBrownianPolar.iUnion
   sorry
 
-/-- **Subgoal** (P53.C, `τ_R` is a first exit time): for `t ≥ 0`, `t ≤ τ_R` iff the path stays in the
-open ball `B_R` on `[0, t)`. -/
+/-- **Subgoal** (P53.C, `τ_R` is a first exit time): for `t ≥ 0`, `t ≤ τ_R` iff the path stays
+in the open ball `B_R` on `[0, t)`. -/
 theorem le_exitTime_iff (R : ℝ) {t : ℝ} (ht : 0 ≤ t) (ω : CanonicalWienerSpace d T) :
     ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
       ∀ s : ℝ, 0 ≤ s → s < t → ‖CanonicalWienerSpace.B s ω‖ < R := by
@@ -402,7 +402,35 @@ theorem ae_forall_of_continuousOn {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
     (hY : ∀ᵐ ω ∂μ, ContinuousOn (fun t => Y t ω) (Icc 0 T))
     (h : ∀ t ∈ Icc 0 T, ∀ᵐ ω ∂μ, ENNReal.ofReal t ≤ σ ω → X t ω = Y t ω) :
     ∀ᵐ ω ∂μ, ∀ t ∈ Icc 0 T, ENNReal.ofReal t ≤ σ ω → X t ω = Y t ω := by
-  sorry
+  -- agreement at all rational times simultaneously
+  have hQ : ∀ᵐ ω ∂μ, ∀ q : ℚ, (q : ℝ) ∈ Icc 0 T → ENNReal.ofReal q ≤ σ ω →
+      X q ω = Y q ω := by
+    rw [ae_all_iff]
+    intro q
+    by_cases hq : (q : ℝ) ∈ Icc 0 T
+    · filter_upwards [h q hq] with ω hω
+      exact fun _ => hω
+    · exact Eventually.of_forall fun ω h' => absurd h' hq
+  filter_upwards [hX, hY, hQ] with ω hXω hYω hQω t ht htσ
+  -- the rational times in `[0, t]` are dense in `[0, t]`
+  set S : Set ℝ := Icc 0 t ∩ range ((↑) : ℚ → ℝ) with hS
+  have hSu : S ⊆ Icc 0 t := inter_subset_left
+  have heq : EqOn (fun u => X u ω) (fun u => Y u ω) S := by
+    rintro u ⟨hu, q, rfl⟩
+    exact hQω q ⟨hu.1, hu.2.trans ht.2⟩
+      ((ENNReal.ofReal_le_ofReal hu.2).trans htσ)
+  have hcl : Icc 0 t ⊆ closure S := by
+    rcases eq_or_lt_of_le ht.1 with h0 | h0
+    · intro u hu
+      have hu0 : u = 0 := le_antisymm (h0 ▸ hu.2) hu.1
+      refine subset_closure ⟨hu, 0, ?_⟩
+      rw [hu0, Rat.cast_zero]
+    · rw [← closure_Ioo h0.ne]
+      refine closure_minimal ?_ isClosed_closure
+      refine (Rat.denseRange_cast.open_subset_closure_inter isOpen_Ioo).trans ?_
+      exact closure_mono (inter_subset_inter_left _ Ioo_subset_Icc_self)
+  have hsub : Icc 0 t ⊆ Icc 0 T := Icc_subset_Icc_right ht.2
+  exact heq.of_subset_closure (hXω.mono hsub) (hYω.mono hsub) hSu hcl ⟨ht.1, le_rfl⟩
 
 /-- **Subgoal** (P53.C, consistency of the stopped integrals): for `R ≤ R'`, `J^R = J^{R'}` almost
 surely on `{t ≤ τ_R}`, simultaneously for `t ∈ [0, T]`. -/
@@ -678,7 +706,8 @@ theorem lintegral_eta_sub_sq_le (x : Rd d) (π : Partition T) {u : ℝ} (hu : u 
   have h0 : 0 ≤ π.eta u := by rw [hη]; exact (π.t_mem _).1
   have key := lintegral_increment_sq (T := T) x h0 h1 hu.2.le
   simp_rw [CanonicalWienerSpace.path]
-  have : ∀ ω : CanonicalWienerSpace d T, ‖CanonicalWienerSpace.B (π.eta u) ω - CanonicalWienerSpace.B u ω‖ₑ =
+  have : ∀ ω : CanonicalWienerSpace d T,
+      ‖CanonicalWienerSpace.B (π.eta u) ω - CanonicalWienerSpace.B u ω‖ₑ =
       ‖CanonicalWienerSpace.B u ω - CanonicalWienerSpace.B (π.eta u) ω‖ₑ := fun ω => by
     rw [← enorm_neg, neg_sub]
   simp_rw [this]
@@ -720,7 +749,8 @@ theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
     simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, ht, Set.projIcc_of_mem hT ht]
   -- replace `B` by the continuous-in-`u` version on `Ioc 0 T`
   have hcongr : ∀ ω : CanonicalWienerSpace d T,
-      ∫⁻ u in Ioc 0 T, ‖CanonicalWienerSpace.path ω (π.eta u) - CanonicalWienerSpace.path ω u‖ₑ ^ 2 =
+      ∫⁻ u in Ioc 0 T,
+        ‖CanonicalWienerSpace.path ω (π.eta u) - CanonicalWienerSpace.path ω u‖ₑ ^ 2 =
       ∫⁻ u in Ioc 0 T, ‖ω (Set.projIcc 0 T hT (π.eta u)) - ω (Set.projIcc 0 T hT u)‖ₑ ^ 2 :=
     fun ω => setLIntegral_congr_fun measurableSet_Ioc fun u hu => by
       rw [hB ω (π.eta_mem_Icc u), hB ω ⟨hu.1.le, hu.2⟩]
@@ -870,7 +900,8 @@ theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
     ContinuousOn (fun t => itoRiemannSum π g t ω) (Icc 0 T) := by
   have hp := theorem_5_2.continuousOn_path ω
   have hT : 0 ≤ T := π.nonneg
-  have hmin : ∀ r ∈ Icc 0 T, ContinuousOn (fun t => CanonicalWienerSpace.path ω (min r t)) (Icc 0 T) :=
+  have hmin : ∀ r ∈ Icc 0 T,
+      ContinuousOn (fun t => CanonicalWienerSpace.path ω (min r t)) (Icc 0 T) :=
     fun r hr => hp.comp (continuous_const.min continuous_id).continuousOn fun t ht =>
       ⟨le_min hr.1 ht.1, (min_le_right _ _).trans ht.2⟩
   unfold itoRiemannSum
@@ -940,7 +971,8 @@ theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
       isClosed_le hcont continuous_const
     have hsub : D ⊆ {s : Icc (0 : ℝ) T | ‖X s ω‖ₑ ^ 2 ≤ c} := fun s hs =>
       le_iSup₂ (f := fun s (_ : s ∈ D) => ‖X s ω‖ₑ ^ 2) s hs
-    have := hclosed.closure_subset_iff.2 hsub (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
+    have := hclosed.closure_subset_iff.2 hsub
+      (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
     exact this
 
 /-- **Subgoal** (P53.D, Tonelli for `S_n^m`): by the BDG bound and `∑_n |π_n| < ∞`,
