@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:54:19Z",
+ "updated": "2026-12-01T05:55:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 137,
+ "sorryCount": 136,
  "counts": {
   "open": 48,
-  "blocked": 101,
+  "blocked": 100,
   "provisional": 18,
-  "done": 877
+  "done": 878
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 48,
-  "blocked": 89,
+  "blocked": 88,
   "provisional": 9,
-  "done": 800
+  "done": 801
  },
  "untagged": [],
  "legend": {
@@ -27507,10 +27507,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 17,
+   "sorryCount": 16,
    "holes": [
     "gagliardo_hessian_coord_le",
-    "tsum_rpow_zpow_lt_top",
     "tsum_le_of_antitone",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
     "gagliardo_clamp_le",
@@ -27608,10 +27607,9 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "17 sorry: gagliardo_hessian_coord_le, tsum_rpow_zpow_lt_top, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "16 sorry: gagliardo_hessian_coord_le, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -27731,15 +27729,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded — subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.0,
+    "score": 79.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "135 tokens; 6 binders; cites 2; 1 more unfinished underneath; heavy: Gagliardo",
+    "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
     "features": {
      "tokens": 135,
      "binders": 6,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "Gagliardo"
      ],
@@ -27902,12 +27900,12 @@
     "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 11 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28489,15 +28487,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 8 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28976,15 +28974,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_gagliardo — subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.0,
+    "score": 79.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "120 tokens; 2 binders; cites 3; 4 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
+    "reason": "120 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
     "features": {
      "tokens": 120,
      "binders": 2,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "Gagliardo",
       "Sobolev embedding"
@@ -29585,7 +29583,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
@@ -29599,9 +29597,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.tsum_le_of_antitone — subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 62.5,
@@ -29667,10 +29663,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29679,11 +29673,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Occupation.PathwiseSobolevSpace",
@@ -29695,23 +29688,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.tsum_rpow_zpow_lt_top — subgoal of Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 29.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "88 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 88,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.tsum_rpow_zpow_lt_top — subgoal of Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift",
@@ -91314,16 +91291,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 13,
-   "T4": 27,
+   "T4": 28,
    "T5": 7
   },
   "blocked": {
    "T1": 1,
    "T2": 8,
    "T3": 18,
-   "T4": 37,
+   "T4": 36,
    "T5": 25
   }
  }

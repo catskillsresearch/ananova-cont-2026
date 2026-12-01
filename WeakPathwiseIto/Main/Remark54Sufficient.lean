@@ -381,7 +381,35 @@ vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail)). -/
 theorem tsum_rpow_zpow_lt_top {γ : ℝ} (hγ : 0 < γ) {T : ℝ} (hT : 1 < T) (N : ℤ)
     (x : ℤ → ℝ≥0∞) (M : ℝ≥0) (hM : ∀ k, x k ≤ M) (hN : ∀ k, N ≤ k → x k = 0) :
     ∑' k : ℤ, x k ^ γ * ENNReal.ofReal T ^ k < ⊤ := by
-  sorry
+  set t := ENNReal.ofReal T
+  have ht1 : 1 < t := by simpa [t] using hT
+  have ht0 : t ≠ 0 := (zero_lt_one.trans ht1).ne'
+  have htt : t ≠ ⊤ := ENNReal.ofReal_ne_top
+  set g : ℕ → ℤ := fun m => N - 1 - m
+  have hg : Function.Injective g := fun m n h => by simp only [g] at h; omega
+  have hsupp : Function.support (fun k : ℤ => x k ^ γ * t ^ k) ⊆ range g := by
+    intro k hk
+    have hk' : x k ≠ 0 := by
+      intro h0; apply hk
+      simp [h0, ENNReal.zero_rpow_of_pos hγ]
+    have hkN : k < N := by by_contra h; exact hk' (hN k (not_lt.1 h))
+    exact ⟨(N - 1 - k).toNat, by simp only [g]; omega⟩
+  rw [← hg.tsum_eq hsupp]
+  have hb : ∀ m : ℕ, x (g m) ^ γ * t ^ (g m) ≤ ((M : ℝ≥0∞) ^ γ * t ^ (N - 1)) * t⁻¹ ^ m := by
+    intro m
+    have : t ^ (g m) = t ^ (N - 1) * t⁻¹ ^ m := by
+      simp only [g]
+      rw [sub_eq_add_neg (N - 1), ENNReal.zpow_add ht0 htt, ENNReal.zpow_neg,
+        zpow_natCast, ENNReal.inv_pow]
+    rw [this, ← mul_assoc]
+    gcongr
+    exact hM _
+  refine lt_of_le_of_lt (ENNReal.tsum_le_tsum hb) ?_
+  rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+  refine ENNReal.mul_lt_top (ENNReal.mul_lt_top ?_ ?_) ?_
+  · exact (ENNReal.rpow_ne_top_of_nonneg hγ.le ENNReal.coe_ne_top).lt_top
+  · exact (ENNReal.zpow_lt_top ht0 htt _)
+  · rw [ENNReal.inv_lt_top, tsub_pos_iff_lt, ENNReal.inv_lt_one]; exact ht1
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing
 `a_k ≥ 0` vanishing for `k ≥ N`,
