@@ -1174,6 +1174,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ba
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
@@ -2017,6 +2018,7 @@ Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner -uses-> Bess
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
+Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_sphere_coord_sign
 Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp -hard-> Bessel.Theorem26Steps
@@ -2128,6 +2130,7 @@ Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd
@@ -2218,6 +2221,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
@@ -6729,6 +6733,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rie
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
@@ -7521,6 +7526,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_pro
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
@@ -8027,6 +8033,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrabl
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian

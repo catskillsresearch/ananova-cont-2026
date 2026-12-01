@@ -4652,6 +4652,65 @@ theorem fourier_steinOperator {d : ℕ} {f : Rd d → ℝ} (hf : Integrable f) (
 
 /-! ### T4. `𝓛^p_1 ⊂ W^{1,p}` -/
 
+/-- **Subgoal** (Theorem 2.6, T4.1a, our own argument; the paper cites [Ste70]): T2.2d for a
+continuous integrable `M`-Lipschitz `f` (not only Schwartz): the odd part
+`K_j(y) (f(x - y) - f(x + y)) / 2` is integrable on `ℝ^d`. -/
+theorem integrable_rieszOdd_of_lipschitz {d : ℕ} (hd : 0 < d) (j : Fin d) 
+    {f : Rd d → ℝ} (hfc : Continuous f) (hfi : Integrable f) {M : ℝ} (hM0 : 0 ≤ M)
+    (hfL : ∀ a b, ‖f a - f b‖ ≤ M * ‖a - b‖) (x : Rd d) :
+    Integrable fun y : Rd d =>
+      Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)
+  have hK0 : K 0 = 0 := by simp [K, Rd.coord]
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (K y)]
+  have hmeas : AEStronglyMeasurable (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2)) volume :=
+    ((measurable_rieszKernel j).mul (((hfc.comp (continuous_const.sub continuous_id)).sub
+      (hfc.comp (continuous_const.add continuous_id))).div_const 2).measurable)
+      |>.aestronglyMeasurable
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  have hball : IntegrableOn (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2))
+      (Metric.ball 0 1) volume := by
+    refine integrableOn_ball_of_norm_le_rpow (C := C * M) (α := (d : ℝ) - 1) (by simp; omega)
+      (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_) hmeas
+    by_cases hy : y = 0
+    · subst hy; simp only [hK0, zero_mul, norm_zero]; positivity
+    have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+    have hL : ‖f (x - y) - f (x + y)‖ ≤ M * (2 * ‖y‖) := by
+      refine (hfL _ _).trans (le_of_eq ?_)
+      rw [show x - y - (x + y) = (-2 : ℝ) • y by module, norm_smul]; norm_num
+    rw [Real.norm_eq_abs] at hL
+    rw [norm_mul, Real.norm_eq_abs (K y), Real.norm_eq_abs,
+      abs_div (f (x - y) - f (x + y)) 2, abs_two]
+    calc |K y| * (|f (x - y) - f (x + y)| / 2) ≤ (C * ‖y‖ ^ (-(d : ℝ))) * (M * ‖y‖) := by
+          gcongr
+          · exact (hC y hy).1
+          · linarith
+      _ = C * M * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+          rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
+  have hfar : IntegrableOn (fun y : Rd d => K y * ((f (x - y) - f (x + y)) / 2))
+      (Metric.ball 0 1)ᶜ volume := by
+    have hg : Integrable (fun y : Rd d => (f (x - y) - f (x + y)) / 2) volume :=
+      ((hfi.comp_sub_left x).sub
+        (hfi.comp_add_left x)).div_const 2
+    refine (hg.restrict).bdd_mul (c := C)
+      (measurable_rieszKernel j).aestronglyMeasurable.restrict ?_
+    refine (ae_restrict_mem measurableSet_ball.compl).mono fun y hy => ?_
+    have hy1 : 1 ≤ ‖y‖ := by simpa using hy
+    have hy : y ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le one_pos hy1)
+    rw [Real.norm_eq_abs]
+    refine (hC y hy).1.trans ?_
+    have : ‖y‖ ^ (-(d : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hy1 (by simp)
+    nlinarith
+  have := hball.union hfar
+  rwa [union_compl_self, integrableOn_univ] at this
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
