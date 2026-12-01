@@ -1337,6 +1337,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tend
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -hard-> Bessel.BesselSpace
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -hard-> Bessel.BesselSpace
+Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
@@ -1982,7 +1983,6 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt -uses-> 
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
-Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
@@ -2174,7 +2174,6 @@ Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto -uses-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
@@ -2270,7 +2269,6 @@ Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
-Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
@@ -2346,6 +2344,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
@@ -8542,11 +8541,13 @@ Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54Suf
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -hard-> Sobolev.WeakDerivativeBasic
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Bessel.Theorem26Steps
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases -hard-> Sobolev.WeakDerivativeBasic
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Bessel.Theorem26Steps
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero -uses-> Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero

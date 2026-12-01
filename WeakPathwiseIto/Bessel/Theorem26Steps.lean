@@ -6427,11 +6427,93 @@ theorem memW_one_of_bessel {d : ℕ} {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0, ∀ F : Rd d → ℝ, F ∈ BesselSpace d 1 (ENNReal.ofReal p) →
       MemW 1 (ENNReal.ofReal p) F ∧
         MemW.norm 1 (ENNReal.ofReal p) F ≤ C * BesselSpace.norm 1 (ENNReal.ofReal p) F := by
-  have := @isWeakDerivative_potential_one
-  have := @memLp_rieszTransform
-  have := @eLpNorm_steinOperator_le
-  have := @norm_potential
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hR : ∀ j : Fin d, ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j f) (ENNReal.ofReal p) ∧
+        eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
+          C * eLpNorm f (ENNReal.ofReal p) volume :=
+    fun j => memLp_rieszTransform (Fin.pos j) j hp
+  choose CR hCR using hR
+  set K : ℝ≥0 := 1 + ∑ j, 2 * CR j with hKdef
+  have hK1 : (1 : ℝ≥0∞) ≤ K := by rw [hKdef]; push_cast; exact le_self_add
+  refine ⟨2 ^ d * K, fun F hF => ?_⟩
+  have hpotle : ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      eLpNorm (BesselSpace.potential d 1 f) (ENNReal.ofReal p) volume ≤
+        eLpNorm f (ENNReal.ofReal p) volume := fun f hf => by
+    have hle := BesselSpace.eLpNorm_potential_le one_pos hp1 hf
+    rwa [eLpNorm_besselKernel one_pos, one_mul] at hle
+  -- for each representation `F = g_1 ⋆ f`, the derivatives and their norms
+  have key : ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      F =ᵐ[volume] BesselSpace.potential d 1 f →
+      MemLp F (ENNReal.ofReal p) ∧
+      (∀ α : Fin d → ℕ, IsWeakDerivative.order α ≤ 1 →
+        ∃ g : Rd d → ℝ, IsWeakDerivative α F g ∧ MemLp g (ENNReal.ofReal p) ∧
+          eLpNorm g (ENNReal.ofReal p) volume ≤ K * eLpNorm f (ENNReal.ofReal p) volume) := by
+    intro f hf hFf
+    have hpot : MemLp (BesselSpace.potential d 1 f) (ENNReal.ofReal p) :=
+      memLp_iff.2 ((hpotle f hf).trans_lt hf.eLpNorm_lt_top)
+    have hFm : MemLp F (ENNReal.ofReal p) := hpot.ae_eq hFf.symm
+    have hFl : LocallyIntegrable F := hFm.locallyIntegrable hp1
+    refine ⟨hFm, fun α hα => ?_⟩
+    rcases IsWeakDerivative.multiIndex_cases α hα with rfl | ⟨j, rfl⟩
+    · refine ⟨F, ⟨hFl, hFl, fun φ _ _ => ?_⟩, hFm, ?_⟩
+      · simp [IsWeakDerivative.testDeriv_zero, IsWeakDerivative.order]
+      · rw [eLpNorm_congr_ae hFf]
+        exact (hpotle f hf).trans (le_mul_of_one_le_left zero_le hK1)
+    · have hd : 0 < d := Fin.pos j
+      obtain ⟨hTm, hTle⟩ := eLpNorm_steinOperator_le hp1 hf
+      obtain ⟨hRm, hRle⟩ := hCR j _ hTm
+      refine ⟨fun x => -rieszTransform d j (steinOperator d f) x,
+        isWeakDerivative_congr_ae_left (isWeakDerivative_potential_one hd j hp hf) hFf,
+        hRm.neg, ?_⟩
+      have e : (fun x => -rieszTransform d j (steinOperator d f) x) =
+          -rieszTransform d j (steinOperator d f) := rfl
+      rw [e, eLpNorm_neg]
+      calc eLpNorm (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) volume
+          ≤ CR j * (2 * eLpNorm f (ENNReal.ofReal p) volume) :=
+            hRle.trans (mul_le_mul_right hTle _)
+        _ = ((2 * CR j : ℝ≥0) : ℝ≥0∞) * eLpNorm f (ENNReal.ofReal p) volume := by
+            push_cast; ring
+        _ ≤ K * eLpNorm f (ENNReal.ofReal p) volume := by
+            gcongr
+            rw [hKdef]
+            exact le_add_left (Finset.single_le_sum (f := fun j => 2 * CR j)
+              (fun _ _ => zero_le) (Finset.mem_univ j))
+  obtain ⟨f, hf, hFf⟩ := hF
+  have hcard : (MemW.multiIndices d 1).card ≤ 2 ^ d := by
+    unfold MemW.multiIndices
+    refine (Finset.card_filter_le _ _).trans (Finset.card_image_le.trans ?_)
+    simp
+  refine ⟨⟨(key f hf hFf).1, fun α hα => ?_⟩, ?_⟩
+  · obtain ⟨g, hg, hgm, -⟩ := (key f hf hFf).2 α hα
+    exact ⟨g, hg, hgm⟩
+  · have h0 : ((2 ^ d * K : ℝ≥0) : ℝ≥0∞) ≠ 0 := by
+      rw [ENNReal.coe_ne_zero]
+      exact mul_ne_zero (pow_ne_zero _ two_ne_zero)
+        (by rw [hKdef]; exact (add_pos_of_pos_of_nonneg one_pos zero_le).ne')
+    rw [BesselSpace.norm, ENNReal.mul_iInf_of_ne h0 ENNReal.coe_ne_top]
+    refine le_iInf fun f' => ?_
+    rw [ENNReal.mul_iInf_of_ne h0 ENNReal.coe_ne_top]
+    refine le_iInf fun hf' => ?_
+    rw [ENNReal.mul_iInf_of_ne h0 ENNReal.coe_ne_top]
+    refine le_iInf fun hFf' => ?_
+    have hterm : ∀ α ∈ MemW.multiIndices d 1,
+        (⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g (ENNReal.ofReal p) volume) ≤
+          K * eLpNorm f' (ENNReal.ofReal p) volume := by
+      intro α hα
+      have hord : IsWeakDerivative.order α ≤ 1 := (Finset.mem_filter.1 hα).2
+      obtain ⟨g, hg, -, hgle⟩ := (key f' hf' hFf').2 α hord
+      exact (iInf₂_le g hg).trans hgle
+    unfold MemW.norm
+    calc ∑ α ∈ MemW.multiIndices d 1,
+          ⨅ (g : Rd d → ℝ) (_ : IsWeakDerivative α F g), eLpNorm g (ENNReal.ofReal p) volume
+        ≤ (MemW.multiIndices d 1).card • (K * eLpNorm f' (ENNReal.ofReal p) volume) :=
+          Finset.sum_le_card_nsmul _ _ _ hterm
+      _ ≤ (2 ^ d : ℕ) • (K * eLpNorm f' (ENNReal.ofReal p) volume) := nsmul_le_nsmul_left
+          zero_le hcard
+      _ = ((2 ^ d * K : ℝ≥0) : ℝ≥0∞) * eLpNorm f' (ENNReal.ofReal p) volume := by
+          rw [nsmul_eq_mul]; push_cast; ring
 
 /-! ### T5. `W^{1,p} ⊂ 𝓛^p_1` -/
 
