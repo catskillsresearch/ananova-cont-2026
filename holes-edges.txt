@@ -1128,6 +1128,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
@@ -1930,6 +1931,8 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -hard-> B
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
@@ -6727,6 +6730,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
@@ -7533,6 +7537,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollif
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
@@ -8053,6 +8058,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_m
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_two_lt
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le

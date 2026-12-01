@@ -4483,6 +4483,53 @@ theorem memLp_rieszTruncation_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {r : 
   simp only [trnc, trunc, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_ofReal (hTb x), ite_true]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9c, our own argument; the paper cites [Ste70]): `L^p` bound
+of the truncations for `p > 2`, uniformly in `r > 0`, on `g ∈ L¹ ∩ L²`: duality (T2.8c2, T2.8c3)
+with adjointness (T2.9a), a priori membership (T2.9b) and the `p' < 2` bound (T2.7d). -/
+theorem eLpNorm_rieszTruncation_le_of_two_lt {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 2 < p) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, MemLp g 1 volume → MemLp g 2 volume →
+      eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z))
+          (ENNReal.ofReal p) volume ≤
+        C * eLpNorm g (ENNReal.ofReal p) volume := by
+  have hp1 : 1 < p := by linarith
+  have hq1 : 1 < p / (p - 1) := by
+    rw [one_lt_div (by linarith)]; linarith
+  have hq2 : p / (p - 1) < 2 := by
+    rw [div_lt_iff₀ (by linarith)]; linarith
+  obtain ⟨C, hC⟩ := eLpNorm_rieszTruncation_le_of_lt_two hd j hq1 hq2
+  refine ⟨C, fun r hr g hg1 hg2 => ?_⟩
+  have : ENNReal.HolderConjugate (ENNReal.ofReal p) (ENNReal.ofReal (p / (p - 1))) :=
+    ((Real.holderConjugate_iff_eq_conjExponent hp1).2 rfl).ennrealOfReal
+  have : Fact ((1 : ℝ≥0∞) ≤ ENNReal.ofReal (p / (p - 1))) :=
+    ⟨ENNReal.one_le_ofReal.2 hq1.le⟩
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  have hTg := memLp_rieszTruncation_of_two_le hd j hr hg1 hg2 hp.le
+  refine eLpNorm_le_of_dual hp1 hTg fun G hG => ?_
+  refine enorm_integral_mul_le_of_schwartz ENNReal.ofReal_ne_top hTg (fun φ => ?_) G hG
+  have hφi : Integrable (φ : Rd d → ℝ) := φ.integrable
+  have hadj := integral_rieszTruncation_mul hd j hr (memLp_one_iff_integrable.1 hg1) hφi
+  have e : ∫ x, c * (∫ z in {z : Rd d | r ≤ ‖z‖},
+        Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)) * φ x =
+      -∫ x, g x * (c * ∫ z in {z : Rd d | r ≤ ‖z‖},
+        Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * φ (x - z)) := by
+    simp only [mul_assoc, integral_const_mul]
+    rw [hadj]
+    simp only [mul_left_comm (g _) c, integral_const_mul]
+    ring
+  rw [e, enorm_neg]
+  have hTφm := aestronglyMeasurable_rieszTruncation j r
+    (φ.continuous.aestronglyMeasurable (μ := volume))
+  calc _ ≤ eLpNorm g (ENNReal.ofReal p) volume *
+        eLpNorm (fun x => c * ∫ z in {z : Rd d | r ≤ ‖z‖},
+          Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * φ (x - z)) (ENNReal.ofReal (p / (p - 1))) volume :=
+        enorm_integral_mul_le hg2.aestronglyMeasurable hTφm
+    _ ≤ eLpNorm g (ENNReal.ofReal p) volume *
+          (C * eLpNorm (φ : Rd d → ℝ) (ENNReal.ofReal (p / (p - 1))) volume) :=
+        mul_le_mul_of_nonneg_left (hC r hr φ (φ.memLp _)) bot_le
+    _ = _ := by ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
