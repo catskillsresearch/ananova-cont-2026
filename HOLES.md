@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:45:06Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1227 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 5, 'done': 1144} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:46:12Z  
+**`sorry` occurrences:** 33 · 18 open · 22 blocked · 1228 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 15, 'provisional': 5, 'done': 1145} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -596,9 +596,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup` | subgoal of Theorem 2.9, T9.6, inclusion | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae` | subgoal of Theorem 2.9, T9.2, linearity | 0 |
 | provisional | `Bessel.Theorem29Steps::theorem_2_9.proof` | subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` | 0 |
-| blocked | `Bessel.Theorem29Steps::theorem_2_9.proof_pos` | subgoal of Theorem 2.9, T9.7, case `k ≥ 1` | 1 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.proof_pos` | subgoal of Theorem 2.9, T9.7, case `k ≥ 1` | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.proof_zero` | subgoal of Theorem 2.9, T9.1, case `k = 0` | 0 |
-| open | `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` | subgoal of Theorem 2.9, T9.4, summability | 1 |
+| done | `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` | subgoal of Theorem 2.9, T9.4, summability | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` | subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval` | subgoal of Section 2.2 Wiener space, measurability of `ω' ↦ x + W(ω' | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.exists_isLaw` | subgoal of Section 2.2 Wiener space | 0 |
@@ -1267,7 +1267,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
-| blocked | `Bessel.Theorem29Steps` |  | 2 | `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.proof_pos`, `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` |
+| blocked | `Bessel.Theorem29Steps` |  | 1 | `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.proof_pos` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
 

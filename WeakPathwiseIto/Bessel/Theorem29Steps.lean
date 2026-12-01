@@ -584,8 +584,14 @@ theorem tsum_besselCapacity_superlevel_lt_top {k : ℕ} (hk : 1 ≤ k) {p : ℝ}
     ∑' j, besselCapacity d k (ENNReal.ofReal p)
       {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) < localMaximalFunction 1
         (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x} < ⊤ := by
-  have := @besselCapacity_superlevel_approx_le
-  sorry
+  obtain ⟨C, hC⟩ := besselCapacity_superlevel_approx_le hk hp hf hfj happ
+  have hr : ENNReal.ofReal ((1 / 2 : ℝ) ^ p) < 1 := by
+    rw [ENNReal.ofReal_lt_one]
+    exact Real.rpow_lt_one (by norm_num) (by norm_num) (zero_lt_one.trans hp)
+  refine lt_of_le_of_lt (ENNReal.tsum_le_tsum hC) ?_
+  rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+  exact ENNReal.mul_lt_top ENNReal.coe_lt_top
+    (ENNReal.inv_lt_top.2 (tsub_pos_of_lt hr))
 
 /-- **Subgoal** (Theorem 2.9, T9.5, Lebesgue points off the limsup): if `x ∉ limsup S_j` then
 eventually `M_1(g_k ⋆ f - F_j)(x) ≤ 2^{-j} → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a
