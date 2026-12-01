@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check the Hide Done board view (holes.html logic): contract the full dependency graph
 through hidden (done / provisional) nodes and verify that every visible blocked (gray) node
-has a visible path from some open (green) node. Prints violations; exit 1 if any."""
+has a visible path from some open (green) node. Also prints the number of visible columns
+(longest path in the Hide Done view, the column count of the LR layout). Prints violations;
+exit 1 if any."""
 import json
 import sys
 from collections import defaultdict
@@ -51,8 +53,16 @@ for v, us in pred.items():
     for u in us:
         par[find(u)] = find(v)
 comps = len({find(i) for i in shown})
-print(f"board view: {len(shown)} shown (Hide Done), {comps} components, "
-      f"{len(bad)} gray nodes without a green upstream")
+depth = {}
+def col(v):
+    """Number of visible nodes on the longest visible path ending at `v` (its LR column)."""
+    if v not in depth:
+        depth[v] = 0
+        depth[v] = 1 + max((col(u) for u in pred[v]), default=0)
+    return depth[v]
+cols = max((col(v) for v in shown), default=0)
+print(f"board view: {cols} visible columns (longest Hide Done path), {len(shown)} shown, "
+      f"{comps} components, {len(bad)} gray nodes without a green upstream")
 for v in bad:
     print("  NO GREEN UPSTREAM:", v)
 sys.exit(1 if bad else 0)
