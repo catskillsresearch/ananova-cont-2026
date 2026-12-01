@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:07:13Z",
+ "updated": "2026-12-01T10:09:26Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 70,
  "counts": {
   "open": 29,
   "blocked": 51,
   "provisional": 16,
-  "done": 1006
+  "done": 1007
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 41,
   "provisional": 6,
-  "done": 928
+  "done": 929
  },
  "untagged": [],
  "legend": {
@@ -8536,7 +8536,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 182
+    "theorem": 183
    },
    "paperGoal": false,
    "verified": false,
@@ -8662,6 +8662,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation",
     "Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le",
@@ -12920,6 +12921,44 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "label": "memLp_rieszTransform_of_two_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.8b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.8b, our own argument; the paper cites [Ste70]): for Schwartz `f` and `p ≥ 2`, `R_j f ∈ L^p`: `R_j f ∈ L²` (T2.5) and is bounded (T2.8a), so it equals its truncation at height `B`, which is in `L^p` (Carleson's `trunc_Lp_Lq_higher`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const",
+    "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.memLp_rieszTransform_of_two_le — subgoal of Theorem 2.6, T2.8b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
@@ -47543,6 +47582,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "kind": "hard"
   },
@@ -50742,6 +50786,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50769,6 +50818,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
    "kind": "uses"
   },
   {
@@ -50994,6 +51048,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
    "kind": "uses"
   },
   {
@@ -52057,6 +52116,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52558,6 +52622,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "uses"
   },
@@ -52884,6 +52953,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
    "kind": "uses"
   },
   {
@@ -75228,6 +75302,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "kind": "hard"
   },
@@ -79168,6 +79247,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "kind": "hard"
   },
@@ -81674,6 +81758,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
    "kind": "hard"
   },
   {
@@ -85546,7 +85635,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -85563,6 +85652,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -85651,6 +85744,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
@@ -86121,6 +86218,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
   },
@@ -86479,6 +86580,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",

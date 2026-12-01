@@ -4115,6 +4115,42 @@ theorem abs_rieszTransform_le_const {d : ℕ} (hd : 0 < d) (j : Fin d) (f : Schw
   rw [integral_add hφi hr, integral_const_mul, integral_add hs ha, h1, h2]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.8b, our own argument; the paper cites [Ste70]): for Schwartz
+`f` and `p ≥ 2`, `R_j f ∈ L^p`: `R_j f ∈ L²` (T2.5) and is bounded (T2.8a), so it equals its
+truncation at height `B`, which is in `L^p` (Carleson's `trunc_Lp_Lq_higher`). -/
+theorem memLp_rieszTransform_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 2 ≤ p)
+    (f : SchwartzMap (Rd d) ℝ) :
+    MemLp (rieszTransform d j f) (ENNReal.ofReal p) volume := by
+  have hr : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+  set F : ℕ → Rd d → ℝ := fun n x =>
+    Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+      ∫ z in {z : Rd d | 1 / ((n : ℝ) + 1) ≤ ‖z‖},
+        Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z) with hF
+  have hFm : ∀ n, AEStronglyMeasurable (F n) volume := fun n =>
+    aestronglyMeasurable_rieszTruncation j _ f.continuous.aestronglyMeasurable
+  have hlim : ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (rieszTransform d j f x)) := by
+    intro x
+    obtain ⟨L, hL⟩ := tendsto_rieszTruncation hd j f x
+    have hR : rieszTransform d j f x = L := by
+      rw [rieszTransform]; exact hL.limUnder_eq
+    rw [hR]
+    have hseq : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] 0) :=
+      tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+        tendsto_one_div_add_atTop_nhds_zero_nat (Eventually.of_forall fun n => hr n)
+    exact hL.comp hseq
+  have hRm : AEStronglyMeasurable (rieszTransform d j f) volume :=
+    aestronglyMeasurable_of_tendsto_ae atTop hFm (ae_of_all _ hlim)
+  have h2 : MemLp (rieszTransform d j f) 2 volume :=
+    (eLpNorm_two_rieszTransform_le hd j f).trans_lt (f.memLp 2 volume).eLpNorm_lt_top
+  obtain ⟨B, hB⟩ := abs_rieszTransform_le_const hd j f
+  have hq : (2 : ℝ≥0∞) ∈ Ioc 0 (ENNReal.ofReal p) :=
+    ⟨by norm_num, by rw [← ENNReal.ofReal_ofNat]; exact ENNReal.ofReal_le_ofReal hp⟩
+  have h := trunc_Lp_Lq_higher hq h2 (t := ENNReal.ofReal B) ENNReal.ofReal_ne_top
+  convert h using 1
+  funext x
+  simp only [trnc, trunc, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_ofReal (hB x), ite_true]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
 theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
