@@ -1118,12 +1118,133 @@ the profile integral defining `g_2(x)`, finite for `x ≠ 0` ([AM71] §1, p. 875
 theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
     ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (besselKernel d 1 y) =
       ENNReal.ofReal (besselKernel d 2 x) := by
-  have := @lintegral_Ioo_beta_half
-  have := @lintegral_Ioo_rpow_neg_half_mul_sub
-  have := @lintegral_Ioi_rpow_neg_half_mul_comp_add
-  have := @lintegral_exp_mul_exp_sub
-  have := @integrableOn_besselKernel_slice
-  sorry
+  have : Nontrivial (Rd d) := nontrivial_of_ne x 0 hx
+  set I : Set ℝ := Ioi 0 with hI
+  set G : Rd d → ℝ → ℝ := fun z δ => Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) with hG
+  set E : ℝ → ℝ := fun δ => Real.exp (-δ / (4 * Real.pi)) * δ ^ (((1 : ℝ) - d) / 2) / δ with hE
+  set K2 : ℝ → ℝ := fun δ => Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ (((2 : ℝ) - d) / 2) / δ with hK2
+  set c1 : ℝ := ((4 * Real.pi) ^ ((1 : ℝ) / 2) * Real.Gamma ((1 : ℝ) / 2))⁻¹ with hc1
+  set c2 : ℝ := ((4 * Real.pi) ^ ((2 : ℝ) / 2) * Real.Gamma ((2 : ℝ) / 2))⁻¹ with hc2
+  have hc1n : 0 ≤ c1 := inv_nonneg.2 (mul_nonneg (Real.rpow_nonneg (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num)).le)
+  have hc2n : 0 ≤ c2 := inv_nonneg.2 (mul_nonneg (Real.rpow_nonneg (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num)).le)
+  have hEn : ∀ δ ∈ I, 0 ≤ E δ := fun δ hδ => by
+    have : (0 : ℝ) < δ := hδ
+    simp only [hE]; positivity
+  -- `g_1` off the origin as a lower integral
+  have hg1 : ∀ z : Rd d, z ≠ 0 → ENNReal.ofReal (besselKernel d 1 z) =
+      ENNReal.ofReal c1 * ∫⁻ δ in I, ENNReal.ofReal (G z δ) * ENNReal.ofReal (E δ) := by
+    intro z hz
+    have hi := integrableOn_besselKernel_slice (d := d) one_pos hz
+    unfold besselKernel
+    rw [ENNReal.ofReal_mul hc1n, ofReal_integral_eq_lintegral_ofReal hi
+      ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun δ hδ => by
+        have : (0 : ℝ) < δ := hδ
+        positivity))]
+    congr 1
+    refine setLIntegral_congr_fun measurableSet_Ioi fun δ hδ => ?_
+    rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+    congr 1
+    simp only [hE]; ring
+  have hg2 : ENNReal.ofReal (besselKernel d 2 x) =
+      ENNReal.ofReal c2 * ∫⁻ δ in I, ENNReal.ofReal (K2 δ) := by
+    have hi := integrableOn_besselKernel_slice (d := d) two_pos hx
+    unfold besselKernel
+    rw [ENNReal.ofReal_mul hc2n, ofReal_integral_eq_lintegral_ofReal hi
+      ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun δ hδ => by
+        have : (0 : ℝ) < δ := hδ
+        positivity))]
+  have hae : ∀ᵐ y : Rd d, y ≠ 0 ∧ x - y ≠ 0 := by
+    have h0 : ∀ᵐ y : Rd d, y ∉ ({0} : Set (Rd d)) :=
+      measure_eq_zero_iff_ae_notMem.1 (measure_singleton 0)
+    have h1 : ∀ᵐ y : Rd d, y ∉ ({x} : Set (Rd d)) :=
+      measure_eq_zero_iff_ae_notMem.1 (measure_singleton x)
+    filter_upwards [h0, h1] with y hy0 hy1
+    exact ⟨hy0, sub_ne_zero.2 (Ne.symm hy1)⟩
+  have hGm : Measurable fun p : Rd d × ℝ => ENNReal.ofReal (G p.1 p.2) := by
+    simp only [hG]; fun_prop
+  have hEm : Measurable fun δ : ℝ => ENNReal.ofReal (E δ) := by
+    simp only [hE]; fun_prop
+  -- expand both factors and bring `y` inside
+  set H : Rd d → ℝ → ℝ → ℝ≥0∞ := fun y a b =>
+    ENNReal.ofReal (E a) * ENNReal.ofReal (E b) *
+      (ENNReal.ofReal (G (x - y) a) * ENNReal.ofReal (G y b)) with hH
+  have step1 : ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) *
+      ENNReal.ofReal (besselKernel d 1 y) =
+      ENNReal.ofReal c1 * ENNReal.ofReal c1 * ∫⁻ y, ∫⁻ a in I, ∫⁻ b in I, H y a b := by
+    rw [← lintegral_const_mul' (ENNReal.ofReal c1 * ENNReal.ofReal c1) _ (by finiteness)]
+    refine lintegral_congr_ae (hae.mono fun y hy => ?_)
+    dsimp only
+    rw [hg1 _ hy.2, hg1 _ hy.1]
+    rw [show ∀ u v : ℝ≥0∞, ENNReal.ofReal c1 * u * (ENNReal.ofReal c1 * v) =
+      ENNReal.ofReal c1 * ENNReal.ofReal c1 * (u * v) from fun u v => by ring]
+    congr 1
+    rw [← lintegral_lintegral_mul
+      (f := fun a => ENNReal.ofReal (G (x - y) a) * ENNReal.ofReal (E a))
+      (g := fun b => ENNReal.ofReal (G y b) * ENNReal.ofReal (E b))
+      (Measurable.aemeasurable (by simp only [hG, hE]; fun_prop))
+      (Measurable.aemeasurable (by simp only [hG, hE]; fun_prop))]
+    refine lintegral_congr fun a => lintegral_congr fun b => ?_
+    simp only [hH]; ring
+  have step2 : ∫⁻ y, ∫⁻ a in I, ∫⁻ b in I, H y a b =
+      ∫⁻ a in I, ∫⁻ b in I, ∫⁻ y, H y a b := by
+    have hm2 : Measurable fun q : (Rd d × ℝ) × ℝ => H q.1.1 q.1.2 q.2 := by
+      simp only [hH, hG, hE]; fun_prop
+    rw [lintegral_lintegral_swap (Measurable.lintegral_prod_right' hm2).aemeasurable]
+    refine lintegral_congr fun a => ?_
+    have hm3 : Measurable fun q : Rd d × ℝ => H q.1 a q.2 := by
+      simp only [hH, hG, hE]; fun_prop
+    rw [lintegral_lintegral_swap hm3.aemeasurable]
+  -- the Gaussian convolution and the algebra in `a, b`
+  set F : ℝ → ℝ≥0∞ := fun s => ENNReal.ofReal (K2 s) with hF
+  have hFm : Measurable F := by simp only [hF, hK2]; fun_prop
+  have step3 : ∀ a ∈ I, ∀ b ∈ I, ∫⁻ y, H y a b =
+      ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * b ^ (-(1 / 2) : ℝ)) * F (a + b) := by
+    intro a ha b hb
+    have ha' : (0 : ℝ) < a := ha
+    have hb' : (0 : ℝ) < b := hb
+    simp only [hH]
+    rw [lintegral_const_mul' _ _ (by finiteness), lintegral_exp_mul_exp_sub ha' hb',
+      ← ENNReal.ofReal_mul (hEn a ha), ← ENNReal.ofReal_mul (mul_nonneg (hEn a ha) (hEn b hb)),
+      ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    simp only [hE, hK2]
+    have hab : 0 < a + b := by positivity
+    have ea : a ^ ((1 - (d : ℝ)) / 2) / a * a ^ ((d : ℝ) / 2) = a ^ (-(1 / 2) : ℝ) := by
+      rw [div_mul_eq_mul_div, ← Real.rpow_add ha', ← Real.rpow_sub_one ha'.ne']; congr 1; ring
+    have eb : b ^ ((1 - (d : ℝ)) / 2) / b * b ^ ((d : ℝ) / 2) = b ^ (-(1 / 2) : ℝ) := by
+      rw [div_mul_eq_mul_div, ← Real.rpow_add hb', ← Real.rpow_sub_one hb'.ne']; congr 1; ring
+    have es : (a + b) ^ ((2 - (d : ℝ)) / 2) = (a + b) / (a + b) ^ ((d : ℝ) / 2) := by
+      rw [show (2 - (d : ℝ)) / 2 = 1 - (d : ℝ) / 2 by ring, Real.rpow_sub hab, Real.rpow_one]
+    have eab : (a * b / (a + b)) ^ ((d : ℝ) / 2) =
+        a ^ ((d : ℝ) / 2) * b ^ ((d : ℝ) / 2) / (a + b) ^ ((d : ℝ) / 2) := by
+      rw [Real.div_rpow (by positivity) hab.le, Real.mul_rpow ha'.le hb'.le]
+    have eexp : Real.exp (-a / (4 * Real.pi)) * Real.exp (-b / (4 * Real.pi)) =
+        Real.exp (-(a + b) / (4 * Real.pi)) := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [eab, es, ← ea, ← eb, ← eexp]
+    have : 0 < (a + b) ^ ((d : ℝ) / 2) := Real.rpow_pos_of_pos hab _
+    field_simp
+  have step4 : ∫⁻ a in I, ∫⁻ b in I, ∫⁻ y, H y a b =
+      ENNReal.ofReal Real.pi * ∫⁻ s in I, F s := by
+    rw [← lintegral_Ioi_rpow_neg_half_mul_comp_add hFm]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun a ha => ?_
+    exact setLIntegral_congr_fun measurableSet_Ioi fun b hb => step3 a ha b hb
+  -- the constants: `c_1² π = c_2`
+  have hc : ENNReal.ofReal c1 * ENNReal.ofReal c1 * ENNReal.ofReal Real.pi = ENNReal.ofReal c2 := by
+    rw [← ENNReal.ofReal_mul hc1n, ← ENNReal.ofReal_mul (mul_nonneg hc1n hc1n)]
+    congr 1
+    rw [hc1, hc2, Real.Gamma_one_half_eq, show (2 : ℝ) / 2 = 1 by norm_num, Real.Gamma_one,
+      Real.rpow_one, ← Real.sqrt_eq_rpow, Real.sqrt_mul' _ Real.pi_pos.le,
+      show Real.sqrt 4 = 2 by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    have hs : Real.sqrt Real.pi * Real.sqrt Real.pi = Real.pi := Real.mul_self_sqrt Real.pi_pos.le
+    have hs0 : 0 < Real.sqrt Real.pi := Real.sqrt_pos.2 Real.pi_pos
+    field_simp
+    rw [show Real.sqrt Real.pi ^ 4 = (Real.sqrt Real.pi * Real.sqrt Real.pi) ^ 2 by ring, hs]
+    ring
+  rw [step1, step2, step4, hg2, ← mul_assoc, hc]
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
 `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d) ≤ M · B_{2,1}(L)`. Sketch: for every test
