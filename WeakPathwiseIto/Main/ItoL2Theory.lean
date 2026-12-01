@@ -171,7 +171,8 @@ theorem condExp_inner_increment (x : Rd d) {a b : ℝ} (ha : 0 ≤ a) (hab : a �
         CanonicalWienerSpace.B (min a r) ω⟫ := by
   set P := CanonicalWienerSpace.P (T := T) x
   have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
-  have hf : Integrable (fun ω => ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B a ω⟫) P :=
+  have hf : Integrable
+      (fun ω => ⟪ξ ω, CanonicalWienerSpace.B b ω - CanonicalWienerSpace.B a ω⟫) P :=
     (memLp_inner_increment x ha hab hb hξ hξ2).integrable (by norm_num)
   have hm := naturalSigma_le (d := d) (T := T) r
   have hbT : ∀ t, 0 ≤ t → t ≤ T → t ∈ Icc (0 : ℝ) T := fun t h1 h2 => ⟨h1, h2⟩
@@ -234,7 +235,8 @@ theorem condExp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ
   have hint : ∀ j : Fin k, Integrable (fun ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
       CanonicalWienerSpace.B (s j.castSucc) ω⟫) P := fun j =>
     (memLp_inner_increment x (hj0 j) (hjj j) (hjT j) (hξ j) (hξ2 j)).integrable (by norm_num)
-  have hsum := condExp_finsetSum (μ := P) (s := Finset.univ) (f := fun (j : Fin k) ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
+  have hsum := condExp_finsetSum (μ := P) (s := Finset.univ)
+    (f := fun (j : Fin k) ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
       CanonicalWienerSpace.B (s j.castSucc) ω⟫) (fun j _ => hint j)
     (IsItoIntegral.naturalSigma d T r)
   have hterm : ∀ᵐ ω ∂P, ∀ j : Fin k, (P[fun ω => ⟪ξ j ω, CanonicalWienerSpace.B (s j.succ) ω -
@@ -791,7 +793,8 @@ theorem measurable_elementaryIntegral_naturalSigma {k : ℕ} {s : Fin (k + 1) �
   unfold IsItoIntegral.elementaryIntegral
   refine Finset.measurable_sum _ fun j _ => ?_
   exact ((hξ j).mono (naturalSigma_mono (hlt _)) le_rfl).inner
-    ((measurable_path_naturalSigma (hnn _) (hlt _)).sub (measurable_path_naturalSigma (hnn _) (hlt _)))
+    ((measurable_path_naturalSigma (hnn _) (hlt _)).sub
+      (measurable_path_naturalSigma (hnn _) (hlt _)))
 
 /-- **Subgoal** (L2.M, the isometry for differences): for two adapted elementary integrands on
 grids of `[0, t]`, `E |I_n - I'_n|² = E ∫_0^t |H_n - H'_n|²` (common refinement and the
@@ -984,7 +987,8 @@ theorem condExp_self_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpac
   set E := fun n => IsItoIntegral.elementaryIntegral (s n) (ξ n)
   have hEm : ∀ n, Measurable[IsItoIntegral.naturalSigma d T t] (E n) := fun n =>
     measurable_elementaryIntegral_naturalSigma (hs n).1 (hs n).2.1 (hs n).2.2.le ht.2 (hξ n)
-  obtain ⟨φ, -, hφ⟩ := (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num) hconv).exists_seq_tendsto_ae
+  obtain ⟨φ, -, hφ⟩ :=
+    (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num) hconv).exists_seq_tendsto_ae
   set g := fun ω => liminf (fun i => E (φ i) ω) atTop
   have hgm : Measurable[IsItoIntegral.naturalSigma d T t] g :=
     Measurable.liminf (mδ := IsItoIntegral.naturalSigma d T t) fun i => hEm (φ i)
@@ -1143,7 +1147,54 @@ theorem lintegral_sup_sq_finite_le (x : Rd d) {H : ℝ → CanonicalWienerSpace 
 theorem iSup_Icc_eq_iSup_dyadic {f : ℝ → ℝ} (hT : 0 ≤ T) (hf : ContinuousOn f (Icc 0 T)) :
     (⨆ t ∈ Icc 0 T, ‖f t‖ₑ ^ 2) =
       ⨆ n : ℕ, ⨆ j : Fin (2 ^ n + 1), ‖f (((j : ℕ) : ℝ) * T / 2 ^ n)‖ₑ ^ 2 := by
-  sorry
+  refine le_antisymm (iSup₂_le fun t ht => ?_) (iSup_le fun n => iSup_le fun j => ?_)
+  · rcases hT.eq_or_lt with rfl | hT0
+    · obtain rfl : t = 0 := le_antisymm ht.2 ht.1
+      refine le_iSup_of_le 0 (le_iSup_of_le ⟨0, by positivity⟩ (le_of_eq ?_))
+      simp
+    set k : ℕ → ℕ := fun n => ⌊t * 2 ^ n / T⌋₊ with hk
+    set s : ℕ → ℝ := fun n => ((k n : ℕ) : ℝ) * T / 2 ^ n with hs
+    have hkle : ∀ n, (k n : ℝ) ≤ t * 2 ^ n / T := fun n =>
+      Nat.floor_le (by have := ht.1; positivity)
+    have hklt : ∀ n, t * 2 ^ n / T < k n + 1 := fun n => Nat.lt_floor_add_one _
+    have hkn : ∀ n, k n < 2 ^ n + 1 := by
+      intro n
+      have h1 : t * 2 ^ n / T ≤ 2 ^ n := by
+        rw [div_le_iff₀ hT0]
+        nlinarith [ht.2, pow_pos (two_pos : (0 : ℝ) < 2) n]
+      have h2 : (k n : ℝ) ≤ 2 ^ n := (hkle n).trans h1
+      exact_mod_cast Nat.lt_succ_of_le (by exact_mod_cast h2)
+    have hsup : ∀ n, s n ≤ t := fun n => by
+      have := hkle n
+      simp only [hs]
+      rw [le_div_iff₀ hT0] at this
+      rw [div_le_iff₀ (by positivity)]
+      linarith
+    have hslo : ∀ n, t - T / 2 ^ n ≤ s n := fun n => by
+      have := hklt n
+      rw [div_lt_iff₀ hT0] at this
+      simp only [hs]
+      rw [sub_le_iff_le_add, ← add_div, le_div_iff₀ (by positivity)]
+      nlinarith
+    have hmem : ∀ n, s n ∈ Icc 0 T := fun n => ⟨by positivity, (hsup n).trans ht.2⟩
+    have hT2 : Tendsto (fun n : ℕ => T / 2 ^ n) atTop (𝓝 0) := by
+      simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+        (by norm_num)).const_mul T |>.congr fun n => by rw [div_pow, one_pow]; ring
+    have hst : Tendsto s atTop (𝓝 t) := by
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le ?_ tendsto_const_nhds hslo hsup
+      simpa using tendsto_const_nhds.sub hT2
+    have hlim : Tendsto (fun n => ‖f (s n)‖ₑ ^ 2) atTop (𝓝 (‖f t‖ₑ ^ 2)) := by
+      have hc := (hf t ht).tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hst,
+        Eventually.of_forall hmem⟩)
+      exact ((ENNReal.continuous_pow 2).tendsto _).comp (continuous_enorm.tendsto _ |>.comp hc)
+    refine le_of_tendsto' hlim fun n => ?_
+    exact le_iSup_of_le n (le_iSup_of_le ⟨k n, hkn n⟩ le_rfl)
+  · have hj : ((j : ℕ) : ℝ) ≤ 2 ^ n := by
+      have := Nat.lt_succ_iff.mp j.2
+      exact_mod_cast this
+    refine le_iSup₂_of_le (((j : ℕ) : ℝ) * T / 2 ^ n) ⟨by positivity, ?_⟩ le_rfl
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith
 
 /-- **Subgoal** (L2.BDG, the dyadic maxima increase with `n`; the grids are nested). -/
 theorem monotone_iSup_dyadic (f : ℝ → ℝ) :
@@ -1348,10 +1399,12 @@ theorem isProgressive_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd
   beta_reduce
   by_cases hv : v ∈ Ioc (max ((p.1 : ℝ) - 1 / n) 0) p.1
   · have hvI : v ∈ Icc 0 r := ⟨(le_max_right _ _).trans hv.1.le, hv.2.trans p.1.2.2⟩
-    rw [indicator_of_mem hv, indicator_of_mem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
+    rw [indicator_of_mem hv,
+      indicator_of_mem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
       max ((q.1.1 : ℝ) - 1 / n) 0 < q.2 ∧ q.2 ≤ q.1.1}) (show (p, v) ∈ _ from hv)]
     simp [projIcc_of_mem hr hvI]
-  · rw [indicator_of_notMem hv, indicator_of_notMem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
+  · rw [indicator_of_notMem hv,
+      indicator_of_notMem (s := {q : (Icc (0:ℝ) r × CanonicalWienerSpace d T) × ℝ |
       max ((q.1.1 : ℝ) - 1 / n) 0 < q.2 ∧ q.2 ≤ q.1.1}) (show (p, v) ∉ _ from hv)]
 
 /-- **Subgoal** (L2.E, the moving average keeps the bound `C`). -/
@@ -1403,7 +1456,8 @@ theorem continuous_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
       simp only [hGdef]
       rw [intervalIntegral.integral_interval_sub_left (hkI _ _) (hkI _ _)]
     rw [this]
-    exact (continuous_const (y := (n : ℝ))).smul ((hprim.comp (continuous_id.max continuous_const)).sub
+    exact (continuous_const (y := (n : ℝ))).smul
+      ((hprim.comp (continuous_id.max continuous_const)).sub
       (hprim.comp ((continuous_id.sub continuous_const).max continuous_const)))
   refine hG.continuousAt.congr ?_
   have hnb : ∀ᶠ u in 𝓝 u₀, u < |u₀| + 1 := by
