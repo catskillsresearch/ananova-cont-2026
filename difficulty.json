@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T13:30:51Z",
+ "updated": "2026-12-01T13:32:29Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -14,7 +14,7 @@
    "T2": 1,
    "T3": 8,
    "T4": 13,
-   "T5": 13
+   "T5": 12
   }
  },
  "open": [
@@ -565,15 +565,15 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
-   "score": 80.7,
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
+   "score": 85.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "157 tokens; 3 binders; cites 0; heavy: AM71; cites literature/standard",
+   "reason": "88 tokens; 6 binders; cites 3; heavy: AM71; cites literature/standard",
    "features": {
-    "tokens": 157,
-    "binders": 3,
-    "uses": 0,
+    "tokens": 88,
+    "binders": 6,
+    "uses": 3,
     "deep": 0,
     "heavy": [
      "AM71"
@@ -582,7 +582,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
@@ -1020,12 +1020,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 32 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 31 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 32,
+    "deep": 31,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1136,15 +1136,15 @@
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
-   "score": 80.5,
+   "score": 79.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "36 tokens; 2 binders; cites 5; 1 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+   "reason": "36 tokens; 2 binders; cites 5; heavy: AM71, equilibrium; cites literature/standard",
    "features": {
     "tokens": 36,
     "binders": 2,
     "uses": 5,
-    "deep": 1,
+    "deep": 0,
     "heavy": [
      "AM71",
      "equilibrium"
@@ -1160,12 +1160,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 30 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 29 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1174,36 +1174,16 @@
    "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
-   "score": 85.7,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "88 tokens; 6 binders; cites 3; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 88,
-    "binders": 6,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν"
-  },
-  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 30 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 29 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 30,
+    "deep": 29,
     "heavy": [
      "estimate (3"
     ],
@@ -1218,12 +1198,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 29 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 28 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 29,
+    "deep": 28,
     "heavy": [
      "AM71"
     ],
@@ -1238,12 +1218,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 34 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 33 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 34,
+    "deep": 33,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1256,12 +1236,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 36 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 35 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 36,
+    "deep": 35,
     "heavy": [
      "Itô integral"
     ],

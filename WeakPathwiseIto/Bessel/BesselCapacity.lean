@@ -951,7 +951,112 @@ theorem lintegral_besselKernel_reflect_le {α : ℝ} (hα : 0 < α) {e : Rd d} (
     (hx : c ≤ ⟪x, e⟫) :
     ∫⁻ y, ENNReal.ofReal (besselKernel d α (x - (2 * (⟪x, e⟫ - c)) • e - y)) * f y ≤
       ∫⁻ y, ENNReal.ofReal (besselKernel d α (x - y)) * f y := by
-  sorry
+  have hee : ⟪e, e⟫ = 1 := by rw [real_inner_self_eq_norm_sq, he]; norm_num
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d α z) :=
+    (lowerSemicontinuous_besselKernel hα).measurable
+  have hgn : ∀ v w : Rd d, ‖v‖ = ‖w‖ → besselKernel d α v = besselKernel d α w := by
+    intro v w h; simp only [besselKernel, h]
+  -- step 1: the reflection `R y = y - 2⟪y, e⟫ e` is a linear isometry, `σ y = R y + 2c e`
+  let Rl : Rd d →ₗ[ℝ] Rd d :=
+    { toFun := fun y => y - (2 * ⟪y, e⟫) • e
+      map_add' := fun y z => by simp only [inner_add_left]; module
+      map_smul' := fun r y => by simp only [real_inner_smul_left, RingHom.id_apply]; module }
+  have hRl : ∀ y, Rl y = y - (2 * ⟪y, e⟫) • e := fun y => rfl
+  have hRinv : ∀ y, Rl (Rl y) = y := fun y => by
+    simp only [hRl, inner_sub_left, real_inner_smul_left, hee]; module
+  have hRnorm : ∀ y, ‖Rl y‖ = ‖y‖ := fun y => by
+    have h2 : ‖Rl y‖ ^ 2 = ‖y‖ ^ 2 := by
+      rw [hRl, norm_sub_sq_real, norm_smul, real_inner_smul_right, he, Real.norm_eq_abs]
+      rw [mul_one, sq_abs]; ring
+    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
+  let R : Rd d ≃ₗᵢ[ℝ] Rd d :=
+    { LinearEquiv.ofInvolutive Rl hRinv with norm_map' := hRnorm }
+  set σ : Rd d → Rd d := fun y => y - (2 * (⟪y, e⟫ - c)) • e with hσ
+  have hσR : ∀ y, σ y = R y + (2 * c) • e := fun y => by
+    show _ = Rl y + _
+    simp only [hσ, hRl]; module
+  have hσmp : MeasurePreserving σ volume volume := by
+    have : σ = (fun y => y + (2 * c) • e) ∘ R := funext hσR
+    rw [this]
+    exact (measurePreserving_add_right volume ((2 * c) • e)).comp R.measurePreserving
+  have hσin : ∀ y, ⟪σ y, e⟫ = 2 * c - ⟪y, e⟫ := fun y => by
+    simp only [hσ, inner_sub_left, real_inner_smul_left, hee]; ring
+  have hσσ : ∀ y, σ (σ y) = y := fun y => by
+    simp only [hσ, inner_sub_left, real_inner_smul_left, hee]; module
+  have hσdist : ∀ y z, ‖σ y - σ z‖ = ‖y - z‖ := fun y z => by
+    rw [hσR, hσR, add_sub_add_right_eq_sub, ← map_sub, LinearIsometryEquiv.norm_map]
+  set x' := σ x with hx'
+  show ∫⁻ y, ENNReal.ofReal (besselKernel d α (x' - y)) * f y ≤ _
+  -- step 2: fold the lower half-space onto the upper one, `∫ F = ∫ (1_P F + 1_Q F ∘ σ)`
+  set P : Set (Rd d) := {y | c ≤ ⟪y, e⟫} with hP
+  set Q : Set (Rd d) := {y | c < ⟪y, e⟫} with hQ
+  have hinm : Measurable fun y : Rd d => ⟪y, e⟫ := measurable_id.inner measurable_const
+  have hPm : MeasurableSet P := measurableSet_le measurable_const hinm
+  have hQm : MeasurableSet Q := measurableSet_lt measurable_const hinm
+  have hσm : Measurable σ := hσmp.measurable
+  have hfold : ∀ F : Rd d → ℝ≥0∞, Measurable F →
+      ∫⁻ y, F y = ∫⁻ y, (P.indicator F y + Q.indicator (F ∘ σ) y) := by
+    intro F hF
+    rw [lintegral_add_left (hF.indicator hPm), lintegral_indicator hPm,
+      ← lintegral_add_compl F hPm, ← lintegral_indicator hPm.compl,
+      ← hσmp.lintegral_comp (hF.indicator hPm.compl)]
+    congr 1
+    refine lintegral_congr fun w => ?_
+    have hiff : σ w ∈ Pᶜ ↔ w ∈ Q := by
+      simp only [hP, hQ, mem_compl_iff, Set.mem_ofPred_eq, not_le, hσin]
+      constructor <;> intro h <;> linarith
+    by_cases hw : w ∈ Q
+    · rw [indicator_of_mem (hiff.2 hw), indicator_of_mem hw]; rfl
+    · rw [indicator_of_notMem (fun h => hw (hiff.1 h)), indicator_of_notMem hw]
+  have hF1 : Measurable fun y => ENNReal.ofReal (besselKernel d α (x' - y)) * f y :=
+    (hgm.comp (measurable_const.sub measurable_id)).mul hf
+  have hF2 : Measurable fun y => ENNReal.ofReal (besselKernel d α (x - y)) * f y :=
+    (hgm.comp (measurable_const.sub measurable_id)).mul hf
+  rw [hfold _ hF1, hfold _ hF2]
+  -- step 3: pair `y` with `σ y`: `(a - b)(f y - f(σ y)) ≥ 0`
+  have : Nontrivial (Rd d) :=
+    ⟨⟨e, 0, fun h => by rw [h, norm_zero] at he; exact zero_ne_one he⟩⟩
+  have hne : ∀ᵐ y : Rd d, y ≠ x := by
+    rw [ae_iff]; simp only [not_not, ofPred_eq_eq_singleton]; exact measure_singleton x
+  refine lintegral_mono_ae ?_
+  filter_upwards [hfs, hne] with y hy hyx
+  have hba : ∀ hyP : c ≤ ⟪y, e⟫, ENNReal.ofReal (besselKernel d α (x' - y)) ≤
+      ENNReal.ofReal (besselKernel d α (x - y)) := by
+    intro hyP
+    refine ENNReal.ofReal_le_ofReal (besselKernel_le_of_norm_le hα (sub_ne_zero.2 hyx.symm) ?_)
+    have hxy : x' - y = (x - y) - (2 * (⟪x, e⟫ - c)) • e := by
+      simp only [hx', hσ]; abel
+    have h2 : ‖x - y‖ ^ 2 ≤ ‖x' - y‖ ^ 2 := by
+      rw [hxy, norm_sub_sq_real (x - y) ((2 * (⟪x, e⟫ - c)) • e), norm_smul,
+        real_inner_smul_right, he, inner_sub_left,
+        Real.norm_eq_abs, mul_one, sq_abs]
+      nlinarith
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
+  have h1σ : besselKernel d α (x' - σ y) = besselKernel d α (x - y) :=
+    hgn _ _ (by rw [hx', hσdist])
+  have h2σ : besselKernel d α (x - σ y) = besselKernel d α (x' - y) := hgn _ _ (by
+    conv_lhs => rw [← hσσ x]
+    rw [hσdist])
+  by_cases hyQ : y ∈ Q
+  · have hyQ' : c < ⟪y, e⟫ := hyQ
+    have hyP : y ∈ P := show c ≤ ⟪y, e⟫ from hyQ'.le
+    rw [indicator_of_mem hyP, indicator_of_mem hyP, indicator_of_mem hyQ, indicator_of_mem hyQ]
+    simp only [Function.comp_apply, h1σ, h2σ]
+    have hfσ : f (σ y) ≤ f y := hy hyP
+    obtain ⟨δ, hδ⟩ := exists_add_of_le (hba hyP)
+    obtain ⟨η, hη⟩ := exists_add_of_le hfσ
+    rw [hδ, hη]
+    calc ENNReal.ofReal (besselKernel d α (x' - y)) * (f (σ y) + η) +
+          (ENNReal.ofReal (besselKernel d α (x' - y)) + δ) * f (σ y)
+        ≤ ENNReal.ofReal (besselKernel d α (x' - y)) * (f (σ y) + η) +
+          (ENNReal.ofReal (besselKernel d α (x' - y)) + δ) * f (σ y) + δ * η := le_self_add
+      _ = (ENNReal.ofReal (besselKernel d α (x' - y)) + δ) * (f (σ y) + η) +
+          ENNReal.ofReal (besselKernel d α (x' - y)) * f (σ y) := by ring
+  · rw [indicator_of_notMem hyQ, indicator_of_notMem hyQ, add_zero, add_zero]
+    by_cases hyP : y ∈ P
+    · rw [indicator_of_mem hyP, indicator_of_mem hyP]
+      exact mul_le_mul_left (hba hyP) _
+    · rw [indicator_of_notMem hyP, indicator_of_notMem hyP]
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71]
 Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3`

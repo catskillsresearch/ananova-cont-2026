@@ -929,6 +929,7 @@ Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le -hard
 Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
 Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
 Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le
@@ -1006,6 +1007,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
