@@ -1948,12 +1948,11 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
-Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two -hard-> Bessel.Theorem26Steps
@@ -2004,7 +2003,6 @@ Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq -uses-> Bessel.T
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
-Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport -hard-> Bessel.Theorem26Steps
@@ -2296,7 +2294,6 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTruncation_mul
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation
-Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le

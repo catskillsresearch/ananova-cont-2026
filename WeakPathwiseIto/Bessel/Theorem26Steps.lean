@@ -5091,11 +5091,42 @@ theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 
       MemLp (rieszTransform d j f) (ENNReal.ofReal p) ∧
         eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
           C * eLpNorm f (ENNReal.ofReal p) volume := by
-  have := @eLpNorm_rieszTransform_le_of_le_two
-  have := @eLpNorm_rieszTransform_le_of_two_le
-  have := @exists_schwartz_tendsto
-  have := @rieszKernel_bounds
-  sorry
+  obtain ⟨C, hC⟩ := eLpNorm_nontangentialSup_le_memLp hd j hp
+  refine ⟨C, fun f hf => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set T : ℝ → Rd d → ℝ := fun R y => c *
+    ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (y - z) with hT
+  have hpos : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] 0) :=
+    tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
+      Eventually.of_forall fun n => by simp only [mem_Ioi]; positivity⟩
+  have hae : ∀ᵐ x ∂volume, Tendsto (fun n : ℕ => T (1 / ((n : ℝ) + 1)) x) atTop
+      (𝓝 (rieszTransform d j f x)) := by
+    filter_upwards [ae_exists_tendsto_rieszTruncation hd j hp hf] with x ⟨L, hL⟩
+    have hR : rieszTransform d j f x = L := hL.limUnder_eq
+    rw [hR]
+    exact hL.comp hpos
+  have hm : ∀ n : ℕ, AEStronglyMeasurable (T (1 / ((n : ℝ) + 1))) volume := fun n =>
+    aestronglyMeasurable_rieszTruncation j _ hf.aestronglyMeasurable
+  have hRm : AEStronglyMeasurable (rieszTransform d j f) volume :=
+    aestronglyMeasurable_of_tendsto_ae atTop hm hae
+  have hb : ∀ n : ℕ, eLpNorm (T (1 / ((n : ℝ) + 1))) (ENNReal.ofReal p) volume ≤
+      C * eLpNorm f (ENNReal.ofReal p) volume := by
+    intro n
+    have hr : (0 : ℝ) < 1 / ((n : ℝ) + 1) / 2 := by positivity
+    refine le_trans ?_ (hC _ hr f hf)
+    refine eLpNorm_mono_enorm (hm n) fun x => ?_
+    rw [enorm_eq_self]
+    have hlt : 1 / ((n : ℝ) + 1) / 2 < 1 / ((n : ℝ) + 1) := by
+      have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+      linarith
+    exact le_iSup_of_le (1 / ((n : ℝ) + 1)) (le_iSup_of_le hlt (le_iSup_of_le x
+      (le_iSup_of_le (Metric.mem_ball_self (by positivity)) le_rfl)))
+  have hle : eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
+      C * eLpNorm f (ENNReal.ofReal p) volume := by
+    refine (Lp.eLpNorm_lim_le_liminf_eLpNorm hm _ hRm hae).trans ?_
+    refine (liminf_le_liminf (Eventually.of_forall hb)).trans ?_
+    rw [liminf_const]
+  exact ⟨hle.trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hf.eLpNorm_lt_top), hle⟩
 
 /-- **Subgoal** (Theorem 2.6, T2.10: `R_j` is linear on `L^p`). -/
 theorem rieszTransform_add {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
