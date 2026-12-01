@@ -1221,10 +1221,14 @@ theorem hitProb_le_eqPotT {U : Set (Rd d)} (hU : IsOpen U) (y : Rd d) :
 /-- **Subgoal** (Thm 4.2.1 route, E5): the equilibrium potential of an open set is
 measurable in the starting point. -/
 theorem measurable_eqPotT {U : Set (Rd d)} (hU : IsOpen U) : Measurable (eqPotT (d := d) T U) := by
-  have := @measurable_lintegral_P
-  have := @measurableSet_hitEvent
-  have := @measurable_firstHit
-  sorry
+  have hf : Measurable ((hitEvent d T U).indicator
+      fun ω => ENNReal.ofReal (Real.exp (-firstHit U ω))) :=
+    (ENNReal.measurable_ofReal.comp
+      (Real.measurable_exp.comp (measurable_firstHit hU).neg)).indicator (measurableSet_hitEvent hU)
+  have := measurable_lintegral_P hf
+  convert this using 1
+  funext y
+  rw [eqPotT, lintegral_indicator (measurableSet_hitEvent hU)]
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, E6): for `1`-excessive `v`, `e^{-t} v(B_t)` is a
 `ℙ_y`-supermartingale for the natural filtration (Markov property). -/

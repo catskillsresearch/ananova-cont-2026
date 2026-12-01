@@ -63,6 +63,21 @@ def col(v):
 cols = max((col(v) for v in shown), default=0)
 print(f"board view: {cols} visible columns (longest Hide Done path), {len(shown)} shown, "
       f"{comps} components, {len(bad)} gray nodes without a green upstream")
+succv = defaultdict(set)
+for v, us in pred.items():
+    for u in us:
+        succv[u].add(v)
+height = {}
+def ht(v):
+    """Number of visible nodes on the longest visible path starting at `v`."""
+    if v not in height:
+        height[v] = 0
+        height[v] = 1 + max((ht(w) for w in succv[v]), default=0)
+    return height[v]
+left = sorted((v for v in shown if col(v) == 1), key=lambda v: (-ht(v), v))
+print("leftmost column (chain length through node):")
+for v in left:
+    print(f"  {ht(v):3d}  {status[v]:8s} {v}")
 for v in bad:
     print("  NO GREEN UPSTREAM:", v)
 sys.exit(1 if bad else 0)
