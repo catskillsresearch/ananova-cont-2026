@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T22:40:58Z",
+ "updated": "2026-12-01T22:41:18Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 32,
  "counts": {
-  "open": 18,
+  "open": 17,
   "blocked": 21,
   "provisional": 11,
-  "done": 1300
+  "done": 1301
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 6,
   "provisional": 7,
-  "done": 87
+  "done": 88
  },
  "subgoalCounts": {
   "open": 17,
@@ -7313,9 +7313,9 @@
     "theorem": 10
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
@@ -7330,7 +7330,7 @@
     "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
@@ -13013,7 +13013,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -13168,7 +13167,6 @@
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.SecondMoment",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
@@ -13340,7 +13338,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.SecondMoment"
    ],
    "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -13546,7 +13543,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.SecondMoment"
    ],
@@ -13605,7 +13601,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.SecondMoment"
    ],
@@ -13651,7 +13646,6 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [
-    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.SecondMoment"

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:40:58Z  
-**`sorry` occurrences:** 32 · 18 open · 21 blocked · 1300 done + 11 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 6, 'provisional': 7, 'done': 87} · subgoals {'open': 17, 'blocked': 15, 'provisional': 4, 'done': 1213} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:41:18Z  
+**`sorry` occurrences:** 32 · 17 open · 21 blocked · 1301 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 17, 'blocked': 15, 'provisional': 4, 'done': 1213} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,9 +23,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-| Module | Paper | `sorry` | Holes |
-|---|---|---|---|
-| `Bessel.FiniteEnergy` |  | 0 | (review → VERIFIED) |
+_None._
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1329,9 +1327,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | done | `Bessel.Capacitability` |  | 0 |  |
-| open | `Bessel.FiniteEnergy` |  | 0 |  |
+| done | `Bessel.FiniteEnergy` |  | 0 |  |
 | done | `Bessel.HittingSteps` |  | 0 |  |
-| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.FiniteEnergy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
+| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | blocked | `Bessel.SecondMoment` |  | 6 | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation`, `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le`, `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq`, `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le`, `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy`, `Bessel.SecondMoment::brownianHitting.measure_visit_pos` |
