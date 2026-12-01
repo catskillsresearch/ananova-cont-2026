@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:15:46Z",
+ "updated": "2026-12-01T08:16:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 79,
+ "sorryCount": 78,
  "counts": {
-  "open": 29,
+  "open": 28,
   "blocked": 60,
   "provisional": 18,
-  "done": 962
+  "done": 963
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 29,
+  "open": 28,
   "blocked": 50,
   "provisional": 8,
-  "done": 884
+  "done": 885
  },
  "untagged": [],
  "legend": {
@@ -19526,7 +19526,6 @@
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-    "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Theorem52"
    ],
@@ -19916,10 +19915,9 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
     "exists_polar_E1",
-    "exists_isLocalItoIntegral",
     "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub",
     "ae_tendsto_sup_stopped"
@@ -20026,12 +20024,11 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-    "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "5 sorry: exists_polar_E1, exists_isLocalItoIntegral, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
+   "detail": "4 sorry: exists_polar_E1, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20883,10 +20880,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_isLocalItoIntegral"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20895,11 +20890,10 @@
    "doc": "**Subgoal** (P53.C, the local Itô integral `J`): if `E ∫_0^{T∧τ_R} |G(B(s))|² ds < ∞` for every `R ≥ 1`, the stopped stochastic integrals `J^R(t) := ∫_0^{t∧τ_R} G(B(s)) dB(s)` are well defined, consistent under stopping, and (`τ_R ↑ ∞`) define the local Itô integral `J(t) = ∫_0^t G(B(s)) dB(s)`, `t ∈ [0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20920,30 +20914,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 78.2,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; heavy: Itô integral",
-    "features": {
-     "tokens": 73,
-     "binders": 4,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "Itô integral"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
@@ -92303,7 +92275,7 @@
    "T2": 1,
    "T3": 9,
    "T4": 14,
-   "T5": 5
+   "T5": 4
   },
   "blocked": {
    "T1": 0,

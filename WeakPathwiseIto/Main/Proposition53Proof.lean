@@ -1101,12 +1101,29 @@ theorem exists_isLocalItoIntegral (x₀ : Rd d) {G : Rd d → Rd d} (hG : Measur
         ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J := by
-  have := @isProgressive_stoppedIntegrand
-  have := @itoL2.exists_continuous_isL2ItoIntegral
-  have := @ae_stopped_consistent
-  have := @exists_glued
-  have := @exists_exitTime_eq_top
-  sorry
+  -- the stopped integrals `J^R`, in continuous versions
+  have hex : ∀ R : ℕ, ∃ JR : ℝ → CanonicalWienerSpace d T → ℝ, 1 ≤ R →
+      (∀ t ∈ Icc 0 T, IsL2ItoIntegral x₀
+        (stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R) t (JR t)) ∧
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => JR t ω) (Icc 0 T) := by
+    intro R
+    by_cases hR : 1 ≤ R
+    · obtain ⟨JR, h1, h2⟩ := itoL2.exists_continuous_isL2ItoIntegral x₀
+        (isProgressive_stoppedIntegrand hG R) (h R hR)
+      exact ⟨JR, fun _ => ⟨h1, h2⟩⟩
+    · exact ⟨fun _ _ => 0, fun h' => absurd h' hR⟩
+  choose JR hJR using hex
+  -- consistency under stopping
+  have hcons : ∀ R R' : ℕ, 1 ≤ R → R ≤ R' → ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ∀ t ∈ Icc 0 T, ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω →
+        JR R t ω = JR R' t ω := fun R R' hR hRR' =>
+    ae_stopped_consistent x₀ hG hRR' (hJR R hR).1 (hJR R' (hR.trans hRR')).1 (hJR R hR).2
+      (hJR R' (hR.trans hRR')).2
+  have htop : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∃ R : ℕ, 1 ≤ R ∧
+      CanonicalWienerSpace.exitTime R ω = ⊤ := Eventually.of_forall exists_exitTime_eq_top
+  -- glue
+  obtain ⟨J, hJc, hJ⟩ := exists_glued x₀ JR (fun R hR => (hJR R hR).2) hcons htop
+  exact ⟨J, JR, h, fun R hR => (hJR R hR).1, fun R hR => (hJR R hR).2, hcons, htop, hJc, hJ⟩
 
 /-- **Subgoal** (P53.D, the integrand `g(B(η(u)))` is the elementary integrand on the grid of
 `π`): for each path, `elementaryValue π.t (g(B(t_j)))` agrees with `g(B(η(u)))` for a.e.
