@@ -134,9 +134,11 @@ theorem localMaximal_potential_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
       have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hp0).ne'
         ENNReal.ofReal_ne_top hvL.eLpNorm_lt_top
       rwa [ENNReal.toReal_ofReal hp0.le] at this
-    have hC : ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) ≠ ∞ := by
+    have hC : ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) ≠
+        ∞ := by
       refine ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-        (ENNReal.mul_ne_top ENNReal.ofNat_ne_top (ENNReal.pow_ne_top (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)))) ?_
+        (ENNReal.mul_ne_top ENNReal.ofNat_ne_top
+          (ENNReal.pow_ne_top (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)))) ?_
       exact ENNReal.div_ne_top (ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp))
         (ENNReal.ofReal_pos.2 (by linarith)).ne'
     have hlt : ∫⁻ y, M y ^ p ≠ ∞ :=
@@ -212,7 +214,8 @@ theorem localMaximal_potential_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
 `h ≥ 0` and `λ > 0`, `B_{α,p}({g_α ⋆ h > λ}) ≤ λ^{-p} ‖h‖_p^p` (`h/λ` is feasible). -/
 theorem besselCapacity_superlevel_le {α : ℝ} (hα : α ≠ 0) {p : ℝ} (hp : 1 < p)
     {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h) {c : ℝ} (hc : 0 < c) :
-    besselCapacity d α (ENNReal.ofReal p) {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x} ≤
+    besselCapacity d α (ENNReal.ofReal p)
+        {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d α h x} ≤
       ENNReal.ofReal (c ^ (-p)) * eLpNorm h (ENNReal.ofReal p) volume ^ p := by
   have hp0 : 0 < p := zero_lt_one.trans hp
   have hci : 0 ≤ c⁻¹ := inv_nonneg.2 hc.le
@@ -254,8 +257,16 @@ theorem besselCapacity_maximal_superlevel_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} 
 theorem isNull_limsup_of_summable {α : ℝ} {p : ℝ≥0∞} {S : ℕ → Set (Rd d)}
     (h : ∑' j, besselCapacity d α p (S j) < ∞) :
     besselCapacity.IsNull d α p (Filter.limsup S atTop) := by
-  have := @besselCapacity.iUnion_le
-  sorry
+  -- Step 1: `limsup S ⊆ ⋃_{j} S (j + n)` for every `n`, so the capacity is at most a tail sum.
+  have hle : ∀ n, besselCapacity d α p (Filter.limsup S atTop) ≤
+      ∑' j, besselCapacity d α p (S (j + n)) := fun n => by
+    refine (besselCapacity.mono fun x hx => ?_).trans
+      (besselCapacity.iUnion_le α p fun j => S (j + n))
+    obtain ⟨i, hi, hxi⟩ := frequently_atTop.1 (Filter.mem_limsup_iff_frequently_mem.1 hx) n
+    exact mem_iUnion.2 ⟨i - n, by rwa [Nat.sub_add_cancel hi]⟩
+  -- Step 2: tails of a convergent series tend to `0`.
+  have ht := ENNReal.tendsto_sum_nat_add (fun j => besselCapacity d α p (S j)) h.ne
+  exact le_antisymm (ge_of_tendsto' ht hle) bot_le
 
 /-- **Subgoal** (Theorem 2.9, Lebesgue points from maximal convergence): if continuous `F_j`
 satisfy `M_1|F - F_j|(x) → 0`, then `x` is a Lebesgue point of `F` (with value `lim F_j(x)`). -/
@@ -334,8 +345,8 @@ theorem isLebesguePoint_of_tendsto_maximal {F : Rd d → ℝ} {Fj : ℕ → Rd d
         _ ≤ 2 * ε / 3 := by linarith
     calc L r (F - Fj j) + L r (fun y => Fj j y - c)
         < ENNReal.ofReal (ε / 3) + ENNReal.ofReal (2 * ε / 3) :=
-          ENNReal.add_lt_add_of_lt_of_le (h2.trans_lt ENNReal.ofReal_lt_top).ne ((hbnd j r hr.1 (hr.2.trans_le
-            (min_le_right _ _))).trans_lt hMj) h2
+          ENNReal.add_lt_add_of_lt_of_le (h2.trans_lt ENNReal.ofReal_lt_top).ne
+            ((hbnd j r hr.1 (hr.2.trans_le (min_le_right _ _))).trans_lt hMj) h2
       _ = ENNReal.ofReal ε := by
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
   by_cases hI : ∃ r0 > 0, IntegrableOn F (Metric.ball x r0)
