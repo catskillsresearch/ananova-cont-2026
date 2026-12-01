@@ -996,6 +996,7 @@ Bessel.BesselCapacity::besselCapacity.iUnion_le -uses-> Bessel.Theorem29Steps::t
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel
+Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le
 Bessel.BesselCapacity::besselCapacity.isNull_empty_two -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.isNull_empty_two -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselCapacity::besselCapacity.isNull_empty_two -uses-> Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low
@@ -1134,6 +1135,7 @@ Bessel.BesselKernel::besselKernel.integrable_uncurry -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.fourier_fubini
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.integrable
 Bessel.BesselKernel::besselKernel.integral_comp_div -hard-> Bessel.BesselKernel
+Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le
 Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub
 Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow
 Bessel.BesselKernel::besselKernel.integral_exp_slice -hard-> Bessel.BesselKernel

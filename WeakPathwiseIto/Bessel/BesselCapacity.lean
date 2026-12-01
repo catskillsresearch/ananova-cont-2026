@@ -1801,7 +1801,249 @@ theorem lintegral_ball_besselKernel_le {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ�
     ∀ w : Rd d, 0 < ‖w‖ → ‖w‖ ≤ 1 →
       ∫⁻ x in Metric.ball 0 ‖w‖, ENNReal.ofReal (besselKernel d α x) ≤
         Q * ENNReal.ofReal (‖w‖ ^ d) * ENNReal.ofReal (besselKernel d α w) := by
-  sorry
+  set β : ℝ := (α - d) / 2 with hβ
+  set c : ℝ := ((4 * Real.pi) ^ (α / 2) * Real.Gamma (α / 2))⁻¹ with hc
+  have hc0 : 0 < c := inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by linarith)))
+  set K : Rd d → ℝ → ℝ := fun x δ => Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ with hK
+  set m : ℝ := min 1 (2 ^ (β - 1)) with hm
+  have hm0 : 0 < m := lt_min one_pos (by positivity)
+  set B : ℝ≥0∞ := volume (Metric.ball (0 : Rd d) 1) with hB
+  set Q : ℝ≥0∞ := ENNReal.ofReal (2 / α * Real.exp (Real.pi + 1) / m) +
+    ENNReal.ofReal (Real.exp Real.pi) * B with hQ
+  refine ⟨Q, ENNReal.add_ne_top.2 ⟨ENNReal.ofReal_ne_top,
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne⟩, fun w hw0 hw1 => ?_⟩
+  set R := ‖w‖ with hR
+  have hw : w ≠ 0 := norm_pos_iff.1 hw0
+  have : Nontrivial (Rd d) := ⟨⟨w, 0, hw⟩⟩
+  have hKm : Measurable (Function.uncurry fun x δ => ENNReal.ofReal (K x δ)) := by
+    rw [hK]; fun_prop
+  have hKnn : ∀ x, ∀ δ, 0 < δ → 0 ≤ K x δ := fun x δ hδ =>
+    div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+      (Real.rpow_nonneg hδ.le _)) hδ.le
+  -- step 1: subordination, `g_α(x) = c ∫_0^∞ K(x, δ) dδ` for `x ≠ 0`
+  have hrep : ∀ x : Rd d, x ≠ 0 → ENNReal.ofReal (besselKernel d α x) =
+      ENNReal.ofReal c * ∫⁻ δ in Ioi 0, ENNReal.ofReal (K x δ) := by
+    intro x hx
+    rw [besselKernel, ENNReal.ofReal_mul hc0.le, ofReal_integral_eq_lintegral_ofReal
+      (integrableOn_besselKernel_slice hα hx)
+      ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun δ hδ => hKnn x δ hδ))]
+  have hne : ∀ᵐ x : Rd d, x ≠ 0 := by
+    rw [ae_iff]; simp only [not_not, ofPred_eq_eq_singleton]; exact measure_singleton 0
+  -- step 2: Tonelli
+  have hswap : ∫⁻ x in Metric.ball 0 R, ENNReal.ofReal (besselKernel d α x) =
+      ENNReal.ofReal c * ∫⁻ δ in Ioi 0, ∫⁻ x in Metric.ball 0 R, ENNReal.ofReal (K x δ) := by
+    have hIm : Measurable fun x => ∫⁻ δ in Ioi 0, ENNReal.ofReal (K x δ) :=
+      hKm.lintegral_prod_right'
+    rw [lintegral_congr_ae ((ae_restrict_of_ae hne).mono fun x hx => hrep x hx),
+      lintegral_const_mul _ hIm, lintegral_lintegral_swap hKm.aemeasurable]
+  -- step 3: the inner Gaussian integral, `≤ δ^{d/2}` and `≤ |B_R|`
+  have hinner : ∀ δ, 0 < δ → ∫⁻ x in Metric.ball 0 R, ENNReal.ofReal (K x δ) ≤
+      ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) *
+        min (ENNReal.ofReal (δ ^ ((d : ℝ) / 2))) (volume (Metric.ball (0 : Rd d) R)) := by
+    intro δ hδ
+    have hsplit : ∀ x, ENNReal.ofReal (K x δ) =
+        ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) *
+          ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) := fun x => by
+      rw [← ENNReal.ofReal_mul (by positivity), hK]; congr 1; ring
+    simp_rw [hsplit]
+    rw [lintegral_const_mul _ (by fun_prop)]
+    gcongr
+    refine le_min ?_ ?_
+    · have hg : Integrable (fun x : Rd d => Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) := by
+        refine Integrable.of_integral_ne_zero ?_
+        rw [besselKernel.integral_exp_slice hδ]
+        exact (Real.rpow_pos_of_pos hδ _).ne'
+      calc ∫⁻ x in Metric.ball (0 : Rd d) R, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ))
+          ≤ ∫⁻ x : Rd d, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) :=
+            setLIntegral_le_lintegral _ _
+        _ = _ := by
+          rw [← ofReal_integral_eq_lintegral_ofReal hg
+            (Eventually.of_forall fun x => (Real.exp_pos _).le),
+            besselKernel.integral_exp_slice hδ]
+    · calc ∫⁻ x in Metric.ball (0 : Rd d) R, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ))
+          ≤ ∫⁻ _x in Metric.ball (0 : Rd d) R, 1 := by
+            refine lintegral_mono fun x => ?_
+            rw [← ENNReal.ofReal_one]
+            refine ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.2 ?_)
+            have := Real.pi_pos
+            exact div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg ‖x‖]) hδ.le
+        _ = _ := by rw [setLIntegral_const, one_mul]
+  -- step 4: split `δ < R²` / `δ ≥ R²`
+  have hR2 : 0 < R ^ 2 := by positivity
+  have hsmall : ∫⁻ δ in Ioc 0 (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+      δ ^ β / δ) * ENNReal.ofReal (δ ^ ((d : ℝ) / 2)) ≤ ENNReal.ofReal (2 / α * R ^ α) := by
+    calc _ ≤ ∫⁻ δ in Ioc 0 (R ^ 2), ENNReal.ofReal (δ ^ (α / 2 - 1)) := by
+          refine lintegral_mono_ae ((ae_restrict_mem measurableSet_Ioc).mono fun δ hδ => ?_)
+          have hδ0 : 0 < δ := hδ.1
+          rw [← ENNReal.ofReal_mul (by positivity)]
+          refine ENNReal.ofReal_le_ofReal ?_
+          have he : Real.exp (-δ / (4 * Real.pi)) ≤ 1 :=
+            Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
+          have hp : δ ^ β / δ * δ ^ ((d : ℝ) / 2) = δ ^ (α / 2 - 1) := by
+            rw [div_mul_eq_mul_div, ← Real.rpow_add hδ0, Real.rpow_sub_one hδ0.ne', hβ]
+            congr 2; ring
+          calc Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ * δ ^ ((d : ℝ) / 2)
+              = Real.exp (-δ / (4 * Real.pi)) * (δ ^ β / δ * δ ^ ((d : ℝ) / 2)) := by ring
+            _ ≤ 1 * (δ ^ β / δ * δ ^ ((d : ℝ) / 2)) := by gcongr
+            _ = _ := by rw [one_mul, hp]
+      _ = ENNReal.ofReal (2 / α * R ^ α) := by
+          have hint : IntervalIntegrable (fun δ : ℝ => δ ^ (α / 2 - 1)) volume 0 (R ^ 2) :=
+            intervalIntegral.intervalIntegrable_rpow' (by linarith)
+          rw [← ofReal_integral_eq_lintegral_ofReal
+            ((intervalIntegrable_iff_integrableOn_Ioc_of_le hR2.le).1 hint)
+            ((ae_restrict_mem measurableSet_Ioc).mono fun δ hδ =>
+              Real.rpow_nonneg (le_of_lt hδ.1) _),
+            ← intervalIntegral.integral_of_le hR2.le, integral_rpow (Or.inl (by linarith))]
+          congr 1
+          rw [show α / 2 - 1 + 1 = α / 2 by ring, Real.zero_rpow (by positivity), sub_zero,
+            ← Real.rpow_natCast R 2, ← Real.rpow_mul hw0.le]
+          push_cast
+          rw [show (2 : ℝ) * (α / 2) = α by ring]
+          field_simp
+  have hlarge : ∫⁻ δ in Ioi (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+      δ ^ β / δ) ≤ ENNReal.ofReal (Real.exp Real.pi) * ∫⁻ δ in Ioi 0, ENNReal.ofReal (K w δ) := by
+    calc _ ≤ ∫⁻ δ in Ioi (R ^ 2), ENNReal.ofReal (Real.exp Real.pi) * ENNReal.ofReal (K w δ) := by
+          refine lintegral_mono_ae ((ae_restrict_mem measurableSet_Ioi).mono fun δ hδ => ?_)
+          have hδ0 : 0 < δ := hR2.trans hδ
+          rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+          refine ENNReal.ofReal_le_ofReal ?_
+          have h1 : 1 ≤ Real.exp Real.pi * Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) := by
+            rw [← Real.exp_add, Real.one_le_exp_iff, ← hR]
+            have : R ^ 2 / δ ≤ 1 := (div_le_one hδ0).2 (le_of_lt hδ)
+            have := Real.pi_pos
+            have h3 : -Real.pi * R ^ 2 / δ = -(Real.pi * (R ^ 2 / δ)) := by ring
+            rw [h3]; nlinarith
+          have h0 : 0 ≤ Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ := by positivity
+          calc Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ
+              ≤ (Real.exp Real.pi * Real.exp (-Real.pi * ‖w‖ ^ 2 / δ)) *
+                (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) := le_mul_of_one_le_left h0 h1
+            _ = _ := by rw [hK]; ring
+      _ ≤ ENNReal.ofReal (Real.exp Real.pi) * ∫⁻ δ in Ioi 0, ENNReal.ofReal (K w δ) := by
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+          gcongr
+  -- step 5: lower bound `R^α ≤ e^{π+1} m⁻¹ R^d ∫_0^∞ K(w, δ) dδ` from `δ ∈ [R², 2R²]`
+  have hlow : ENNReal.ofReal (m * R ^ α) ≤ ENNReal.ofReal (Real.exp (Real.pi + 1)) *
+      ENNReal.ofReal (R ^ d) * ∫⁻ δ in Ioi 0, ENNReal.ofReal (K w δ) := by
+    have hpt : ∀ δ ∈ Icc (R ^ 2) (2 * R ^ 2), ENNReal.ofReal (m * R ^ (α - d) / R ^ 2) ≤
+        ENNReal.ofReal (Real.exp (Real.pi + 1)) * ENNReal.ofReal (K w δ) := by
+      intro δ hδ
+      have hδ0 : 0 < δ := hR2.trans_le hδ.1
+      rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+      refine ENNReal.ofReal_le_ofReal ?_
+      set t := δ / R ^ 2 with ht
+      have ht1 : 1 ≤ t := (le_div_iff₀ hR2).2 (by linarith [hδ.1])
+      have ht2 : t ≤ 2 := (div_le_iff₀ hR2).2 hδ.2
+      have hδt : δ = t * R ^ 2 := by rw [ht]; field_simp
+      have hmt : m ≤ t ^ (β - 1) := by
+        rcases le_or_gt 0 (β - 1) with hb | hb
+        · exact (min_le_left _ _).trans (Real.one_le_rpow ht1 hb)
+        · exact (min_le_right _ _).trans (Real.rpow_le_rpow_of_nonpos (by linarith) ht2 hb.le)
+      have e1 : δ ^ β / δ = δ ^ (β - 1) := (Real.rpow_sub_one hδ0.ne' β).symm
+      have e2 : (R ^ 2) ^ (β - 1) = R ^ (α - d) / R ^ 2 := by
+        calc (R ^ 2) ^ (β - 1) = R ^ ((2 : ℝ) * (β - 1)) := by
+              rw [← Real.rpow_natCast R 2, ← Real.rpow_mul hw0.le]; norm_num
+          _ = R ^ ((α - d) - 2) := by congr 1; rw [hβ]; ring
+          _ = R ^ (α - d) / R ^ (2 : ℝ) := Real.rpow_sub hw0 _ _
+          _ = _ := by rw [Real.rpow_two]
+      have hpow : δ ^ β / δ = t ^ (β - 1) * (R ^ (α - d) / R ^ 2) := by
+        rw [e1, hδt, Real.mul_rpow (by linarith) hR2.le, e2]
+      have he : Real.exp (-(Real.pi + 1)) ≤ Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) *
+          Real.exp (-δ / (4 * Real.pi)) := by
+        rw [← Real.exp_add]
+        refine Real.exp_le_exp.2 ?_
+        have hpi := Real.pi_pos
+        have h1 : Real.pi * R ^ 2 / δ ≤ Real.pi := by
+          rw [div_le_iff₀ hδ0]; nlinarith [hδ.1]
+        have h2 : δ / (4 * Real.pi) ≤ 1 := by
+          rw [div_le_one (by positivity)]
+          have : R ^ 2 ≤ 1 := by nlinarith
+          nlinarith [hδ.2, Real.pi_gt_three]
+        have h3 : -Real.pi * ‖w‖ ^ 2 / δ = -(Real.pi * R ^ 2 / δ) := by rw [hR]; ring
+        have h4 : -δ / (4 * Real.pi) = -(δ / (4 * Real.pi)) := by ring
+        rw [h3, h4]; linarith
+      have hRp : 0 ≤ R ^ (α - d) / R ^ 2 := by positivity
+      calc m * R ^ (α - d) / R ^ 2 = m * (R ^ (α - d) / R ^ 2) := by ring
+        _ ≤ t ^ (β - 1) * (R ^ (α - d) / R ^ 2) := by gcongr
+        _ = Real.exp (Real.pi + 1) * Real.exp (-(Real.pi + 1)) * (δ ^ β / δ) := by
+            rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul, hpow]
+        _ ≤ Real.exp (Real.pi + 1) * (Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) *
+            Real.exp (-δ / (4 * Real.pi))) * (δ ^ β / δ) := by gcongr
+        _ = _ := by rw [hK]; ring
+    calc ENNReal.ofReal (m * R ^ α)
+        = ENNReal.ofReal (R ^ d) * (ENNReal.ofReal (m * R ^ (α - d) / R ^ 2) *
+            volume (Icc (R ^ 2) (2 * R ^ 2))) := by
+          rw [Real.volume_Icc, ← ENNReal.ofReal_mul (by positivity),
+            ← ENNReal.ofReal_mul (by positivity)]
+          congr 1
+          rw [Real.rpow_sub hw0, Real.rpow_natCast]
+          field_simp
+          ring
+      _ = ENNReal.ofReal (R ^ d) * ∫⁻ _δ in Icc (R ^ 2) (2 * R ^ 2),
+            ENNReal.ofReal (m * R ^ (α - d) / R ^ 2) := by rw [setLIntegral_const]
+      _ ≤ ENNReal.ofReal (R ^ d) * ∫⁻ δ in Icc (R ^ 2) (2 * R ^ 2),
+            ENNReal.ofReal (Real.exp (Real.pi + 1)) * ENNReal.ofReal (K w δ) := by
+          refine mul_le_mul' le_rfl ?_
+          exact lintegral_mono_ae ((ae_restrict_mem measurableSet_Icc).mono hpt)
+      _ ≤ ENNReal.ofReal (R ^ d) * (ENNReal.ofReal (Real.exp (Real.pi + 1)) *
+            ∫⁻ δ in Ioi 0, ENNReal.ofReal (K w δ)) := by
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+          gcongr
+          exact fun δ (hδ : δ ∈ Icc (R ^ 2) (2 * R ^ 2)) => mem_Ioi.2 (hR2.trans_le hδ.1)
+      _ = _ := by ring
+  -- step 6: assemble
+  have hBR : volume (Metric.ball (0 : Rd d) R) = ENNReal.ofReal (R ^ d) * B := by
+    rw [Measure.addHaar_ball_of_pos _ _ hw0, finrank_euclideanSpace, Fintype.card_fin]
+  set I := ∫⁻ δ in Ioi 0, ENNReal.ofReal (K w δ) with hI
+  have hgw : ENNReal.ofReal (besselKernel d α w) = ENNReal.ofReal c * I := hrep w hw
+  rw [hswap, hgw]
+  have hfirst : ENNReal.ofReal (2 / α * R ^ α) ≤
+      ENNReal.ofReal (2 / α * Real.exp (Real.pi + 1) / m) * ENNReal.ofReal (R ^ d) * I := by
+    calc ENNReal.ofReal (2 / α * R ^ α)
+        = ENNReal.ofReal (2 / α / m) * ENNReal.ofReal (m * R ^ α) := by
+          rw [← ENNReal.ofReal_mul (by positivity)]; congr 1; field_simp
+      _ ≤ ENNReal.ofReal (2 / α / m) * (ENNReal.ofReal (Real.exp (Real.pi + 1)) *
+            ENNReal.ofReal (R ^ d) * I) := mul_le_mul' le_rfl hlow
+      _ = _ := by
+          rw [show 2 / α * Real.exp (Real.pi + 1) / m = 2 / α / m * Real.exp (Real.pi + 1) by
+            ring, ENNReal.ofReal_mul (by positivity)]
+          ring
+  calc ENNReal.ofReal c * ∫⁻ δ in Ioi 0, ∫⁻ x in Metric.ball 0 R, ENNReal.ofReal (K x δ)
+      ≤ ENNReal.ofReal c * ∫⁻ δ in Ioi 0,
+          ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) *
+            min (ENNReal.ofReal (δ ^ ((d : ℝ) / 2))) (volume (Metric.ball (0 : Rd d) R)) := by
+        gcongr ENNReal.ofReal c * ?_
+        exact lintegral_mono_ae ((ae_restrict_mem measurableSet_Ioi).mono hinner)
+    _ ≤ ENNReal.ofReal c * ((∫⁻ δ in Ioc 0 (R ^ 2),
+          ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) *
+            ENNReal.ofReal (δ ^ ((d : ℝ) / 2))) +
+          (∫⁻ δ in Ioi (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ)) *
+            volume (Metric.ball (0 : Rd d) R)) := by
+        gcongr ENNReal.ofReal c * ?_
+        rw [← Ioc_union_Ioi_eq_Ioi hR2.le]
+        refine (lintegral_union_le _ _ _).trans ?_
+        have h1 : ∫⁻ δ in Ioc 0 (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+            δ ^ β / δ) * min (ENNReal.ofReal (δ ^ ((d : ℝ) / 2)))
+              (volume (Metric.ball (0 : Rd d) R)) ≤
+            ∫⁻ δ in Ioc 0 (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) *
+              ENNReal.ofReal (δ ^ ((d : ℝ) / 2)) :=
+          lintegral_mono fun δ => by gcongr; exact min_le_left _ _
+        have h2 : ∫⁻ δ in Ioi (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+            δ ^ β / δ) * min (ENNReal.ofReal (δ ^ ((d : ℝ) / 2)))
+              (volume (Metric.ball (0 : Rd d) R)) ≤
+            (∫⁻ δ in Ioi (R ^ 2), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ)) *
+              volume (Metric.ball (0 : Rd d) R) := by
+          rw [← lintegral_mul_const' _ _ (measure_ball_lt_top.ne)]
+          exact lintegral_mono fun δ => by gcongr; exact min_le_right _ _
+        exact add_le_add h1 h2
+    _ ≤ ENNReal.ofReal c * (ENNReal.ofReal (2 / α * Real.exp (Real.pi + 1) / m) *
+          ENNReal.ofReal (R ^ d) * I +
+          ENNReal.ofReal (Real.exp Real.pi) * I * (ENNReal.ofReal (R ^ d) * B)) := by
+        rw [← hBR]
+        gcongr ENNReal.ofReal c * ?_
+        exact add_le_add (hfirst.trans' hsmall) (mul_le_mul' hlarge le_rfl)
+    _ = Q * ENNReal.ofReal (R ^ d) * (ENNReal.ofReal c * I) := by rw [hQ]; ring
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71]
 Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is
