@@ -9,6 +9,7 @@ public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.MemW2Plus
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
+public import WeakPathwiseIto.Sobolev.Theorem21First
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 
 /-! # Remark 5.4, no automatic implication: subgoal decomposition
@@ -525,10 +526,172 @@ theorem isWeakDerivative_of_smooth_off_zero {d : ℕ} {f : Rd d → ℝ} {a : �
     (hC : ∃ C : ℝ, ∀ x : Rd d, x ≠ 0 → ‖x‖ ≤ 1 → |f x| ≤ C * ‖x‖ ^ (-a)) (i : Fin d)
     (hgl : LocallyIntegrable (fun x => fderiv ℝ f x (Rd.basisVec i))) :
     IsWeakDerivative (Pi.single i 1) f (fun x => fderiv ℝ f x (Rd.basisVec i)) := by
-  have := @exists_shrinking_cutoff
-  have := @integral_fderiv_eq_zero
-  have := @integrableOn_ball_rpow
-  sorry
+  refine ⟨hfl, hgl, fun φ hφ hφc => ?_⟩
+  set e := Rd.basisVec (d := d) i
+  have hord : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  simp only [theorem_2_1_first.testDeriv_single, hord, pow_one, neg_one_mul]
+  obtain ⟨Cf, hCf⟩ := hC
+  obtain ⟨Cη, hη⟩ := exists_shrinking_cutoff d
+  set ε : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 2) with hε_def
+  have hεp : ∀ n, 0 < ε n := fun n => by positivity
+  have hε1 : ∀ n, 2 * ε n ≤ 1 := fun n => by
+    simp only [hε_def]
+    rw [mul_one_div, div_le_one (by positivity)]
+    linarith [n.cast_nonneg (α := ℝ)]
+  choose η hηs hη1 hη0 hηb hηd using fun n => hη (ε n) (hεp n)
+  -- eventually `2 ε_n < r`
+  have hev : ∀ r : ℝ, 0 < r → ∀ᶠ n in atTop, 2 * ε n < r := fun r hr => by
+    obtain ⟨N, hN⟩ := exists_nat_gt (2 / r)
+    refine eventually_atTop.2 ⟨N, fun n hn => ?_⟩
+    have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
+    simp only [hε_def]
+    rw [mul_one_div, div_lt_iff₀ (by positivity)]
+    rw [div_lt_iff₀ hr] at hN
+    nlinarith
+  have hzero : ∀ n x, 2 * ε n < ‖x‖ → η n =ᶠ[𝓝 x] fun _ => 0 := fun n x hx => by
+    filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
+    exact hη0 n y hy.le
+  have hd0 : Nonempty (Fin d) := ⟨i⟩
+  have hae : ∀ᵐ x : Rd d, x ≠ 0 := by
+    rw [ae_iff]; simp [measure_singleton]
+  have hetop : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  have he1 : ‖e‖ = 1 := by simp [e, Rd.basisVec]
+  obtain ⟨M, hM⟩ := hφ.continuous.bounded_above_of_compact_support hφc
+  -- the cut-off test functions `ψ_n = (1 - η_n) φ`
+  set ψ : ℕ → Rd d → ℝ := fun n x => (1 - η n x) * φ x with hψ_def
+  have hψs : ∀ n, ContDiff ℝ 1 (ψ n) := fun n =>
+    ((contDiff_const.sub (hηs n)).mul hφ).of_le hetop
+  have hψc : ∀ n, HasCompactSupport (ψ n) := fun n => hφc.mul_left
+  have hψ0 : ∀ n x, ‖x‖ < ε n → ψ n x = 0 := fun n x hx => by
+    simp [hψ_def, hη1 n x hx.le]
+  have hibp := fun n => integral_mul_fderiv_of_vanish hf hfl i hgl (hψs n) (hψc n) (hεp n)
+    (hψ0 n)
+  have hdψ : ∀ n x, fderiv ℝ (ψ n) x e =
+      -(fderiv ℝ (η n) x e * φ x) + (1 - η n x) * fderiv ℝ φ x e := fun n x => by
+    have h1 : DifferentiableAt ℝ (fun y => 1 - η n y) x :=
+      (differentiableAt_const _).sub (((hηs n).differentiable (by simp)) x)
+    rw [hψ_def, fderiv_fun_mul h1 ((hφ.differentiable (by simp)) x), fderiv_const_sub]
+    simp only [add_apply, smul_apply, smul_eq_mul, neg_apply]
+    ring
+  have hcφ : Continuous fun x => fderiv ℝ φ x e :=
+    ((hφ.of_le hetop).continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hkφ : HasCompactSupport fun x => fderiv ℝ φ x e :=
+    (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L e) (by simp)
+  have hcη : ∀ n, Continuous fun x => fderiv ℝ (η n) x e := fun n =>
+    (((hηs n).of_le hetop).continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have IA : Integrable fun x => f x * fderiv ℝ φ x e := by
+    simpa [smul_eq_mul, mul_comm] using hfl.integrable_smul_left_of_hasCompactSupport hcφ hkφ
+  have IB : ∀ n, Integrable fun x => f x * (η n x * fderiv ℝ φ x e) := fun n => by
+    simpa [smul_eq_mul, mul_comm] using hfl.integrable_smul_left_of_hasCompactSupport
+      ((hηs n).continuous.mul hcφ) hkφ.mul_left
+  have IC : ∀ n, Integrable fun x => f x * (φ x * fderiv ℝ (η n) x e) := fun n => by
+    simpa [smul_eq_mul, mul_comm] using hfl.integrable_smul_left_of_hasCompactSupport
+      (hφ.continuous.mul (hcη n)) hφc.mul_right
+  have hsplit : ∀ n, ∫ x, f x * fderiv ℝ φ x e =
+      -(∫ x, fderiv ℝ f x e * ψ n x) + (∫ x, f x * (η n x * fderiv ℝ φ x e)) +
+        ∫ x, f x * (φ x * fderiv ℝ (η n) x e) := fun n => by
+    have h : ∫ x, f x * fderiv ℝ (ψ n) x e = -∫ x, fderiv ℝ f x e * ψ n x := hibp n
+    have hfun : (fun x => f x * fderiv ℝ (ψ n) x e) = fun x =>
+        f x * fderiv ℝ φ x e - f x * (η n x * fderiv ℝ φ x e) -
+          f x * (φ x * fderiv ℝ (η n) x e) := funext fun x => by rw [hdψ]; ring
+    have IAB : Integrable fun x => f x * fderiv ℝ φ x e - f x * (η n x * fderiv ℝ φ x e) :=
+      IA.sub (IB n)
+    rw [hfun, integral_sub IAB (IC n), integral_sub IA (IB n)] at h
+    linarith
+  have hlim0 : ∀ x : Rd d, x ≠ 0 → ∀ᶠ n in atTop, η n x = 0 ∧ fderiv ℝ (η n) x = 0 :=
+    fun x hx => (hev ‖x‖ (norm_pos_iff.2 hx)).mono fun n hn =>
+      ⟨(hzero n x hn).eq_of_nhds, by rw [(hzero n x hn).fderiv_eq]; simp⟩
+  have hη1' : ∀ n x, ‖1 - η n x‖ ≤ 1 := fun n x => by
+    rw [Real.norm_eq_abs, abs_le]
+    constructor <;> linarith [(hηb n x).1, (hηb n x).2]
+  have hη2' : ∀ n x, ‖η n x‖ ≤ 1 := fun n x => by
+    rw [Real.norm_eq_abs, abs_le]
+    constructor <;> linarith [(hηb n x).1, (hηb n x).2]
+  have ID : ∀ n, Integrable fun x => fderiv ℝ f x e * ψ n x := fun n => by
+    simpa [smul_eq_mul, mul_comm] using hgl.integrable_smul_left_of_hasCompactSupport
+      (hψs n).continuous (hψc n)
+  have ID0 : Integrable fun x => fderiv ℝ f x e * φ x := by
+    simpa [smul_eq_mul, mul_comm] using hgl.integrable_smul_left_of_hasCompactSupport
+      hφ.continuous hφc
+  have LD : Tendsto (fun n => ∫ x, fderiv ℝ f x e * ψ n x) atTop
+      (𝓝 (∫ x, fderiv ℝ f x e * φ x)) := by
+    refine tendsto_integral_of_dominated_convergence (fun x => ‖fderiv ℝ f x e * φ x‖)
+      (fun n => (ID n).aestronglyMeasurable) ID0.norm (fun n => ae_of_all _ fun x => ?_)
+      (hae.mono fun x hx => tendsto_const_nhds.congr'
+        ((hlim0 x hx).mono fun n hn => by simp [hψ_def, hn.1]))
+    simp only [hψ_def, norm_mul]
+    exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (norm_nonneg _) (hη1' n x))
+      (norm_nonneg _)
+  have LB : Tendsto (fun n => ∫ x, f x * (η n x * fderiv ℝ φ x e)) atTop (𝓝 0) := by
+    have := tendsto_integral_of_dominated_convergence (fun x => ‖f x * fderiv ℝ φ x e‖)
+      (fun n => (IB n).aestronglyMeasurable) IA.norm (fun n => ae_of_all _ fun x => by
+        simp only [norm_mul]
+        exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (norm_nonneg _) (hη2' n x))
+          (norm_nonneg _))
+      (F := fun n x => f x * (η n x * fderiv ℝ φ x e)) (f := fun _ => 0)
+      (hae.mono fun x hx => tendsto_const_nhds.congr'
+        ((hlim0 x hx).mono fun n hn => by simp [hn.1]))
+    simpa using this
+  set Cf' := max Cf 0
+  set Cη' := max Cη 0
+  set M' := max M 0
+  have hCf0 : 0 ≤ Cf' := le_max_right _ _
+  have hCη0 : 0 ≤ Cη' := le_max_right _ _
+  have hM0 : 0 ≤ M' := le_max_right _ _
+  set K := Cf' * M' * (2 * Cη')
+  have hK0 : 0 ≤ K := by positivity
+  have hbint : Integrable fun x : Rd d =>
+      K * (Metric.ball (0 : Rd d) 2).indicator (fun x => ‖x‖ ^ (-(a + 1))) x :=
+    ((integrableOn_ball_rpow (d := d) (a := a + 1) ha 2).integrable_indicator
+      Metric.isOpen_ball.measurableSet).const_mul K
+  have LC : Tendsto (fun n => ∫ x, f x * (φ x * fderiv ℝ (η n) x e)) atTop (𝓝 0) := by
+    have := tendsto_integral_of_dominated_convergence
+      (fun x : Rd d => K * (Metric.ball (0 : Rd d) 2).indicator (fun x => ‖x‖ ^ (-(a + 1))) x)
+      (fun n => (IC n).aestronglyMeasurable) hbint (fun n => hae.mono fun x hx => ?_)
+      (F := fun n x => f x * (φ x * fderiv ℝ (η n) x e)) (f := fun _ => 0)
+      (hae.mono fun x hx => tendsto_const_nhds.congr'
+        ((hlim0 x hx).mono fun n hn => by simp [hn.2]))
+    · simpa using this
+    have hind0 : 0 ≤ (Metric.ball (0 : Rd d) 2).indicator (fun x => ‖x‖ ^ (-(a + 1))) x :=
+      Set.indicator_nonneg (fun _ _ => by positivity) _
+    by_cases hxn : 2 * ε n < ‖x‖
+    · rw [(hzero n x hxn).fderiv_eq]
+      simpa using mul_nonneg hK0 hind0
+    push Not at hxn
+    have hx1 : ‖x‖ ≤ 1 := hxn.trans (hε1 n)
+    have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx
+    have hmem : x ∈ Metric.ball (0 : Rd d) 2 := by
+      rw [Metric.mem_ball, dist_zero_right]; linarith
+    rw [Set.indicator_of_mem hmem]
+    have hf' : ‖f x‖ ≤ Cf' * ‖x‖ ^ (-a) := by
+      rw [Real.norm_eq_abs]
+      exact (hCf x hx hx1).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+    have hφ' : ‖φ x‖ ≤ M' := (hM x).trans (le_max_left _ _)
+    have hη' : ‖fderiv ℝ (η n) x e‖ ≤ Cη' * 2 / ‖x‖ :=
+      calc ‖fderiv ℝ (η n) x e‖ ≤ ‖fderiv ℝ (η n) x‖ * ‖e‖ := (fderiv ℝ (η n) x).le_opNorm e
+        _ = ‖fderiv ℝ (η n) x‖ := by rw [he1, mul_one]
+        _ ≤ Cη / ε n := hηd n x
+        _ ≤ Cη' / ε n := div_le_div_of_nonneg_right (le_max_left _ _) (hεp n).le
+        _ ≤ Cη' * 2 / ‖x‖ := by
+          rw [div_le_div_iff₀ (hεp n) hxpos]
+          nlinarith
+    calc ‖f x * (φ x * fderiv ℝ (η n) x e)‖
+        = ‖f x‖ * (‖φ x‖ * ‖fderiv ℝ (η n) x e‖) := by rw [norm_mul, norm_mul]
+      _ ≤ (Cf' * ‖x‖ ^ (-a)) * (M' * (Cη' * 2 / ‖x‖)) :=
+          mul_le_mul hf' (mul_le_mul hφ' hη' (norm_nonneg _) hM0)
+            (by positivity) (by positivity)
+      _ = K * ‖x‖ ^ (-(a + 1)) := by
+          rw [neg_add, Real.rpow_add hxpos, Real.rpow_neg_one]
+          simp only [K]
+          field_simp
+  have hT := (LD.neg.add LB).add LC
+  have hconst : Tendsto (fun n => -(∫ x, fderiv ℝ f x e * ψ n x) +
+      (∫ x, f x * (η n x * fderiv ℝ φ x e)) + ∫ x, f x * (φ x * fderiv ℝ (η n) x e)) atTop
+      (𝓝 (∫ x, f x * fderiv ℝ φ x e)) :=
+    tendsto_const_nhds.congr fun n => hsplit n
+  rw [tendsto_nhds_unique hconst hT]
+  ring
 
 /-- **Subgoal** (Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak
 gradient (N4.3 with `a = 4`)). -/
