@@ -2847,6 +2847,30 @@ theorem integral_conj_mul_fourierInv {d : ℕ} {h : Rd d → ℂ} (hh : Integrab
         ring_nf
 
 
+/-- **Subgoal** (Theorem 2.6, T2.5f, our own argument; the paper cites [Ste70]): for `h ∈ L²`
+and Schwartz `φ`, `∫ conj(φ) 𝓕⁻ h = ∫ conj(𝓕 φ) h` with the `L²` inverse Fourier transform
+(Plancherel: `𝓕` preserves the `L²` inner product and agrees with Schwartz `𝓕`). -/
+theorem integral_conj_mul_fourierInv_L2 {d : ℕ} {h : Rd d → ℂ} (hh : MemLp h 2)
+    (φ : SchwartzMap (Rd d) ℂ) :
+    ∫ x, (starRingEnd ℂ) (φ x) * (𝓕⁻ (hh.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) x =
+      ∫ ξ, (starRingEnd ℂ) (𝓕 (φ : Rd d → ℂ) ξ) * h ξ := by
+  have h1 : ∫ x, (starRingEnd ℂ) (φ x) * (𝓕⁻ (hh.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) x =
+      @inner ℂ _ _ (φ.toLp 2 (volume : Measure (Rd d))) (𝓕⁻ (hh.toLp h)) := by
+    rw [MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [φ.coeFn_toLp 2 (volume : Measure (Rd d))] with x hx
+    rw [hx, RCLike.inner_apply, mul_comm]
+  have h2 : @inner ℂ _ _ ((𝓕 φ : SchwartzMap (Rd d) ℂ).toLp 2 (volume : Measure (Rd d)))
+      (hh.toLp h) = ∫ ξ, (starRingEnd ℂ) (𝓕 (φ : Rd d → ℂ) ξ) * h ξ := by
+    rw [MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [(𝓕 φ : SchwartzMap (Rd d) ℂ).coeFn_toLp 2 (volume : Measure (Rd d)),
+      hh.coeFn_toLp] with x hx hx'
+    rw [hx, hx', RCLike.inner_apply, mul_comm, SchwartzMap.fourier_coe]
+  rw [h1, ← h2, ← SchwartzMap.toLp_fourier_eq, ← Lp.inner_fourier_eq,
+    FourierTransform.fourier_fourierInv_eq]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)

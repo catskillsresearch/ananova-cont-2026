@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:59:22Z  
-**`sorry` occurrences:** 73 · 29 open · 54 blocked · 982 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 904} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T09:00:55Z  
+**`sorry` occurrences:** 73 · 29 open · 54 blocked · 983 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 905} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -288,6 +288,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero` | subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv` | subgoal of Theorem 2.6, T2.5e, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv_L2` | subgoal of Theorem 2.6, T2.5f, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian` | subgoal of Theorem 2.6, T2.4c8i: `∫ x_j sign⟨x,ξ⟩ e^{-π|x|²} dx = ξ_j / (π|ξ| | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero` | subgoal of Theorem 2.6, T2.4c8g: for `v ⊥ ξ`, `∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar` | subgoal of Theorem 2.6, T2.4c8j: polar coordinates for `h` homogeneous of degree `0`: `∫_{ℝ^d} f(|x| | 0 |
