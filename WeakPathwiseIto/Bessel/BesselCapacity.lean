@@ -1173,7 +1173,60 @@ theorem exists_fast_limit {h : ℕ → Rd d → ℝ} (hm : ∀ j, Measurable (h 
       eLpNorm (h i - h j) 2 volume < ε) :
     ∃ (f : Rd d → ℝ) (φ : ℕ → ℕ), Measurable f ∧ 0 ≤ f ∧ StrictMono φ ∧
       ∀ k, eLpNorm (h (φ k) - f) 2 volume ≤ 4⁻¹ ^ k := by
-  sorry
+  have hq : ∀ k : ℕ, (0 : ℝ≥0∞) < 4⁻¹ ^ k := fun k =>
+    ENNReal.pow_pos (ENNReal.inv_pos.2 (by norm_num)) k
+  choose N hN using fun k : ℕ => hcau _ (hq (k + 1))
+  set φ : ℕ → ℕ := fun k => k + ∑ m ∈ Finset.range (k + 1), N m with hφdef
+  have hφ : StrictMono φ := by
+    refine strictMono_nat_of_lt_succ fun k => ?_
+    simp only [hφdef, Finset.sum_range_succ _ (k + 1)]
+    omega
+  have hNφ : ∀ K n, K ≤ n → N K ≤ φ n := fun K n hKn =>
+    (Finset.single_le_sum (f := N) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_range.2 (Nat.lt_succ_of_le le_rfl))).trans
+      ((Nat.le_add_left _ K).trans (hφ.monotone hKn))
+  have hsum : ∑' k, (4⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
+    rw [ENNReal.tsum_geometric]
+    exact ENNReal.inv_ne_top.2 (tsub_pos_of_lt (by norm_num)).ne'
+  have hle1 : ∀ k : ℕ, (4⁻¹ : ℝ≥0∞) ^ (k + 1) ≤ 4⁻¹ ^ k := fun k =>
+    pow_le_pow_of_le_one (by norm_num) (ENNReal.inv_le_one.2 (by norm_num)) (Nat.le_succ k)
+  obtain ⟨g, hg, hlim⟩ := Lp.cauchy_complete_eLpNorm (p := 2) (by norm_num)
+    (f := fun n => h (φ n)) (fun n => hmem _) hsum fun K n m hn hm' =>
+      (hN K _ _ (hNφ K n hn) (hNφ K m hm')).trans_le (hle1 K)
+  have hrate : ∀ k, eLpNorm (h (φ k) - g) 2 volume ≤ 4⁻¹ ^ (k + 1) := by
+    intro k
+    have ht : Tendsto (fun m => (4⁻¹ : ℝ≥0∞) ^ (k + 1) + eLpNorm (h (φ m) - g) 2 volume) atTop
+        (𝓝 (4⁻¹ ^ (k + 1))) := by
+      simpa using tendsto_const_nhds.add hlim
+    refine ge_of_tendsto ht (eventually_atTop.2 ⟨k, fun m hmk => ?_⟩)
+    calc eLpNorm (h (φ k) - g) 2 volume
+        = eLpNorm ((h (φ k) - h (φ m)) + (h (φ m) - g)) 2 volume := by
+          rw [sub_add_sub_cancel]
+      _ ≤ eLpNorm (h (φ k) - h (φ m)) 2 volume + eLpNorm (h (φ m) - g) 2 volume :=
+          eLpNorm_add_le (by norm_num)
+      _ ≤ _ := by
+          gcongr
+          exact (hN k _ _ (hNφ k k le_rfl) (hNφ k m hmk)).le
+  set g' := hg.aestronglyMeasurable.mk g with hg'def
+  have hg' : g =ᵐ[volume] g' := hg.aestronglyMeasurable.ae_eq_mk
+  have hg'm : Measurable g' := hg.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  refine ⟨fun x => max (g' x) 0, φ, hg'm.max measurable_const, fun x => le_max_right _ _, hφ,
+    fun k => ?_⟩
+  calc eLpNorm (h (φ k) - fun x => max (g' x) 0) 2 volume
+      ≤ eLpNorm (h (φ k) - g') 2 volume := by
+        refine eLpNorm_mono ((hm _).sub (hg'm.max measurable_const)).aestronglyMeasurable
+          fun x => ?_
+        simp only [Pi.sub_apply, Real.norm_eq_abs]
+        have ha := h0 (φ k) x
+        rcases le_total 0 (g' x) with hb | hb
+        · rw [max_eq_left hb]
+        · rw [max_eq_right hb, sub_zero, abs_of_nonneg ha]
+          exact (le_abs_self _).trans' (by linarith)
+    _ = eLpNorm (h (φ k) - g) 2 volume := by
+        refine eLpNorm_congr_ae ?_
+        filter_upwards [hg'] with x hx
+        simp [hx]
+    _ ≤ 4⁻¹ ^ k := (hrate k).trans (hle1 k)
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4,
 p. 261: strong convergence gives convergence of potentials off sets of small capacity): if
