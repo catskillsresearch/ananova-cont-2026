@@ -631,14 +631,13 @@ of `F` (T9.6); conclude by monotonicity of the capacity. -/
 theorem proof_pos {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
     (hF : MemW k (ENNReal.ofReal p) F) :
     besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
-  have := @exists_potential_rep
-  have := @exists_continuous_approx
-  have := @continuous_potential
-  have := @tsum_besselCapacity_superlevel_lt_top
-  have := @isNull_limsup_of_summable
-  have := @nonLebesgue_subset_limsup
-  have := @besselCapacity.mono
-  sorry
+  obtain ⟨f, hf, hFf⟩ := exists_potential_rep hk hp hF
+  obtain ⟨fj, hfj, happ⟩ := exists_continuous_approx hp hf
+  have hFj : ∀ j, Continuous (BesselSpace.potential d k (fj j)) := fun j =>
+    continuous_potential hk (hfj j).1 (hfj j).2
+  have hnull := isNull_limsup_of_summable (tsum_besselCapacity_superlevel_lt_top hk hp hf hfj happ)
+  exact le_antisymm ((besselCapacity.mono (nonLebesgue_subset_limsup hFf hFj)).trans
+    (le_of_eq hnull)) zero_le
 
 /-- **Subgoal** (Theorem 2.9, assembly; same statement as `theorem_2_9`). -/
 theorem proof (d k : ℕ) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}

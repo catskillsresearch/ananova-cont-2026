@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T20:46:12Z",
+ "updated": "2026-12-01T20:47:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 33,
+ "sorryCount": 32,
  "counts": {
   "open": 18,
-  "blocked": 22,
-  "provisional": 13,
-  "done": 1228
+  "blocked": 21,
+  "provisional": 12,
+  "done": 1230
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 7,
+  "open": 1,
+  "blocked": 6,
   "provisional": 8,
   "done": 83
  },
  "subgoalCounts": {
-  "open": 18,
+  "open": 17,
   "blocked": 15,
-  "provisional": 5,
-  "done": 1145
+  "provisional": 4,
+  "done": 1147
  },
  "untagged": [],
  "legend": {
@@ -20966,8 +20966,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem29Steps",
-    "Bessel.Theorem29Steps::theorem_2_9.proof"
+    "Bessel.Theorem29Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -20978,17 +20977,15 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proof_pos"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 19
    },
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.mono",
@@ -21023,11 +21020,8 @@
     "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.proof",
-    "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
-   ],
-   "detail": "1 sorry: proof_pos"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -21565,11 +21559,10 @@
    "doc": "**Subgoal** (Theorem 2.9, assembly; same statement as `theorem_2_9`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -21581,10 +21574,8 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
@@ -21596,10 +21587,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.proof_pos"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21608,11 +21597,10 @@
    "doc": "**Subgoal** (Theorem 2.9, T9.7, case `k ≥ 1`): `F = g_k ⋆ f` a.e. (`exists_potential_rep`), `f_j` from `exists_continuous_approx`, `F_j = g_k ⋆ f_j` continuous (`continuous_potential`); `limsup S_j` is null (T9.4, `isNull_limsup_of_summable`) and contains the non-Lebesgue points of `F` (T9.6); conclude by monotonicity of the capacity.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.mono",
@@ -21630,23 +21618,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.proof_pos — subgoal of Theorem 2.9, T9.7, case `k ≥ 1` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "59 tokens; 0 binders; cites 7; looks like bookkeeping",
-    "features": {
-     "tokens": 59,
-     "binders": 0,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: theorem_2_9.proof_pos — subgoal of Theorem 2.9, T9.7, case `k ≥ 1` (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
@@ -38971,8 +38943,7 @@
    "blockers": [
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
-    "Bessel.Theorem29",
-    "Bessel.Theorem29Steps::theorem_2_9.proof"
+    "Bessel.Theorem29"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_5_2.isBrownianPolar_nonLebesgue — subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93] (in Main.Theorem52Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -109316,7 +109287,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 7,
    "T4": 9,
    "T5": 0
