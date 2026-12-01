@@ -93,8 +93,8 @@ theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSp
     (∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => I t ω) (Icc 0 T)) →
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
       C * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @itoL2.lintegral_sup_sq_le
-  sorry
+  refine ⟨4, fun x H I hI hc => ?_⟩
+  simpa using itoL2.lintegral_sup_sq_le x hI hc
 
 /-- **Subgoal** (P53.D, Tonelli step): if `∑_n E X_n < ∞` for nonnegative `X_n`, then
 `∑_n X_n < ∞` almost surely, hence `X_n → 0` almost surely. -/
