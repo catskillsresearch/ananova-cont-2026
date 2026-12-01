@@ -946,9 +946,133 @@ theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv
     ∫⁻ ω in dyadicHitEvent d T n U, ENNReal.ofReal (Real.exp (-dyadicHit n U ω)) *
         v (CanonicalWienerSpace.B (dyadicHit n U ω) ω) ∂CanonicalWienerSpace.P
             (T := T) y ≤ v y := by
-  have := @supermartingale_of_isOneExcessive
-  have := @ae_B_zero
-  sorry
+  set N : ℕ := 2 ^ n with hN
+  set tk : ℕ → ℝ := fun k => (k : ℝ) * T / 2 ^ n with htk
+  set P := CanonicalWienerSpace.P (T := T) y
+  have hPprob := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) y
+  have htk_mono : ∀ {j k : ℕ}, j ≤ k → tk j ≤ tk k := fun hjk =>
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hjk) hT)
+      (by positivity)
+  have htk_mem : ∀ {k : ℕ}, k ≤ N → tk k ∈ Icc 0 T := by
+    intro k hk
+    refine ⟨by positivity, ?_⟩
+    rw [div_le_iff₀ (by positivity), mul_comm T]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hT
+  -- Step 1: measurability of `B_r` (ambient, and for the natural filtration at `u ≥ r`).
+  have hBm : ∀ r, Measurable (CanonicalWienerSpace.B (d := d) (T := T) r) := by
+    intro r
+    by_cases hr : r ∈ Icc 0 T
+    · unfold CanonicalWienerSpace.B
+      simp only [hr, dite_true]
+      exact ContinuousMap.measurable_eval _
+    · unfold CanonicalWienerSpace.B
+      simp only [hr, dite_false]
+      exact measurable_const
+  have hBnat : ∀ {r u : ℝ} (hr : r ∈ Icc 0 T), r ≤ u →
+      Measurable[IsItoIntegral.naturalSigma d T u]
+        (CanonicalWienerSpace.B (d := d) (T := T) r) := by
+    intro r u hr hru
+    have : CanonicalWienerSpace.B (d := d) (T := T) r =
+        (fun f : ({w : Icc (0 : ℝ) T // (w : ℝ) ≤ u} → Rd d) => f ⟨⟨r, hr⟩, hru⟩) ∘
+          (fun ω w => ω w) := by
+      funext ω
+      simp [CanonicalWienerSpace.B, hr]
+    rw [this]
+    exact (measurable_pi_apply _).comp (comap_measurable _)
+  -- Step 2: `H j` = "some grid point `t_k`, `k < j`, lies in `U`".
+  set H : ℕ → Set (CanonicalWienerSpace d T) := fun j =>
+    {ω | ∃ k < j, k ≤ N ∧ CanonicalWienerSpace.B (tk k) ω ∈ U} with hHdef
+  have hHU : ∀ j, H j = ⋃ k, ⋃ (_ : k < j), ⋃ (_ : k ≤ N),
+      CanonicalWienerSpace.B (d := d) (T := T) (tk k) ⁻¹' U := by
+    intro j; ext ω
+    simp only [hHdef, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
+  have hHm : ∀ j, MeasurableSet (H j) := fun j => by
+    rw [hHU]
+    exact MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun _ =>
+      MeasurableSet.iUnion fun _ => hBm _ hU.measurableSet
+  have hHnat : ∀ j, j ≤ N → MeasurableSet[IsItoIntegral.naturalSigma d T (tk j)] (H (j + 1))ᶜ := by
+    intro j hj
+    refine MeasurableSet.compl ?_
+    rw [hHU]
+    exact MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun hk =>
+      MeasurableSet.iUnion fun hkN =>
+        hBnat (htk_mem hkN) (htk_mono (Nat.lt_succ_iff.1 hk)) hU.measurableSet
+  have hHmono : ∀ j, H j ⊆ H (j + 1) := fun j ω ⟨k, hk, hkN, hkU⟩ =>
+    ⟨k, Nat.lt_succ_of_lt hk, hkN, hkU⟩
+  -- Step 3: on `H (j+1) \ H j` the dyadic first-entrance time is `t_j`.
+  have hτ : ∀ j, ∀ ω ∈ H (j + 1) \ H j, dyadicHit n U ω = tk j := by
+    rintro j ω ⟨⟨k, hk, hkN, hkU⟩, hnot⟩
+    have hkj : k = j := by
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hk with h | h
+      · exact absurd ⟨k, h, hkN, hkU⟩ hnot
+      · exact h
+    subst hkj
+    refine IsLeast.csInf_eq ⟨⟨k, ⟨hkN, hkU⟩, rfl⟩, ?_⟩
+    rintro _ ⟨m, ⟨hmN, hmU⟩, rfl⟩
+    refine htk_mono (not_lt.1 fun hmk => hnot ⟨m, hmk, hmN, hmU⟩)
+  -- Step 4: the interpolating quantities `G j = ∫_{H j} X_τ + ∫_{(H j)ᶜ} X_{t_j}`.
+  set Xτ : CanonicalWienerSpace d T → ℝ≥0∞ := fun ω =>
+    ENNReal.ofReal (Real.exp (-dyadicHit n U ω)) * v (CanonicalWienerSpace.B (dyadicHit n U ω) ω)
+    with hXτ
+  set X : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun j ω =>
+    ENNReal.ofReal (Real.exp (-tk j)) * v (CanonicalWienerSpace.B (tk j) ω) with hX
+  set G : ℕ → ℝ≥0∞ := fun j => (∫⁻ ω in H j, Xτ ω ∂P) + ∫⁻ ω in (H j)ᶜ, X j ω ∂P with hG
+  have hK : ∀ j, (∫⁻ ω in H (j + 1), Xτ ω ∂P) + ∫⁻ ω in (H (j + 1))ᶜ, X j ω ∂P = G j := by
+    intro j
+    have hDm : MeasurableSet (H (j + 1) \ H j) := (hHm _).diff (hHm _)
+    have e1 : H (j + 1) = H j ∪ (H (j + 1) \ H j) := (Set.union_diff_cancel (hHmono j)).symm
+    have e2 : (H j)ᶜ = (H (j + 1) \ H j) ∪ (H (j + 1))ᶜ := by
+      ext ω
+      simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_diff]
+      constructor
+      · intro h; by_cases h' : ω ∈ H (j + 1)
+        · exact Or.inl ⟨h', h⟩
+        · exact Or.inr h'
+      · rintro (⟨_, h⟩ | h)
+        · exact h
+        · exact fun h' => h (hHmono j h')
+    have e3 : ∫⁻ ω in H (j + 1) \ H j, Xτ ω ∂P = ∫⁻ ω in H (j + 1) \ H j, X j ω ∂P :=
+      setLIntegral_congr_fun hDm fun ω hω => by simp only [hXτ, hX, hτ j ω hω]
+    rw [hG]
+    simp only
+    rw [e1, lintegral_union hDm Set.disjoint_sdiff_right, e2,
+      lintegral_union (hHm _).compl (Disjoint.mono_left Set.diff_subset disjoint_compl_right), e3,
+      ← e1]
+    ring
+  -- Step 5: supermartingale step `G (j+1) ≤ G j` for `j + 1 ≤ N`.
+  have hS : ∀ j, j + 1 ≤ N → G (j + 1) ≤ G j := by
+    intro j hj
+    rw [← hK j]
+    simp only [hG]
+    gcongr 1
+    exact supermartingale_of_isOneExcessive hv (htk_mem (Nat.le_of_succ_le hj)).1
+      (htk_mono (Nat.le_succ j)) (htk_mem hj).2 (hHnat j (Nat.le_of_succ_le hj)) y
+  have hGN : ∀ j, j ≤ N → G j ≤ G 0 := by
+    intro j hj
+    induction j with
+    | zero => exact le_rfl
+    | succ j ih => exact (hS j hj).trans (ih (Nat.le_of_succ_le hj))
+  -- Step 6: `G 0 = ∫ v(B_0) dℙ_y = v(y)`.
+  have hG0 : G 0 = v y := by
+    have hH0 : H 0 = ∅ := by ext ω; simp [hHdef]
+    simp only [hG, hH0, Measure.restrict_empty, lintegral_zero_measure, zero_add, Set.compl_empty,
+      Measure.restrict_univ, hX, htk, Nat.cast_zero, zero_mul, zero_div, neg_zero, Real.exp_zero,
+      ENNReal.ofReal_one, one_mul]
+    rw [lintegral_congr_ae ((ae_B_zero hT y).mono fun ω hω => by rw [hω]), lintegral_const,
+      measure_univ, mul_one]
+  -- Step 7: assemble.
+  have hE : dyadicHitEvent d T n U = H (N + 1) := by
+    ext ω
+    simp only [dyadicHitEvent, hHdef, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨k, hk, hkU⟩; exact ⟨k, Nat.lt_succ_of_le hk, hk, hkU⟩
+    · rintro ⟨k, _, hk, hkU⟩; exact ⟨k, hk, hkU⟩
+  calc ∫⁻ ω in dyadicHitEvent d T n U, Xτ ω ∂P
+      ≤ (∫⁻ ω in H (N + 1), Xτ ω ∂P) + ∫⁻ ω in (H (N + 1))ᶜ, X N ω ∂P := by
+        rw [hE]; exact le_self_add
+    _ = G N := hK N
+    _ ≤ G 0 := hGN N le_rfl
+    _ = v y := hG0
 
 /-- **Subgoal** (Thm 4.2.1 route, E8): on the hitting event of an open set the dyadic
 first-entrance times eventually exist and converge to `σ_U`. -/
