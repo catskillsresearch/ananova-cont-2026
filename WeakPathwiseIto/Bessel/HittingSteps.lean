@@ -456,6 +456,42 @@ theorem plancherel_potential_one_rieszStein (hd : 0 < d) {h : Rd d → ℝ} (h2 
     Finset.sum_congr rfl fun j _ => (eLpNorm_two_sq (hRm j _ h2').aestronglyMeasurable).symm]
   exact tendsto_nhds_unique hlim hφl
 
+/-- **Subgoal** (Thm 4.2.1 route, C3.2d; uniqueness of the gradient): for `d > 0`, `h ∈ L²` and
+any weak gradient `G` of `g_1 ⋆ h`, `∫ |G|² = Σ_j ∫ |R_j T h|²`. Sketch: `|G|² = Σ_j |G^j|²`
+pointwise. Each `G^j` and `-R_j T h` are weak derivatives `∂_j (g_1 ⋆ h)` (T4.4), so they agree
+a.e. by uniqueness of weak derivatives (the existing `IsWeakDerivative.ae_unique`, Section 2.1;
+it is already imported, so nothing is copied). -/
+theorem lintegral_weakGradient_sq_eq (hd : 0 < d) {h : Rd d → ℝ}
+    (h2 : MemLp h 2 volume) {G : Rd d → Rd d}
+    (hG : IsWeakGradient (BesselSpace.potential d 1 h) G) :
+    ∫⁻ x, ‖G x‖ₑ ^ 2 =
+      ∑ j : Fin d, ∫⁻ x, ‖theorem_2_6.rieszTransform d j (theorem_2_6.steinOperator d h) x‖ₑ ^ 2 :=
+          by
+  have h2' : MemLp h (ENNReal.ofReal 2) volume := by
+    rw [show ENNReal.ofReal 2 = 2 by norm_num]; exact h2
+  -- Step 1: `|G|² = Σ_j |G^j|²` pointwise.
+  have hpt : ∀ x, ‖G x‖ₑ ^ 2 = ∑ j : Fin d, ‖Rd.coord j (G x)‖ₑ ^ 2 := by
+    intro x
+    have he : ∀ {E : Type} [NormedAddCommGroup E] (z : E), ‖z‖ₑ ^ 2 = ENNReal.ofReal (‖z‖ ^ 2) :=
+      fun z => by rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+    simp only [he]
+    rw [← ENNReal.ofReal_sum_of_nonneg fun j _ => by positivity, EuclideanSpace.norm_sq_eq]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+  -- Step 2: uniqueness of weak derivatives (`IsWeakDerivative.ae_unique`, Section 2.1) against
+  -- the explicit weak derivative `∂_j (g_1 ⋆ h) = -R_j T h` (T4.4).
+  have hae : ∀ j : Fin d, (fun x => Rd.coord j (G x)) =ᵐ[volume]
+      fun x => -theorem_2_6.rieszTransform d j (theorem_2_6.steinOperator d h) x := fun j =>
+    IsWeakDerivative.ae_unique (hG j)
+      (theorem_2_6.isWeakDerivative_potential_one hd j one_lt_two h2')
+  simp_rw [hpt]
+  rw [lintegral_finsetSum' _ fun j _ =>
+    ((hG j).2.1.aestronglyMeasurable.enorm.pow_const 2)]
+  refine Finset.sum_congr rfl fun j _ => lintegral_congr_ae ?_
+  filter_upwards [hae j] with x hx
+  rw [hx, enorm_neg]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)

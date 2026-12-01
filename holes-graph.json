@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:45:15Z",
+ "updated": "2026-12-01T18:46:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 42,
  "counts": {
   "open": 22,
   "blocked": 27,
   "provisional": 11,
-  "done": 1152
+  "done": 1153
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 20,
   "provisional": 3,
-  "done": 1069
+  "done": 1070
  },
  "untagged": [],
  "legend": {
@@ -6270,7 +6270,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 81
+    "theorem": 82
    },
    "paperGoal": false,
    "verified": false,
@@ -6326,6 +6326,7 @@
     "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one",
     "Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod",
     "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
+    "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
     "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi",
     "Bessel.HittingSteps::brownianHitting.map_restrictPath",
@@ -8269,6 +8270,46 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.lintegral_potential_one_sq_schwartz — subgoal of Thm 4.2.1 route, C3.2a; Plancherel for Schwartz data (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "label": "lintegral_weakGradient_sq_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, C3.2d; uniqueness of the gradient",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, C3.2d; uniqueness of the gradient): for `d > 0`, `h ∈ L²` and any weak gradient `G` of `g_1 ⋆ h`, `∫ |G|² = Σ_j ∫ |R_j T h|²`. Sketch: `|G|² = Σ_j |G^j|²` pointwise. Each `G^j` and `-R_j T h` are weak derivatives `∂_j (g_1 ⋆ h)` (T4.4), so they agree a.e. by uniqueness of weak derivatives (the existing `IsWeakDerivative.ae_unique`, Section 2.1; it is already imported, so nothing is copied).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_weakGradient_sq_eq — subgoal of Thm 4.2.1 route, C3.2d; uniqueness of the gradient (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
@@ -44986,6 +45027,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -48996,6 +49042,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -52656,6 +52707,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -53558,6 +53614,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
@@ -55586,6 +55647,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -57231,6 +57297,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -58166,6 +58237,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein",
    "kind": "uses"
   },
@@ -58527,6 +58603,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
    "kind": "uses"
   },
   {
@@ -59477,6 +59558,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
    "kind": "hard"
   },
   {
@@ -62037,6 +62123,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
    "kind": "hard"
   },
   {
@@ -78406,6 +78497,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "kind": "hard"
   },
@@ -89701,6 +89797,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
    "to": "Bessel.Theorem26Steps",
    "kind": "uses"
   },
@@ -89977,6 +90078,10 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq"
   },
   {
    "from": "Appendix.HeatKernel",
@@ -91029,6 +91134,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -92451,6 +92560,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version"
   },
@@ -93017,6 +93130,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -94836,6 +94953,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup"
   },
   {
@@ -95401,6 +95522,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq"
   },
   {
    "from": "Main.IsItoIntegral",
