@@ -329,12 +329,41 @@ theorem isNull_one_two_of_hausdorff (hd : 3 ≤ d) {S : Set (Rd d)}
     (h : μH[(d : ℝ) - 2] S = 0) : IsNull d 1 2 S := by
   sorry
 
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at
+the origin, hence bounded). -/
+theorem besselKernel_two_le_zero (hd : d ≤ 1) (x : Rd d) :
+    besselKernel d 2 x ≤ besselKernel d 2 0 := by
+  have := @besselKernel_slice_le
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1)`-null, since
+`g_2 ⋆ h ≤ g_2(0) ‖h‖_1`). -/
+theorem eq_empty_of_isNull_two_one_low (hd : d ≤ 1) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
+    S = ∅ := by
+  have := @besselKernel_two_le_zero
+  have := @exists_feasible_lt
+  have := @eLpNorm_rpow_eq
+  sorry
+
+/-- **Subgoal** (Definition 2.7, L3: the empty set is `(α,2)`-null, witnessed by `h = 0`). -/
+theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
+governed by the logarithmic kernel `g_2 ~ log(1/|x|)`). -/
+theorem one_two_of_two_one_dim_two {S : Set (Rd 2)} (h : IsNull 2 2 1 S) : IsNull 2 1 2 S := by
+  sorry
+
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is
 `(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic
 kernel `g_2 ~ log(1/|x|)`). -/
 theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
     IsNull d 1 2 S := by
-  sorry
+  rcases Nat.lt_or_ge d 2 with h1 | h2
+  · rw [eq_empty_of_isNull_two_one_low (by omega) h]
+    exact isNull_empty_two 1
+  · obtain rfl : d = 2 := by omega
+    exact one_two_of_two_one_dim_two h
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,p)` case, `p > 1`: `2p > d`, so `g_2 ∈ L^{p'}`,
 potentials are bounded and only `∅` is `(2,p)`-null). -/

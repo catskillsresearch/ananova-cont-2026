@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T05:26:38Z",
+ "updated": "2026-12-01T05:30:07Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 143,
+ "sorryCount": 146,
  "counts": {
-  "open": 49,
-  "blocked": 107,
-  "provisional": 17,
+  "open": 51,
+  "blocked": 108,
+  "provisional": 18,
   "done": 860
  },
  "goalCounts": {
@@ -15,9 +15,9 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 49,
-  "blocked": 94,
-  "provisional": 8,
+  "open": 51,
+  "blocked": 95,
+  "provisional": 9,
   "done": 784
  },
  "untagged": [],
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 37 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 37,
+     "deep": 40,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 39 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 39,
+     "deep": 42,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 41 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 41,
+     "deep": 44,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 43 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 43,
+     "deep": 46,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,19 +2912,22 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 7,
+   "sorryCount": 10,
    "holes": [
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
     "isNull_one_two_of_hausdorff",
-    "one_two_of_two_one_low",
+    "besselKernel_two_le_zero",
+    "eq_empty_of_isNull_two_one_low",
+    "isNull_empty_two",
+    "one_two_of_two_one_dim_two",
     "one_two_of_two_p_low",
     "IsNull.one_two_of_two_one",
     "IsNull.one_two_of_two_p"
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 19
+    "theorem": 23
    },
    "paperGoal": false,
    "verified": false,
@@ -2935,18 +2938,22 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
     "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
     "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum",
     "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
     "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
+    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
     "Bessel.BesselCapacity::besselCapacity.supFn",
@@ -2959,13 +2966,17 @@
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
+    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
+    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "7 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, one_two_of_two_one_low, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "10 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, besselKernel_two_le_zero, eq_empty_of_isNull_two_one_low, isNull_empty_two, one_two_of_two_one_dim_two, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3042,15 +3053,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_one — subgoal of Lemma B.1 proof, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.0,
+    "score": 68.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 0,
+     "deep": 4,
      "heavy": [
       "AM71"
      ],
@@ -3153,6 +3164,60 @@
    "detail": "proved: besselCapacity.besselKernel_slice_le — subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "label": "besselKernel_two_le_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.besselKernel_two_le_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.besselKernel_two_le_zero — subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 57.5,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "21 tokens; 0 binders; cites 1; heavy: AM71; cites literature/standard",
+    "features": {
+     "tokens": 21,
+     "binders": 0,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [
+      "AM71"
+     ],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "label": "eLpNorm_rpow_eq",
    "kind": "subgoal",
@@ -3183,6 +3248,64 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.eLpNorm_rpow_eq — subgoal of Definition 2.7, countable subadditivity, step 2 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "label": "eq_empty_of_isNull_two_one_low",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.eq_empty_of_isNull_two_one_low"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1)`-null, since `g_2 ⋆ h ≤ g_2(0) ‖h‖_1`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+    "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+    "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero"
+   ],
+   "detail": "sorry: besselCapacity.eq_empty_of_isNull_two_one_low — subgoal of [AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 66.7,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "28 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
+    "features": {
+     "tokens": 28,
+     "binders": 0,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [
+      "AM71"
+     ],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
@@ -3431,6 +3554,57 @@
    "detail": "proved: besselCapacity.iUnion_le — subgoal of Definition 2.7, countable subadditivity [Fuk93] (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "label": "isNull_empty_two",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Definition 2.7, L3: the empty set is `(α,2",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.isNull_empty_two"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Definition 2.7, L3: the empty set is `(α,2)`-null, witnessed by `h = 0`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.isNull_empty_two — subgoal of Definition 2.7, L3: the empty set is `(α,2 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 12.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "12 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 12,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "label": "isNull_one_two_of_hausdorff",
    "kind": "subgoal",
@@ -3615,25 +3789,25 @@
    "detail": "proved: besselCapacity.one_le_of_toReal_eq_zero — subgoal of Definition 2.7, countable subadditivity, step 3 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
-   "label": "one_two_of_two_one_low",
+   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
+   "label": "one_two_of_two_one_dim_two",
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1",
+   "paper": "subgoal of [AM71] in dimension 2, L4: `(2,1",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
    "sorryCount": 1,
    "holes": [
-    "besselCapacity.one_two_of_two_one_low"
+    "besselCapacity.one_two_of_two_one_dim_two"
    ],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is `(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic kernel `g_2 ~ log(1/|x|)`).",
+   "doc": "**Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are governed by the logarithmic kernel `g_2 ~ log(1/|x|)`).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -3647,14 +3821,14 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.one_two_of_two_one_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.one_two_of_two_one_dim_two — subgoal of [AM71] in dimension 2, L4: `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 54.7,
+    "score": 53.2,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "28 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
+    "reason": "19 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
     "features": {
-     "tokens": 28,
+     "tokens": 19,
      "binders": 0,
      "uses": 0,
      "deep": 0,
@@ -3666,6 +3840,46 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
+   "label": "one_two_of_two_one_low",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is `(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic kernel `g_2 ~ log(1/|x|)`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "provisional",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [
+    "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+    "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.one_two_of_two_one_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
@@ -19305,12 +19519,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 84 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 84,
+     "deep": 87,
      "heavy": [
       "Itô integral"
      ],
@@ -20880,12 +21094,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 39 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 39,
+     "deep": 42,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -45380,13 +45594,33 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
    "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
    "kind": "uses"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "kind": "uses"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
@@ -45394,9 +45628,24 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "kind": "uses"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
@@ -45469,6 +45718,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -45536,6 +45795,16 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
    "kind": "uses"
   },
   {
@@ -45935,7 +46204,17 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
    "kind": "hard"
   },
   {
@@ -45970,6 +46249,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "kind": "hard"
   },
@@ -45991,6 +46275,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
    "kind": "hard"
   },
   {
@@ -48695,7 +48984,17 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
    "kind": "hard"
   },
   {
@@ -48730,6 +49029,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "kind": "hard"
   },
@@ -48751,6 +49055,11 @@
   {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
    "kind": "hard"
   },
   {
@@ -48875,7 +49184,17 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
    "kind": "hard"
   },
   {
@@ -48910,6 +49229,11 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "kind": "hard"
   },
@@ -48931,6 +49255,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
    "kind": "hard"
   },
   {
@@ -80864,11 +81193,31 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le",
    "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
+   "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_feasible_lt",
@@ -80899,6 +81248,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one"
   },
@@ -80921,6 +81274,10 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
@@ -81032,6 +81389,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
   },
   {
@@ -81044,7 +81405,7 @@
   },
   {
    "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -81844,6 +82205,10 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
   },
   {
@@ -81856,7 +82221,7 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low"
+   "to": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -90573,17 +90938,17 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 0,
    "T3": 15,
-   "T4": 27,
+   "T4": 28,
    "T5": 7
   },
   "blocked": {
    "T1": 1,
    "T2": 9,
    "T3": 23,
-   "T4": 35,
+   "T4": 36,
    "T5": 26
   }
  }
