@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:03:40Z",
+ "updated": "2026-12-01T08:05:02Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 84,
  "counts": {
   "open": 28,
   "blocked": 66,
   "provisional": 18,
-  "done": 954
+  "done": 955
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 56,
   "provisional": 8,
-  "done": 876
+  "done": 877
  },
  "untagged": [],
  "legend": {
@@ -19933,7 +19933,7 @@
     "ae_stopped_eq_sub"
    ],
    "declKinds": {
-    "theorem": 60
+    "theorem": 61
    },
    "paperGoal": false,
    "verified": false,
@@ -19947,6 +19947,7 @@
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.naturalSigma_le",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -19968,6 +19969,7 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+    "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
     "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
     "Main.Proposition53Proof::proposition_5_3.exitTime_mono",
     "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top",
@@ -20010,6 +20012,7 @@
     "Main.Proposition53Proof::proposition_5_3.summable_mesh",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Proposition53Steps",
+    "Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
     "Smooth.FollmerIntegral",
@@ -21048,6 +21051,48 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "label": "exists_stopped_elementary",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.Cb, stopping an elementary integrand at `τ_R`",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.Cb, stopping an elementary integrand at `τ_R`): drop the increments on cells starting at or before `τ_R`; the integral vanishes on `{t ≤ τ_R}`, and if `H = 0` before `τ_R` the error grows only by `|H|²` on `(τ_R, τ_R + δ]` (cells of length `≤ δ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoL2Theory",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exists_stopped_elementary — subgoal of P53.Cb, stopping an elementary integrand at `τ_R` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
@@ -41139,6 +41184,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -41780,6 +41830,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -54019,6 +54074,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -55339,6 +55399,11 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -55645,6 +55710,11 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -56624,6 +56694,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.naturalSigma_le",
+   "to": "Main.Proposition53Proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.naturalSigma_le",
    "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
    "kind": "uses"
   },
@@ -56934,6 +57009,11 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -57235,6 +57315,11 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -57924,6 +58009,11 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
   },
@@ -58874,6 +58964,11 @@
   },
   {
    "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -59105,6 +59200,11 @@
   {
    "from": "Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid",
    "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid",
+   "to": "Main.Proposition53Proof",
    "kind": "uses"
   },
   {
@@ -61914,6 +62014,11 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -63755,6 +63860,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -68354,6 +68464,11 @@
   },
   {
    "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
    "kind": "hard"
   },
@@ -71005,6 +71120,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -75465,6 +75585,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "kind": "hard"
   },
   {
@@ -85223,6 +85348,10 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
   },
   {
@@ -85344,6 +85473,10 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -85867,6 +86000,10 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball"
   },
   {
@@ -85984,6 +86121,10 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary"
   },
   {
    "from": "Main.PartitionEta",
@@ -86291,6 +86432,10 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "to": "Main.Proposition53Proof"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary",
    "to": "Main.Proposition53Proof"
   },
   {
@@ -90664,6 +90809,10 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.exists_glued"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary"
   },
   {
    "from": "Sobolev.MemWLoc",

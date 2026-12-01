@@ -657,6 +657,69 @@ theorem cell_le_of_sub_dyadicGrid {t : ℝ} (ht : 0 ≤ t) (n : ℕ) {k : ℕ} {
   exact itoL2.notMem_between_refinement hs hsub ⟨m, hmn⟩ i ⟨hd ▸ hp1, hd ▸ hp2⟩
 
 
+/-- **Subgoal** (P53.Cb, stopping an elementary integrand at `τ_R`): drop the increments on cells
+starting at or before `τ_R`; the integral vanishes on `{t ≤ τ_R}`, and if `H = 0` before `τ_R` the
+error grows only by `|H|²` on `(τ_R, τ_R + δ]` (cells of length `≤ δ`). -/
+theorem exists_stopped_elementary (x : Rd d) {R : ℝ} {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : ∀ u ω, ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω → H u ω = 0)
+    {t : ℝ} {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0)
+    (hst : s (Fin.last k) = t) {δ : ℝ} (hδ : ∀ i : Fin k, s i.succ - s i.castSucc ≤ δ)
+    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
+    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
+    ∃ ξ' : Fin k → CanonicalWienerSpace d T → Rd d,
+      (∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ' j)) ∧
+      (∀ j, MemLp (ξ' j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      (∀ ω, ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω →
+        IsItoIntegral.elementaryIntegral s ξ' ω = 0) ∧
+      ∀ u ω, ‖IsItoIntegral.elementaryValue s ξ' u ω - H u ω‖ₑ ^ 2 ≤
+        ‖IsItoIntegral.elementaryValue s ξ u ω - H u ω‖ₑ ^ 2 +
+          (if CanonicalWienerSpace.exitTime R ω < ENNReal.ofReal u ∧
+              ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω + ENNReal.ofReal δ
+            then ‖H u ω‖ₑ ^ 2 else 0) := by
+  have hs0' : ∀ j : Fin (k + 1), 0 ≤ s j := fun j => hs0 ▸ hs (Fin.zero_le _)
+  -- kill the increments starting at or before `τ_R`
+  set ξ' : Fin k → CanonicalWienerSpace d T → Rd d := fun j ω =>
+    if ENNReal.ofReal (s j.castSucc) ≤ CanonicalWienerSpace.exitTime R ω then 0 else ξ j ω
+    with hξ'def
+  have hm : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ' j) := fun j =>
+    Measurable.ite (measurableSet_le_exitTime_of_nonneg R (hs0' _)) measurable_const (hξ j)
+  refine ⟨ξ', hm, fun j => ?_, fun ω hω => ?_, fun u ω => ?_⟩
+  · refine (hξ2 j).of_le ((hm j).mono (itoL2.naturalSigma_le _) le_rfl).aestronglyMeasurable
+      (Eventually.of_forall fun ω => ?_)
+    simp only [hξ'def]
+    split_ifs <;> simp
+  · unfold IsItoIntegral.elementaryIntegral
+    refine Finset.sum_eq_zero fun j _ => ?_
+    have hj : ENNReal.ofReal (s j.castSucc) ≤ CanonicalWienerSpace.exitTime R ω :=
+      (ENNReal.ofReal_le_ofReal (hst ▸ hs (Fin.le_last _))).trans hω
+    simp [hξ'def, hj]
+  · unfold IsItoIntegral.elementaryValue
+    by_cases hc : ∃ j : Fin k, u ∈ Ioc (s j.castSucc) (s j.succ)
+    · obtain ⟨j, hj⟩ := hc
+      have hoff : ∀ l : Fin k, l ≠ j → u ∉ Ioc (s l.castSucc) (s l.succ) := fun l hl hu =>
+        Set.disjoint_left.1 (disjoint_Ioc_grid hs hl) hu hj
+      rw [Finset.sum_eq_single j (fun l _ hl => indicator_of_notMem (hoff l hl) _) (by simp),
+        Finset.sum_eq_single j (fun l _ hl => indicator_of_notMem (hoff l hl) _) (by simp),
+        indicator_of_mem hj, indicator_of_mem hj]
+      by_cases hS : ENNReal.ofReal (s j.castSucc) ≤ CanonicalWienerSpace.exitTime R ω
+      · simp only [hξ'def, hS, ite_true, zero_sub, enorm_neg]
+        by_cases hu : ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        · simp [hH u ω hu]
+        · have hle : ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω + ENNReal.ofReal δ := by
+            calc ENNReal.ofReal u ≤ ENNReal.ofReal (s j.castSucc + δ) :=
+                  ENNReal.ofReal_le_ofReal (hj.2.trans (by linarith [hδ j]))
+              _ ≤ ENNReal.ofReal (s j.castSucc) + ENNReal.ofReal δ := ENNReal.ofReal_add_le
+              _ ≤ _ := by gcongr
+          rw [ite_eq_left_iff.2 fun h => absurd ⟨not_le.1 hu, hle⟩ h]
+          exact le_add_self
+      · simp only [hξ'def, hS, ite_false]
+        exact le_self_add
+    · push Not at hc
+      simp only [indicator_of_notMem (hc _), Finset.sum_const_zero]
+      exact le_self_add
+
+
 /-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
 `u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
 and use `{t ≤ τ_R} ∈ 𝓕_t`). -/
