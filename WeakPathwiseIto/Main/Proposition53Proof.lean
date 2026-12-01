@@ -197,7 +197,17 @@ in the open ball `B_R` on `[0, t)`. -/
 theorem le_exitTime_iff (R : ℝ) {t : ℝ} (ht : 0 ≤ t) (ω : CanonicalWienerSpace d T) :
     ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
       ∀ s : ℝ, 0 ≤ s → s < t → ‖CanonicalWienerSpace.B s ω‖ < R := by
-  sorry
+  have key : ∀ s : ℝ≥0, ENNReal.ofReal t ≤ (s : ℝ≥0∞) ↔ t ≤ (s : ℝ) := fun s => by
+    rw [← ENNReal.ofReal_coe_nnreal]; exact ENNReal.ofReal_le_ofReal_iff s.2
+  unfold CanonicalWienerSpace.exitTime
+  simp only [le_iInf_iff, key]
+  constructor
+  · intro h s hs hst
+    by_contra hc
+    exact absurd (h ⟨s, hs⟩ (not_lt.1 hc)) (not_le.2 hst)
+  · intro h s hs
+    by_contra hc
+    exact absurd hs (not_le.2 (h s s.2 (not_le.1 hc)))
 
 /-- **Subgoal** (P53.C, before `τ_R` the path stays in `B̄_R`): pathwise, the stopped integral of
 `f(B)` over `(0, T]` is at most the integral of `1_{B̄_R} f` along the path (for `0 < u ≤ T` with

@@ -1,23 +1,41 @@
 {
- "updated": "2026-12-01T07:43:32Z",
+ "updated": "2026-12-01T07:45:00Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 10,
-   "T4": 19,
+   "T2": 1,
+   "T3": 9,
+   "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
-   "T2": 5,
-   "T3": 14,
+   "T2": 4,
+   "T3": 15,
    "T4": 30,
-   "T5": 21
+   "T5": 19
   }
  },
  "open": [
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
+   "score": 29.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "74 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 74,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, before `τ_R` the path stays in `B̄_R`"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
    "score": 38.5,
@@ -109,27 +127,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff",
-   "score": 50.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "52 tokens; 1 binders; cites 0; heavy: first exit, exit time",
-   "features": {
-    "tokens": 52,
-    "binders": 1,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "first exit",
-     "exit time"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, `τ_R` is a first exit time"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
@@ -420,6 +417,28 @@
    "paper": "subgoal of Lemma B.2, Markov property and the joint density of `(B(s"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
+   "score": 64.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "96 tokens; 3 binders; cites 1; heavy: stopping time, first exit, exit time",
+   "features": {
+    "tokens": 96,
+    "binders": 3,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "stopping time",
+     "first exit",
+     "exit time"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, first exit of a continuous path from an open ball, countable form"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
    "score": 65.0,
    "tier": "T4",
@@ -642,15 +661,15 @@
  "blocked": [
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
-   "score": 16.7,
+   "score": 15.2,
    "tier": "T1",
    "tierName": "trivial",
-   "reason": "46 tokens; 1 binders; cites 2; 3 more unfinished underneath; looks like bookkeeping",
+   "reason": "46 tokens; 1 binders; cites 2; 2 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 46,
     "binders": 1,
     "uses": 2,
-    "deep": 3,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -678,15 +697,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
-   "score": 26.8,
+   "score": 25.3,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "32 tokens; 0 binders; cites 1; 5 more unfinished underneath",
+   "reason": "32 tokens; 0 binders; cites 1; 4 more unfinished underneath",
    "features": {
     "tokens": 32,
     "binders": 0,
     "uses": 1,
-    "deep": 5,
+    "deep": 4,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -695,34 +714,16 @@
    "paper": "subgoal of P53.C, stopping at `τ_R` preserves progressivity"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
-   "score": 29.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "74 tokens; 2 binders; cites 1",
-   "features": {
-    "tokens": 74,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, before `τ_R` the path stays in `B̄_R`"
-  },
-  {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "score": 30.0,
+   "score": 28.5,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "114 tokens; 5 binders; cites 1; 3 more unfinished underneath; looks like bookkeeping",
+   "reason": "114 tokens; 5 binders; cites 1; 2 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 114,
     "binders": 5,
     "uses": 1,
-    "deep": 3,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -732,15 +733,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
-   "score": 31.2,
+   "score": 29.7,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "67 tokens; 0 binders; cites 1; 4 more unfinished underneath",
+   "reason": "67 tokens; 0 binders; cites 1; 3 more unfinished underneath",
    "features": {
     "tokens": 67,
     "binders": 0,
     "uses": 1,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -821,6 +822,24 @@
    "paper": "subgoal of Thm 4.2.1 route, C3"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "score": 45.3,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "95 tokens; 3 binders; cites 3; 2 more unfinished underneath",
+   "features": {
+    "tokens": 95,
+    "binders": 3,
+    "uses": 3,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
    "score": 45.5,
    "tier": "T3",
@@ -855,24 +874,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C5"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
-   "score": 46.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "95 tokens; 3 binders; cites 3; 3 more unfinished underneath",
-   "features": {
-    "tokens": 95,
-    "binders": 3,
-    "uses": 3,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
@@ -985,6 +986,26 @@
    "paper": "subgoal of P53.C, `G(B"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
+   "score": 54.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "37 tokens; 0 binders; cites 2; heavy: stopping time",
+   "features": {
+    "tokens": 37,
+    "binders": 0,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [
+     "stopping time"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, `τ_R` is a stopping time"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "score": 54.7,
    "tier": "T3",
@@ -1003,6 +1024,24 @@
    "paper": "subgoal of Thm 4.2.1 route, C4"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
+   "score": 55.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "157 tokens; 8 binders; cites 1; 2 more unfinished underneath",
+   "features": {
+    "tokens": 157,
+    "binders": 8,
+    "uses": 1,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
+  },
+  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "score": 55.3,
    "tier": "T4",
@@ -1019,44 +1058,6 @@
     "light": false
    },
    "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
-   "score": 55.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "37 tokens; 0 binders; cites 2; 1 more unfinished underneath; heavy: stopping time",
-   "features": {
-    "tokens": 37,
-    "binders": 0,
-    "uses": 2,
-    "deep": 1,
-    "heavy": [
-     "stopping time"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, `τ_R` is a stopping time"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-   "score": 56.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "157 tokens; 8 binders; cites 1; 3 more unfinished underneath",
-   "features": {
-    "tokens": 157,
-    "binders": 8,
-    "uses": 1,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
@@ -1249,6 +1250,24 @@
    "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
+   "score": 62.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "129 tokens; 5 binders; cites 5; 2 more unfinished underneath",
+   "features": {
+    "tokens": 129,
+    "binders": 5,
+    "uses": 5,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, consistency of the stopped integrals"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
    "score": 63.3,
    "tier": "T4",
@@ -1289,24 +1308,6 @@
    "paper": "subgoal of Lemma B.1 proof, [AM71]"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-   "score": 63.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "129 tokens; 5 binders; cites 5; 3 more unfinished underneath",
-   "features": {
-    "tokens": 129,
-    "binders": 5,
-    "uses": 5,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, consistency of the stopped integrals"
-  },
-  {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof",
    "score": 64.0,
    "tier": "T4",
@@ -1323,28 +1324,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9`"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
-   "score": 64.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "96 tokens; 3 binders; cites 1; heavy: stopping time, first exit, exit time",
-   "features": {
-    "tokens": 96,
-    "binders": 3,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [
-     "stopping time",
-     "first exit",
-     "exit time"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, first exit of a continuous path from an open ball, countable form"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -1366,15 +1345,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
-   "score": 67.2,
+   "score": 65.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "28 tokens; 0 binders; cites 3; 7 more unfinished underneath; heavy: stopping time, first exit, exit time",
+   "reason": "28 tokens; 0 binders; cites 3; 6 more unfinished underneath; heavy: stopping time, first exit, exit time",
    "features": {
     "tokens": 28,
     "binders": 0,
     "uses": 3,
-    "deep": 7,
+    "deep": 6,
     "heavy": [
      "stopping time",
      "first exit",
@@ -1574,18 +1553,59 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 13 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 12 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
+   "score": 74.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "72 tokens; 4 binders; cites 4; heavy: transition density, estimate (4",
+   "features": {
+    "tokens": 72,
+    "binders": 4,
+    "uses": 4,
+    "deep": 0,
+    "heavy": [
+     "transition density",
+     "estimate (4"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
+   "score": 74.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "83 tokens; 2 binders; cites 4; 1 more unfinished underneath; heavy: local property",
+   "features": {
+    "tokens": 83,
+    "binders": 2,
+    "uses": 4,
+    "deep": 1,
+    "heavy": [
+     "local property"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, local property of the `L²` integral at `τ_R`"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
@@ -1606,27 +1626,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
-   "score": 75.5,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "72 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: transition density, estimate (4",
-   "features": {
-    "tokens": 72,
-    "binders": 4,
-    "uses": 4,
-    "deep": 1,
-    "heavy": [
-     "transition density",
-     "estimate (4"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
@@ -1667,26 +1666,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, E6"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
-   "score": 75.8,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "83 tokens; 2 binders; cites 4; 2 more unfinished underneath; heavy: local property",
-   "features": {
-    "tokens": 83,
-    "binders": 2,
-    "uses": 4,
-    "deep": 2,
-    "heavy": [
-     "local property"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, local property of the `L²` integral at `τ_R`"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
@@ -1910,12 +1889,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 12 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 11 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 12,
+    "deep": 11,
     "heavy": [
      "Itô integral"
     ],
@@ -1968,12 +1947,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 66 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 65 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 66,
+    "deep": 65,
     "heavy": [
      "Itô integral"
     ],
