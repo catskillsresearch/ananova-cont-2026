@@ -1796,8 +1796,37 @@ semicontinuous, contains `S`, and is tested by `2h`). -/
 theorem exists_isOpen_superset_of_isNull_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ G : Set (Rd d), IsOpen G ∧ S ⊆ G ∧ besselCapacity d 2 1 G ≤ ε := by
-  have := @lowerSemicontinuous_nonnegPotential
-  sorry
+  -- step 1: a test function of `B_{2,1}(S)` with `‖h‖_1 < ε/2`
+  obtain ⟨g, hgm, hg0, hgS, hglt⟩ :=
+    exists_feasible_lt (S := S) (α := 2) (p := 1) (c := ε / 2)
+      (by rw [h]; exact ENNReal.div_pos hε.ne' ENNReal.ofNat_ne_top)
+  -- step 2: `G = {g_2 ⋆ h > 1/2}` is open (lower semicontinuity) and contains `S`
+  refine ⟨{x | 2⁻¹ < BesselSpace.nonnegPotential d 2 g x},
+    (lowerSemicontinuous_nonnegPotential two_pos hgm hg0).isOpen_preimage _,
+    fun x hx => lt_of_lt_of_le (ENNReal.inv_lt_one.2 (by norm_num)) (hgS x hx), ?_⟩
+  -- step 3: `2h` tests `B_{2,1}(G)`
+  have hfe : ∀ x ∈ {x | 2⁻¹ < BesselSpace.nonnegPotential d 2 g x},
+      1 ≤ BesselSpace.nonnegPotential d 2 (fun y => 2 * g y) x := by
+    intro x hx
+    have hx' : 2⁻¹ < BesselSpace.nonnegPotential d 2 g x := hx
+    rw [BesselSpace.nonnegPotential_const_mul two_ne_zero (by norm_num : (0 : ℝ) ≤ 2)]
+    have h2 : ENNReal.ofReal 2 = 2 := by norm_num
+    rw [h2]
+    calc (1 : ℝ≥0∞) = 2 * 2⁻¹ := (ENNReal.mul_inv_cancel (by norm_num) (by norm_num)).symm
+      _ ≤ 2 * BesselSpace.nonnegPotential d 2 g x := by gcongr
+  have hle : besselCapacity d 2 1 {x | 2⁻¹ < BesselSpace.nonnegPotential d 2 g x} ≤
+      eLpNorm (fun y => 2 * g y) 1 volume ^ (1 : ℝ≥0∞).toReal :=
+    iInf_le_of_le _ (iInf_le_of_le (hgm.const_mul 2) (iInf_le_of_le
+      (fun y => mul_nonneg (by norm_num) (hg0 y)) (iInf_le _ hfe)))
+  refine hle.trans ?_
+  have hsm : eLpNorm (fun y => 2 * g y) 1 volume = 2 * eLpNorm g 1 volume := by
+    rw [show (fun y => 2 * g y) = (2 : ℝ) • g from rfl, eLpNorm_const_smul]
+    congr 1
+    simp [Real.enorm_eq_ofReal_abs]
+  simp only [ENNReal.toReal_one, ENNReal.rpow_one] at hglt ⊢
+  rw [hsm]
+  calc 2 * eLpNorm g 1 volume ≤ 2 * (ε / 2) := by gcongr
+    _ = ε := ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union
 of bounded open sets whose closures lie inside it. Sketch:
