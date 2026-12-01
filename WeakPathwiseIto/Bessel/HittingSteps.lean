@@ -513,9 +513,13 @@ helps). -/
 theorem energyOne_potential_le {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume) :
     ∃ G : Rd d → Rd d, IsWeakGradient (BesselSpace.potential d 1 h) G ∧
       energyOne (BesselSpace.potential d 1 h) G ≤ eLpNorm h 2 volume ^ 2 := by
-  have := @exists_weakGradient_potential_one
-  have := @plancherel_potential_one
-  sorry
+  obtain ⟨G, hG, -⟩ := exists_weakGradient_potential_one hm h2
+  refine ⟨G, hG, ?_⟩
+  rw [energyOne, ← plancherel_potential_one hm h2 hG, add_comm (∫⁻ x, _ ∂volume)]
+  gcongr
+  calc 2⁻¹ * ∫⁻ x, ‖G x‖ₑ ^ 2 ≤ 1 * ∫⁻ x, ‖G x‖ₑ ^ 2 := by
+        gcongr; exact ENNReal.inv_le_one.2 one_le_two
+    _ = _ := one_mul _
 
 /-- **Subgoal** (Thm 4.2.1 route, C4.1): weak gradients scale: `∇(c u) = c ∇u`. -/
 theorem isWeakGradient_const_smul {u : Rd d → ℝ} {G : Rd d → Rd d} (hG : IsWeakGradient u G)
