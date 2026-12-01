@@ -769,7 +769,11 @@ theorem ofReal_div_norm_pow_eq (C : ℝ) (x y : Rd d) (hxy : y ≠ x) :
 
 /-- **Subgoal** (Lemma B.2, An.4d): the potential profile `ν(r)` is nonnegative for `r ≥ 0`. -/
 theorem potentialProfile_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ potentialProfile d r := by
-  sorry
+  unfold potentialProfile
+  split_ifs
+  · exact zero_le_one
+  · exact add_nonneg zero_le_one (le_max_left _ _)
+  · exact Real.rpow_nonneg hr _
 
 /-- **Subgoal** (Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1`):
 `∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt ≤
