@@ -94,6 +94,7 @@ VERIFIED: set[str] = {
     "Main.Remark54",
     "Bessel.Theorem26Steps",
     "Bessel.Theorem26",
+    "Bessel.BesselCapacity",
     "Sobolev.Lemma22",
     "Occupation.PathwiseSobolevSpace",
     "Occupation.OccupationSeminorm",

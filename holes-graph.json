@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T17:51:37Z",
+ "updated": "2026-12-01T17:52:26Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 49,
  "counts": {
-  "open": 24,
+  "open": 23,
   "blocked": 33,
   "provisional": 11,
-  "done": 1132
+  "done": 1133
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 7,
   "provisional": 8,
-  "done": 82
+  "done": 83
  },
  "subgoalCounts": {
   "open": 23,
@@ -2918,9 +2918,9 @@
     "theorem": 78
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
@@ -3008,7 +3008,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -6362,7 +6362,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
     "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
@@ -6614,7 +6613,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le"
    ],
    "detail": "sorry: brownianHitting.capOneOpen_superlevel_le — subgoal of Thm 4.2.1 route, C4 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6710,7 +6708,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one"
    ],
@@ -6774,7 +6771,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit"
    ],
    "detail": "sorry: brownianHitting.eqPotT_le_of_isOneExcessive — subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6909,9 +6905,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.exists_energy_minimizer — subgoal of [Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 45.5,
@@ -6971,7 +6965,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.exists_energy_minimizer",
     "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
@@ -7035,7 +7028,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae"
    ],
    "detail": "sorry: brownianHitting.exists_isOneExcessive_version — subgoal of [Fuk93, Thm 4.2.1] route, O3; excessive regularization `v = sup_{t > 0} e^{-t} P_t w` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -7096,7 +7088,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le"
    ],
    "detail": "sorry: brownianHitting.exists_open_capOneOpen_lt — subgoal of Thm 4.2.1 route, C5 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -7156,7 +7147,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le"
    ],
@@ -7217,9 +7207,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.exists_weakGradient_potential_one — subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 22.8,
@@ -7831,7 +7819,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
     "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant"
    ],
@@ -8186,9 +8173,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.markov_property — subgoal of [Fuk93, Thm 4.2.1] route, M4 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 74.0,
@@ -8245,9 +8230,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.meas_maximal_gt_le — subgoal of Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 66.0,
@@ -8343,9 +8326,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.measurable_eqPotT — subgoal of Thm 4.2.1 route, E5 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 55.8,
@@ -8554,7 +8535,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.markov_property"
    ],
    "detail": "sorry: brownianHitting.measure_shift_preimage_eq_zero — subgoal of Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute continuity of the law of `B(s (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -8649,9 +8629,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.minimizer_supermedian — subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 50.2,
@@ -8974,7 +8952,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive"
    ],
    "detail": "sorry: brownianHitting.optional_stopping_dyadicHit — subgoal of [Fuk93, Thm 4.2.1] route, E7 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -9071,9 +9048,7 @@
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: brownianHitting.plancherel_potential_one — subgoal of [Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier `(1 + 4π²|ξ|² (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 69.3,
@@ -9205,7 +9180,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.markov_property"
    ],
    "detail": "sorry: brownianHitting.supermartingale_of_isOneExcessive — subgoal of [Fuk93, Thm 4.2.1] route, E6 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -9304,7 +9278,6 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le"
    ],
    "detail": "sorry: brownianHitting.tendsto_heatSemigroup_ae — subgoal of Thm 4.2.1 route, O3.4; approximate identity (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -9435,7 +9408,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -9482,7 +9454,6 @@
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT"
@@ -9575,7 +9546,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -9632,7 +9602,6 @@
     "Bessel.HittingSteps"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps"
    ],
    "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -9727,7 +9696,6 @@
     "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero"
    ],
@@ -18468,7 +18436,6 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.Theorem29Steps",
     "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
@@ -18522,7 +18489,6 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
@@ -18569,9 +18535,7 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_9.besselCapacity_maximal_superlevel_le — subgoal of Theorem 2.9, capacitary weak-type estimate (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 73.2,
@@ -18848,9 +18812,7 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_9.isNull_limsup_of_summable — subgoal of Theorem 2.9, Borel–Cantelli for capacities (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 54.3,
@@ -18989,7 +18951,6 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.BesselCapacity",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
@@ -19048,9 +19009,7 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_9.volume_nonLebesgue_eq_zero — subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 44.5,
