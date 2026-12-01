@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T10:54:58Z  
-**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1025 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 947} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T10:57:01Z  
+**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1026 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 948} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -350,6 +350,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul` | subgoal of Theorem 2.6, T3.4a: `g_{2m} ⋆ f ∈ L^p` with `‖g_{2m} ⋆ f‖_p ≤ ‖f‖_p` (Young, T1.2; `g_0 ⋆ f = f` | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform` | subgoal of Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value exists a.e. (maximal truncated operator | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le` | subgoal of Theorem 2.6, T2.8b, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le` | subgoal of Theorem 2.6, T2.9b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein` | subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation` | subgoal of Theorem 2.6, T2.6d, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |

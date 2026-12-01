@@ -4424,6 +4424,65 @@ theorem integral_rieszTruncation_mul {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ
   rw [hSKodd, neg_neg]; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9b, our own argument; the paper cites [Ste70]): for
+`g ∈ L¹ ∩ L²`, `r > 0` and `p ≥ 2`, the truncation `T_r g` lies in `L^p`: it is in `L²` (T2.6f)
+and bounded by `c_d C r^{-d} ‖g‖₁` (T2.1). -/
+theorem memLp_rieszTruncation_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ} (hr : 0 < r)
+    {g : Rd d → ℝ} (hg1 : MemLp g 1 volume) (hg2 : MemLp g 2 volume) {p : ℝ} (hp : 2 ≤ p) :
+    MemLp (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+      ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z))
+      (ENNReal.ofReal p) volume := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  obtain ⟨A, hA0, hA⟩ := exists_eLpNorm_two_rieszTruncation_le_memLp hd j
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set S := {z : Rd d | r ≤ ‖z‖} with hSdef
+  have hS : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  have hgi : Integrable g := memLp_one_iff_integrable.1 hg1
+  have hC0 : 0 ≤ C := by
+    have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  set B := C * r ^ (-(d : ℝ)) with hB
+  have hKb : ∀ z ∈ S, ‖Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)‖ ≤ B := by
+    intro z hz
+    have hz' : r ≤ ‖z‖ := hz
+    have hz0 : z ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le hr hz')
+    rw [Real.norm_eq_abs]
+    refine (hC z hz0).1.trans ?_
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_nonpos hr hz' (neg_nonpos.2 (Nat.cast_nonneg d))) hC0
+  set T := fun x => c * ∫ z in S, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) with hTdef
+  have hTb : ∀ x, |T x| ≤ |c| * (B * ∫ z, ‖g z‖) := by
+    intro x
+    simp only [hTdef, abs_mul]
+    refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
+    rw [← Real.norm_eq_abs]
+    have hi : Integrable (fun z => B * ‖g (x - z)‖) := (hgi.comp_sub_left x).norm.const_mul B
+    calc ‖∫ z in S, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)‖
+        ≤ ∫ z in S, B * ‖g (x - z)‖ := by
+          refine norm_integral_le_of_norm_le hi.integrableOn ?_
+          refine (ae_restrict_mem hS).mono fun z hz => ?_
+          rw [norm_mul]
+          exact mul_le_mul_of_nonneg_right (hKb z hz) (norm_nonneg _)
+      _ ≤ ∫ z, B * ‖g (x - z)‖ :=
+          setIntegral_le_integral hi (ae_of_all _ fun z => by positivity)
+      _ = B * ∫ z, ‖g z‖ := by
+          rw [integral_const_mul, integral_sub_left_eq_self (fun z => ‖g z‖) volume x]
+  have hTm : AEStronglyMeasurable T volume :=
+    aestronglyMeasurable_rieszTruncation j r hg2.aestronglyMeasurable
+  have h2 : MemLp T 2 volume :=
+    (hA r hr g hg2).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hg2.eLpNorm_lt_top)
+  have hq : (2 : ℝ≥0∞) ∈ Ioc 0 (ENNReal.ofReal p) :=
+    ⟨by norm_num, by rw [← ENNReal.ofReal_ofNat]; exact ENNReal.ofReal_le_ofReal hp⟩
+  set M := |c| * (B * ∫ z, ‖g z‖)
+  have h := trunc_Lp_Lq_higher hq h2 (t := ENNReal.ofReal M) ENNReal.ofReal_ne_top
+  convert h using 1
+  funext x
+  simp only [trnc, trunc, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_ofReal (hTb x), ite_true]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
