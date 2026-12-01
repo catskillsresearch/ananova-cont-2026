@@ -1128,10 +1128,26 @@ theorem memLp_of_gagliardo {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0
     (hp : 1 ≤ p) (hsp : s * p < d) {u : Rd d → ℝ} (hu : MemLp u (ENNReal.ofReal p))
     (hgag : (∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) < ⊤) :
     MemLp u (ENNReal.ofReal (d * p / (d - s * p))) := by
-  have := @eLpNorm_rpow_le_gagliardo_of_bounded
-  have := @exists_bounded_approx
-  have := @eLpNorm_le_liminf
-  sorry
+  have hp0 : 0 < p := by linarith
+  obtain ⟨C1, hC1⟩ := eLpNorm_rpow_le_gagliardo_of_bounded hd hs hp hsp
+  obtain ⟨C, hC⟩ := exists_bounded_approx (d := d) hs hp
+  obtain ⟨v, hv, hlim, hgv⟩ := hC u hu
+  set B : ℝ≥0∞ := (C1 : ℝ≥0∞) * (C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+    eLpNorm u (ENNReal.ofReal p) volume ^ p)) with hBdef
+  have hB : B < ⊤ := by
+    refine ENNReal.mul_lt_top ENNReal.coe_lt_top (ENNReal.mul_lt_top ENNReal.coe_lt_top
+      (ENNReal.add_lt_top.2 ⟨hgag, ENNReal.rpow_lt_top_of_nonneg hp0.le hu.eLpNorm_ne_top⟩))
+  have hvn : ∀ n, eLpNorm (v n) (ENNReal.ofReal (d * p / (d - s * p))) volume ≤ B ^ (1 / p) := by
+    intro n
+    have h1 := (hC1 (v n) (hv n).1 (hv n).2.1 (hv n).2.2).trans
+      (mul_le_mul' le_rfl (hgv n))
+    have h2 := ENNReal.rpow_le_rpow h1 (by positivity : (0 : ℝ) ≤ 1 / p)
+    rwa [← ENNReal.rpow_mul, mul_one_div_cancel hp0.ne', ENNReal.rpow_one] at h2
+  have hfat := eLpNorm_le_liminf (q := ENNReal.ofReal (d * p / (d - s * p)))
+    (fun n => (hv n).1.aestronglyMeasurable) hlim
+  refine memLp_iff.2 (hfat.trans_lt ?_)
+  exact (liminf_le_of_frequently_le' (Frequently.of_forall hvn)).trans_lt
+    (ENNReal.rpow_lt_top_of_nonneg (by positivity) hB.ne)
 
 /-! ### S5. Gagliardo–Nirenberg–Sobolev for `W^{1,r}`, local form -/
 
