@@ -883,8 +883,7 @@ theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
 `isProgressive_comp_path_of_measurable`). -/
 theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => g (CanonicalWienerSpace.path ω u)) := by
-  have := @isProgressive_comp_path_of_measurable
-  sorry
+  exact isProgressive_comp_path_of_measurable hg.measurable
 
 /-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
 `E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`. -/
