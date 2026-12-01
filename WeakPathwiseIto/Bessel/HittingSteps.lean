@@ -3019,9 +3019,16 @@ theorem integral_mul_heatConv_comm {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
     (hw : MemLp w 2 volume) {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     ∫ x, w x * ∫ z, heatKernel d s (z - x) * φ z =
       ∫ y, (∫ z, heatKernel d s (z - y) * w z) * φ y := by
-  have := @integrable_prod_heatKernel
-  have := @heatKernel_sub_comm
-  sorry
+  have hI := integrable_prod_heatKernel hs hw hφ hφc
+  calc ∫ x, w x * ∫ z, heatKernel d s (z - x) * φ z
+      = ∫ x, ∫ z, w x * (heatKernel d s (z - x) * φ z) := by
+        congr 1 with x; rw [integral_const_mul]
+    _ = ∫ z, ∫ x, w x * (heatKernel d s (z - x) * φ z) := integral_integral_swap hI
+    _ = ∫ y, (∫ z, heatKernel d s (z - y) * w z) * φ y := by
+        congr 1 with y
+        rw [← integral_mul_const]
+        congr 1 with z
+        rw [heatKernel_sub_comm]; ring
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality): the obstacle
 minimizer satisfies `e^{-t} P_t w ≤ w` a.e.
