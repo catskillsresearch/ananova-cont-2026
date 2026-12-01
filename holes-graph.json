@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T20:58:02Z",
+ "updated": "2026-12-01T20:58:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 29,
  "counts": {
-  "open": 18,
+  "open": 17,
   "blocked": 17,
   "provisional": 11,
-  "done": 1238
+  "done": 1239
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 5,
   "provisional": 7,
-  "done": 85
+  "done": 86
  },
  "subgoalCounts": {
   "open": 17,
@@ -6260,9 +6260,9 @@
     "theorem": 137
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
@@ -6416,7 +6416,7 @@
     "Sobolev.IsWeakGradient"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -11609,7 +11609,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
@@ -11658,9 +11657,7 @@
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT"
    ],
-   "blockers": [
-    "Bessel.HittingSteps"
-   ],
+   "blockers": [],
    "detail": "sorry: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 46.8,
@@ -11776,9 +11773,7 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps"
    ],
-   "blockers": [
-    "Bessel.HittingSteps"
-   ],
+   "blockers": [],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 39.3,
@@ -11829,9 +11824,7 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps"
    ],
-   "blockers": [
-    "Bessel.HittingSteps"
-   ],
+   "blockers": [],
    "detail": "sorry: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 57.8,
@@ -11917,9 +11910,7 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps"
    ],
-   "blockers": [
-    "Bessel.HittingSteps"
-   ],
+   "blockers": [],
    "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 36.3,
@@ -12040,7 +12031,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
@@ -12097,7 +12087,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "blockers": [
-    "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -12139,7 +12128,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
    ],
    "blockers": [
-    "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
@@ -12268,9 +12256,7 @@
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
     "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent"
    ],
-   "blockers": [
-    "Bessel.HittingSteps"
-   ],
+   "blockers": [],
    "detail": "sorry: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 66.0,
