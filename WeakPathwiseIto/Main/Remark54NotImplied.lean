@@ -1372,11 +1372,37 @@ theorem gagliardo_far_lt_top :
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10})`). -/
 theorem memW2PlusS_counterexample : MemW2PlusS (1 / 2) (3 / 2) counterexample := by
-  have := @memW_two_three_halves_counterexample
-  have := @isWeakHessian_counterexample
-  have := @gagliardo_near_lt_top
-  have := @gagliardo_far_lt_top
-  sorry
+  refine ⟨memW_two_three_halves_counterexample, _, isWeakHessian_counterexample, ?_⟩
+  have hAm : Measurable (fderiv ℝ (gradient counterexample)) := measurable_fderiv ℝ _
+  set G : Rd 10 × Rd 10 → ℝ≥0∞ := fun q =>
+    ‖fderiv ℝ (gradient counterexample) q.1 - fderiv ℝ (gradient counterexample) q.2‖ₑ ^
+      (3 / 2 : ℝ) / edist q.1 q.2 ^ ((1 / 2 : ℝ) * (3 / 2) + ((10 : ℕ) : ℝ)) with hGdef
+  have hGm : Measurable G :=
+    (((hAm.comp measurable_fst).sub (hAm.comp measurable_snd)).enorm.pow_const _).div
+      ((measurable_fst.edist measurable_snd).pow_const _)
+  set Sn : Set (Rd 10 × Rd 10) := {q | ‖q.2 - q.1‖ < ‖q.1‖ / 2} with hSn
+  have hSnm : MeasurableSet Sn :=
+    measurableSet_lt (measurable_snd.sub measurable_fst).norm (measurable_fst.norm.div_const _)
+  have hsec : ∀ x : Rd 10, MeasurableSet {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2} := fun x =>
+    measurableSet_lt (measurable_norm.comp (measurable_id.sub_const x)) measurable_const
+  have hnear : Measurable fun x => ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, G (x, y) := by
+    have := (hGm.indicator hSnm).lintegral_prod_right' (ν := (volume : Measure (Rd 10)))
+    have heq : (fun x => ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, G (x, y)) =
+        fun x => ∫⁻ y, Sn.indicator G (x, y) := by
+      funext x; rw [← lintegral_indicator (hsec x)]; rfl
+    rw [heq]; exact this
+  have hcompl : ∀ x : Rd 10,
+      {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}ᶜ = {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖} := fun x => by
+    ext y; simp
+  calc (∫⁻ x, ∫⁻ y, G (x, y))
+      = ∫⁻ x, ((∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, G (x, y)) +
+          ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖}, G (x, y)) := by
+        refine lintegral_congr fun x => ?_
+        rw [← hcompl x, lintegral_add_compl _ (hsec x)]
+    _ = (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖y - x‖ < ‖x‖ / 2}, G (x, y)) +
+          ∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖}, G (x, y) := lintegral_add_left hnear _
+    _ < ⊤ := ENNReal.add_lt_top.2 ⟨by simpa [hGdef] using gagliardo_near_lt_top,
+          by simpa [hGdef] using gagliardo_far_lt_top⟩
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10})`). -/
 theorem memW2Plus_counterexample : MemW2Plus (3 / 2) counterexample := by

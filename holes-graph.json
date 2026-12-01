@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:09:53Z",
+ "updated": "2026-12-01T07:11:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 114,
+ "sorryCount": 113,
  "counts": {
   "open": 37,
-  "blocked": 89,
+  "blocked": 88,
   "provisional": 18,
-  "done": 915
+  "done": 916
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 37,
-  "blocked": 77,
+  "blocked": 76,
   "provisional": 9,
-  "done": 838
+  "done": 839
  },
  "untagged": [],
  "legend": {
@@ -25940,9 +25940,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "memW2PlusS_counterexample",
     "memW2Plus_counterexample"
    ],
    "declKinds": {
@@ -26005,10 +26004,9 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample"
    ],
-   "detail": "2 sorry: memW2PlusS_counterexample, memW2Plus_counterexample"
+   "detail": "1 sorry: memW2Plus_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26986,10 +26984,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.memW2PlusS_counterexample"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26998,15 +26994,12 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10})`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
     "Occupation.PathwiseSobolevSpace",
@@ -27019,23 +27012,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 31.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "11 tokens; 0 binders; cites 5",
-    "features": {
-     "tokens": 11,
-     "binders": 0,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
@@ -27063,7 +27040,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
@@ -27076,9 +27053,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.memW2Plus_counterexample — subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 19.3,
@@ -61065,19 +61040,9 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
@@ -87388,11 +87353,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample"
+   "to": "Main.Remark54NotImplied"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample"
+   "to": "Main.Remark54NotImplied"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
@@ -92073,14 +92038,14 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 1,
+   "T2": 0,
    "T3": 12,
    "T4": 18,
    "T5": 6
   },
   "blocked": {
-   "T1": 2,
+   "T1": 1,
    "T2": 5,
    "T3": 14,
    "T4": 34,
