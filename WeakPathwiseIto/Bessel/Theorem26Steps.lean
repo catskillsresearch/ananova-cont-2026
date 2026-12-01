@@ -6185,6 +6185,62 @@ theorem isWeakDerivative_of_tendsto {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {α : Fin
   exact tendsto_nhds_unique h1
     ((h2.const_mul _).congr fun n => ((huv n).2.2 φ hφ hφc).symm)
 
+/-- **Subgoal** (Theorem 2.6, T4.4a, our own argument; the paper cites [Ste70]): for `α > 0` and
+Schwartz `f`, `g_α ⋆ f` is `C¹` (dominated differentiation and continuity, as in T4.1k). -/
+theorem contDiff_potential_schwartz {d : ℕ} {α : ℝ} (hα : 0 < α) (f : SchwartzMap (Rd d) ℝ) :
+    ContDiff ℝ 1 (BesselSpace.potential d α f) := by
+  set g := besselKernel d α with hgdef
+  have hg : Integrable g := besselKernel.integrable hα
+  have hg0 : ∀ y, 0 ≤ g y := besselKernel.nonneg hα
+  have e : ∀ (φ : Rd d → ℝ) z, BesselSpace.potential d α φ z = ∫ y, g y * φ (z - y) := by
+    intro φ z
+    simp only [BesselSpace.potential, hα.ne', ite_false]
+    rw [← integral_sub_left_eq_self (fun y => g y * φ (z - y)) volume z]
+    simp only [sub_sub_cancel, hgdef]
+  set C := SchwartzMap.seminorm ℝ 0 1 f
+  have hC : ∀ w, ‖fderiv ℝ f w‖ ≤ C := by
+    intro w
+    have := SchwartzMap.le_seminorm ℝ 0 1 f w
+    rwa [pow_zero, one_mul, norm_iteratedFDeriv_one] at this
+  have hfdc : Continuous fun w => fderiv ℝ f w :=
+    (SchwartzMap.fderivCLM ℝ (Rd d) ℝ f).continuous
+  set F' : Rd d → Rd d → Rd d →L[ℝ] ℝ := fun z y => g y • fderiv ℝ f (z - y) with hF'def
+  have hF'm : ∀ z, AEStronglyMeasurable (F' z) volume := fun z =>
+    hg.aestronglyMeasurable.smul
+      (hfdc.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+  have hb : ∀ z y, ‖F' z y‖ ≤ g y * C := by
+    intro z y
+    rw [hF'def, norm_smul, Real.norm_of_nonneg (hg0 y)]
+    exact mul_le_mul_of_nonneg_left (hC _) (hg0 y)
+  have hS : ∀ z, Integrable (fun y => g y * f (z - y)) := by
+    intro z
+    have := hg.bdd_mul (c := SchwartzMap.seminorm ℝ 0 0 f)
+      (f.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+      (ae_of_all _ fun y => SchwartzMap.norm_le_seminorm ℝ f (z - y))
+    refine this.congr (ae_of_all _ fun y => ?_)
+    simp only [Function.comp_apply, Pi.sub_apply, id]; ring
+  have hD : ∀ x, HasFDerivAt (fun z => ∫ y, g y * f (z - y)) (∫ y, F' x y) x := fun x =>
+    (hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := volume)
+    (F := fun z y => g y * f (z - y)) (F' := F') (x₀ := x) (bound := fun y => g y * C)
+    Filter.univ_mem (Eventually.of_forall fun z => (hS z).aestronglyMeasurable) (hS x) (hF'm x)
+    (ae_of_all _ fun y z _ => hb z y) (hg.mul_const C)
+    (ae_of_all _ fun y z _ => by
+      have h1 : HasFDerivAt (fun z => f (z - y)) (fderiv ℝ f (z - y)) z := by
+        have := f.differentiableAt.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const y)
+        simpa only [ContinuousLinearMap.comp_id, Function.comp_def, id_eq] using this
+      exact h1.const_mul (g y)))
+  have hpot : BesselSpace.potential d α f = fun z => ∫ y, g y * f (z - y) := funext (e f)
+  rw [hpot, contDiff_one_iff_fderiv]
+  refine ⟨fun x => (hD x).differentiableAt, ?_⟩
+  have hfd : fderiv ℝ (fun z => ∫ y, g y * f (z - y)) = fun x => ∫ y, F' x y :=
+    funext fun x => (hD x).fderiv
+  rw [hfd]
+  refine continuous_of_dominated hF'm (fun z => ae_of_all _ fun y => hb z y) (hg.mul_const C)
+    (ae_of_all _ fun y => ?_)
+  show Continuous fun z => g y • fderiv ℝ f (z - y)
+  exact (hfdc.comp (continuous_id.sub continuous_const)).const_smul (g y)
+
+
 /-- **Subgoal** (Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f) = -R_j (T f)` weakly (T4.1–
 T4.3, T2.9, T3.4)). -/
 theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)

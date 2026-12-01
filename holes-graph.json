@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:40:14Z",
+ "updated": "2026-12-01T11:43:13Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 66,
  "counts": {
   "open": 28,
   "blocked": 48,
   "provisional": 16,
-  "done": 1042
+  "done": 1043
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 38,
   "provisional": 6,
-  "done": 964
+  "done": 965
  },
  "untagged": [],
  "legend": {
@@ -8532,7 +8532,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 214
+    "theorem": 215
    },
    "paperGoal": false,
    "verified": false,
@@ -8553,6 +8553,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
@@ -9178,6 +9179,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.contDiff_mollify — subgoal of Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "label": "contDiff_potential_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.4a, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.4a, our own argument; the paper cites [Ste70]): for `α > 0` and Schwartz `f`, `g_α ⋆ f` is `C¹` (dominated differentiation and continuity, as in T4.1k).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.contDiff_potential_schwartz — subgoal of Theorem 2.6, T4.4a, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
@@ -48046,6 +48080,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -52058,6 +52097,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
@@ -76266,6 +76310,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -80366,6 +80415,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "kind": "hard"
   },
@@ -83032,6 +83086,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
    "kind": "hard"
   },
   {
@@ -86494,6 +86553,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv"
   },
   {
@@ -87687,6 +87750,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
@@ -95762,6 +95829,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv"
   },
   {
@@ -96467,6 +96538,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

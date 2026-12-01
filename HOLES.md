@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:40:14Z  
-**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1042 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 964} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:43:13Z  
+**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1043 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 965} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -235,6 +235,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff` | subgoal of Theorem 2.6, T6.4: `𝓛^p_{k+1} = g_1 ⋆ 𝓛^p_k` (T1.4 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.choose_half_mul_neg_one_pow` | subgoal of Theorem 2.6, T3.3b: `binom(1/2, m | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify` | subgoal of Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ` | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz` | subgoal of Theorem 2.6, T4.4a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div` | subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation` | subgoal of Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70] | 0 |
