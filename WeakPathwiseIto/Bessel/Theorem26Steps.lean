@@ -3531,6 +3531,54 @@ theorem isTwoSidedKernel_riesz {d : ℕ} (hd : 0 < d) (j : Fin d) :
           · exact ENNReal.ofReal_div_le measureReal_nonneg }
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6j1, our own argument; the paper cites [Ste70]): for real
+`g ∈ L²`, Carleson's truncated operator `∫_{B(x,r)ᶜ} k(x, y) g(y) dy` of the Riesz kernel is
+well defined and equals the truncation `c_d ∫_{|z| ≥ r} K_j(z) g(x - z) dz` (`z = x - y`, T2.6e). -/
+theorem czOperator_riesz_ofReal {d : ℕ} (hd : 0 < d) (j : Fin d) {g : Rd d → ℝ}
+    (hg : MemLp g 2 volume) {r : ℝ}
+    (hr : 0 < r) (x : Rd d) :
+    IntegrableOn (fun y => ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) * (g y : ℂ))
+        (Metric.ball x r)ᶜ volume ∧
+      czOperator (fun x y : Rd d =>
+        ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ)) r (fun y => (g y : ℂ)) x =
+        ((Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) : ℝ) :
+            ℂ) := by
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K : Rd d → ℝ := fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) with hK
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  have hmem : ∀ y : Rd d, y ∈ (Metric.ball x r)ᶜ ↔ x - y ∈ S := fun y => by
+    simp [hS, Metric.mem_ball, dist_eq_norm, norm_sub_rev]
+  set φ : Rd d → ℝ := fun z => S.indicator K z * g (x - z) with hφ
+  have hφi : Integrable φ := (integrable_mul_sub_and_enorm_le
+    (memLp_two_rieszKernel_truncation hd j hr) hg x).1
+  have hpt : ∀ y, (Metric.ball x r)ᶜ.indicator
+      (fun y => ((c * (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) * (g y : ℂ)) y =
+        ((c * φ (x - y) : ℝ) : ℂ) := by
+    intro y
+    by_cases hy : y ∈ (Metric.ball x r)ᶜ
+    · rw [indicator_of_mem hy, hφ]
+      simp only [indicator_of_mem ((hmem y).1 hy), sub_sub_cancel, hK]
+      push_cast; ring
+    · rw [indicator_of_notMem hy, hφ]
+      simp only [indicator_of_notMem (fun h => hy ((hmem y).2 h))]
+      simp
+  refine ⟨?_, ?_⟩
+  · refine (integrable_indicator_iff measurableSet_ball.compl).1 ?_
+    rw [show (Metric.ball x r)ᶜ.indicator _ = _ from funext hpt]
+    exact ((hφi.comp_sub_left x).const_mul c).ofReal
+  · rw [czOperator, ← integral_indicator measurableSet_ball.compl]
+    simp_rw [hpt]
+    rw [integral_complex_ofReal, integral_const_mul, integral_sub_left_eq_self φ volume x,
+      ← integral_indicator hSm]
+    congr 3
+    funext z
+    simp only [hφ, indicator_mul_left, hK]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

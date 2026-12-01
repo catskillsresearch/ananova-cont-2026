@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:34:23Z",
+ "updated": "2026-12-01T09:37:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 994
+  "done": 995
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 916
+  "done": 917
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 172
+    "theorem": 173
    },
    "paperGoal": false,
    "verified": false,
@@ -8557,6 +8557,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
@@ -9111,6 +9112,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.continuous_integral_sin_div — subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "label": "czOperator_riesz_ofReal",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6j1, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6j1, our own argument; the paper cites [Ste70]): for real `g ∈ L²`, Carleson's truncated operator `∫_{B(x,r)ᶜ} k(x, y) g(y) dy` of the Riesz kernel is well defined and equals the truncation `c_d ∫_{|z| ≥ r} K_j(z) g(x - z) dz` (`z = x - y`, T2.6e).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.czOperator_riesz_ofReal — subgoal of Theorem 2.6, T2.6j1, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -46706,6 +46740,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -50503,6 +50542,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -74206,6 +74250,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -78096,6 +78145,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
    "kind": "hard"
   },
@@ -80552,6 +80606,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
   {
@@ -83817,6 +83876,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
   },
   {
@@ -84942,6 +85005,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
@@ -92737,6 +92804,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.dim_zero"
   },
   {
@@ -93386,6 +93457,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
