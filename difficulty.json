@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T21:49:01Z",
+ "updated": "2026-12-01T21:50:34Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 12,
    "T2": 12,
    "T3": 6,
-   "T4": 7,
+   "T4": 8,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 7,
+   "T2": 6,
    "T3": 5,
-   "T4": 11,
+   "T4": 10,
    "T5": 7
   }
  },
@@ -289,6 +289,24 @@
    "paper": "subgoal of P3.5; MP6; Paley–Zygmund"
   },
   {
+   "id": "Bessel.Capacitability::besselCapacity.dist_toLp_sq",
+   "score": 24.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "52 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 52,
+    "binders": 1,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2e2; `L²` distance of the classes"
+  },
+  {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
    "score": 24.5,
    "tier": "T2",
@@ -305,24 +323,6 @@
     "light": false
    },
    "paper": "subgoal of P3.4a; MP3; symmetrization"
-  },
-  {
-   "id": "Bessel.Capacitability::besselCapacity.eLpNorm_rpow_two_eq_ofReal_integral",
-   "score": 25.5,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "36 tokens; 1 binders; cites 2",
-   "features": {
-    "tokens": 36,
-    "binders": 1,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P1.2e0; `L²` norm as a real integral"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -641,6 +641,24 @@
    "paper": "subgoal of Lemma B.2, Markov property and the joint density of `(B(s"
   },
   {
+   "id": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le",
+   "score": 64.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "203 tokens; 8 binders; cites 3",
+   "features": {
+    "tokens": 203,
+    "binders": 8,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.2e1; the uniform-convexity estimate"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
    "score": 65.0,
    "tier": "T4",
@@ -702,15 +720,15 @@
  "blocked": [
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
-   "score": 22.3,
+   "score": 20.8,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "29 tokens; 0 binders; cites 3; 7 more unfinished underneath; looks like bookkeeping",
+   "reason": "29 tokens; 0 binders; cites 3; 6 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 29,
     "binders": 0,
     "uses": 3,
-    "deep": 7,
+    "deep": 6,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -719,40 +737,40 @@
    "paper": "subgoal of P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of closed sets"
   },
   {
-   "id": "Bessel.Capacitability::besselCapacity.dist_toLp_sq",
-   "score": 24.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "52 tokens; 1 binders; cites 1",
-   "features": {
-    "tokens": 52,
-    "binders": 1,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P1.2e2; `L²` distance of the classes"
-  },
-  {
    "id": "Bessel.Capacitability::besselCapacity.iUnion_monotone",
-   "score": 30.5,
+   "score": 29.0,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "39 tokens; 2 binders; cites 7; 4 more unfinished underneath; looks like bookkeeping",
+   "reason": "39 tokens; 2 binders; cites 7; 3 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 39,
     "binders": 2,
     "uses": 7,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": true
    },
    "paper": "subgoal of P1.2"
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+   "score": 30.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "34 tokens; 1 binders; cites 1; 6 more unfinished underneath",
+   "features": {
+    "tokens": 34,
+    "binders": 1,
+    "uses": 1,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P1.6; reduction to a ball"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
@@ -771,24 +789,6 @@
     "light": true
    },
    "paper": "subgoal of P2.5; S4a, P2.4, P2.2d"
-  },
-  {
-   "id": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-   "score": 31.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "34 tokens; 1 binders; cites 1; 7 more unfinished underneath",
-   "features": {
-    "tokens": 34,
-    "binders": 1,
-    "uses": 1,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P1.6; reduction to a ball"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
@@ -885,12 +885,12 @@
    "score": 41.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "35 tokens; 0 binders; cites 4; 41 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+   "reason": "35 tokens; 0 binders; cites 4; 40 more unfinished underneath; cites literature/standard; looks like bookkeeping",
    "features": {
     "tokens": 35,
     "binders": 0,
     "uses": 4,
-    "deep": 41,
+    "deep": 40,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -921,12 +921,12 @@
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 44 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 43 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 44,
+    "deep": 43,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -1011,34 +1011,16 @@
    "paper": "subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b"
   },
   {
-   "id": "Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le",
-   "score": 64.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "203 tokens; 8 binders; cites 3",
-   "features": {
-    "tokens": 203,
-    "binders": 8,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P1.2e1; the uniform-convexity estimate"
-  },
-  {
    "id": "Bessel.Capacitability::besselCapacity.cauchySeq_admissible",
-   "score": 65.0,
+   "score": 63.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "168 tokens; 9 binders; cites 3; 1 more unfinished underneath",
+   "reason": "168 tokens; 9 binders; cites 3",
    "features": {
     "tokens": 168,
     "binders": 9,
     "uses": 3,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1090,12 +1072,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 47 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 46 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 47,
+    "deep": 46,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1105,15 +1087,15 @@
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
-   "score": 73.5,
+   "score": 72.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "48 tokens; 1 binders; cites 3; 8 more unfinished underneath; heavy: capacitab",
+   "reason": "48 tokens; 1 binders; cites 3; 7 more unfinished underneath; heavy: capacitab",
    "features": {
     "tokens": 48,
     "binders": 1,
     "uses": 3,
-    "deep": 8,
+    "deep": 7,
     "heavy": [
      "capacitab"
     ],
@@ -1128,12 +1110,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 45 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 44 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 45,
+    "deep": 44,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1146,12 +1128,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 45 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 44 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 45,
+    "deep": 44,
     "heavy": [
      "estimate (3"
     ],
@@ -1186,12 +1168,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 7; 44 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 7; 43 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 7,
-    "deep": 44,
+    "deep": 43,
     "heavy": [
      "AM71"
     ],
@@ -1206,12 +1188,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; 49 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 48 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 49,
+    "deep": 48,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1224,12 +1206,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 51 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 50 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 51,
+    "deep": 50,
     "heavy": [
      "Itô integral"
     ],

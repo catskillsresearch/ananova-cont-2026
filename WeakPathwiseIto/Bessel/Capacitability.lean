@@ -167,9 +167,10 @@ theorem integral_sq_half_sub {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : 
 `‖f‖₂² = ∫ f²` (`brownianHitting.eLpNorm_two_sq`, `lintegral_enorm_sq_eq_ofReal`). -/
 theorem eLpNorm_rpow_two_eq_ofReal_integral {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
     eLpNorm f 2 volume ^ (2 : ℝ) = ENNReal.ofReal (∫ x, f x ^ 2) := by
-  have := @brownianHitting.eLpNorm_two_sq d ℝ
-  have := @brownianHitting.lintegral_enorm_sq_eq_ofReal d ℝ
-  sorry
+  rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, ENNReal.rpow_natCast,
+    brownianHitting.eLpNorm_two_sq hf.aestronglyMeasurable,
+    brownianHitting.lintegral_enorm_sq_eq_ofReal hf]
+  simp only [Real.norm_eq_abs, sq_abs]
 
 /-- **Subgoal** (P1.2e1; the uniform-convexity estimate): for `n ≤ m`, near-optimal admissible
 `h_n, h_m` satisfy `∫ ((h_n - h_m)/2)² ≤ (B(A_m) - B(A_n))/2 + 1/(n+1)`. Sketch: P1.2c gives
