@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:40:18Z  
-**`sorry` occurrences:** 53 · 25 open · 36 blocked · 1128 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 25, 'blocked': 28, 'provisional': 3, 'done': 1046} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:43:04Z  
+**`sorry` occurrences:** 52 · 24 open · 36 blocked · 1129 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 24, 'blocked': 28, 'provisional': 3, 'done': 1047} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -152,7 +152,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder` | subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub` | subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.lintegral_far_le` | subgoal of [AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by `‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_far_le` | subgoal of [AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by `‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support` | subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer` | subgoal of Lemma B.1 proof, AM route, S2e, the bisector step in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then `g_1 ⋆ (g_1 ⋆ ν | 0 |
@@ -1175,7 +1175,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 4 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 3 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

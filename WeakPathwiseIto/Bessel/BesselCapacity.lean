@@ -4168,7 +4168,63 @@ theorem lintegral_far_le (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) : ∃ A : ℝ≥0
     ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ x : Rd d,
       ∫⁻ y in (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
         A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
-  sorry
+  set q := p.conjExponent
+  have hpq : p.HolderConjugate q := Real.HolderConjugate.conjExponent hp
+  have hq1 : 1 < q := hpq.symm.lt
+  set e : Rd d := EuclideanSpace.single (⟨0, by omega⟩ : Fin d) 1 with he
+  have he1 : ‖e‖ = 1 := by simp [he]
+  have he0 : e ≠ 0 := by intro h; rw [h, norm_zero] at he1; exact zero_ne_one he1
+  set M : ℝ≥0∞ := ENNReal.ofReal (besselKernel d 2 e) with hM
+  refine ⟨(M ^ (q - 1)) ^ (1 / q), ENNReal.rpow_ne_top_of_nonneg (by
+    have := hpq.symm.pos; positivity) (ENNReal.rpow_ne_top_of_nonneg (by linarith)
+      ENNReal.ofReal_ne_top), fun f hf x => ?_⟩
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 2 z) :=
+    (lowerSemicontinuous_besselKernel two_pos).measurable
+  have hGm : Measurable fun y => ENNReal.ofReal (besselKernel d 2 (x - y)) :=
+    hgm.comp (measurable_const.sub measurable_id)
+  -- `∫ g_2 = 1`
+  have hint : ∫ z, besselKernel d 2 z = 1 := by
+    have h := besselKernel.fourier_eq (d := d) two_pos 0
+    simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, neg_zero, zero_mul,
+      Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+    rw [integral_complex_ofReal] at h
+    exact_mod_cast h
+  have hone : ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) = 1 := by
+    rw [lintegral_sub_left_eq_self (fun z => ENNReal.ofReal (besselKernel d 2 z)) x,
+      ← ofReal_integral_eq_lintegral_ofReal (besselKernel.integrable two_pos)
+        (Eventually.of_forall fun z => besselKernel.nonneg two_pos z), hint, ENNReal.ofReal_one]
+  -- `G^q ≤ M^{q-1} G` off the unit ball (S2a)
+  have hpt : ∀ y ∈ (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) ^ q ≤
+      M ^ (q - 1) * ENNReal.ofReal (besselKernel d 2 (x - y)) := by
+    intro y hy
+    have hy1 : 1 < ‖x - y‖ := by
+      have := hy; simp only [mem_compl_iff, Metric.mem_closedBall, not_le] at this
+      rwa [dist_comm, dist_eq_norm] at this
+    have hGM : ENNReal.ofReal (besselKernel d 2 (x - y)) ≤ M :=
+      ENNReal.ofReal_le_ofReal (besselKernel_le_of_norm_le two_pos he0 (by linarith))
+    set G := ENNReal.ofReal (besselKernel d 2 (x - y))
+    rcases eq_or_ne G 0 with h0 | h0
+    · rw [h0, ENNReal.zero_rpow_of_pos (by linarith)]; exact zero_le
+    · calc G ^ q = G ^ (q - 1) * G ^ (1 : ℝ) := by
+            rw [← ENNReal.rpow_add _ _ h0 ENNReal.ofReal_ne_top]; ring_nf
+        _ ≤ M ^ (q - 1) * G := by
+            rw [ENNReal.rpow_one]; gcongr
+  have hGq : ∫⁻ y in (Metric.closedBall x 1)ᶜ,
+      ENNReal.ofReal (besselKernel d 2 (x - y)) ^ q ≤ M ^ (q - 1) := by
+    calc _ ≤ ∫⁻ y in (Metric.closedBall x 1)ᶜ,
+          M ^ (q - 1) * ENNReal.ofReal (besselKernel d 2 (x - y)) :=
+          setLIntegral_mono (hGm.const_mul _) hpt
+      _ ≤ ∫⁻ y, M ^ (q - 1) * ENNReal.ofReal (besselKernel d 2 (x - y)) :=
+          setLIntegral_le_lintegral _ _
+      _ = M ^ (q - 1) := by rw [lintegral_const_mul _ hGm, hone, mul_one]
+  have hH := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Metric.closedBall x 1)ᶜ)
+    hpq.symm hGm.aemeasurable hf.aemeasurable
+  refine hH.trans ?_
+  have hq0 : 0 ≤ 1 / q := by have := hpq.symm.pos; positivity
+  have hp0 : 0 ≤ 1 / p := by positivity
+  gcongr
+  exact Measure.restrict_le_self
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2c: Hölder on a ball,
 `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p)^{1/p}`). -/
