@@ -642,7 +642,21 @@ theorem enorm_sum_integral_increment_le (Q : Partition T) (ω : ℝ → Rd d) (h
 (it is open in `C([0, T], ℝ^d)`, `[0, T]` being compact). -/
 theorem measurableSet_ballPaths (R : ℝ) : MeasurableSet {ω : CanonicalWienerSpace d T |
     ∀ u ∈ Icc 0 T, CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R} := by
-  sorry
+  have : {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+      CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R} =
+      {ω : CanonicalWienerSpace d T | MapsTo ω univ (Metric.ball (0 : Rd d) R)} := by
+    ext ω
+    simp only [mem_ofPred_eq, MapsTo, mem_univ, true_implies, CanonicalWienerSpace.path,
+      CanonicalWienerSpace.B]
+    constructor
+    · intro h u
+      have := h u u.2
+      rwa [dite_eq_left u.2] at this
+    · intro h u hu
+      rw [dite_eq_left hu]
+      exact @h ⟨u, hu⟩
+  rw [this]
+  exact (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_univ Metric.isOpen_ball).measurableSet
 
 /-- **Subgoal** (Lemma B.2, An.2b; joint measurability for Tonelli): for measurable `h` and
 fixed `a`, `(t, ω) ↦ |h(B(a)) - h(B(t))|` is measurable. -/
