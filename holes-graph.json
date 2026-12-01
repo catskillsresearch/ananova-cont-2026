@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:10:41Z",
+ "updated": "2026-12-01T11:12:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1032
+  "done": 1033
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 954
+  "done": 955
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 206
+    "theorem": 207
    },
    "paperGoal": false,
    "verified": false,
@@ -8565,6 +8565,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
@@ -9514,6 +9515,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_mollify_le — subgoal of Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤ ‖f‖_p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "label": "eLpNorm_nontangentialSup_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70]): the nontangential maximal truncation `⨆_{R > r, x' ∈ B(x, R)} ‖T_R g x'‖ₑ` is bounded on `L^p`, uniformly in `r > 0`, for real bounded finitely supported `g` (T2.9g pointwise, T2.9e, T2.9d, T2.9h).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_nontangentialSup_le — subgoal of Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -47869,6 +47906,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -51823,6 +51865,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51873,6 +51920,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51891,6 +51943,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -51921,6 +51978,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
@@ -75964,6 +76026,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -80024,6 +80091,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -82650,6 +82722,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
    "kind": "hard"
   },
   {
@@ -87222,7 +87299,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
@@ -87250,7 +87327,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -87259,6 +87336,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -87270,7 +87351,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",

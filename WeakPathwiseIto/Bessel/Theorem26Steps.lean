@@ -4684,6 +4684,57 @@ theorem measurable_nontangentialSup {d : ℕ} (φ : ℝ → Rd d → ℝ) (r : �
   · simp [hx']
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70]): the nontangential
+maximal truncation `⨆_{R > r, x' ∈ B(x, R)} ‖T_R g x'‖ₑ` is bounded on `L^p`, uniformly in `r > 0`,
+for real bounded finitely supported `g` (T2.9g pointwise, T2.9e, T2.9d, T2.9h). -/
+theorem eLpNorm_nontangentialSup_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, BoundedFiniteSupport g volume →
+      eLpNorm (fun x : Rd d => ⨆ (R : ℝ) (_ : r < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R),
+          ‖Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x' - z)‖ₑ)
+          (ENNReal.ofReal p) volume ≤ C * eLpNorm g (ENNReal.ofReal p) volume := by
+  obtain ⟨C1, hC1⟩ := cotlar_rieszTruncation_ball hd j
+  obtain ⟨CM, hCM⟩ := eLpNorm_globalMaximalFunction_le (d := d) hp
+  obtain ⟨CT, hCT⟩ := eLpNorm_rieszTruncation_le hd j hp
+  refine ⟨4 * CM * CT + C1 * CM, fun r hr g hg => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set T : Rd d → ℝ := fun y => c *
+    ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z) with hT
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := ENNReal.one_le_ofReal.2 hp.le
+  have hgp := hg.memLp (ENNReal.ofReal p)
+  have hTb := hCT r hr g (hg.memLp 1) (hg.memLp 2) hgp
+  have hTp : MemLp T (ENNReal.ofReal p) volume :=
+    hTb.trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hgp.eLpNorm_lt_top)
+  have hM1m : AEStronglyMeasurable (globalMaximalFunction volume 1 T) volume :=
+    measurable_maximalFunction.aestronglyMeasurable
+  have hM2m : AEStronglyMeasurable (globalMaximalFunction volume 1 g) volume :=
+    measurable_maximalFunction.aestronglyMeasurable
+  have hpt : ∀ x, (⨆ (R : ℝ) (_ : r < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R),
+      ‖c * ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x' - z)‖ₑ) ≤
+      4 * globalMaximalFunction volume 1 T x + C1 * globalMaximalFunction volume 1 g x := by
+    intro x
+    refine iSup_le fun R => iSup_le fun hR => iSup_le fun x' => iSup_le fun hx' => ?_
+    exact hC1 r R hr hR g hg x x' hx'
+  have hFm := measurable_nontangentialSup (fun R y => c *
+    ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z)) r
+  have h1 := eLpNorm_mono_enorm (p := ENNReal.ofReal p) (μ := volume) hFm.aestronglyMeasurable
+    (g := fun x => 4 * globalMaximalFunction volume 1 T x +
+      (C1 : ℝ≥0∞) * globalMaximalFunction volume 1 g x)
+    (fun x => by simp only [enorm_eq_self]; exact hpt x)
+  have h2 := eLpNorm_add_le (μ := volume) (f := fun x => 4 * globalMaximalFunction volume 1 T x)
+    (g := fun x => (C1 : ℝ≥0∞) * globalMaximalFunction volume 1 g x) hp1
+  rw [eLpNorm_const_mul_ennreal hM1m, eLpNorm_const_mul_ennreal hM2m] at h2
+  refine h1.trans (h2.trans ?_)
+  calc 4 * eLpNorm (globalMaximalFunction volume 1 T) (ENNReal.ofReal p) volume +
+        (C1 : ℝ≥0∞) * eLpNorm (globalMaximalFunction volume 1 g) (ENNReal.ofReal p) volume
+      ≤ 4 * (CM * (CT * eLpNorm g (ENNReal.ofReal p) volume)) +
+        (C1 : ℝ≥0∞) * (CM * eLpNorm g (ENNReal.ofReal p) volume) := by
+        gcongr
+        · exact (hCM T hTp).trans (by gcongr)
+        · exact hCM g hgp
+    _ = _ := by push_cast; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
