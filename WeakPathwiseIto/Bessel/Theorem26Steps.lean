@@ -8290,6 +8290,60 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
     filter_upwards [hsum, hA, ae_all_iff.2 hB] with x hx hAx hBx
     rw [hx, hAx, Finset.sum_congr rfl fun j _ => hBx j]
 
+/-- **Subgoal** (Theorem 2.6, T6.6a: `‖F‖_{W^{k,p}} ≤ ‖F‖_{W^{k+1,p}}`, since every multi-index
+with `|α| ≤ k` has `|α| ≤ k + 1` (T6.3a)). -/
+theorem memW_norm_le_succ {d : ℕ} (k : ℕ) (p : ℝ≥0∞) (F : Rd d → ℝ) :
+    MemW.norm k p F ≤ MemW.norm (k + 1) p F := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most
+`‖g‖_p < ∞` for an `L^p` weak derivative `g`). -/
+theorem memW_norm_lt_top {d : ℕ} {k : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ} (hF : MemW k p F) :
+    MemW.norm k p F < ⊤ := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T6.6c: a finite `𝓛^p_α` norm comes from a representation
+`F = g_α ⋆ f`, `f ∈ L^p` (the infimum over the empty set is `∞`)). -/
+theorem exists_rep_of_norm_lt_top {d : ℕ} {α : ℝ} {p : ℝ≥0∞} {F : Rd d → ℝ}
+    (h : BesselSpace.norm α p F < ⊤) :
+    ∃ f : Rd d → ℝ, MemLp f p ∧ F =ᵐ[volume] BesselSpace.potential d α f := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T6.6d: `R_j T` is bounded on `L^p`, `1 < p < ∞`, with one constant
+for all `j` (T2.9, T3.4)). -/
+theorem rieszStein_bound {d : ℕ} {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ (j : Fin d) (f : Rd d → ℝ), MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) ∧
+        eLpNorm (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) volume ≤
+          C * eLpNorm f (ENNReal.ofReal p) volume := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T6.6e: `‖F‖_{𝓛^p_{k+1}} ≲ ‖F‖_{W^{k+1,p}}`. With `F = g_k ⋆ f_0`,
+`∂_j F = g_k ⋆ h_j` (induction hypothesis), T5.3 gives `F = g_{k+1} ⋆ w`,
+`w = g_1 ⋆ f_0 + ∑_j R_j T h_j`, so `‖F‖_{𝓛^p_{k+1}} = ‖w‖_p ≤ ‖F‖_{𝓛^p_k} + C ∑_j ‖∂_j F‖_{𝓛^p_k}`
+(T1.7, T6.6d), then the induction hypothesis and T6.3). -/
+theorem bessel_norm_succ_le {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
+    (ih : ∃ C₁ C₂ : ℝ≥0, 0 < C₁ ∧ 0 < C₂ ∧ ∀ F : Rd d → ℝ, MemW k (ENNReal.ofReal p) F →
+      BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F ≤ C₁ * MemW.norm k (ENNReal.ofReal p) F ∧
+      MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ F : Rd d → ℝ, MemW (k + 1) (ENNReal.ofReal p) F →
+      BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F ≤
+        C * MemW.norm (k + 1) (ENNReal.ofReal p) F := by
+  sorry
+
+/-- **Subgoal** (Theorem 2.6, T6.6f: `‖F‖_{W^{k+1,p}} ≲ ‖F‖_{𝓛^p_{k+1}}`. With `F = g_{k+1} ⋆ f`,
+`∂_j F = g_k ⋆ (-R_j T f)` (T4.4, T6.1, uniqueness of weak derivatives), so by T6.3, Young and
+the induction hypothesis `‖F‖_{W^{k+1,p}} ≲ ‖f‖_p + ∑_j ‖R_j T f‖_p ≲ ‖f‖_p`, and
+`‖f‖_p = ‖F‖_{𝓛^p_{k+1}}` (T1.7)). -/
+theorem memW_norm_succ_le {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
+    (ih : ∃ C₁ C₂ : ℝ≥0, 0 < C₁ ∧ 0 < C₂ ∧ ∀ F : Rd d → ℝ, MemW k (ENNReal.ofReal p) F →
+      BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F ≤ C₁ * MemW.norm k (ENNReal.ofReal p) F ∧
+      MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ F : Rd d → ℝ, MemW (k + 1) (ENNReal.ofReal p) F →
+      MemW.norm (k + 1) (ENNReal.ofReal p) F ≤
+        C * BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F := by
+  sorry
+
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,
 T4.5, T5.3)). -/
 theorem norm_equiv_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
@@ -8307,6 +8361,12 @@ theorem norm_equiv_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
   have := @bessel_of_memW_one
   have := @mem_iff_succ
   have := @bessel_succ_iff
+  have := @memW_norm_le_succ
+  have := @memW_norm_lt_top
+  have := @exists_rep_of_norm_lt_top
+  have := @rieszStein_bound
+  have := @bessel_norm_succ_le
+  have := @memW_norm_succ_le
   sorry
 
 /-! ### T7. Dimension zero and assembly -/
