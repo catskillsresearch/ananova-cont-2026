@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:47:32Z  
-**`sorry` occurrences:** 32 · 18 open · 21 blocked · 1230 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 6, 'provisional': 8, 'done': 83} · subgoals {'open': 17, 'blocked': 15, 'provisional': 4, 'done': 1147} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:48:18Z  
+**`sorry` occurrences:** 32 · 17 open · 21 blocked · 1232 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 85} · subgoals {'open': 17, 'blocked': 15, 'provisional': 4, 'done': 1147} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,9 +23,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-| Module | Paper | `sorry` | Holes |
-|---|---|---|---|
-| `Bessel.Theorem29Steps` |  | 0 | (review → VERIFIED) |
+_None._
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1268,8 +1266,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
-| provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.Theorem29Steps` |
-| open | `Bessel.Theorem29Steps` |  | 0 |  |
+| done | `Bessel.Theorem29` | Theorem 2.9 | 0 |  |
+| done | `Bessel.Theorem29Steps` |  | 0 |  |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
 
@@ -1335,7 +1333,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Bessel.IsBrownianPolar`, `Main.Theorem52PathSteps`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps`, `Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue` |
 | done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
 | provisional | `Main.Theorem52PathSteps` |  | 0 | `Appendix.LemmaB1`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
-| provisional | `Main.Theorem52Steps` |  | 0 | `Bessel.IsBrownianPolar`, `Bessel.Theorem29`, `Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue` |
+| provisional | `Main.Theorem52Steps` |  | 0 | `Bessel.IsBrownianPolar`, `Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue` |
 | done | `Main.WeakCovariation` | Eq. (15) | 0 |  |
 | done | `Main.WeakPathwiseIntegral` | Eq. (16) | 0 |  |
 
