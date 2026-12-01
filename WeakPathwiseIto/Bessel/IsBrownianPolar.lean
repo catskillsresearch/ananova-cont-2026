@@ -98,7 +98,7 @@ theorem measure_hitAfter_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
 `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability
 `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion,
 `‖g_1 ⋆ h‖_{H¹} = ‖h‖_2`). -/
-theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
+theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)}
     (h : besselCapacity.IsNull d 1 2 S) :
     ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0 := by
   -- `T < 0`: no times, so the event is empty.
