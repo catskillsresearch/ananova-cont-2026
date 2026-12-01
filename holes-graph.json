@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:50:01Z",
+ "updated": "2026-12-01T23:50:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 24,
+ "sorryCount": 23,
  "counts": {
   "open": 15,
-  "blocked": 11,
+  "blocked": 10,
   "provisional": 4,
-  "done": 1346
+  "done": 1347
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 15,
-  "blocked": 9,
+  "blocked": 8,
   "provisional": 1,
-  "done": 1250
+  "done": 1251
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,10 +1659,9 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "exists_polar_lintegral_path_lt_top",
-    "lintegral_Ioc_comp_sub",
     "ofReal_div_norm_pow_eq",
     "potentialProfile_nonneg",
     "sum_kernel_le_avg",
@@ -1726,7 +1725,6 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_comp_sub",
     "Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq",
     "Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -1735,7 +1733,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum"
    ],
-   "detail": "11 sorry: exists_polar_lintegral_path_lt_top, lintegral_Ioc_comp_sub, ofReal_div_norm_pow_eq, potentialProfile_nonneg, sum_kernel_le_avg, tsum_kernel_le, lintegral_An_le_kernel, tsum_lintegral_le_lintegral_tsum, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "10 sorry: exists_polar_lintegral_path_lt_top, ofReal_div_norm_pow_eq, potentialProfile_nonneg, sum_kernel_le_avg, tsum_kernel_le, lintegral_An_le_kernel, tsum_lintegral_le_lintegral_tsum, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1983,15 +1981,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.2,
+    "score": 64.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 7 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2134,10 +2132,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.lintegral_Ioc_comp_sub"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2146,11 +2142,10 @@
    "doc": "**Subgoal** (Lemma B.2, An.4b; time shift): `∫_{(a,b]} F(t - a) dt = ∫_{(0,b-a]} F(u) du`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2160,23 +2155,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.lintegral_Ioc_comp_sub — subgoal of Lemma B.2, An.4b; time shift (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "46 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 46,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.lintegral_Ioc_comp_sub — subgoal of Lemma B.2, An.4b; time shift (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
@@ -2733,15 +2712,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 97.0,
+    "score": 95.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2813,7 +2792,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2824,9 +2803,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_comp_sub"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.sum_kernel_le_avg — subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 57.0,
@@ -2998,15 +2975,15 @@
    ],
    "detail": "sorry: lemma_B_2.tsum_kernel_le — subgoal of Lemma B.2, An.4a; estimate (35 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 100.0,
+    "score": 99.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "187 tokens; 6 binders; cites 5; 1 more unfinished underneath; heavy: estimate (3",
+    "reason": "187 tokens; 6 binders; cites 5; heavy: estimate (3",
     "features": {
      "tokens": 187,
      "binders": 6,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "estimate (3"
      ],
@@ -3061,15 +3038,15 @@
    ],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 71.5,
+    "score": 70.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "188 tokens; 9 binders; cites 3; 4 more unfinished underneath",
+    "reason": "188 tokens; 9 binders; cites 3; 3 more unfinished underneath",
     "features": {
      "tokens": 188,
      "binders": 9,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -116521,16 +116498,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 2,
-   "T2": 3,
+   "T2": 2,
    "T3": 5,
-   "T4": 5,
+   "T4": 6,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 4
   }
  }

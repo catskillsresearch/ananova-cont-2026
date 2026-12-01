@@ -750,7 +750,14 @@ theorem lintegral_Ioc_heatKernel_le_avg (hd : 0 < d) {w : Rd d} (hw : w ≠ 0) {
 /-- **Subgoal** (Lemma B.2, An.4b; time shift): `∫_{(a,b]} F(t - a) dt = ∫_{(0,b-a]} F(u) du`. -/
 theorem lintegral_Ioc_comp_sub (F : ℝ → ℝ≥0∞) (a b : ℝ) :
     ∫⁻ t in Ioc a b, F (t - a) = ∫⁻ u in Ioc 0 (b - a), F u := by
-  sorry
+  rw [← lintegral_indicator measurableSet_Ioc, ← lintegral_indicator measurableSet_Ioc]
+  conv_rhs => rw [← lintegral_sub_right_eq_self _ a]
+  refine lintegral_congr fun t => ?_
+  by_cases ht : t ∈ Ioc a b
+  · have : t - a ∈ Ioc 0 (b - a) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    rw [indicator_of_mem ht, indicator_of_mem this]
+  · have : t - a ∉ Ioc 0 (b - a) := fun h => ht ⟨by linarith [h.1], by linarith [h.2]⟩
+    rw [indicator_of_notMem ht, indicator_of_notMem this]
 
 /-- **Subgoal** (Lemma B.2, An.4c): for `y ≠ x`, `C / |y - x|^d` in `[0, ∞]` is
 `C / edist(x, y)^d`. -/

@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T23:50:01Z",
+ "updated": "2026-12-01T23:50:44Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 2,
-   "T2": 3,
+   "T2": 2,
    "T3": 5,
-   "T4": 5,
+   "T4": 6,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 5,
+   "T4": 4,
    "T5": 4
   }
  },
@@ -53,24 +53,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, An.4c"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_comp_sub",
-   "score": 20.7,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "46 tokens; 2 binders; cites 0",
-   "features": {
-    "tokens": 46,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, An.4b; time shift"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum",
@@ -201,6 +183,24 @@
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg",
+   "score": 57.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "188 tokens; 6 binders; cites 2",
+   "features": {
+    "tokens": 188,
+    "binders": 6,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1`"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "score": 59.0,
    "tier": "T4",
@@ -299,24 +299,6 @@
  ],
  "blocked": [
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg",
-   "score": 57.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "188 tokens; 6 binders; cites 2",
-   "features": {
-    "tokens": 188,
-    "binders": 6,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1`"
-  },
-  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -338,15 +320,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-   "score": 66.2,
+   "score": 64.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 7 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 7,
+    "deep": 6,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -377,15 +359,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-   "score": 71.5,
+   "score": 70.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "188 tokens; 9 binders; cites 3; 4 more unfinished underneath",
+   "reason": "188 tokens; 9 binders; cites 3; 3 more unfinished underneath",
    "features": {
     "tokens": 188,
     "binders": 9,
     "uses": 3,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -395,15 +377,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 97.0,
+   "score": 95.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 8,
+    "deep": 7,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -413,15 +395,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
-   "score": 100.0,
+   "score": 99.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "187 tokens; 6 binders; cites 5; 1 more unfinished underneath; heavy: estimate (3",
+   "reason": "187 tokens; 6 binders; cites 5; heavy: estimate (3",
    "features": {
     "tokens": 187,
     "binders": 6,
     "uses": 5,
-    "deep": 1,
+    "deep": 0,
     "heavy": [
      "estimate (3"
     ],
