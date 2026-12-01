@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T04:30:10Z  
-**`sorry` occurrences:** 171 · 58 open · 126 blocked · 829 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 113, 'provisional': 8, 'done': 753} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T04:48:01Z  
+**`sorry` occurrences:** 171 · 58 open · 126 blocked · 830 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 58, 'blocked': 113, 'provisional': 8, 'done': 754} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -634,6 +634,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample` | subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0` | 1 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample` | subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}` | 1 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample` | subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}` | 1 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow` | subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x | 0 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample` | subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} | 1 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` | subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} | 1 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample` | subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} | 1 |

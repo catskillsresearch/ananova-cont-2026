@@ -502,6 +502,37 @@ theorem isWeakHessian_counterexample :
 
 /-! ### N5. Integrability: `F ∈ W^{2,1} ∩ W^{2,3/2}` -/
 
+/-- **Subgoal** (Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with
+`|g(x)| ≤ C |x|^{-a}` is in `L^p` when `a p < d = 10`). -/
+theorem memLp_of_norm_le_rpow {g : Rd 10 → ℝ} (hg : AEStronglyMeasurable g) {C a : ℝ}
+    (hb : ∀ x : Rd 10, x ≠ 0 → ‖g x‖ ≤ C * ‖x‖ ^ (-a)) (hz : ∀ x : Rd 10, 2 < ‖x‖ → g x = 0)
+    {p : ℝ} (hp : 0 < p) (hap : a * p < 10) : MemLp g (ENNReal.ofReal p) := by
+  rw [← integrable_norm_rpow_iff hg (by simpa using hp) ENNReal.ofReal_ne_top,
+    ENNReal.toReal_ofReal hp.le]
+  have hind : (fun x : Rd 10 => ‖g x‖ ^ p) =
+      (Metric.ball (0 : Rd 10) 3).indicator (fun x => ‖g x‖ ^ p) := by
+    funext x
+    by_cases hx : x ∈ Metric.ball (0 : Rd 10) 3
+    · simp [hx]
+    · have h3 : 2 < ‖x‖ := by
+        simp only [Metric.mem_ball, dist_zero_right, not_lt] at hx; linarith
+      simp [hx, hz x h3, Real.zero_rpow hp.ne']
+  rw [hind, integrable_indicator_iff Metric.isOpen_ball.measurableSet]
+  have hint := (integrableOn_ball_rpow (d := 10) (a := a * p) (by exact_mod_cast hap) 3).const_mul
+    (max C 0 ^ p)
+  refine hint.mono' (hg.norm.aemeasurable.pow_const p).aestronglyMeasurable.restrict ?_
+  have hae : ∀ᵐ x : Rd 10 ∂volume, x ≠ 0 := by
+    rw [ae_iff]; simp [measure_singleton]
+  refine ae_restrict_of_ae (hae.mono fun x hx => ?_)
+  have h1 : ‖g x‖ ≤ max C 0 * ‖x‖ ^ (-a) :=
+    (hb x hx).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  calc ‖g x‖ ^ p ≤ (max C 0 * ‖x‖ ^ (-a)) ^ p :=
+        Real.rpow_le_rpow (norm_nonneg _) h1 hp.le
+    _ = max C 0 ^ p * ‖x‖ ^ (-(a * p)) := by
+        rw [Real.mul_rpow (le_max_right _ _) (by positivity), ← Real.rpow_mul (norm_nonneg _),
+          neg_mul]
+
 /-- **Subgoal** (Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near
 `0`)). -/
 theorem memLp_counterexample :

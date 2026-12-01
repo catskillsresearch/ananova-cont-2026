@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:30:10Z",
+ "updated": "2026-12-01T04:48:01Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 171,
  "counts": {
   "open": 58,
   "blocked": 126,
   "provisional": 17,
-  "done": 829
+  "done": 830
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 58,
   "blocked": 113,
   "provisional": 8,
-  "done": 753
+  "done": 754
  },
  "untagged": [],
  "legend": {
@@ -26086,7 +26086,7 @@
    ],
    "declKinds": {
     "def": 2,
-    "theorem": 33
+    "theorem": 34
    },
    "paperGoal": false,
    "verified": false,
@@ -26115,6 +26115,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
@@ -27139,6 +27140,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "label": "memLp_of_norm_le_rpow",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x",
+   "parentGoal": "Main.Remark54NotImplied",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x)| ≤ C |x|^{-a}` is in `L^p` when `a p < d = 10`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.IsWeakHessian",
+    "Sobolev.MemW",
+    "Sobolev.MemW2Plus",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.not_implied.memLp_of_norm_le_rpow — subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
@@ -60826,6 +60862,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
@@ -60959,6 +61000,11 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
    "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "to": "Main.Remark54NotImplied",
+   "kind": "subgoal"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
@@ -70857,6 +70903,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
    "kind": "hard"
   },
@@ -71413,6 +71464,11 @@
   {
    "from": "Sobolev.IsWeakHessian",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakHessian",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
    "kind": "hard"
   },
   {
@@ -73417,6 +73473,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
    "kind": "hard"
   },
@@ -74188,6 +74249,11 @@
   {
    "from": "Sobolev.MemW2Plus",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2Plus",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
    "kind": "hard"
   },
   {
@@ -75293,6 +75359,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
    "kind": "hard"
   },
   {
@@ -85682,6 +85753,10 @@
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero"
   },
@@ -85736,6 +85811,10 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "to": "Main.Remark54NotImplied"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
