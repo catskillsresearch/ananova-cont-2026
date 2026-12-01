@@ -154,7 +154,43 @@ theorem sum_heatKernel_le_potential {π : ℕ → Partition T} (hT : 0 < T)
       ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
           heatKernel d ((π n).left i) (x - x₀) * ((π n).right i - (π n).left i) ≤
         C * potentialProfile d ‖x - x₀‖ := by
-  sorry
+  obtain ⟨M₁, hM₁⟩ := h1
+  have hint : ∃ C' : ℝ, ∀ w : Rd d, w ≠ 0 →
+      ∫ s in Ioc 0 T, heatKernel d s w ≤ C' * potentialProfile d ‖w‖ := by
+    rcases Nat.lt_or_ge 2 d with hd | hd
+    · exact heatKernel.integral_le_potentialProfile_of_two_lt hd T
+    · interval_cases d
+      · exact ⟨0, fun w hw => (hw (Subsingleton.elim _ _)).elim⟩
+      · exact heatKernel.integral_le_potentialProfile_one T
+      · exact heatKernel.integral_le_potentialProfile_two T
+  obtain ⟨C', hC'⟩ := hint
+  set K : ℝ := max (1 + M₁) 1 with hKdef
+  have hK1 : 1 ≤ K := le_max_right _ _
+  refine ⟨K ^ ((d : ℝ) / 2) * C', fun n hn x₀ x hx => ?_⟩
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · exact (hx (Subsingleton.elim _ _)).elim
+  have hw : x - x₀ ≠ 0 := sub_ne_zero.2 hx
+  have hratio : 1 + (π n).mesh / (π n).minGap ≤ K :=
+    (by linarith [hM₁ n hn] : 1 + (π n).mesh / (π n).minGap ≤ 1 + M₁).trans (le_max_left _ _)
+  have hK : ∀ i, 0 < (π n).left i → (π n).right i ≤ K * (π n).left i := fun i hi =>
+    ((π n).right_le_mul_left i hi).trans (mul_le_mul_of_nonneg_right hratio hi.le)
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin (π n).m)), i ∉ Finset.univ.filter
+      (fun i : Fin (π n).m => 1 ≤ (i : ℕ)) →
+      0 ≤ heatKernel d ((π n).left i) (x - x₀) * ((π n).right i - (π n).left i) := by
+    intro i _ _
+    have hl : 0 ≤ (π n).left i := ((π n).t_mem _).1
+    refine mul_nonneg ?_ (sub_nonneg.2 ((π n).left_lt_right i).le)
+    unfold heatKernel
+    exact mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.exp_pos _).le
+  calc _ ≤ ∑ i : Fin (π n).m, heatKernel d ((π n).left i) (x - x₀) *
+          ((π n).right i - (π n).left i) :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) hnn
+    _ ≤ K ^ ((d : ℝ) / 2) * ∫ s in Ioc 0 T, heatKernel d s (x - x₀) :=
+        heatKernel.riemannSum_le_integral (π n) hd hw hK1 hK
+    _ ≤ K ^ ((d : ℝ) / 2) * (C' * potentialProfile d ‖x - x₀‖) :=
+        mul_le_mul_of_nonneg_left (hC' _ hw) (Real.rpow_nonneg (by linarith) _)
+    _ = _ := by ring
+
 
 /-- **Subgoal** (Lemma B.2, B2.5a; Assumption 2): the meshes `δ_n = |π_{n+1}|` are positive and
 decay geometrically, `M δ_{n+1} ≤ δ_n` with `M > 1`. -/
