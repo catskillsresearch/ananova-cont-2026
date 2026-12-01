@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:17:39Z",
+ "updated": "2026-12-01T11:20:19Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1035
+  "done": 1036
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 957
+  "done": 958
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 209
+    "theorem": 210
    },
    "paperGoal": false,
    "verified": false,
@@ -8563,6 +8563,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
@@ -9448,6 +9449,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_globalMaximalFunction_le — subgoal of Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "label": "eLpNorm_le_liminf_ennreal",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9l, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9l, our own argument; the paper cites [Ste70]): Fatou for `eLpNorm` of `ℝ≥0∞`-valued functions: `F ≤ liminf G_n` pointwise gives `‖F‖_p ≤ liminf ‖G_n‖_p`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_le_liminf_ennreal — subgoal of Theorem 2.6, T2.9l, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -47968,6 +48002,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -52005,6 +52044,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -76128,6 +76172,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -80203,6 +80252,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -82844,6 +82898,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
    "kind": "hard"
   },
   {
@@ -86265,6 +86324,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual"
   },
   {
@@ -87470,6 +87533,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -95489,6 +95556,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual"
   },
   {
@@ -96186,6 +96257,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

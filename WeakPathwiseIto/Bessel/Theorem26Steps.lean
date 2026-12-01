@@ -4824,6 +4824,35 @@ theorem integrableOn_rieszTruncation_memLp {d : ℕ} (hd : 0 < d) (j : Fin d) {p
   exact enorm_integral_mul_le hK.aestronglyMeasurable hf'.aestronglyMeasurable
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9l, our own argument; the paper cites [Ste70]): Fatou for `eLpNorm`
+of `ℝ≥0∞`-valued functions: `F ≤ liminf G_n` pointwise gives `‖F‖_p ≤ liminf ‖G_n‖_p`. -/
+theorem eLpNorm_le_liminf_ennreal {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    {p : ℝ} (hp : 0 < p)
+    {F : α → ℝ≥0∞} {G : ℕ → α → ℝ≥0∞} (hF : AEMeasurable F μ)
+    (hG : ∀ n, AEMeasurable (G n) μ) (h : ∀ x, F x ≤ liminf (fun n => G n x) atTop) :
+    eLpNorm F (ENNReal.ofReal p) μ ≤
+      liminf (fun n => eLpNorm (G n) (ENNReal.ofReal p) μ) atTop := by
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp [hp]
+  have hpt : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal hp.le
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 ENNReal.ofReal_ne_top hF.aestronglyMeasurable]
+  simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 ENNReal.ofReal_ne_top
+    (hG _).aestronglyMeasurable, enorm_eq_self, hpt]
+  have hip : 0 < 1 / p := by positivity
+  have hcomm : ∀ (q : ℝ) (hq : 0 < q) (u : ℕ → ℝ≥0∞),
+      liminf u atTop ^ q = liminf (fun n => u n ^ q) atTop := by
+    intro q hq u
+    change ENNReal.orderIsoRpow q hq (liminf u atTop) =
+      liminf (fun n => ENNReal.orderIsoRpow q hq (u n)) atTop
+    refine OrderIso.liminf_apply (ENNReal.orderIsoRpow q hq) ?_ ?_ ?_ ?_ <;> isBoundedDefault
+  rw [← hcomm _ hip]
+  refine ENNReal.rpow_le_rpow ?_ hip.le
+  calc ∫⁻ x, F x ^ p ∂μ ≤ ∫⁻ x, liminf (fun n => G n x ^ p) atTop ∂μ := by
+        refine lintegral_mono fun x => ?_
+        rw [← hcomm _ hp]
+        exact ENNReal.rpow_le_rpow (h x) hp.le
+    _ ≤ _ := lintegral_liminf_le' fun n => (hG n).pow_const _
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:17:39Z  
-**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1035 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 957} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:20:19Z  
+**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1036 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 958} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -243,6 +243,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel` | subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le` | subgoal of Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal` | subgoal of Theorem 2.6, T2.9l, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual` | subgoal of Theorem 2.6, T2.8c2, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le` | subgoal of Theorem 2.6, T5.1e.13: Young's inequality for a probability density: `‖f ⋆ ψ‖_p ≤ ‖f‖_p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le` | subgoal of Theorem 2.6, T2.9i, our own argument; the paper cites [Ste70] | 0 |
