@@ -1124,11 +1124,25 @@ theorem exists_martingale_sample (x : Rd d) {H : ℝ → CanonicalWienerSpace d 
       Martingale M 𝓕 (CanonicalWienerSpace.P (T := T) x) ∧
       (∀ j, MemLp (M j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
       ∀ j : Fin (N + 1), M (j : ℕ) =ᵐ[CanonicalWienerSpace.P (T := T) x] I (r j) := by
-  have := @condExp_isL2ItoIntegral
-  have := @condExp_self_isL2ItoIntegral
-  have := @naturalSigma_mono
-  have := @naturalSigma_le
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  set ρ : ℕ → ℝ := fun j => r ⟨min j N, Nat.lt_succ_of_le (min_le_right _ _)⟩ with hρ
+  have hρm : Monotone ρ := fun i j hij => hr (by
+    simp only [Fin.mk_le_mk]; exact min_le_min_right _ hij)
+  have hr0' : ∀ j, 0 ≤ r j := fun j => hr0.trans (hr (Fin.zero_le j))
+  have hrl : ∀ j, r j ≤ r (Fin.last N) := fun j => hr (Fin.le_last j)
+  let 𝓕 : Filtration ℕ (inferInstance : MeasurableSpace (CanonicalWienerSpace d T)) :=
+    { seq := fun j => IsItoIntegral.naturalSigma d T (ρ j)
+      mono' := fun i j hij => naturalSigma_mono (hρm hij)
+      le' := fun j => naturalSigma_le (ρ j) }
+  have hL := hI _ ⟨hr0' _, hrT⟩
+  refine ⟨𝓕, fun j => (CanonicalWienerSpace.P (T := T) x)[I (r (Fin.last N)) | 𝓕 j],
+    martingale_condExp _ _ _, fun j => hL.2.1.condExp (by norm_num), fun j => ?_⟩
+  have hj : ρ (j : ℕ) = r j := by
+    simp only [hρ, min_eq_left (Nat.le_of_lt_succ j.2)]
+  show (CanonicalWienerSpace.P (T := T) x)[I (r (Fin.last N)) |
+    IsItoIntegral.naturalSigma d T (ρ j)] =ᵐ[_] _
+  rw [hj]
+  exact condExp_isL2ItoIntegral x (hr0' j) (hrl j) hrT hL (hI _ ⟨hr0' j, (hrl j).trans hrT⟩)
 
 /-- **Subgoal** (L2.BDG, finite time sets): Doob's `L²` inequality along times
 `0 ≤ r_0 ≤ ⋯ ≤ r_N ≤ T`: `E max_j |I(r_j)|² ≤ 4 E |I(r_N)|²`. -/
