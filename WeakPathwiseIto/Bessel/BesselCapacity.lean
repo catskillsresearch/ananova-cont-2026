@@ -903,7 +903,42 @@ theorem mass_le_mul_besselCapacity_two_one {ν : Measure (Rd d)} [IsFiniteMeasur
 `e^{-π|z|²/δ}` of the subordination integral is nonincreasing in `|z|` ([AM71] §1, p. 875)). -/
 theorem besselKernel_le_of_norm_le {α : ℝ} (hα : 0 < α) {z w : Rd d} (hz : z ≠ 0)
     (h : ‖z‖ ≤ ‖w‖) : besselKernel d α w ≤ besselKernel d α z := by
-  sorry
+  set k : Rd d → ℝ → ℝ := fun z δ => Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ with hk
+  have hknn : ∀ z, ∀ δ, 0 < δ → 0 ≤ k z δ := fun z δ hδ =>
+    div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+      (Real.rpow_nonneg hδ.le _)) hδ.le
+  -- step 1: an integrable slice at a radius `‖v‖ < ‖z‖` (Tonelli, `integrable_uncurry`)
+  have hae0 := (besselKernel.integrable_uncurry (d := d) hα).prod_right_ae
+  have hae : ∀ᵐ v : Rd d, IntegrableOn (k v) (Ioi 0) := by
+    filter_upwards [hae0] with v hv
+    exact hv
+  have hpos : (volume : Measure (Rd d)) (Metric.ball (0 : Rd d) ‖z‖) ≠ 0 :=
+    (Metric.measure_ball_pos (volume : Measure (Rd d)) (0 : Rd d) (norm_pos_iff.2 hz)).ne'
+  have hnb : (ae ((volume : Measure (Rd d)).restrict (Metric.ball (0 : Rd d) ‖z‖))).NeBot :=
+    ae_restrict_neBot.2 hpos
+  have hboth : ∀ᵐ v ∂((volume : Measure (Rd d)).restrict (Metric.ball (0 : Rd d) ‖z‖)),
+      IntegrableOn (k v) (Ioi 0) ∧ v ∈ Metric.ball (0 : Rd d) ‖z‖ :=
+    (ae_restrict_of_ae hae).and (ae_restrict_mem Metric.isOpen_ball.measurableSet)
+  obtain ⟨v, hv, hvb⟩ := hboth.exists
+  have hvz : ‖v‖ ≤ ‖z‖ := by simpa using (Metric.mem_ball.1 hvb).le
+  -- step 2: the slice at `z` is dominated by the slice at `v`, hence integrable
+  have hiz : IntegrableOn (k z) (Ioi 0) := by
+    refine Integrable.mono' hv ?_ ?_
+    · have : Measurable (k z) := by rw [hk]; fun_prop
+      exact this.aestronglyMeasurable
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with δ hδ
+      rw [Real.norm_of_nonneg (hknn z δ hδ)]
+      exact besselKernel_slice_le hvz hδ
+  -- step 3: compare the subordination integrals slice by slice
+  unfold besselKernel
+  refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 (mul_nonneg
+    (Real.rpow_nonneg (by positivity) _) (Real.Gamma_pos_of_pos (by linarith)).le))
+  show ∫ δ in Ioi 0, k w δ ≤ ∫ δ in Ioi 0, k z δ
+  by_cases hiw : IntegrableOn (k w) (Ioi 0)
+  · exact setIntegral_mono_on hiw hiz measurableSet_Ioi fun δ hδ => besselKernel_slice_le h hδ
+  · rw [integral_undef hiw]
+    exact setIntegral_nonneg measurableSet_Ioi fun δ hδ => hknn z δ hδ
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8), p. 883:
 let `σ` be the reflection in the hyperplane `⟪y, e⟫ = c` and `P₊ = {⟪y, e⟫ ≥ c}`. If
