@@ -1643,14 +1643,39 @@ theorem ae_tendsto_sup_itoRiemannSum_sub (hT : 0 < T) {π : ℕ → Partition T}
     (hJc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T)) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       Tendsto (fun n => ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ) atTop (𝓝 0) := by
-  have := @lintegral_sup_itoRiemannSum_sub_le
-  have := @summable_mesh
-  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
-  have := @tendsto_iSup_of_tendsto_iSup_sq
-  have := @aemeasurable_iSup_Icc.{0}
-  have := @isL2ItoIntegral_itoRiemannSum_of_lipschitz
-  have := @continuousOn_itoRiemannSum
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  obtain ⟨C, hC⟩ := lintegral_sup_itoRiemannSum_sub_le (d := d) (T := T)
+  set X : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun n ω =>
+    ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ ^ 2 with hXdef
+  -- the running supremum is a.e.-measurable (extend by `0` off `[0, T]`)
+  have hXm : ∀ n, AEMeasurable (X n) P := by
+    intro n
+    classical
+    set D' : ℝ → CanonicalWienerSpace d T → ℝ := fun t ω =>
+      if t ∈ Icc 0 T then itoRiemannSum (π n) g t ω - J t ω else 0 with hD'
+    have h1 : ∀ t, AEMeasurable (D' t) P := by
+      intro t
+      by_cases ht : t ∈ Icc 0 T
+      · simp only [hD', ht, ite_true]
+        exact ((isL2ItoIntegral_itoRiemannSum_of_lipschitz x (π n) hg ht).2.1.sub
+          (hJ t ht).2.1).aestronglyMeasurable.aemeasurable
+      · simp only [hD', ht, ite_false]
+        exact aemeasurable_const
+    have h2' : ∀ᵐ ω ∂P, ContinuousOn (fun t => D' t ω) (Icc 0 T) := by
+      filter_upwards [hJc] with ω hω
+      exact ((continuousOn_itoRiemannSum (π n) g ω).sub hω).congr fun t ht => by
+        simp only [hD', ht, ite_true, Pi.sub_apply]
+    refine (aemeasurable_iSup_Icc h1 h2').congr (Eventually.of_forall fun ω => ?_)
+    exact iSup_congr fun t => iSup_congr fun ht => by simp only [hD', ht, ite_true]
+  -- BDG bound and `∑ |π_n| < ∞`
+  have hs : Summable fun n => (d : ℝ) * T * (π n).mesh := (summable_mesh hT h2).mul_left _
+  have hsum : ∑' n, ∫⁻ ω, X n ω ∂P < ∞ := by
+    refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun n => hC x (π n) g K hg J hJ hJc) ?_
+    rw [ENNReal.tsum_mul_left, ← ENNReal.ofReal_tsum_of_nonneg
+      (fun n => mul_nonneg (mul_nonneg (Nat.cast_nonneg d) hT.le) (π n).mesh_nonneg) hs]
+    exact ENNReal.mul_lt_top (by simp [ENNReal.mul_lt_top]) ENNReal.ofReal_lt_top
+  filter_upwards [ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
+  exact tendsto_iSup_of_tendsto_iSup_sq (f := fun n t => itoRiemannSum (π n) g t ω - J t ω) hω
 
 /-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
 the pathwise integral (Theorem 5.1) along `B` equals the paper's `S_n^m(t)`; for `t_i > t` both
