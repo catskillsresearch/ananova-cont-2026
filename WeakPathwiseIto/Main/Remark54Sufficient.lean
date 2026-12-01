@@ -1062,16 +1062,17 @@ theorem memLp_loc_iterate {d : ℕ} (hd : 2 ≤ d) {F : Rd d → ℝ} {G : Rd d 
     have := memLp_loc_step (k := k) (by omega) (by omega) hG hG2 (ih (by omega)) K hK
     simpa [Nat.cast_add, Nat.cast_one] using this
 
-/-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
+/-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`
+(one step of S8.3b)). -/
 theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
     (hG : IsWeakGradient F G)
     (hG2 : ∀ i, ∀ K : Set (Rd 2), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd 2), IsCompact K → MemLp F 2 (volume.restrict K) := by
-  have := @locallyIntegrable_of_memLp
-  have := @memLp_loc_of_weakGradient
-  have := @memLp_restrict_mono_exponent
-  sorry
+  intro K hK
+  have h := memLp_loc_iterate le_rfl hG hG2 1 (by norm_num) K hK
+  norm_num at h
+  exact h
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.3: `d ≥ 3`: bootstrap GNS from `L¹_loc` (S8.3b) up to
 `L^{d/(d-k)}_loc ⊂ L²_loc` with `k = ⌈d/2⌉`). -/

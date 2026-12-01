@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:25:10Z",
+ "updated": "2026-12-01T06:25:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 131,
+ "sorryCount": 130,
  "counts": {
   "open": 48,
-  "blocked": 95,
+  "blocked": 94,
   "provisional": 19,
-  "done": 894
+  "done": 895
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 48,
-  "blocked": 83,
+  "blocked": 82,
   "provisional": 10,
-  "done": 817
+  "done": 818
  },
  "untagged": [],
  "legend": {
@@ -27785,7 +27785,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
@@ -27796,7 +27796,6 @@
     "grad_memLp_two_loc_case_a",
     "grad_memLp_two_loc_case_b",
     "exists_grad_memLp_two_loc",
-    "memLp_two_loc_of_grad_dim_two",
     "memLp_two_loc_of_grad"
    ],
    "declKinds": {
@@ -27879,10 +27878,9 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad"
    ],
-   "detail": "11 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad"
+   "detail": "10 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -29490,7 +29488,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
@@ -29505,9 +29503,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 27.3,
@@ -29571,32 +29567,27 @@
    "kind": "subgoal",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`",
+   "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (one step of S8.3b",
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`).",
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (one step of S8.3b)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
     "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
@@ -29607,23 +29598,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two — subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 40.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "76 tokens; 4 binders; cites 3",
-    "features": {
-     "tokens": 76,
-     "binders": 4,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two — subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (one step of S8.3b (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
@@ -62046,11 +62021,6 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -62069,6 +62039,11 @@
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
@@ -62088,11 +62063,6 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
    "kind": "uses"
   },
   {
@@ -62143,11 +62113,6 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
    "kind": "uses"
   },
   {
@@ -87927,16 +87892,16 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a"
   },
   {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
-  },
-  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
@@ -87949,10 +87914,6 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step",
@@ -87973,10 +87934,6 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
-  },
-  {
-   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
@@ -92318,14 +92275,14 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 14,
+   "T2": 1,
+   "T3": 13,
    "T4": 26,
    "T5": 8
   },
   "blocked": {
    "T1": 1,
-   "T2": 8,
+   "T2": 7,
    "T3": 15,
    "T4": 36,
    "T5": 23
