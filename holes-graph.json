@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:22:45Z",
+ "updated": "2026-12-01T19:23:32Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 40,
  "counts": {
   "open": 21,
   "blocked": 26,
   "provisional": 11,
-  "done": 1167
+  "done": 1168
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 21,
   "blocked": 19,
   "provisional": 3,
-  "done": 1084
+  "done": 1085
  },
  "untagged": [],
  "legend": {
@@ -9846,7 +9846,7 @@
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 11
+    "theorem": 12
    },
    "paperGoal": false,
    "verified": false,
@@ -9857,6 +9857,7 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
@@ -9940,6 +9941,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "label": "continuous_shiftPath",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P0b",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P0b): the time shift `θ_s : C([0,T]) → C([0,T-s])` is continuous (it is precomposition with `u ↦ u + s`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.continuous_shiftPath — subgoal of P0b (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
@@ -49696,6 +49729,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "kind": "hard"
   },
@@ -53421,6 +53459,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "kind": "hard"
   },
@@ -53672,6 +53715,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
    "kind": "hard"
   },
   {
@@ -54903,6 +54951,11 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
@@ -93194,6 +93247,10 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
   },
   {
@@ -93719,6 +93776,10 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "to": "Bessel.IsBrownianPolar"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",

@@ -933,6 +933,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatS
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
+Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
@@ -1678,6 +1679,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
+Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
@@ -1729,6 +1731,7 @@ Bessel.CanonicalWienerSpace -hard-> Main.Theorem52PathSteps::theorem_5_2.vanishe
 Bessel.CanonicalWienerSpace -hard-> Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
+Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
@@ -1975,6 +1978,7 @@ Bessel.IsBrownianPolar -hard-> Main.Theorem52Steps::theorem_5_2.tendsto_mollify_
 Bessel.IsBrownianPolar -hard-> Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null
 Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
+Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero -hard-> Bessel.IsBrownianPolar

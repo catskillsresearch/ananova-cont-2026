@@ -134,6 +134,15 @@ theorem exists_isCompact_disjoint_compl_lt {x : Rd d} {E : Set (CanonicalWienerS
         measure_union_le _ _
     _ < ε := by rw [hM0, zero_add]; exact hlt
 
+/-- **Subgoal** (P0b): the time shift `θ_s : C([0,T]) → C([0,T-s])` is continuous (it is
+precomposition with `u ↦ u + s`). -/
+theorem continuous_shiftPath {s : ℝ} (hs : 0 ≤ s) :
+    Continuous (brownianHitting.shiftPath (d := d) (T := T) s hs) :=
+  ContinuousMap.continuous_precomp (Z := Rd d)
+    (⟨fun u : Icc (0 : ℝ) (T - s) =>
+      (⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩ : Icc (0 : ℝ) T), by fun_prop⟩ :
+      C(Icc (0 : ℝ) (T - s), Icc (0 : ℝ) T))
+
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no
