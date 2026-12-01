@@ -742,8 +742,7 @@ theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ
 /-- **Subgoal** (Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`). -/
 theorem memLp_two_loc_of_grad_dim_one {F : Rd 1 → ℝ} {G : Rd 1 → Rd 1}
     (hG : IsWeakGradient F G) : ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
-  have := @memLp_two_loc_dim_one
-  sorry
+  exact memLp_two_loc_dim_one (hG 0)
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
 theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}

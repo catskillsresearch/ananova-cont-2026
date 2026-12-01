@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:47:17Z",
+ "updated": "2026-12-01T05:48:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 138,
+ "sorryCount": 137,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 100,
   "provisional": 18,
-  "done": 873
+  "done": 874
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 88,
   "provisional": 9,
-  "done": 796
+  "done": 797
  },
  "untagged": [],
  "legend": {
@@ -27507,7 +27507,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 18,
+   "sorryCount": 17,
    "holes": [
     "gagliardo_hessian_coord_le",
     "tsum_le_of_antitone",
@@ -27523,7 +27523,6 @@
     "grad_memLp_two_loc_case_b",
     "grad_memLp_two_loc_dim_one",
     "exists_grad_memLp_two_loc",
-    "memLp_two_loc_of_grad_dim_one",
     "memLp_two_loc_of_grad_dim_two",
     "memLp_two_loc_of_grad_three_le",
     "memLp_two_loc_of_grad"
@@ -27605,12 +27604,11 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
    ],
-   "detail": "18 sorry: gagliardo_hessian_coord_le, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_one, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "17 sorry: gagliardo_hessian_coord_le, tsum_le_of_antitone, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, grad_memLp_two_loc_dim_one, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -29170,7 +29168,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le"
    ],
@@ -29202,10 +29199,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29214,11 +29209,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
@@ -29231,23 +29225,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one — subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 22.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "41 tokens; 1 binders; cites 1",
-    "features": {
-     "tokens": 41,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one — subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
@@ -91040,7 +91018,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 15,
    "T4": 27,
    "T5": 7
