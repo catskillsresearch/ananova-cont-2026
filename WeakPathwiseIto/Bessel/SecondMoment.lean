@@ -284,7 +284,64 @@ interval `I`. Sketch: Tonelli on `I × I`, split along the diagonal (null), swap
 theorem lintegral_sq_eq_two_mul {a b : ℝ} {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
     (∫⁻ t in Ioo a b, F t) ^ 2 =
       2 * ∫⁻ t in Ioo a b, ∫⁻ u in Ioo t b, F t * F u := by
-  sorry
+  -- the square as a double integral over `I × I`
+  have h1 : (∫⁻ t in Ioo a b, F t) ^ 2 = ∫⁻ t in Ioo a b, ∫⁻ u in Ioo a b, F t * F u := by
+    rw [sq, ← lintegral_mul_const _ hF]
+    congr 1; funext t; rw [← lintegral_const_mul _ hF]
+  -- off the (null) diagonal, split into `t < u` and `u < t`
+  have h2 : ∀ t, ∫⁻ u in Ioo a b, F t * F u =
+      (∫⁻ u in Ioo a b, (Ioi t).indicator (fun u => F t * F u) u) +
+        ∫⁻ u in Ioo a b, (Iio t).indicator (fun u => F t * F u) u := by
+    intro t
+    rw [← lintegral_add_left ((hF.const_mul _).indicator measurableSet_Ioi)]
+    have hne : ∀ᵐ u ∂(volume.restrict (Ioo a b)), u ≠ t :=
+      ae_restrict_of_ae (by rw [ae_iff]; simp)
+    refine lintegral_congr_ae ?_
+    filter_upwards [hne] with u hu
+    rcases lt_or_gt_of_ne hu with h | h
+    · simp [indicator, h, not_lt.2 h.le]
+    · simp [indicator, h, not_lt.2 h.le]
+  -- the `t < u` half
+  have h3 : ∀ t ∈ Ioo a b, ∫⁻ u in Ioo a b, (Ioi t).indicator (fun u => F t * F u) u =
+      ∫⁻ u in Ioo t b, F t * F u := by
+    intro t ht
+    rw [lintegral_indicator measurableSet_Ioi, Measure.restrict_restrict measurableSet_Ioi]
+    congr 2
+    ext u
+    simp only [mem_inter_iff, mem_Ioi, mem_Ioo]
+    constructor
+    · rintro ⟨h1, -, h2⟩; exact ⟨h1, h2⟩
+    · rintro ⟨h1, h2⟩; exact ⟨h1, ht.1.trans h1, h2⟩
+  -- the `u < t` half, by Tonelli
+  have hmeas : Measurable (Function.uncurry fun t u =>
+      (Iio t).indicator (fun u => F t * F u) u) := by
+    have : (Function.uncurry fun t u => (Iio t).indicator (fun u => F t * F u) u) =
+        {p : ℝ × ℝ | p.2 < p.1}.indicator (fun p => F p.1 * F p.2) := by
+      funext p; simp [indicator, Function.uncurry]
+    rw [this]
+    exact ((hF.comp measurable_fst).mul (hF.comp measurable_snd)).indicator
+      (measurableSet_lt measurable_snd measurable_fst)
+  have h4 : ∫⁻ t in Ioo a b, ∫⁻ u in Ioo a b, (Iio t).indicator (fun u => F t * F u) u =
+      ∫⁻ t in Ioo a b, ∫⁻ u in Ioo t b, F t * F u := by
+    rw [lintegral_lintegral_swap hmeas.aemeasurable]
+    refine setLIntegral_congr_fun measurableSet_Ioo fun u hu => ?_
+    have : ∀ t, (Iio t).indicator (fun u => F t * F u) u =
+        (Ioi u).indicator (fun t => F u * F t) t := by
+      intro t; simp [indicator, mul_comm]
+    simp_rw [this]
+    exact h3 u hu
+  have hAm : Measurable fun t => ∫⁻ u in Ioo a b, (Ioi t).indicator (fun u => F t * F u) u := by
+    have hj : Measurable fun p : ℝ × ℝ => (Ioi p.1).indicator (fun u => F p.1 * F u) p.2 := by
+      have : (fun p : ℝ × ℝ => (Ioi p.1).indicator (fun u => F p.1 * F u) p.2) =
+          {p : ℝ × ℝ | p.1 < p.2}.indicator (fun p => F p.1 * F p.2) := by
+        funext p; simp [indicator]
+      rw [this]
+      exact ((hF.comp measurable_fst).mul (hF.comp measurable_snd)).indicator
+        (measurableSet_lt measurable_fst measurable_snd)
+    exact hj.lintegral_prod_right'
+  rw [h1, setLIntegral_congr_fun measurableSet_Ioo (fun t _ => h2 t),
+    lintegral_add_left hAm, setLIntegral_congr_fun measurableSet_Ioo h3, h4, two_mul]
+
 
 /-- **Subgoal** (P3.4b; MP4; Tonelli, P3.2b, P3.1b): the second moment is controlled by the
 truncated
