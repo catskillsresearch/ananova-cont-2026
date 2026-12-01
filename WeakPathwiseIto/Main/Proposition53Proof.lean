@@ -188,7 +188,8 @@ theorem exists_polar_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measura
 
 /-- **Subgoal** (P53.C, E1.b): the empty set is Brownian-polar. -/
 theorem isBrownianPolar_empty : IsBrownianPolar d T (∅ : Set (Rd d)) := by
-  sorry
+  intro x
+  simp
 
 /-- **Subgoal** (P53.C, E1.c): the union of two Brownian-polar sets is Brownian-polar. -/
 theorem isBrownianPolar_union {A B : Set (Rd d)} (hA : IsBrownianPolar d T A)

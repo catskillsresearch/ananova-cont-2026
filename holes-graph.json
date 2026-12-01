@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:32:27Z",
+ "updated": "2026-12-01T23:32:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 23,
+ "sorryCount": 22,
  "counts": {
   "open": 14,
-  "blocked": 12,
+  "blocked": 11,
   "provisional": 4,
-  "done": 1338
+  "done": 1339
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 14,
-  "blocked": 9,
+  "blocked": 8,
   "provisional": 1,
-  "done": 1243
+  "done": 1244
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -28784,12 +28784,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 8 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "Itô integral"
      ],
@@ -29165,9 +29165,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
-    "isBrownianPolar_empty",
     "isBrownianPolar_union",
     "exists_polar_family",
     "exists_polar_E1"
@@ -29276,10 +29275,9 @@
    "blockers": [
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_family",
-    "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_empty",
     "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union"
    ],
-   "detail": "4 sorry: isBrownianPolar_empty, isBrownianPolar_union, exists_polar_family, exists_polar_E1"
+   "detail": "3 sorry: isBrownianPolar_union, exists_polar_family, exists_polar_E1"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -30157,15 +30155,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 63.8,
+    "score": 62.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 3; 1 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 3",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 3,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -30199,7 +30197,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30217,9 +30215,7 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_empty"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.exists_polar_family — subgoal of P53.C, E1.d, per-`R` polar sets (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 47.7,
@@ -30461,10 +30457,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.isBrownianPolar_empty"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30473,11 +30467,10 @@
    "doc": "**Subgoal** (P53.C, E1.b): the empty set is Brownian-polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30494,23 +30487,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.isBrownianPolar_empty — subgoal of P53.C, E1.b (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 12.5,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "15 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 15,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.isBrownianPolar_empty — subgoal of P53.C, E1.b (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union",
@@ -115822,16 +115799,16 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 2,
-   "T3": 5,
+   "T3": 6,
    "T4": 5,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 5,
    "T5": 3
   }
