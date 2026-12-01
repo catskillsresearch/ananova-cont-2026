@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:27:31Z  
-**`sorry` occurrences:** 128 · 46 open · 94 blocked · 897 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 46, 'blocked': 82, 'provisional': 10, 'done': 820} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:29:32Z  
+**`sorry` occurrences:** 127 · 46 open · 93 blocked · 898 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 46, 'blocked': 81, 'provisional': 10, 'done': 821} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -99,10 +99,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.IsNull.iUnion` | subgoal of Definition 2.7, countable unions | 0 |
 | blocked | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one` | subgoal of Lemma B.1 proof, [AM71] | 1 |
 | blocked | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Appendix C proof of Theorem 5.2, [AM71] | 1 |
-| blocked | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le` | subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2 | 1 |
+| open | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le` | subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2 | 1 |
 | open | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log` | subgoal of [AM71] in dimension 2, L4.4: small balls have `(1,2 | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_inv` | subgoal of [AM71] in dimension 2, L4.3: `g_1(z | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow` | subgoal of [AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded below by the Riesz kernel, `g_1(z | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow` | subgoal of [AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded below by the Riesz kernel, `g_1(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le` | subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero` | subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq` | subgoal of Definition 2.7, countable subadditivity, step 2 | 0 |
@@ -1031,7 +1031,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 9 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log`, `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 8 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le_log`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

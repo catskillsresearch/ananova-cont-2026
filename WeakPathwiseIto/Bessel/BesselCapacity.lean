@@ -343,7 +343,92 @@ theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
 below by the Riesz kernel, `g_1(z) ≥ c₀ |z|^{1-d}` for `0 < |z| ≤ 2`). -/
 theorem besselKernel_one_ge_rpow : ∃ c₀ : ℝ, 0 < c₀ ∧
     ∀ z : Rd d, z ≠ 0 → ‖z‖ ≤ 2 → c₀ * ‖z‖ ^ (1 - (d : ℝ)) ≤ besselKernel d 1 z := by
-  sorry
+  set K : ℝ := ((4 * Real.pi) ^ ((1 : ℝ) / 2) * Real.Gamma ((1 : ℝ) / 2))⁻¹ *
+    Real.pi ^ (((1 : ℝ) - (d : ℝ)) / 2) with hK_def
+  have hK : 0 < K := mul_pos (inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num)))) (Real.rpow_pos_of_pos Real.pi_pos _)
+  refine ⟨K * (Real.exp (-3) / 2), by positivity, fun z hz hz2 => ?_⟩
+  have hd1 : 1 ≤ d := by
+    rcases Nat.eq_zero_or_pos d with rfl | h
+    · exact absurd (Subsingleton.elim z 0) hz
+    · exact h
+  have hd1R : (1 : ℝ) ≤ d := by exact_mod_cast hd1
+  have hm := besselKernel.mul_eq_integral (d := d) (α := 1) hz
+  have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
+  set r := ‖z‖ with hr_def
+  set a : ℝ := ((d : ℝ) - 1) / 2 - 1 with ha_def
+  have ha : -1 ≤ a := by rw [ha_def]; linarith
+  set F : ℝ → ℝ := fun u => Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ a with hF
+  have hFnn : ∀ u, 0 < u → 0 ≤ F u := fun u hu => by
+    simp only [hF]; exact mul_nonneg (by positivity) (Real.rpow_nonneg hu.le _)
+  have hInt : IntegrableOn F (Ioi 0) := by
+    refine Integrable.mono' ((Real.GammaIntegral_convergent (s := a + 2) (by linarith)).const_mul
+      (4 / r ^ 2)) (show Measurable F by simp only [hF]; fun_prop).aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    have hu' : (0 : ℝ) < u := hu
+    rw [Real.norm_of_nonneg (hFnn u hu')]
+    simp only [hF]
+    have hx : 0 < r ^ 2 / (4 * u) := by positivity
+    have h1 : Real.exp (-r ^ 2 / (4 * u)) ≤ 4 * u / r ^ 2 := by
+      have := Real.add_one_le_exp (r ^ 2 / (4 * u))
+      calc Real.exp (-r ^ 2 / (4 * u)) = (Real.exp (r ^ 2 / (4 * u)))⁻¹ := by
+            rw [neg_div, Real.exp_neg]
+        _ ≤ (r ^ 2 / (4 * u))⁻¹ := inv_anti₀ hx (by linarith)
+        _ = 4 * u / r ^ 2 := by rw [inv_div]
+    have h2 := Real.rpow_nonneg hu'.le a
+    have h3 := (Real.exp_pos (-u)).le
+    have h4 : u * u ^ a = u ^ (a + 2 - 1) := by
+      rw [show a + 2 - 1 = a + 1 by ring, Real.rpow_add_one hu'.ne', mul_comm]
+    calc Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ a
+        ≤ Real.exp (-u) * (4 * u / r ^ 2) * u ^ a := by gcongr
+      _ = 4 / r ^ 2 * (Real.exp (-u) * (u * u ^ a)) := by ring
+      _ = 4 / r ^ 2 * (Real.exp (-u) * u ^ (a + 2 - 1)) := by rw [h4]
+  have hsub : Icc (1 : ℝ) 2 ⊆ Ioi 0 := fun u hu => lt_of_lt_of_le one_pos hu.1
+  have hpow : ∀ u ∈ Icc (1 : ℝ) 2, (1 : ℝ) / 2 ≤ u ^ a := by
+    intro u hu
+    rcases le_or_gt 0 a with h0 | h0
+    · have := Real.one_le_rpow hu.1 h0; linarith
+    · have h3 : (2 : ℝ) ^ a ≤ u ^ a :=
+        Real.rpow_le_rpow_of_nonpos (by linarith [hu.1]) hu.2 h0.le
+      have h4 : (2 : ℝ) ^ (-1 : ℝ) ≤ (2 : ℝ) ^ a :=
+        Real.rpow_le_rpow_of_exponent_le (by norm_num) ha
+      rw [Real.rpow_neg_one] at h4
+      linarith
+  have hlow : ∀ u ∈ Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ F u := by
+    intro u hu
+    have hu0 : 0 < u := hsub hu
+    simp only [hF]
+    have h1 : Real.exp (-2) ≤ Real.exp (-u) := Real.exp_le_exp.2 (by linarith [hu.2])
+    have h2 : Real.exp (-1) ≤ Real.exp (-r ^ 2 / (4 * u)) := by
+      apply Real.exp_le_exp.2
+      rw [neg_div, neg_le_neg_iff, div_le_iff₀ (by positivity)]
+      nlinarith [hu.1, norm_nonneg z]
+    have h5 : Real.exp (-3) = Real.exp (-2) * Real.exp (-1) := by
+      rw [← Real.exp_add]; norm_num
+    rw [h5]
+    calc Real.exp (-2) * Real.exp (-1) / 2 = Real.exp (-2) * Real.exp (-1) * (1 / 2) := by ring
+      _ ≤ Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ a := by
+        gcongr
+        exact hpow u hu
+  have hI : Real.exp (-3) / 2 ≤ ∫ u in Ioi 0, F u := by
+    have hstep1 : ∫ u in Icc (1 : ℝ) 2, F u ≤ ∫ u in Ioi 0, F u :=
+      setIntegral_mono_set hInt
+        (by filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu; exact hFnn u hu)
+        (Eventually.of_forall hsub)
+    have hstep2 : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ ∫ u in Icc (1 : ℝ) 2, F u :=
+      setIntegral_mono_on (continuousOn_const.integrableOn_compact isCompact_Icc)
+        (hInt.mono_set hsub) measurableSet_Icc hlow
+    have hval : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 = Real.exp (-3) / 2 := by
+      simp; norm_num
+    linarith
+  have hm' : r ^ ((d : ℝ) - 1) * besselKernel d 1 z = K * ∫ u in Ioi 0, F u := by
+    rw [hm, hK_def]
+  have hKI := mul_le_mul_of_nonneg_left hI hK.le
+  have hrp : 0 < r ^ ((d : ℝ) - 1) := Real.rpow_pos_of_pos hr _
+  have hinv : r ^ (1 - (d : ℝ)) = (r ^ ((d : ℝ) - 1))⁻¹ := by
+    rw [← Real.rpow_neg hr.le]; congr 1; ring
+  rw [hinv, ← div_eq_mul_inv, div_le_iff₀ hrp]
+  linarith [hm', hKI]
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2: small balls have `(1,2)`-capacity
 `≲ r^{d-2}`, tested with `h = (c₀ |B_1| r)⁻¹ 1_{B(c, 2r)}`). -/
