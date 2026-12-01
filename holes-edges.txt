@@ -1106,6 +1106,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.supFn
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.supFn_props
 Bessel.BesselSpace -hard-> Bessel.Theorem26
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
@@ -1847,6 +1848,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatS
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.Theorem26Steps -hard-> Bessel.Theorem26
+Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
@@ -1947,6 +1949,7 @@ Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -hard-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
 Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein
@@ -2165,6 +2168,7 @@ Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
@@ -6595,6 +6599,7 @@ Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -uses-> Main.Theor
 Sobolev.LocalMaximalFunction::localMaximalFunction.measurable -hard-> Sobolev.LocalMaximalFunction
 Sobolev.MemW -hard-> Bessel.Theorem26
 Sobolev.MemW -hard-> Bessel.Theorem26Steps
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
@@ -7370,6 +7375,7 @@ Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.lintegral_kernel_l
 Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le
 Sobolev.Theorem21 -hard-> Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
@@ -7859,6 +7865,7 @@ Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le -hard-> Sobolev.The
 Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint -uses-> Sobolev.Theorem23
 Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint -hard-> Sobolev.Theorem23Steps
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv

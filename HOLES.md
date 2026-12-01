@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T09:19:55Z  
-**`sorry` occurrences:** 72 · 29 open · 53 blocked · 991 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 43, 'provisional': 6, 'done': 913} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T09:22:23Z  
+**`sorry` occurrences:** 72 · 29 open · 53 blocked · 992 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 43, 'provisional': 6, 'done': 914} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -224,6 +224,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
 | blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 1 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le` | subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp` | subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero` | subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv` | subgoal of Theorem 2.6, T1.3: the semigroup law `g_α ⋆ g_β = g_{α+β}` a.e. | 0 |

@@ -3327,6 +3327,63 @@ theorem exists_eLpNorm_two_rieszTruncation_le_memLp {d : ℕ} (hd : 0 < d) (j : 
     _ = _ := hlim.liminf_eq
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70]): smoothness of
+the Riesz kernel: `|K_j(z') - K_j(z)| ≤ C₁ |z' - z| |z|^{-d-1}` when `2|z' - z| ≤ |z|` (mean value
+theorem on `B̄(z, |z|/2)` and `|∇K_j(w)| ≤ C |w|^{-d-1}`, T2.1). -/
+theorem abs_rieszKernel_sub_le {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ z z' : Rd d, 2 * ‖z' - z‖ ≤ ‖z‖ →
+      |Rd.coord j z' / ‖z'‖ ^ ((d : ℝ) + 1) - Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)| ≤
+        C₁ * ‖z' - z‖ * ‖z‖ ^ (-(d : ℝ) - 1) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hC0 : 0 ≤ C := by
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+  refine ⟨C * 2 ^ ((d : ℝ) + 1), by positivity, fun z z' hzz => ?_⟩
+  rcases eq_or_ne z 0 with rfl | hz
+  · have : z' = 0 := by
+      have := norm_nonneg z'; simp at hzz; exact norm_eq_zero.1 (by linarith)
+    subst this; simp
+  have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
+  set s := Metric.closedBall z (‖z‖ / 2) with hs
+  have hmem : ∀ w ∈ s, ‖z‖ / 2 ≤ ‖w‖ := by
+    intro w hw
+    rw [hs, Metric.mem_closedBall, dist_eq_norm] at hw
+    have := norm_sub_norm_le z w
+    rw [norm_sub_rev] at hw
+    linarith
+  have hdiff : ∀ w ∈ s, DifferentiableAt ℝ
+      (fun z : Rd d => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)) w := by
+    intro w hw
+    have : w ≠ 0 := norm_pos_iff.1 (by linarith [hmem w hw])
+    exact (hasFDerivAt_rieszKernel j _ this).differentiableAt
+  have hbound : ∀ w ∈ s, ‖fderiv ℝ (fun z : Rd d => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1)) w‖ ≤
+      C * 2 ^ ((d : ℝ) + 1) * ‖z‖ ^ (-(d : ℝ) - 1) := by
+    intro w hw
+    have hw2 := hmem w hw
+    have hw0 : w ≠ 0 := norm_pos_iff.1 (by linarith)
+    refine (hC w hw0).2.trans ?_
+    rw [mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ hC0
+    calc ‖w‖ ^ (-(d : ℝ) - 1) ≤ (‖z‖ / 2) ^ (-(d : ℝ) - 1) :=
+          Real.rpow_le_rpow_of_nonpos (by positivity) hw2
+            (by linarith [(d.cast_nonneg : (0:ℝ) ≤ d)])
+      _ = 2 ^ ((d : ℝ) + 1) * ‖z‖ ^ (-(d : ℝ) - 1) := by
+          rw [Real.div_rpow hz0.le (by norm_num), show -(d : ℝ) - 1 = -((d : ℝ) + 1) by ring,
+            Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2)]
+          field_simp
+  have hzs : z ∈ s := Metric.mem_closedBall_self (by positivity)
+  have hz's : z' ∈ s := by
+    rw [hs, Metric.mem_closedBall, dist_eq_norm]; linarith
+  have := (convex_closedBall z (‖z‖ / 2)).norm_image_sub_le_of_norm_fderiv_le hdiff hbound
+    hzs hz's
+  rw [← Real.norm_eq_abs]
+  calc _ ≤ _ := this
+    _ = _ := by ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

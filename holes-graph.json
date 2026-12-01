@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:19:55Z",
+ "updated": "2026-12-01T09:22:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 991
+  "done": 992
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 913
+  "done": 914
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 169
+    "theorem": 170
    },
    "paperGoal": false,
    "verified": false,
@@ -8547,6 +8547,7 @@
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -8742,6 +8743,41 @@
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
    ],
    "detail": "14 sorry: weakType_one_rieszTransform, eLpNorm_rieszTransform_le_of_le_two, eLpNorm_rieszTransform_le_of_two_le, memLp_rieszTransform, rieszTransform_add, fderiv_potential_one_schwartz, isWeakDerivative_potential_one, memW_one_of_bessel, eq_potential_of_smooth, bessel_of_memW_one, mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "label": "abs_rieszKernel_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70]): smoothness of the Riesz kernel: `|K_j(z') - K_j(z)| ≤ C₁ |z' - z| |z|^{-d-1}` when `2|z' - z| ≤ |z|` (mean value theorem on `B̄(z, |z|/2)` and `|∇K_j(w)| ≤ C |w|^{-d-1}`, T2.1).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.abs_rieszKernel_sub_le — subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
@@ -46549,6 +46585,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "kind": "hard"
   },
@@ -50253,6 +50294,11 @@
    "kind": "hard"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -50751,6 +50797,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel",
@@ -51841,6 +51892,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
@@ -73994,6 +74050,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "kind": "hard"
   },
@@ -77869,6 +77930,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "kind": "hard"
   },
@@ -80310,6 +80376,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
    "kind": "hard"
   },
   {
@@ -84685,6 +84756,10 @@
    "to": "Bessel.Theorem26"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential"
   },
@@ -85383,6 +85458,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_injective"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
