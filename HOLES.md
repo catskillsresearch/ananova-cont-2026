@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:09:25Z  
-**`sorry` occurrences:** 60 · 31 open · 38 blocked · 1112 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 31, 'blocked': 29, 'provisional': 4, 'done': 1032} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:11:16Z  
+**`sorry` occurrences:** 59 · 30 open · 38 blocked · 1113 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 30, 'blocked': 29, 'provisional': 4, 'done': 1033} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -415,7 +415,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTruncation_of_two_le` | subgoal of Theorem 2.6, T2.9b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein` | subgoal of Theorem 2.6, T3.4b: `∑ A_m g_{2m} ⋆ f` converges a.e. and in `L^p` norm is `≤ ∑ A_m ‖f‖_p = ‖f‖_p` (T3.1, T3.2, T3.4a, Fatou for `eLpNorm` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation` | subgoal of Theorem 2.6, T2.6d, our own argument; the paper cites [Ste70] | 0 |
-| open | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ` | subgoal of Theorem 2.6, T6.6a: `‖F‖_{W^{k,p}} ≤ ‖F‖_{W^{k+1,p}}`, since every multi-index with `|α| ≤ k` has `|α| ≤ k + 1` (T6.3a | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ` | subgoal of Theorem 2.6, T6.6a: `‖F‖_{W^{k,p}} ≤ ‖F‖_{W^{k+1,p}}`, since every multi-index with `|α| ≤ k` has `|α| ≤ k + 1` (T6.3a | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top` | subgoal of Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most `‖g‖_p < ∞` for an `L^p` weak derivative `g` | 1 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv` | subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` | 0 |
@@ -1178,7 +1178,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | provisional | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
-| blocked | `Bessel.Theorem26Steps` |  | 9 | `Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound` |
+| blocked | `Bessel.Theorem26Steps` |  | 8 | `Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound` |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
 | blocked | `Bessel.Theorem29Steps` |  | 4 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |

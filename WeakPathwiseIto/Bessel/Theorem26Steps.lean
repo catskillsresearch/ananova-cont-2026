@@ -8294,7 +8294,10 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
 with `|α| ≤ k` has `|α| ≤ k + 1` (T6.3a)). -/
 theorem memW_norm_le_succ {d : ℕ} (k : ℕ) (p : ℝ≥0∞) (F : Rd d → ℝ) :
     MemW.norm k p F ≤ MemW.norm (k + 1) p F := by
-  sorry
+  unfold MemW.norm
+  refine Finset.sum_le_sum_of_subset fun α hα => mem_multiIndices_iff.2 ?_
+  have := mem_multiIndices_iff.1 hα
+  omega
 
 /-- **Subgoal** (Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most
 `‖g‖_p < ∞` for an `L^p` weak derivative `g`). -/
