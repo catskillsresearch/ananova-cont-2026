@@ -1016,8 +1016,22 @@ theorem lintegral_lipschitz_comp_sub_le (x : Rd d) (π : Partition T) {g : Rd d 
     ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω (π.eta u)) -
         g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
       (K : ℝ≥0∞) ^ 2 * ENNReal.ofReal (d * T * π.mesh) := by
-  have := @lintegral_path_eta_sub_le
-  sorry
+  have hpt : ∀ a b : Rd d, ‖g a - g b‖ₑ ^ 2 ≤ (K : ℝ≥0∞) ^ 2 * ‖a - b‖ₑ ^ 2 := fun a b => by
+    rw [← mul_pow, ← edist_eq_enorm_sub, ← edist_eq_enorm_sub]
+    exact pow_le_pow_left₀ bot_le (hg.edist_le_mul a b) 2
+  have hK : (K : ℝ≥0∞) ^ 2 ≠ ⊤ := by simp
+  calc ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖g (CanonicalWienerSpace.path ω (π.eta u)) -
+        g (CanonicalWienerSpace.path ω u)‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x
+      ≤ ∫⁻ ω, (K : ℝ≥0∞) ^ 2 * (∫⁻ u in Ioc 0 T,
+          ‖CanonicalWienerSpace.path ω (π.eta u) - CanonicalWienerSpace.path ω u‖ₑ ^ 2)
+          ∂CanonicalWienerSpace.P (T := T) x := by
+        refine lintegral_mono fun ω => ?_
+        rw [← lintegral_const_mul' _ _ hK]
+        exact lintegral_mono fun u => hpt _ _
+    _ = (K : ℝ≥0∞) ^ 2 * ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+          ‖CanonicalWienerSpace.path ω (π.eta u) - CanonicalWienerSpace.path ω u‖ₑ ^ 2)
+          ∂CanonicalWienerSpace.P (T := T) x := lintegral_const_mul' _ _ hK
+    _ ≤ _ := by gcongr; exact lintegral_path_eta_sub_le x π
 
 /-- **Subgoal** (P53.D, BDG bound for `S_n^m - J_m`): with `∇F_m` globally Lipschitz
 (constant `K`, the paper's `‖∇²F_m‖_∞`),
