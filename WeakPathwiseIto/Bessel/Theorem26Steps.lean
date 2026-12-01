@@ -5149,6 +5149,28 @@ theorem ofReal_rieszTransform_steinOperator_eq {d : ℕ} (hd : 0 < d) (j : Fin d
   ring
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1j, our own argument; the paper cites [Ste70]): for Schwartz
+`f`, `(∂_j f)^(ξ) = 2πi ξ_j f̂(ξ)` (Mathlib's `SchwartzMap.fourier_lineDerivOp_eq`). -/
+theorem fourier_fderiv_basisVec {d : ℕ} (j : Fin d) (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) :
+    𝓕 (fun z => ((fderiv ℝ f z (Rd.basisVec j) : ℝ) : ℂ)) ξ =
+      2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  have hD : (fun z => ((fderiv ℝ f z (Rd.basisVec j) : ℝ) : ℂ)) =
+      ⇑(LineDeriv.lineDerivOp (Rd.basisVec j) fc) := by
+    funext z
+    rw [SchwartzMap.lineDerivOp_apply_eq_fderiv]
+    have : HasFDerivAt (fc : Rd d → ℂ) (Complex.ofRealCLM.comp (fderiv ℝ f z)) z :=
+      Complex.ofRealCLM.hasFDerivAt.comp z f.differentiableAt.hasFDerivAt
+    rw [this.fderiv]; rfl
+  have ht : (fun x : Rd d => inner ℝ x (Rd.basisVec j)).HasTemperateGrowth :=
+    ((innerSL ℝ).flip (Rd.basisVec j)).hasTemperateGrowth
+  rw [hD, ← SchwartzMap.fourier_coe, SchwartzMap.fourier_lineDerivOp_eq, ← hfc,
+    ← SchwartzMap.fourier_coe, SchwartzMap.smul_apply, SchwartzMap.smulLeftCLM_apply_apply ht]
+  simp only [Rd.coord, smul_eq_mul, Complex.real_smul]
+  push_cast; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)

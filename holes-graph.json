@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:39:50Z",
+ "updated": "2026-12-01T10:42:05Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1020
+  "done": 1021
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 942
+  "done": 943
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 195
+    "theorem": 196
    },
    "paperGoal": false,
    "verified": false,
@@ -8590,6 +8590,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fourierInv_ae_eq_L2",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+    "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
     "Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform",
@@ -10394,6 +10395,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.fourier_eq_integral_exp — subgoal of Theorem 2.6, T1.5a: Mathlib's `𝓕 g(ξ (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "label": "fourier_fderiv_basisVec",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1j, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1j, our own argument; the paper cites [Ste70]): for Schwartz `f`, `(∂_j f)^(ξ) = 2πi ξ_j f̂(ξ)` (Mathlib's `SchwartzMap.fourier_lineDerivOp_eq`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.fourier_fderiv_basisVec — subgoal of Theorem 2.6, T4.1j, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -47631,6 +47665,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -51743,6 +51782,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -75576,6 +75620,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -79581,6 +79630,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
    "kind": "hard"
   },
@@ -82152,6 +82206,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
    "kind": "hard"
   },
   {
@@ -85413,6 +85472,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel"
   },
   {
@@ -86674,6 +86737,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel",
@@ -94529,6 +94596,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel"
   },
   {
@@ -95206,6 +95277,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
