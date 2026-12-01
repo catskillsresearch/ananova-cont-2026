@@ -193,7 +193,8 @@ theorem lintegral_path_eq_indicator_ball (ω : CanonicalWienerSpace d T) (R : �
     ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) =
       ∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
         (CanonicalWienerSpace.path ω t) := by
-  sorry
+  refine setLIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
+  rw [indicator_of_mem (hω t ⟨ht.1.le, ht.2⟩)]
 
 /-- **Subgoal** (Lemma B.2, P0.d; `d = 0`): `ℝ^0` is a point, so `∫ f < ∞` forces `f(0) < ∞` and
 `∫_0^T f(B(t)) dt = T f(0) < ∞` for every path. -/
