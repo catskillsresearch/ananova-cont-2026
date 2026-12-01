@@ -581,7 +581,10 @@ Borel sets are analytic, `AnalyticSet.isPavingAnalytic_isClosed`). -/
 theorem isPavingAnalytic_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : ℝ) :
     IsPavingAnalytic {F : Set (Metric.closedBall (0 : Rd d) R) | IsClosed F}
       (Subtype.val ⁻¹' A) := by
-  sorry
+  have : PolishSpace (Metric.closedBall (0 : Rd d) R) :=
+    Metric.isClosed_closedBall.polishSpace
+  exact (measurable_subtype_coe hA).analyticSet.isPavingAnalytic_isClosed
+
 
 /-- **Subgoal** (P1.5a): countable intersections of closed sets are closed (members of
 `countableInfClosure` of the closed paving). -/
