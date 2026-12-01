@@ -1088,6 +1088,12 @@ theorem integral_sin_mul_exp_eq (t X : ℝ) :
   field_simp
   ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4c2b: `∫_0^∞ sin u e^{-ut} dt = sin u / u` for `u > 0`). -/
+theorem integral_Ioi_sin_mul_exp {u : ℝ} (hu : 0 < u) :
+    ∫ t in Ioi (0 : ℝ), Real.sin u * Real.exp (-u * t) = Real.sin u / u := by
+  rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.2 hu), mul_zero, Real.exp_zero]
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
 theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by
