@@ -320,10 +320,78 @@ theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
     simpa using this
   exact le_antisymm (ge_of_tendsto' hlim hbound) bot_le
 
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian
+kernel, `g_2(z) ≤ C |z|^{2-d}` for `z ≠ 0`. Sketch: drop `e^{-δ/4π} ≤ 1` in the subordination
+integral; `∫_0^∞ e^{-π|z|²/δ} δ^{(2-d)/2} dδ/δ = Γ((d-2)/2) (π|z|²)^{(2-d)/2}`, bounded by
+splitting at `δ = π|z|²` and using `e^{-a/δ} ≤ n! (δ/a)^n` below). -/
+theorem besselKernel_two_le_rpow (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
+    ∀ z : Rd d, z ≠ 0 → besselKernel d 2 z ≤ C * ‖z‖ ^ (2 - (d : ℝ)) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by
+`‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e)` for a unit `e`
+(S2a), so `∫_{|z|>1} g_2^{p'} ≤ g_2(e)^{p'-1} ∫ g_2 = g_2(e)^{p'-1}`). -/
+theorem lintegral_far_le (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) : ∃ A : ℝ≥0∞, A ≠ ⊤ ∧
+    ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ x : Rd d,
+      ∫⁻ y in (Metric.closedBall x 1)ᶜ, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+        A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2c: Hölder on a ball,
+`∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p)^{1/p}`). -/
+theorem lintegral_closedBall_le_holder {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ≥0∞}
+    (hf : Measurable f) (x : Rd d) (r : ℝ) :
+    ∫⁻ y in Metric.closedBall x r, f y ≤ volume (Metric.closedBall x r) ^ (1 - 1 / p) *
+      (∫⁻ y in Metric.closedBall x r, f y ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k})} f^p ≤
+η 2^{-k(d-2)}` for all `k ≥ 0`, then `g_2 ⋆ f(x) ≤ K η^{1/p} + A ‖f‖_p`. Sketch: split
+`ℝ^d` into `{x}` (null), the dyadic shells `2^{-k-1} < |x - y| ≤ 2^{-k}` and `|x - y| > 1`
+(H2b); on the `k`-th shell `g_2 ≤ C 2^{(k+1)(d-2)}` (H2a), and Hölder on `B(x, 2^{-k})` (H2c)
+bounds its contribution by `C' η^{1/p} 2^{-2k(1 - 1/p)}`, a geometric series as `p > 1`). -/
+theorem lintegral_potential_two_le_of_balls (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) :
+    ∃ K A : ℝ≥0∞, K ≠ ⊤ ∧ A ≠ ⊤ ∧ ∀ f : Rd d → ℝ≥0∞, Measurable f → ∀ (x : Rd d) (η : ℝ≥0∞),
+      (∀ k : ℕ, ∫⁻ y in Metric.closedBall x ((1 / 2 : ℝ) ^ k), f y ^ p ≤
+        η * ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ ((d : ℝ) - 2))) →
+      ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * f y ≤
+        K * η ^ (1 / p) + A * (∫⁻ y, f y ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius
+`0 < r(x) ≤ R` with `η r(x)^s ≤ ∫_{B(x, r(x))} F`, a countable disjoint subfamily of the
+balls has `5×` enlargements covering `S` and `η ∑ r^s ≤ ∫ F`). -/
+theorem exists_disjoint_cover {S : Set (Rd d)} {F : Rd d → ℝ≥0∞} {r : Rd d → ℝ} {R s : ℝ}
+    {η : ℝ≥0∞} (hr : ∀ x ∈ S, 0 < r x ∧ r x ≤ R)
+    (hη : ∀ x ∈ S, η * ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y in Metric.closedBall x (r x), F y) :
+    ∃ u ⊆ S, u.Countable ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (5 * r x) ∧
+      η * ∑' x : u, ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y, F y := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2f: `𝓗^s(S) = 0` if `S` has countable covers by closed
+balls of radii `≤ R` with `∑ ρ^s ≤ ε`, for all `ε, R > 0` (the definition of `𝓗^s` via
+`δ`-covers, `diam B(x, ρ) ≤ 2ρ`)). -/
+theorem hausdorffMeasure_eq_zero_of_covers {s : ℝ} (hs : 0 < s) {S : Set (Rd d)}
+    (h : ∀ ε : ℝ, 0 < ε → ∀ R : ℝ, 0 < R → ∃ (u : Set (Rd d)) (ρ : Rd d → ℝ), u.Countable ∧
+      (∀ x ∈ u, 0 ≤ ρ x ∧ ρ x ≤ R) ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (ρ x) ∧
+      ∑' x : u, ENNReal.ofReal (ρ x ^ s) ≤ ENNReal.ofReal ε) :
+    μH[s] S = 0 := by
+  sorry
+
 /-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
-particular `𝓗^{d-2}`-null for `d ≥ 3`). -/
+particular `𝓗^{d-2}`-null for `d ≥ 3`). Sketch (the standard capacity–content comparison;
+the paper cites [AM71]): take a test function `h` with `g_2 ⋆ h ≥ 1` on `S` and `‖h‖_p^p = m`
+small; by H2d (with `η` fixed so that `K η^{1/p} ≤ 1/4`) every `x ∈ S` has a dyadic radius `r`
+with `η r^{d-2} < ∫_{B(x,r)} h^p ≤ m`; the Vitali cover H2e gives `5×` balls of radius
+`≤ 5 (m/η)^{1/(d-2)}` with `∑ (5r)^{d-2} ≤ 5^{d-2} m / η`, and H2f concludes as `m → 0`. -/
 theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
+  have := @besselKernel_two_le_rpow
+  have := @lintegral_far_le
+  have := @lintegral_closedBall_le_holder
+  have := @lintegral_potential_two_le_of_balls
+  have := @exists_disjoint_cover
+  have := @hausdorffMeasure_eq_zero_of_covers
   sorry
 
 /-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/

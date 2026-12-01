@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-01T17:24:04Z",
+ "updated": "2026-12-01T17:28:18Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 2,
    "T3": 9,
-   "T4": 13,
-   "T5": 0
+   "T4": 15,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
    "T4": 10,
-   "T5": 10
+   "T5": 11
   }
  },
  "open": [
@@ -246,27 +246,6 @@
    "paper": "subgoal of Thm 4.2.1 route, E5"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-   "score": 58.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "52 tokens; 0 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
-   "features": {
-    "tokens": 52,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "Hausdorff",
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [AM71], `(2,p"
-  },
-  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "score": 59.0,
    "tier": "T4",
@@ -283,6 +262,26 @@
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
+   "score": 60.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "44 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 44,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
@@ -385,6 +384,26 @@
    "paper": "subgoal of Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder",
+   "score": 67.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "84 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 84,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "score": 67.2,
    "tier": "T4",
@@ -445,6 +464,26 @@
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
+   "score": 72.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "91 tokens; 5 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 91,
+    "binders": 5,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by `‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e"
+  },
+  {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
    "score": 73.2,
    "tier": "T4",
@@ -483,6 +522,67 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers",
+   "score": 78.5,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "117 tokens; 6 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 117,
+    "binders": 6,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
+   "score": 83.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "137 tokens; 7 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 137,
+    "binders": 7,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius `0 < r(x"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls",
+   "score": 87.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "160 tokens; 7 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 160,
+    "binders": 7,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k}"
   }
  ],
  "blocked": [
@@ -689,26 +789,6 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-   "score": 62.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
-  },
-  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -804,6 +884,26 @@
    "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+   "score": 71.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; 6 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "deep": 6,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
    "score": 75.3,
    "tier": "T5",
@@ -882,6 +982,27 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
+   "score": 78.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "52 tokens; 0 binders; cites 6; heavy: Hausdorff, AM71; cites literature/standard",
+   "features": {
+    "tokens": 52,
+    "binders": 0,
+    "uses": 6,
+    "deep": 0,
+    "heavy": [
+     "Hausdorff",
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71], `(2,p"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
