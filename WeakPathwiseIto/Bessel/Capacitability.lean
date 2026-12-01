@@ -454,6 +454,37 @@ theorem one_le_nonnegPotential_off_exceptional {A : ℕ → Set (Rd d)} (hA : Mo
   rw [add_zero] at hlim
   exact ge_of_tendsto hlim hb
 
+/-- **Subgoal** (P1.2l; an admissible function bounds the capacity): if `h ≥ 0` is measurable
+with `g_1 ⋆ h ≥ 1` on `S`, then `B_{1,2}(S) ≤ ‖h‖₂²` (the infimum in Definition 2.7). -/
+theorem le_of_admissible {S : Set (Rd d)} {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
+    (ha : ∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) :
+    besselCapacity d 1 2 S ≤ eLpNorm h 2 volume ^ (2 : ℝ) := by
+  sorry
+
+/-- **Subgoal** (P1.2m; admissible off an exceptional set): if `g ≥ 0` is measurable with
+`g_1 ⋆ g ≥ 1` on `S \ E`, then `B_{1,2}(S) ≤ ‖g‖₂² + B_{1,2}(E)`. Sketch: `S ⊆ (S \ E) ∪ E`,
+countable subadditivity `iUnion_le` on the sequence `S \ E, E, ∅, ∅, …`, and P1.2l. -/
+theorem le_add_of_admissible_off {S E : Set (Rd d)} {g : Rd d → ℝ} (hg : Measurable g)
+    (g0 : 0 ≤ g) (ha : ∀ x ∈ S, x ∉ E → 1 ≤ BesselSpace.nonnegPotential d 1 g x) :
+    besselCapacity d 1 2 S ≤ eLpNorm g 2 volume ^ (2 : ℝ) + besselCapacity d 1 2 E := by
+  sorry
+
+/-- **Subgoal** (P1.2n; near-optimal admissible sequence): if every `B(A_n)` is finite, there are
+admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` (P1.2a for each `n`, then `choose`). -/
+theorem exists_admissible_seq {A : ℕ → Set (Rd d)}
+    (hfin : ∀ n, besselCapacity d 1 2 (A n) ≠ ⊤) :
+    ∃ h : ℕ → Rd d → ℝ, (∀ n, Measurable (h n)) ∧ (∀ n, 0 ≤ h n) ∧
+      (∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x) ∧
+      ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
+        besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹ := by
+  have := @exists_admissible_lt
+  sorry
+
+/-- **Subgoal** (P1.2o; geometric tails vanish): `∑_j 4^{-(j+J)} = 4^{-J} · 4/3 → 0`. -/
+theorem tendsto_tsum_quarter_pow :
+    Tendsto (fun J : ℕ => ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J)) atTop (𝓝 0) := by
+  sorry
+
 /-- **Subgoal** (P1.2): `B_{1,2}` is continuous along increasing sequences of arbitrary sets.
 Sketch: `≥` by monotonicity. If `L = sup B(A_n) < ∞`, pick near-optimal `h_n` (P1.2a), which
 are Cauchy (P1.2e) with a limit `g` (P1.2f) of norm `‖g‖² ≤ L` (P1.2h); along a fast subsequence
@@ -468,6 +499,9 @@ theorem iUnion_monotone {A : ℕ → Set (Rd d)} (hA : Monotone A) :
   have := @exists_fast_subseq
   have := @besselCapacity_iUnion_exceptional_le
   have := @one_le_nonnegPotential_off_exceptional
+  have := @le_add_of_admissible_off
+  have := @exists_admissible_seq
+  have := @tendsto_tsum_quarter_pow
   sorry
 
 /-! ### P1.3–P1.5: Choquet capacitability in a closed ball -/
