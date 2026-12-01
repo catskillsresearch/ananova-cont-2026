@@ -2987,8 +2987,30 @@ theorem integrable_prod_heatKernel {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
     (hw : MemLp w 2 volume) {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     Integrable (fun q : Rd d × Rd d => w q.1 * (heatKernel d s (q.2 - q.1) * φ q.2))
       (volume.prod volume) := by
-  have := @heatConv_facts_of_compact
-  sorry
+  have hkc : Continuous (fun x : Rd d => heatKernel d s x) := by
+    unfold heatKernel; fun_prop
+  have hmeas : AEStronglyMeasurable
+      (fun q : Rd d × Rd d => w q.1 * (heatKernel d s (q.2 - q.1) * φ q.2))
+      (volume.prod volume) :=
+    (hw.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (Measure.quasiMeasurePreserving_fst (μ := volume) (ν := volume))).mul
+      (Continuous.aestronglyMeasurable (by fun_prop :
+        Continuous fun q : Rd d × Rd d => heatKernel d s (q.2 - q.1) * φ q.2))
+  obtain ⟨C, hC⟩ := hφ.bounded_above_of_compact_support hφc
+  have hint : ∀ x : Rd d, Integrable (fun z => heatKernel d s (z - x) * φ z) := fun x =>
+    ((integrable_heatKernel (d := d) hs).comp_sub_right x).mul_bdd
+      hφ.aestronglyMeasurable (Eventually.of_forall hC)
+  rw [integrable_prod_iff hmeas]
+  refine ⟨Eventually.of_forall fun x => (hint x).const_mul (w x), ?_⟩
+  obtain ⟨-, hP⟩ := heatConv_facts_of_compact (d := d) hs (f := fun z => |φ z|)
+    hφ.abs hφc.abs
+  refine (hw.integrable_mul hP).norm.congr (Eventually.of_forall fun x => ?_)
+  simp only [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+  have h1 : (∫ z, heatKernel d s (z - x) * |φ z|) = ∫ z, |heatKernel d s (z - x)| * |φ z| :=
+    integral_congr_ae (Eventually.of_forall fun z => by
+      simp [abs_of_nonneg (heatKernel_nonneg s hs (z - x))])
+  rw [h1, abs_of_nonneg (integral_nonneg fun z => mul_nonneg (abs_nonneg _) (abs_nonneg _))]
+  exact (integral_const_mul _ _).symm
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s`): for `w ∈ L²` and
 continuous compactly supported `φ`, `∫ w P_s φ = ∫ (P_s w) φ` (Fubini, O2.13d, and
