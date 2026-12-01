@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:57:09Z",
+ "updated": "2026-12-01T08:59:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 73,
  "counts": {
   "open": 29,
   "blocked": 54,
   "provisional": 16,
-  "done": 981
+  "done": 982
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 44,
   "provisional": 6,
-  "done": 903
+  "done": 904
  },
  "untagged": [],
  "legend": {
@@ -8539,7 +8539,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 160
+    "theorem": 161
    },
    "paperGoal": false,
    "verified": false,
@@ -8611,6 +8611,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
     "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_homogeneous_polar",
@@ -11050,6 +11051,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_besselKernel_dim_zero — subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "label": "integral_conj_mul_fourierInv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.5e, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.5e, our own argument; the paper cites [Ste70]): for integrable `h` and Schwartz `φ`, `∫ conj(φ) 𝓕⁻ h = ∫ conj(𝓕 φ) h` (Fubini).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_conj_mul_fourierInv — subgoal of Theorem 2.6, T2.5e, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
@@ -46580,6 +46614,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "kind": "hard"
   },
@@ -50642,6 +50681,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
@@ -73915,6 +73959,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "kind": "hard"
   },
@@ -77745,6 +77794,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
    "kind": "hard"
   },
@@ -80141,6 +80195,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
    "kind": "hard"
   },
   {
@@ -83169,6 +83228,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
   },
   {
@@ -84434,6 +84497,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_coord_sign_gaussian",
@@ -91997,6 +92064,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
   },
   {
@@ -92618,6 +92689,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_conj_mul_fourierInv"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

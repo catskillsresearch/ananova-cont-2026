@@ -2814,6 +2814,39 @@ theorem ofReal_rieszTransform_eq_integral_fourier {d : ℕ} (hd : 0 < d) (j : Fi
   push_cast; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.5e, our own argument; the paper cites [Ste70]): for integrable
+`h` and Schwartz `φ`, `∫ conj(φ) 𝓕⁻ h = ∫ conj(𝓕 φ) h` (Fubini). -/
+theorem integral_conj_mul_fourierInv {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h)
+    (φ : SchwartzMap (Rd d) ℂ) :
+    ∫ x, (starRingEnd ℂ) (φ x) * 𝓕⁻ h x = ∫ ξ, (starRingEnd ℂ) (𝓕 (φ : Rd d → ℂ) ξ) * h ξ := by
+  set G : Rd d → Rd d → ℂ := fun x ξ => (starRingEnd ℂ) (φ x) *
+    (Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) * h ξ) with hGdef
+  have hGi : Integrable (Function.uncurry G) (volume.prod volume) := by
+    refine Integrable.mono' (φ.integrable.norm.mul_prod hh.norm) ?_
+      (Eventually.of_forall fun p => ?_)
+    · refine AEStronglyMeasurable.mul ?_ ?_
+      · exact (φ.continuous.star.comp continuous_fst).aestronglyMeasurable
+      · refine AEStronglyMeasurable.mul (Continuous.aestronglyMeasurable (by fun_prop)) ?_
+        exact hh.aestronglyMeasurable.comp_snd
+    · obtain ⟨x, ξ⟩ := p
+      simp only [Function.uncurry, hGdef, norm_mul, Complex.norm_conj,
+        Complex.norm_exp_ofReal_mul_I, one_mul, le_refl]
+  calc ∫ x, (starRingEnd ℂ) (φ x) * 𝓕⁻ h x = ∫ x, ∫ ξ, G x ξ := by
+        congr 1 with x
+        rw [Real.fourierInv_eq', ← integral_const_mul]
+        simp only [smul_eq_mul, hGdef]
+    _ = ∫ ξ, ∫ x, G x ξ := integral_integral_swap hGi
+    _ = _ := by
+        congr 1 with ξ
+        rw [fourier_eq_integral_exp, ← integral_conj, ← integral_mul_const]
+        congr 1 with x
+        simp only [hGdef, map_mul]
+        rw [← Complex.exp_conj]
+        simp only [map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I]
+        rw [real_inner_comm x ξ]
+        ring_nf
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
