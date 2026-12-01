@@ -3321,16 +3321,6 @@ theorem ae_measure_singleton_eq_zero (hd : 0 < d) (ν : Measure (Rd d)) [IsFinit
     ∀ᵐ y : Rd d, ν {y} = 0 := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since
-`∫ g_α = ĝ_α(0) = 1` and `|ℝ⁰| = 1` (S5e)). -/
-theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKernel 0 α x = 1 := by
-  sorry
-
-/-- **Subgoal** (Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
-witnessed by `h = 0`). -/
-theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := by
-  sorry
-
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
 mass `1`). -/
 theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
@@ -3339,6 +3329,27 @@ theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
   rw [preimage_univ] at h
   rw [h, MeasureTheory.volume_pi, Measure.pi_univ]
   simp
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since
+`∫ g_α = ĝ_α(0) = 1` and `|ℝ⁰| = 1` (S5e)). -/
+theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKernel 0 α x = 1 := by
+  have h := besselKernel.fourier_eq (d := 0) hα 0
+  simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, neg_zero, zero_mul,
+    Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+  rw [integral_complex_ofReal] at h
+  have hint : ∫ y : Rd 0, besselKernel 0 α y = 1 := by exact_mod_cast h
+  have hc : (fun y : Rd 0 => besselKernel 0 α y) = fun _ => besselKernel 0 α x :=
+    funext fun y => by rw [Subsingleton.elim y x]
+  have hv : (volume : Measure (Rd 0)).real univ = 1 := by
+    rw [Measure.real, volume_univ_dim_zero, ENNReal.toReal_one]
+  rw [hc, integral_const, hv, one_smul] at hint
+  exact hint
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
+witnessed by `h = 0`). -/
+theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := by
+  sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T16:56:10Z",
+ "updated": "2026-12-01T16:58:46Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 5,
+   "T1": 4,
    "T2": 4,
    "T3": 12,
    "T4": 14,
@@ -35,24 +35,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2"
-  },
-  {
-   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero",
-   "score": 14.0,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "24 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 24,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since `∫ g_α = ĝ_α(0"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_norm_le_succ",
@@ -1027,12 +1009,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 30 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 29 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1146,12 +1128,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 28 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 27 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 28,
+    "deep": 27,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1164,12 +1146,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 28 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 27 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 28,
+    "deep": 27,
     "heavy": [
      "estimate (3"
     ],
@@ -1184,12 +1166,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 27 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 26 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 27,
+    "deep": 26,
     "heavy": [
      "AM71"
     ],
@@ -1204,12 +1186,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 32 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 31 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 32,
+    "deep": 31,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1222,12 +1204,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 34 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 33 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 34,
+    "deep": 33,
     "heavy": [
      "Itô integral"
     ],

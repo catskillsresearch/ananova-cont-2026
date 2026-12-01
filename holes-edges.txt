@@ -1088,6 +1088,7 @@ Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel -hard-
 Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
 Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
+Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm
@@ -1108,6 +1109,7 @@ Bessel.BesselKernel -hard-> Bessel.BesselSpace::BesselSpace.enorm_potential_le
 Bessel.BesselKernel -hard-> Bessel.NonnegPotential
 Bessel.BesselKernel::besselKernel.asymptotic_origin -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Bessel.BesselKernel::besselKernel.asymptotic_origin -hard-> Bessel.BesselKernel
+Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero
 Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one
 Bessel.BesselKernel::besselKernel.fourier_eq -hard-> Bessel.BesselKernel
