@@ -3231,6 +3231,102 @@ theorem integrable_mul_sub_and_enorm_le {d : ℕ} {a h : Rd d → ℝ} (ha : Mem
   · exact (ha.integrable_mul hh').aestronglyMeasurable
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6f, our own argument following [Ste70]; the paper cites
+[Ste70]): the uniform `L²` bound for the truncations extends from Schwartz functions to all
+real `g ∈ L²` (density of Schwartz functions, T2.6d, T2.6e pointwise convergence, Fatou). -/
+theorem exists_eLpNorm_two_rieszTruncation_le_memLp {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (r : ℝ), 0 < r → ∀ g : Rd d → ℝ, MemLp g 2 volume →
+      eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ y in {y : Rd d | r ≤ ‖y‖}, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * g (x - y)) 2 volume ≤
+        ENNReal.ofReal A * eLpNorm g 2 volume := by
+  obtain ⟨A, hA0, hA⟩ := exists_eLpNorm_two_rieszTruncation_le hd j
+  refine ⟨A, hA0, fun r hr g hg => ?_⟩
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set S : Set (Rd d) := {y : Rd d | r ≤ ‖y‖} with hSdef
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  set Kr : Rd d → ℝ := S.indicator fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hKrdef
+  have hKr : MemLp Kr 2 volume := memLp_two_rieszKernel_truncation hd j hr
+  have hKrm : Measurable Kr := (measurable_rieszKernel j).indicator hSm
+  set T : (Rd d → ℝ) → Rd d → ℝ := fun h x => c * ∫ y, Kr y * h (x - y) with hTdef
+  have hT : ∀ (h : Rd d → ℝ) x, c * ∫ y in S, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * h (x - y) =
+      T h x := by
+    intro h x
+    simp only [hTdef]
+    rw [← integral_indicator hSm]
+    congr 2 with y
+    rw [hKrdef, indicator_mul_left]
+  simp_rw [hT]
+  -- Schwartz approximants
+  have : Fact ((1 : ℝ≥0∞) ≤ 2) := ⟨by norm_num⟩
+  have hden := SchwartzMap.denseRange_toLpCLM (E := Rd d) (F := ℝ) (p := 2) (by norm_num)
+    (μ := volume)
+  obtain ⟨u, hu_mem, hu_lim⟩ := mem_closure_iff_seq_limit.1 (hden (hg.toLp g))
+  choose φ hφ using hu_mem
+  have h1 : Tendsto (fun n => eLpNorm (⇑(φ n) - g) 2 volume) atTop (𝓝 0) := by
+    have := (Lp.tendsto_Lp_iff_tendsto_eLpNorm' u (hg.toLp g)).1 hu_lim
+    refine this.congr fun n => eLpNorm_congr_ae ?_
+    rw [← hφ n, SchwartzMap.toLpCLM_apply]
+    filter_upwards [(φ n).coeFn_toLp 2 volume, hg.coeFn_toLp] with x hx hx'
+    simp only [Pi.sub_apply, hx, hx']
+  have hφm : ∀ n, MemLp (φ n : Rd d → ℝ) 2 volume := fun n => (φ n).memLp 2
+  -- pointwise convergence of the truncations
+  have hpt : ∀ x, Tendsto (fun n => T (φ n) x) atTop (𝓝 (T g x)) := by
+    intro x
+    rw [tendsto_iff_enorm_sub_tendsto_zero]
+    have hb : ∀ n, ‖T (φ n) x - T g x‖ₑ ≤
+        ‖c‖ₑ * (eLpNorm Kr 2 volume * eLpNorm (⇑(φ n) - g) 2 volume) := by
+      intro n
+      obtain ⟨hi1, -⟩ := integrable_mul_sub_and_enorm_le hKr (hφm n) x
+      obtain ⟨hi2, -⟩ := integrable_mul_sub_and_enorm_le hKr hg x
+      obtain ⟨-, hle⟩ := integrable_mul_sub_and_enorm_le hKr ((hφm n).sub hg) x
+      simp only [hTdef]
+      rw [← mul_sub, enorm_mul, ← integral_sub hi1 hi2]
+      refine mul_le_mul_of_nonneg_left (le_of_eq_of_le ?_ hle) bot_le
+      congr 2 with y
+      simp only [Pi.sub_apply]; ring
+    have h2 : Tendsto (fun n => ‖c‖ₑ * (eLpNorm Kr 2 volume * eLpNorm (⇑(φ n) - g) 2 volume))
+        atTop (𝓝 (‖c‖ₑ * (eLpNorm Kr 2 volume * 0))) :=
+      ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul h1 (Or.inr hKr.eLpNorm_ne_top))
+        (Or.inr enorm_ne_top)
+    simp only [mul_zero] at h2
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2
+      (fun _ => bot_le) hb
+  have hTm : ∀ n, AEStronglyMeasurable (T (φ n)) volume := by
+    intro n
+    refine (StronglyMeasurable.aestronglyMeasurable ?_)
+    refine StronglyMeasurable.const_mul ?_ c
+    refine StronglyMeasurable.integral_prod_right (f := fun x y : Rd d => Kr y * φ n (x - y)) ?_
+    refine Measurable.stronglyMeasurable ?_
+    exact (hKrm.comp measurable_snd).mul
+      ((φ n).continuous.measurable.comp (measurable_fst.sub measurable_snd))
+  have hTg : AEStronglyMeasurable (T g) volume :=
+    aestronglyMeasurable_of_tendsto_ae atTop hTm (ae_of_all _ hpt)
+  have hbound : ∀ n, eLpNorm (T (φ n)) 2 volume ≤
+      ENNReal.ofReal A * (eLpNorm g 2 volume + eLpNorm (⇑(φ n) - g) 2 volume) := by
+    intro n
+    have hA' := hA (φ n) r hr
+    have heq : eLpNorm (T (φ n)) 2 volume = eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) /
+        Real.pi ^ (((d : ℝ) + 1) / 2) * ∫ y in {y : Rd d | r ≤ ‖y‖},
+          Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * φ n (x - y)) 2 volume := by
+      congr 1; funext x; exact (hT _ x).symm
+    rw [heq]
+    refine hA'.trans (mul_le_mul_of_nonneg_left ?_ bot_le)
+    calc eLpNorm (φ n : Rd d → ℝ) 2 volume = eLpNorm (g + (⇑(φ n) - g)) 2 volume := by
+          congr 1; abel
+      _ ≤ _ := eLpNorm_add_le (by norm_num)
+  have hlim : Tendsto (fun n => ENNReal.ofReal A *
+      (eLpNorm g 2 volume + eLpNorm (⇑(φ n) - g) 2 volume)) atTop
+      (𝓝 (ENNReal.ofReal A * (eLpNorm g 2 volume + 0))) :=
+    ENNReal.Tendsto.const_mul (tendsto_const_nhds.add h1) (Or.inr ENNReal.ofReal_ne_top)
+  rw [add_zero] at hlim
+  calc eLpNorm (T g) 2 volume ≤ atTop.liminf fun n => eLpNorm (T (φ n)) 2 volume :=
+        Lp.eLpNorm_lim_le_liminf_eLpNorm hTm (T g) hTg (ae_of_all _ hpt)
+    _ ≤ atTop.liminf fun n => ENNReal.ofReal A *
+          (eLpNorm g 2 volume + eLpNorm (⇑(φ n) - g) 2 volume) :=
+        liminf_le_liminf (Eventually.of_forall hbound)
+    _ = _ := hlim.liminf_eq
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

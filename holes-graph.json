@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:17:23Z",
+ "updated": "2026-12-01T09:19:55Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 990
+  "done": 991
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 912
+  "done": 913
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 168
+    "theorem": 169
    },
    "paperGoal": false,
    "verified": false,
@@ -8574,6 +8574,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_cutoff_seq",
     "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq",
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
@@ -9773,6 +9774,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.exists_eLpNorm_two_rieszTruncation_le — subgoal of Theorem 2.6, T2.6c, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "label": "exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6f, our own argument following [Ste70]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6f, our own argument following [Ste70]; the paper cites [Ste70]): the uniform `L²` bound for the truncations extends from Schwartz functions to all real `g ∈ L²` (density of Schwartz functions, T2.6d, T2.6e pointwise convergence, Fatou).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp — subgoal of Theorem 2.6, T2.6f, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
@@ -46649,6 +46684,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
    "kind": "hard"
   },
@@ -50519,6 +50559,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -74079,6 +74129,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
    "kind": "hard"
   },
@@ -77949,6 +78004,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single",
    "kind": "hard"
   },
@@ -80385,6 +80445,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
    "kind": "hard"
   },
   {
@@ -84749,6 +84814,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
    "to": "Bessel.Theorem26Steps"
   },
   {
