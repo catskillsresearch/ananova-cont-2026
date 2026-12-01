@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:20:00Z  
-**`sorry` occurrences:** 111 · 35 open · 87 blocked · 922 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 844} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:21:44Z  
+**`sorry` occurrences:** 111 · 35 open · 87 blocked · 923 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 845} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -683,6 +683,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp` | subgoal of Remark 5.4 sufficient, S6.2: case (b | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le` | subgoal of Remark 5.4 sufficient, S6.4: case (b | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 0 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level` | subgoal of Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 0 |
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 0 |

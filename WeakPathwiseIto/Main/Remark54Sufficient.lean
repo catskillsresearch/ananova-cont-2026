@@ -565,6 +565,76 @@ theorem rpow_tsum_le_tsum_rpow {ι : Type*} (a : ι → ℝ≥0∞) {γ : ℝ} (
   exact (hfin s).trans (ENNReal.sum_le_tsum s)
 
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound): with
+`A_k = {|f| > 2^k}`, `D_i = A_i \ A_{i+1}`: `|f(x) - f(y)| ≥ 2^{i-1}` for `x ∈ D_i`,
+`y ∉ A_{i-1}`, so by Lemma 6.1
+`C ∑_i 2^{(i-1)p} |D_i| |A_{i-1}|^{-sp/d} ≤ ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`. -/
+theorem gagliardo_ge_tsum_level {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+    (hp : 1 ≤ p) :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ f : Rd d → ℝ, Measurable f →
+      (∀ k : ℤ, volume {x | (2 : ℝ) ^ k < |f x|} < ⊤) →
+      (C : ℝ≥0∞) * ∑' i : ℤ, ENNReal.ofReal (2 ^ p) ^ (i - 1) *
+          volume ({x | (2 : ℝ) ^ i < |f x|} \ {x | (2 : ℝ) ^ (i + 1) < |f x|}) *
+          volume {x | (2 : ℝ) ^ (i - 1) < |f x|} ^ (-(s * p / d)) ≤
+        ∫⁻ x, ∫⁻ y, ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d) := by
+  obtain ⟨C, hC0, hC⟩ := lintegral_compl_kernel_ge hd hs hp
+  refine ⟨C, hC0, fun f hf hfin => ?_⟩
+  have hp0 : 0 < p := by linarith
+  set A : ℤ → Set (Rd d) := fun k => {x | (2 : ℝ) ^ k < |f x|} with hAdef
+  have hAm : ∀ k, MeasurableSet (A k) := fun k => measurableSet_lt measurable_const hf.abs
+  set D : ℤ → Set (Rd d) := fun i => A i \ A (i + 1) with hDdef
+  have hDm : ∀ i, MeasurableSet (D i) := fun i => (hAm i).diff (hAm (i + 1))
+  have hdisj : Pairwise (Function.onFun Disjoint D) := by
+    refine (pairwise_disjoint_on D).2 fun i j hij => Set.disjoint_left.2 fun x hxi hxj => ?_
+    have h1 : |f x| ≤ (2 : ℝ) ^ (i + 1) := not_lt.1 hxi.2
+    have h2 : (2 : ℝ) ^ j < |f x| := hxj.1
+    have h3 : (2 : ℝ) ^ (i + 1) ≤ (2 : ℝ) ^ j := zpow_le_zpow_right₀ (by norm_num) (by omega)
+    linarith
+  set G : Rd d → Rd d → ℝ≥0∞ := fun x y => ‖f x - f y‖ₑ ^ p / edist x y ^ (s * p + d)
+    with hGdef
+  have hcz : ∀ n : ℤ, ENNReal.ofReal (2 ^ p) ^ n = ENNReal.ofReal (((2 : ℝ) ^ n) ^ p) := by
+    intro n
+    rw [ENNReal.ofReal, ENNReal.ofReal, ← ENNReal.coe_zpow (by positivity),
+      ← Real.toNNReal_zpow (by positivity), ← Real.rpow_intCast, ← Real.rpow_intCast,
+      ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num), mul_comm]
+  have hct : ∀ n : ℤ, ENNReal.ofReal (2 ^ p) ^ n ≠ ⊤ := fun n => by
+    rw [hcz]; exact ENNReal.ofReal_ne_top
+  have key : ∀ i : ℤ, ∀ x ∈ D i, ENNReal.ofReal (2 ^ p) ^ (i - 1) *
+      ((C : ℝ≥0∞) * volume (A (i - 1)) ^ (-(s * p / d))) ≤ ∫⁻ y, G x y := by
+    intro i x hx
+    have hx1 : (2 : ℝ) ^ i < |f x| := hx.1
+    calc ENNReal.ofReal (2 ^ p) ^ (i - 1) * ((C : ℝ≥0∞) * volume (A (i - 1)) ^ (-(s * p / d)))
+        ≤ ENNReal.ofReal (2 ^ p) ^ (i - 1) *
+            ∫⁻ y in (A (i - 1))ᶜ, 1 / edist x y ^ ((d : ℝ) + s * p) := by
+          gcongr; exact hC x _ (hAm _) (hfin _)
+      _ = ∫⁻ y in (A (i - 1))ᶜ, ENNReal.ofReal (2 ^ p) ^ (i - 1) *
+            (1 / edist x y ^ ((d : ℝ) + s * p)) := (lintegral_const_mul' _ _ (hct _)).symm
+      _ ≤ ∫⁻ y in (A (i - 1))ᶜ, G x y := by
+          refine setLIntegral_mono' (hAm _).compl fun y hy => ?_
+          have hy1 : |f y| ≤ (2 : ℝ) ^ (i - 1) := not_lt.1 hy
+          have h2 : (2 : ℝ) ^ i = 2 * 2 ^ (i - 1) := by
+            rw [zpow_sub_one₀ two_ne_zero]; ring
+          have hge : (2 : ℝ) ^ (i - 1) ≤ |f x - f y| := by
+            have := abs_sub_abs_le_abs_sub (f x) (f y)
+            linarith
+          rw [mul_one_div, hGdef, add_comm ((d : ℝ)) (s * p)]
+          refine ENNReal.div_le_div_right ?_ _
+          rw [hcz, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp0.le]
+          exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow (by positivity) hge hp0.le)
+      _ ≤ ∫⁻ y, G x y := setLIntegral_le_lintegral _ _
+  calc (C : ℝ≥0∞) * ∑' i : ℤ, ENNReal.ofReal (2 ^ p) ^ (i - 1) * volume (D i) *
+        volume (A (i - 1)) ^ (-(s * p / d))
+      = ∑' i : ℤ, ∫⁻ x in D i, ENNReal.ofReal (2 ^ p) ^ (i - 1) *
+          ((C : ℝ≥0∞) * volume (A (i - 1)) ^ (-(s * p / d))) := by
+        rw [← ENNReal.tsum_mul_left]
+        refine tsum_congr fun i => ?_
+        rw [setLIntegral_const]; ring
+    _ ≤ ∑' i : ℤ, ∫⁻ x in D i, ∫⁻ y, G x y :=
+        ENNReal.tsum_le_tsum fun i => setLIntegral_mono' (hDm i) (key i)
+    _ = ∫⁻ x in ⋃ i, D i, ∫⁻ y, G x y := (lintegral_iUnion hDm hdisj _).symm
+    _ ≤ ∫⁻ x, ∫⁻ y, G x y := setLIntegral_le_lintegral _ _
+
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
 `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/
 theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}

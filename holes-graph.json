@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:20:00Z",
+ "updated": "2026-12-01T07:21:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 111,
  "counts": {
   "open": 35,
   "blocked": 87,
   "provisional": 17,
-  "done": 922
+  "done": 923
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 35,
   "blocked": 76,
   "provisional": 8,
-  "done": 844
+  "done": 845
  },
  "untagged": [],
  "legend": {
@@ -27515,7 +27515,7 @@
     "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
-    "theorem": 52
+    "theorem": 53
    },
    "paperGoal": false,
    "verified": false,
@@ -27537,6 +27537,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
@@ -28207,6 +28208,45 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.gagliardo_clamp_le — subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "label": "gagliardo_ge_tsum_level",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound): with `A_k = {|f| > 2^k}`, `D_i = A_i \\ A_{i+1}`: `|f(x) - f(y)| ≥ 2^{i-1}` for `x ∈ D_i`, `y ∉ A_{i-1}`, so by Lemma 6.1 `C ∑_i 2^{(i-1)p} |D_i| |A_{i-1}|^{-sp/d} ≤ ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.gagliardo_ge_tsum_level — subgoal of Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
@@ -59946,6 +59986,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "kind": "hard"
   },
@@ -61600,6 +61645,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -61707,6 +61757,11 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "uses"
   },
   {
@@ -63097,6 +63152,11 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "hard"
   },
   {
@@ -67561,6 +67621,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "kind": "hard"
   },
@@ -71881,6 +71946,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "kind": "hard"
   },
@@ -74536,6 +74606,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "kind": "hard"
   },
@@ -75527,6 +75602,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "hard"
   },
   {
@@ -76542,6 +76622,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "hard"
   },
   {
@@ -78177,6 +78262,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "hard"
   },
   {
@@ -80747,6 +80837,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
    "kind": "hard"
   },
   {
@@ -87713,6 +87808,10 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level",
+   "to": "Main.Remark54Sufficient"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
   },
@@ -87763,6 +87862,10 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
