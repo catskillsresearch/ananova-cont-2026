@@ -41,9 +41,8 @@ theorem hitProb_le_of_subset_isOpen {S U : Set (Rd d)} (hSU : S ⊆ U) (hU : IsO
     (y : Rd d) :
     CanonicalWienerSpace.P (T := T) y (brownianHitting.hitEvent d T S) ≤
       ENNReal.ofReal (Real.exp T) * brownianHitting.eqPotT T U y := by
-  have := @brownianHitting.hitEvent_mono
-  have := @brownianHitting.hitProb_le_eqPotT
-  sorry
+  exact (measure_mono (brownianHitting.hitEvent_mono hSU)).trans
+    (brownianHitting.hitProb_le_eqPotT hU y)
 
 /-- **Subgoal** (Thm 4.2.1 route, A2): for a `(1,2)`-null `S` and `T ≥ 0`, the hitting
 probability is dominated by measurable functions of arbitrarily small `L²` norm. Sketch: G2 with
