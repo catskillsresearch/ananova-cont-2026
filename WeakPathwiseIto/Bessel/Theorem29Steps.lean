@@ -542,10 +542,38 @@ theorem besselCapacity_superlevel_approx_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (
       {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) < localMaximalFunction 1
         (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x} ≤
       C * ENNReal.ofReal ((1 / 2 : ℝ) ^ p) ^ j := by
-  have := @potential_sub_approx_ae
-  have := @localMaximalFunction.congr_ae
-  have := @besselCapacity_maximal_superlevel_le
-  sorry
+  have hp0 : 0 < p := zero_lt_one.trans hp
+  have real_aux : ∀ j : ℕ,
+      ((1 / 2 : ℝ) ^ j) ^ (-p) * ((1 / 4 : ℝ) ^ j) ^ p = ((1 / 2 : ℝ) ^ p) ^ j := by
+    intro j
+    have ha : (0 : ℝ) < (1 / 2) ^ j := by positivity
+    have h4 : (1 / 4 : ℝ) ^ j = ((1 / 2 : ℝ) ^ j) ^ (2 : ℝ) := by
+      rw [Real.rpow_two, ← pow_mul, mul_comm, pow_mul]; norm_num
+    rw [h4, ← Real.rpow_mul ha.le, ← Real.rpow_add ha, ← Real.rpow_natCast,
+      ← Real.rpow_mul (by norm_num), ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+    congr 1; ring
+  obtain ⟨C, hC⟩ := besselCapacity_maximal_superlevel_le (d := d) hk hp
+  refine ⟨C, fun j => ?_⟩
+  have hgj : MemLp (fj j) (ENNReal.ofReal p) :=
+    (hfj j).1.memLp_of_hasCompactSupport (hfj j).2
+  have hM : localMaximalFunction 1
+      (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) =
+      localMaximalFunction 1 (BesselSpace.potential d k (f - fj j)) :=
+    localMaximalFunction.congr_ae (potential_sub_approx_ae hk hp hf (hfj j).1 (hfj j).2)
+  rw [hM]
+  refine (hC (f - fj j) (hf.sub hgj) _ (by positivity)).trans ?_
+  rw [mul_assoc]
+  gcongr
+  calc ENNReal.ofReal (((1 / 2 : ℝ) ^ j) ^ (-p)) * eLpNorm (f - fj j) (ENNReal.ofReal p) volume ^ p
+      ≤ ENNReal.ofReal (((1 / 2 : ℝ) ^ j) ^ (-p)) * ((1 / 4 : ℝ≥0∞) ^ j) ^ p := by
+        gcongr; exact happ j
+    _ = ENNReal.ofReal ((1 / 2 : ℝ) ^ p) ^ j := by
+        have e4 : ((1 / 4 : ℝ≥0∞) ^ j) ^ p = ENNReal.ofReal (((1 / 4 : ℝ) ^ j) ^ p) := by
+          rw [← ENNReal.ofReal_rpow_of_nonneg (by positivity) hp0.le, ENNReal.ofReal_pow
+            (by norm_num)]
+          congr 2
+          rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp
+        rw [e4, ← ENNReal.ofReal_mul (by positivity), real_aux, ENNReal.ofReal_pow (by positivity)]
 
 /-- **Subgoal** (Theorem 2.9, T9.4, summability): the capacities of the `S_j` of T9.3 have a
 finite sum (geometric series with ratio `2^{-p} < 1`). -/
