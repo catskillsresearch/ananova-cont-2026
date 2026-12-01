@@ -104,6 +104,7 @@ VERIFIED: set[str] = {
     "Appendix.LemmaB1",
     "Main.Theorem52Steps",
     "Main.Theorem52PathSteps",
+    "Main.ItoL2Theory",
     "Bessel.Theorem26",
     "Bessel.BesselCapacity",
     "Sobolev.Lemma22",

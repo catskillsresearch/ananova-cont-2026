@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T23:11:08Z",
+ "updated": "2026-12-01T23:11:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 21,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 11,
   "provisional": 4,
-  "done": 1327
+  "done": 1328
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 3,
   "provisional": 3,
-  "done": 94
+  "done": 95
  },
  "subgoalCounts": {
   "open": 13,
@@ -25127,9 +25127,9 @@
     "def": 3
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -25208,7 +25208,7 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -28988,7 +28988,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
    ],
    "detail": "1 sorry: exists_polar_E1"
@@ -29864,9 +29863,7 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.ItoL2Theory"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 66.3,
