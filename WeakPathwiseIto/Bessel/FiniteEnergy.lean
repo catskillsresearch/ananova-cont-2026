@@ -163,8 +163,8 @@ theorem energy_le_of_tendsto {ν : ℕ → ProbabilityMeasure (Rd d)} {μ : Prob
     (h : Tendsto ν atTop (𝓝 μ)) {C : ℝ≥0∞}
     (hC : ∀ n, ∫⁻ z, measurePotential d 1 (ν n : Measure (Rd d)) z ^ 2 ≤ C) :
     ∫⁻ z, measurePotential d 1 (μ : Measure (Rd d)) z ^ 2 ≤ C := by
-  have := @energy_le_liminf
-  sorry
+  exact (energy_le_liminf one_pos h).trans (liminf_le_of_frequently_le' (Frequently.of_forall hC))
+
 
 end besselCapacity
 
