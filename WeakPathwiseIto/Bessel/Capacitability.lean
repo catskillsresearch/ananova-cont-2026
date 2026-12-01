@@ -505,7 +505,16 @@ theorem exists_admissible_seq {A : ℕ → Set (Rd d)}
 /-- **Subgoal** (P1.2o; geometric tails vanish): `∑_j 4^{-(j+J)} = 4^{-J} · 4/3 → 0`. -/
 theorem tendsto_tsum_quarter_pow :
     Tendsto (fun J : ℕ => ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J)) atTop (𝓝 0) := by
-  sorry
+  have h : ∀ J : ℕ, ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J) = (1 / 4) ^ J * ∑' j, (1 / 4 : ℝ≥0∞) ^ j := by
+    intro J; rw [← ENNReal.tsum_mul_left]; congr 1; funext j; rw [pow_add, mul_comm]
+  simp_rw [h]
+  rw [← zero_mul (∑' j, (1 / 4 : ℝ≥0∞) ^ j)]
+  refine ENNReal.Tendsto.mul_const (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num))
+    (Or.inr ?_)
+  rw [ENNReal.tsum_geometric]
+  refine ENNReal.inv_ne_top.2 (tsub_pos_iff_lt.2 ?_).ne'
+  rw [one_div]; exact ENNReal.inv_lt_one.2 (by norm_num)
+
 
 /-- **Subgoal** (P1.2): `B_{1,2}` is continuous along increasing sequences of arbitrary sets.
 Sketch: `≥` by monotonicity. If `L = sup B(A_n) < ∞`, pick near-optimal `h_n` (P1.2a), which
