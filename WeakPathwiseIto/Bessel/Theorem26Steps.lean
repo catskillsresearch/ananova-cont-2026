@@ -3961,6 +3961,88 @@ theorem weakType_one_rieszTruncation_L1 {d : ℕ} (hd : 0 < d) (j : Fin d) :
     simp only [hgN, indicator_of_mem this]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.7d, our own argument; the paper cites [Ste70]): `L^p` bound
+of the truncated Riesz operators for `1 < p < 2`, uniformly in `r > 0`: Carleson's Marcinkiewicz
+theorem `exists_hasStrongType_real_interpolation` from weak `(1,1)` (T2.7c) and `(2,2)` (T2.6f). -/
+theorem eLpNorm_rieszTruncation_le_of_lt_two {d : ℕ} (hd : 0 < d) (j : Fin d)
+    {p : ℝ} (hp : 1 < p) (hp2 : p < 2) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, MemLp g (ENNReal.ofReal p) volume →
+      eLpNorm (fun x => Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z))
+          (ENNReal.ofReal p) volume ≤
+        C * eLpNorm g (ENNReal.ofReal p) volume := by
+  obtain ⟨C₀', hC₀'⟩ := weakType_one_rieszTruncation_L1 hd j
+  obtain ⟨A, hA0, hA⟩ := exists_eLpNorm_two_rieszTruncation_le_memLp hd j
+  set C₀ : ℝ≥0 := C₀' + 1 with hC₀
+  set C₁ : ℝ≥0 := A.toNNReal + 1 with hC₁
+  set t : ℝ≥0∞ := ENNReal.ofReal (2 - 2 / p) with htdef
+  have hp0 : 0 < p := by linarith
+  have h2p : 2 / p < 2 := by rw [div_lt_iff₀ hp0]; linarith
+  have h2p' : 1 < 2 / p := by rw [lt_div_iff₀ hp0]; linarith
+  have ht : t ∈ Ioo 0 1 := by
+    refine ⟨ENNReal.ofReal_pos.2 (by linarith), ?_⟩
+    rw [htdef, ENNReal.ofReal_lt_one]; linarith
+  have hexp : (ENNReal.ofReal p)⁻¹ = (1 - t) / 1 + t / 2 := by
+    have e1 : 1 - t = ENNReal.ofReal (2 / p - 1) := by
+      rw [htdef, ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by linarith)]
+      congr 1; ring
+    have e2 : t / 2 = ENNReal.ofReal (1 - 1 / p) := by
+      rw [htdef, show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp,
+        ← ENNReal.ofReal_div_of_pos two_pos]
+      congr 1; ring
+    have h1p : 1 / p < 1 := by rw [div_lt_one hp0]; exact hp
+    rw [e1, e2, div_one, ← ENNReal.ofReal_add (by linarith) (by linarith),
+      ← ENNReal.ofReal_inv_of_pos hp0]
+    congr 1; ring
+  refine ⟨C_realInterpolation 1 2 1 2 (ENNReal.ofReal p) C₀ C₁ 1 t, fun r hr g hg => ?_⟩
+  set T : (Rd d → ℝ) → Rd d → ℝ := fun g x =>
+    Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+      ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) with hT
+  have hmT : ∀ f : Rd d → ℝ, AEStronglyMeasurable f volume → AEStronglyMeasurable (T f) volume :=
+    fun f hf => aestronglyMeasurable_rieszTruncation j r hf
+  have hsub : AESubadditiveOn T (fun f => MemLp f 1 volume ∨ MemLp f 2 volume) 1 volume := by
+    intro f g hf hg
+    refine Eventually.of_forall fun x => ?_
+    have hadd : T (f + g) x = T f x + T g x := by
+      simp only [hT, Pi.add_apply, mul_add]
+      rw [integral_add (integrableOn_rieszTruncation hd j hr hf x)
+        (integrableOn_rieszTruncation hd j hr hg x)]
+      ring
+    rw [hadd, one_mul]
+    exact enorm_add_le _ _
+  have h₀ : HasWeakType T 1 1 volume volume C₀ := by
+    intro f hf
+    refine ⟨hmT f hf.aestronglyMeasurable, ?_⟩
+    rw [wnorm_one (hmT f hf.aestronglyMeasurable)]
+    refine iSup_le fun s => ?_
+    rcases eq_or_ne s 0 with rfl | hs
+    · simp
+    have hs0 : (0 : ℝ) < s := by positivity
+    have hset : distribution (T f) s volume = volume {x | (s : ℝ) < |T f x|} := by
+      rw [distribution]
+      congr 1; ext x
+      simp only [mem_setOf_eq, Real.enorm_eq_ofReal_abs]
+      rw [← ENNReal.ofReal_coe_nnreal]
+      exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (NNReal.coe_nonneg s)
+    rw [hset, ← ENNReal.ofReal_coe_nnreal]
+    refine (hC₀' r hr f hf s hs0).trans ?_
+    gcongr
+    rw [hC₀]; exact_mod_cast le_self_add
+  have h₁ : HasWeakType T 2 2 volume volume C₁ := by
+    intro f hf
+    refine ⟨hmT f hf.aestronglyMeasurable, ?_⟩
+    refine (wnorm_le_eLpNorm (hmT f hf.aestronglyMeasurable) (by norm_num)).trans ?_
+    refine (hA r hr f hf).trans ?_
+    gcongr
+    rw [hC₁, ENNReal.ofReal]
+    exact_mod_cast le_self_add
+  have hS := exists_hasStrongType_real_interpolation (T := T) (μ := volume) (ν := volume)
+    (p₀ := 1) (p₁ := 2) (q₀ := 1) (q₁ := 2) (p := ENNReal.ofReal p) (q := ENNReal.ofReal p)
+    ⟨one_pos, le_rfl⟩ ⟨two_pos, le_rfl⟩ (by norm_num) le_rfl ht (by positivity)
+    (by positivity) hexp hexp (fun f hf => hmT f hf.aestronglyMeasurable) hsub h₀ h₁
+  exact (hS g hg).2
+
+
 /-- **Subgoal** (Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5:
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`)). -/
 theorem eLpNorm_rieszTransform_le_of_le_two {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:58:52Z",
+ "updated": "2026-12-01T10:01:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 71,
  "counts": {
   "open": 29,
   "blocked": 52,
   "provisional": 16,
-  "done": 1003
+  "done": 1004
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 42,
   "provisional": 6,
-  "done": 925
+  "done": 926
  },
  "untagged": [],
  "legend": {
@@ -8537,7 +8537,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 180
+    "theorem": 181
    },
    "paperGoal": false,
    "verified": false,
@@ -8564,6 +8564,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -9441,6 +9442,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "label": "eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.7d, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.7d, our own argument; the paper cites [Ste70]): `L^p` bound of the truncated Riesz operators for `1 < p < 2`, uniformly in `r > 0`: Carleson's Marcinkiewicz theorem `exists_hasStrongType_real_interpolation` from weak `(1,1)` (T2.7c) and `(2,2)` (T2.6f).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+    "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two — subgoal of Theorem 2.6, T2.7d, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
@@ -47002,6 +47038,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "kind": "hard"
   },
@@ -50886,6 +50927,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51004,6 +51050,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp",
@@ -52859,6 +52910,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
@@ -74637,6 +74693,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "kind": "hard"
   },
@@ -78567,6 +78628,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "kind": "hard"
   },
@@ -81063,6 +81129,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
    "kind": "hard"
   },
   {
@@ -85503,6 +85574,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
   },
@@ -86368,7 +86443,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTruncation_le_of_lt_two"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
