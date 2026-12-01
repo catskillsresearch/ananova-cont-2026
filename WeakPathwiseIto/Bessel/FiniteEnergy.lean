@@ -139,10 +139,23 @@ theorem exists_tendsto_of_cthickening {K : Set (Rd d)} (hK : IsCompact K)
     (hν : ∀ n, (ν n : Measure (Rd d)) (Metric.cthickening (1 / ((n : ℝ) + 1)) K)ᶜ = 0) :
     ∃ (μ : ProbabilityMeasure (Rd d)) (φ : ℕ → ℕ), (μ : Measure (Rd d)) Kᶜ = 0 ∧
       StrictMono φ ∧ Tendsto (fun n => ν (φ n)) atTop (𝓝 μ) := by
-  have := @exists_tendsto_probabilityMeasure_of_isCompact
-  have := @measure_compl_eq_zero_of_tendsto
-  have := @iInter_cthickening_eq
-  sorry
+  have hmono : ∀ {m n : ℕ}, m ≤ n → Metric.cthickening (1 / ((n : ℝ) + 1)) K ⊆
+      Metric.cthickening (1 / ((m : ℝ) + 1)) K := fun hmn =>
+    Metric.cthickening_mono (one_div_le_one_div_of_le (by positivity) (by
+      have : (_ : ℝ) ≤ _ := Nat.cast_le.2 hmn; linarith)) K
+  have h0 : ∀ n, (ν n : Measure (Rd d)) (Metric.cthickening 1 K)ᶜ = 0 := fun n =>
+    measure_mono_null (compl_subset_compl.2 (by simpa using hmono (Nat.zero_le n))) (hν n)
+  obtain ⟨μ, φ, -, hφ, hlim⟩ :=
+    exists_tendsto_probabilityMeasure_of_isCompact (hK.cthickening (r := 1)) ν h0
+  refine ⟨μ, φ, ?_, hφ, hlim⟩
+  have hKc : Kᶜ = ⋃ m : ℕ, (Metric.cthickening (1 / ((m : ℝ) + 1)) K)ᶜ := by
+    rw [← compl_iInter, iInter_cthickening_eq hK.isClosed]
+  rw [hKc]
+  refine measure_iUnion_null fun m => measure_compl_eq_zero_of_tendsto
+    Metric.isClosed_cthickening hlim ?_
+  filter_upwards [eventually_ge_atTop m] with n hn
+  exact measure_mono_null (compl_subset_compl.2 (hmono (hn.trans (hφ.id_le n)))) (hν (φ n))
+
 
 /-- **Subgoal** (P2.6; S4b): a weak limit of probability measures of energy `≤ C` has energy
 `≤ C`. Sketch: the energy is weakly lower semicontinuous (S4b), and `liminf ≤ C`. -/
