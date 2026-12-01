@@ -84,7 +84,9 @@ theorem volume_cthickening_pos {K : Set (Rd d)} (hK : K.Nonempty) {δ : ℝ} (h�
 `K ⊆ thickening δ K`, which is open and contained in `cthickening δ K`. -/
 theorem subset_interior_cthickening (K : Set (Rd d)) {δ : ℝ} (hδ : 0 < δ) :
     K ⊆ interior (Metric.cthickening δ K) := by
-  sorry
+  exact (Metric.self_subset_thickening hδ K).trans
+    (interior_maximal (Metric.thickening_subset_cthickening δ K) Metric.isOpen_thickening)
+
 
 /-- **Subgoal** (P2.2d): a closed set is the intersection of its closed `1/(n+1)`-neighbourhoods.
 Sketch: `x` in every neighbourhood has `infDist x K ≤ 1/(n+1)` for all `n`, so
