@@ -1176,6 +1176,57 @@ theorem one_le_v_dyadicHit {v : Rd d → ℝ≥0∞} {U : Set (Rd d)} (hvU : ∀
   rw [← hjeq]
   exact hvU _ hj.2
 
+/-- **Subgoal** (Thm 4.2.1 route, E10a; the stopped value as a finite sum): for `T ≥ 0`, any
+function of `(τ_n, B(τ_n))` on the event `{τ_n ≤ T}` is the sum over grid indices `k ≤ 2^n` of
+its value at `t_k = k T / 2^n` on `{B(t_k) ∈ U, B(t_m) ∉ U for m < k}`. Sketch: if some grid
+point is in `U`, the least such index `k₀` gives `τ_n = t_{k₀}` and only the `k₀` term survives;
+otherwise both sides vanish. (Used for measurability in E10.) -/
+theorem dyadicStopped_eq_sum (hT : 0 ≤ T) (n : ℕ) (U : Set (Rd d)) (φ : ℝ → Rd d → ℝ≥0∞)
+    (ω : CanonicalWienerSpace d T) :
+    (dyadicHitEvent d T n U).indicator
+        (fun ω => φ (dyadicHit n U ω) (CanonicalWienerSpace.B (dyadicHit n U ω) ω)) ω =
+      ∑ k ∈ Finset.range (2 ^ n + 1),
+        {ω : CanonicalWienerSpace d T | CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω ∈ U ∧
+          ∀ m < k, CanonicalWienerSpace.B ((m : ℝ) * T / 2 ^ n) ω ∉ U}.indicator
+          (fun ω =>
+            φ ((k : ℝ) * T / 2 ^ n) (CanonicalWienerSpace.B ((k : ℝ) * T / 2 ^ n) ω)) ω := by
+  classical
+  set tk : ℕ → ℝ := fun k => (k : ℝ) * T / 2 ^ n with htk
+  have htk_mono : ∀ {j k : ℕ}, j ≤ k → tk j ≤ tk k := fun hjk =>
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hjk) hT)
+      (by positivity)
+  by_cases hE : ∃ k, k ≤ 2 ^ n ∧ CanonicalWienerSpace.B (tk k) ω ∈ U
+  · -- Step 1: the first grid index `k₀` with `B(t_{k₀}) ∈ U`; then `τ_n = t_{k₀}`.
+    set k0 := Nat.find hE with hk0
+    have hk0s : k0 ≤ 2 ^ n ∧ CanonicalWienerSpace.B (tk k0) ω ∈ U := Nat.find_spec hE
+    have hk0m : ∀ m < k0, CanonicalWienerSpace.B (tk m) ω ∉ U := fun m hm hmU =>
+      Nat.find_min hE hm ⟨hm.le.trans hk0s.1, hmU⟩
+    have hτ : dyadicHit n U ω = tk k0 := by
+      unfold dyadicHit
+      refine IsLeast.csInf_eq ⟨⟨k0, hk0s, rfl⟩, ?_⟩
+      rintro _ ⟨m, hm, rfl⟩
+      exact htk_mono (Nat.find_min' hE hm)
+    have hωE : ω ∈ dyadicHitEvent d T n U := ⟨k0, hk0s⟩
+    -- Step 2: only the `k₀` term of the sum survives.
+    rw [Set.indicator_of_mem hωE, Finset.sum_eq_single k0]
+    · rw [Set.indicator_of_mem (show ω ∈ {ω : CanonicalWienerSpace d T |
+        CanonicalWienerSpace.B (tk k0) ω ∈ U ∧ ∀ m < k0, CanonicalWienerSpace.B (tk m) ω ∉ U}
+          from ⟨hk0s.2, hk0m⟩), hτ]
+    · intro k _ hne
+      apply Set.indicator_of_notMem
+      rintro ⟨hkU, hkm⟩
+      rcases lt_or_gt_of_ne hne with h | h
+      · exact hk0m k h hkU
+      · exact hkm k0 h hk0s.2
+    · intro h
+      exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hk0s.1)) h
+  · -- Step 3: no grid point in `U`: both sides vanish.
+    rw [Set.indicator_of_notMem (fun h => hE h)]
+    symm
+    refine Finset.sum_eq_zero fun k hk => Set.indicator_of_notMem ?_ _
+    rintro ⟨hkU, _⟩
+    exact hE ⟨k, Nat.lt_succ_iff.1 (Finset.mem_range.1 hk), hkU⟩
+
 /-- **Subgoal** (Thm 4.2.1 route, E10; minimality of the equilibrium potential): every
 `1`-excessive `v ≥ 1` on the open set `U` dominates `e_U` (E7, E8, E9 and Fatou). -/
 theorem eqPotT_le_of_isOneExcessive (hT : 0 ≤ T) {U : Set (Rd d)} (hU : IsOpen U)

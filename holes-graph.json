@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:28:35Z",
+ "updated": "2026-12-01T18:31:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 43,
  "counts": {
   "open": 23,
   "blocked": 27,
   "provisional": 11,
-  "done": 1146
+  "done": 1147
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 23,
   "blocked": 20,
   "provisional": 3,
-  "done": 1063
+  "done": 1064
  },
  "untagged": [],
  "legend": {
@@ -6271,7 +6271,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 76
+    "theorem": 77
    },
    "paperGoal": false,
    "verified": false,
@@ -6289,6 +6289,7 @@
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
+    "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
     "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
     "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
     "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
@@ -6703,6 +6704,42 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "label": "dyadicStopped_eq_sum",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, E10a; the stopped value as a finite sum",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, E10a; the stopped value as a finite sum): for `T ≥ 0`, any function of `(τ_n, B(τ_n))` on the event `{τ_n ≤ T}` is the sum over grid indices `k ≤ 2^n` of its value at `t_k = k T / 2^n` on `{B(t_k) ∈ U, B(t_m) ∉ U for m < k}`. Sketch: if some grid point is in `U`, the least such index `k₀` gives `τ_n = t_{k₀}` and only the `k₀` term survives; otherwise both sides vanish. (Used for measurability in E10.)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.dyadicStopped_eq_sum — subgoal of Thm 4.2.1 route, E10a; the stopped value as a finite sum (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
@@ -44617,6 +44654,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "kind": "hard"
   },
@@ -48602,6 +48644,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "kind": "hard"
   },
@@ -52237,6 +52284,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "kind": "hard"
   },
@@ -52904,6 +52956,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
@@ -55093,6 +55150,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
   {
@@ -58897,6 +58959,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "kind": "hard"
   },
@@ -61428,6 +61495,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
    "kind": "hard"
   },
   {
@@ -77772,6 +77844,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "kind": "hard"
   },
@@ -89423,6 +89500,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul"
   },
   {
@@ -90460,6 +90541,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -91790,6 +91875,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul",
    "to": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le"
   },
@@ -92416,6 +92505,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -94223,6 +94316,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_const_smul"
   },
   {
@@ -94776,6 +94873,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum"
   },
   {
    "from": "Main.IsItoIntegral",

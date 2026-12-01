@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:28:35Z  
-**`sorry` occurrences:** 43 · 23 open · 27 blocked · 1146 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 20, 'provisional': 3, 'done': 1063} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:31:56Z  
+**`sorry` occurrences:** 43 · 23 open · 27 blocked · 1147 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 20, 'provisional': 3, 'done': 1064} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -199,6 +199,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono` | subgoal of Thm 4.2.1 route, P3 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent` | subgoal of Thm 4.2.1 route, P4.1 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le` | subgoal of Thm 4.2.1 route, C4 | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum` | subgoal of Thm 4.2.1 route, E10a; the stopped value as a finite sum | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.energyOne_const_smul` | subgoal of Thm 4.2.1 route, C4.2 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.energyOne_potential_le` | subgoal of Thm 4.2.1 route, C3 | 1 |
 | open | `Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive` | subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential | 1 |
