@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:03:06Z  
-**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1029 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 951} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:05:52Z  
+**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1030 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 952} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -236,6 +236,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify` | subgoal of Theorem 2.6, T5.1e.2: `f ⋆ ψ` is smooth for locally integrable `f` and smooth compactly supported `ψ` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv` | subgoal of Theorem 2.6, T6.2 helper | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div` | subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation` | subgoal of Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal` | subgoal of Theorem 2.6, T2.6j1, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.dim_zero` | subgoal of Theorem 2.6, T7.1: dimension `d = 0`: `g_α = δ`, `𝓛^p_k = L^p = W^{k,p}` with equal norms | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm` | subgoal of Theorem 2.6, T6.2 helper | 0 |

@@ -10,6 +10,7 @@ public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.Theorem21First
 public import Carleson.TwoSidedCarleson.WeakCalderonZygmund
+public import Carleson.TwoSidedCarleson.NontangentialOperator
 public import Carleson.ToMathlib.RealInterpolation.Main
 
 /-! # Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition
@@ -4561,6 +4562,55 @@ theorem eLpNorm_globalMaximalFunction_le {d : ℕ} {p : ℝ} (hp : 1 < p) :
   have hp' : (1 : ℝ≥0) < p.toNNReal := by
     rw [← Real.toNNReal_one]; exact (Real.toNNReal_lt_toNNReal_iff (by linarith)).2 hp
   exact ⟨_, fun f hf => (hasStrongType_maximalFunction zero_lt_one hp' f hf).2⟩
+
+
+/-- **Subgoal** (Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70]): Cotlar's
+inequality for the Riesz truncations of a real bounded finitely supported `g`, from the
+vendored Carleson `cotlar_estimate` via T2.6j1. -/
+theorem cotlar_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C : ℝ≥0, ∀ r R : ℝ, 0 < r → r ≤ R → ∀ g : Rd d → ℝ, BoundedFiniteSupport g volume →
+      ∀ x : Rd d,
+        ‖Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)‖ₑ ≤
+          4 * globalMaximalFunction volume 1 (fun y => Real.Gamma (((d : ℝ) + 1) / 2) /
+            Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z)) x +
+          C * globalMaximalFunction volume 1 g x := by
+  obtain ⟨a₀, ha₀⟩ := isTwoSidedKernel_riesz hd j
+  obtain ⟨a₁, ha₁⟩ := hasBoundedStrongType_czOperator_riesz hd j
+  set a := max (max a₀ a₁) (max 4 d) with hadef
+  refine ⟨C10_1_5 a, fun r R hr hrR g hg x => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K₂ : Rd d → Rd d → ℂ := fun x y =>
+    ((c * (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) with hK₂
+  have hK := ha₀ a (by omega)
+  have hT : ∀ r > 0, HasBoundedStrongType (czOperator K₂ r) 2 2 volume volume (C_Ts a) :=
+    fun r hr => ha₁ a (by omega) r hr
+  have hdA : (2 : ℝ≥0) ^ Module.finrank ℝ (Rd d) ≤ ((defaultA a : ℕ) : ℝ≥0) := by
+    simp only [finrank_euclideanSpace_fin, defaultA, Nat.cast_pow, Nat.cast_ofNat]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  set G : Rd d → ℂ := fun y => (g y : ℂ) with hG
+  have hGb : BoundedFiniteSupport G volume := by
+    refine ⟨hg.memLp_top.ofReal, ?_⟩
+    have : Function.support G = Function.support g := by
+      ext y; simp [hG]
+    rw [this]; exact hg.measure_support_lt
+  have hW := @cotlar_estimate (Rd d) a _ (InnerProductSpace.DoublingMeasure.mono hdA) r R K₂
+    x hK (by omega) hT G hGb ⟨hr, hrR⟩
+  have hR : 0 < R := hr.trans_le hrR
+  have e1 : czOperator K₂ R G x = ((c * ∫ z in {z : Rd d | R ≤ ‖z‖},
+      Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) : ℝ) : ℂ) :=
+    (czOperator_riesz_ofReal hd j (hg.memLp 2) hR x).2
+  have e2 : czOperator K₂ r G = fun y => ((c * ∫ z in {z : Rd d | r ≤ ‖z‖},
+      Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z) : ℝ) : ℂ) :=
+    funext fun y => (czOperator_riesz_ofReal hd j (hg.memLp 2) hr y).2
+  have hen : ∀ t : ℝ, ‖(t : ℂ)‖ₑ = ‖t‖ₑ := fun t => by
+    simp only [enorm, Complex.nnnorm_real]
+  have e3 : ∀ u : Rd d → ℝ, globalMaximalFunction volume 1 (fun y => (u y : ℂ)) x =
+      globalMaximalFunction volume 1 u x := by
+    intro u; simp only [globalMaximalFunction, maximalFunction, hen]
+  rw [e1, e2, e3, hen, show G = fun y => (g y : ℂ) from rfl, e3] at hW
+  exact hW
 
 
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value

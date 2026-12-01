@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:03:06Z",
+ "updated": "2026-12-01T11:05:52Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1029
+  "done": 1030
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 951
+  "done": 952
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 203
+    "theorem": 204
    },
    "paperGoal": false,
    "verified": false,
@@ -8556,6 +8556,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify",
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+    "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
@@ -9204,6 +9205,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.continuous_integral_sin_div — subgoal of Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "label": "cotlar_rieszTruncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70]): Cotlar's inequality for the Riesz truncations of a real bounded finitely supported `g`, from the vendored Carleson `cotlar_estimate` via T2.6j1.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+    "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.cotlar_rieszTruncation — subgoal of Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
@@ -47718,6 +47754,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -51687,6 +51728,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52135,6 +52181,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
@@ -52650,6 +52701,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
@@ -75763,6 +75819,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -79808,6 +79869,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -82419,6 +82485,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
    "kind": "hard"
   },
   {
@@ -87012,6 +87083,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "to": "Bessel.Theorem26Steps"
   },
@@ -87206,6 +87281,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
@@ -87430,6 +87509,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
