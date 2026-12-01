@@ -133,9 +133,25 @@ theorem lintegral_path_indicator_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : 
           (CanonicalWienerSpace.path ω t)) ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R,
           f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @lintegral_path_eq_heatKernel
-  have := @lintegral_heatKernel_le_potentialProfile
-  sorry
+  obtain ⟨C, hC⟩ := lintegral_heatKernel_le_potentialProfile (T := T) hd (R + ‖x₀‖)
+  refine ⟨C, fun f hf => ?_⟩
+  have : Nontrivial (Rd d) := ⟨⟨EuclideanSpace.single ⟨0, hd⟩ 1, 0, by simp⟩⟩
+  rw [lintegral_path_eq_heatKernel x₀ (hf.indicator measurableSet_ball),
+    ← lintegral_indicator measurableSet_ball,
+    ← lintegral_const_mul' (C : ℝ≥0∞) _ ENNReal.coe_ne_top]
+  refine lintegral_mono_ae ?_
+  filter_upwards [compl_mem_ae_iff.2 (measure_singleton x₀)] with x hx
+  by_cases hxK : x ∈ Metric.ball (0 : Rd d) R
+  · simp only [indicator_of_mem hxK]
+    have hw : x - x₀ ≠ 0 := sub_ne_zero.2 hx
+    have hwR : ‖x - x₀‖ ≤ R + ‖x₀‖ :=
+      (norm_sub_le _ _).trans (by have := mem_ball_zero_iff.1 hxK; linarith)
+    calc f x * ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t (x - x₀))
+        ≤ f x * (C * ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) :=
+          mul_le_mul' le_rfl (hC _ hw hwR)
+      _ = C * (f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) := by ring
+  · simp [indicator_of_notMem hxK]
+
 
 /-- **Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's
 `h̃`), `∫_0^T f(B(t)) dt < ∞` almost surely for every starting point outside a polar set
