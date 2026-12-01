@@ -3895,7 +3895,7 @@ theorem memLp_two_of_energyOne_lt_top {w : Rd d → ℝ} {W : Rd d → Rd d}
 /-- **Subgoal** (Thm 4.2.1 route, O5.1; infinite-energy case): the constant `⊤` is
 `1`-excessive (constant, hence lower semicontinuous; `e^{-t} P_t ⊤ ≤ ⊤` trivially). -/
 theorem isOneExcessive_top : IsOneExcessive (fun _ : Rd d => (⊤ : ℝ≥0∞)) := by
-  sorry
+  exact ⟨lowerSemicontinuous_const, fun _ _ _ => le_top⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, O5.2): the `L²` part of the energy bounds the square integral
 of the positive part, `∫ (w⁺)² ≤ 𝓔_1(w,w)` (`ofReal w ≤ ‖w‖ₑ`, and the gradient term is

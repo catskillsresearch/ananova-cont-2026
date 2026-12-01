@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:49:49Z  
-**`sorry` occurrences:** 35 · 19 open · 22 blocked · 1232 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 85} · subgoals {'open': 19, 'blocked': 16, 'provisional': 4, 'done': 1147} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:51:15Z  
+**`sorry` occurrences:** 34 · 18 open · 22 blocked · 1233 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 85} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1148} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -262,7 +262,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s` | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier` | subgoal of O2.11c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs` | subgoal of Thm 4.2.1 route, P4.2b | 0 |
-| open | `Bessel.HittingSteps::brownianHitting.isOneExcessive_top` | subgoal of Thm 4.2.1 route, O5.1; infinite-energy case | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.isOneExcessive_top` | subgoal of Thm 4.2.1 route, O5.1; infinite-energy case | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential` | subgoal of Thm 4.2.1 route, C1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier` | subgoal of [Fuk93, Thm 4.2.1] route, O2.6; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isWeakGradient_add` | subgoal of O1.2; linearity | 0 |
@@ -1263,7 +1263,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
-| blocked | `Bessel.HittingSteps` |  | 6 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.isOneExcessive_top`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.lintegral_ofReal_sq_le_energyOne`, `Bessel.HittingSteps::brownianHitting.lintegral_sq_eq_of_ae_eq` |
+| blocked | `Bessel.HittingSteps` |  | 5 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.lintegral_ofReal_sq_le_energyOne`, `Bessel.HittingSteps::brownianHitting.lintegral_sq_eq_of_ae_eq` |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 7 | `Bessel.HittingSteps`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
