@@ -1292,6 +1292,20 @@ theorem integral_abs_mul_gaussian :
   norm_num [Real.Gamma_one, Real.rpow_neg_one]
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8b: radial Gamma integral
+`∫_0^∞ y^{d-1} · y e^{-πy²} dy = Γ((d+1)/2) / (2 π^{(d+1)/2})`). -/
+theorem integral_Ioi_pow_mul_gaussian {d : ℕ} (hd : 0 < d) :
+    ∫ y in Ioi (0 : ℝ), y ^ (d - 1) * (y * Real.exp (-Real.pi * y ^ 2)) =
+      Real.Gamma (((d : ℝ) + 1) / 2) / (2 * Real.pi ^ (((d : ℝ) + 1) / 2)) := by
+  have h2 : ∫ y in Ioi (0 : ℝ), y ^ (d - 1) * (y * Real.exp (-Real.pi * y ^ 2)) =
+      ∫ y in Ioi (0 : ℝ), y ^ (d : ℝ) * Real.exp (-Real.pi * y ^ (2 : ℝ)) := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun y _ => ?_
+    rw [Real.rpow_natCast, Real.rpow_two, ← mul_assoc, ← pow_succ, Nat.sub_add_cancel hd]
+  have hq : (-1 : ℝ) < d := by have : (0 : ℝ) ≤ d := Nat.cast_nonneg d; linarith
+  rw [h2, integral_rpow_mul_exp_neg_mul_rpow two_pos hq Real.pi_pos]
+  rw [show -((d : ℝ) + 1) / 2 = -(((d : ℝ) + 1) / 2) by ring, Real.rpow_neg Real.pi_pos.le]
+  field_simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

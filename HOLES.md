@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T04:07:31Z  
-**`sorry` occurrences:** 178 · 59 open · 132 blocked · 813 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 8, 'done': 737} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T04:08:32Z  
+**`sorry` occurrences:** 178 · 59 open · 132 blocked · 814 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 59, 'blocked': 119, 'provisional': 8, 'done': 738} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -258,6 +258,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd` | subgoal of Theorem 2.6, T2.3c: `g(x | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_rieszKernel_mul_inner` | subgoal of Theorem 2.6, T2.4d1: `y ↦ K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd` | subgoal of Theorem 2.6, T2.2d: the odd part `K_j(y | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian` | subgoal of Theorem 2.6, T2.4c8b: radial Gamma integral `∫_0^∞ y^{d-1} · y e^{-πy²} dy = Γ((d+1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp` | subgoal of Theorem 2.6, T2.4c2b: `∫_0^∞ sin u e^{-ut} dt = sin u / u` for `u > 0` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian` | subgoal of Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π` | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere` | subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] | 1 |
