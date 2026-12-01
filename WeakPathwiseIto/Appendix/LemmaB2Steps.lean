@@ -840,12 +840,45 @@ theorem tsum_kernel_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : BalancedPar
           ∫⁻ t in Ioc ((π (n + 1)).left i) ((π (n + 1)).right i),
             ENNReal.ofReal (heatKernel d (t - (π (n + 1)).left i) (y - x)) ≤
         C * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) / edist x y ^ (d : ℝ) := by
-  have := @sum_heatKernel_le_potential
-  have := @sum_kernel_le_avg
-  have := @tsum_avg_heatKernel_le
-  have := @ofReal_div_norm_pow_eq
-  have := @potentialProfile_nonneg
-  sorry
+  obtain ⟨C1, hC1⟩ := sum_heatKernel_le_potential (d := d) hT h1
+  obtain ⟨M₁, hM₁⟩ := h1
+  obtain ⟨C2, hC2⟩ := tsum_avg_heatKernel_le (d := d) hT h2
+  refine ⟨(max M₁ 0 * max C1 0 * max C2 0).toNNReal, fun x₀ x y hx hyx => ?_⟩
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · exact (hx (Subsingleton.elim _ _)).elim
+  set ν := potentialProfile d ‖x - x₀‖ with hνdef
+  have hν : 0 ≤ ν := potentialProfile_nonneg (norm_nonneg _)
+  have hC : ((max M₁ 0 * max C1 0 * max C2 0).toNNReal : ℝ≥0∞) =
+      ENNReal.ofReal (max M₁ 0 * max C1 0 * max C2 0) := rfl
+  calc _ ≤ ∑' n, ENNReal.ofReal M₁ * ENNReal.ofReal (C1 * ν) *
+        ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
+          ∫ u in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d u (y - x)) := by
+        refine ENNReal.tsum_le_tsum fun n => ?_
+        refine (sum_kernel_le_avg hd (π (n + 1)) (hM₁ (n + 1) (by omega)) x₀ x y hyx).trans ?_
+        gcongr
+        exact hC1 (n + 1) (by omega) x₀ x hx
+    _ = ENNReal.ofReal M₁ * ENNReal.ofReal (C1 * ν) * ∑' n, ENNReal.ofReal
+          ((π (n + 1)).mesh⁻¹ * ∫ u in (0 : ℝ)..(π (n + 1)).mesh, heatKernel d u (y - x)) :=
+        ENNReal.tsum_mul_left
+    _ ≤ ENNReal.ofReal M₁ * ENNReal.ofReal (C1 * ν) * ENNReal.ofReal (C2 / ‖y - x‖ ^ d) := by
+        gcongr
+        exact hC2 _ (sub_ne_zero.2 hyx)
+    _ = ENNReal.ofReal M₁ * ENNReal.ofReal (C1 * ν) * ENNReal.ofReal C2 /
+          edist x y ^ (d : ℝ) := by
+        rw [ofReal_div_norm_pow_eq C2 x y hyx, mul_div_assoc]
+    _ ≤ _ := by
+        refine ENNReal.div_le_div_right ?_ _
+        rw [hC, ← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ max M₁ 0 * max C1 0 * max C2 0)]
+        calc ENNReal.ofReal M₁ * ENNReal.ofReal (C1 * ν) * ENNReal.ofReal C2
+            ≤ ENNReal.ofReal (max M₁ 0) * ENNReal.ofReal (max C1 0 * ν) *
+                ENNReal.ofReal (max C2 0) :=
+              mul_le_mul' (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _))
+                (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hν)))
+                (ENNReal.ofReal_le_ofReal (le_max_left _ _))
+          _ = _ := by
+              rw [← ENNReal.ofReal_mul (le_max_right M₁ 0),
+                ← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ max M₁ 0 * (max C1 0 * ν))]
+              congr 1; ring
 
 /-- **Subgoal** (Lemma B.2, N.1; An.2 with Tonelli):
 `E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∫_{K_R} ∫_{K_R} |h(x) - h(y)|
