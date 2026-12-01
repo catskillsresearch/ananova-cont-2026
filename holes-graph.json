@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:22:44Z",
+ "updated": "2026-12-01T05:23:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 147,
+ "sorryCount": 146,
  "counts": {
   "open": 52,
-  "blocked": 108,
+  "blocked": 107,
   "provisional": 17,
-  "done": 856
+  "done": 857
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 52,
-  "blocked": 95,
+  "blocked": 94,
   "provisional": 8,
-  "done": 780
+  "done": 781
  },
  "untagged": [],
  "legend": {
@@ -24004,9 +24004,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
-    "isWeakDerivative_deriv_of_ac",
     "memWLoc_of_ac",
     "integral_mul_eq_of_deriv_zero",
     "ae_eq_const_of_deriv_zero",
@@ -24079,10 +24078,9 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac"
    ],
-   "detail": "8 sorry: isWeakDerivative_deriv_of_ac, memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "7 sorry: memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -24998,10 +24996,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.isWeakDerivative_deriv_of_ac"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -25010,40 +25006,21 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.9: `G'(v⁰)` is the weak derivative `D^{e_0} F`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 49.8,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "83 tokens; 4 binders; cites 7",
-    "features": {
-     "tokens": 83,
-     "binders": 4,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.isWeakDerivative_deriv_of_ac — subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
@@ -25503,7 +25480,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
@@ -25515,9 +25492,7 @@
     "Sobolev.MemWLoc",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 47.0,
@@ -59532,11 +59507,6 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -60025,11 +59995,6 @@
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
-   "kind": "uses"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
@@ -85627,10 +85592,6 @@
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative"
   },
   {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac"
-  },
-  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv"
   },
@@ -85825,10 +85786,6 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac"
-  },
-  {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac"
   },
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous",
@@ -90686,7 +90643,7 @@
   "blocked": {
    "T1": 1,
    "T2": 9,
-   "T3": 24,
+   "T3": 23,
    "T4": 35,
    "T5": 26
   }

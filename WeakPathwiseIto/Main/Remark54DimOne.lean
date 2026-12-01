@@ -383,14 +383,11 @@ theorem isWeakDerivative_deriv_of_ac {F : Rd 1 → ℝ} {G : ℝ → ℝ}
     (hFG : ∀ᵐ v, F v = G (Rd.coord 0 v)) (hG : ∀ a b, AbsolutelyContinuousOnInterval G a b)
     (hG' : ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b))) :
     IsWeakDerivative (Pi.single 0 1) F (fun v => deriv G (Rd.coord 0 v)) := by
-  have := @integral_mul_deriv_of_ac
-  have := @isWeakDerivative_single_iff
-  have := @continuous_of_ac
-  have := @memLp_two_Icc_of_continuous
-  have := @locallyIntegrable_of_memLp_two_Icc
-  have := @ae_comp_coord_zero_iff
-  have := @isWeakDerivative_congr_ae
-  sorry
+  have hGl : LocallyIntegrable G := (continuous_of_ac hG).locallyIntegrable
+  have hd : LocallyIntegrable (deriv G) := locallyIntegrable_of_memLp_two_Icc hG'
+  have h := isWeakDerivative_single_iff.2
+    ⟨hGl, hd, fun φ hφ hφc => integral_mul_deriv_of_ac hG hφ hφc⟩
+  exact isWeakDerivative_congr_ae (hFG.mono fun v hv => hv.symm) h
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.10: (⇐) locally absolutely continuous with `G' ∈ L²_loc`
 gives `F ∈ W^{1,2}_loc`). -/
