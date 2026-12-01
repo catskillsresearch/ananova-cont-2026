@@ -839,11 +839,37 @@ theorem lintegral_occupation_sq_le_energy {s : ℝ} (hs : 0 < s) (hsT : s < T)
       2 * ENNReal.ofReal (T - s) * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
         ENNReal.ofReal (2 * Real.exp (T / 2)) *
           ∫⁻ w, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (w - y)) ∂μ) ^ 2 := by
-  have := @lintegral_occupation_sq_le
-  have := @lintegral_heatKernel_le_conv
-  have := @lintegral_mul_conv_eq_sq
-  have := @lintegral_conv_mollified_sq_le
-  sorry
+  set C := ENNReal.ofReal (2 * Real.exp (T / 2))
+  set K := 2 * ENNReal.ofReal (T - s) * ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2))
+  set f := mollified ε μ
+  set g : Rd d → ℝ≥0∞ := fun v => ENNReal.ofReal (besselKernel d 1 v) with hg
+  calc ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x
+      ≤ K * ∫⁻ z, f z * ∫⁻ z', f z' *
+          ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r (z' - z)) :=
+        lintegral_occupation_sq_le hs hsT x
+    _ ≤ K * ∫⁻ z, f z * ∫⁻ z', f z' * (C * ∫⁻ v, g (z' - z - v) * g v) := by
+        refine mul_le_mul' le_rfl (lintegral_mono fun z => mul_le_mul' le_rfl ?_)
+        refine lintegral_mono_ae ?_
+        rcases eq_or_ne d 0 with hd | hd
+        · exact Eventually.of_forall fun z' =>
+            mul_le_mul' le_rfl (lintegral_heatKernel_le_conv_of_eq_zero hd _)
+        have : Nontrivial (Rd d) :=
+          ⟨⟨EuclideanSpace.single ⟨0, Nat.pos_of_ne_zero hd⟩ 1, 0, by simp⟩⟩
+        have hne : ∀ᵐ z' ∂(volume : Measure (Rd d)), z' ∈ ({z} : Set (Rd d))ᶜ :=
+          compl_mem_ae_iff.2 (measure_singleton z)
+        filter_upwards [hne] with z' hz'
+        exact mul_le_mul' le_rfl (lintegral_heatKernel_le_conv (sub_ne_zero.2 hz'))
+    _ = K * C * ∫⁻ z, f z * ∫⁻ z', f z' * ∫⁻ v, g (z' - z - v) * g v := by
+        rw [mul_assoc K C, ← lintegral_const_mul' C _ ENNReal.ofReal_ne_top]
+        congr 1; refine lintegral_congr fun z => ?_
+        rw [mul_left_comm C, ← lintegral_const_mul' C _ ENNReal.ofReal_ne_top]
+        congr 1; refine lintegral_congr fun z' => ?_
+        ring
+    _ = K * C * ∫⁻ w, (∫⁻ z, g (w - z) * f z) ^ 2 := by
+        rw [lintegral_mul_conv_eq_sq (measurable_mollified ε μ)]
+    _ ≤ K * C * ∫⁻ w, (∫⁻ y, g (w - y) ∂μ) ^ 2 := by
+        exact mul_le_mul' le_rfl (lintegral_conv_mollified_sq_le hε)
+
 
 /-! ### P3.5–P3.7: Paley–Zygmund and the limit `ε → 0` -/
 

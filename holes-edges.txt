@@ -2881,6 +2881,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le -uses-> Bessel.Sec
 Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified -hard-> Bessel.SecondMoment
@@ -2902,6 +2903,7 @@ Bessel.SecondMoment::brownianHitting.measurable_mollified -hard-> Bessel.SecondM
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
+Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.measure_visit_pos -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.SecondMoment::brownianHitting.measure_visit_pos -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup -hard-> Bessel.SecondMoment
