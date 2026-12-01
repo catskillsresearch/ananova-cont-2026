@@ -25,7 +25,7 @@ Counterexample (the paper gives none; this is the standard one): `d = 10`, `p = 
 `L^{3/2}`: `9 < 10`), `|∇³F| ≲ |x|^{-7}`, and the Gagliardo seminorm of `∇²F` with
 `sp + d = 10.75` is finite because `p(6 + s) = 9.75 < 10`.
 
-All bodies are `sorry` (decomposition only). -/
+All subgoals are proved (no `sorry`, no axioms beyond the standard three). -/
 
 @[expose] public section
 

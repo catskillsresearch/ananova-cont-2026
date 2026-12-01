@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:11:54Z  
-**`sorry` occurrences:** 112 · 37 open · 87 blocked · 917 done + 18 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 11, 'provisional': 9, 'done': 77} · subgoals {'open': 36, 'blocked': 76, 'provisional': 9, 'done': 840} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:12:51Z  
+**`sorry` occurrences:** 112 · 36 open · 87 blocked · 918 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 36, 'blocked': 76, 'provisional': 9, 'done': 840} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,9 +23,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-| Module | Paper | `sorry` | Holes |
-|---|---|---|---|
-| `Main.Remark54NotImplied` |  | 0 | (review → VERIFIED) |
+_None._
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1103,9 +1101,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Main.Proposition53Assembly` |  | 13 | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le`, `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit`, `Main.Proposition53Proof`, `Main.Theorem52` |
 | blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 30 | `Appendix.LemmaB1`, `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime`, `Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent`, `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub`, `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped`, `Main.Proposition53Proof::proposition_5_3.bdg_two`, `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz`, `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub`, `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path`, `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand`, `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of`, `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff`, `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat`, `Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le`, `Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall`, `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential`, `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le`, `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime`, `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg`, `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod`, `Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime`, `Main.Proposition53Proof::proposition_5_3.measurable_path_prod`, `Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod`, `Main.Theorem52PathSteps` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
-| provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54NotImplied`, `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
+| provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
-| open | `Main.Remark54NotImplied` |  | 0 |  |
+| done | `Main.Remark54NotImplied` |  | 0 |  |
 | blocked | `Main.Remark54Sufficient` |  | 6 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
