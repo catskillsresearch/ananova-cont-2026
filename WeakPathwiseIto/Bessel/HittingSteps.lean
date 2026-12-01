@@ -3097,11 +3097,11 @@ theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → 
     ∀ᵐ y, ENNReal.ofReal (Real.exp (-t)) *
       heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y ≤ ENNReal.ofReal (w y) := by
   -- Assembly: `w ≥ 0` a.e. (O2.12), the real inequality (O2.14), and the `[0, ∞]` form (O2.15).
-  have := @memLp_two_pair_of_energyOne
-  have := @minimizer_ae_nonneg
-  have := @minimizer_heatConv_le
-  have := @heatSemigroup_ofReal_eq
-  sorry
+  obtain ⟨hw2, -⟩ := memLp_two_pair_of_energyOne hW hE
+  have hw0 := minimizer_ae_nonneg hW hw hmin hE
+  filter_upwards [minimizer_heatConv_le hW hw hmin hE ht] with y hy
+  rw [heatSemigroup_ofReal_eq ht hw2 hw0 y, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
+  exact ENNReal.ofReal_le_ofReal hy
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.1): `P_t f` is lower semicontinuous for `t > 0`
 (Fatou, continuity of `p_t`). -/
