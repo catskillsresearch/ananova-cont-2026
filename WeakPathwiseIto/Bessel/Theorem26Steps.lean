@@ -1749,6 +1749,44 @@ theorem integrableOn_rieszKernel_sin {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd
     _ = C * (2 * Real.pi * ‖ξ‖) * ‖y‖ ^ (-((d : ℝ) - 1)) := by
         rw [show -((d : ℝ) - 1) = -(d : ℝ) + 1 by ring, Real.rpow_add_one hy0.ne']; ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70]): for Schwartz
+`f`, `|f(x - y) - f(x + y)| |x|^{d+1} ≤ A |y|` when `|y| ≤ 1 ≤ |x|/2` (mean value theorem on
+`B̄(x, 1)` and the decay `|w|^{d+1} |Df(w)| ≤ C`). -/
+theorem norm_sub_mul_pow_le_of_schwartz {d : ℕ} (f : SchwartzMap (Rd d) ℝ) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ x y : Rd d, ‖y‖ ≤ 1 → 2 ≤ ‖x‖ →
+      ‖f (x - y) - f (x + y)‖ * ‖x‖ ^ (d + 1) ≤ A * ‖y‖ := by
+  obtain ⟨C, hC0, hC⟩ := (SchwartzMap.fderivCLM ℝ (Rd d) ℝ f).decay (d + 1) 0
+  refine ⟨2 * C * 2 ^ (d + 1), by positivity, fun x y hy hx => ?_⟩
+  have hx0 : 0 < ‖x‖ := by linarith
+  -- `|Df(w)| ≤ C 2^{d+1} |x|^{-(d+1)}` on `B̄(x, 1)`, since `|w| ≥ |x| - 1 ≥ |x|/2`
+  have hD : ∀ w ∈ Metric.closedBall x 1,
+      ‖fderiv ℝ f w‖ ≤ C * 2 ^ (d + 1) / ‖x‖ ^ (d + 1) := by
+    intro w hw
+    have hw' : ‖x‖ / 2 ≤ ‖w‖ := by
+      have h1 := norm_sub_norm_le x w
+      rw [Metric.mem_closedBall, dist_comm, dist_eq_norm] at hw
+      linarith
+    have hCw := hC w
+    rw [norm_iteratedFDeriv_zero, SchwartzMap.fderivCLM_apply] at hCw
+    have hpow : (‖x‖ / 2) ^ (d + 1) ≤ ‖w‖ ^ (d + 1) := by gcongr
+    have hxp : 0 < (‖x‖ / 2) ^ (d + 1) := by positivity
+    rw [le_div_iff₀ (by positivity)]
+    calc ‖fderiv ℝ f w‖ * ‖x‖ ^ (d + 1) = 2 ^ (d + 1) * ((‖x‖ / 2) ^ (d + 1) *
+          ‖fderiv ℝ f w‖) := by rw [div_pow]; field_simp
+      _ ≤ 2 ^ (d + 1) * (‖w‖ ^ (d + 1) * ‖fderiv ℝ f w‖) := by gcongr
+      _ ≤ 2 ^ (d + 1) * C := by gcongr
+      _ = C * 2 ^ (d + 1) := by ring
+  have hmv := (convex_closedBall x 1).norm_image_sub_le_of_norm_fderiv_le
+    (fun w _ => f.differentiableAt) hD
+    (show x + y ∈ Metric.closedBall x 1 by simpa [Metric.mem_closedBall, dist_eq_norm] using hy)
+    (show x - y ∈ Metric.closedBall x 1 by simpa [Metric.mem_closedBall, dist_eq_norm] using hy)
+  have hxy : x - y - (x + y) = -((2 : ℝ) • y) := by rw [two_smul]; abel
+  rw [hxy, norm_neg, norm_smul, Real.norm_two] at hmv
+  rw [← le_div_iff₀ (by positivity)]
+  calc ‖f (x - y) - f (x + y)‖ ≤ C * 2 ^ (d + 1) / ‖x‖ ^ (d + 1) * (2 * ‖y‖) := hmv
+    _ = 2 * C * 2 ^ (d + 1) * ‖y‖ / ‖x‖ ^ (d + 1) := by ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)

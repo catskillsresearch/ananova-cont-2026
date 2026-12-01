@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:25:33Z",
+ "updated": "2026-12-01T08:29:45Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 74,
  "counts": {
   "open": 27,
   "blocked": 57,
   "provisional": 18,
-  "done": 968
+  "done": 969
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 27,
   "blocked": 47,
   "provisional": 8,
-  "done": 890
+  "done": 891
  },
  "untagged": [],
  "legend": {
@@ -8540,7 +8540,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 150
+    "theorem": 151
    },
    "paperGoal": false,
    "verified": false,
@@ -8663,6 +8663,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_potential",
     "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+    "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -12990,6 +12991,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.norm_rieszOdd_le — subgoal of Theorem 2.6, T2.3b: uniform-in-`x` bound on the odd part: `≤ C M |y|^{1-d}` on the unit ball (T2.1, T2.2b (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "label": "norm_sub_mul_pow_le_of_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70]): for Schwartz `f`, `|f(x - y) - f(x + y)| |x|^{d+1} ≤ A |y|` when `|y| ≤ 1 ≤ |x|/2` (mean value theorem on `B̄(x, 1)` and the decay `|w|^{d+1} |Df(w)| ≤ C`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.norm_sub_mul_pow_le_of_schwartz — subgoal of Theorem 2.6, T2.4d3a, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -46525,6 +46559,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -50937,6 +50976,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -73725,6 +73769,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -77505,6 +77554,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
    "kind": "hard"
   },
@@ -79851,6 +79905,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
    "kind": "hard"
   },
   {
@@ -82670,6 +82729,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
   },
   {
@@ -84087,6 +84150,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
@@ -91406,6 +91473,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq"
   },
   {
@@ -91999,6 +92070,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.multiIndices_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
