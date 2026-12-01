@@ -408,9 +408,25 @@ theorem measurable_path_prod {r : ℝ} (hr : 0 ≤ r) :
     Measurable[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))
       (IsItoIntegral.naturalSigma d T r)]
       (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => CanonicalWienerSpace.path p.2 p.1) := by
-  have := @path_eq_ite
-  have := @measurable_projIcc_eval_prod
-  sorry
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  rcases lt_or_ge T 0 with hT | hT
+  · -- `Ω` has no times when `T < 0`, so `B ≡ 0`
+    have he : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+        CanonicalWienerSpace.path p.2 p.1) = fun _ => 0 := by
+      funext p
+      unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
+      exact dite_eq_right_iff.2 fun h => absurd (h.1.trans h.2) (not_le.2 hT)
+    rw [he]
+    exact measurable_const
+  have he : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
+      CanonicalWienerSpace.path p.2 p.1) = fun p =>
+        if (p.1 : ℝ) ≤ T then p.2 (Set.projIcc 0 T hT (p.1 : ℝ)) else 0 := by
+    funext p
+    exact path_eq_ite hT p.1.2.1 p.2
+  rw [he]
+  refine Measurable.ite ?_ (measurable_projIcc_eval_prod hT hr) measurable_const
+  exact measurableSet_le (measurable_subtype_coe.comp measurable_fst) measurable_const
 
 /-- **Subgoal** (P53.C, `G(B)` is progressive): for Borel `G`, `(u, ω) ↦ G(B(u)(ω))` is
 progressive (compose the jointly measurable `measurable_path_prod` with `G`). -/

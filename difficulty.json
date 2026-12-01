@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T07:49:22Z",
+ "updated": "2026-12-01T07:50:04Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
-   "T4": 21,
+   "T3": 9,
+   "T4": 20,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 4,
-   "T3": 16,
+   "T3": 15,
    "T4": 27,
    "T5": 19
   }
@@ -109,6 +109,26 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
+   "score": 51.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "38 tokens; 1 binders; cites 1; heavy: jointly measurable",
+   "features": {
+    "tokens": 38,
+    "binders": 1,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "jointly measurable"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, `G(B"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -232,26 +252,6 @@
     "light": false
    },
    "paper": "subgoal of [AM71], `(2,p"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
-   "score": 59.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "57 tokens; 1 binders; cites 2; heavy: joint measurab",
-   "features": {
-    "tokens": 57,
-    "binders": 1,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [
-     "joint measurab"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, joint measurability of `B`, piecewise"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
@@ -660,15 +660,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
-   "score": 23.3,
+   "score": 21.8,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "38 tokens; 1 binders; cites 1; 1 more unfinished underneath",
+   "reason": "38 tokens; 1 binders; cites 1",
    "features": {
     "tokens": 38,
     "binders": 1,
     "uses": 1,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -785,6 +785,24 @@
    "paper": "subgoal of Thm 4.2.1 route, G1"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+   "score": 42.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "78 tokens; 4 binders; cites 3; 1 more unfinished underneath",
+   "features": {
+    "tokens": 78,
+    "binders": 4,
+    "uses": 3,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, existence of `J_m`"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
    "score": 43.3,
    "tier": "T3",
@@ -801,24 +819,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C3"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
-   "score": 44.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "78 tokens; 4 binders; cites 3; 2 more unfinished underneath",
-   "features": {
-    "tokens": 78,
-    "binders": 4,
-    "uses": 3,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, existence of `J_m`"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
@@ -945,26 +945,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
-   "score": 51.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "38 tokens; 1 binders; cites 1; heavy: jointly measurable",
-   "features": {
-    "tokens": 38,
-    "binders": 1,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [
-     "jointly measurable"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, `G(B"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -1229,6 +1209,29 @@
    "paper": "subgoal of P53.C, consistency of the stopped integrals"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
+   "score": 62.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "28 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: stopping time, first exit, exit time",
+   "features": {
+    "tokens": 28,
+    "binders": 0,
+    "uses": 3,
+    "deep": 4,
+    "heavy": [
+     "stopping time",
+     "first exit",
+     "exit time",
+     "joint measurab"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the stopped integrand is progressive"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
    "score": 63.3,
    "tier": "T4",
@@ -1285,29 +1288,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9`"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
-   "score": 64.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "28 tokens; 0 binders; cites 3; 5 more unfinished underneath; heavy: stopping time, first exit, exit time",
-   "features": {
-    "tokens": 28,
-    "binders": 0,
-    "uses": 3,
-    "deep": 5,
-    "heavy": [
-     "stopping time",
-     "first exit",
-     "exit time",
-     "joint measurab"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, the stopped integrand is progressive"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -1514,12 +1494,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 11 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 10 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1805,6 +1785,26 @@
    "paper": "subgoal of Lemma B.2, first claim"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
+   "score": 91.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 4 binders; cites 5; 9 more unfinished underneath; heavy: Itô integral",
+   "features": {
+    "tokens": 73,
+    "binders": 4,
+    "uses": 5,
+    "deep": 9,
+    "heavy": [
+     "Itô integral"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the local Itô integral `J`"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
    "score": 93.0,
    "tier": "T5",
@@ -1823,26 +1823,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
-   "score": 93.2,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 10 more unfinished underneath; heavy: Itô integral",
-   "features": {
-    "tokens": 73,
-    "binders": 4,
-    "uses": 5,
-    "deep": 10,
-    "heavy": [
-     "Itô integral"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, the local Itô integral `J`"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
@@ -1887,12 +1867,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 62 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 61 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 62,
+    "deep": 61,
     "heavy": [
      "Itô integral"
     ],
