@@ -1840,7 +1840,92 @@ theorem lintegral_smul_besselKernel_le {α : ℝ} (hα : 0 < α) {Γ : Set (Rd d
     ∃ Q : ℝ≥0∞, Q ≠ ⊤ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 4 → ∀ w : Rd d, w ≠ 0 →
       ∫⁻ h in (ε • ·) '' Γ, ENNReal.ofReal (besselKernel d α (w + h)) ≤
         Q * volume ((ε • ·) '' Γ) * ENNReal.ofReal (besselKernel d α w) := by
-  sorry
+  obtain ⟨Q₀, hQ₀, hb⟩ := lintegral_ball_besselKernel_le (d := d) hα
+  obtain ⟨Qc, hQc, hc⟩ := besselKernel_le_mul_of_norm_le_two_mul (d := d) hα
+  obtain ⟨Qd, hQd, hdd⟩ := besselKernel_le_mul_of_one_le_norm (d := d) hα
+  have hΓt : volume Γ ≠ ⊤ := (measure_mono hΓ |>.trans_lt measure_ball_lt_top).ne
+  set QA : ℝ≥0∞ := Q₀ * ENNReal.ofReal (3 ^ d) * (volume Γ)⁻¹ with hQA
+  have hQAt : QA ≠ ⊤ :=
+    ENNReal.mul_ne_top (ENNReal.mul_ne_top hQ₀ ENNReal.ofReal_ne_top) (ENNReal.inv_ne_top.2 hΓ0)
+  refine ⟨QA + ENNReal.ofReal Qc + ENNReal.ofReal Qd,
+    ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨hQAt, ENNReal.ofReal_ne_top⟩,
+      ENNReal.ofReal_ne_top⟩, fun ε hε hε4 w hw => ?_⟩
+  set S := (ε • ·) '' Γ with hS
+  set F : Rd d → ℝ≥0∞ := fun y => ENNReal.ofReal (besselKernel d α y) with hF
+  have hgm : Measurable F := (lowerSemicontinuous_besselKernel hα).measurable
+  have hSm : MeasurableSet S := (MeasurableEquiv.smul₀ ε hε.ne').measurableSet_image.2 hΓm
+  have hvol : volume S = ENNReal.ofReal (ε ^ d) * volume Γ := by
+    show volume ((ε • ·) '' Γ) = _
+    open scoped Pointwise in
+    rw [Set.image_smul, Measure.addHaar_smul, finrank_euclideanSpace, Fintype.card_fin,
+      abs_of_pos (pow_pos hε d)]
+  have hball : ∀ h ∈ S, ‖h‖ < ε := by
+    rintro _ ⟨k, hk, rfl⟩
+    have hk1 : ‖k‖ < 1 := by simpa using hΓ hk
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hε]
+    nlinarith [norm_nonneg k]
+  -- a pointwise bound `g_α(w + h) ≤ c g_α(w)` on `S` gives the claim with `Q ≥ c`
+  have hpt : ∀ c : ℝ≥0∞, (∀ h ∈ S, F (w + h) ≤ c * F w) →
+      ∫⁻ h in S, F (w + h) ≤ c * volume S * F w := by
+    intro c hc'
+    calc ∫⁻ h in S, F (w + h) ≤ ∫⁻ _h in S, c * F w :=
+          lintegral_mono_ae ((ae_restrict_mem hSm).mono fun h hh => hc' h hh)
+      _ = c * volume S * F w := by rw [setLIntegral_const]; ring
+  have hwn : 0 < ‖w‖ := norm_pos_iff.2 hw
+  rcases le_or_gt ‖w‖ (2 * ε) with hA | hB
+  · -- range `|w| ≤ 2ε`: `w + S ⊆ B(0, 3ε)`, S3b at radius `3ε` and S2a
+    set w' : Rd d := (3 * ε / ‖w‖) • w with hw'
+    have hw'n : ‖w'‖ = 3 * ε := by
+      rw [hw', norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]
+      field_simp
+    have hsub : ∫⁻ h in S, F (w + h) ≤ ∫⁻ y in Metric.ball 0 ‖w'‖, F y := by
+      calc ∫⁻ h in S, F (w + h)
+          ≤ ∫⁻ h in S, (Metric.ball (0 : Rd d) ‖w'‖).indicator F (w + h) := by
+            refine lintegral_mono_ae ((ae_restrict_mem hSm).mono fun h hh => ?_)
+            rw [indicator_of_mem]
+            rw [Metric.mem_ball, dist_zero_right, hw'n]
+            calc ‖w + h‖ ≤ ‖w‖ + ‖h‖ := norm_add_le _ _
+              _ < 2 * ε + ε := by linarith [hball h hh]
+              _ = 3 * ε := by ring
+        _ ≤ ∫⁻ h, (Metric.ball (0 : Rd d) ‖w'‖).indicator F (w + h) :=
+            setLIntegral_le_lintegral _ _
+        _ = ∫⁻ y, (Metric.ball (0 : Rd d) ‖w'‖).indicator F y :=
+            lintegral_add_left_eq_self _ w
+        _ = _ := lintegral_indicator Metric.isOpen_ball.measurableSet _
+    have h3 : ‖w'‖ ≤ 1 := by rw [hw'n]; linarith
+    have hmono : F w' ≤ F w := ENNReal.ofReal_le_ofReal
+      (besselKernel_le_of_norm_le hα hw (by rw [hw'n]; linarith))
+    calc ∫⁻ h in S, F (w + h) ≤ Q₀ * ENNReal.ofReal (‖w'‖ ^ d) * F w' :=
+          hsub.trans (hb w' (by rw [hw'n]; positivity) h3)
+      _ ≤ QA * volume S * F w := by
+          rw [hvol, hQA, hw'n, mul_pow, ENNReal.ofReal_mul (by positivity)]
+          calc Q₀ * (ENNReal.ofReal (3 ^ d) * ENNReal.ofReal (ε ^ d)) * F w'
+              ≤ Q₀ * (ENNReal.ofReal (3 ^ d) * ENNReal.ofReal (ε ^ d)) * F w := by gcongr
+            _ = Q₀ * ENNReal.ofReal (3 ^ d) * (volume Γ)⁻¹ *
+                (ENNReal.ofReal (ε ^ d) * volume Γ) * F w := by
+                rw [mul_assoc _ (volume Γ)⁻¹, ← mul_assoc (volume Γ)⁻¹, mul_comm (volume Γ)⁻¹,
+                  mul_assoc _ (volume Γ)⁻¹, ENNReal.inv_mul_cancel hΓ0 hΓt, mul_one]
+                ring
+      _ ≤ _ := by gcongr; exact le_self_add.trans le_self_add
+  rcases le_or_gt ‖w‖ 1 with hC | hD
+  · -- range `2ε < |w| ≤ 1`: `|w + h| ≥ |w|/2`, S3c
+    have hle : ENNReal.ofReal Qc ≤ QA + ENNReal.ofReal Qc + ENNReal.ofReal Qd :=
+      le_add_self.trans le_self_add
+    refine (hpt (ENNReal.ofReal Qc) fun h hh => ?_).trans (by gcongr)
+    have hh' := hball h hh
+    have hy : ‖w‖ ≤ 2 * ‖w + h‖ := by
+      have := norm_sub_norm_le w (-h)
+      rw [sub_neg_eq_add, norm_neg] at this
+      linarith
+    have hy0 : w + h ≠ 0 := fun h0 => by rw [h0, norm_zero] at hy; linarith
+    rw [hF, ← ENNReal.ofReal_mul hQc.le]
+    exact ENNReal.ofReal_le_ofReal (hc _ _ hy0 hC hy)
+  · -- range `|w| > 1`: `|h| ≤ 1/2`, S3d
+    refine (hpt (ENNReal.ofReal Qd) fun h hh => ?_).trans (by gcongr; exact le_add_self)
+    have hh' := hball h hh
+    rw [hF, ← ENNReal.ofReal_mul hQd.le]
+    refine ENNReal.ofReal_le_ofReal (hdd _ _ hD.le ?_)
+    rw [sub_add_cancel_left, norm_neg]; linarith
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x) → g_α(x)` for `x ≠ 0` in the
 proof of [AM71] Prop. 2.1, p. 880: for `Γ ⊆ B(0,1)` of positive measure and `w ≠ 0`,
