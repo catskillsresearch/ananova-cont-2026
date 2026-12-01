@@ -3349,7 +3349,9 @@ theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKerne
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
 witnessed by `h = 0`). -/
 theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := by
-  sorry
+  refine le_antisymm (iInf_le_of_le 0 (iInf_le_of_le measurable_const (iInf_le_of_le le_rfl
+    (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))) zero_le
+  simp
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
