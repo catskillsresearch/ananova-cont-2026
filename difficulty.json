@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:57:21Z",
+ "updated": "2026-12-01T06:58:38Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -13,7 +13,7 @@
    "T1": 1,
    "T2": 7,
    "T3": 14,
-   "T4": 35,
+   "T4": 34,
    "T5": 22
   }
  },
@@ -55,22 +55,22 @@
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "id": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "score": 44.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "66 tokens; 2 binders; cites 6",
+   "reason": "66 tokens; 2 binders; cites 8",
    "features": {
     "tokens": 66,
     "binders": 2,
-    "uses": 6,
+    "uses": 8,
     "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of L2.E, density"
+   "paper": "subgoal of L2.E, existence at a fixed time"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -1010,24 +1010,6 @@
    "paper": "subgoal of Thm 4.2.1 route, C3"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "score": 44.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 2 binders; cites 8",
-   "features": {
-    "tokens": 66,
-    "binders": 2,
-    "uses": 8,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, existence at a fixed time"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt",
    "score": 46.3,
    "tier": "T3",
@@ -1174,6 +1156,24 @@
    "paper": "subgoal of P53.C, `G(B"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+   "score": 54.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "78 tokens; 4 binders; cites 3; 9 more unfinished underneath",
+   "features": {
+    "tokens": 78,
+    "binders": 4,
+    "uses": 3,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, existence of `J_m`"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "score": 54.7,
    "tier": "T3",
@@ -1228,24 +1228,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, `τ_R` is a stopping time"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
-   "score": 56.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 10 more unfinished underneath",
-   "features": {
-    "tokens": 78,
-    "binders": 4,
-    "uses": 3,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, existence of `J_m`"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -1823,12 +1805,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 21 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 20 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 21,
+    "deep": 20,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2220,12 +2202,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 20 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 19 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 20,
+    "deep": 19,
     "heavy": [
      "Itô integral"
     ],
@@ -2278,12 +2260,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 76 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 75 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 76,
+    "deep": 75,
     "heavy": [
      "Itô integral"
     ],

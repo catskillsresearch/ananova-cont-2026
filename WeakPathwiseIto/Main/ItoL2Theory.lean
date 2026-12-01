@@ -1722,13 +1722,52 @@ theorem exists_elementary_approx (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T)
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
           ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
           ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  have := @exists_bounded_approx
-  have := @exists_continuous_approx_of_bounded
-  have := @exists_elementary_approx_of_continuous
-  have := @lintegral_sub_sq_le_two_mul.{0}
-  have := @aemeasurable_lintegral_sub_of_isProgressive
-  have := @isProgressive_elementaryValue
-  sorry
+  set Dist : (ℝ → CanonicalWienerSpace d T → Rd d) → (ℝ → CanonicalWienerSpace d T → Rd d) →
+      ℝ≥0∞ := fun A B => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖A u ω - B u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x with hDist
+  -- squared triangle inequality for progressive processes
+  have htri : ∀ A B B' : ℝ → CanonicalWienerSpace d T → Rd d, IsProgressive A →
+      IsProgressive B → Dist A B' ≤ 2 * Dist A B + 2 * Dist B B' := by
+    intro A B B' hA hB
+    have hm := aemeasurable_lintegral_sub_of_isProgressive x t hA hB
+    exact lintegral_sub_sq_le_two_mul _ _ hm.1 hm.2
+  have hev : ∀ (F : ℕ → ℝ≥0∞) (ε : ℝ≥0∞), Tendsto F atTop (𝓝 0) → 0 < ε → ∃ m, F m ≤ ε :=
+    fun F ε hF hε => ((hF.eventually (gt_mem_nhds hε)).exists).imp fun _ h => h.le
+  have hex : ∀ n : ℕ, ∃ (k : ℕ) (s : Fin (k + 1) → ℝ)
+      (ξ : Fin k → CanonicalWienerSpace d T → Rd d),
+      (Monotone s ∧ s 0 = 0 ∧ s (Fin.last k) = t) ∧
+      (∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) ∧
+      (∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      Dist (IsItoIntegral.elementaryValue s ξ) H ≤ 10 * (n : ℝ≥0∞)⁻¹ := by
+    intro n
+    have hε : 0 < (n : ℝ≥0∞)⁻¹ := ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n)
+    obtain ⟨Hb, hHb, hCb, hLb⟩ := exists_bounded_approx x hH hE
+    obtain ⟨m, hm⟩ := hev _ _ hLb hε
+    obtain ⟨Cm, hCm⟩ := hCb m
+    obtain ⟨Hc, hHc, hCc, hcc, hLc⟩ := exists_continuous_approx_of_bounded x ht (hHb m) hCm
+    obtain ⟨j, hj⟩ := hev _ _ hLc hε
+    obtain ⟨k, s, ξ, hs, hξ, hL2, hLe⟩ :=
+      exists_elementary_approx_of_continuous x ht (hHc j) (hCc j) (hcc j)
+    obtain ⟨i, hi⟩ := hev _ _ hLe hε
+    refine ⟨k i, s i, ξ i, hs i, hξ i, hL2 i, ?_⟩
+    have h1 := htri (IsItoIntegral.elementaryValue (s i) (ξ i)) (Hc j) H
+      (isProgressive_elementaryValue (hξ i)) (hHc j)
+    have h2 := htri (Hc j) (Hb m) H (hHc j) (hHb m)
+    calc Dist (IsItoIntegral.elementaryValue (s i) (ξ i)) H
+        ≤ 2 * Dist (IsItoIntegral.elementaryValue (s i) (ξ i)) (Hc j) +
+            2 * (2 * Dist (Hc j) (Hb m) + 2 * Dist (Hb m) H) := by
+          refine h1.trans ?_; gcongr
+      _ ≤ 2 * (n : ℝ≥0∞)⁻¹ + 2 * (2 * (n : ℝ≥0∞)⁻¹ + 2 * (n : ℝ≥0∞)⁻¹) := by
+          gcongr
+      _ = 10 * (n : ℝ≥0∞)⁻¹ := by ring
+  choose k s ξ hs hξ hL2 hD using hex
+  refine ⟨k, s, ξ, hs, hξ, hL2, ?_⟩
+  have h10 : Tendsto (fun n : ℕ => 10 * (n : ℝ≥0∞)⁻¹) atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.const_mul ENNReal.tendsto_inv_nat_nhds_zero
+      (Or.inr (by norm_num : (10 : ℝ≥0∞) ≠ ∞))
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h10
+    (fun _ => bot_le) hD
 
 /-- **Subgoal** (L2.E, existence at a fixed time): the elementary integrals of an approximating
 sequence are Cauchy in `L²(ℙ_x)` by the isometry; their limit is the `L²` integral. -/

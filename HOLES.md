@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:57:21Z  
-**`sorry` occurrences:** 118 · 39 open · 91 blocked · 910 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 39, 'blocked': 79, 'provisional': 9, 'done': 833} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:58:38Z  
+**`sorry` occurrences:** 117 · 39 open · 90 blocked · 911 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 39, 'blocked': 78, 'provisional': 9, 'done': 834} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -435,10 +435,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded` | subgoal of L2.E, bounded progressive ⇒ continuous in time | 0 |
 | blocked | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral` | subgoal of L2.E, continuous version | 1 |
 | done | `Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy` | subgoal of L2.E, completeness of `L²` | 0 |
-| open | `Main.ItoL2Theory::itoL2.exists_elementary_approx` | subgoal of L2.E, density | 1 |
+| done | `Main.ItoL2Theory::itoL2.exists_elementary_approx` | subgoal of L2.E, density | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous` | subgoal of L2.E, density for bounded integrands continuous in time | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_elementary_sub` | subgoal of L2.M, common refinement | 0 |
-| blocked | `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral` | subgoal of L2.E, existence at a fixed time | 1 |
+| open | `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral` | subgoal of L2.E, existence at a fixed time | 1 |
 | open | `Main.ItoL2Theory::itoL2.exists_martingale_sample` | subgoal of L2.BDG, the sampled process is a discrete martingale | 1 |
 | done | `Main.ItoL2Theory::itoL2.exists_merge_grid` | subgoal of L2.M, common refinement, step 1: the merged grid | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_refine_elementary` | subgoal of L2.M, common refinement, step 2: refining the grid | 0 |
@@ -1093,7 +1093,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 8 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_martingale_sample`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.Theorem52PathSteps` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 7 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_martingale_sample`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.Theorem52PathSteps` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |
