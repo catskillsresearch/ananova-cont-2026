@@ -1852,7 +1852,56 @@ theorem tendsto_lintegral_smul_besselKernel {α : ℝ} (hα : 0 < α) {Γ : Set 
     Tendsto (fun ε : ℝ => (volume ((ε • ·) '' Γ))⁻¹ *
       ∫⁻ h in (ε • ·) '' Γ, ENNReal.ofReal (besselKernel d α (w + h))) (𝓝[>] 0)
         (𝓝 (ENNReal.ofReal (besselKernel d α w))) := by
-  sorry
+  set a := ENNReal.ofReal (besselKernel d α w) with ha
+  have hΓt : volume Γ ≠ ⊤ :=
+    (measure_mono hΓ |>.trans_lt measure_ball_lt_top).ne
+  -- step 1: `εΓ` is measurable with `0 < |εΓ| < ∞`, and `εΓ ⊆ B(0, ε)`
+  have hSm : ∀ ε : ℝ, 0 < ε → MeasurableSet ((ε • ·) '' Γ) := fun ε hε =>
+    (MeasurableEquiv.smul₀ ε hε.ne').measurableSet_image.2 hΓm
+  have hvol : ∀ ε : ℝ, 0 < ε → volume ((ε • ·) '' Γ) = ENNReal.ofReal (ε ^ d) * volume Γ := by
+    intro ε hε
+    open scoped Pointwise in
+    rw [Set.image_smul, Measure.addHaar_smul, finrank_euclideanSpace, Fintype.card_fin,
+      abs_of_pos (pow_pos hε d)]
+  have hV0 : ∀ ε : ℝ, 0 < ε → volume ((ε • ·) '' Γ) ≠ 0 := fun ε hε => by
+    rw [hvol ε hε]
+    exact mul_ne_zero (by simpa using pow_pos hε d) hΓ0
+  have hVt : ∀ ε : ℝ, 0 < ε → volume ((ε • ·) '' Γ) ≠ ⊤ := fun ε hε => by
+    rw [hvol ε hε]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hΓt
+  have hball : ∀ ε : ℝ, 0 < ε → ∀ h ∈ (ε • ·) '' Γ, ‖h‖ < ε := by
+    rintro ε hε _ ⟨k, hk, rfl⟩
+    have hk1 : ‖k‖ < 1 := by simpa using hΓ hk
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hε]
+    nlinarith [norm_nonneg k]
+  -- step 2: continuity of `g_α` at `w` (S3a) traps the averages
+  have hc : ContinuousAt (fun y => ENNReal.ofReal (besselKernel d α y)) w :=
+    ENNReal.continuous_ofReal.continuousAt.comp (continuousAt_besselKernel hα hw)
+  rw [ENNReal.tendsto_nhds ENNReal.ofReal_ne_top]
+  intro η hη
+  obtain ⟨ρ, hρ, hρs⟩ := Metric.mem_nhds_iff.1
+    (hc (ENNReal.Icc_mem_nhds ENNReal.ofReal_ne_top hη.ne'))
+  filter_upwards [Ioo_mem_nhdsGT hρ] with ε hε
+  obtain ⟨hε0, hερ⟩ := hε
+  have hin : ∀ h ∈ (ε • ·) '' Γ, ENNReal.ofReal (besselKernel d α (w + h)) ∈
+      Icc (a - η) (a + η) := by
+    intro h hh
+    refine hρs ?_
+    rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+    exact (hball ε hε0 h hh).trans hερ
+  set V := volume ((ε • ·) '' Γ)
+  have hcancel : ∀ c : ℝ≥0∞, V⁻¹ * (c * V) = c := fun c => by
+    rw [mul_comm c, ← mul_assoc, ENNReal.inv_mul_cancel (hV0 ε hε0) (hVt ε hε0), one_mul]
+  constructor
+  · calc a - η = V⁻¹ * ((a - η) * V) := (hcancel _).symm
+      _ ≤ _ := by
+        gcongr
+        rw [← setLIntegral_const]
+        exact lintegral_mono_ae ((ae_restrict_mem (hSm ε hε0)).mono fun h hh => (hin h hh).1)
+  · calc _ ≤ V⁻¹ * ((a + η) * V) := by
+          gcongr
+          rw [← setLIntegral_const]
+          exact lintegral_mono_ae ((ae_restrict_mem (hSm ε hε0)).mono fun h hh => (hin h hh).2)
+      _ = a + η := hcancel _
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
 if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`.
