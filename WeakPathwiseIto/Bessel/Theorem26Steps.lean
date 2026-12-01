@@ -6360,13 +6360,55 @@ theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
     {f : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) :
     IsWeakDerivative (Pi.single j 1) (BesselSpace.potential d 1 f)
       (fun x => -rieszTransform d j (steinOperator d f) x) := by
-  have := @fderiv_potential_one_schwartz
-  have := @exists_schwartz_tendsto
-  have := @isWeakDerivative_of_tendsto
-  have := @memLp_rieszTransform
-  have := @rieszTransform_add
-  have := @eLpNorm_steinOperator_le
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  obtain ⟨φ, hφ⟩ := exists_schwartz_tendsto hp.le hf
+  obtain ⟨C, hC⟩ := memLp_rieszTransform hd j hp
+  have hφm : ∀ n, MemLp (fun x => φ n x) (ENNReal.ofReal p) := fun n => (φ n).memLp _
+  have hTf := (eLpNorm_steinOperator_le hp1 hf).1
+  have hTφ : ∀ n, MemLp (steinOperator d fun x => φ n x) (ENNReal.ofReal p) :=
+    fun n => (eLpNorm_steinOperator_le hp1 (hφm n)).1
+  have hpot : MemLp (BesselSpace.potential d 1 f) (ENNReal.ofReal p) := by
+    have hle := BesselSpace.eLpNorm_potential_le one_pos hp1 hf
+    rw [eLpNorm_besselKernel one_pos, one_mul] at hle
+    exact memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top)
+  refine isWeakDerivative_of_tendsto hp.le
+    (u := fun n => BesselSpace.potential d 1 fun x => φ n x)
+    (v := fun n x => -rieszTransform d j (steinOperator d fun x => φ n x) x)
+    (fun n => isWeakDerivative_potential_one_schwartz hd j (φ n)) hpot
+    (hC _ hTf).1.neg ?_ ?_
+  · refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hφ
+      (fun n => zero_le) fun n => ?_
+    have e := potential_sub_ae one_pos hp1 (hφm n) hf
+    have hle := BesselSpace.eLpNorm_potential_le one_pos hp1 ((hφm n).sub hf)
+    rw [eLpNorm_besselKernel one_pos, one_mul] at hle
+    exact (eLpNorm_congr_ae e).trans_le hle
+  · have h2 : Tendsto (fun n => (2 * (C : ℝ≥0∞)) *
+        eLpNorm (fun x => φ n x - f x) (ENNReal.ofReal p) volume) atTop (𝓝 0) := by
+      simpa using ENNReal.Tendsto.const_mul hφ (Or.inr (by finiteness))
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2
+      (fun n => zero_le) fun n => ?_
+    have e1 : (fun x => -rieszTransform d j (steinOperator d fun x => φ n x) x) -
+        (fun x => -rieszTransform d j (steinOperator d f) x) =ᵐ[volume]
+        rieszTransform d j (fun x => steinOperator d f x -
+          steinOperator d (fun x => φ n x) x) := by
+      filter_upwards [rieszTransform_sub_ae hd j hp hTf (hTφ n)] with x hx
+      rw [← hx]; simp only [Pi.sub_apply]; ring
+    have e2 := steinOperator_sub_ae hp1 hf (hφm n)
+    calc eLpNorm ((fun x => -rieszTransform d j (steinOperator d fun x => φ n x) x) -
+          (fun x => -rieszTransform d j (steinOperator d f) x)) (ENNReal.ofReal p) volume
+        = eLpNorm (rieszTransform d j (fun x => steinOperator d f x -
+          steinOperator d (fun x => φ n x) x)) (ENNReal.ofReal p) volume := eLpNorm_congr_ae e1
+      _ ≤ C * eLpNorm (fun x => steinOperator d f x -
+          steinOperator d (fun x => φ n x) x) (ENNReal.ofReal p) volume :=
+          (hC _ (hTf.sub (hTφ n))).2
+      _ = C * eLpNorm (steinOperator d fun x => f x - φ n x) (ENNReal.ofReal p) volume := by
+          rw [eLpNorm_congr_ae e2]
+      _ ≤ C * (2 * eLpNorm (fun x => f x - φ n x) (ENNReal.ofReal p) volume) := by
+          gcongr; exact (eLpNorm_steinOperator_le hp1 (hf.sub (hφm n))).2
+      _ = 2 * C * eLpNorm (fun x => φ n x - f x) (ENNReal.ofReal p) volume := by
+          rw [show (fun x => f x - φ n x) = f - fun x => φ n x from rfl, eLpNorm_sub_comm]
+          rw [← mul_assoc, mul_comm (C : ℝ≥0∞) 2]; rfl
 
 /-- **Subgoal** (Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}`). -/
 theorem memW_one_of_bessel {d : ℕ} {p : ℝ} (hp : 1 < p) :
