@@ -521,8 +521,18 @@ theorem integral_sub_mul_deriv_eq_zero {u P w : ℝ → ℝ} (hu : LocallyIntegr
       ∫ t, P t * deriv φ t = -∫ t, w t * φ t) :
     ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, (u t - P t) * deriv φ t = 0 := by
-  have := @integral_primitive_mul_deriv
-  sorry
+  intro φ hφ hφc
+  have hd : Continuous (deriv φ) :=
+    hφ.continuous_deriv (by exact_mod_cast le_top)
+  have hdc : HasCompactSupport (deriv φ) := hφc.deriv
+  have iu : Integrable (fun t => u t * deriv φ t) :=
+    (hu.integrable_smul_right_of_hasCompactSupport hd hdc).congr
+      (Eventually.of_forall fun t => by simp)
+  have iP : Integrable (fun t => P t * deriv φ t) :=
+    (hP.integrable_smul_right_of_hasCompactSupport hd hdc).congr
+      (Eventually.of_forall fun t => by simp)
+  simp_rw [sub_mul]
+  rw [integral_sub iu iP, huw φ hφ hφc, hPw φ hφ hφc, sub_self]
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.5: the primitive is locally integrable). -/
 theorem locallyIntegrable_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :
