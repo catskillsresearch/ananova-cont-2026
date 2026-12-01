@@ -2917,6 +2917,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le -uses-> Bessel.S
 Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -hard-> Bessel.SecondMoment
@@ -4099,6 +4100,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.Hitting
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaA1
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero

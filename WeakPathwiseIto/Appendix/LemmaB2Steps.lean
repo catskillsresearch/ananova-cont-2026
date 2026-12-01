@@ -225,7 +225,66 @@ theorem lintegral_pair_eq (x₀ : Rd d) {s t : ℝ} (hs : 0 < s) (hst : s < t) (
         ∂CanonicalWienerSpace.P (T := T) x₀ =
       ∫⁻ x, ENNReal.ofReal (heatKernel d s (x - x₀)) *
         ∫⁻ y, ENNReal.ofReal (heatKernel d (t - s) (y - x)) * F (x, y) := by
-  sorry
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x₀
+  have hT : 0 ≤ T := hs.le.trans (hst.le.trans ht)
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT
+  have hBm : ∀ r, Measurable (CanonicalWienerSpace.B (d := d) (T := T) r) := fun r =>
+    hB.comp (measurable_const.prodMk measurable_id)
+  set φ : CanonicalWienerSpace d T → Rd d × Rd d := fun ω =>
+    (CanonicalWienerSpace.path ω s, CanonicalWienerSpace.path ω t) with hφdef
+  have hφ : Measurable φ := (hBm s).prodMk (hBm t)
+  set k₁ : Rd d → ℝ≥0∞ := fun x => ENNReal.ofReal (heatKernel d s (x - x₀)) with hk₁
+  set k₂ : Rd d × Rd d → ℝ≥0∞ := fun p => ENNReal.ofReal (heatKernel d (t - s) (p.2 - p.1))
+    with hk₂
+  have hk₁m : Measurable k₁ := ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)
+  have hk₂m : Measurable k₂ := ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)
+  set ρ : Rd d × Rd d → ℝ≥0∞ := fun p => k₁ p.1 * k₂ p with hρ
+  have hρm : Measurable ρ := (hk₁m.comp measurable_fst).mul hk₂m
+  set ν : Measure (Rd d × Rd d) := (volume : Measure (Rd d × Rd d)).withDensity ρ
+  -- integrals against `ν` are iterated integrals
+  have hint : ∀ G : Rd d × Rd d → ℝ≥0∞, Measurable G →
+      ∫⁻ p, G p ∂ν = ∫⁻ x, k₁ x * ∫⁻ y, k₂ (x, y) * G (x, y) := by
+    intro G hG
+    rw [lintegral_withDensity_eq_lintegral_mul _ hρm hG, Measure.volume_eq_prod,
+      lintegral_prod _ (hρm.mul hG).aemeasurable]
+    refine lintegral_congr fun x => ?_
+    rw [← lintegral_const_mul (k₁ x) (f := fun y => k₂ (x, y) * G (x, y))
+      ((hk₂m.comp measurable_prodMk_left).mul (hG.comp measurable_prodMk_left))]
+    refine lintegral_congr fun y => ?_
+    simp only [Pi.mul_apply, hρ, mul_assoc]
+  -- rectangles
+  have hrect : ∀ A A' : Set (Rd d), MeasurableSet A → MeasurableSet A' →
+      (CanonicalWienerSpace.P (T := T) x₀).map φ (A ×ˢ A') = ν (A ×ˢ A') := by
+    intro A A' hA hA'
+    rw [Measure.map_apply hφ (hA.prod hA')]
+    change CanonicalWienerSpace.P (T := T) x₀ {ω | (CanonicalWienerSpace.path ω s,
+      CanonicalWienerSpace.path ω t) ∈ A ×ˢ A'} = _
+    rw [measure_pair_mem_prod x₀ hs hst ht hA hA',
+      ← lintegral_indicator_one (hA.prod hA'), hint _ (measurable_one.indicator (hA.prod hA')),
+      ← lintegral_indicator hA]
+    refine lintegral_congr fun x => ?_
+    by_cases hx : x ∈ A
+    · rw [indicator_of_mem hx, ← lintegral_indicator hA']
+      congr 1
+      refine lintegral_congr fun y => ?_
+      by_cases hy : y ∈ A' <;> simp [indicator, hx, hy, hk₂]
+    · rw [indicator_of_notMem hx]
+      have h0 : ∀ y, (A ×ˢ A').indicator (1 : Rd d × Rd d → ℝ≥0∞) (x, y) = 0 := fun y =>
+        indicator_of_notMem (fun h : (x, y) ∈ A ×ˢ A' => hx h.1) _
+      simp [h0]
+  have huniv : (CanonicalWienerSpace.P (T := T) x₀).map φ univ = ν univ := by
+    rw [← univ_prod_univ]; exact hrect _ _ MeasurableSet.univ MeasurableSet.univ
+  have : IsFiniteMeasure ν := ⟨by rw [← huniv]; exact measure_lt_top _ _⟩
+  have hmap : (CanonicalWienerSpace.P (T := T) x₀).map φ = ν := by
+    refine ext_of_generate_finite _ generateFrom_prod.symm isPiSystem_prod ?_ huniv
+    rintro _ ⟨A, hA, A', hA', rfl⟩
+    exact hrect A A' hA hA'
+  calc ∫⁻ ω, F (CanonicalWienerSpace.path ω s, CanonicalWienerSpace.path ω t)
+        ∂CanonicalWienerSpace.P (T := T) x₀
+      = ∫⁻ p, F p ∂((CanonicalWienerSpace.P (T := T) x₀).map φ) :=
+        (lintegral_map hF hφ).symm
+    _ = _ := by rw [hmap, hint F hF]
+
 
 /-- **Subgoal** (Lemma B.2, Markov property and the joint density of `(B(s), B(t))`): for
 `0 < s < t ≤ T`, on `Ω_R = {B([0, T]) ⊂ K_R}`,
