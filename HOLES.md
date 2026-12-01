@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:55:20Z  
-**`sorry` occurrences:** 28 · 15 open · 19 blocked · 1308 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 15, 'blocked': 13, 'provisional': 6, 'done': 1220} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:56:38Z  
+**`sorry` occurrences:** 27 · 14 open · 19 blocked · 1309 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 14, 'blocked': 13, 'provisional': 6, 'done': 1221} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -400,7 +400,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le` | subgoal of P3.4d; MP5; Jensen | 1 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le` | subgoal of P3.4b3; MP4; P3.2b, M2, P3.1b | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv` | subgoal of P3.1d; MP5; truncated Green kernel | 0 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq` | subgoal of P3.4c; MP5; Tonelli and `g_1(-v | 1 |
+| done | `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq` | subgoal of P3.4c; MP5; Tonelli and `g_1(-v | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified` | subgoal of P3.3a; MP2; Tonelli | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq` | subgoal of P3.4b4; MP3; P3.4a + Tonelli | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le` | subgoal of P3.4b; MP4; Tonelli, P3.2b, P3.1b | 0 |
@@ -1337,7 +1337,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 1 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
-| blocked | `Bessel.SecondMoment` |  | 5 | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation`, `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le`, `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq`, `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy`, `Bessel.SecondMoment::brownianHitting.measure_visit_pos` |
+| blocked | `Bessel.SecondMoment` |  | 4 | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation`, `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le`, `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy`, `Bessel.SecondMoment::brownianHitting.measure_visit_pos` |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | done | `Bessel.Theorem29` | Theorem 2.9 | 0 |  |

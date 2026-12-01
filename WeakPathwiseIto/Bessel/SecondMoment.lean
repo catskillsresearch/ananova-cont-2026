@@ -606,7 +606,58 @@ theorem lintegral_mul_conv_eq_sq {f : Rd d → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ z, f z * ∫⁻ z', f z' * ∫⁻ v, ENNReal.ofReal (besselKernel d 1 (z' - z - v)) *
         ENNReal.ofReal (besselKernel d 1 v) =
       ∫⁻ w, (∫⁻ z, ENNReal.ofReal (besselKernel d 1 (w - z)) * f z) ^ 2 := by
-  sorry
+  set g : Rd d → ℝ≥0∞ := fun v => ENNReal.ofReal (besselKernel d 1 v) with hg
+  have hgm : Measurable g :=
+    (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable
+  have hsym : ∀ a b : Rd d, g (a - b) = g (b - a) := by
+    intro a b; simp only [hg, besselKernel, norm_sub_rev]
+  have hin : ∀ z z' : Rd d, ∫⁻ v, g (z' - z - v) * g v = ∫⁻ w, g (w - z) * g (w - z') := by
+    intro z z'
+    rw [← lintegral_sub_right_eq_self (fun v => g (z' - z - v) * g v) z]
+    refine lintegral_congr fun w => ?_
+    rw [show z' - z - (w - z) = z' - w by abel, hsym z' w, mul_comm]
+  have hgz : ∀ z : Rd d, Measurable fun w : Rd d => g (w - z) := fun z =>
+    hgm.comp (measurable_id.sub measurable_const)
+  have hA : Measurable fun w : Rd d => ∫⁻ z', g (w - z') * f z' :=
+    Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d => g (p.1 - p.2) * f p.2)
+      ((hgm.comp (measurable_fst.sub measurable_snd)).mul (hf.comp measurable_snd))
+  have h2 : Measurable fun p : Rd d × Rd d => g (p.1 - p.2) * f p.2 *
+      ∫⁻ z', g (p.1 - z') * f z' :=
+    ((hgm.comp (measurable_fst.sub measurable_snd)).mul (hf.comp measurable_snd)).mul
+      (hA.comp measurable_fst)
+  calc ∫⁻ z, f z * ∫⁻ z', f z' * ∫⁻ v, g (z' - z - v) * g v
+      = ∫⁻ z, ∫⁻ w, g (w - z) * f z * ∫⁻ z', g (w - z') * f z' := by
+        refine lintegral_congr fun z => ?_
+        have hm1 : Measurable fun p : Rd d × Rd d =>
+            g (p.1 - z) * f z * (g (p.1 - p.2) * f p.2) :=
+          ((hgm.comp (measurable_fst.sub measurable_const)).mul measurable_const).mul
+            ((hgm.comp (measurable_fst.sub measurable_snd)).mul (hf.comp measurable_snd))
+        simp_rw [hin]
+        calc f z * ∫⁻ z', f z' * ∫⁻ w, g (w - z) * g (w - z')
+            = ∫⁻ z', ∫⁻ w, g (w - z) * f z * (g (w - z') * f z') := by
+              rw [← lintegral_const_mul _ ?_]
+              · refine lintegral_congr fun z' => ?_
+                rw [← lintegral_const_mul (f := fun w => g (w - z) * g (w - z')) _
+                    ((hgz z).mul (hgz z')),
+                  ← lintegral_const_mul (f := fun w => f z' * (g (w - z) * g (w - z'))) _
+                    (((hgz z).mul (hgz z')).const_mul _)]
+                refine lintegral_congr fun w => ?_; ring
+              · exact hf.mul (Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d =>
+                  g (p.2 - z) * g (p.2 - p.1)) ((hgm.comp (measurable_snd.sub measurable_const)).mul
+                    (hgm.comp (measurable_snd.sub measurable_fst))))
+          _ = ∫⁻ w, ∫⁻ z', g (w - z) * f z * (g (w - z') * f z') :=
+              (lintegral_lintegral_swap hm1.aemeasurable).symm
+          _ = _ := by
+              refine lintegral_congr fun w => ?_
+              exact lintegral_const_mul _ ((hgz w |>.comp measurable_id |> fun _ =>
+                (hgm.comp (measurable_const.sub measurable_id))).mul hf)
+    _ = ∫⁻ w, ∫⁻ z, g (w - z) * f z * ∫⁻ z', g (w - z') * f z' :=
+        lintegral_lintegral_swap (h2.comp measurable_swap).aemeasurable
+    _ = _ := by
+        refine lintegral_congr fun w => ?_
+        rw [sq, ← lintegral_mul_const (f := fun z => g (w - z) * f z) _
+          ((hgm.comp (measurable_const.sub measurable_id)).mul hf)]
+
 
 /-- **Subgoal** (P3.4d; MP5; Jensen): mollifying does not increase the energy:
 `‖g_1 ⋆ f_ε‖_2² ≤ ‖g_1 ⋆ μ‖_2²`. Sketch: `g_1 ⋆ f_ε` is the average of the translates
