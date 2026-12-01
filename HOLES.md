@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:40:06Z  
-**`sorry` occurrences:** 33 · 17 open · 23 blocked · 1299 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 7, 'done': 87} · subgoals {'open': 17, 'blocked': 16, 'provisional': 4, 'done': 1212} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:40:58Z  
+**`sorry` occurrences:** 32 · 18 open · 21 blocked · 1300 done + 11 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 6, 'provisional': 7, 'done': 87} · subgoals {'open': 17, 'blocked': 15, 'provisional': 4, 'done': 1213} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,7 +23,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-_None._
+| Module | Paper | `sorry` | Holes |
+|---|---|---|---|
+| `Bessel.FiniteEnergy` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -223,7 +225,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae` | subgoal of P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one` | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto` | subgoal of P2.6; S4b | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le` | subgoal of P2.1; S4 + P2.1a | 0 |
-| open | `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` | subgoal of P2.3; P2.1, P2.2a–c | 1 |
+| done | `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` | subgoal of P2.3; P2.1, P2.2a–c | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening` | subgoal of P2.5; S4a, P2.4, P2.2d | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq` | subgoal of P2.2d | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto` | subgoal of P2.4; portmanteau | 0 |
@@ -374,7 +376,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero` | subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt` | subgoal of P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb` | subgoal of Thm 4.2.1 route, A2 | 0 |
-| blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top` | subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` | 1 |
+| open | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top` | subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` | 1 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero` | subgoal of P0d; positivity of the heat kernel | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt` | subgoal of Thm 4.2.1 route, B1 | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen` | subgoal of Thm 4.2.1 route, A1 | 0 |
@@ -1327,7 +1329,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | done | `Bessel.Capacitability` |  | 0 |  |
-| blocked | `Bessel.FiniteEnergy` |  | 1 | `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` |
+| open | `Bessel.FiniteEnergy` |  | 0 |  |
 | done | `Bessel.HittingSteps` |  | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.FiniteEnergy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |

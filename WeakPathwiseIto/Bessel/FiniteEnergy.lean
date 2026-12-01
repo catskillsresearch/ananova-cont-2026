@@ -167,11 +167,17 @@ theorem exists_seq_energy_le {K : Set (Rd d)} (hK : IsCompact K)
       (∀ n, (ν n : Measure (Rd d)) (Metric.cthickening (1 / ((n : ℝ) + 1)) K)ᶜ = 0) ∧
       ∀ n, ∫⁻ z, measurePotential d 1 (ν n : Measure (Rd d)) z ^ 2 ≤
         (besselCapacity d 1 2 K)⁻¹ := by
-  have := @exists_probabilityMeasure_energy_le
-  have := @nonempty_of_besselCapacity_ne_zero
-  have := @volume_cthickening_pos
-  have := @subset_interior_cthickening
-  sorry
+  have hne := nonempty_of_besselCapacity_ne_zero hpos
+  have hex : ∀ n : ℕ, ∃ μ : Measure (Rd d), IsProbabilityMeasure μ ∧
+      μ (Metric.cthickening (1 / ((n : ℝ) + 1)) K)ᶜ = 0 ∧
+      ∫⁻ z, measurePotential d 1 μ z ^ 2 ≤
+        (besselCapacity d 1 2 (interior (Metric.cthickening (1 / ((n : ℝ) + 1)) K)))⁻¹ :=
+    fun n => exists_probabilityMeasure_energy_le (hK.cthickening)
+      (volume_cthickening_pos hne (by positivity))
+  choose μ hμP hμK hμE using hex
+  refine ⟨fun n => ⟨μ n, hμP n⟩, hμK, fun n => (hμE n).trans ?_⟩
+  exact ENNReal.inv_le_inv.2 (mono (subset_interior_cthickening K (by positivity)))
+
 
 /-- **Subgoal** (P2.4; portmanteau): a weak limit of probability measures eventually carried by a
 closed set `F` is carried by `F`. Sketch: `Fᶜ` is open, so
