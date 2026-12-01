@@ -4792,6 +4792,51 @@ theorem rieszTransform_eq_odd_of_lipschitz {d : ℕ} (hd : 0 < d) (j : Fin d)
   rw [integral_indicator (hS ε), setIntegral_rieszTruncation_eq_half_of_integrable hd j hfi x hε]
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1d, our own argument; the paper cites [Ste70]): T2.5b for a
+continuous integrable `f` with integrable `f̂`: `(f(x - y) - f(x + y)) / 2 =
+∫ e^{2πi⟨ξ,x⟩} (-i sin(2π⟨y,ξ⟩)) f̂(ξ) dξ` (Fourier inversion). -/
+theorem ofReal_odd_eq_integral_fourier_of_integrable {d : ℕ} {f : Rd d → ℝ}
+    (hfc : Continuous f) (hfi : Integrable f)
+    (hFi : Integrable (𝓕 (fun z => (f z : ℂ)))) (x y : Rd d) :
+    ((((f (x - y) - f (x + y)) / 2 : ℝ)) : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * (Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℂ))) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+  have hcc : Continuous fun z => (f z : ℂ) := by fun_prop
+  have hinv := hcc.fourierInv_fourier_eq hfi.ofReal hFi
+  have hpt : ∀ w : Rd d, (f w : ℂ) = ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, w⟫ : ℝ) * Complex.I) *
+      𝓕 (fun z => (f z : ℂ)) ξ := by
+    intro w
+    have := congrFun hinv w
+    rw [Real.fourierInv_eq'] at this
+    rw [← this]
+    simp only [smul_eq_mul]
+  have hint : ∀ w : Rd d, Integrable fun ξ =>
+      Complex.exp ((2 * Real.pi * ⟪ξ, w⟫ : ℝ) * Complex.I) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+    intro w
+    refine hFi.bdd_mul (c := 1) (by fun_prop) (Eventually.of_forall fun ξ => ?_)
+    rw [Complex.norm_exp_ofReal_mul_I]
+  rw [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_ofNat]
+  rw [hpt (x - y), hpt (x + y), ← integral_sub (hint _) (hint _), ← integral_div]
+  congr 1 with ξ
+  have e1 : ((2 * Real.pi * ⟪ξ, x - y⟫ : ℝ) : ℂ) =
+      (2 * Real.pi * ⟪ξ, x⟫ : ℝ) - (2 * Real.pi * ⟪y, ξ⟫ : ℝ) := by
+    rw [inner_sub_right, real_inner_comm y ξ]; push_cast; ring
+  have e2 : ((2 * Real.pi * ⟪ξ, x + y⟫ : ℝ) : ℂ) =
+      (2 * Real.pi * ⟪ξ, x⟫ : ℝ) + (2 * Real.pi * ⟪y, ξ⟫ : ℝ) := by
+    rw [inner_add_right, real_inner_comm y ξ]; push_cast; ring
+  rw [e1, e2, Complex.ofReal_sin, Complex.sin]
+  generalize ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) : ℂ) = a
+  generalize ((2 * Real.pi * ⟪y, ξ⟫ : ℝ) : ℂ) = b
+  generalize 𝓕 (fun z => (f z : ℂ)) ξ = F
+  rw [sub_mul, add_mul, Complex.exp_sub, Complex.exp_add, neg_mul, Complex.exp_neg]
+  generalize Complex.exp (a * Complex.I) = A
+  have hb : Complex.exp (b * Complex.I) ≠ 0 := Complex.exp_ne_zero _
+  generalize Complex.exp (b * Complex.I) = E at hb ⊢
+  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  field_simp
+  linear_combination (A * F * (1 - E ^ 2)) * hI
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
