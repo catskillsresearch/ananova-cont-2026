@@ -1942,6 +1942,52 @@ theorem tendsto_lintegral_ball_one_riesz_odd {d : ℕ} (hd : 0 < d) (j : Fin d)
         exact lintegral_mul_const _ ((measurable_rieszKernel j).enorm.mul (by fun_prop))
 
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3e, our own argument; the paper cites [Ste70]): inner shell
+bound `∫_{|y| < R, |y - w| ≥ R} |y|^{-d} dy ≤ |B_1| ((R / (R - |w|))^d - 1)` for `|w| < R`,
+since the region lies in `B(0, R) \ B(0, R - |w|)` where `|y|^{-d} ≤ (R - |w|)^{-d}`. -/
+theorem lintegral_ball_compl_shell_le {d : ℕ} {R : ℝ} (w : Rd d) (hw : ‖w‖ < R) :
+    ∫⁻ y in Metric.ball (0 : Rd d) R,
+        (Metric.ball w R)ᶜ.indicator (fun y => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))) y ≤
+      ENNReal.ofReal (volume.real (Metric.ball (0 : Rd d) 1) *
+        ((R / (R - ‖w‖)) ^ d - 1)) := by
+  set V : ℝ := volume.real (Metric.ball (0 : Rd d) 1) with hVdef
+  have hV0 : 0 ≤ V := measureReal_nonneg
+  have hball : ∀ ρ : ℝ, 0 < ρ → volume (Metric.ball (0 : Rd d) ρ) = ENNReal.ofReal (ρ ^ d * V) := by
+    intro ρ hρ
+    rw [Measure.addHaar_ball_of_pos _ _ hρ, finrank_euclideanSpace_fin, hVdef, Measure.real,
+      ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal measure_ball_lt_top.ne]
+  set ρ : ℝ := R - ‖w‖ with hρdef
+  have hρ : 0 < ρ := by rw [hρdef]; linarith
+  have hR : 0 < R := by linarith [norm_nonneg w]
+  have hsub : Metric.ball (0 : Rd d) ρ ⊆ Metric.ball 0 R :=
+    Metric.ball_subset_ball (by rw [hρdef]; linarith [norm_nonneg w])
+  have hpt : ∀ y ∈ Metric.ball (0 : Rd d) R,
+      (Metric.ball w R)ᶜ.indicator (fun y => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))) y ≤
+        (Metric.ball (0 : Rd d) ρ)ᶜ.indicator
+          (fun _ => ENNReal.ofReal (ρ ^ (-(d : ℝ)))) y := by
+    intro y _
+    by_cases hyw : y ∈ (Metric.ball w R)ᶜ
+    · have hyw' : R ≤ ‖y - w‖ := by
+        simpa [Metric.mem_ball, dist_eq_norm] using hyw
+      have hyρ : ρ ≤ ‖y‖ := by
+        have := norm_sub_le y w
+        rw [hρdef]; linarith
+      have hy2 : y ∈ (Metric.ball (0 : Rd d) ρ)ᶜ := by simpa using hyρ
+      rw [indicator_of_mem hyw, indicator_of_mem hy2]
+      exact ENNReal.ofReal_le_ofReal
+        (Real.rpow_le_rpow_of_nonpos hρ hyρ (by simp))
+    · rw [indicator_of_notMem hyw]; exact bot_le
+  refine (setLIntegral_mono' measurableSet_ball hpt).trans ?_
+  rw [lintegral_indicator_const measurableSet_ball.compl, Measure.restrict_apply
+      measurableSet_ball.compl, inter_comm, ← sdiff_eq,
+    measure_sdiff hsub measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne,
+    hball _ hR, hball _ hρ, ← ENNReal.ofReal_sub _ (by positivity),
+    ← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
+  rw [Real.rpow_neg hρ.le, Real.rpow_natCast, div_pow]
+  field_simp
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)

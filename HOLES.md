@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:35:14Z  
-**`sorry` occurrences:** 74 · 27 open · 57 blocked · 972 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 894} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:37:31Z  
+**`sorry` occurrences:** 74 · 27 open · 57 blocked · 973 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 27, 'blocked': 47, 'provisional': 8, 'done': 895} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -315,6 +315,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_congr` | subgoal of Theorem 2.6, T6.2 helper, test-derivative commutation | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_cons_cons_swap` | subgoal of Theorem 2.6, T6.2 helper, Schwarz symmetry | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm` | subgoal of Theorem 2.6, T6.2 helper, symmetry of derivatives of smooth functions | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_ball_compl_shell_le` | subgoal of Theorem 2.6, T2.4d3e, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_compl_ball_shell_le` | subgoal of Theorem 2.6, T2.4d4a: shell bound `∫_{|y| ≥ R, |y - w| < R} |y|^{-d} dy ≤ |B_1| ((1 + |w|/R | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift` | subgoal of Theorem 2.6, T5.1e.12: Tonelli: `∫∫ F(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.list_get_cons` | subgoal of Theorem 2.6, T6.2 helper | 0 |
