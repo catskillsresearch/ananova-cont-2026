@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:32:37Z  
-**`sorry` occurrences:** 55 · 28 open · 36 blocked · 1124 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 27, 'blocked': 28, 'provisional': 3, 'done': 1044} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:35:26Z  
+**`sorry` occurrences:** 54 · 27 open · 36 blocked · 1125 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 26, 'blocked': 28, 'provisional': 3, 'done': 1045} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -126,7 +126,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low` | subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_cone_partition` | subgoal of Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71] Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3` with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch: cover the unit sphere by finitely many caps of angular radius `π/6` (compactness | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null` | subgoal of [AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover` | subgoal of [AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius `0 < r(x | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover` | subgoal of [AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius `0 < r(x | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_equilibrium` | subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_exhaustion` | subgoal of Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_fast_limit` | subgoal of Lemma B.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4, p. 261, uses a fast subsequence | 0 |
@@ -1177,7 +1177,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 6 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 5 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

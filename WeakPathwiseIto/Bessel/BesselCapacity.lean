@@ -376,7 +376,23 @@ theorem exists_disjoint_cover {S : Set (Rd d)} {F : Rd d → ℝ≥0∞} {r : Rd
     (hη : ∀ x ∈ S, η * ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y in Metric.closedBall x (r x), F y) :
     ∃ u ⊆ S, u.Countable ∧ S ⊆ ⋃ x ∈ u, Metric.closedBall x (5 * r x) ∧
       η * ∑' x : u, ENNReal.ofReal (r x ^ s) ≤ ∫⁻ y, F y := by
-  sorry
+  obtain ⟨u, huS, hdisj, hcov⟩ := Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall
+    S id r R (fun x hx => (hr x hx).2) 5 (by norm_num)
+  have hc : u.Countable := hdisj.countable_of_nonempty_interior fun a ha =>
+    (Metric.nonempty_ball.2 (hr a (huS ha)).1).mono Metric.ball_subset_interior_closedBall
+  have : Countable u := hc.to_subtype
+  refine ⟨u, huS, hc, fun x hx => ?_, ?_⟩
+  · obtain ⟨b, hb, hsub⟩ := hcov x hx
+    exact mem_iUnion₂.2 ⟨b, hb, hsub (Metric.mem_closedBall_self (hr x hx).1.le)⟩
+  calc η * ∑' x : u, ENNReal.ofReal (r x ^ s) = ∑' x : u, η * ENNReal.ofReal (r x ^ s) :=
+        ENNReal.tsum_mul_left.symm
+    _ ≤ ∑' x : u, ∫⁻ y in Metric.closedBall (x : Rd d) (r x), F y :=
+        ENNReal.tsum_le_tsum fun x => hη x (huS x.2)
+    _ = ∫⁻ y in ⋃ x : u, Metric.closedBall (x : Rd d) (r x), F y :=
+        (lintegral_iUnion (s := fun x : u => Metric.closedBall (x : Rd d) (r x))
+          (fun x => Metric.isClosed_closedBall.measurableSet)
+          (fun (i j : u) hij => hdisj i.2 j.2 (Subtype.val_injective.ne hij)) F).symm
+    _ ≤ ∫⁻ y, F y := setLIntegral_le_lintegral _ _
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2f: `𝓗^s(S) = 0` if `S` has countable covers by closed
 balls of radii `≤ R` with `∑ ρ^s ≤ ε`, for all `ε, R > 0` (the definition of `𝓗^s` via
