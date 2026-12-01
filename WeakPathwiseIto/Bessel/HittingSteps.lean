@@ -1961,6 +1961,102 @@ theorem minimizer_variational {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → 
     linarith
   nlinarith
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.2; our own argument): the weak-derivative identity
+`∫ u ∂_j ψ = -∫ g ψ` extends from compactly supported test functions to smooth `ψ` with
+`ψ, ∂_j ψ ∈ L²`, when `u, g ∈ L²`.
+
+Sketch: apply the definition to `η_n ψ` with the cutoffs `η_n` of `exists_cutoff_seq`;
+`∂_j(η_n ψ) = η_n ∂_j ψ + ψ ∂_j η_n`, and dominated convergence (`|η_n| ≤ 1`,
+`|∂_j η_n| ≤ C/(n+1)`, `u ∂_j ψ, u ψ, g ψ ∈ L¹`) passes to the limit. -/
+theorem integral_mul_fderiv_of_isWeakDerivative {j : Fin d} {u g : Rd d → ℝ}
+    (h : IsWeakDerivative (Pi.single j 1) u g) (hu : MemLp u 2 volume) (hg : MemLp g 2 volume)
+    {ψ : Rd d → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψ2 : MemLp ψ 2 volume)
+    (hψd : MemLp (fun x => fderiv ℝ ψ x (Rd.basisVec j)) 2 volume) :
+    ∫ x, u x * fderiv ℝ ψ x (Rd.basisVec j) = -∫ x, g x * ψ x := by
+  obtain ⟨η, hηs, hηc, hη01, hη1, C, hC⟩ := theorem_2_6.exists_cutoff_seq (d := d)
+  have hψ1 : ContDiff ℝ 1 ψ := hψ.of_le (by exact_mod_cast le_top)
+  have hord : IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  have hb : ‖Rd.basisVec (d := d) j‖ ≤ 1 := by
+    simp [Rd.basisVec]
+  -- Step 1: the weak identity for the compactly supported test functions `η_n ψ`.
+  have hn : ∀ n, (∫ x, u x * (η n x * fderiv ℝ ψ x (Rd.basisVec j))) +
+      ∫ x, u x * (ψ x * fderiv ℝ (η n) x (Rd.basisVec j)) = -∫ x, g x * (η n x * ψ x) := by
+    intro n
+    have hη1' : ContDiff ℝ 1 (η n) := (hηs n).of_le (by exact_mod_cast le_top)
+    have hw := h.2.2 _ ((hηs n).mul hψ) (hηc n).mul_right
+    rw [hord, pow_one, neg_one_mul] at hw
+    simp only [theorem_2_1_first.testDeriv_single] at hw
+    have hder : ∀ x, fderiv ℝ (fun x => η n x * ψ x) x (Rd.basisVec j) =
+        η n x * fderiv ℝ ψ x (Rd.basisVec j) + ψ x * fderiv ℝ (η n) x (Rd.basisVec j) := by
+      intro x
+      rw [fderiv_fun_mul (hη1'.differentiable one_ne_zero x) (hψ1.differentiable one_ne_zero x)]
+      simp only [add_apply, smul_apply, smul_eq_mul]
+
+    simp only [hder, mul_add] at hw
+    have hηd : Continuous fun x => fderiv ℝ (η n) x (Rd.basisVec j) :=
+      (hη1'.continuous_fderiv one_ne_zero).clm_apply continuous_const
+    have hψd' : Continuous fun x => fderiv ℝ ψ x (Rd.basisVec j) :=
+      (hψ1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+    have hηdc : HasCompactSupport fun x => fderiv ℝ (η n) x (Rd.basisVec j) :=
+      ((hηc n).fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec j))
+        (by simp)
+    rw [integral_add] at hw
+    · exact hw
+    · exact theorem_2_6.integrable_mul_of_hasCompactSupport h.1
+        ((hηs n).continuous.mul hψd') (hηc n).mul_right
+    · exact theorem_2_6.integrable_mul_of_hasCompactSupport h.1
+        (hψ.continuous.mul hηd) hηdc.mul_left
+  -- Step 2: pass to the limit `n → ∞` (dominated convergence; `|∇η_n| ≤ C/(n+1)`).
+  have iud : Integrable (fun x => u x * fderiv ℝ ψ x (Rd.basisVec j)) := hu.integrable_mul hψd
+  have iuψ : Integrable (fun x => u x * ψ x) := hu.integrable_mul hψ2
+  have igψ : Integrable (fun x => g x * ψ x) := hg.integrable_mul hψ2
+  have t1 : Tendsto (fun n => ∫ x, u x * (η n x * fderiv ℝ ψ x (Rd.basisVec j))) atTop
+      (𝓝 (∫ x, u x * fderiv ℝ ψ x (Rd.basisVec j))) := by
+    refine tendsto_integral_of_dominated_convergence _ (fun n => ?_) iud.norm
+      (fun n => Eventually.of_forall fun x => ?_) (Eventually.of_forall fun x => ?_)
+    · exact hu.aestronglyMeasurable.mul (((hηs n).continuous.aestronglyMeasurable).mul
+        hψd.aestronglyMeasurable)
+    · rw [norm_mul, norm_mul, norm_mul]
+      have := hη01 n x
+      gcongr
+      rw [Real.norm_eq_abs, abs_of_nonneg this.1]
+      nlinarith [norm_nonneg (fderiv ℝ ψ x (Rd.basisVec j))]
+    · exact tendsto_const_nhds.congr' <| by
+        filter_upwards [hη1 x] with n hn; rw [hn, one_mul]
+  have t3 : Tendsto (fun n => ∫ x, g x * (η n x * ψ x)) atTop (𝓝 (∫ x, g x * ψ x)) := by
+    refine tendsto_integral_of_dominated_convergence _ (fun n => ?_) igψ.norm
+      (fun n => Eventually.of_forall fun x => ?_) (Eventually.of_forall fun x => ?_)
+    · exact hg.aestronglyMeasurable.mul (((hηs n).continuous.aestronglyMeasurable).mul
+        hψ2.aestronglyMeasurable)
+    · rw [norm_mul, norm_mul, norm_mul]
+      have := hη01 n x
+      gcongr
+      rw [Real.norm_eq_abs, abs_of_nonneg this.1]
+      nlinarith [norm_nonneg (ψ x)]
+    · exact tendsto_const_nhds.congr' <| by
+        filter_upwards [hη1 x] with n hn; rw [hn, one_mul]
+  have t2 : Tendsto (fun n => ∫ x, u x * (ψ x * fderiv ℝ (η n) x (Rd.basisVec j))) atTop
+      (𝓝 0) := by
+    have hbd : ∀ n, ‖∫ x, u x * (ψ x * fderiv ℝ (η n) x (Rd.basisVec j))‖ ≤
+        C / ((n : ℝ) + 1) * ∫ x, ‖u x * ψ x‖ := by
+      intro n
+      rw [← integral_const_mul]
+      refine norm_integral_le_of_norm_le (iuψ.norm.const_mul _)
+        (Eventually.of_forall fun x => ?_)
+      have := hC n x _ hb
+      rw [← mul_assoc, norm_mul, mul_comm (C / _)]
+      gcongr
+      rw [Real.norm_eq_abs]; exact this
+    have hlim : Tendsto (fun n : ℕ => C / ((n : ℝ) + 1) * ∫ x, ‖u x * ψ x‖) atTop (𝓝 0) := by
+      have : Tendsto (fun n : ℕ => C / ((n : ℝ) + 1)) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right _ 1
+          tendsto_natCast_atTop_atTop)
+      simpa using this.mul_const (∫ x, ‖u x * ψ x‖)
+    exact squeeze_zero_norm hbd hlim
+  have := tendsto_nhds_unique ((t1.add t2).congr fun n => hn n) t3.neg
+  simpa using this
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
