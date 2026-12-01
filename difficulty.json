@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T04:49:59Z",
+ "updated": "2026-12-01T04:51:27Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 24,
+   "T3": 23,
    "T4": 25,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
    "T2": 15,
-   "T3": 30,
-   "T4": 36,
+   "T3": 31,
+   "T4": 35,
    "T5": 29
   }
  },
@@ -53,24 +53,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac",
-   "score": 39.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "77 tokens; 3 binders; cites 3",
-   "features": {
-    "tokens": 77,
-    "binders": 3,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -1314,6 +1296,24 @@
    "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "score": 32.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "41 tokens; 1 binders; cites 1; 7 more unfinished underneath",
+   "features": {
+    "tokens": 41,
+    "binders": 1,
+    "uses": 1,
+    "deep": 7,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
    "score": 33.3,
    "tier": "T2",
@@ -1330,24 +1330,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
-   "score": 34.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "41 tokens; 1 binders; cites 1; 8 more unfinished underneath",
-   "features": {
-    "tokens": 41,
-    "binders": 1,
-    "uses": 1,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -1498,12 +1480,12 @@
    "score": 42.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "86 tokens; 4 binders; cites 3; 11 more unfinished underneath; looks like bookkeeping",
+   "reason": "86 tokens; 4 binders; cites 3; 10 more unfinished underneath; looks like bookkeeping",
    "features": {
     "tokens": 86,
     "binders": 4,
     "uses": 3,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1603,15 +1585,15 @@
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
-   "score": 46.2,
+   "score": 44.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "43 tokens; 2 binders; cites 8; 4 more unfinished underneath",
+   "reason": "43 tokens; 2 binders; cites 8; 3 more unfinished underneath",
    "features": {
     "tokens": 43,
     "binders": 2,
     "uses": 8,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1654,6 +1636,24 @@
     "light": false
    },
    "paper": "subgoal of L2.E, density"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
+   "score": 48.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 7; 1 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 7,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
@@ -1710,24 +1710,6 @@
    "paper": "subgoal of L2.E, existence at a fixed time"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
-   "score": 50.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 4 binders; cites 7; 2 more unfinished underneath",
-   "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 7,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
    "score": 50.2,
    "tier": "T3",
@@ -1764,6 +1746,24 @@
    "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
   },
   {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
+   "score": 51.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 4 binders; cites 9; 3 more unfinished underneath",
+   "features": {
+    "tokens": 66,
+    "binders": 4,
+    "uses": 9,
+    "deep": 3,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
    "score": 51.7,
    "tier": "T3",
@@ -1782,22 +1782,22 @@
    "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
   },
   {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
-   "score": 53.0,
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "score": 52.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "66 tokens; 4 binders; cites 9; 4 more unfinished underneath",
+   "reason": "77 tokens; 2 binders; cites 4; 7 more unfinished underneath",
    "features": {
-    "tokens": 66,
-    "binders": 4,
-    "uses": 9,
-    "deep": 4,
+    "tokens": 77,
+    "binders": 2,
+    "uses": 4,
+    "deep": 7,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 dim one, D5.9: (⇒"
+   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
@@ -1856,24 +1856,6 @@
    "paper": "subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
-   "score": 53.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "77 tokens; 2 binders; cites 4; 8 more unfinished underneath",
-   "features": {
-    "tokens": 77,
-    "binders": 2,
-    "uses": 4,
-    "deep": 8,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
    "score": 54.2,
    "tier": "T3",
@@ -1926,6 +1908,24 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C4"
+  },
+  {
+   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
+   "score": 54.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "163 tokens; 8 binders; cites 1; 1 more unfinished underneath",
+   "features": {
+    "tokens": 163,
+    "binders": 8,
+    "uses": 1,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -1982,24 +1982,6 @@
     "light": false
    },
    "paper": "subgoal of P53.D, existence of `J_m`"
-  },
-  {
-   "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-   "score": 56.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "163 tokens; 8 binders; cites 1; 2 more unfinished underneath",
-   "features": {
-    "tokens": 163,
-    "binders": 8,
-    "uses": 1,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -2430,12 +2412,12 @@
    "score": 69.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 18 more unfinished underneath",
+   "reason": "111 tokens; 4 binders; cites 7; 17 more unfinished underneath",
    "features": {
     "tokens": 111,
     "binders": 4,
     "uses": 7,
-    "deep": 18,
+    "deep": 17,
     "heavy": [],
     "cite": false,
     "assembly": false,

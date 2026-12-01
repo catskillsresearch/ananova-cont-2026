@@ -325,10 +325,16 @@ locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`). -/
 theorem integral_mul_deriv_of_ac {G : ℝ → ℝ} (hG : ∀ a b, AbsolutelyContinuousOnInterval G a b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) :
     ∫ t, G t * deriv φ t = -∫ t, deriv G t * φ t := by
-  have := @integral_eq_intervalIntegral
-  have := @ac_of_test
-  have := @exists_vanish_off_Ioo
-  sorry
+  obtain ⟨R, hR, hv⟩ := exists_vanish_off_Ioo hφ hφc
+  have hRn : R ∉ Ioo (-R) R := fun h => lt_irrefl R h.2
+  have hRm : -R ∉ Ioo (-R) R := fun h => lt_irrefl (-R) h.1
+  rw [integral_eq_intervalIntegral (f := fun t => G t * deriv φ t) hR
+      (fun t ht => by simp [(hv t ht).2]),
+    integral_eq_intervalIntegral (f := fun t => deriv G t * φ t) hR
+      (fun t ht => by simp [(hv t ht).1]),
+    (hG (-R) R).integral_mul_deriv_eq_deriv_mul (ac_of_test hφ (-R) R),
+    (hv R hRn).1, (hv (-R) hRm).1]
+  ring
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.8: `F = G(v⁰)` a.e. with `G` continuous is `L²` on compact
 sets of `ℝ¹`). -/
