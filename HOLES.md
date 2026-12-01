@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T14:09:53Z  
-**`sorry` occurrences:** 63 · 29 open · 44 blocked · 1081 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 34, 'provisional': 5, 'done': 1003} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T14:23:11Z  
+**`sorry` occurrences:** 63 · 29 open · 44 blocked · 1082 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 34, 'provisional': 5, 'done': 1004} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -129,6 +129,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice` | subgoal of Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_empty_two` | subgoal of Definition 2.7, L3: the empty set is `(α,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii | 0 |

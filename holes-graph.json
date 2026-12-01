@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:09:53Z",
+ "updated": "2026-12-01T14:23:11Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1081
+  "done": 1082
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 1003
+  "done": 1004
  },
  "untagged": [],
  "legend": {
@@ -2923,7 +2923,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 57
+    "theorem": 58
    },
    "paperGoal": false,
    "verified": false,
@@ -2963,6 +2963,7 @@
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum",
     "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+    "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
     "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
@@ -3359,6 +3360,7 @@
    ],
    "status": "open",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
@@ -3370,14 +3372,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.besselKernel_conv_eq_of_ne — subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 74.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "43 tokens; 1 binders; cites 4; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+    "score": 78.7,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "43 tokens; 1 binders; cites 5; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
     "features": {
      "tokens": 43,
      "binders": 1,
-     "uses": 4,
+     "uses": 5,
      "deep": 0,
      "heavy": [
       "AM71",
@@ -4215,6 +4217,38 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.iUnion_le — subgoal of Definition 2.7, countable subadditivity [Fuk93] (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "label": "integrableOn_besselKernel_slice",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d)/2-1} e^{-δ/(4π)}`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.integrableOn_besselKernel_slice — subgoal of Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
@@ -48535,6 +48569,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49447,6 +49491,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "kind": "hard"
   },
   {
@@ -52816,6 +52865,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
    "kind": "hard"
   },
@@ -53182,6 +53236,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.iUnion_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "kind": "hard"
   },
   {
@@ -88581,6 +88640,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
    "to": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one"
   },
@@ -88843,6 +88906,10 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -89851,6 +89918,10 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -99626,8 +99697,8 @@
    "T1": 0,
    "T2": 2,
    "T3": 10,
-   "T4": 15,
-   "T5": 2
+   "T4": 14,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,

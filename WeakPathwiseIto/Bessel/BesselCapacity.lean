@@ -1070,6 +1070,47 @@ theorem lintegral_exp_mul_exp_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : Rd 
   rw [← ofReal_integral_eq_lintegral_ofReal hfi
     (Eventually.of_forall fun y => (mul_pos (Real.exp_pos _) (Real.exp_pos _)).le), hint]
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination
+integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times
+`δ^{(α+d)/2-1} e^{-δ/(4π)}`). -/
+theorem integrableOn_besselKernel_slice {α : ℝ} (hα : 0 < α) {x : Rd d} (hx : x ≠ 0) :
+    IntegrableOn (fun δ : ℝ => Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) *
+      Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ) (Ioi 0) := by
+  have hxn : 0 < ‖x‖ := norm_pos_iff.2 hx
+  set q : ℝ := Real.pi * ‖x‖ ^ 2 with hq
+  have hq0 : 0 < q := by positivity
+  set A : ℝ := (d.factorial : ℝ) / q ^ d with hA
+  have hg : IntegrableOn (fun δ : ℝ => A * (δ ^ ((α + d) / 2 - 1) *
+      Real.exp (-(1 / (4 * Real.pi)) * δ ^ (1 : ℝ)))) (Ioi 0) :=
+    (integrableOn_rpow_mul_exp_neg_mul_rpow
+      (by have : (0 : ℝ) ≤ d := d.cast_nonneg; linarith) one_pos (by positivity)).const_mul A
+  refine hg.mono' (by fun_prop) ((ae_restrict_iff' measurableSet_Ioi).2
+    (Eventually.of_forall fun δ hδ => ?_))
+  have hδ' : 0 < δ := hδ
+  have hu : 0 ≤ q / δ := by positivity
+  have hexp : Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) ≤ A * δ ^ d := by
+    have h1 := Real.pow_div_factorial_le_exp (q / δ) hu d
+    have h2 : Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) = (Real.exp (q / δ))⁻¹ := by
+      rw [← Real.exp_neg, hq]; ring_nf
+    rw [h2, hA]
+    rw [div_pow, div_div] at h1
+    rw [inv_le_comm₀ (Real.exp_pos _) (by positivity)]
+    calc (d.factorial / q ^ d * δ ^ d)⁻¹ = q ^ d / (δ ^ d * d.factorial) := by
+          field_simp
+      _ ≤ _ := h1
+  have hnn : 0 ≤ Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) *
+      δ ^ ((α - d) / 2) / δ := by positivity
+  rw [Real.norm_of_nonneg hnn, Real.rpow_one,
+    show -(1 / (4 * Real.pi)) * δ = -δ / (4 * Real.pi) by ring,
+    show (α + d) / 2 - 1 = ((d : ℕ) : ℝ) + (α - d) / 2 - 1 by ring, Real.rpow_sub_one hδ'.ne',
+    Real.rpow_add hδ', Real.rpow_natCast]
+  have hE : 0 ≤ Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ := by positivity
+  calc _ = Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) *
+        (Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ) := by ring
+    _ ≤ A * δ ^ d * (Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ) :=
+        mul_le_mul_of_nonneg_right hexp hE
+    _ = _ := by ring
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
@@ -1081,6 +1122,7 @@ theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
   have := @lintegral_Ioo_rpow_neg_half_mul_sub
   have := @lintegral_Ioi_rpow_neg_half_mul_comp_add
   have := @lintegral_exp_mul_exp_sub
+  have := @integrableOn_besselKernel_slice
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
