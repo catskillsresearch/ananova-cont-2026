@@ -5044,6 +5044,44 @@ theorem norm_potential_sub_le {d : ℕ} {α : ℝ} (hα : 0 < α)
       _ = S := by rw [integral_mul_const, hg1, one_mul]
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1h, our own argument; the paper cites [Ste70]): for a
+continuous `M`-Lipschitz `f` bounded by `S`, `T f` is `2M`-Lipschitz (T4.1g termwise,
+`A_m ≥ 0`, `∑ A_m = 1`, T3.1–T3.2). -/
+theorem norm_steinOperator_sub_le {d : ℕ} {f : Rd d → ℝ} (hfc : Continuous f)
+    {M S : ℝ} (hfL : ∀ a b, ‖f a - f b‖ ≤ M * ‖a - b‖) (hfS : ∀ x, ‖f x‖ ≤ S) (a b : Rd d) :
+    ‖steinOperator d f a - steinOperator d f b‖ ≤ (2 * M) * ‖a - b‖ := by
+  have hA := hasSum_steinCoeff
+  have hA0 : steinCoeff 0 = 0 := by simp [steinCoeff]
+  have hP : ∀ (m : ℕ) (z w : Rd d),
+      ‖steinCoeff m * BesselSpace.potential d (2 * m) f z -
+          steinCoeff m * BesselSpace.potential d (2 * m) f w‖ ≤ steinCoeff m * (M * ‖z - w‖) ∧
+        ‖steinCoeff m * BesselSpace.potential d (2 * m) f z‖ ≤ steinCoeff m * S := by
+    intro m z w
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simp [hA0]
+    have hα : (0 : ℝ) < 2 * m := by positivity
+    obtain ⟨h1, h2⟩ := norm_potential_sub_le hα hfc hfL hfS z w
+    rw [← mul_sub, norm_mul, norm_mul, Real.norm_of_nonneg (steinCoeff_nonneg m)]
+    exact ⟨mul_le_mul_of_nonneg_left h1 (steinCoeff_nonneg m),
+      mul_le_mul_of_nonneg_left h2 (steinCoeff_nonneg m)⟩
+  have hs : ∀ z, Summable fun m => steinCoeff m * BesselSpace.potential d (2 * m) f z :=
+    fun z => Summable.of_norm_bounded (hA.summable.mul_right S) fun m => (hP m z z).2
+  have hsum : ‖∑' m, (steinCoeff m * BesselSpace.potential d (2 * m) f a -
+      steinCoeff m * BesselSpace.potential d (2 * m) f b)‖ ≤ M * ‖a - b‖ := by
+    have := tsum_of_norm_bounded (hA.mul_right (M * ‖a - b‖)) fun m => (hP m a b).1
+    rwa [one_mul] at this
+  simp only [steinOperator]
+  rw [show f a - ∑' m, steinCoeff m * BesselSpace.potential d (2 * m) f a -
+      (f b - ∑' m, steinCoeff m * BesselSpace.potential d (2 * m) f b) =
+      (f a - f b) - ∑' m, (steinCoeff m * BesselSpace.potential d (2 * m) f a -
+        steinCoeff m * BesselSpace.potential d (2 * m) f b) by
+    rw [(hs a).tsum_sub (hs b)]; ring]
+  calc _ ≤ ‖f a - f b‖ + ‖∑' m, (steinCoeff m * BesselSpace.potential d (2 * m) f a -
+        steinCoeff m * BesselSpace.potential d (2 * m) f b)‖ := norm_sub_le _ _
+    _ ≤ M * ‖a - b‖ + M * ‖a - b‖ := add_le_add (hfL a b) hsum
+    _ = _ := by ring
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
