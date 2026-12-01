@@ -623,8 +623,120 @@ theorem besselKernel_one_ge_inv : ∃ c₀ : ℝ, 0 < c₀ ∧
 theorem besselCapacity_closedBall_le_log : ∃ C : ℝ, 0 < C ∧
     ∀ (c : Rd 2) (r : ℝ), 0 < r → r ≤ 1 / 2 →
       besselCapacity 2 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * (Real.log r⁻¹)⁻¹) := by
-  have := @besselKernel_one_ge_inv
-  sorry
+  obtain ⟨c₀, hc₀, hg⟩ := besselKernel_one_ge_inv
+  refine ⟨2 / (Real.pi * c₀ ^ 2), by positivity, fun c r hr hr2 => ?_⟩
+  have hr1 : r < 1 := by linarith
+  set L : ℝ := Real.log r⁻¹ with hLdef
+  have hL : 0 < L := Real.log_pos ((one_lt_inv₀ hr).2 hr1)
+  set A : ℝ := (c₀ * Real.pi * L)⁻¹ with hAdef
+  have hA : 0 < A := by positivity
+  -- the annulus integral `∫_{r < |w| ≤ 1} |w|⁻² dw = 2π log(1/r)`
+  have hJ : ∫ w : Rd 2, (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) ‖w‖ =
+      2 * Real.pi * L := by
+      rw [integral_fun_norm_addHaar volume (fun s : ℝ => (Ioc r 1).indicator (fun s => s⁻¹ ^ 2) s)]
+      have hdim : Module.finrank ℝ (Rd 2) = 2 := finrank_euclideanSpace_fin
+      have hball : volume.real (Metric.ball (0 : Rd 2) 1) = Real.pi := by
+        simp [Measure.real, Real.pi_pos.le]
+      have hI : ∫ y in Ioi (0 : ℝ), y ^ (2 - 1) • (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) y =
+          Real.log r⁻¹ := by
+        have : (fun y : ℝ => y ^ (2 - 1) • (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) y) =
+            (Ioc r 1).indicator (fun s : ℝ => s⁻¹) := by
+          funext y
+          by_cases hy : y ∈ Ioc r 1
+          · have hy0 : y ≠ 0 := (hr.trans hy.1).ne'
+            simp [indicator_of_mem hy]; field_simp
+          · simp [indicator_of_notMem hy]
+        rw [this, setIntegral_indicator measurableSet_Ioc,
+          inter_eq_right.2 fun y (hy : y ∈ Ioc r 1) => mem_Ioi.2 (hr.trans hy.1),
+          ← intervalIntegral.integral_of_le hr1.le,
+          integral_inv_of_pos hr one_pos, one_div]
+      rw [hdim, hball, hI]
+      simp; rw [hLdef, Real.log_inv]; ring
+  set ψ : ℝ → ℝ := (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) with hψdef
+  set h : Rd 2 → ℝ := fun y => A * (Ioc r 1).indicator (fun s : ℝ => s⁻¹) ‖y - c‖ with hhdef
+  have hψm : Measurable ψ := (by fun_prop : Measurable fun s : ℝ => s⁻¹ ^ 2).indicator
+    measurableSet_Ioc
+  have hψ0 : ∀ s, 0 ≤ ψ s := fun s => indicator_nonneg (fun _ _ => by positivity) s
+  have hψI : Integrable (fun w : Rd 2 => ψ ‖w‖) volume := by
+    have hsupp : Function.support (fun w : Rd 2 => ψ ‖w‖) ⊆ Metric.closedBall 0 1 := by
+      intro w hw
+      by_contra hc
+      apply hw
+      have : ‖w‖ ∉ Ioc r 1 := fun h' => hc (by simpa using h'.2)
+      simp [hψdef, indicator_of_notMem this]
+    rw [← integrableOn_iff_integrable_of_support_subset hsupp]
+    refine Measure.integrableOn_of_bounded (M := r⁻¹ ^ 2) measure_closedBall_lt_top.ne
+      (hψm.comp measurable_norm).aestronglyMeasurable (ae_of_all _ fun w => ?_)
+    by_cases hw : ‖w‖ ∈ Ioc r 1
+    · have hw0 : 0 < ‖w‖ := hr.trans hw.1
+      simp only [hψdef, indicator_of_mem hw, Real.norm_eq_abs]
+      rw [abs_of_nonneg (by positivity)]
+      gcongr
+      exact hw.1.le
+    · simp [hψdef, indicator_of_notMem hw]; positivity
+  have hJc : ∫⁻ y, ENNReal.ofReal (ψ ‖y - c‖) = ENNReal.ofReal (2 * Real.pi * L) := by
+    rw [lintegral_sub_right_eq_self (fun w : Rd 2 => ENNReal.ofReal (ψ ‖w‖)) c, ← hJ,
+      ofReal_integral_eq_lintegral_ofReal hψI (ae_of_all _ fun w => hψ0 _)]
+  have hm : Measurable h := measurable_const.mul
+    (((by fun_prop : Measurable fun s : ℝ => s⁻¹).indicator measurableSet_Ioc).comp
+      (measurable_norm.comp (measurable_id.sub_const c)))
+  have h0 : 0 ≤ h := fun y => mul_nonneg hA.le
+    (indicator_nonneg (fun s (hs : s ∈ Ioc r 1) => inv_nonneg.2 (hr.le.trans hs.1.le)) _)
+  have hS : ∀ x ∈ Metric.closedBall c r, 1 ≤ BesselSpace.nonnegPotential 2 1 h x := by
+    intro x hx
+    rw [Metric.mem_closedBall, dist_eq_norm] at hx
+    unfold BesselSpace.nonnegPotential
+    simp only [one_ne_zero, ↓reduceIte]
+    have ha : 0 ≤ c₀ * A / 2 := by positivity
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal (c₀ * A / 2) * ENNReal.ofReal (2 * Real.pi * L) := by
+          rw [← ENNReal.ofReal_mul ha, hAdef]
+          rw [show c₀ * (c₀ * Real.pi * L)⁻¹ / 2 * (2 * Real.pi * L) = 1 by
+            field_simp]
+          simp
+      _ = ∫⁻ y, ENNReal.ofReal (c₀ * A / 2 * ψ ‖y - c‖) := by
+          rw [← hJc, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+          congr 1; funext y; rw [ENNReal.ofReal_mul ha]
+      _ ≤ _ := lintegral_mono fun y => ?_
+    rw [mul_comm (ENNReal.ofReal _), ← ENNReal.ofReal_mul (h0 y)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    by_cases hy : ‖y - c‖ ∈ Ioc r 1
+    · set s := ‖y - c‖ with hsdef
+      have hs0 : 0 < s := hr.trans hy.1
+      have hxy : ‖x - y‖ ≤ 2 * s := by
+        have := norm_sub_le_norm_sub_add_norm_sub x c y
+        rw [norm_sub_rev c y] at this; linarith [hy.1]
+      have hxy0 : 0 < ‖x - y‖ := by
+        have := norm_sub_le_norm_sub_add_norm_sub y x c
+        rw [norm_sub_rev y x] at this; linarith [hy.1]
+      have hne : x - y ≠ 0 := norm_pos_iff.1 hxy0
+      have hhy : h y = A * s⁻¹ := by simp [hhdef, ← hsdef, indicator_of_mem hy]
+      simp only [hψdef, indicator_of_mem hy, hhy]
+      calc c₀ * A / 2 * s⁻¹ ^ 2 = c₀ / (2 * s) * (A * s⁻¹) := by field_simp
+        _ ≤ c₀ / ‖x - y‖ * (A * s⁻¹) := by gcongr
+        _ ≤ besselKernel 2 1 (x - y) * (A * s⁻¹) := by
+            gcongr; exact hg _ hne (by linarith [hy.2])
+        _ = A * s⁻¹ * besselKernel 2 1 (x - y) := mul_comm _ _
+    · simp [hψdef, hhdef, indicator_of_notMem hy]
+  refine (iInf_le_of_le h (iInf_le_of_le hm (iInf_le_of_le h0 (iInf_le_of_le hS ?_))))
+  refine le_of_eq ?_
+  have hp : eLpNorm h 2 volume ^ (2 : ℝ≥0∞).toReal = ∫⁻ y, ‖h y‖ₑ ^ (2 : ℝ) := by
+    simpa using eLpNorm_nnreal_pow_eq_lintegral (μ := volume) (p := 2) two_ne_zero
+      hm.aestronglyMeasurable
+  rw [hp]
+  have hpt : ∀ y, ‖h y‖ₑ ^ (2 : ℝ) = ENNReal.ofReal (A ^ 2) * ENNReal.ofReal (ψ ‖y - c‖) := by
+    intro y
+    rw [Real.enorm_of_nonneg (h0 y), ENNReal.ofReal_rpow_of_nonneg (h0 y) (by norm_num),
+      ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    rw [Real.rpow_two]
+    by_cases hy : ‖y - c‖ ∈ Ioc r 1
+    · simp [hhdef, hψdef, indicator_of_mem hy]; ring
+    · simp [hhdef, hψdef, indicator_of_notMem hy]
+  simp_rw [hpt]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hJc, ← ENNReal.ofReal_mul (by positivity)]
+  congr 1
+  rw [hAdef]
+  field_simp
 
 /-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
 governed by the logarithmic kernel `g_2 ~ log(1/|x|)`: cover by balls (L4.2), bound each ball
