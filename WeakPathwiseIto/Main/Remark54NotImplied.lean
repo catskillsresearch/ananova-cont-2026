@@ -1156,9 +1156,22 @@ theorem not_integrableOn_norm_gradient_sq :
 
 /-- **Subgoal** (Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10})`). -/
 theorem not_memWLoc_counterexample : ¬ MemWLoc 1 2 counterexample := by
-  have := @ae_eq_of_isWeakDerivative
-  have := @not_integrableOn_norm_gradient_sq
-  sorry
+  rintro ⟨_, hd⟩
+  have hi : ∀ i : Fin 10, IntegrableOn (fun x => (Rd.coord i (gradient counterexample x)) ^ 2)
+      (Metric.closedBall (0 : Rd 10) 1) := fun i => by
+    obtain ⟨g, hg, hgL⟩ := hd (Pi.single i 1) (by simp [IsWeakDerivative.order])
+    have hL := (hgL _ (isCompact_closedBall 0 1)).ae_eq
+      (ae_restrict_of_ae (ae_eq_of_isWeakDerivative i hg))
+    exact hL.integrable_sq
+  have hsum : IntegrableOn (fun x => ∑ i : Fin 10, (Rd.coord i (gradient counterexample x)) ^ 2)
+      (Metric.closedBall (0 : Rd 10) 1) := integrable_finsetSum _ fun i _ => hi i
+  apply not_integrableOn_norm_gradient_sq
+  refine (hsum.mono_set Metric.ball_subset_closedBall).congr_fun (fun x _ => ?_)
+    Metric.isOpen_ball.measurableSet
+  rw [EuclideanSpace.norm_sq_eq]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Real.norm_eq_abs, sq_abs, Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+  simp
 
 end not_implied
 

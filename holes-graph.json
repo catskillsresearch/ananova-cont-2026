@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:12:04Z",
+ "updated": "2026-12-01T05:13:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 158,
+ "sorryCount": 157,
  "counts": {
-  "open": 55,
+  "open": 54,
   "blocked": 116,
   "provisional": 17,
-  "done": 845
+  "done": 846
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 54,
   "blocked": 103,
   "provisional": 8,
-  "done": 769
+  "done": 770
  },
  "untagged": [],
  "legend": {
@@ -24140,7 +24140,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54NotImplied",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
     "Main.Remark54Sufficient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad"
@@ -25990,14 +25989,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
     "memW_two_three_halves_counterexample",
     "gagliardo_near_lt_top",
     "gagliardo_far_lt_top",
     "memW2PlusS_counterexample",
-    "memW2Plus_counterexample",
-    "not_memWLoc_counterexample"
+    "memW2Plus_counterexample"
    ],
    "declKinds": {
     "def": 2,
@@ -26062,10 +26060,9 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
    ],
-   "detail": "6 sorry: memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, not_memWLoc_counterexample"
+   "detail": "5 sorry: memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -27636,10 +27633,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.not_memWLoc_counterexample"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27648,11 +27643,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10})`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
@@ -27667,23 +27661,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 23.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "6 tokens; 0 binders; cites 3",
-    "features": {
-     "tokens": 6,
-     "binders": 0,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient",
@@ -90952,7 +90930,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 21,
    "T4": 26,
    "T5": 6
