@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:06:17Z",
+ "updated": "2026-12-01T06:09:36Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -13,7 +13,7 @@
    "T1": 1,
    "T2": 8,
    "T3": 18,
-   "T4": 34,
+   "T4": 36,
    "T5": 24
   }
  },
@@ -311,14 +311,14 @@
    "paper": "subgoal of [AM71], `(2,1"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
    "score": 57.2,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "43 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
+   "reason": "34 tokens; 1 binders; cites 0; heavy: AM71; cites literature/standard",
    "features": {
-    "tokens": 43,
-    "binders": 0,
+    "tokens": 34,
+    "binders": 1,
     "uses": 0,
     "deep": 0,
     "heavy": [
@@ -328,7 +328,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p"
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞` (subordination: `‖e^{-π|·|²/δ}‖_q^q = (δ/q"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
@@ -493,26 +493,6 @@
    "paper": "subgoal of Lemma B.2, estimate (36"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
-   "score": 62.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "59 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 59,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
    "score": 62.8,
    "tier": "T4",
@@ -610,6 +590,26 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
+   "score": 65.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "77 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 77,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
@@ -1806,26 +1806,6 @@
    "paper": "subgoal of P53.C, first exit of a continuous path from an open ball, countable form"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
-   "score": 65.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; 2 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 2,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
-  },
-  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
    "score": 65.0,
    "tier": "T4",
@@ -1842,6 +1822,26 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low",
+   "score": 65.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "43 tokens; 0 binders; cites 2; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 43,
+    "binders": 0,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
@@ -1881,6 +1881,26 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
+   "score": 66.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "59 tokens; 2 binders; cites 1; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 59,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
@@ -1947,26 +1967,6 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
-   "score": 68.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 4,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, [AM71]"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
    "score": 68.8,
    "tier": "T4",
@@ -1983,6 +1983,26 @@
     "light": false
    },
    "paper": "subgoal of L2.E, bounded progressive ⇒ continuous in time"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
+   "score": 69.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; 5 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "deep": 5,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, [AM71]"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
@@ -2007,18 +2027,38 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 43 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 43,
+    "deep": 44,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
+   "score": 71.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; 6 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "deep": 6,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
@@ -2369,12 +2409,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 41 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 41,
+    "deep": 42,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2448,12 +2488,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 41 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 41,
+    "deep": 42,
     "heavy": [
      "estimate (3"
     ],
@@ -2568,12 +2608,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 39 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 39,
+    "deep": 40,
     "heavy": [
      "AM71"
     ],
@@ -2588,12 +2628,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 45 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 45,
+    "deep": 46,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -2606,12 +2646,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 84 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 85 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 84,
+    "deep": 85,
     "heavy": [
      "Itô integral"
     ],

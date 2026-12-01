@@ -349,6 +349,7 @@ theorem besselKernel_one_ge_rpow : ∃ c₀ : ℝ, 0 < c₀ ∧
 theorem besselCapacity_closedBall_le (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
     ∀ (c : Rd d) (r : ℝ), 0 < r → r ≤ 1 →
       besselCapacity d 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * r ^ ((d : ℝ) - 2)) := by
+  have := @besselKernel_one_ge_rpow
   sorry
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has
@@ -571,11 +572,36 @@ theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1
   · obtain rfl : d = 2 := by omega
     exact one_two_of_two_one_dim_two h
 
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every
+`1 ≤ q < ∞` (subordination: `‖e^{-π|·|²/δ}‖_q^q = (δ/q)^{d/2}`, and
+`∫_0^∞ δ^{(2-d)/2 + d/(2q) - 1} e^{-δ/(4π)} dδ < ∞` as `2 > d - d/q`)). -/
+theorem lintegral_besselKernel_two_rpow_lt_top (hd : d ≤ 2) {q : ℝ} (hq : 1 ≤ q) :
+    ∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ q < ⊤ := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P2: Hölder,
+`g_2 ⋆ h (x) ≤ ‖g_2‖_{p'} ‖h‖_p` for `p > 1`). -/
+theorem nonnegPotential_two_le_holder {p : ℝ} (hp : 1 < p) {h : Rd d → ℝ} (hm : Measurable h)
+    (x : Rd d) :
+    BesselSpace.nonnegPotential d 2 h x ≤
+      (∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ p.conjExponent) ^ (1 / p.conjExponent) *
+        (∫⁻ y, ENNReal.ofReal (h y) ^ p) ^ (1 / p) := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is
+`(2,p)`-null, since by P1–P2 the potentials are bounded by `‖g_2‖_{p'} ‖h‖_p`). -/
+theorem eq_empty_of_isNull_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
+    (h : IsNull d 2 (ENNReal.ofReal p) S) : S = ∅ := by
+  have := @lintegral_besselKernel_two_rpow_lt_top
+  have := @nonnegPotential_two_le_holder
+  sorry
+
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,p)` case, `p > 1`: `2p > d`, so `g_2 ∈ L^{p'}`,
 potentials are bounded and only `∅` is `(2,p)`-null). -/
 theorem one_two_of_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
-  sorry
+  rw [eq_empty_of_isNull_two_p_low hd hp h]
+  exact isNull_empty_two 1
 
 /-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
 in Lemma B.1:
