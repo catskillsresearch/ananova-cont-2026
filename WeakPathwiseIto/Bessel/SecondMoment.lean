@@ -486,7 +486,18 @@ theorem lintegral_sq_le_mul_measure_ne_zero {Ω : Type*} [MeasurableSpace Ω] (P
 Sketch: `μ(B(z, ε)) ≠ 0` and `μ(Kᶜ) = 0` give a point of `K` in `B(z, ε)`. -/
 theorem exists_mem_dist_lt_of_mollified_ne_zero {ε : ℝ} {K : Set (Rd d)} {μ : Measure (Rd d)}
     (hμK : μ Kᶜ = 0) {z : Rd d} (hz : mollified ε μ z ≠ 0) : ∃ y ∈ K, dist z y < ε := by
-  sorry
+  have hb : μ (Metric.ball z ε) ≠ 0 := by
+    intro h; apply hz; simp [mollified, h]
+  have hbK : μ (Metric.ball z ε ∩ K) ≠ 0 := by
+    intro h
+    apply hb
+    refine measure_mono_null (fun y hy => ?_) (measure_union_null h hμK)
+    by_cases hyK : y ∈ K
+    · exact Or.inl ⟨hy, hyK⟩
+    · exact Or.inr hyK
+  obtain ⟨y, hy, hyK⟩ := nonempty_of_measure_ne_zero hbK
+  exact ⟨y, hyK, by rw [dist_comm]; exact hy⟩
+
 
 /-- **Subgoal** (P3.6b; MP7; P3.6a): if `Z_ε(ω) ≠ 0`, the path comes within `ε` of `K` at some time
 in `[s, T]`. Sketch: a nonzero lintegral has a point where the integrand is nonzero; P3.6a. -/
