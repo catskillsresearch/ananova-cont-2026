@@ -864,6 +864,85 @@ theorem gagliardo_clamp_le {d : ℕ} {s p : ℝ} (hp : 0 < p) (u : Rd d → ℝ)
   exact ENNReal.ofReal_le_ofReal ((abs_max_sub_max_le_abs _ _ _).trans
     ((abs_min_sub_min_le_max _ _ _ _).trans (by simp)))
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.5a, DNPV Lemma 5.3 kernel bound): for `s ∈ (0, 1)`,
+`p ≥ 1`, `∫ min(K|z|, 1)^p / |z|^{sp+d} dz < ∞` (`|z|^{p-sp-d}` near `0`, `|z|^{-sp-d}` far). -/
+theorem lintegral_cutoff_kernel_lt_top {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 ≤ p)
+    (K : ℝ≥0) :
+    ∫⁻ z : Rd d, (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ (s * p + d) < ∞ := by
+  set a := s * p + d with ha
+  have hp0 : 0 < p := by linarith
+  have hsp : s * p < p := by nlinarith [hs.2]
+  have hsp0 : 0 < s * p := mul_pos hs.1 hp0
+  have hapos : 0 < a := by have := Nat.cast_nonneg (α := ℝ) d; linarith
+  set f1 : Rd d → ℝ≥0∞ := (Metric.ball (0 : Rd d) 1).indicator
+    fun z => ENNReal.ofReal ((K : ℝ) ^ p * ‖z‖ ^ (-(a - p))) with hf1
+  set f2 : Rd d → ℝ≥0∞ := fun z => ENNReal.ofReal (2 ^ a * (1 + ‖z‖) ^ (-a)) with hf2
+  -- near `0` use `ψ` Lipschitz, far away use `|ψ| ≤ 1`
+  have hpt : ∀ z : Rd d, (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ a ≤ f1 z + f2 z := by
+    intro z
+    rcases eq_or_ne z 0 with rfl | hz
+    · simp [ENNReal.zero_rpow_of_pos hp0]
+    have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
+    have he : ‖z‖ₑ = ENNReal.ofReal ‖z‖ := (ofReal_norm z).symm
+    by_cases hz1 : ‖z‖ < 1
+    · refine le_add_right ?_
+      rw [hf1, indicator_of_mem (mem_ball_zero_iff.2 hz1)]
+      calc (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ a
+          ≤ ((K : ℝ≥0∞) * ‖z‖ₑ) ^ p / ‖z‖ₑ ^ a := by
+            gcongr; exact min_le_left _ _
+        _ = ENNReal.ofReal ((K : ℝ) ^ p * ‖z‖ ^ (-(a - p))) := by
+            rw [he, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity),
+              ENNReal.ofReal_rpow_of_nonneg (by positivity) hp0.le,
+              ENNReal.ofReal_rpow_of_pos hr, ← ENNReal.ofReal_div_of_pos (by positivity)]
+            congr 1
+            rw [Real.mul_rpow (by positivity) hr.le, Real.rpow_neg hr.le, Real.rpow_sub hr]
+            field_simp
+    · refine le_add_left ?_
+      push Not at hz1
+      calc (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ a ≤ 1 ^ p / ‖z‖ₑ ^ a := by
+            gcongr; exact min_le_right _ _
+        _ = ENNReal.ofReal ((‖z‖ ^ a)⁻¹) := by
+            rw [ENNReal.one_rpow, he, ENNReal.ofReal_rpow_of_pos hr,
+              ENNReal.ofReal_inv_of_pos (by positivity), one_div]
+        _ ≤ f2 z := by
+            refine ENNReal.ofReal_le_ofReal ?_
+            have h : (1 + ‖z‖) ^ a ≤ (2 * ‖z‖) ^ a :=
+              Real.rpow_le_rpow (by positivity) (by linarith) hapos.le
+            rw [Real.mul_rpow (by norm_num) hr.le] at h
+            rw [Real.rpow_neg (by positivity), ← div_eq_mul_inv,
+              le_div_iff₀ (by positivity), inv_mul_eq_div, div_le_iff₀ (by positivity)]
+            exact h
+  have hm1 : Measurable f1 := Measurable.indicator (by fun_prop) measurableSet_ball
+  have hm2 : Measurable f2 := by fun_prop
+  have h1 : ∫⁻ z, f1 z < ∞ := by
+    rw [hf1, lintegral_indicator measurableSet_ball]
+    have hball : IntegrableOn (fun z : Rd d => ‖z‖ ^ (-(a - p))) (Metric.ball 0 1) := by
+      rcases Nat.eq_zero_or_pos d with hd | hd
+      · subst hd
+        have hc : (fun z : Rd 0 => ‖z‖ ^ (-(a - p))) = fun _ => (0 : ℝ) ^ (-(a - p)) := by
+          funext z; rw [Subsingleton.elim z 0, norm_zero]
+        rw [hc]
+        exact integrableOn_const measure_ball_lt_top.ne
+      · have hfr : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+        refine integrableOn_ball_of_norm_le_rpow (μ := volume) (C := 1) (α := a - p)
+          (by rw [hfr]; exact hd)
+          (by rw [hfr]; linarith) (Eventually.of_forall fun z => ?_)
+          ((measurable_norm.pow_const _).aestronglyMeasurable)
+        rw [one_mul, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
+    exact (hball.const_mul ((K : ℝ) ^ p)).lintegral_lt_top
+  have h2 : ∫⁻ z, f2 z < ∞ := by
+    have hfr : (Module.finrank ℝ (Rd d) : ℝ) < a := by
+      rw [finrank_euclideanSpace_fin]; linarith
+    have := finite_integral_one_add_norm (μ := (volume : Measure (Rd d))) hfr
+    simp only [hf2]
+    simp_rw [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 2 ^ a)]
+    rw [lintegral_const_mul _ (by fun_prop)]
+    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top this
+  calc _ ≤ ∫⁻ z, (f1 z + f2 z) := lintegral_mono hpt
+    _ = (∫⁻ z, f1 z) + ∫⁻ z, f2 z := lintegral_add_left hm1 _
+    _ < ∞ := ENNReal.add_lt_top.2 ⟨h1, h2⟩
+
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz
 cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}`). -/
 theorem gagliardo_mul_cutoff_le {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (hp : 1 ≤ p)

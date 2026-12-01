@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:16:35Z",
+ "updated": "2026-12-01T08:19:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 78,
  "counts": {
   "open": 28,
   "blocked": 60,
   "provisional": 18,
-  "done": 963
+  "done": 964
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 50,
   "provisional": 8,
-  "done": 885
+  "done": 886
  },
  "untagged": [],
  "legend": {
@@ -26875,7 +26875,7 @@
     "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
-    "theorem": 54
+    "theorem": 55
    },
    "paperGoal": false,
    "verified": false,
@@ -26909,6 +26909,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
     "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
@@ -28070,6 +28071,44 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.lintegral_compl_kernel_ge — subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "label": "lintegral_cutoff_kernel_lt_top",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S4.5a, DNPV Lemma 5.3 kernel bound",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S4.5a, DNPV Lemma 5.3 kernel bound): for `s ∈ (0, 1)`, `p ≥ 1`, `∫ min(K|z|, 1)^p / |z|^{sp+d} dz < ∞` (`|z|^{p-sp-d}` near `0`, `|z|^{-sp-d}` far).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top — subgoal of Remark 5.4 sufficient, S4.5a, DNPV Lemma 5.3 kernel bound (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
@@ -59695,6 +59734,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "kind": "hard"
   },
@@ -61414,6 +61458,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -62881,6 +62930,11 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
    "kind": "hard"
   },
   {
@@ -67395,6 +67449,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "kind": "hard"
   },
@@ -71765,6 +71824,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "kind": "hard"
   },
@@ -74430,6 +74494,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "kind": "hard"
   },
@@ -75431,6 +75500,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
    "kind": "hard"
   },
   {
@@ -76476,6 +76550,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
    "kind": "hard"
   },
   {
@@ -78121,6 +78200,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
    "kind": "hard"
   },
   {
@@ -80701,6 +80785,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
    "kind": "hard"
   },
   {
@@ -87094,6 +87183,10 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level"
   },
   {
@@ -87797,6 +87890,10 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top",
+   "to": "Main.Remark54Sufficient"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level",
    "to": "Main.Remark54Sufficient"
   },
@@ -88263,6 +88360,10 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top"
   },
   {
    "from": "Main.Theorem52Mollify",
@@ -90831,6 +90932,10 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top"
   },
   {
    "from": "Sobolev.MemW2PlusS",
