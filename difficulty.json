@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-01T06:51:55Z",
+ "updated": "2026-12-01T06:53:18Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 21,
+   "T4": 20,
    "T5": 8
   },
   "blocked": {
    "T1": 1,
    "T2": 7,
    "T3": 15,
-   "T4": 34,
-   "T5": 23
+   "T4": 35,
+   "T5": 22
   }
  },
  "open": [
@@ -574,26 +574,6 @@
    "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner",
-   "score": 73.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "149 tokens; 3 binders; cites 1; heavy: Riesz",
-   "features": {
-    "tokens": 149,
-    "binders": 3,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [
-     "Riesz"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y"
-  },
-  {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null",
    "score": 73.5,
    "tier": "T4",
@@ -1019,12 +999,12 @@
    "score": 37.8,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "44 tokens; 1 binders; cites 1; 11 more unfinished underneath",
+   "reason": "44 tokens; 1 binders; cites 1; 10 more unfinished underneath",
    "features": {
     "tokens": 44,
     "binders": 1,
     "uses": 1,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1037,12 +1017,12 @@
    "score": 43.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "53 tokens; 1 binders; cites 2; 12 more unfinished underneath",
+   "reason": "53 tokens; 1 binders; cites 2; 11 more unfinished underneath",
    "features": {
     "tokens": 53,
     "binders": 1,
     "uses": 2,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1091,12 +1071,12 @@
    "score": 46.3,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "47 tokens; 1 binders; cites 3; 15 more unfinished underneath",
+   "reason": "47 tokens; 1 binders; cites 3; 14 more unfinished underneath",
    "features": {
     "tokens": 47,
     "binders": 1,
     "uses": 3,
-    "deep": 15,
+    "deep": 14,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1141,16 +1121,34 @@
    "paper": "subgoal of Thm 4.2.1 route, O5"
   },
   {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "score": 51.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "64 tokens; 2 binders; cites 4; 8 more unfinished underneath",
+   "features": {
+    "tokens": 64,
+    "binders": 2,
+    "uses": 4,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}`"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
    "score": 51.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "55 tokens; 1 binders; cites 4; 12 more unfinished underneath",
+   "reason": "55 tokens; 1 binders; cites 4; 11 more unfinished underneath",
    "features": {
     "tokens": 55,
     "binders": 1,
     "uses": 4,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1159,22 +1157,40 @@
    "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
-   "score": 53.2,
+   "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
+   "score": 52.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "64 tokens; 2 binders; cites 4; 9 more unfinished underneath",
+   "reason": "64 tokens; 2 binders; cites 6; 6 more unfinished underneath",
    "features": {
     "tokens": 64,
     "binders": 2,
-    "uses": 4,
-    "deep": 9,
+    "uses": 6,
+    "deep": 6,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}`"
+   "paper": "subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "score": 53.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "75 tokens; 1 binders; cites 8; 6 more unfinished underneath",
+   "features": {
+    "tokens": 75,
+    "binders": 1,
+    "uses": 8,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
@@ -1197,52 +1213,16 @@
    "paper": "subgoal of P53.C, `G(B"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-   "score": 54.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "64 tokens; 2 binders; cites 6; 7 more unfinished underneath",
-   "features": {
-    "tokens": 64,
-    "binders": 2,
-    "uses": 6,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}` (T5.1, T5.2, T2.9, T3.4, Young"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
-   "score": 54.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "75 tokens; 1 binders; cites 8; 7 more unfinished underneath",
-   "features": {
-    "tokens": 75,
-    "binders": 1,
-    "uses": 8,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
    "score": 54.7,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "82 tokens; 0 binders; cites 4; 14 more unfinished underneath",
+   "reason": "82 tokens; 0 binders; cites 4; 13 more unfinished underneath",
    "features": {
     "tokens": 82,
     "binders": 0,
     "uses": 4,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1255,12 +1235,12 @@
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 31 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 30 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 31,
+    "deep": 30,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -1365,6 +1345,26 @@
    "paper": "subgoal of P53.C, joint measurability of `B`, piecewise"
   },
   {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
+   "score": 59.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "49 tokens; 0 binders; cites 2; 2 more unfinished underneath; heavy: Riesz",
+   "features": {
+    "tokens": 49,
+    "binders": 0,
+    "uses": 2,
+    "deep": 2,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -1421,36 +1421,16 @@
    "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
-   "score": 60.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "49 tokens; 0 binders; cites 2; 3 more unfinished underneath; heavy: Riesz",
-   "features": {
-    "tokens": 49,
-    "binders": 0,
-    "uses": 2,
-    "deep": 3,
-    "heavy": [
-     "Riesz"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`"
-  },
-  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
    "score": 61.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "32 tokens; 1 binders; cites 5; 28 more unfinished underneath; cites literature/standard",
+   "reason": "32 tokens; 1 binders; cites 5; 27 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 32,
     "binders": 1,
     "uses": 5,
-    "deep": 28,
+    "deep": 27,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -1463,12 +1443,12 @@
    "score": 62.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "108 tokens; 2 binders; cites 4; 13 more unfinished underneath",
+   "reason": "108 tokens; 2 binders; cites 4; 12 more unfinished underneath",
    "features": {
     "tokens": 108,
     "binders": 2,
     "uses": 4,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1481,12 +1461,12 @@
    "score": 63.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "92 tokens; 2 binders; cites 6; 11 more unfinished underneath",
+   "reason": "92 tokens; 2 binders; cites 6; 10 more unfinished underneath",
    "features": {
     "tokens": 92,
     "binders": 2,
     "uses": 6,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1578,12 +1558,12 @@
    "score": 64.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "54 tokens; 0 binders; cites 9; 16 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 15 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 16,
+    "deep": 15,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1738,18 +1718,60 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 41 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 40 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 41,
+    "deep": 40,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "score": 70.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "82 tokens; 0 binders; cites 2; 6 more unfinished underneath; heavy: Riesz",
+   "features": {
+    "tokens": 82,
+    "binders": 0,
+    "uses": 2,
+    "deep": 6,
+    "heavy": [
+     "Riesz"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+   "score": 70.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 3; 2 more unfinished underneath; heavy: Calder, Riesz, weak type",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 3,
+    "deep": 2,
+    "heavy": [
+     "Calder",
+     "Riesz",
+     "weak type"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.6: weak type `(1,1"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
@@ -1773,58 +1795,16 @@
    "paper": "subgoal of L2.BDG, finite time sets"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
-   "score": 72.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "82 tokens; 0 binders; cites 2; 7 more unfinished underneath; heavy: Riesz",
-   "features": {
-    "tokens": 82,
-    "binders": 0,
-    "uses": 2,
-    "deep": 7,
-    "heavy": [
-     "Riesz"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T2.10: `R_j` is linear on `L^p`"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
-   "score": 72.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "76 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Calder, Riesz, weak type",
-   "features": {
-    "tokens": 76,
-    "binders": 2,
-    "uses": 3,
-    "deep": 3,
-    "heavy": [
-     "Calder",
-     "Riesz",
-     "weak type"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T2.6: weak type `(1,1"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
-   "score": 73.2,
+   "score": 71.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "82 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Riesz, Marcinkiewicz, interpolation",
+   "reason": "82 tokens; 2 binders; cites 3; 2 more unfinished underneath; heavy: Riesz, Marcinkiewicz, interpolation",
    "features": {
     "tokens": 82,
     "binders": 2,
     "uses": 3,
-    "deep": 3,
+    "deep": 2,
     "heavy": [
      "Riesz",
      "Marcinkiewicz",
@@ -1835,6 +1815,47 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5: `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "score": 72.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "59 tokens; 0 binders; cites 5; 2 more unfinished underneath; heavy: Fourier",
+   "features": {
+    "tokens": 59,
+    "binders": 0,
+    "uses": 5,
+    "deep": 2,
+    "heavy": [
+     "Fourier"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
+   "score": 73.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "76 tokens; 2 binders; cites 3; 4 more unfinished underneath; heavy: Riesz, duality",
+   "features": {
+    "tokens": 76,
+    "binders": 2,
+    "uses": 3,
+    "deep": 4,
+    "heavy": [
+     "Riesz",
+     "duality"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -1853,26 +1874,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
-   "score": 74.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "59 tokens; 0 binders; cites 5; 3 more unfinished underneath; heavy: Fourier",
-   "features": {
-    "tokens": 59,
-    "binders": 0,
-    "uses": 5,
-    "deep": 3,
-    "heavy": [
-     "Fourier"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
@@ -1913,27 +1914,6 @@
     "light": false
    },
    "paper": "subgoal of L2.BDG, `p = 2`"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
-   "score": 75.2,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "76 tokens; 2 binders; cites 3; 5 more unfinished underneath; heavy: Riesz, duality",
-   "features": {
-    "tokens": 76,
-    "binders": 2,
-    "uses": 3,
-    "deep": 5,
-    "heavy": [
-     "Riesz",
-     "duality"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
@@ -2041,12 +2021,12 @@
    "score": 76.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "60 tokens; 2 binders; cites 2; 26 more unfinished underneath; heavy: equilibrium",
+   "reason": "60 tokens; 2 binders; cites 2; 25 more unfinished underneath; heavy: equilibrium",
    "features": {
     "tokens": 60,
     "binders": 2,
     "uses": 2,
-    "deep": 26,
+    "deep": 25,
     "heavy": [
      "equilibrium"
     ],
@@ -2103,12 +2083,12 @@
    "score": 81.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "209 tokens; 4 binders; cites 6; 12 more unfinished underneath",
+   "reason": "209 tokens; 4 binders; cites 6; 11 more unfinished underneath",
    "features": {
     "tokens": 209,
     "binders": 4,
     "uses": 6,
-    "deep": 12,
+    "deep": 11,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2121,12 +2101,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 39 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 38 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 39,
+    "deep": 38,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2136,15 +2116,15 @@
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
-   "score": 84.7,
+   "score": 83.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "94 tokens; 3 binders; cites 6; 3 more unfinished underneath; heavy: Fourier",
+   "reason": "94 tokens; 3 binders; cites 6; 2 more unfinished underneath; heavy: Fourier",
    "features": {
     "tokens": 94,
     "binders": 3,
     "uses": 6,
-    "deep": 3,
+    "deep": 2,
     "heavy": [
      "Fourier"
     ],
@@ -2156,15 +2136,15 @@
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
-   "score": 84.8,
+   "score": 83.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "86 tokens; 2 binders; cites 5; 5 more unfinished underneath; heavy: Riesz",
+   "reason": "86 tokens; 2 binders; cites 5; 4 more unfinished underneath; heavy: Riesz",
    "features": {
     "tokens": 86,
     "binders": 2,
     "uses": 5,
-    "deep": 5,
+    "deep": 4,
     "heavy": [
      "Riesz"
     ],
@@ -2199,12 +2179,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 39 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 38 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 39,
+    "deep": 38,
     "heavy": [
      "estimate (3"
     ],
@@ -2299,12 +2279,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 37 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 36 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 37,
+    "deep": 36,
     "heavy": [
      "AM71"
     ],
@@ -2319,12 +2299,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 43 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 42 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 43,
+    "deep": 42,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -2337,12 +2317,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 79 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 78 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 79,
+    "deep": 78,
     "heavy": [
      "Itô integral"
     ],
