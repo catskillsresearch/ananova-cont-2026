@@ -123,7 +123,11 @@ theorem measure_compl_eq_zero_of_tendsto {F : Set (Rd d)} (hF : IsClosed F)
     {ν : ℕ → ProbabilityMeasure (Rd d)} {μ : ProbabilityMeasure (Rd d)}
     (h : Tendsto ν atTop (𝓝 μ)) (hν : ∀ᶠ n in atTop, (ν n : Measure (Rd d)) Fᶜ = 0) :
     (μ : Measure (Rd d)) Fᶜ = 0 := by
-  sorry
+  have := ProbabilityMeasure.le_liminf_measure_open_of_tendsto h hF.isOpen_compl
+  refine le_antisymm (this.trans_eq ?_) (zero_le)
+  rw [Filter.liminf_congr (v := fun _ => (0 : ℝ≥0∞)) hν]
+  exact liminf_const 0
+
 
 /-- **Subgoal** (P2.5; S4a, P2.4, P2.2d): probability measures carried by the shrinking
 neighbourhoods `K_n` of a compact `K` have a weakly convergent subsequence whose limit is

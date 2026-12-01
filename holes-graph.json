@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:30:52Z",
+ "updated": "2026-12-01T22:31:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 43,
+ "sorryCount": 42,
  "counts": {
   "open": 23,
-  "blocked": 27,
+  "blocked": 26,
   "provisional": 11,
-  "done": 1289
+  "done": 1290
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 23,
-  "blocked": 20,
+  "blocked": 19,
   "provisional": 4,
-  "done": 1202
+  "done": 1203
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1602,12 +1602,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 20 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 19 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 20,
+     "deep": 19,
      "heavy": [
       "AM71"
      ],
@@ -1906,12 +1906,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 21 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 20 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 21,
+     "deep": 20,
      "heavy": [
       "estimate (3"
      ],
@@ -1971,12 +1971,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 23 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 22 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 23,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2264,12 +2264,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 25 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 24 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -7307,12 +7307,11 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
     "besselCapacity_le_inv_of_ae",
     "exists_probabilityMeasure_energy_le",
     "exists_seq_energy_le",
-    "measure_compl_eq_zero_of_tendsto",
     "exists_tendsto_of_cthickening",
     "energy_le_of_tendsto"
    ],
@@ -7341,10 +7340,9 @@
     "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
     "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
     "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
-    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
-    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening"
    ],
-   "detail": "6 sorry: besselCapacity_le_inv_of_ae, exists_probabilityMeasure_energy_le, exists_seq_energy_le, measure_compl_eq_zero_of_tendsto, exists_tendsto_of_cthickening, energy_le_of_tendsto"
+   "detail": "5 sorry: besselCapacity_le_inv_of_ae, exists_probabilityMeasure_energy_le, exists_seq_energy_le, exists_tendsto_of_cthickening, energy_le_of_tendsto"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
@@ -7581,16 +7579,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
     "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
     "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
    ],
-   "blockers": [
-    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
-   ],
+   "blockers": [],
    "detail": "sorry: besselCapacity.exists_tendsto_of_cthickening — subgoal of P2.5; S4a, P2.4, P2.2d (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 30.7,
@@ -7649,10 +7645,8 @@
    "parentGoal": "Bessel.FiniteEnergy",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.measure_compl_eq_zero_of_tendsto"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7661,32 +7655,15 @@
    "doc": "**Subgoal** (P2.4; portmanteau): a weak limit of probability measures eventually carried by a closed set `F` is carried by `F`. Sketch: `Fᶜ` is open, so `μ(Fᶜ) ≤ liminf ν_n(Fᶜ) = 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.measure_compl_eq_zero_of_tendsto — subgoal of P2.4; portmanteau (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 25.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "85 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 85,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.measure_compl_eq_zero_of_tendsto — subgoal of P2.4; portmanteau (in Bessel.FiniteEnergy) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
@@ -13481,15 +13458,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 82.8,
+    "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "71 tokens; 3 binders; cites 3; 3 more unfinished underneath; heavy: equilibrium; cites literature/standard",
+    "reason": "71 tokens; 3 binders; cites 3; 2 more unfinished underneath; heavy: equilibrium; cites literature/standard",
     "features": {
      "tokens": 71,
      "binders": 3,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "equilibrium"
      ],
@@ -13691,12 +13668,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 20 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 19 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13797,12 +13774,12 @@
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 17 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 16 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 17,
+     "deep": 16,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -28856,12 +28833,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 27 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 26 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 27,
+     "deep": 26,
      "heavy": [
       "Itô integral"
      ],
@@ -30228,12 +30205,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 21 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 20 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 21,
+     "deep": 20,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -114670,7 +114647,7 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 4,
    "T4": 7,
    "T5": 7
