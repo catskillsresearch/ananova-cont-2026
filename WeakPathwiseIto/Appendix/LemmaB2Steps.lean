@@ -626,6 +626,59 @@ theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
           simp only [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
           congr 1; ring
 
+/-- **Subgoal** (Lemma B.2, An.1; pathwise): `|A_n(h)| ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}}
+|h(ω(t_i)) - h(ω(t))| dt` (triangle inequality for sums and integrals). -/
+theorem enorm_sum_integral_increment_le (Q : Partition T) (ω : ℝ → Rd d) (h : Rd d → ℝ) :
+    ‖∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+        ∫ t in Q.left i..Q.right i, (h (ω (Q.left i)) - h (ω t))‖ₑ ≤
+      ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+        ∫⁻ t in Ioc (Q.left i) (Q.right i), ‖h (ω (Q.left i)) - h (ω t)‖ₑ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.2; An.1, Tonelli and the increment bound): for one partition `Q`,
+`E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} ∫_{K_R} ∫_{K_R} |h(x) - h(y)|
+p_{t_i}(x - x₀) p_{t - t_i}(y - x) dy dx dt` (`t_i > 0` for `i ≥ 1`). -/
+theorem lintegral_An_le (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd d → ℝ}
+    (hh : Measurable h) :
+    ∫⁻ ω, {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+        CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+        (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          ∫ t in Q.left i..Q.right i, (h (CanonicalWienerSpace.path ω (Q.left i)) -
+            h (CanonicalWienerSpace.path ω t))‖ₑ) ω
+        ∂CanonicalWienerSpace.P (T := T) x₀ ≤
+      ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+        ∫⁻ t in Ioc (Q.left i) (Q.right i), ∫⁻ x in Metric.ball (0 : Rd d) R,
+          ∫⁻ y in Metric.ball (0 : Rd d) R, ‖h x - h y‖ₑ *
+            ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+              ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) := by
+  have := @enorm_sum_integral_increment_le
+  have := @lintegral_indicator_increment_le
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.3; Assumption 1 on one interval): for `d ≥ 1`, `w ≠ 0` and
+`0 < a ≤ δ ≤ M a`, `∫_0^a p_u(w) du ≤ M a · δ⁻¹ ∫_0^δ p_u(w) du`. -/
+theorem lintegral_Ioc_heatKernel_le_avg (hd : 0 < d) {w : Rd d} (hw : w ≠ 0) {a δ M : ℝ}
+    (ha : 0 < a) (haδ : a ≤ δ) (hδ : δ ≤ M * a) :
+    ∫⁻ u in Ioc 0 a, ENNReal.ofReal (heatKernel d u w) ≤
+      ENNReal.ofReal (M * a) * ENNReal.ofReal (δ⁻¹ * ∫ u in (0 : ℝ)..δ, heatKernel d u w) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.4a; estimate (35), An.3 and the geometric decay bound): for
+`x ≠ x₀` and `y ≠ x`, `∑_n ∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt
+≤ C ν(|x - x₀|) / |x - y|^d` (partitions `π_{n+1}`). -/
+theorem tsum_kernel_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : BalancedPartitions π)
+    (h2 : GeometricMeshDecay π) :
+    ∃ C : ℝ≥0, ∀ x₀ x y : Rd d, x ≠ x₀ → y ≠ x →
+      ∑' n, ∑ i ∈ Finset.univ.filter (fun i : Fin (π (n + 1)).m => 1 ≤ (i : ℕ)),
+        ENNReal.ofReal (heatKernel d ((π (n + 1)).left i) (x - x₀)) *
+          ∫⁻ t in Ioc ((π (n + 1)).left i) ((π (n + 1)).right i),
+            ENNReal.ofReal (heatKernel d (t - (π (n + 1)).left i) (y - x)) ≤
+        C * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) / edist x y ^ (d : ℝ) := by
+  have := @sum_heatKernel_le_potential
+  have := @lintegral_Ioc_heatKernel_le_avg
+  have := @tsum_avg_heatKernel_le
+  sorry
+
 /-- **Subgoal** (Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h)|] ≤ C_R ∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx`),
 with `A_n(h) = ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} (h(B(t_i)) - h(B(t))) dt` and
 `G_{h,R}(x) = 1_{K_R}(x) ∫_{K_R} |h(x) - h(y)| / |x - y|^d dy`. -/
@@ -641,9 +694,8 @@ theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balan
           ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
           ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @lintegral_indicator_increment_le
-  have := @sum_heatKernel_le_potential
-  have := @tsum_avg_heatKernel_le
+  have := @lintegral_An_le
+  have := @tsum_kernel_le
   sorry
 
 /-- **Subgoal** (Lemma B.2, convergence of the Riemann sums): for measurable finite `h ≥ 0` with

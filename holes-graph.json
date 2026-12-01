@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T23:23:49Z",
+ "updated": "2026-12-01T23:25:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 18,
+ "sorryCount": 22,
  "counts": {
-  "open": 12,
-  "blocked": 9,
+  "open": 13,
+  "blocked": 12,
   "provisional": 4,
   "done": 1335
  },
@@ -15,8 +15,8 @@
   "done": 95
  },
  "subgoalCounts": {
-  "open": 12,
-  "blocked": 6,
+  "open": 13,
+  "blocked": 9,
   "provisional": 1,
   "done": 1240
  },
@@ -1659,15 +1659,19 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 4,
+   "sorryCount": 8,
    "holes": [
     "exists_polar_lintegral_path_lt_top",
+    "enorm_sum_integral_increment_le",
+    "lintegral_An_le",
+    "lintegral_Ioc_heatKernel_le_avg",
+    "tsum_kernel_le",
     "tsum_lintegral_An_le",
     "exists_polar_tendsto_riemannSum",
     "proof"
    ],
    "declKinds": {
-    "theorem": 20
+    "theorem": 24
    },
    "paperGoal": false,
    "verified": false,
@@ -1678,11 +1682,14 @@
     "Appendix.HeatKernel::heatKernel.riemannSum_le_integral",
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
+    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
@@ -1696,6 +1703,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
@@ -1703,12 +1711,16 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
-   "detail": "4 sorry: exists_polar_lintegral_path_lt_top, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "8 sorry: exists_polar_lintegral_path_lt_top, enorm_sum_integral_increment_le, lintegral_An_le, lintegral_Ioc_heatKernel_le_avg, tsum_kernel_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1745,6 +1757,60 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.discreteSeminorm_le_riemannSum — subgoal of Lemma B.2, Assumption 1 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "label": "enorm_sum_integral_increment_le",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, An.1; pathwise",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.enorm_sum_integral_increment_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, An.1; pathwise): `|A_n(h)| ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} |h(ω(t_i)) - h(ω(t))| dt` (triangle inequality for sums and integrals).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.enorm_sum_integral_increment_le — subgoal of Lemma B.2, An.1; pathwise (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 39.5,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "123 tokens; 6 binders; cites 0",
+    "features": {
+     "tokens": 123,
+     "binders": 6,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
@@ -1921,15 +1987,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 55.7,
+    "score": 61.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4",
+    "reason": "124 tokens; 6 binders; cites 4; 4 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 0,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -1971,6 +2037,118 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.exists_subseq_summable — subgoal of Lemma B.2, the subsequence (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "label": "lintegral_An_le",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, An.2; An.1, Tonelli and the increment bound",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.lintegral_An_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, An.2; An.1, Tonelli and the increment bound): for one partition `Q`, `E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} ∫_{K_R} ∫_{K_R} |h(x) - h(y)| p_{t_i}(x - x₀) p_{t - t_i}(y - x) dy dx dt` (`t_i > 0` for `i ≥ 1`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
+   ],
+   "detail": "sorry: lemma_B_2.lintegral_An_le — subgoal of Lemma B.2, An.2; An.1, Tonelli and the increment bound (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 47.8,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "125 tokens; 6 binders; cites 2",
+    "features": {
+     "tokens": 125,
+     "binders": 6,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
+   "label": "lintegral_Ioc_heatKernel_le_avg",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, An.3; Assumption 1 on one interval",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.lintegral_Ioc_heatKernel_le_avg"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, An.3; Assumption 1 on one interval): for `d ≥ 1`, `w ≠ 0` and `0 < a ≤ δ ≤ M a`, `∫_0^a p_u(w) du ≤ M a · δ⁻¹ ∫_0^δ p_u(w) du`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.lintegral_Ioc_heatKernel_le_avg — subgoal of Lemma B.2, An.3; Assumption 1 on one interval (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 29.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "96 tokens; 2 binders; cites 0",
+    "features": {
+     "tokens": 96,
+     "binders": 2,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
@@ -2312,15 +2490,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 86.5,
+    "score": 92.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 1 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 1,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2473,6 +2651,67 @@
    "detail": "proved: lemma_B_2.tsum_inv_indicator_le — subgoal of Lemma B.2, B2.5b; estimate (34 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
+   "label": "tsum_kernel_le",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, An.4a; estimate (35",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.tsum_kernel_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, An.4a; estimate (35), An.3 and the geometric decay bound): for `x ≠ x₀` and `y ≠ x`, `∑_n ∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt ≤ C ν(|x - x₀|) / |x - y|^d` (partitions `π_{n+1}`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
+    "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg"
+   ],
+   "detail": "sorry: lemma_B_2.tsum_kernel_le — subgoal of Lemma B.2, An.4a; estimate (35 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 91.0,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "187 tokens; 6 binders; cites 3; heavy: estimate (3",
+    "features": {
+     "tokens": 187,
+     "binders": 6,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [
+      "estimate (3"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "label": "tsum_lintegral_An_le",
    "kind": "subgoal",
@@ -2498,30 +2737,32 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-    "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [],
+   "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le"
+   ],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 65.5,
+    "score": 64.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "188 tokens; 9 binders; cites 3",
+    "reason": "188 tokens; 9 binders; cites 2; 2 more unfinished underneath",
     "features": {
      "tokens": 188,
      "binders": 9,
-     "uses": 3,
-     "deep": 0,
+     "uses": 2,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -49428,6 +49669,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -49449,6 +49695,16 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -49514,6 +49770,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -50828,6 +51089,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -50849,6 +51115,16 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -50914,6 +51190,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -51547,6 +51828,16 @@
    "kind": "uses"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -51602,6 +51893,26 @@
    "kind": "uses"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -51623,7 +51934,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
    "kind": "uses"
   },
   {
@@ -51678,7 +51989,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "uses"
   },
   {
@@ -51698,13 +52009,23 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "uses"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "kind": "uses"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -62018,6 +62339,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -62039,6 +62365,16 @@
   {
    "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -62104,6 +62440,11 @@
   {
    "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -70208,6 +70549,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -70229,6 +70575,16 @@
   {
    "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -70294,6 +70650,11 @@
   {
    "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -70903,6 +71264,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -70924,6 +71290,16 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -70989,6 +71365,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -82993,6 +83374,11 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "kind": "hard"
   },
@@ -83014,6 +83400,16 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
    "kind": "hard"
   },
   {
@@ -83079,6 +83475,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
    "kind": "hard"
   },
   {
@@ -100714,6 +101115,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path"
   },
   {
@@ -100723,6 +101128,10 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg"
   },
   {
    "from": "Appendix.LemmaB1",
@@ -100897,6 +101306,10 @@
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top"
   },
@@ -100921,6 +101334,14 @@
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled",
    "to": "Appendix.LemmaB2Steps"
   },
@@ -100930,7 +101351,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
@@ -100958,7 +101379,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
@@ -100966,11 +101387,15 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
    "to": "Appendix.LemmaB2Steps"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
@@ -111362,6 +111787,10 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path"
   },
   {
@@ -111371,6 +111800,10 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg"
   },
   {
    "from": "Occupation.DiscreteSeminorm",
@@ -114824,17 +115257,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 7,
+   "T2": 2,
+   "T3": 5,
+   "T4": 6,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 3,
-   "T5": 3
+   "T3": 1,
+   "T4": 4,
+   "T5": 4
   }
  }
 }
