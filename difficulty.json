@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T13:03:48Z",
+ "updated": "2026-12-01T13:06:40Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -12,7 +12,7 @@
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 9,
+   "T3": 8,
    "T4": 13,
    "T5": 14
   }
@@ -255,6 +255,24 @@
    "paper": "subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "score": 49.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "151 tokens; 7 binders; cites 1",
+   "features": {
+    "tokens": 151,
+    "binders": 7,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "score": 50.2,
    "tier": "T3",
@@ -271,24 +289,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
-  },
-  {
-   "id": "Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin",
-   "score": 52.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "184 tokens; 8 binders; cites 0",
-   "features": {
-    "tokens": 184,
-    "binders": 8,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -899,24 +899,6 @@
    "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
-   "score": 49.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "151 tokens; 7 binders; cites 1",
-   "features": {
-    "tokens": 151,
-    "binders": 7,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
    "score": 50.2,
    "tier": "T3",
@@ -1184,12 +1166,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 42 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 41 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 42,
+    "deep": 41,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1303,12 +1285,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 40 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 39 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 40,
+    "deep": 39,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1341,12 +1323,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 40 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 39 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 40,
+    "deep": 39,
     "heavy": [
      "estimate (3"
     ],
@@ -1358,15 +1340,15 @@
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
-   "score": 92.5,
+   "score": 91.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "36 tokens; 2 binders; cites 5; 9 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+   "reason": "36 tokens; 2 binders; cites 5; 8 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
    "features": {
     "tokens": 36,
     "binders": 2,
     "uses": 5,
-    "deep": 9,
+    "deep": 8,
     "heavy": [
      "AM71",
      "equilibrium"
@@ -1379,15 +1361,15 @@
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
-   "score": 95.0,
+   "score": 93.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "147 tokens; 6 binders; cites 5; 1 more unfinished underneath; heavy: equilibrium",
+   "reason": "147 tokens; 6 binders; cites 5; heavy: equilibrium",
    "features": {
     "tokens": 147,
     "binders": 6,
     "uses": 5,
-    "deep": 1,
+    "deep": 0,
     "heavy": [
      "equilibrium"
     ],
@@ -1402,12 +1384,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 39 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 38 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 39,
+    "deep": 38,
     "heavy": [
      "AM71"
     ],
@@ -1422,12 +1404,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 44 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 43 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 44,
+    "deep": 43,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1440,12 +1422,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 46 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 45 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 46,
+    "deep": 45,
     "heavy": [
      "Itô integral"
     ],

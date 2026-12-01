@@ -1005,8 +1005,102 @@ theorem energy_le_lintegral_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
     {ν : Measure (Rd d)} [IsProbabilityMeasure ν] (hνL : ν Lᶜ = 0)
     (hνfin : ∫⁻ z, measurePotential d β ν z ^ 2 < ⊤) :
     ∫⁻ z, measurePotential d β μ z ^ 2 ≤
-      ∫⁻ x, ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z ∂ν := by
-  sorry
+      ∫⁻ x, (∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z) ∂ν := by
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) :=
+    (lowerSemicontinuous_besselKernel hβ).measurable
+  have hpm : ∀ (ρ : Measure (Rd d)) [SFinite ρ], Measurable (measurePotential d β ρ) :=
+    fun ρ _ => (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  have hsym : ∀ z : Rd d, besselKernel d β (-z) = besselKernel d β z := fun z => by
+    simp only [besselKernel, norm_neg]
+  set u := measurePotential d β μ with hu
+  set v := measurePotential d β ν with hv
+  have hum : Measurable u := hpm μ
+  have hvm : Measurable v := hpm ν
+  -- step 1: the cross term `∫ g_β ⋆ μ · g_β ⋆ ν` is `∫ g_β ⋆ (g_β ⋆ μ) dν` (Tonelli, symmetry)
+  have hX : ∫⁻ z, u z * v z =
+      ∫⁻ x, (∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * u z) ∂ν := by
+    calc ∫⁻ z, u z * v z
+        = ∫⁻ z, ∫⁻ x, ENNReal.ofReal (besselKernel d β (x - z)) * u z ∂ν := by
+          refine lintegral_congr fun z => ?_
+          have hm : Measurable fun y => ENNReal.ofReal (besselKernel d β (z - y)) :=
+            hgm.comp (measurable_const.sub measurable_id)
+          rw [hv, measurePotential, mul_comm (u z), ← lintegral_mul_const (u z) hm]
+          refine lintegral_congr fun x => ?_
+          rw [← neg_sub, hsym]
+      _ = ∫⁻ x, (∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * u z) ∂ν :=
+          lintegral_lintegral_swap ((hgm.comp (measurable_snd.sub measurable_fst)).mul
+            (hum.comp measurable_fst)).aemeasurable
+  rw [← hX]
+  -- step 2: the cross term is finite, `u v ≤ u² + v²`
+  have huv : ∀ z, u z * v z ≤ u z ^ 2 + v z ^ 2 := fun z => by
+    rcases le_total (u z) (v z) with h | h
+    · calc u z * v z ≤ v z * v z := by gcongr
+        _ ≤ u z ^ 2 + v z ^ 2 := by rw [← pow_two]; exact le_add_self
+    · calc u z * v z ≤ u z * u z := by gcongr
+        _ ≤ u z ^ 2 + v z ^ 2 := by rw [← pow_two]; exact le_self_add
+  have hXfin : ∫⁻ z, u z * v z < ⊤ := by
+    refine (lintegral_mono huv).trans_lt ?_
+    rw [lintegral_add_left (hum.pow_const 2)]
+    exact ENNReal.add_lt_top.2 ⟨hfin, hνfin⟩
+  -- step 3: energy of the mixture `(1 - t) μ + t ν`
+  have hmix : ∀ t : ℝ≥0, t ≤ 1 →
+      ∫⁻ z, u z ^ 2 ≤ ((1 - t : ℝ≥0) : ℝ≥0∞) ^ 2 * (∫⁻ z, u z ^ 2) +
+        2 * ((1 - t : ℝ≥0) : ℝ≥0∞) * t * (∫⁻ z, u z * v z) + (t : ℝ≥0∞) ^ 2 * ∫⁻ z, v z ^ 2 := by
+    intro t ht
+    set a : ℝ≥0∞ := ((1 - t : ℝ≥0) : ℝ≥0∞)
+    set ρ : Measure (Rd d) := a • μ + (t : ℝ≥0∞) • ν
+    have hρ : IsProbabilityMeasure ρ := ⟨by
+      simp only [ρ, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one, a]
+      rw [← ENNReal.coe_add, tsub_add_cancel_of_le ht, ENNReal.coe_one]⟩
+    have hρL : ρ Lᶜ = 0 := by simp [ρ, hμL, hνL]
+    have hpot : ∀ z, measurePotential d β ρ z = a * u z + t * v z := fun z => by
+      simp only [measurePotential, ρ, lintegral_add_measure, lintegral_smul_measure, hu, hv,
+        smul_eq_mul]
+    have h := hmin ρ hρ hρL
+    simp only [hpot] at h
+    refine h.trans (le_of_eq ?_)
+    have he : ∀ z, (a * u z + t * v z) ^ 2 =
+        a ^ 2 * u z ^ 2 + (2 * a * t * (u z * v z) + (t : ℝ≥0∞) ^ 2 * v z ^ 2) :=
+      fun z => by ring
+    simp only [he]
+    rw [lintegral_add_left ((hum.pow_const 2).const_mul (a ^ 2)), lintegral_add_left
+      (show Measurable fun z => 2 * a * t * (u z * v z) from
+        (hum.mul hvm).const_mul _), lintegral_const_mul _ (hum.pow_const 2),
+      lintegral_const_mul _ (show Measurable fun z => u z * v z from hum.mul hvm),
+      lintegral_const_mul _ (show Measurable fun z => v z ^ 2 from hvm.pow_const 2), add_assoc]
+  -- step 4: first variation, letting `t → 0`
+  obtain ⟨w, hw⟩ : ∃ w : ℝ≥0, ∫⁻ z, u z ^ 2 = w := ⟨_, (ENNReal.coe_toNNReal hfin.ne).symm⟩
+  obtain ⟨x, hx⟩ : ∃ x : ℝ≥0, ∫⁻ z, u z * v z = x := ⟨_, (ENNReal.coe_toNNReal hXfin.ne).symm⟩
+  obtain ⟨y, hy⟩ : ∃ y : ℝ≥0, ∫⁻ z, v z ^ 2 = y := ⟨_, (ENNReal.coe_toNNReal hνfin.ne).symm⟩
+  rw [hw, hx, ENNReal.coe_le_coe, ← NNReal.coe_le_coe]
+  have hreal : ∀ t : ℝ≥0, t ≤ 1 →
+      (w : ℝ) ≤ (1 - (t : ℝ)) ^ 2 * w + 2 * (1 - (t : ℝ)) * t * x + (t : ℝ) ^ 2 * y := by
+    intro t ht1
+    have h := hmix t ht1
+    rw [hw, hx, hy] at h
+    have h' : (w : ℝ≥0∞) ≤ (((1 - t) ^ 2 * w + 2 * (1 - t) * t * x + t ^ 2 * y : ℝ≥0) : ℝ≥0∞) := by
+      push_cast; exact h
+    rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe] at h'
+    simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_ofNat,
+      NNReal.coe_sub ht1, NNReal.coe_one] at h'
+    exact h'
+  by_contra hlt
+  push Not at hlt
+  set t : ℝ := min 1 (((w : ℝ) - x) / (w + y + 1)) with htdef
+  have hwx : 0 < (w : ℝ) - x := by linarith
+  have hden : 0 < (w : ℝ) + y + 1 := by positivity
+  have ht0 : 0 < t := lt_min one_pos (div_pos hwx hden)
+  have ht1 : t ≤ 1 := min_le_left _ _
+  have htle : t * ((w : ℝ) + y + 1) ≤ (w : ℝ) - x :=
+    (le_div_iff₀ hden).1 (min_le_right _ _)
+  have h := hreal ⟨t, ht0.le⟩ (by exact_mod_cast ht1)
+  change (w : ℝ) ≤ (1 - t) ^ 2 * w + 2 * (1 - t) * t * x + t ^ 2 * y at h
+  have hx0 : (0 : ℝ) ≤ x := x.2
+  have hy0 : (0 : ℝ) ≤ y := y.2
+  have hw0 : (0 : ℝ) ≤ w := w.2
+  have key : t * (2 * ((w : ℝ) - x)) ≤ t * (t * ((w : ℝ) + y)) := by nlinarith
+  have key2 : 2 * ((w : ℝ) - x) ≤ t * ((w : ℝ) + y) := le_of_mul_le_mul_left key ht0
+  nlinarith
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii) (p. 276: the
 capacitary potential is `≥ 1` on `A` `C_{k,p}`-a.e., proved by testing against the capacitary
