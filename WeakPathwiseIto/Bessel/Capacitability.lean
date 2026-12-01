@@ -551,6 +551,14 @@ theorem iUnion_monotone {A : ℕ → Set (Rd d)} (hA : Monotone A) :
 
 /-! ### P1.3–P1.5: Choquet capacitability in a closed ball -/
 
+/-- **Subgoal** (P1.3a; closed subsets of the ball are compact in `ℝ^d`): the image of a closed
+subset of `closedBall 0 R` is closed (the ball is closed) and bounded, hence compact. -/
+theorem isCompact_image_ball {R : ℝ} {F : Set (Metric.closedBall (0 : Rd d) R)}
+    (hF : IsClosed F) : IsCompact (Subtype.val '' F) :=
+  Metric.isCompact_of_isClosed_isBounded
+    (Metric.isClosed_closedBall.isClosedMap_subtype_val F hF)
+    (Metric.isBounded_closedBall.subset (Subtype.coe_image_subset _ F))
+
 /-- **Subgoal** (P1.3; `B_{1,2}` as a Choquet capacity on `closedBall 0 R` for the paving of
 closed sets): `S ↦ B_{1,2}(S)` (on the image in `ℝ^d`) is monotone, continuous along increasing
 sequences (P1.2) and along decreasing closed — hence compact — sets (P1.1; the inclusion is

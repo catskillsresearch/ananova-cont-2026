@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:06:22Z",
+ "updated": "2026-12-01T22:08:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 60,
  "counts": {
   "open": 35,
   "blocked": 32,
   "provisional": 12,
-  "done": 1270
+  "done": 1271
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 35,
   "blocked": 24,
   "provisional": 5,
-  "done": 1184
+  "done": 1185
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -6266,7 +6266,7 @@
     "exists_ball_ne_zero"
    ],
    "declKinds": {
-    "theorem": 27,
+    "theorem": 28,
     "def": 1
    },
    "paperGoal": false,
@@ -6296,6 +6296,7 @@
     "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
     "Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le",
     "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+    "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
     "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
     "Bessel.Capacitability::besselCapacity.le_add_of_admissible_off",
     "Bessel.Capacitability::besselCapacity.le_midpoint",
@@ -7084,6 +7085,39 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
+   "label": "isCompact_image_ball",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P1.3a; closed subsets of the ball are compact in `ℝ^d`",
+   "parentGoal": "Bessel.Capacitability",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P1.3a; closed subsets of the ball are compact in `ℝ^d`): the image of a closed subset of `closedBall 0 R` is closed (the ball is closed) and bounded, hence compact.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem29Steps"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.isCompact_image_ball — subgoal of P1.3a; closed subsets of the ball are compact in `ℝ^d` (in Bessel.Capacitability) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
@@ -54530,6 +54564,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
    "kind": "hard"
   },
@@ -60134,6 +60173,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
+   "to": "Bessel.Capacitability",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
    "to": "Bessel.Capacitability",
    "kind": "subgoal"
@@ -60501,6 +60545,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
    "kind": "hard"
   },
   {
@@ -63841,6 +63890,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
    "kind": "hard"
   },
   {
@@ -68546,6 +68600,11 @@
   {
    "from": "Bessel.Theorem29Steps",
    "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
    "kind": "hard"
   },
   {
@@ -103226,6 +103285,10 @@
    "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
   },
   {
+   "from": "Bessel.Capacitability::besselCapacity.isCompact_image_ball",
+   "to": "Bessel.Capacitability"
+  },
+  {
    "from": "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
    "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
   },
@@ -103384,6 +103447,10 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball"
   },
   {
    "from": "Bessel.HittingSteps",
@@ -106480,6 +106547,10 @@
   {
    "from": "Bessel.Theorem29Steps",
    "to": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure"
+  },
+  {
+   "from": "Bessel.Theorem29Steps",
+   "to": "Bessel.Capacitability::besselCapacity.isCompact_image_ball"
   },
   {
    "from": "Bessel.Theorem29Steps",

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:06:22Z  
-**`sorry` occurrences:** 60 · 35 open · 32 blocked · 1270 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 35, 'blocked': 24, 'provisional': 5, 'done': 1184} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:08:06Z  
+**`sorry` occurrences:** 60 · 35 open · 32 blocked · 1271 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 35, 'blocked': 24, 'provisional': 5, 'done': 1185} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -211,6 +211,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Capacitability::besselCapacity.integral_sq_half_sub` | subgoal of P1.2d; parallelogram law in `L²` | 0 |
 | done | `Bessel.Capacitability::besselCapacity.integral_sq_half_sub_le` | subgoal of P1.2e1; the uniform-convexity estimate | 0 |
 | open | `Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure` | subgoal of P1.5a | 1 |
+| done | `Bessel.Capacitability::besselCapacity.isCompact_image_ball` | subgoal of P1.3a; closed subsets of the ball are compact in `ℝ^d` | 0 |
 | open | `Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball` | subgoal of P1.4; Borel sets are analytic for the closed paving of the ball | 1 |
 | done | `Bessel.Capacitability::besselCapacity.le_add_of_admissible_off` | subgoal of P1.2m; admissible off an exceptional set | 0 |
 | done | `Bessel.Capacitability::besselCapacity.le_midpoint` | subgoal of P1.2c; midpoints stay admissible | 0 |
