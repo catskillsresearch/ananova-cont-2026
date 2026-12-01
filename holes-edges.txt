@@ -2364,6 +2364,7 @@ Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto -hard-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
+Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Main.Proposition53Proof
 Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq -hard-> Bessel.HittingSteps
@@ -2859,11 +2860,13 @@ Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero -uses-> B
 Bessel.SecondMoment::brownianHitting.heatKernel_ge -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.heatKernel_ge -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.SecondMoment::brownianHitting.heatKernel_le -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.heatKernel_le -uses-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.SecondMoment::brownianHitting.iInter_near_subset -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.iInter_near_subset -uses-> Bessel.SecondMoment::brownianHitting.measure_visit_pos
 Bessel.SecondMoment::brownianHitting.isOpen_near -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.isOpen_near -uses-> Bessel.SecondMoment::brownianHitting.measure_visit_pos
 Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq -uses-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.SecondMoment::brownianHitting.lintegral_Ioo_heatKernel_sub_le -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_Ioo_heatKernel_sub_le -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
 Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le -hard-> Bessel.SecondMoment

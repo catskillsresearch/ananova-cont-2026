@@ -459,7 +459,26 @@ theorem lintegral_f_B_mul_f_B_le {s t u : ℝ} (hs : 0 < s) (hst : s ≤ t) (htu
         ∂CanonicalWienerSpace.P (T := T) x ≤
       ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
         ∫⁻ z, f z * ∫⁻ z', f z' * ENNReal.ofReal (heatKernel d (u - t) (z' - z)) := by
-  sorry
+  have ht : 0 < t := hs.trans_le hst
+  have hPf : Measurable (heatSemigroup d (u - t) f) := by
+    have hk : Continuous (heatKernel d (u - t)) := by
+      unfold heatKernel; fun_prop
+    refine Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d =>
+      ENNReal.ofReal (heatKernel d (u - t) (p.2 - p.1)) * f p.2) ?_
+    exact (ENNReal.measurable_ofReal.comp (hk.measurable.comp
+      (measurable_snd.sub measurable_fst))).mul (hf.comp measurable_snd)
+  rw [lintegral_B_mul_B_eq ht.le htu huT hf hf x,
+    lintegral_B_eq_heatSemigroup (g := fun z => f z * heatSemigroup d (u - t) f z) ht
+      (htu.le.trans huT) (hf.mul hPf) x, heatSemigroup,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine lintegral_mono fun z => ?_
+  calc ENNReal.ofReal (heatKernel d t (z - x)) * (f z * heatSemigroup d (u - t) f z)
+      ≤ ENNReal.ofReal ((2 * Real.pi * s) ^ (-(d : ℝ) / 2)) *
+          (f z * heatSemigroup d (u - t) f z) := by
+        gcongr; exact heatKernel_le hs hst _
+    _ = _ := by
+        congr 2; simp only [heatSemigroup]; exact lintegral_congr fun z' => mul_comm _ _
+
 
 /-- **Subgoal** (P3.4b4; MP3; P3.4a + Tonelli):
 `𝔼_x Z_ε² = 2 ∫_s^T ∫_t^T 𝔼_x[f_ε(B_t) f_ε(B_u)] du dt`. -/
