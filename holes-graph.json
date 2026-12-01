@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:45:20Z",
+ "updated": "2026-12-01T09:47:52Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 998
+  "done": 999
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 920
+  "done": 921
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 176
+    "theorem": 177
    },
    "paperGoal": false,
    "verified": false,
@@ -8725,6 +8725,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
     "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
     "Sobolev.MemW",
@@ -15213,6 +15214,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.weakType_one_rieszTruncation — subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
+   "label": "weakType_one_rieszTruncation_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70]): weak type `(1,1)` of the truncated Riesz operators on Schwartz `f`, uniformly in `r > 0`: apply T2.6k to `f 1_{B(0, N+1)}`, dominated convergence (T2.6e) as `N → ∞`, and T2.6l0.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.weakType_one_rieszTruncation_schwartz — subgoal of Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
@@ -47685,6 +47720,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "kind": "hard"
   },
@@ -52675,6 +52715,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -75240,6 +75290,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "kind": "hard"
   },
@@ -79150,6 +79205,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "kind": "hard"
   },
@@ -81626,6 +81686,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
    "kind": "hard"
   },
   {
@@ -86091,6 +86156,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz",
    "to": "Bessel.Theorem26Steps"
   },
   {

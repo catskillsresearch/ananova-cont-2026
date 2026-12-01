@@ -3742,6 +3742,63 @@ theorem weak_bound_of_tendsto {X : Type*} [MeasurableSpace X] (μ : Measure X) {
         exact hx M le_rfl
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70]): weak type
+`(1,1)` of the truncated Riesz operators on Schwartz `f`, uniformly in `r > 0`: apply T2.6k to
+`f 1_{B(0, N+1)}`, dominated convergence (T2.6e) as `N → ∞`, and T2.6l0. -/
+theorem weakType_one_rieszTruncation_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ (f : SchwartzMap (Rd d) ℝ) (t : ℝ), 0 < t →
+        ENNReal.ofReal t * volume {x | t < |Real.Gamma (((d : ℝ) + 1) / 2) /
+          Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)|} ≤
+          C * eLpNorm (f : Rd d → ℝ) 1 volume := by
+  obtain ⟨C, hC⟩ := weakType_one_rieszTruncation hd j
+  refine ⟨C, fun r hr f t ht => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K : Rd d → ℝ := fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) with hK
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  set g : ℕ → Rd d → ℝ := fun N => (Metric.ball (0 : Rd d) (N + 1)).indicator f with hg
+  have hgb : ∀ N, BoundedFiniteSupport (g N) volume := by
+    intro N
+    refine ⟨(f.memLp ⊤ volume).indicator
+      (Metric.isOpen_ball (x := (0 : Rd d))).measurableSet.nullMeasurableSet, ?_⟩
+    exact lt_of_le_of_lt (measure_mono Set.support_indicator_subset)
+      (measure_ball_lt_top (x := (0 : Rd d)) (r := N + 1))
+  have hgn : ∀ N, eLpNorm (g N) 1 volume ≤ eLpNorm (f : Rd d → ℝ) 1 volume := fun N =>
+    eLpNorm_indicator_le _ measurableSet_ball.nullMeasurableSet
+  refine weak_bound_of_tendsto volume (F := fun N x => c * ∫ z in S, K z * g N (x - z))
+    (fun x => ?_) (fun N => (hC r hr (g N) (hgb N) t ht).trans (by gcongr; exact hgn N))
+  refine Tendsto.const_mul c ?_
+  have hint : Integrable (fun z => S.indicator K z * f (x - z)) :=
+    (integrable_mul_sub_and_enorm_le (memLp_two_rieszKernel_truncation hd j hr)
+      (f.memLp 2 volume) x).1
+  have hint' : IntegrableOn (fun z => K z * f (x - z)) S volume := by
+    refine (integrable_indicator_iff hSm).1 ?_
+    convert hint using 1
+    funext z; simp only [indicator_mul_left]
+  refine tendsto_integral_of_dominated_convergence (fun z => ‖K z * f (x - z)‖)
+    (fun N => ?_) hint'.norm (fun N => Eventually.of_forall fun z => ?_)
+    (Eventually.of_forall fun z => ?_)
+  · refine ((measurable_rieszKernel j).aestronglyMeasurable.mul ?_)
+    have hm := ((f.memLp ⊤ volume).indicator
+      (Metric.isOpen_ball (x := (0 : Rd d)) (ε := N + 1)).measurableSet.nullMeasurableSet)
+    exact (hm.aestronglyMeasurable.comp_measurePreserving
+      ((volume : Measure (Rd d)).measurePreserving_sub_left x)).restrict
+  · simp only [hg, norm_mul]
+    gcongr
+    by_cases hz : x - z ∈ Metric.ball (0 : Rd d) (N + 1)
+    · rw [indicator_of_mem hz]
+    · rw [indicator_of_notMem hz, norm_zero]; exact norm_nonneg _
+  · refine tendsto_const_nhds.congr' ?_
+    obtain ⟨N, hN⟩ := exists_nat_gt ‖x - z‖
+    filter_upwards [eventually_ge_atTop N] with n hn
+    have : x - z ∈ Metric.ball (0 : Rd d) (n + 1) := by
+      rw [mem_ball_zero_iff]
+      have : (N : ℝ) ≤ n := by exact_mod_cast hn
+      linarith
+    simp only [hg, hK, indicator_of_mem this]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
