@@ -48,7 +48,60 @@ theorem besselCapacity_le_inv_of_ae {G : Set (Rd d)} (hG : IsOpen G) {μ : Measu
     (hge : ∀ᵐ x, x ∈ G →
       W ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 μ z) :
     besselCapacity d 1 2 G ≤ W⁻¹ := by
-  sorry
+  have hWi : W⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.2 hW0.ne'
+  set c : ℝ≥0 := (W⁻¹).toNNReal with hc
+  have hcW : (c : ℝ≥0∞) = W⁻¹ := ENNReal.coe_toNNReal hWi
+  set ν : Measure (Rd d) := c • μ with hν
+  have hPν : ∀ z, measurePotential d 1 ν z = W⁻¹ * measurePotential d 1 μ z := fun z => by
+    simp only [measurePotential, hν, lintegral_smul_measure, ENNReal.smul_def, smul_eq_mul, hcW]
+  set u : Rd d → ℝ≥0∞ := fun x =>
+    ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 μ z with hu
+  have huν : ∀ x, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z =
+      W⁻¹ * u x := fun x => by
+    simp only [hPν, hu]
+    rw [← lintegral_const_mul' _ _ hWi]
+    congr 1 with z
+    ring
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel one_pos).measurable
+  have hPm : Measurable (measurePotential d 1 ν) :=
+    (hGm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  -- the energy of `ν` is `W⁻¹`, so `g_1 ⋆ ν < ∞` a.e.
+  have hEν : ∫⁻ z, measurePotential d 1 ν z ^ 2 = W⁻¹ := by
+    simp only [hPν, mul_pow]
+    rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top hWi), hE, pow_two, mul_assoc,
+      ENNReal.inv_mul_cancel hW0.ne' hWt.ne, mul_one]
+  have hfin : ∀ᵐ z, measurePotential d 1 ν z < ⊤ := by
+    have := ae_lt_top' (hPm.pow_const 2).aemeasurable (by rw [hEν]; exact hWi)
+    filter_upwards [this] with z hz
+    exact lt_top_iff_ne_top.2 fun h => by simp [h] at hz
+  set h : Rd d → ℝ := fun z => (measurePotential d 1 ν z).toReal with hh
+  have hofh : ∀ᵐ z, ENNReal.ofReal (h z) = measurePotential d 1 ν z :=
+    hfin.mono fun z hz => ENNReal.ofReal_toReal hz.ne
+  -- `g_1 ⋆ (g_1 ⋆ ν) ≥ 1` a.e. on `G`, hence everywhere on `G` (S3)
+  have hone : ∀ x ∈ G,
+      1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z := by
+    refine one_le_lintegral_besselKernel_of_ae one_pos hPm hG ?_
+    filter_upwards [hge] with x hx hxG
+    rw [huν, ← ENNReal.inv_mul_cancel hW0.ne' hWt.ne]
+    gcongr
+    exact hx hxG
+  -- so `h = g_1 ⋆ ν` tests `B_{1,2}(G)`, with `‖h‖_2² = W⁻¹`
+  refine iInf_le_of_le h (iInf_le_of_le hPm.ennreal_toReal (iInf_le_of_le
+    (fun z => ENNReal.toReal_nonneg) (iInf_le_of_le ?_ ?_)))
+  · intro x hx
+    simp only [BesselSpace.nonnegPotential, one_ne_zero, ite_false]
+    rw [lintegral_congr_ae (hofh.mono fun z hz => by rw [hz])]
+    exact hone x hx
+  · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
+      ← ENNReal.rpow_mul]
+    simp only [ENNReal.toReal_ofNat]
+    rw [show (1 / 2 * 2 : ℝ) = 1 by norm_num, ENNReal.rpow_one, ← hEν]
+    refine (lintegral_congr_ae ?_).le
+    filter_upwards [hofh] with z hz
+    rw [Real.enorm_of_nonneg ENNReal.toReal_nonneg, hz, ENNReal.rpow_two]
+    exact hPm.ennreal_toReal.aestronglyMeasurable
+
 
 /-- **Subgoal** (P2.1; S4 + P2.1a): a compact `L` of positive volume carries a probability
 measure whose energy is at most `B_{1,2}(int L)⁻¹`. Sketch: take the equilibrium `(μ, W)` of

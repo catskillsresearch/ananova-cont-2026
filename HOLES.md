@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T22:38:19Z  
-**`sorry` occurrences:** 35 · 17 open · 25 blocked · 1297 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 7, 'done': 87} · subgoals {'open': 17, 'blocked': 18, 'provisional': 4, 'done': 1210} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T22:39:16Z  
+**`sorry` occurrences:** 34 · 17 open · 24 blocked · 1298 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 7, 'done': 87} · subgoals {'open': 17, 'blocked': 17, 'provisional': 4, 'done': 1211} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -220,9 +220,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub` | subgoal of P1.2i; potentials are subadditive under perturbation | 0 |
 | done | `Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional` | subgoal of P1.2k; the limit is admissible off the exceptional set | 0 |
 | done | `Bessel.Capacitability::besselCapacity.tendsto_tsum_quarter_pow` | subgoal of P1.2o; geometric tails vanish | 0 |
-| open | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae` | subgoal of P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one` | 1 |
+| done | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae` | subgoal of P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one` | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto` | subgoal of P2.6; S4b | 0 |
-| blocked | `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le` | subgoal of P2.1; S4 + P2.1a | 1 |
+| open | `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le` | subgoal of P2.1; S4 + P2.1a | 1 |
 | blocked | `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` | subgoal of P2.3; P2.1, P2.2a–c | 1 |
 | done | `Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening` | subgoal of P2.5; S4a, P2.4, P2.2d | 0 |
 | done | `Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq` | subgoal of P2.2d | 0 |
@@ -1327,7 +1327,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | done | `Bessel.Capacitability` |  | 0 |  |
-| blocked | `Bessel.FiniteEnergy` |  | 3 | `Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae`, `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` |
+| blocked | `Bessel.FiniteEnergy` |  | 2 | `Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le`, `Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le` |
 | done | `Bessel.HittingSteps` |  | 0 |  |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 4 | `Bessel.FiniteEnergy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
