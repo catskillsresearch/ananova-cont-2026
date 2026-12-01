@@ -1318,7 +1318,22 @@ theorem exists_eLpNorm_tendsto_of_cauchy {Ω : Type*} [MeasurableSpace Ω] {μ :
     {X : ℕ → Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
     (hc : ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ n ≥ N, ∀ m ≥ N, eLpNorm (X n - X m) 2 μ < ε) :
     ∃ I : Ω → ℝ, MemLp I 2 μ ∧ Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0) := by
-  sorry
+  set F : ℕ → Lp ℝ 2 μ := fun n => (hX n).toLp (X n) with hF
+  have hd : ∀ n m, dist (F n) (F m) = (eLpNorm (X n - X m) 2 μ).toReal := by
+    intro n m
+    rw [Lp.dist_def]
+    congr 1
+    exact eLpNorm_congr_ae ((hX n).coeFn_toLp.sub (hX m).coeFn_toLp)
+  have hcs : CauchySeq F := by
+    refine Metric.cauchySeq_iff'.2 fun e he => ?_
+    obtain ⟨N, hN⟩ := hc (ENNReal.ofReal e) (ENNReal.ofReal_pos.2 he)
+    refine ⟨N, fun n hn => ?_⟩
+    rw [hd]
+    exact ENNReal.toReal_lt_of_lt_ofReal (hN n hn N le_rfl)
+  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete hcs
+  refine ⟨L, Lp.memLp L, ?_⟩
+  refine ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' F L).1 hL).congr fun n => ?_
+  exact eLpNorm_congr_ae ((hX n).coeFn_toLp.sub EventuallyEq.rfl)
 
 /-- **Subgoal** (L2.E, density for bounded integrands continuous in time): a bounded adapted
 `H` with continuous paths is the `L²(dℙ ⊗ ds)` limit on `(0, t]` of the elementary integrands

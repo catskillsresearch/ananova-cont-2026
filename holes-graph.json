@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:27:58Z",
+ "updated": "2026-12-01T04:29:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 173,
+ "sorryCount": 172,
  "counts": {
-  "open": 60,
+  "open": 59,
   "blocked": 126,
   "provisional": 17,
-  "done": 827
+  "done": 828
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 59,
   "blocked": 113,
   "provisional": 8,
-  "done": 751
+  "done": 752
  },
  "untagged": [],
  "legend": {
@@ -15617,7 +15617,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 24,
+   "sorryCount": 23,
    "holes": [
     "ae_eq_of_tendsto_eLpNorm",
     "aemeasurable_uncurry_of_isProgressive",
@@ -15634,7 +15634,6 @@
     "lintegral_sup_sq_le",
     "tendsto_lintegral_of_bounded",
     "tendsto_movingAverage",
-    "exists_eLpNorm_tendsto_of_cauchy",
     "exists_elementary_approx_of_continuous",
     "exists_continuous_approx_of_bounded",
     "exists_elementary_approx",
@@ -15733,7 +15732,6 @@
     "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
     "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
@@ -15754,7 +15752,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "24 sorry: ae_eq_of_tendsto_eLpNorm, aemeasurable_uncurry_of_isProgressive, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_energy, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_lintegral_of_bounded, tendsto_movingAverage, exists_eLpNorm_tendsto_of_cauchy, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "23 sorry: ae_eq_of_tendsto_eLpNorm, aemeasurable_uncurry_of_isProgressive, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_energy, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_lintegral_of_bounded, tendsto_movingAverage, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16563,12 +16561,12 @@
     "score": 86.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "53 tokens; 2 binders; cites 10; 17 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+    "reason": "53 tokens; 2 binders; cites 10; 16 more unfinished underneath; heavy: Doob, Borel–Cantelli",
     "features": {
      "tokens": 53,
      "binders": 2,
      "uses": 10,
-     "deep": 17,
+     "deep": 16,
      "heavy": [
       "Doob",
       "Borel–Cantelli"
@@ -16589,10 +16587,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.exists_eLpNorm_tendsto_of_cauchy"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16601,37 +16597,18 @@
    "doc": "**Subgoal** (L2.E, completeness of `L²`): an `L²`-Cauchy sequence has an `L²` limit.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.exists_eLpNorm_tendsto_of_cauchy — subgoal of L2.E, completeness of `L²` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 38.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "109 tokens; 7 binders; cites 0",
-    "features": {
-     "tokens": 109,
-     "binders": 7,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.exists_eLpNorm_tendsto_of_cauchy — subgoal of L2.E, completeness of `L²` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
@@ -16835,7 +16812,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.Theorem52PathSteps"
@@ -19305,12 +19281,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 37 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 36 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 37,
+     "deep": 36,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19550,12 +19526,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 94 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 93 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 94,
+     "deep": 93,
      "heavy": [
       "Itô integral"
      ],
@@ -20982,12 +20958,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 26 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 25 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 26,
+     "deep": 25,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21055,12 +21031,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 36 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 35 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 36,
+     "deep": 35,
      "heavy": [
       "Itô integral"
      ],
@@ -90327,7 +90303,7 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 29,
+   "T3": 28,
    "T4": 25,
    "T5": 4
   },
