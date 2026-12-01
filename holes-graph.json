@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:55:51Z",
+ "updated": "2026-12-01T07:56:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 90,
+ "sorryCount": 89,
  "counts": {
-  "open": 28,
-  "blocked": 72,
+  "open": 29,
+  "blocked": 70,
   "provisional": 18,
-  "done": 947
+  "done": 948
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 28,
-  "blocked": 62,
+  "open": 29,
+  "blocked": 60,
   "provisional": 8,
-  "done": 869
+  "done": 870
  },
  "untagged": [],
  "legend": {
@@ -19291,15 +19291,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 6 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 5 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19538,12 +19538,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 55 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 54 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 55,
+     "deep": 54,
      "heavy": [
       "Itô integral"
      ],
@@ -19920,11 +19920,10 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 16,
+   "sorryCount": 15,
    "holes": [
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
-    "measurableSet_le_exitTime",
     "measurableSet_le_exitTime_of_nonneg",
     "measurable_min_exitTime",
     "measurableSet_le_exitTime_prod",
@@ -20037,13 +20036,12 @@
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "16 sorry: exists_polar_E1, lintegral_stopped_le_potential, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "15 sorry: exists_polar_E1, lintegral_stopped_le_potential, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20116,7 +20114,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20139,7 +20137,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime — subgoal of P53.C, local property of the `L²` integral at `τ_R` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -20302,15 +20299,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.5,
+    "score": 59.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "129 tokens; 5 binders; cites 5; 1 more unfinished underneath",
+    "reason": "129 tokens; 5 binders; cites 5",
     "features": {
      "tokens": 129,
      "binders": 5,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20371,15 +20368,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.8,
+    "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "95 tokens; 3 binders; cites 3; 1 more unfinished underneath",
+    "reason": "95 tokens; 3 binders; cites 3",
     "features": {
      "tokens": 95,
      "binders": 3,
      "uses": 3,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -20931,15 +20928,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 87.2,
+    "score": 85.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 6 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 5 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "Itô integral"
      ],
@@ -21531,7 +21528,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand — subgoal of P53.C, the stopped integrand is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21608,15 +21604,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand_of — subgoal of P53.C, stopping at `τ_R` preserves progressivity (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 23.8,
+    "score": 22.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "32 tokens; 0 binders; cites 1; 3 more unfinished underneath",
+    "reason": "32 tokens; 0 binders; cites 1; 2 more unfinished underneath",
     "features": {
      "tokens": 32,
      "binders": 0,
      "uses": 1,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22382,10 +22378,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.measurableSet_le_exitTime"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22394,11 +22388,10 @@
    "doc": "**Subgoal** (P53.C, `τ_R` is a stopping time): `{t ≤ τ_R} ∈ 𝓕_t` for `t ∈ [0, T]` (it is `⋂_{s < t rational} {|B(s)| < R}` up to the path's continuity).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22416,30 +22409,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.measurableSet_le_exitTime — subgoal of P53.C, `τ_R` is a stopping time (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 54.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "37 tokens; 0 binders; cites 2; heavy: stopping time",
-    "features": {
-     "tokens": 37,
-     "binders": 0,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [
-      "stopping time"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.measurableSet_le_exitTime — subgoal of P53.C, `τ_R` is a stopping time (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg",
@@ -22467,7 +22438,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22490,7 +22461,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurableSet_le_exitTime_of_nonneg — subgoal of P53.C, the stopping time past `T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22564,15 +22534,15 @@
    ],
    "detail": "sorry: proposition_5_3.measurableSet_le_exitTime_prod — subgoal of P53.C, `1_{u ≤ τ_R}` is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 28.2,
+    "score": 26.7,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "67 tokens; 0 binders; cites 1; 2 more unfinished underneath",
+    "reason": "67 tokens; 0 binders; cites 1; 1 more unfinished underneath",
     "features": {
      "tokens": 67,
      "binders": 0,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -22632,15 +22602,15 @@
    ],
    "detail": "sorry: proposition_5_3.measurable_min_exitTime — subgoal of P53.C, the stopped clock is adapted (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 13.7,
+    "score": 12.2,
     "tier": "T1",
     "tierName": "trivial",
-    "reason": "46 tokens; 1 binders; cites 2; 1 more unfinished underneath; looks like bookkeeping",
+    "reason": "46 tokens; 1 binders; cites 2; looks like bookkeeping",
     "features": {
      "tokens": 46,
      "binders": 1,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -92003,15 +91973,15 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
-   "T4": 16,
+   "T3": 8,
+   "T4": 18,
    "T5": 3
   },
   "blocked": {
    "T1": 1,
    "T2": 3,
    "T3": 13,
-   "T4": 27,
+   "T4": 25,
    "T5": 18
   }
  }

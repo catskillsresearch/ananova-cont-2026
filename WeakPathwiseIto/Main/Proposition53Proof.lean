@@ -371,9 +371,33 @@ theorem le_exitTime_iff_rat (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) (ω : Canon
 theorem measurableSet_le_exitTime (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) :
     MeasurableSet[IsItoIntegral.naturalSigma d T t]
       {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
-  have := @le_exitTime_iff_rat
-  have := @itoL2.measurable_path_naturalSigma
-  sorry
+  have he : {ω | ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime (T := T) R ω} =
+      ⋂ n : ℕ, ⋃ m : ℕ, ⋂ q : ℚ, {ω : CanonicalWienerSpace d T | 0 ≤ (q : ℝ) →
+        (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
+          ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1)} := by
+    ext ω
+    simp only [mem_ofPred_eq, mem_iInter, mem_iUnion]
+    exact le_exitTime_iff_rat R ht ω
+  rw [he]
+  refine MeasurableSet.iInter fun n => MeasurableSet.iUnion fun m =>
+    MeasurableSet.iInter fun q => ?_
+  by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1)
+  · have hqt : (q : ℝ) ≤ t := hq.2.trans (by linarith [Nat.one_div_pos_of_nat (α := ℝ) (n := n)])
+    have hm : Measurable[IsItoIntegral.naturalSigma d T t]
+        (fun ω : CanonicalWienerSpace d T => ‖CanonicalWienerSpace.B (q : ℝ) ω‖) :=
+      measurable_norm.comp (itoL2.measurable_path_naturalSigma hq.1 hqt)
+    have hs : {ω : CanonicalWienerSpace d T | 0 ≤ (q : ℝ) → (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
+        ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1)} =
+        {ω | ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1)} := by
+      ext ω; simp only [mem_ofPred_eq]; exact ⟨fun h => h hq.1 hq.2, fun h _ _ => h⟩
+    rw [hs]
+    exact measurableSet_le hm measurable_const
+  · have hs : {ω : CanonicalWienerSpace d T | 0 ≤ (q : ℝ) → (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
+        ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1)} = univ := by
+      ext ω; simp only [mem_ofPred_eq, mem_univ, iff_true]
+      exact fun h1 h2 => absurd ⟨h1, h2⟩ hq
+    rw [hs]
+    exact MeasurableSet.univ
 
 /-- **Subgoal** (P53.C, the stopping time past `T`): `{t ≤ τ_R} ∈ 𝓕_t` for every `t ≥ 0`. For
 `t ≤ T` this is `measurableSet_le_exitTime`; for `t > T` the path is `0` on `(T, t)`, so the event
