@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:16:06Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1211 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1128} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:18:43Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1214 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1131} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -194,6 +194,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_add` | subgoal of Thm 4.2.1 route, M5.1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.P_eq_map_shift` | subgoal of [Fuk93, Thm 4.2.1] route, M4.4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.abs_heatConv_le` | subgoal of O2.7j | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.abs_integral_mul_le_norm_toLp` | subgoal of O2.12b | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_B_zero` | subgoal of Thm 4.2.1 route, M1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le` | subgoal of Thm 4.2.1 route, G3; Chebyshev | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal` | subgoal of Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c | 0 |
@@ -291,12 +292,14 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_heatConv` | subgoal of O2.7k | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top` | subgoal of Thm 4.2.1 route, O4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne` | subgoal of O1.6 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg` | subgoal of [Fuk93, Thm 4.2.1] route, O2.12; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg` | subgoal of [Fuk93, Thm 4.2.1] route, O2.11; our own argument | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` | subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.minimizer_variational` | subgoal of [Fuk93, Thm 4.2.1] route, O2.1; variational inequality | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae` | subgoal of Thm 4.2.1 route, C2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top` | subgoal of Thm 4.2.1 route, C2.2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae` | subgoal of Thm 4.2.1 route, C2.1 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.norm_toLp_heatConv_le` | subgoal of O2.12a | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent` | subgoal of [Fuk93, Thm 4.2.1] route, P4; analytic sets are universally measurable | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet` | subgoal of Thm 4.2.1 route, P4.2; Lusin's theorem [Kechris, *Classical Descriptive Set Theory*, Thm 21.10] | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact` | subgoal of Thm 4.2.1 route, P4.2e | 0 |

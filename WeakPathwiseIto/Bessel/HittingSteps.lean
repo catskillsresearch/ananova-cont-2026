@@ -2840,6 +2840,81 @@ theorem minimizer_integral_sub_heatConv_nonneg {U : Set (Rd d)} {w : Rd d → �
   exact setIntegral_nonneg measurableSet_Ioc fun s hs =>
     mul_nonneg (Real.exp_pos _).le (hE0 s hs.1)
 
+/-- **Subgoal** (O2.12a): `P_s` is an `L²` contraction on continuous compactly supported
+functions (Plancherel, O2.7, `|e^{-2π² s|ξ|²}| ≤ 1`). -/
+theorem norm_toLp_heatConv_le {s : ℝ} (hs : 0 < s) {φ : Rd d → ℝ} (hφ : Continuous φ)
+    (hφc : HasCompactSupport φ)
+    (hm : MemLp (fun y => ∫ z, heatKernel d s (z - y) * φ z) 2 volume) (h2 : MemLp φ 2 volume) :
+    ‖(hm.ofReal (K := ℂ)).toLp _‖ ≤ ‖(h2.ofReal (K := ℂ)).toLp _‖ := by
+  have hi := hφ.integrable_of_hasCompactSupport (μ := volume) hφc
+  rw [← Lp.norm_fourier_eq, ← Lp.norm_fourier_eq ((h2.ofReal (K := ℂ)).toLp _)]
+  refine Lp.norm_le_norm_of_ae_le ?_
+  filter_upwards [fourier_L2_heatConv hs hi hm, fourier_ae_eq_L2 hi.ofReal (h2.ofReal (K := ℂ))]
+    with ξ e1 e2
+  rw [e1, ← e2, norm_mul]
+  refine mul_le_of_le_one_left (norm_nonneg _) ?_
+  rw [← Complex.ofReal_neg, ← Complex.ofReal_exp, Complex.norm_real,
+    Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_le_one_iff]
+  have : 0 ≤ 2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2 := by positivity
+  linarith
+
+/-- **Subgoal** (O2.12b): Cauchy–Schwarz, `|∫ f g| ≤ ‖f‖₂ ‖g‖₂`. -/
+theorem abs_integral_mul_le_norm_toLp {f g : Rd d → ℝ} (hf : MemLp f 2 volume)
+    (hg : MemLp g 2 volume) :
+    |∫ x, f x * g x| ≤ ‖(hf.ofReal (K := ℂ)).toLp _‖ * ‖(hg.ofReal (K := ℂ)).toLp _‖ := by
+  have h1 : @inner ℂ _ _ ((hf.ofReal (K := ℂ)).toLp _) ((hg.ofReal (K := ℂ)).toLp _) =
+      ((∫ x, f x * g x : ℝ) : ℂ) := by
+    rw [MeasureTheory.L2.inner_def, ← integral_complex_ofReal]
+    refine integral_congr_ae ?_
+    filter_upwards [(hf.ofReal (K := ℂ)).coeFn_toLp, (hg.ofReal (K := ℂ)).coeFn_toLp]
+      with x h1 h2
+    rw [h1, h2, RCLike.inner_apply]
+    simp only [RCLike.conj_ofReal]
+    push_cast
+    exact mul_comm _ _
+  have := norm_inner_le_norm (𝕜 := ℂ) ((hf.ofReal (K := ℂ)).toLp _)
+    ((hg.ofReal (K := ℂ)).toLp _)
+  rwa [h1, Complex.norm_real, Real.norm_eq_abs] at this
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.12; our own argument): the obstacle minimizer is
+`≥ 0` a.e.
+
+Sketch: by O2.11, `∫ w φ ≥ e^{-t} ∫ w P_t φ ≥ -e^{-t} ‖w‖₂ ‖φ‖₂` (O2.12a, O2.12b) for every
+`t > 0`; let `t → ∞` and apply O2.3. -/
+theorem minimizer_ae_nonneg {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
+    (hW : IsWeakGradient w W) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) :
+    0 ≤ᵐ[volume] w := by
+  obtain ⟨hw2, -⟩ := memLp_two_pair_of_energyOne hW hE
+  refine ae_nonneg_of_integral_mul_nonneg hw2 fun φ hφ hφc hφ0 => ?_
+  have h2 : MemLp φ 2 volume := hφ.continuous.memLp_of_hasCompactSupport hφc
+  set M := ‖(hw2.ofReal (K := ℂ)).toLp _‖ * ‖(h2.ofReal (K := ℂ)).toLp _‖
+  -- `∫ w φ ≥ e^{-t} ∫ w P_t φ ≥ -e^{-t} M` for every `t > 0`
+  have hlow : ∀ t : ℝ, 0 < t → -(Real.exp (-t) * M) ≤ ∫ x, w x * φ x := by
+    intro t ht
+    obtain ⟨-, hm⟩ := heatConv_facts_of_compact ht hφ.continuous hφc
+    have hkey := minimizer_integral_sub_heatConv_nonneg hW hw hmin hE ht hφ hφc hφ0
+    have i1 : Integrable (fun x => w x * φ x) := hw2.integrable_mul h2
+    have i2 : Integrable (fun x => w x * ∫ z, heatKernel d t (z - x) * φ z) :=
+      hw2.integrable_mul hm
+    have e : ∫ x, w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z) =
+        (∫ x, w x * φ x) - Real.exp (-t) * ∫ x, w x * ∫ z, heatKernel d t (z - x) * φ z := by
+      rw [← integral_const_mul, ← integral_sub i1 (i2.const_mul _)]
+      congr 1 with x; ring
+    have hb := (abs_integral_mul_le_norm_toLp hw2 hm).trans
+      (mul_le_mul_of_nonneg_left (norm_toLp_heatConv_le ht hφ.continuous hφc hm h2)
+        (norm_nonneg _))
+    rw [e] at hkey
+    have := neg_abs_le (∫ x, w x * ∫ z, heatKernel d t (z - x) * φ z)
+    have hpos := Real.exp_pos (-t)
+    nlinarith
+  -- let `t → ∞`
+  have hlim : Tendsto (fun t : ℝ => -(Real.exp (-t) * M)) atTop (𝓝 0) := by
+    have := (Real.tendsto_exp_neg_atTop_nhds_zero.mul_const M).neg
+    simpa using this
+  exact le_of_tendsto hlim ((eventually_gt_atTop (0 : ℝ)).mono hlow)
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
