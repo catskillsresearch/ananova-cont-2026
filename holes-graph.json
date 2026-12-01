@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T20:18:43Z",
+ "updated": "2026-12-01T20:24:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 34,
+ "sorryCount": 47,
  "counts": {
-  "open": 18,
-  "blocked": 23,
-  "provisional": 12,
+  "open": 21,
+  "blocked": 33,
+  "provisional": 13,
   "done": 1214
  },
  "goalCounts": {
@@ -15,9 +15,9 @@
   "done": 83
  },
  "subgoalCounts": {
-  "open": 18,
-  "blocked": 16,
-  "provisional": 4,
+  "open": 21,
+  "blocked": 26,
+  "provisional": 5,
   "done": 1131
  },
  "untagged": [],
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 10 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 17 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 10,
+     "deep": 17,
      "heavy": [
       "AM71"
      ],
@@ -1903,12 +1903,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 11 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 18 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 11,
+     "deep": 18,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 13 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 20 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 13,
+     "deep": 20,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 15 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 22 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 15,
+     "deep": 22,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6253,8 +6253,15 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
-   "sorryCount": 4,
+   "sorryCount": 11,
    "holes": [
+    "memLp_two_heatKernel",
+    "integrable_heatKernel_mul_of_memLp",
+    "memLp_two_heatConv_of_memLp",
+    "integrable_prod_heatKernel",
+    "integral_mul_heatConv_comm",
+    "minimizer_heatConv_le",
+    "heatSemigroup_ofReal_eq",
     "minimizer_supermedian",
     "exists_isOneExcessive_majorant",
     "lintegral_eqPotT_sq_le",
@@ -6262,7 +6269,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 127
+    "theorem": 134
    },
    "paperGoal": false,
    "verified": false,
@@ -6316,6 +6323,7 @@
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal",
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
     "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
@@ -6328,6 +6336,8 @@
     "Bessel.HittingSteps::brownianHitting.integrable_heatConv",
     "Bessel.HittingSteps::brownianHitting.integrable_heatKernel",
     "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex",
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+    "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
     "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
     "Bessel.HittingSteps::brownianHitting.integral_Ioc_mul_exp_neg",
     "Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier",
@@ -6337,6 +6347,7 @@
     "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
     "Bessel.HittingSteps::brownianHitting.integral_mul_eq_fourier_of_compact",
     "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+    "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
     "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier",
     "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
@@ -6371,9 +6382,12 @@
     "Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded",
     "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
     "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
     "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
     "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
     "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+    "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
     "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
     "Bessel.HittingSteps::brownianHitting.minimizer_variational",
@@ -6412,10 +6426,17 @@
    "blockers": [
     "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+    "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+    "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+    "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
     "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
    ],
-   "detail": "4 sorry: minimizer_supermedian, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt"
+   "detail": "11 sorry: memLp_two_heatKernel, integrable_heatKernel_mul_of_memLp, memLp_two_heatConv_of_memLp, integrable_prod_heatKernel, integral_mul_heatConv_comm, minimizer_heatConv_le, heatSemigroup_ofReal_eq, minimizer_supermedian, exists_isOneExcessive_majorant, lintegral_eqPotT_sq_le, exists_open_lintegral_eqPotT_lt"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -7321,15 +7342,15 @@
    ],
    "detail": "sorry: brownianHitting.exists_isOneExcessive_majorant — subgoal of Thm 4.2.1 route, O5 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 47.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "91 tokens; 4 binders; cites 4",
+    "score": 57.7,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "91 tokens; 4 binders; cites 4; 7 more unfinished underneath",
     "features": {
      "tokens": 91,
      "binders": 4,
      "uses": 4,
-     "deep": 0,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7455,15 +7476,15 @@
    ],
    "detail": "sorry: brownianHitting.exists_open_lintegral_eqPotT_lt — subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 64.0,
+    "score": 74.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "60 tokens; 2 binders; cites 2; 2 more unfinished underneath; heavy: equilibrium",
+    "reason": "60 tokens; 2 binders; cites 2; 9 more unfinished underneath; heavy: equilibrium",
     "features": {
      "tokens": 60,
      "binders": 2,
      "uses": 2,
-     "deep": 2,
+     "deep": 9,
      "heavy": [
       "equilibrium"
      ],
@@ -8103,6 +8124,64 @@
    "detail": "proved: brownianHitting.heatSemigroup_le_maximal — subgoal of Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "label": "heatSemigroup_ofReal_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.heatSemigroup_ofReal_eq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.15; bookkeeping): for `w ∈ L²` with `w ≥ 0` a.e., the `[0, ∞]`-valued semigroup of `ofReal ∘ w` is `ofReal` of the real one, `P_t (ofReal ∘ w)(y) = ofReal (∫ p_t(z - y) w(z) dz)` (`ofReal_integral_eq_lintegral_ofReal`, O2.13b).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp"
+   ],
+   "detail": "sorry: brownianHitting.heatSemigroup_ofReal_eq — subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 26.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "78 tokens; 2 binders; cites 1; 1 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "features": {
+     "tokens": 78,
+     "binders": 2,
+     "uses": 1,
+     "deep": 1,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "label": "hitAfter_eq_preimage_shift",
    "kind": "subgoal",
@@ -8542,6 +8621,120 @@
    "detail": "proved: brownianHitting.integrable_heatKernel_complex — subgoal of O2.7d, bookkeeping (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "label": "integrable_heatKernel_mul_of_memLp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13b",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.integrable_heatKernel_mul_of_memLp"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13b): for `w ∈ L²`, `z ↦ p_s(z - y) w(z)` is integrable (Cauchy–Schwarz with O2.13a translated by `y`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
+   ],
+   "detail": "sorry: brownianHitting.integrable_heatKernel_mul_of_memLp — subgoal of [Fuk93, Thm 4.2.1] route, O2.13b (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 34.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "53 tokens; 1 binders; cites 1; cites literature/standard",
+    "features": {
+     "tokens": 53,
+     "binders": 1,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "label": "integrable_prod_heatKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13d",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.integrable_prod_heatKernel"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13d): integrability on `ℝ^d × ℝ^d` of `(x, z) ↦ w(x) p_s(z - x) φ(z)` for `w ∈ L²` and continuous compactly supported `φ` (Tonelli: the iterated integral of the absolute value is `∫ |w| P_s|φ| ≤ ‖w‖₂ ‖P_s|φ|‖₂`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.integrable_prod_heatKernel — subgoal of [Fuk93, Thm 4.2.1] route, O2.13d (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 39.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "85 tokens; 1 binders; cites 1; cites literature/standard",
+    "features": {
+     "tokens": 85,
+     "binders": 1,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "label": "integrable_weight_conj_mul_fourier",
    "kind": "subgoal",
@@ -8872,6 +9065,65 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.integral_mul_fderiv_of_isWeakDerivative — subgoal of [Fuk93, Thm 4.2.1] route, O2.2; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "label": "integral_mul_heatConv_comm",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s`",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.integral_mul_heatConv_comm"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s`): for `w ∈ L²` and continuous compactly supported `φ`, `∫ w P_s φ = ∫ (P_s w) φ` (Fubini, O2.13d, and `p_s(z - x) = p_s(x - z)`, O2.7c).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm",
+    "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel"
+   ],
+   "detail": "sorry: brownianHitting.integral_mul_heatConv_comm — subgoal of [Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s` (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 34.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "95 tokens; 4 binders; cites 2; cites literature/standard; looks like bookkeeping",
+    "features": {
+     "tokens": 95,
+     "binders": 4,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": true
+    }
+   }
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier",
@@ -9404,15 +9656,15 @@
    ],
    "detail": "sorry: brownianHitting.lintegral_eqPotT_sq_le — subgoal of Thm 4.2.1 route, G1 (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 27.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "36 tokens; 1 binders; cites 2; 1 more unfinished underneath",
+    "score": 37.5,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "36 tokens; 1 binders; cites 2; 8 more unfinished underneath",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 1,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -10168,6 +10420,119 @@
    "detail": "proved: brownianHitting.memLp_two_heatConv — subgoal of O2.7k (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "label": "memLp_two_heatConv_of_memLp",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13c",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.memLp_two_heatConv_of_memLp"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13c): `P_s` maps `L²` into `L²` (Young's inequality `‖p_s ⋆ w‖₂ ≤ ‖p_s‖₁ ‖w‖₂`, `lintegral_rpow_conv_le` with `q = 2`, `∫ p_s = 1`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp"
+   ],
+   "detail": "sorry: brownianHitting.memLp_two_heatConv_of_memLp — subgoal of [Fuk93, Thm 4.2.1] route, O2.13c (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 37.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "51 tokens; 2 binders; cites 1; 1 more unfinished underneath; cites literature/standard",
+    "features": {
+     "tokens": 51,
+     "binders": 2,
+     "uses": 1,
+     "deep": 1,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "label": "memLp_two_heatKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13a",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.memLp_two_heatKernel"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13a): the heat kernel is in `L²` (bounded by `(2πs)^{-d/2}` and integrable, O2.7e).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.memLp_two_heatKernel — subgoal of [Fuk93, Thm 4.2.1] route, O2.13a (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 26.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "29 tokens; 1 binders; cites 0; cites literature/standard",
+    "features": {
+     "tokens": 29,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "label": "memLp_two_of_energyOne_lt_top",
    "kind": "subgoal",
@@ -10283,6 +10648,68 @@
    "detail": "proved: brownianHitting.minimizer_ae_nonneg — subgoal of [Fuk93, Thm 4.2.1] route, O2.12; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "label": "minimizer_heatConv_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.minimizer_heatConv_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality): the obstacle minimizer satisfies `e^{-t} P_t w ≤ w` a.e. Sketch: `f = w - e^{-t} P_t w ∈ L²` (O2.13c); for smooth compactly supported `φ ≥ 0`, `∫ f φ = ∫ w (φ - e^{-t} P_t φ) ≥ 0` (O2.13, O2.11); conclude by O2.3.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+    "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+    "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp"
+   ],
+   "detail": "sorry: brownianHitting.minimizer_heatConv_le — subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 69.8,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "131 tokens; 5 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
+    "features": {
+     "tokens": 131,
+     "binders": 5,
+     "uses": 4,
+     "deep": 3,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
    "label": "minimizer_integral_sub_heatConv_nonneg",
    "kind": "subgoal",
@@ -10357,28 +10784,35 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Appendix.HeatKernel",
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+    "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+    "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+    "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
     "Main.IsItoIntegral",
     "Sobolev.IsWeakGradient"
    ],
-   "blockers": [],
+   "blockers": [
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+    "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le"
+   ],
    "detail": "sorry: brownianHitting.minimizer_supermedian — subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction (in Bessel.HittingSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "136 tokens; 5 binders; cites 0; cites literature/standard",
+    "score": 73.7,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "136 tokens; 5 binders; cites 4; 5 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 136,
      "binders": 5,
-     "uses": 0,
-     "deep": 0,
+     "uses": 4,
+     "deep": 5,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -11362,15 +11796,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 51.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "32 tokens; 1 binders; cites 5; 3 more unfinished underneath; cites literature/standard",
+    "score": 61.8,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "32 tokens; 1 binders; cites 5; 10 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 32,
      "binders": 1,
      "uses": 5,
-     "deep": 3,
+     "deep": 10,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -11746,15 +12180,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 52.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 8 more unfinished underneath; cites literature/standard",
+    "score": 55.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "26 tokens; 0 binders; cites 4; 15 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 8,
+     "deep": 15,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -20719,12 +21153,18 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
+   "sorryCount": 7,
    "holes": [
-    "proof"
+    "proof_zero",
+    "potential_sub_approx_ae",
+    "besselCapacity_superlevel_approx_le",
+    "tsum_besselCapacity_superlevel_lt_top",
+    "isLebesguePoint_of_not_mem_limsup",
+    "nonLebesgue_subset_limsup",
+    "proof_pos"
    ],
    "declKinds": {
-    "theorem": 12
+    "theorem": 19
    },
    "paperGoal": false,
    "verified": false,
@@ -20738,16 +21178,23 @@
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
     "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
     "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
     "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
     "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
+    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+    "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+    "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
     "Sobolev.HardyLittlewood",
     "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le",
@@ -20758,9 +21205,16 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.proof"
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+    "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+    "Bessel.Theorem29Steps::theorem_2_9.proof",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+    "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
    ],
-   "detail": "1 sorry: proof"
+   "detail": "7 sorry: proof_zero, potential_sub_approx_ae, besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, isLebesguePoint_of_not_mem_limsup, nonLebesgue_subset_limsup, proof_pos"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -20797,6 +21251,66 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_9.besselCapacity_maximal_superlevel_le — subgoal of Theorem 2.9, capacitary weak-type estimate (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "label": "besselCapacity_superlevel_approx_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.3, capacity of one superlevel set",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.besselCapacity_superlevel_approx_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.3, capacity of one superlevel set): with `S_j = {M_1(g_k ⋆ f - g_k ⋆ f_j) > 2^{-j}}` and `‖f - f_j‖_p ≤ 4^{-j}`, `B_{k,p}(S_j) ≤ C (2^{-p})^j` (T9.2, `M_1` depends only on the a.e. class, and `besselCapacity_maximal_superlevel_le`: `C 2^{jp} 4^{-jp} = C (2^{-p})^j`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
+    "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
+    "Sobolev.MemW"
+   ],
+   "blockers": [
+    "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae"
+   ],
+   "detail": "sorry: theorem_2_9.besselCapacity_superlevel_approx_le — subgoal of Theorem 2.9, T9.3, capacity of one superlevel set (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 40.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "162 tokens; 4 binders; cites 3; looks like bookkeeping",
+    "features": {
+     "tokens": 162,
+     "binders": 4,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
@@ -20982,6 +21496,62 @@
    "detail": "proved: theorem_2_9.isLebesguePoint_congr_ae — subgoal of Theorem 2.9, Lebesgue points depend only on the a.e. class (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "label": "isLebesguePoint_of_not_mem_limsup",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.isLebesguePoint_of_not_mem_limsup"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.5, Lebesgue points off the limsup): if `x ∉ limsup S_j` then eventually `M_1(g_k ⋆ f - F_j)(x) ≤ 2^{-j} → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a Lebesgue point of `g_k ⋆ f` (`isLebesguePoint_of_tendsto_maximal`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_9.isLebesguePoint_of_not_mem_limsup — subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 34.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "102 tokens; 2 binders; cites 1",
+    "features": {
+     "tokens": 102,
+     "binders": 2,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "label": "isLebesguePoint_of_tendsto_maximal",
    "kind": "subgoal",
@@ -21128,6 +21698,121 @@
    "detail": "proved: theorem_2_9.localMaximal_potential_le — subgoal of Theorem 2.9, maximal function of a potential (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "label": "nonLebesgue_subset_limsup",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.6, inclusion",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.nonLebesgue_subset_limsup"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.6, inclusion): if `F = g_k ⋆ f` a.e., every non-Lebesgue point of `F` lies in `limsup S_j` (T9.5 and `isLebesguePoint_congr_ae`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [
+    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup"
+   ],
+   "detail": "sorry: theorem_2_9.nonLebesgue_subset_limsup — subgoal of Theorem 2.9, T9.6, inclusion (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 38.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "106 tokens; 2 binders; cites 2",
+    "features": {
+     "tokens": 106,
+     "binders": 2,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "label": "potential_sub_approx_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.2, linearity",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.potential_sub_approx_ae"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.2, linearity): for `k ≥ 1`, `f ∈ L^p` and continuous compactly supported `f_j`, `g_k ⋆ f - g_k ⋆ f_j = g_k ⋆ (f - f_j)` a.e. (T1.6a, `f_j ∈ L^p`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [],
+   "detail": "sorry: theorem_2_9.potential_sub_approx_ae — subgoal of Theorem 2.9, T9.2, linearity (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 12.3,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "80 tokens; 0 binders; cites 1; looks like bookkeeping",
+    "features": {
+     "tokens": 80,
+     "binders": 0,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof",
    "label": "proof",
    "kind": "subgoal",
@@ -21137,10 +21822,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.proof"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21153,18 +21836,120 @@
     "Classical.choice",
     "Quot.sound"
    ],
+   "status": "provisional",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [
+    "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+    "Bessel.Theorem29Steps::theorem_2_9.proof_zero"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "label": "proof_pos",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.7, case `k ≥ 1`",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.proof_pos"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.7, case `k ≥ 1`): `F = g_k ⋆ f` a.e. (`exists_potential_rep`), `f_j` from `exists_continuous_approx`, `F_j = g_k ⋆ f_j` continuous (`continuous_potential`); `limsup S_j` is null (T9.4, `isNull_limsup_of_summable`) and contains the non-Lebesgue points of `F` (T9.6); conclude by monotonicity of the capacity.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.mono",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
+    "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
+    "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
+    "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
+    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+    "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [
+    "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+    "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
+   ],
+   "detail": "sorry: theorem_2_9.proof_pos — subgoal of Theorem 2.9, T9.7, case `k ≥ 1` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 29.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "59 tokens; 0 binders; cites 7; 3 more unfinished underneath; looks like bookkeeping",
+    "features": {
+     "tokens": 59,
+     "binders": 0,
+     "uses": 7,
+     "deep": 3,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "label": "proof_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.1, case `k = 0`",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.proof_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.1, case `k = 0`): `F ∈ L^p` is locally integrable, so its non-Lebesgue points form a Lebesgue-null set (`volume_nonLebesgue_eq_zero`), which is `(0, p)`-null (`isNull_zero_of_volume_eq_zero`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem26",
-    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-    "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
-    "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
-    "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
-    "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
     "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
     "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
     "Sobolev.HardyLittlewood",
@@ -21173,20 +21958,78 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: theorem_2_9.proof_zero — subgoal of Theorem 2.9, T9.1, case `k = 0` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 49.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "54 tokens; 0 binders; cites 9; assembly step",
+    "score": 27.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "59 tokens; 0 binders; cites 2",
     "features": {
-     "tokens": 54,
+     "tokens": 59,
      "binders": 0,
-     "uses": 9,
+     "uses": 2,
      "deep": 0,
      "heavy": [],
      "cite": false,
-     "assembly": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+   "label": "tsum_besselCapacity_superlevel_lt_top",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.9, T9.4, summability",
+   "parentGoal": "Bessel.Theorem29Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.9, T9.4, summability): the capacities of the `S_j` of T9.3 have a finite sum (geometric series with ratio `2^{-p} < 1`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.NonnegPotentialBasic",
+    "Bessel.Theorem26",
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+    "Sobolev.HardyLittlewood",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.LocalMaximalFunction",
+    "Sobolev.MemW"
+   ],
+   "blockers": [
+    "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le"
+   ],
+   "detail": "sorry: theorem_2_9.tsum_besselCapacity_superlevel_lt_top — subgoal of Theorem 2.9, T9.4, summability (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 44.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "144 tokens; 3 binders; cites 1; 1 more unfinished underneath",
+    "features": {
+     "tokens": 144,
+     "binders": 3,
+     "uses": 1,
+     "deep": 1,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
      "light": false
     }
    }
@@ -25713,12 +26556,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 17 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 24 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 17,
+     "deep": 24,
      "heavy": [
       "Itô integral"
      ],
@@ -27085,12 +27928,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 11 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 18 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 11,
+     "deep": 18,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -46885,6 +47728,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -46945,6 +47793,16 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -46986,6 +47844,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -47160,6 +48023,16 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -47171,6 +48044,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -51125,6 +52003,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -51185,6 +52068,16 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -51226,6 +52119,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -51400,6 +52298,16 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -51411,6 +52319,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -51635,6 +52548,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -51660,6 +52578,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -51680,7 +52603,32 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -52546,6 +53494,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mono",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.mono",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "kind": "uses"
   },
   {
@@ -55075,6 +56028,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -55135,6 +56093,16 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -55176,6 +56144,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -55350,6 +56323,16 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -55361,6 +56344,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -55919,6 +56907,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -56220,6 +57213,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier",
    "kind": "uses"
   },
@@ -56294,6 +57292,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.heatKernel_sub_comm",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -56336,6 +57339,16 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
    "kind": "uses"
   },
   {
@@ -56479,6 +57492,31 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -56576,6 +57614,16 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "uses"
   },
   {
@@ -56969,6 +58017,26 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -56995,6 +58063,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_variational",
    "kind": "uses"
   },
@@ -57004,6 +58077,21 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -57011,6 +58099,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "uses"
   },
   {
@@ -58605,6 +59698,11 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -58630,6 +59728,11 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -58650,7 +59753,32 @@
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -58695,6 +59823,11 @@
   },
   {
    "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -58720,6 +59853,11 @@
   },
   {
    "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -58740,7 +59878,32 @@
   },
   {
    "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -58975,6 +60138,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -59035,6 +60203,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -59076,6 +60254,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -59250,6 +60433,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -59261,6 +60454,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -61694,6 +62892,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -62735,7 +63938,17 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "uses"
   },
   {
@@ -62750,7 +63963,7 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "kind": "uses"
   },
   {
@@ -62760,7 +63973,7 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "kind": "uses"
   },
   {
@@ -62770,7 +63983,7 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "kind": "uses"
   },
   {
@@ -62780,7 +63993,17 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
    "kind": "uses"
   },
   {
@@ -62790,7 +64013,7 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
    "kind": "uses"
   },
   {
@@ -62800,7 +64023,7 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "kind": "uses"
   },
   {
@@ -62810,13 +64033,33 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
    "kind": "uses"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
    "to": "Bessel.Theorem29Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
@@ -62834,13 +64077,43 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+   "to": "Bessel.Theorem29Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
    "to": "Bessel.Theorem29Steps",
    "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
    "kind": "uses"
   },
   {
@@ -63145,6 +64418,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -63205,6 +64483,16 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -63246,6 +64534,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -63420,6 +64713,16 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -63431,6 +64734,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -65945,6 +67253,11 @@
   },
   {
    "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -66005,6 +67318,16 @@
   },
   {
    "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -66046,6 +67369,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -66220,6 +67548,16 @@
   },
   {
    "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -66231,6 +67569,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -81620,6 +82963,11 @@
   },
   {
    "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -81645,6 +82993,11 @@
   },
   {
    "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -81665,7 +83018,32 @@
   },
   {
    "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -81870,6 +83248,11 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -81895,6 +83278,11 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -81915,7 +83303,32 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -82535,6 +83948,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "kind": "hard"
   },
@@ -82595,6 +84013,16 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "kind": "hard"
   },
@@ -82636,6 +84064,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "kind": "hard"
   },
   {
@@ -82810,6 +84243,16 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "kind": "hard"
   },
@@ -82821,6 +84264,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
    "kind": "hard"
   },
   {
@@ -84685,6 +86133,11 @@
   },
   {
    "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -84710,6 +86163,11 @@
   },
   {
    "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -84730,7 +86188,32 @@
   },
   {
    "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -85011,6 +86494,11 @@
   {
    "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
    "to": "Bessel.Theorem29Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
    "kind": "uses"
   },
   {
@@ -86325,6 +87813,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
    "kind": "hard"
   },
@@ -86350,6 +87843,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
    "kind": "hard"
   },
@@ -86370,7 +87868,32 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
    "kind": "hard"
   },
   {
@@ -94485,11 +96008,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Appendix.HeatKernel",
-   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
    "from": "Appendix.HeatKernel",
@@ -95621,11 +97144,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.BesselCapacity",
-   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -95710,6 +97233,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -96868,6 +98395,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "to": "Bessel.HittingSteps"
   },
@@ -96997,6 +98528,10 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier"
   },
   {
@@ -97050,6 +98585,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
@@ -97116,6 +98655,18 @@
    "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg"
   },
@@ -97162,6 +98713,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier",
@@ -97324,6 +98879,14 @@
    "to": "Bessel.HittingSteps::brownianHitting.heatConv_facts_of_compact"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant"
   },
@@ -97333,11 +98896,19 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
    "to": "Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg",
+   "to": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
@@ -97785,6 +99356,10 @@
   },
   {
    "from": "Bessel.Theorem26",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae"
+  },
+  {
+   "from": "Bessel.Theorem26",
    "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
   },
   {
@@ -98013,11 +99588,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.Theorem26Steps",
-   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -99597,7 +101172,11 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
@@ -99605,43 +101184,67 @@
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.continuous_potential",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero",
-   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero"
   },
   {
    "from": "Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le",
    "to": "Bessel.Theorem29Steps"
   },
   {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le"
+  },
+  {
    "from": "Bessel.Theorem29Steps::theorem_2_9.proof",
    "to": "Bessel.Theorem29Steps"
   },
   {
-   "from": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
    "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.proof_zero",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_pos"
+  },
+  {
+   "from": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.proof_zero"
   },
   {
    "from": "Bessel.WienerLawExists",
@@ -99913,11 +101516,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Bessel.WienerLawExists",
-   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
    "from": "Bessel.WienerLawExists",
@@ -100565,11 +102168,11 @@
   },
   {
    "from": "Main.IsItoIntegral",
-   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel"
   },
   {
    "from": "Main.IsItoIntegral",
-   "to": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian"
+   "to": "Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top"
   },
   {
    "from": "Main.IsItoIntegral",
@@ -105645,6 +107248,10 @@
   },
   {
    "from": "Sobolev.HardyLittlewood",
+   "to": "Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae"
+  },
+  {
+   "from": "Sobolev.HardyLittlewood",
    "to": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero"
   },
   {
@@ -107982,17 +109589,17 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 8,
+   "T1": 1,
+   "T2": 4,
+   "T3": 7,
    "T4": 9,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 2,
-   "T3": 3,
-   "T4": 5,
+   "T2": 5,
+   "T3": 5,
+   "T4": 10,
    "T5": 6
   }
  }

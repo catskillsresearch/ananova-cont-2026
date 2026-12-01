@@ -506,20 +506,102 @@ theorem isLebesguePoint_of_tendsto_maximal {F : Rd d → ℝ} {Fj : ℕ → Rd d
     · push Not at h0
       exact hzero 0 h0
 
-/-- **Subgoal** (Theorem 2.9, assembly; same statement as `theorem_2_9`). -/
-theorem proof (d k : ℕ) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
+/-- **Subgoal** (Theorem 2.9, T9.1, case `k = 0`): `F ∈ L^p` is locally integrable, so its
+non-Lebesgue points form a Lebesgue-null set (`volume_nonLebesgue_eq_zero`), which is
+`(0, p)`-null (`isNull_zero_of_volume_eq_zero`). -/
+theorem proof_zero {k : ℕ} (hk : k = 0) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
     (hF : MemW k (ENNReal.ofReal p) F) :
     besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
   have := @volume_nonLebesgue_eq_zero
   have := @isNull_zero_of_volume_eq_zero
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.2, linearity): for `k ≥ 1`, `f ∈ L^p` and continuous
+compactly supported `f_j`, `g_k ⋆ f - g_k ⋆ f_j = g_k ⋆ (f - f_j)` a.e. (T1.6a, `f_j ∈ L^p`). -/
+theorem potential_sub_approx_ae {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {f g : Rd d → ℝ}
+    (hf : MemLp f (ENNReal.ofReal p)) (hg : Continuous g) (hgc : HasCompactSupport g) :
+    (BesselSpace.potential d k f - BesselSpace.potential d k g) =ᵐ[volume]
+      BesselSpace.potential d k (f - g) := by
+  have := @theorem_2_6.potential_sub_ae
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.3, capacity of one superlevel set): with
+`S_j = {M_1(g_k ⋆ f - g_k ⋆ f_j) > 2^{-j}}` and `‖f - f_j‖_p ≤ 4^{-j}`,
+`B_{k,p}(S_j) ≤ C (2^{-p})^j` (T9.2, `M_1` depends only on the a.e. class, and
+`besselCapacity_maximal_superlevel_le`: `C 2^{jp} 4^{-jp} = C (2^{-p})^j`). -/
+theorem besselCapacity_superlevel_approx_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
+    {f : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) {fj : ℕ → Rd d → ℝ}
+    (hfj : ∀ j, Continuous (fj j) ∧ HasCompactSupport (fj j))
+    (happ : ∀ j, eLpNorm (f - fj j) (ENNReal.ofReal p) volume ≤ (1 / 4 : ℝ≥0∞) ^ j) :
+    ∃ C : ℝ≥0, ∀ j, besselCapacity d k (ENNReal.ofReal p)
+      {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) < localMaximalFunction 1
+        (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x} ≤
+      C * ENNReal.ofReal ((1 / 2 : ℝ) ^ p) ^ j := by
+  have := @potential_sub_approx_ae
+  have := @localMaximalFunction.congr_ae
+  have := @besselCapacity_maximal_superlevel_le
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.4, summability): the capacities of the `S_j` of T9.3 have a
+finite sum (geometric series with ratio `2^{-p} < 1`). -/
+theorem tsum_besselCapacity_superlevel_lt_top {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
+    {f : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) {fj : ℕ → Rd d → ℝ}
+    (hfj : ∀ j, Continuous (fj j) ∧ HasCompactSupport (fj j))
+    (happ : ∀ j, eLpNorm (f - fj j) (ENNReal.ofReal p) volume ≤ (1 / 4 : ℝ≥0∞) ^ j) :
+    ∑' j, besselCapacity d k (ENNReal.ofReal p)
+      {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) < localMaximalFunction 1
+        (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x} < ⊤ := by
+  have := @besselCapacity_superlevel_approx_le
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.5, Lebesgue points off the limsup): if `x ∉ limsup S_j` then
+eventually `M_1(g_k ⋆ f - F_j)(x) ≤ 2^{-j} → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a
+Lebesgue point of `g_k ⋆ f` (`isLebesguePoint_of_tendsto_maximal`). -/
+theorem isLebesguePoint_of_not_mem_limsup {k : ℕ} {f : Rd d → ℝ} {fj : ℕ → Rd d → ℝ}
+    (hFj : ∀ j, Continuous (BesselSpace.potential d k (fj j))) {x : Rd d}
+    (hx : x ∉ Filter.limsup (fun j => {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) <
+      localMaximalFunction 1 (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x})
+      atTop) :
+    IsLebesguePoint (BesselSpace.potential d k f) x := by
+  have := @isLebesguePoint_of_tendsto_maximal
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.6, inclusion): if `F = g_k ⋆ f` a.e., every non-Lebesgue point
+of `F` lies in `limsup S_j` (T9.5 and `isLebesguePoint_congr_ae`). -/
+theorem nonLebesgue_subset_limsup {k : ℕ} {F f : Rd d → ℝ} {fj : ℕ → Rd d → ℝ}
+    (hF : F =ᵐ[volume] BesselSpace.potential d k f)
+    (hFj : ∀ j, Continuous (BesselSpace.potential d k (fj j))) :
+    {x | ¬ IsLebesguePoint F x} ⊆ Filter.limsup (fun j => {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ j) <
+      localMaximalFunction 1 (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x})
+      atTop := by
+  have := @isLebesguePoint_of_not_mem_limsup
   have := @isLebesguePoint_congr_ae
+  sorry
+
+/-- **Subgoal** (Theorem 2.9, T9.7, case `k ≥ 1`): `F = g_k ⋆ f` a.e. (`exists_potential_rep`),
+`f_j` from `exists_continuous_approx`, `F_j = g_k ⋆ f_j` continuous (`continuous_potential`);
+`limsup S_j` is null (T9.4, `isNull_limsup_of_summable`) and contains the non-Lebesgue points
+of `F` (T9.6); conclude by monotonicity of the capacity. -/
+theorem proof_pos {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
+    (hF : MemW k (ENNReal.ofReal p) F) :
+    besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
   have := @exists_potential_rep
   have := @exists_continuous_approx
   have := @continuous_potential
-  have := @besselCapacity_maximal_superlevel_le
+  have := @tsum_besselCapacity_superlevel_lt_top
   have := @isNull_limsup_of_summable
-  have := @isLebesguePoint_of_tendsto_maximal
+  have := @nonLebesgue_subset_limsup
+  have := @besselCapacity.mono
   sorry
+
+/-- **Subgoal** (Theorem 2.9, assembly; same statement as `theorem_2_9`). -/
+theorem proof (d k : ℕ) {p : ℝ} (hp : 1 < p) {F : Rd d → ℝ}
+    (hF : MemW k (ENNReal.ofReal p) F) :
+    besselCapacity.IsNull d k (ENNReal.ofReal p) {x | ¬ IsLebesguePoint F x} := by
+  -- Case split on `k`: T9.1 for `k = 0`, T9.7 for `k ≥ 1`.
+  rcases Nat.eq_zero_or_pos k with hk | hk
+  · exact proof_zero hk hp hF
+  · exact proof_pos hk hp hF
 
 end theorem_2_9
 

@@ -2915,6 +2915,76 @@ theorem minimizer_ae_nonneg {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd
     simpa using this
   exact le_of_tendsto hlim ((eventually_gt_atTop (0 : ℝ)).mono hlow)
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13a): the heat kernel is in `L²`
+(bounded by `(2πs)^{-d/2}` and integrable, O2.7e). -/
+theorem memLp_two_heatKernel {s : ℝ} (hs : 0 < s) :
+    MemLp (fun x : Rd d => heatKernel d s x) 2 volume := by
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13b): for `w ∈ L²`, `z ↦ p_s(z - y) w(z)` is
+integrable (Cauchy–Schwarz with O2.13a translated by `y`). -/
+theorem integrable_heatKernel_mul_of_memLp {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
+    (hw : MemLp w 2 volume) (y : Rd d) :
+    Integrable (fun z => heatKernel d s (z - y) * w z) := by
+  have := @memLp_two_heatKernel
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13c): `P_s` maps `L²` into `L²` (Young's inequality
+`‖p_s ⋆ w‖₂ ≤ ‖p_s‖₁ ‖w‖₂`, `lintegral_rpow_conv_le` with `q = 2`, `∫ p_s = 1`). -/
+theorem memLp_two_heatConv_of_memLp {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
+    (hw : MemLp w 2 volume) :
+    MemLp (fun y => ∫ z, heatKernel d s (z - y) * w z) 2 volume := by
+  have := @integrable_heatKernel_mul_of_memLp
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13d): integrability on `ℝ^d × ℝ^d` of
+`(x, z) ↦ w(x) p_s(z - x) φ(z)` for `w ∈ L²` and continuous compactly supported `φ`
+(Tonelli: the iterated integral of the absolute value is `∫ |w| P_s|φ| ≤ ‖w‖₂ ‖P_s|φ|‖₂`). -/
+theorem integrable_prod_heatKernel {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
+    (hw : MemLp w 2 volume) {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
+    Integrable (fun q : Rd d × Rd d => w q.1 * (heatKernel d s (q.2 - q.1) * φ q.2))
+      (volume.prod volume) := by
+  have := @heatConv_facts_of_compact
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s`): for `w ∈ L²` and
+continuous compactly supported `φ`, `∫ w P_s φ = ∫ (P_s w) φ` (Fubini, O2.13d, and
+`p_s(z - x) = p_s(x - z)`, O2.7c). -/
+theorem integral_mul_heatConv_comm {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
+    (hw : MemLp w 2 volume) {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
+    ∫ x, w x * ∫ z, heatKernel d s (z - x) * φ z =
+      ∫ y, (∫ z, heatKernel d s (z - y) * w z) * φ y := by
+  have := @integrable_prod_heatKernel
+  have := @heatKernel_sub_comm
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality): the obstacle
+minimizer satisfies `e^{-t} P_t w ≤ w` a.e.
+
+Sketch: `f = w - e^{-t} P_t w ∈ L²` (O2.13c); for smooth compactly supported `φ ≥ 0`,
+`∫ f φ = ∫ w (φ - e^{-t} P_t φ) ≥ 0` (O2.13, O2.11); conclude by O2.3. -/
+theorem minimizer_heatConv_le {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
+    (hW : IsWeakGradient w W) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) {t : ℝ} (ht : 0 < t) :
+    ∀ᵐ y, Real.exp (-t) * (∫ z, heatKernel d t (z - y) * w z) ≤ w y := by
+  have := @memLp_two_heatConv_of_memLp
+  have := @integral_mul_heatConv_comm
+  have := @minimizer_integral_sub_heatConv_nonneg
+  have := @ae_nonneg_of_integral_mul_nonneg
+  sorry
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.15; bookkeeping): for `w ∈ L²` with `w ≥ 0` a.e.,
+the `[0, ∞]`-valued semigroup of `ofReal ∘ w` is `ofReal` of the real one,
+`P_t (ofReal ∘ w)(y) = ofReal (∫ p_t(z - y) w(z) dz)` (`ofReal_integral_eq_lintegral_ofReal`,
+O2.13b). -/
+theorem heatSemigroup_ofReal_eq {t : ℝ} (ht : 0 < t) {w : Rd d → ℝ} (hw : MemLp w 2 volume)
+    (hw0 : 0 ≤ᵐ[volume] w) (y : Rd d) :
+    heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y =
+      ENNReal.ofReal (∫ z, heatKernel d t (z - y) * w z) := by
+  have := @integrable_heatKernel_mul_of_memLp
+  sorry
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
@@ -2923,6 +2993,11 @@ theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → 
       energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) {t : ℝ} (ht : 0 < t) :
     ∀ᵐ y, ENNReal.ofReal (Real.exp (-t)) *
       heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y ≤ ENNReal.ofReal (w y) := by
+  -- Assembly: `w ≥ 0` a.e. (O2.12), the real inequality (O2.14), and the `[0, ∞]` form (O2.15).
+  have := @memLp_two_pair_of_energyOne
+  have := @minimizer_ae_nonneg
+  have := @minimizer_heatConv_le
+  have := @heatSemigroup_ofReal_eq
   sorry
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.1): `P_t f` is lower semicontinuous for `t > 0`

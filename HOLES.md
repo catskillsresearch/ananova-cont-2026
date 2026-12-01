@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:18:43Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1214 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1131} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:24:06Z  
+**`sorry` occurrences:** 47 · 21 open · 33 blocked · 1214 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 21, 'blocked': 26, 'provisional': 5, 'done': 1131} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -235,6 +235,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian` | subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled` | subgoal of Thm 4.2.1 route, O3.3b; translation and Brownian scaling `z = y + √t v` | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal` | subgoal of Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel | 0 |
+| blocked | `Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq` | subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift` | subgoal of Thm 4.2.1 route, P2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.hitEvent_mono` | subgoal of Thm 4.2.1 route, G4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion` | subgoal of Thm 4.2.1 route, P1 | 0 |
@@ -247,6 +248,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatConv` | subgoal of O2.7i | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel` | subgoal of O2.7e, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex` | subgoal of O2.7d, bookkeeping | 0 |
+| blocked | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13b | 1 |
+| open | `Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13d | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_weight_conj_mul_fourier` | subgoal of O2.11a | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_Ioc_mul_exp_neg` | subgoal of O2.11d, calculus | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier` | subgoal of [Fuk93, Thm 4.2.1] route, O2.8; Plancherel | 0 |
@@ -256,6 +259,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative` | subgoal of O2.5a, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_eq_fourier_of_compact` | subgoal of O2.11b | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative` | subgoal of [Fuk93, Thm 4.2.1] route, O2.2; our own argument | 0 |
+| blocked | `Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s` | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_eq_fourier` | subgoal of O2.11c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs` | subgoal of Thm 4.2.1 route, P4.2b | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential` | subgoal of Thm 4.2.1 route, C1 | 0 |
@@ -290,11 +294,14 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.measure_image_eq_iSup_bounded` | subgoal of Thm 4.2.1 route, P4.2a; Lusin via inner compact approximation | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero` | subgoal of Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute continuity of the law of `B(s | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_heatConv` | subgoal of O2.7k | 0 |
+| blocked | `Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13c | 1 |
+| open | `Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel` | subgoal of [Fuk93, Thm 4.2.1] route, O2.13a | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top` | subgoal of Thm 4.2.1 route, O4 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne` | subgoal of O1.6 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.minimizer_ae_nonneg` | subgoal of [Fuk93, Thm 4.2.1] route, O2.12; our own argument | 0 |
+| blocked | `Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le` | subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.minimizer_integral_sub_heatConv_nonneg` | subgoal of [Fuk93, Thm 4.2.1] route, O2.11; our own argument | 0 |
-| open | `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` | subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction | 1 |
+| blocked | `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` | subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.minimizer_variational` | subgoal of [Fuk93, Thm 4.2.1] route, O2.1; variational inequality | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae` | subgoal of Thm 4.2.1 route, C2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top` | subgoal of Thm 4.2.1 route, C2.2 | 0 |
@@ -575,16 +582,23 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz` | subgoal of Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto` | subgoal of Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le` | subgoal of Theorem 2.9, capacitary weak-type estimate | 0 |
+| blocked | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le` | subgoal of Theorem 2.9, T9.3, capacity of one superlevel set | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le` | subgoal of Theorem 2.9, superlevel sets of potentials, Definition 2.7 | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.continuous_potential` | subgoal of Theorem 2.9, potentials of continuous compactly supported functions are continuous | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx` | subgoal of Theorem 2.9, density | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep` | subgoal of Theorem 2.9, Bessel representation via Theorem 2.6 | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_congr_ae` | subgoal of Theorem 2.9, Lebesgue points depend only on the a.e. class | 0 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup` | subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal` | subgoal of Theorem 2.9, Lebesgue points from maximal convergence | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable` | subgoal of Theorem 2.9, Borel–Cantelli for capacities | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero` | subgoal of Theorem 2.9, `k = 0` | 0 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le` | subgoal of Theorem 2.9, maximal function of a potential | 0 |
-| open | `Bessel.Theorem29Steps::theorem_2_9.proof` | subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` | 1 |
+| blocked | `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup` | subgoal of Theorem 2.9, T9.6, inclusion | 1 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae` | subgoal of Theorem 2.9, T9.2, linearity | 1 |
+| provisional | `Bessel.Theorem29Steps::theorem_2_9.proof` | subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` | 0 |
+| blocked | `Bessel.Theorem29Steps::theorem_2_9.proof_pos` | subgoal of Theorem 2.9, T9.7, case `k ≥ 1` | 1 |
+| open | `Bessel.Theorem29Steps::theorem_2_9.proof_zero` | subgoal of Theorem 2.9, T9.1, case `k = 0` | 1 |
+| blocked | `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` | subgoal of Theorem 2.9, T9.4, summability | 1 |
 | done | `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` | subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval` | subgoal of Section 2.2 Wiener space, measurability of `ω' ↦ x + W(ω' | 0 |
 | done | `Bessel.WienerLawExists::CanonicalWienerSpace.exists_isLaw` | subgoal of Section 2.2 Wiener space | 0 |
@@ -1246,14 +1260,14 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
-| blocked | `Bessel.HittingSteps` |  | 4 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` |
+| blocked | `Bessel.HittingSteps` |  | 11 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq`, `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp`, `Bessel.HittingSteps::brownianHitting.integrable_prod_heatKernel`, `Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp`, `Bessel.HittingSteps::brownianHitting.memLp_two_heatKernel`, `Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le`, `Bessel.HittingSteps::brownianHitting.minimizer_supermedian` |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 7 | `Bessel.HittingSteps`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
-| blocked | `Bessel.Theorem29Steps` |  | 1 | `Bessel.Theorem29Steps::theorem_2_9.proof` |
+| blocked | `Bessel.Theorem29Steps` |  | 7 | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le`, `Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup`, `Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup`, `Bessel.Theorem29Steps::theorem_2_9.potential_sub_approx_ae`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.proof_pos`, `Bessel.Theorem29Steps::theorem_2_9.proof_zero`, `Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
 | done | `Bessel.Young` |  | 0 |  |
 
