@@ -48,6 +48,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -80,6 +81,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_conti
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -883,6 +885,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_s
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -915,6 +918,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_con
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -1660,6 +1664,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -1692,6 +1697,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.iIndepF
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -1858,6 +1864,7 @@ Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.Hitting
 Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.energyOne_potential_le -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.energy_pair_fourier -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -uses-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge -hard-> Bessel.HittingSteps
@@ -1888,6 +1895,7 @@ Bessel.HittingSteps::brownianHitting.fourier_heatKernel -hard-> Bessel.HittingSt
 Bessel.HittingSteps::brownianHitting.fourier_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatConv
 Bessel.HittingSteps::brownianHitting.fourier_heatKernel -uses-> Bessel.HittingSteps::brownianHitting.integral_heatKernel
 Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative -uses-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatKernel
 Bessel.HittingSteps::brownianHitting.heatKernel_eq_cexp -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -1922,6 +1930,8 @@ Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset -hard-> Bessel.
 Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset -uses-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
 Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.indepFun_shift_past -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2 -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2 -uses-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.HittingSteps::brownianHitting.integrable_heatConv -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integrable_heatConv -uses-> Bessel.HittingSteps::brownianHitting.fourier_L2_heatConv
 Bessel.HittingSteps::brownianHitting.integrable_heatConv -uses-> Bessel.HittingSteps::brownianHitting.memLp_two_heatConv
@@ -1932,6 +1942,7 @@ Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -hard-> Besse
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.fourier_heatConv
 Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex -uses-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.integral_conj_fourier_mul_fourier -uses-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -uses-> Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2 -hard-> Bessel.HittingSteps
@@ -2379,6 +2390,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_s
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -2411,6 +2423,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_con
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -3199,6 +3212,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -3231,6 +3245,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_co
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -3746,6 +3761,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -3778,6 +3794,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_contin
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex
@@ -7051,6 +7068,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energy_pair_fourier
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
@@ -7083,6 +7101,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.iIndepFun_co
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_shift_past
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatConv
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex

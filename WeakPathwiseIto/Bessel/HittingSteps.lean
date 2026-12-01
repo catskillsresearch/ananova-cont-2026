@@ -2506,6 +2506,81 @@ theorem integral_conj_fourier_mul_fourier {f g : Rd d → ℝ} (hf : MemLp f 2 v
   push_cast
   exact mul_comm _ _
 
+/-- **Subgoal** (O2.9a, bookkeeping): `conj(F) G ∈ L¹` for `F, G ∈ L²`. -/
+theorem integrable_conj_mul_L2 (F G : Lp ℂ 2 (volume : Measure (Rd d))) :
+    Integrable (fun ξ => (starRingEnd ℂ) (F ξ) * G ξ) := by
+  refine (L2.integrable_inner (𝕜 := ℂ) F G).congr (Eventually.of_forall fun ξ => ?_)
+  simp only [RCLike.inner_apply]
+  ring
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.9; our own argument): the Fourier form of the
+Dirichlet form, `½ ∫ ⟪W, V⟫ + ∫ w v = ∫ (1 + 2π² ‖ξ‖²) conj(ŵ) v̂` for `w, v ∈ W^{1,2}`.
+
+Sketch: `∫ ⟪W, V⟫ = Σ_i ∫ W_i V_i`; by Plancherel (O2.8) and O2.5,
+`∫ W_i V_i = ∫ conj(2πi ξ_i ŵ) 2πi ξ_i v̂ = ∫ 4π² ξ_i² conj(ŵ) v̂`; sum over `i`. -/
+theorem energy_pair_fourier {w v : Rd d → ℝ} {W V : Rd d → Rd d} (hW : IsWeakGradient w W)
+    (hV : IsWeakGradient v V) (hw : MemLp w 2 volume) (hW2 : MemLp W 2 volume)
+    (hv : MemLp v 2 volume) (hV2 : MemLp V 2 volume) :
+    (((2⁻¹ * ∫ x, ⟪W x, V x⟫) + ∫ x, w x * v x : ℝ) : ℂ) =
+      ∫ ξ, ((1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) *
+        ((starRingEnd ℂ) ((𝓕 ((hw.ofReal (K := ℂ)).toLp _) :
+          Lp ℂ 2 (volume : Measure (Rd d))) ξ) *
+          (𝓕 ((hv.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ) := by
+  set wh : Lp ℂ 2 (volume : Measure (Rd d)) := 𝓕 ((hw.ofReal (K := ℂ)).toLp _)
+  set vh : Lp ℂ 2 (volume : Measure (Rd d)) := 𝓕 ((hv.ofReal (K := ℂ)).toLp _)
+  set A : Rd d → ℂ := fun ξ => (starRingEnd ℂ) (wh ξ) * vh ξ with hA
+  have hAi : Integrable A := integrable_conj_mul_L2 wh vh
+  have hWi : ∀ i, MemLp (fun x => Rd.coord i (W x)) 2 volume := fun i =>
+    hW2.inner_const (Rd.basisVec i)
+  have hVi : ∀ i, MemLp (fun x => Rd.coord i (V x)) 2 volume := fun i =>
+    hV2.inner_const (Rd.basisVec i)
+  -- each coordinate: `∫ W_i V_i = ∫ 4π² ξ_i² conj(wh) vh`
+  have hcoord : ∀ i, (∫ ξ, ((4 * Real.pi ^ 2 * Rd.coord i ξ ^ 2 : ℝ) : ℂ) * A ξ) =
+      ((∫ x, Rd.coord i (W x) * Rd.coord i (V x) : ℝ) : ℂ) ∧
+      Integrable (fun ξ => ((4 * Real.pi ^ 2 * Rd.coord i ξ ^ 2 : ℝ) : ℂ) * A ξ) := by
+    intro i
+    have h1 := fourier_isWeakDerivative (hW i) hw (hWi i)
+    have h2 := fourier_isWeakDerivative (hV i) hv (hVi i)
+    have hae : (fun ξ => (starRingEnd ℂ) ((𝓕 (((hWi i).ofReal (K := ℂ)).toLp _) :
+        Lp ℂ 2 (volume : Measure (Rd d))) ξ) * (𝓕 (((hVi i).ofReal (K := ℂ)).toLp _) :
+        Lp ℂ 2 (volume : Measure (Rd d))) ξ) =ᵐ[volume]
+        fun ξ => ((4 * Real.pi ^ 2 * Rd.coord i ξ ^ 2 : ℝ) : ℂ) * A ξ := by
+      filter_upwards [h1, h2] with ξ e1 e2
+      rw [e1, e2, hA]
+      simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, map_ofNat]
+      push_cast
+      ring_nf
+      rw [Complex.I_sq]
+      ring
+    refine ⟨?_, (integrable_conj_mul_L2 _ _).congr hae⟩
+    rw [← integral_conj_fourier_mul_fourier (hWi i) (hVi i)]
+    exact (integral_congr_ae hae).symm
+  -- `∫ ⟪W, V⟫ = Σ_i ∫ W_i V_i`
+  have hsum : ∫ x, ⟪W x, V x⟫ = ∑ i, ∫ x, Rd.coord i (W x) * Rd.coord i (V x) := by
+    have hint : ∀ i ∈ (Finset.univ : Finset (Fin d)),
+        Integrable (fun x => Rd.coord i (W x) * Rd.coord i (V x)) volume :=
+      fun i _ => (hWi i).integrable_mul (hVi i)
+    rw [← integral_finsetSum _ hint]
+    congr 1 with x
+    simp [Rd.coord, Rd.basisVec, PiLp.inner_apply, mul_comm]
+  have hwv := integral_conj_fourier_mul_fourier hw hv
+  -- assemble
+  have hnorm : ∀ ξ : Rd d, ‖ξ‖ ^ 2 = ∑ i, Rd.coord i ξ ^ 2 := fun ξ => by
+    simp [EuclideanSpace.norm_sq_eq, Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+  have hR : (fun ξ => ((1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) * A ξ) =
+      fun ξ => A ξ + 2⁻¹ * ∑ i, ((4 * Real.pi ^ 2 * Rd.coord i ξ ^ 2 : ℝ) : ℂ) * A ξ := by
+    funext ξ
+    rw [hnorm ξ, ← Finset.sum_mul, ← Complex.ofReal_sum]
+    rw [← Finset.mul_sum]
+    push_cast
+    ring
+  rw [hR, integral_add hAi ((integrable_finsetSum _ fun i _ => (hcoord i).2).const_mul _),
+    integral_const_mul, integral_finsetSum _ fun i _ => (hcoord i).2, hsum]
+  simp only [fun i => (hcoord i).1]
+  push_cast
+  rw [hwv]
+  ring
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

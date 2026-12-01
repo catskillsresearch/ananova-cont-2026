@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:07:08Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1201 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1118} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:08:16Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1203 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1120} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -207,6 +207,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.energyOne_const_smul` | subgoal of Thm 4.2.1 route, C4.2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal` | subgoal of O2.1b, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.energyOne_potential_le` | subgoal of Thm 4.2.1 route, C3 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.energy_pair_fourier` | subgoal of [Fuk93, Thm 4.2.1] route, O2.9; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive` | subgoal of Thm 4.2.1 route, E10; minimality of the equilibrium potential | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge` | subgoal of Thm 4.2.1 route, P4.2d | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge` | subgoal of Thm 4.2.1 route, P4.2f; Lusin–Choquet | 0 |
@@ -239,6 +240,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset` | subgoal of Thm 4.2.1 route, P4.2c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun` | subgoal of [Fuk93, Thm 4.2.1] route, M4.1; independence of vector functionals | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_shift_past` | subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integrable_conj_mul_L2` | subgoal of O2.9a, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatConv` | subgoal of O2.7i | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel` | subgoal of O2.7e, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integrable_heatKernel_complex` | subgoal of O2.7d, bookkeeping | 0 |
