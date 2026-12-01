@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:26:30Z",
+ "updated": "2026-12-01T10:27:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1013
+  "done": 1014
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 935
+  "done": 936
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 188
+    "theorem": 189
    },
    "paperGoal": false,
    "verified": false,
@@ -8701,6 +8701,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
@@ -14431,6 +14432,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszTransform_eq_odd — subgoal of Theorem 2.6, T2.3a: the principal value equals `c_d ∫ K_j(y (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "label": "rieszTransform_eq_odd_of_lipschitz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70]): T2.3a for a continuous integrable `M`-Lipschitz `f`: `R_j f(x) = c_d ∫ K_j(y) (f(x - y) - f(x + y)) / 2 dy` (T4.1a, T4.1b, dominated convergence).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszTransform_eq_odd_of_lipschitz — subgoal of Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -47936,6 +47973,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -51720,6 +51762,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52891,6 +52938,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
   },
@@ -52918,6 +52970,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -52963,6 +53020,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -75756,6 +75818,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -79726,6 +79793,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -82262,6 +82334,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
    "kind": "hard"
   },
   {
@@ -86292,7 +86369,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian",
@@ -86820,6 +86897,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
   },
   {
@@ -86833,6 +86914,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -86856,7 +86941,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
