@@ -2895,13 +2895,79 @@ theorem fourierInv_ae_eq_L2 {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h)
   rw [e1, e2]
 
 
-/-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
--/
+/-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`);
+our own argument following [Ste70], which the paper cites: `R_j f = 𝓕⁻(-i ξ_j/|ξ| f̂)` pointwise
+(T2.5d), which is a.e. the `L²` inverse transform (T2.5g), then Plancherel). -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) :
     eLpNorm (rieszTransform d j f) 2 volume ≤ eLpNorm (f : Rd d → ℝ) 2 volume := by
-  have := @fourier_rieszTransform
-  sorry
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFh
+  have hFS : Fh = ⇑(𝓕 fc : SchwartzMap (Rd d) ℂ) := by rw [hFh, ← hfc, SchwartzMap.fourier_coe]
+  set m : Rd d → ℂ := fun ξ => -(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ)) with hmdef
+  have hm : ∀ ξ, ‖m ξ‖ ≤ 1 := by
+    intro ξ
+    simp only [hmdef, norm_neg, norm_mul, Complex.norm_I, one_mul, Complex.norm_real,
+      Real.norm_eq_abs, abs_div, abs_norm]
+    rcases eq_or_ne ξ 0 with rfl | hξ
+    · simp
+    rw [div_le_one (norm_pos_iff.2 hξ)]
+    calc |Rd.coord j ξ| ≤ ‖ξ‖ * ‖Rd.basisVec j‖ := by
+          unfold Rd.coord; exact abs_real_inner_le_norm _ _
+      _ = ‖ξ‖ := by simp [Rd.basisVec]
+  have hmm : Measurable m := by
+    simp only [hmdef]
+    unfold Rd.coord
+    fun_prop
+  set h : Rd d → ℂ := fun ξ => m ξ * Fh ξ with hhdef
+  have hhle : ∀ ξ, ‖h ξ‖ ≤ ‖Fh ξ‖ := fun ξ => by
+    rw [hhdef, norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hm ξ))
+  have hFm : AEStronglyMeasurable Fh volume := by
+    rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).continuous.aestronglyMeasurable
+  have hhm : AEStronglyMeasurable h volume := hmm.aestronglyMeasurable.mul hFm
+  have hF1 : Integrable Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable
+  have hF2 : MemLp Fh 2 := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).memLp 2
+  have hh1 : Integrable h := hF1.mono hhm (Eventually.of_forall hhle)
+  have hh2 : MemLp h 2 := hF2.of_le hhm (Eventually.of_forall hhle)
+  -- `R_j f` is the inverse Fourier transform of `h`
+  have hR : (fun x => (rieszTransform d j f x : ℂ)) = 𝓕⁻ h := by
+    funext x
+    rw [ofReal_rieszTransform_eq_integral_fourier hd j f x, Real.fourierInv_eq']
+    congr 1 with ξ
+    simp only [smul_eq_mul, hhdef, hmdef, hFh]
+    ring
+  have hae := fourierInv_ae_eq_L2 hh1 hh2
+  have hRc : Continuous fun x => (rieszTransform d j f x : ℂ) := by
+    rw [hR, Real.fourierInv_eq_fourier_comp_neg]
+    exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
+      continuous_inner hh1.comp_neg
+  have hRr : Continuous (rieszTransform d j f) := by
+    have := Complex.continuous_re.comp hRc
+    simpa [Function.comp_def] using this
+  calc eLpNorm (rieszTransform d j f) 2 volume
+      = eLpNorm (fun x => (rieszTransform d j f x : ℂ)) 2 volume :=
+        eLpNorm_congr_norm_ae hRr.aestronglyMeasurable hRc.aestronglyMeasurable
+          (Eventually.of_forall fun x => by rw [Complex.norm_real])
+    _ = eLpNorm ((𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ) 2 volume := by
+        rw [hR]; exact eLpNorm_congr_ae hae
+    _ = eLpNorm h 2 volume := by
+        rw [← Lp.enorm_def, ← ofReal_norm,
+          show ‖(𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d)))‖ = ‖hh2.toLp h‖ by
+            rw [← Lp.norm_fourier_eq, FourierTransform.fourier_fourierInv_eq],
+          ofReal_norm, Lp.enorm_def]
+        exact eLpNorm_congr_ae hh2.coeFn_toLp
+    _ ≤ eLpNorm Fh 2 volume := eLpNorm_mono hhm hhle
+    _ = eLpNorm (fc : Rd d → ℂ) 2 volume := by
+        rw [hFS]
+        rw [← eLpNorm_congr_ae ((𝓕 fc : SchwartzMap (Rd d) ℂ).coeFn_toLp 2 volume),
+          ← eLpNorm_congr_ae (fc.coeFn_toLp 2 volume), ← Lp.enorm_def, ← Lp.enorm_def,
+          ← ofReal_norm, ← ofReal_norm, SchwartzMap.norm_fourier_toL2_eq]
+    _ = eLpNorm (f : Rd d → ℝ) 2 volume :=
+        eLpNorm_congr_norm_ae fc.continuous.aestronglyMeasurable
+          f.continuous.aestronglyMeasurable
+          (Eventually.of_forall fun x => by rw [hfc, Complex.norm_real])
 
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
