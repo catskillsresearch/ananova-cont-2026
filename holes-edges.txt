@@ -31,6 +31,8 @@ Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Appendix.HeatKernel -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential
@@ -320,6 +322,8 @@ Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Appendix.LemmaB1 -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential
@@ -485,6 +489,10 @@ Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel -uses-> Appendix.L
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top -hard-> Appendix.LemmaB2Steps
+Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths -hard-> Appendix.LemmaB2Steps
+Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
+Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry -hard-> Appendix.LemmaB2Steps
+Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.proof -uses-> Appendix.LemmaB2
 Appendix.LemmaB2Steps::lemma_B_2.proof -hard-> Appendix.LemmaB2Steps
@@ -2574,6 +2582,8 @@ Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_e
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential
@@ -2947,6 +2957,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul -hard-> Bessel.Seco
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
+Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
@@ -4216,6 +4227,8 @@ Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Main.BalancedPartitions -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential
@@ -4359,6 +4372,8 @@ Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Main.GeometricMeshDecay -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential
@@ -6822,6 +6837,8 @@ Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_p
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top
+Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths
+Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Occupation.DiscreteSeminorm -hard-> Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential

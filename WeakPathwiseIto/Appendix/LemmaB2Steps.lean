@@ -638,6 +638,20 @@ theorem enorm_sum_integral_increment_le (Q : Partition T) (ω : ℝ → Rd d) (h
   exact enorm_integral_le_lintegral_enorm _
 
 
+/-- **Subgoal** (Lemma B.2, An.2a; `Ω_R` is an event): `{ω | B([0, T]) ⊂ B_R}` is Borel
+(it is open in `C([0, T], ℝ^d)`, `[0, T]` being compact). -/
+theorem measurableSet_ballPaths (R : ℝ) : MeasurableSet {ω : CanonicalWienerSpace d T |
+    ∀ u ∈ Icc 0 T, CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R} := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, An.2b; joint measurability for Tonelli): for measurable `h` and
+fixed `a`, `(t, ω) ↦ |h(B(a)) - h(B(t))|` is measurable. -/
+theorem measurable_increment_uncurry (hT : 0 ≤ T) {h : Rd d → ℝ} (hh : Measurable h) (a : ℝ) :
+    Measurable fun p : ℝ × CanonicalWienerSpace d T =>
+      ‖h (CanonicalWienerSpace.path p.2 a) - h (CanonicalWienerSpace.path p.2 p.1)‖ₑ := by
+  have := @brownianHitting.measurable_B_uncurry
+  sorry
+
 /-- **Subgoal** (Lemma B.2, An.2; An.1, Tonelli and the increment bound): for one partition `Q`,
 `E_{x₀}[1_{Ω_R} |A(h)|] ≤ ∑_{i ≥ 1} ∫_{t_i}^{t_{i+1}} ∫_{K_R} ∫_{K_R} |h(x) - h(y)|
 p_{t_i}(x - x₀) p_{t - t_i}(y - x) dy dx dt` (`t_i > 0` for `i ≥ 1`). -/
@@ -656,6 +670,8 @@ theorem lintegral_An_le (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd d → 
               ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) := by
   have := @enorm_sum_integral_increment_le
   have := @lintegral_indicator_increment_le
+  have := @measurableSet_ballPaths
+  have := @measurable_increment_uncurry
   sorry
 
 /-- **Subgoal** (Lemma B.2, An.3; Assumption 1 on one interval): for `d ≥ 1`, `w ≠ 0` and
