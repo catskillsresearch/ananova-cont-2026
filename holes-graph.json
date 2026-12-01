@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:07:39Z",
+ "updated": "2026-12-01T14:08:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1079
+  "done": 1080
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 1001
+  "done": 1002
  },
  "untagged": [],
  "legend": {
@@ -2923,7 +2923,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 55
+    "theorem": 56
    },
    "paperGoal": false,
    "verified": false,
@@ -2966,6 +2966,7 @@
     "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
@@ -3357,6 +3358,7 @@
    ],
    "status": "open",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
     "Bessel.BesselSpace",
@@ -3366,14 +3368,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.besselKernel_conv_eq_of_ne — subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.7,
+    "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "43 tokens; 1 binders; cites 2; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+    "reason": "43 tokens; 1 binders; cites 3; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
     "features": {
      "tokens": 43,
      "binders": 1,
-     "uses": 2,
+     "uses": 3,
      "deep": 0,
      "heavy": [
       "AM71",
@@ -4314,6 +4316,39 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.le_lintegral_ae_of_isMin — subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "label": "lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`, `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`, `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b) db da = π ∫_0^∞ F(s) ds`; shift `s = a + b`, Tonelli, and S0b1 for the inner integral over `0 < a < s`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add — subgoal of Lemma B.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`, `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
@@ -48500,6 +48535,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -48522,6 +48567,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
    "kind": "uses"
   },
   {
@@ -49362,6 +49412,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
    "kind": "hard"
   },
   {
@@ -52721,6 +52776,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
    "kind": "hard"
   },
@@ -53077,6 +53137,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
    "kind": "hard"
   },
   {
@@ -88467,12 +88532,16 @@
    "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",

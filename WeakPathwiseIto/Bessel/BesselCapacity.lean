@@ -964,6 +964,74 @@ theorem lintegral_Ioo_rpow_neg_half_mul_sub {s : ℝ} (hs : 0 < s) :
     ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
       (Eventually.of_forall hnns))]
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`,
+`∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b) db da = π ∫_0^∞ F(s) ds`; shift `s = a + b`, Tonelli,
+and S0b1 for the inner integral over `0 < a < s`). -/
+theorem lintegral_Ioi_rpow_neg_half_mul_comp_add {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ a in Ioi (0 : ℝ), ∫⁻ b in Ioi (0 : ℝ),
+        ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * b ^ (-(1 / 2) : ℝ)) * F (a + b) =
+      ENNReal.ofReal Real.pi * ∫⁻ s in Ioi (0 : ℝ), F s := by
+  set g : ℝ → ℝ → ℝ≥0∞ := fun s a => ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * (s - a) ^ (-(1 / 2) : ℝ))
+    with hg
+  set J : ℝ → ℝ → ℝ≥0∞ := fun a s => (Ioo 0 s).indicator (g s) a * F s with hJ
+  have hJ0 : ∀ a, ¬ 0 < a → ∀ s, J a s = 0 := fun a ha s => by
+    simp only [hJ, indicator_of_notMem (fun h : a ∈ Ioo 0 s => ha h.1), zero_mul]
+  -- the shift `s = a + b`
+  have step1 : ∀ a ∈ Ioi (0 : ℝ), ∫⁻ b in Ioi (0 : ℝ),
+      ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * b ^ (-(1 / 2) : ℝ)) * F (a + b) = ∫⁻ s, J a s := by
+    intro a ha
+    have ha' : 0 < a := ha
+    rw [← lintegral_indicator measurableSet_Ioi,
+      ← lintegral_add_right_eq_self (μ := volume) (fun s => J a s) a]
+    congr 1; funext b
+    by_cases hb : 0 < b
+    · have hm : a ∈ Ioo 0 (a + b) := ⟨ha', by linarith⟩
+      rw [indicator_of_mem (show b ∈ Ioi (0 : ℝ) from hb)]
+      simp only [hJ]
+      rw [add_comm b a, indicator_of_mem hm]
+      simp only [hg, add_sub_cancel_left]
+    · rw [indicator_of_notMem (show b ∉ Ioi (0 : ℝ) from hb)]
+      have hm : a ∉ Ioo 0 (b + a) := fun h => hb (by linarith [h.2])
+      simp only [hJ, indicator_of_notMem hm, zero_mul]
+  have step2 : ∫⁻ a in Ioi (0 : ℝ), ∫⁻ s, J a s = ∫⁻ a, ∫⁻ s, J a s := by
+    rw [← lintegral_indicator measurableSet_Ioi]
+    congr 1; funext a
+    by_cases ha : 0 < a
+    · rw [indicator_of_mem (show a ∈ Ioi (0 : ℝ) from ha)]
+    · rw [indicator_of_notMem (show a ∉ Ioi (0 : ℝ) from ha)]
+      simp only [hJ0 a ha, lintegral_zero]
+  have hgm : Measurable (Function.uncurry fun (a s : ℝ) => g s a) := by
+    simp only [hg]; fun_prop
+  have hJm : Measurable (Function.uncurry J) := by
+    have hset : MeasurableSet {p : ℝ × ℝ | 0 < p.1 ∧ p.1 < p.2} :=
+      (measurableSet_lt measurable_const measurable_fst).inter
+        (measurableSet_lt measurable_fst measurable_snd)
+    have : Function.uncurry J = fun p : ℝ × ℝ =>
+        ({p : ℝ × ℝ | 0 < p.1 ∧ p.1 < p.2}.indicator (Function.uncurry fun (a s : ℝ) => g s a) p) *
+          F p.2 := by
+      funext p
+      simp only [Function.uncurry, hJ, indicator, mem_Ioo, mem_ofPred_eq]
+      split_ifs <;> rfl
+    rw [this]
+    exact (hgm.indicator hset).mul (hF.comp measurable_snd)
+  -- the inner Beta integral
+  have step4 : ∀ s, ∫⁻ a, J a s = (Ioi 0).indicator (fun s => ENNReal.ofReal Real.pi * F s) s := by
+    intro s
+    simp only [hJ]
+    have hgs : Measurable (g s) := by simp only [hg]; fun_prop
+    rw [lintegral_mul_const _ (hgs.indicator measurableSet_Ioo),
+      lintegral_indicator measurableSet_Ioo]
+    by_cases hs : 0 < s
+    · rw [indicator_of_mem (show s ∈ Ioi (0 : ℝ) from hs)]
+      simp only [hg]
+      rw [lintegral_Ioo_rpow_neg_half_mul_sub hs]
+    · rw [indicator_of_notMem (show s ∉ Ioi (0 : ℝ) from hs), Ioo_eq_empty (by simpa using hs),
+        Measure.restrict_empty, lintegral_zero_measure, zero_mul]
+  rw [setLIntegral_congr_fun measurableSet_Ioi step1, step2, lintegral_lintegral_swap
+    hJm.aemeasurable]
+  simp only [step4]
+  rw [lintegral_indicator measurableSet_Ioi, lintegral_const_mul _ (hF)]
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
@@ -973,6 +1041,7 @@ theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
       ENNReal.ofReal (besselKernel d 2 x) := by
   have := @lintegral_Ioo_beta_half
   have := @lintegral_Ioo_rpow_neg_half_mul_sub
+  have := @lintegral_Ioi_rpow_neg_half_mul_comp_add
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
