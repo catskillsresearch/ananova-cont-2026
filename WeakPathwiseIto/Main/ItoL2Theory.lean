@@ -730,7 +730,27 @@ theorem aemeasurable_uncurry_of_isProgressive (x : Rd d) (t : ℝ)
     {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H) :
     AEMeasurable (Function.uncurry fun ω u => H u ω)
       ((CanonicalWienerSpace.P (T := T) x).prod (volume.restrict (Ioc 0 t))) := by
-  sorry
+  rcases le_or_gt t 0 with ht | ht
+  · simp [Ioc_eq_empty_of_le ht]
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hmle := naturalSigma_le (d := d) (T := T) t
+  have hm : Measurable
+      (fun q : CanonicalWienerSpace d T × ℝ => H (projIcc 0 t ht.le q.2) q.1) := by
+    have hKt := hH t ht.le
+    let _ : MeasurableSpace (Icc (0:ℝ) t × CanonicalWienerSpace d T) :=
+      MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T t)
+    exact hKt.comp (f := fun q : CanonicalWienerSpace d T × ℝ => (projIcc 0 t ht.le q.2, q.1))
+      (((continuous_projIcc (h := ht.le)).measurable.comp measurable_snd).prodMk
+        ((measurable_id.mono le_rfl hmle).comp measurable_fst))
+  have hEq : (CanonicalWienerSpace.P (T := T) x).prod (volume.restrict (Ioc 0 t)) =
+      ((CanonicalWienerSpace.P (T := T) x).prod volume).restrict (univ ×ˢ Ioc 0 t) := by
+    rw [← Measure.prod_restrict, Measure.restrict_univ]
+  rw [hEq]
+  refine hm.aemeasurable.congr ?_
+  filter_upwards [ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Ioc)] with q hq
+  have hpr : ((projIcc 0 t ht.le q.2 : Icc (0:ℝ) t) : ℝ) = q.2 :=
+    congrArg Subtype.val (projIcc_of_mem ht.le (Ioc_subset_Icc_self hq.2))
+  simp [Function.uncurry, hpr]
 
 /-- **Subgoal** (L2.M, elementary integrals are `L²`). -/
 theorem memLp_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s)
