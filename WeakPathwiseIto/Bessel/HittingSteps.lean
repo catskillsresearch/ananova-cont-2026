@@ -1866,6 +1866,101 @@ theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d �
   rw [hEn, hq]
   exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (norm_nonneg _) (hmin q hqK) 2)
 
+/-- **Subgoal** (O2.1a, bookkeeping): for `f ∈ L²`, `∫⁻ ‖f‖ₑ² = ofReal (∫ ‖f‖²)`. -/
+theorem lintegral_enorm_sq_eq_ofReal {E : Type*} [NormedAddCommGroup E] {f : Rd d → E}
+    (hf : MemLp f 2 volume) : ∫⁻ x, ‖f x‖ₑ ^ 2 = ENNReal.ofReal (∫ x, ‖f x‖ ^ 2) := by
+  have hi := (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).1 hf
+  rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun x => by positivity)]
+  refine lintegral_congr fun x => ?_
+  rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+
+/-- **Subgoal** (O2.1b, bookkeeping): for `u, G ∈ L²` the energy `𝓔_1(u,u)` is the real number
+`½ ∫ ‖G‖² + ∫ u²`. -/
+theorem energyOne_eq_ofReal {u : Rd d → ℝ} {G : Rd d → Rd d} (hu : MemLp u 2 volume)
+    (hG : MemLp G 2 volume) :
+    energyOne u G = ENNReal.ofReal (2⁻¹ * (∫ x, ‖G x‖ ^ 2) + ∫ x, ‖u x‖ ^ 2) := by
+  unfold energyOne
+  rw [lintegral_enorm_sq_eq_ofReal hu, lintegral_enorm_sq_eq_ofReal hG,
+    ENNReal.ofReal_add (by positivity) (integral_nonneg fun x => by positivity),
+    ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_inv_of_pos (by norm_num)]
+  norm_num
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.1; variational inequality): if `w` minimizes
+`𝓔_1` among `w' ≥ 1` a.e. on `U`, then `𝓔_1(w, v) = ½ ∫ ⟪W, V⟫ + ∫ w v ≥ 0` for every
+`v ≥ 0` in `W^{1,2}`.
+
+Sketch: `w + εv` is admissible for `ε > 0`, and
+`𝓔_1(w + εv) = 𝓔_1(w) + 2ε 𝓔_1(w, v) + ε² 𝓔_1(v)`; minimality gives
+`0 ≤ 2 𝓔_1(w, v) + ε 𝓔_1(v)`, and `ε → 0` (here: a small explicit `ε`) concludes. -/
+theorem minimizer_variational {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
+    (hW : IsWeakGradient w W) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤)
+    {v : Rd d → ℝ} {V : Rd d → Rd d} (hV : IsWeakGradient v V) (hv2 : MemLp v 2 volume)
+    (hV2 : MemLp V 2 volume) (hv : 0 ≤ᵐ[volume] v) :
+    0 ≤ 2⁻¹ * (∫ x, ⟪W x, V x⟫) + ∫ x, w x * v x := by
+  obtain ⟨hw2, hW2⟩ := memLp_two_pair_of_energyOne hW hE
+  set B := 2⁻¹ * (∫ x, ⟪W x, V x⟫) + ∫ x, w x * v x
+  set e0 := 2⁻¹ * (∫ x, ‖W x‖ ^ 2) + ∫ x, ‖w x‖ ^ 2
+  set e1 := 2⁻¹ * (∫ x, ‖V x‖ ^ 2) + ∫ x, ‖v x‖ ^ 2
+  have hiW := (memLp_two_iff_integrable_sq_norm hW2.aestronglyMeasurable).1 hW2
+  have hiw := (memLp_two_iff_integrable_sq_norm hw2.aestronglyMeasurable).1 hw2
+  have hiV := (memLp_two_iff_integrable_sq_norm hV2.aestronglyMeasurable).1 hV2
+  have hiv := (memLp_two_iff_integrable_sq_norm hv2.aestronglyMeasurable).1 hv2
+  have hWV : Integrable (fun x => ⟪W x, V x⟫) volume :=
+    L2.integrable_inner (𝕜 := ℝ) (hW2.toLp W) (hV2.toLp V) |>.congr <| by
+      filter_upwards [hW2.coeFn_toLp, hV2.coeFn_toLp] with x h1 h2; rw [h1, h2]
+  have hwv : Integrable (fun x => w x * v x) volume := hw2.integrable_mul hv2
+  -- the expansion `E(w + εv) = e0 + 2εB + ε²e1`
+  have key : ∀ ε : ℝ, 0 < ε → e0 ≤ e0 + 2 * ε * B + ε ^ 2 * e1 := by
+    intro ε hε
+    have hg := isWeakGradient_add hW (isWeakGradient_const_smul hV ε)
+    have hf : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x + ε * v x := by
+      filter_upwards [hw, ae_restrict_of_ae hv] with x h1 h2
+      have : 0 ≤ ε * v x := mul_nonneg hε.le h2
+      linarith
+    have hle := hmin _ _ hg hf
+    have hf2 : MemLp (fun x => w x + ε * v x) 2 volume := hw2.add (hv2.const_mul ε)
+    have hg2 : MemLp (fun x => W x + ε • V x) 2 volume := hW2.add (hV2.const_smul ε)
+    rw [energyOne_eq_ofReal hw2 hW2, energyOne_eq_ofReal hf2 hg2,
+      ENNReal.ofReal_le_ofReal_iff (by positivity)] at hle
+    have e2 : ∫ x, ‖W x + ε • V x‖ ^ 2 =
+        (∫ x, ‖W x‖ ^ 2) + 2 * ε * (∫ x, ⟪W x, V x⟫) + ε ^ 2 * ∫ x, ‖V x‖ ^ 2 := by
+      have : ∀ x, ‖W x + ε • V x‖ ^ 2 =
+          ‖W x‖ ^ 2 + 2 * ε * ⟪W x, V x⟫ + ε ^ 2 * ‖V x‖ ^ 2 := by
+        intro x
+        rw [norm_add_sq_real, inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+        ring
+      simp_rw [this]
+      rw [integral_add, integral_add, integral_const_mul, integral_const_mul]
+      exacts [hiW, hWV.const_mul _, hiW.add (hWV.const_mul _), hiV.const_mul _]
+    have e3 : ∫ x, ‖w x + ε * v x‖ ^ 2 =
+        (∫ x, ‖w x‖ ^ 2) + 2 * ε * (∫ x, w x * v x) + ε ^ 2 * ∫ x, ‖v x‖ ^ 2 := by
+      have : ∀ x, ‖w x + ε * v x‖ ^ 2 =
+          ‖w x‖ ^ 2 + 2 * ε * (w x * v x) + ε ^ 2 * ‖v x‖ ^ 2 := by
+        intro x
+        simp only [Real.norm_eq_abs, sq_abs]
+        ring
+      simp_rw [this]
+      rw [integral_add, integral_add, integral_const_mul, integral_const_mul]
+      exacts [hiw, hwv.const_mul _, hiw.add (hwv.const_mul _), hiv.const_mul _]
+    simp only [e0, e1, B]
+    rw [e2, e3] at hle
+    nlinarith
+  -- divide by `ε` and let `ε → 0`
+  by_contra hB
+  replace hB := not_le.1 hB
+  have he1 : 0 ≤ e1 := by positivity
+  set ε := -B / (e1 + 1) with hεdef
+  have hε : 0 < ε := div_pos (by linarith) (by linarith)
+  have := key ε hε
+  have h2 : 2 * B + ε * e1 < 0 := by
+    have : ε * e1 ≤ -B := by
+      rw [hεdef, div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
+      nlinarith
+    linarith
+  nlinarith
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

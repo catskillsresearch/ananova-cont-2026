@@ -44,6 +44,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_supe
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -77,6 +78,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -100,6 +102,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_p
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -854,6 +857,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_su
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -887,6 +891,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradien
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -910,6 +915,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.measure_shift
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -1606,6 +1612,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.capOneO
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -1639,6 +1646,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakG
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -1662,6 +1670,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.measure
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -1777,6 +1786,8 @@ Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps:
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.eLpNorm_two_sq
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.energyOne_potential_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -uses-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
@@ -1830,8 +1841,10 @@ Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.Hittin
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.isWeakGradient_add -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.isWeakGradient_add -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
@@ -1840,6 +1853,8 @@ Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Main.P
 Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal -uses-> Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal
+Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal -uses-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le -uses-> Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt
 Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod -hard-> Bessel.HittingSteps
@@ -1893,8 +1908,10 @@ Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero -uses-> Bess
 Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.minimizer_supermedian -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.minimizer_supermedian -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
+Bessel.HittingSteps::brownianHitting.minimizer_variational -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
@@ -2249,6 +2266,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_su
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -2282,6 +2300,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradien
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -2305,6 +2324,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.measure_shift
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -3040,6 +3060,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_s
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -3073,6 +3094,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradie
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -3096,6 +3118,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.measure_shif
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -3562,6 +3585,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_super
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -3595,6 +3619,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_o
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -3618,6 +3643,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.measure_shift_pr
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
@@ -6842,6 +6868,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_s
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_const_smul
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_eq_ofReal
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge
@@ -6875,6 +6902,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradie
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_enorm_sq_eq_ofReal
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub
@@ -6898,6 +6926,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.measure_shif
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.memLp_two_pair_of_energyOne
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.minimizer_supermedian
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
