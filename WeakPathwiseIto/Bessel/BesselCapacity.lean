@@ -431,12 +431,90 @@ theorem besselKernel_one_ge_rpow : ∃ c₀ : ℝ, 0 < c₀ ∧
   linarith [hm', hKI]
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2: small balls have `(1,2)`-capacity
-`≲ r^{d-2}`, tested with `h = (c₀ |B_1| r)⁻¹ 1_{B(c, 2r)}`). -/
+`≲ r^{d-2}`, tested with `h = (c₀ 2^{1-d} |B_1| r)⁻¹ 1_{B(c, r)}`). -/
 theorem besselCapacity_closedBall_le (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
     ∀ (c : Rd d) (r : ℝ), 0 < r → r ≤ 1 →
       besselCapacity d 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * r ^ ((d : ℝ) - 2)) := by
-  have := @besselKernel_one_ge_rpow
-  sorry
+  obtain ⟨c₀, hc₀, hg⟩ := besselKernel_one_ge_rpow (d := d)
+  have hd1 : 1 ≤ d := by omega
+  have : Nontrivial (Rd d) := by
+    have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+    infer_instance
+  set V : ℝ := volume.real (Metric.ball (0 : Rd d) 1) with hVdef
+  have hV : 0 < V := ENNReal.toReal_pos (Metric.measure_ball_pos _ _ one_pos).ne'
+    measure_ball_lt_top.ne
+  have hvol : ∀ x : Rd d, ∀ ρ : ℝ, 0 ≤ ρ →
+      volume (Metric.closedBall x ρ) = ENNReal.ofReal (ρ ^ d * V) := by
+    intro x ρ hρ
+    rw [Measure.addHaar_closedBall _ _ hρ, finrank_euclideanSpace_fin, hVdef, Measure.real,
+      ENNReal.ofReal_mul (by positivity),
+      ENNReal.ofReal_toReal measure_ball_lt_top.ne]
+  set q : ℝ := (2 : ℝ) ^ (1 - (d : ℝ)) with hqdef
+  have hq : 0 < q := by positivity
+  refine ⟨(c₀ ^ 2 * q ^ 2 * V)⁻¹, by positivity, fun c r hr hr1 => ?_⟩
+  set A : ℝ := (c₀ * q * r * V)⁻¹ with hAdef
+  have hA : 0 < A := by positivity
+  set h : Rd d → ℝ := (Metric.closedBall c r).indicator (fun _ => A) with hhdef
+  have hm : Measurable h := measurable_const.indicator Metric.isClosed_closedBall.measurableSet
+  have h0 : 0 ≤ h := fun y => indicator_nonneg (fun _ _ => hA.le) y
+  have hrr : r ^ (1 - (d : ℝ)) * r ^ d = r := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add hr]; simp
+  have hS : ∀ x ∈ Metric.closedBall c r, 1 ≤ BesselSpace.nonnegPotential d 1 h x := by
+    intro x hx
+    rw [Metric.mem_closedBall, dist_eq_norm] at hx
+    unfold BesselSpace.nonnegPotential
+    simp only [one_ne_zero, ↓reduceIte]
+    set k : ℝ := c₀ * (2 * r) ^ (1 - (d : ℝ)) * A with hkdef
+    have hk : 0 ≤ k := by positivity
+    have h1 : k * (r ^ d * V) = 1 := by
+      rw [hkdef, hAdef, Real.mul_rpow (by norm_num) hr.le, ← hqdef]
+      have : c₀ * (q * r ^ (1 - (d : ℝ))) * (c₀ * q * r * V)⁻¹ * (r ^ d * V) =
+          c₀ * q * (r ^ (1 - (d : ℝ)) * r ^ d) * V * (c₀ * q * r * V)⁻¹ := by ring
+      rw [this, hrr]; field_simp
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal k * volume (Metric.closedBall c r) := by
+          rw [hvol c r hr.le, ← ENNReal.ofReal_mul hk, h1, ENNReal.ofReal_one]
+      _ = ∫⁻ y, (Metric.closedBall c r).indicator (fun _ => ENNReal.ofReal k) y := by
+          rw [lintegral_indicator_const Metric.isClosed_closedBall.measurableSet, mul_comm]
+      _ ≤ _ := lintegral_mono_ae ?_
+    filter_upwards [Measure.ae_ne volume x] with y hyx
+    by_cases hy : y ∈ Metric.closedBall c r
+    · rw [indicator_of_mem hy]
+      have hhy : h y = A := by simp [hhdef, indicator_of_mem hy]
+      rw [hhy, hkdef, ENNReal.ofReal_mul (by positivity)]
+      gcongr
+      have hxy : ‖x - y‖ ≤ 2 * r := by
+        have := norm_sub_le_norm_sub_add_norm_sub x c y
+        rw [norm_sub_rev c y] at this
+        rw [Metric.mem_closedBall, dist_eq_norm] at hy; linarith
+      have hxy0 : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 hyx.symm)
+      refine le_trans ?_ (hg (x - y) (sub_ne_zero.2 hyx.symm) (by linarith))
+      gcongr c₀ * ?_
+      exact Real.rpow_le_rpow_of_nonpos hxy0 hxy (by
+        have : (1 : ℝ) ≤ d := by exact_mod_cast hd1
+        linarith)
+    · rw [indicator_of_notMem hy]; exact bot_le
+  refine (iInf_le_of_le h (iInf_le_of_le hm (iInf_le_of_le h0 (iInf_le_of_le hS ?_))))
+  refine le_of_eq ?_
+  have hp : eLpNorm h 2 volume ^ (2 : ℝ≥0∞).toReal = ∫⁻ y, ‖h y‖ₑ ^ (2 : ℝ) := by
+    simpa using eLpNorm_nnreal_pow_eq_lintegral (μ := volume) (p := 2) two_ne_zero
+      hm.aestronglyMeasurable
+  rw [hp]
+  have hpt : ∀ y, ‖h y‖ₑ ^ (2 : ℝ) =
+      (Metric.closedBall c r).indicator (fun _ => ENNReal.ofReal (A ^ 2)) y := by
+    intro y
+    rw [Real.enorm_of_nonneg (h0 y), ENNReal.ofReal_rpow_of_nonneg (h0 y) (by norm_num),
+      Real.rpow_two]
+    by_cases hy : y ∈ Metric.closedBall c r
+    · simp [hhdef, indicator_of_mem hy]
+    · simp [hhdef, indicator_of_notMem hy]
+  simp_rw [hpt]
+  rw [lintegral_indicator_const Metric.isClosed_closedBall.measurableSet, hvol c r hr.le,
+    ← ENNReal.ofReal_mul (by positivity)]
+  congr 1
+  have hr2 : r ^ ((d : ℝ) - 2) = r ^ d / r ^ 2 := by
+    rw [Real.rpow_sub hr, Real.rpow_natCast, Real.rpow_two]
+  rw [hr2, hAdef]
+  field_simp
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has
 countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small). -/
