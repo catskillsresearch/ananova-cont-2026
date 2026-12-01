@@ -204,7 +204,24 @@ theorem cauchySeq_of_sq_dist_le {E : Type*} [PseudoMetricSpace E] {F : ℕ → E
     (hb : Monotone b) (hbd : BddAbove (range b))
     (hF : ∀ n m, n ≤ m → dist (F n) (F m) ^ 2 ≤ 2 * (b m - b n) + 4 / ((n : ℝ) + 1)) :
     CauchySeq F := by
-  sorry
+  rw [Metric.cauchySeq_iff']
+  intro ε hε
+  set S := ⨆ n, b n with hS
+  have hbS : ∀ n, b n ≤ S := fun n => le_ciSup hbd n
+  have hlim : Tendsto b atTop (𝓝 S) := tendsto_atTop_ciSup hb hbd
+  have h4 : Tendsto (fun n : ℕ => 4 / ((n : ℝ) + 1)) atTop (𝓝 0) := by
+    have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 4
+    rw [mul_zero] at this
+    exact this.congr fun n => by ring
+  have hε2 : 0 < ε ^ 2 / 4 := by positivity
+  obtain ⟨N, hN1, hN2⟩ := ((hlim.eventually (lt_mem_nhds (by linarith : S - ε ^ 2 / 4 < S))).and
+    (h4.eventually (gt_mem_nhds (by positivity : (0 : ℝ) < ε ^ 2 / 2)))).exists
+  refine ⟨N, fun n hn => ?_⟩
+  have hsq : dist (F n) (F N) ^ 2 < ε ^ 2 := by
+    rw [dist_comm]
+    calc dist (F N) (F n) ^ 2 ≤ 2 * (b n - b N) + 4 / ((N : ℝ) + 1) := hF N n hn
+      _ < ε ^ 2 := by linarith [hbS n]
+  exact (pow_lt_pow_iff_left₀ dist_nonneg hε.le two_ne_zero).1 hsq
 
 /-- **Subgoal** (P1.2e; near-optimal admissible functions are Cauchy): for increasing `A_n` with
 `B(A_n) ≤ L < ∞`, admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` form a Cauchy sequence in
