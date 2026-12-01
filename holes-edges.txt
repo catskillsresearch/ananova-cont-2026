@@ -1018,6 +1018,7 @@ Bessel.BesselKernel::besselKernel.fourier_fubini -uses-> Bessel.BesselKernel::be
 Bessel.BesselKernel::besselKernel.fourier_slice -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.fourier_slice -uses-> Bessel.BesselKernel::besselKernel.fourier_eq
 Bessel.BesselKernel::besselKernel.integrable -uses-> Appendix.LemmaB1Steps
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
 Bessel.BesselKernel::besselKernel.integrable -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le

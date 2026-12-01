@@ -694,7 +694,17 @@ theorem nonnegPotential_two_le_holder {p : ℝ} (hp : 1 < p) {h : Rd d → ℝ} 
     BesselSpace.nonnegPotential d 2 h x ≤
       (∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ p.conjExponent) ^ (1 / p.conjExponent) *
         (∫⁻ y, ENNReal.ofReal (h y) ^ p) ^ (1 / p) := by
-  sorry
+  simp only [BesselSpace.nonnegPotential, OfNat.ofNat_ne_zero, ↓reduceIte]
+  have hpq : p.conjExponent.HolderConjugate p := (Real.HolderConjugate.conjExponent hp).symm
+  have hk : AEMeasurable (fun y => ENNReal.ofReal (besselKernel d 2 (x - y))) :=
+    (AEMeasurable.ennreal_ofReal (besselKernel.integrable (d := d) (α := 2)
+      two_pos).aestronglyMeasurable.aemeasurable).comp_quasiMeasurePreserving
+      (quasiMeasurePreserving_sub_left volume x)
+  have hh : AEMeasurable (fun y => ENNReal.ofReal (h y)) :=
+    (ENNReal.measurable_ofReal.comp hm).aemeasurable
+  refine (ENNReal.lintegral_mul_le_Lp_mul_Lq volume hpq hk hh).trans_eq ?_
+  congr 2
+  exact lintegral_sub_left_eq_self (fun z => ENNReal.ofReal (besselKernel d 2 z) ^ p.conjExponent) x
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is
 `(2,p)`-null, since by P1–P2 the potentials are bounded by `‖g_2‖_{p'} ‖h‖_p`). -/
