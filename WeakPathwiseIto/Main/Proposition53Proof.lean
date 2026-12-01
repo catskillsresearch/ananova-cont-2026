@@ -720,6 +720,86 @@ theorem exists_stopped_elementary (x : Rd d) {R : ℝ} {H : ℝ → CanonicalWie
       exact le_self_add
 
 
+/-- **Subgoal** (P53.Cc, the window after `τ_R` is negligible): for `E∫_0^t |H|² < ∞` and
+`δ_n → 0`, `E∫_0^t |H(u)|² 1_{τ_R < u ≤ τ_R + δ_n} du → 0` (dominated convergence, twice). -/
+theorem tendsto_lintegral_exitTime_window (x : Rd d) (R : ℝ) {t : ℝ}
+    {H : ℝ → CanonicalWienerSpace d T → Rd d}
+    (hH : IsProgressive H)
+    (hE : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x < ∞)
+    {δ : ℕ → ℝ} (hδ : Tendsto δ atTop (𝓝 0)) :
+    Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+        (if CanonicalWienerSpace.exitTime R ω < ENNReal.ofReal u ∧
+            ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω + ENNReal.ofReal (δ n)
+          then ‖H u ω‖ₑ ^ 2 else 0)) ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  set τ := CanonicalWienerSpace.exitTime (T := T) R with hτ
+  -- `τ_R` is measurable: `τ_R = sup_n (τ_R ∧ n)`
+  have hτm : Measurable τ := by
+    have h : τ = fun ω => ⨆ n : ℕ, min (τ ω) (ENNReal.ofReal n) := by
+      funext ω
+      rw [← inf_iSup_eq]
+      have : (⨆ n : ℕ, ENNReal.ofReal n) = ⊤ := by
+        simp_rw [ENNReal.ofReal_natCast]; exact ENNReal.iSup_natCast
+      rw [this, inf_top_eq]
+    rw [h]
+    exact Measurable.iSup fun n =>
+      (measurable_min_exitTime R (Nat.cast_nonneg n)).mono (itoL2.naturalSigma_le _) le_rfl
+  set F : ℕ → CanonicalWienerSpace d T → ℝ → ℝ≥0∞ := fun n ω u =>
+    if τ ω < ENNReal.ofReal u ∧ ENNReal.ofReal u ≤ τ ω + ENNReal.ofReal (δ n)
+      then ‖H u ω‖ₑ ^ 2 else 0 with hF
+  have hS : ∀ n, MeasurableSet {q : CanonicalWienerSpace d T × ℝ |
+      τ q.1 < ENNReal.ofReal q.2 ∧ ENNReal.ofReal q.2 ≤ τ q.1 + ENNReal.ofReal (δ n)} := fun n =>
+    (measurableSet_lt (hτm.comp measurable_fst)
+      (ENNReal.measurable_ofReal.comp measurable_snd)).inter
+      (measurableSet_le (ENNReal.measurable_ofReal.comp measurable_snd)
+        ((hτm.comp measurable_fst).add_const _))
+  have hHm := itoL2.aemeasurable_uncurry_of_isProgressive x t hH
+  have hFm : ∀ n, AEMeasurable (Function.uncurry (F n)) (P.prod (volume.restrict (Ioc 0 t))) := by
+    intro n
+    have h1 : AEMeasurable (fun q : CanonicalWienerSpace d T × ℝ => ‖H q.2 q.1‖ₑ ^ 2)
+        (P.prod (volume.restrict (Ioc 0 t))) := hHm.enorm.pow_const 2
+    have h2 := h1.indicator (hS n)
+    refine h2.congr (Eventually.of_forall fun q => ?_)
+    simp only [hF, Function.uncurry, indicator, mem_ofPred_eq]
+  have hHu := (itoL2.aemeasurable_lintegral_sub_of_isProgressive x t hH
+    (H' := fun _ _ => 0) fun _ _ => measurable_const)
+  show Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, F n ω u) ∂P) atTop (𝓝 0)
+  have h00 : (0 : ℝ≥0∞) = ∫⁻ _ω, (0 : ℝ≥0∞) ∂P := by simp
+  rw [h00]
+  refine tendsto_lintegral_of_dominated_convergence' (F := fun n ω => ∫⁻ u in Ioc 0 t, F n ω u)
+    (fun ω => ∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2)
+    (fun n => by exact (hFm n).lintegral_prod_right') (fun n => Eventually.of_forall fun ω =>
+      lintegral_mono fun u => ?_) (by simpa using hE.ne) ?_
+  · simp only [hF]; split_ifs <;> simp
+  -- for a.e. `ω` the inner integrals tend to `0` by dominated convergence in `u`
+  filter_upwards [ae_lt_top' hHu.1 (by simpa using hE.ne)] with ω hω
+  simp only [sub_zero] at hω
+  have h0 : (0 : ℝ≥0∞) = ∫⁻ u in Ioc 0 t, (0 : ℝ≥0∞) := by simp
+  rw [h0]
+  refine tendsto_lintegral_of_dominated_convergence' (fun u => ‖H u ω‖ₑ ^ 2) (fun n => ?_)
+    (fun n => Eventually.of_forall fun u => ?_) hω.ne (Eventually.of_forall fun u => ?_)
+  · have hu : AEMeasurable (fun u => ‖H u ω‖ₑ ^ 2) (volume.restrict (Ioc 0 t)) := by
+      simpa using hHu.2 ω
+    have hSu : MeasurableSet {u : ℝ | τ ω < ENNReal.ofReal u ∧
+        ENNReal.ofReal u ≤ τ ω + ENNReal.ofReal (δ n)} :=
+      (measurableSet_lt measurable_const ENNReal.measurable_ofReal).inter
+        (measurableSet_le ENNReal.measurable_ofReal measurable_const)
+    refine (hu.indicator hSu).congr (Eventually.of_forall fun u => ?_)
+    simp only [hF, indicator, mem_ofPred_eq]
+  · simp only [hF]; split_ifs <;> simp
+  · by_cases hu : τ ω < ENNReal.ofReal u
+    · have hlim : Tendsto (fun n => τ ω + ENNReal.ofReal (δ n)) atTop (𝓝 (τ ω)) := by
+        simpa using tendsto_const_nhds.add (ENNReal.tendsto_ofReal hδ)
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [hlim.eventually (gt_mem_nhds hu)] with n hn
+      simp only [hF]
+      rw [ite_eq_right_iff.2 fun h => absurd h.2 (not_le.2 hn)]
+    · refine tendsto_const_nhds.congr fun n => ?_
+      simp only [hF]
+      rw [ite_eq_right_iff.2 fun h => absurd h.1 hu]
+
+
 /-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
 `u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
 and use `{t ≤ τ_R} ∈ 𝓕_t`). -/

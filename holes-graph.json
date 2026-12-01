@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:05:02Z",
+ "updated": "2026-12-01T08:06:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 84,
  "counts": {
   "open": 28,
   "blocked": 66,
   "provisional": 18,
-  "done": 955
+  "done": 956
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 56,
   "provisional": 8,
-  "done": 877
+  "done": 878
  },
  "untagged": [],
  "legend": {
@@ -19933,7 +19933,7 @@
     "ae_stopped_eq_sub"
    ],
    "declKinds": {
-    "theorem": 61
+    "theorem": 62
    },
    "paperGoal": false,
    "verified": false,
@@ -19947,6 +19947,8 @@
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+    "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
     "Main.ItoL2Theory::itoL2.naturalSigma_le",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
@@ -20011,6 +20013,7 @@
     "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand",
     "Main.Proposition53Proof::proposition_5_3.summable_mesh",
     "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+    "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
     "Main.Proposition53Steps",
     "Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid",
     "Main.Theorem51Steps",
@@ -22956,6 +22959,48 @@
    ],
    "blockers": [],
    "detail": "proved: proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq — subgoal of P53.D, `sup |·|² → 0` gives `sup |·| → 0` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "label": "tendsto_lintegral_exitTime_window",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.Cc, the window after `τ_R` is negligible",
+   "parentGoal": "Main.Proposition53Proof",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.Cc, the window after `τ_R` is negligible): for `E∫_0^t |H|² < ∞` and `δ_n → 0`, `E∫_0^t |H(u)|² 1_{τ_R < u ≤ τ_R + δ_n} du → 0` (dominated convergence, twice).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Main.GeometricMeshDecay",
+    "Main.IsLocalItoIntegral",
+    "Main.ItoL2Theory",
+    "Main.ItoRiemannSum",
+    "Main.PartitionEta",
+    "Main.Proposition53Steps",
+    "Main.Theorem51Steps",
+    "Main.Theorem52PathSteps",
+    "Smooth.FollmerIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemWLoc"
+   ],
+   "blockers": [],
+   "detail": "proved: proposition_5_3.tendsto_lintegral_exitTime_window — subgoal of P53.Cc, the window after `τ_R` is negligible (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Steps",
@@ -41393,6 +41438,11 @@
    "kind": "hard"
   },
   {
+   "from": "Appendix.HeatKernel",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
    "from": "Appendix.HeatKernel::heatKernel.div_scaling",
    "to": "Appendix.HeatKernel",
    "kind": "subgoal"
@@ -42040,6 +42090,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -54284,6 +54339,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Main.Theorem52",
    "kind": "hard"
   },
@@ -55608,6 +55668,11 @@
    "kind": "hard"
   },
   {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
    "from": "Main.IsProgressive",
    "to": "Main.IsL2ItoIntegral",
    "kind": "hard"
@@ -55923,6 +55988,11 @@
    "kind": "hard"
   },
   {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
@@ -55973,6 +56043,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
+   "to": "Main.Proposition53Proof",
+   "kind": "uses"
+  },
+  {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
@@ -55980,6 +56055,11 @@
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
    "to": "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive",
+   "to": "Main.Proposition53Proof",
    "kind": "uses"
   },
   {
@@ -57218,6 +57298,11 @@
    "kind": "hard"
   },
   {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof",
    "kind": "hard"
@@ -57525,6 +57610,11 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -58503,6 +58593,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "to": "Main.Proposition53Proof",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory",
    "kind": "hard"
@@ -59170,6 +59265,11 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -62224,6 +62324,11 @@
   },
   {
    "from": "Main.Theorem51Steps",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51Steps",
    "to": "Main.Theorem51",
    "kind": "hard"
   },
@@ -64070,6 +64175,11 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -68674,6 +68784,11 @@
   },
   {
    "from": "Smooth.FollmerIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "kind": "hard"
+  },
+  {
+   "from": "Smooth.FollmerIntegral",
    "to": "Main.WeakPathwiseIntegral",
    "kind": "hard"
   },
@@ -71330,6 +71445,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -75795,6 +75915,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
    "kind": "hard"
   },
   {
@@ -85431,6 +85556,10 @@
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
   },
   {
+   "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window"
+  },
+  {
    "from": "Main.IsProgressive",
    "to": "Main.IsL2ItoIntegral"
   },
@@ -85557,6 +85686,10 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -86083,6 +86216,10 @@
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
   },
   {
+   "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window"
+  },
+  {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq"
   },
@@ -86205,6 +86342,10 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window"
   },
   {
    "from": "Main.PartitionEta::Partition.cells_disjoint",
@@ -86641,6 +86782,10 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
+   "to": "Main.Proposition53Proof"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -90893,6 +91038,10 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window"
   },
   {
    "from": "Sobolev.MemWLoc",

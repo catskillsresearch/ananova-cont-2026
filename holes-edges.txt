@@ -163,6 +163,7 @@ Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Appendix.HeatKernel::heatKernel.div_scaling -hard-> Appendix.HeatKernel
 Appendix.HeatKernel::heatKernel.div_scaling -uses-> Appendix.HeatKernel::heatKernel.integral_div_le
 Appendix.HeatKernel::heatKernel.integrableOn_Ioc -hard-> Appendix.HeatKernel
@@ -293,6 +294,7 @@ Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_pat
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Appendix.LemmaB1 -hard-> Main.Theorem52PathSteps
 Appendix.LemmaB1 -hard-> Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem
 Appendix.LemmaB1 -hard-> Main.Theorem52PathSteps::theorem_5_2.ae_localMaximalFunction_lt_top
@@ -2741,6 +2743,7 @@ Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.riemann
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.GeometricMeshDecay -hard-> Main.Theorem52
 Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps
 Main.GeometricMeshDecay -hard-> Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem
@@ -3006,6 +3009,7 @@ Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.riemann
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.IsProgressive -hard-> Main.IsL2ItoIntegral
 Main.ItoL2Theory -hard-> Main.Proposition53Proof
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
@@ -3069,6 +3073,7 @@ Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_pat
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
 Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm -hard-> Main.ItoL2Theory
@@ -3079,8 +3084,10 @@ Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
+Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.Proposition53Proof
 Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral
+Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive -uses-> Main.Proposition53Proof
 Main.ItoL2Theory::itoL2.clamp_eq_or -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.clamp_eq_or -uses-> Main.ItoL2Theory::itoL2.exists_refine_elementary
 Main.ItoL2Theory::itoL2.condExp_elementaryIntegral -hard-> Main.ItoL2Theory
@@ -3328,6 +3335,7 @@ Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_p
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.PartitionEta -hard-> Main.Proposition53Proof
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
@@ -3390,6 +3398,7 @@ Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_pa
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.PartitionEta::Partition.cells_disjoint -hard-> Main.PartitionEta
 Main.PartitionEta::Partition.eta_le_of_mem_Ico -hard-> Main.PartitionEta
 Main.PartitionEta::Partition.eta_mem_Icc -hard-> Main.PartitionEta
@@ -3585,6 +3594,7 @@ Main.Proposition53Proof::proposition_5_3.summable_mesh -uses-> Main.Proposition5
 Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub
 Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped
+Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window -hard-> Main.Proposition53Proof
 Main.Proposition53Steps -hard-> Main.ItoL2Theory
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add
 Main.Proposition53Steps -hard-> Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm
@@ -3719,6 +3729,7 @@ Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.riemann
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.Proposition53Steps::proposition_5_3.coord_apply -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53Steps::proposition_5_3.inner_eq_sum_coord
 Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord
@@ -4329,6 +4340,7 @@ Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.Theorem51Steps -hard-> Main.Theorem51
 Main.Theorem51Steps -hard-> Main.Theorem52Mollify
 Main.Theorem51Steps -hard-> Main.Theorem52Mollify::theorem_5_2.abs_convolution_le
@@ -4699,6 +4711,7 @@ Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.riemann
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Main.Theorem52PathSteps -hard-> Main.Theorem52
 Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem -uses-> Main.Theorem52
 Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem -hard-> Main.Theorem52PathSteps
@@ -5619,6 +5632,7 @@ Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.riemannS
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Smooth.FollmerIntegral -hard-> Main.WeakPathwiseIntegral
 Smooth.FollmerIntegral -hard-> Smooth.Corollary32
 Smooth.FollmerIntegral -hard-> Smooth.Corollary32::corollary_3_2.pathwiseCovariation_eq
@@ -6151,6 +6165,7 @@ Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.riemannS
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Sobolev.IsWeakGradient -hard-> Main.Remark54NotImplied
 Sobolev.IsWeakGradient -hard-> Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative
 Sobolev.IsWeakGradient -hard-> Main.Remark54NotImplied::remark_5_4.not_implied.bump
@@ -7044,6 +7059,7 @@ Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.riemannSum_path
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.summable_mesh
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window
 Sobolev.MemWLoc -hard-> Main.Remark54
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne
 Sobolev.MemWLoc -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const

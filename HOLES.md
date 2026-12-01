@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:05:02Z  
-**`sorry` occurrences:** 84 · 28 open · 66 blocked · 955 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 56, 'provisional': 8, 'done': 877} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:06:42Z  
+**`sorry` occurrences:** 84 · 28 open · 66 blocked · 956 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 56, 'provisional': 8, 'done': 878} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -566,6 +566,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand` | subgoal of P53.C, stopping twice | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.summable_mesh` | subgoal of P53.D, Assumption 2 ⇒ summable mesh | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq` | subgoal of P53.D, `sup |·|² → 0` gives `sup |·| → 0` | 0 |
+| done | `Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window` | subgoal of P53.Cc, the window after `τ_R` is negligible | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.coord_apply` | subgoal of P53.A, helper | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec` | subgoal of P53.A, helper | 0 |
 | done | `Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid` | subgoal of P53.B, helper | 0 |
