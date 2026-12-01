@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T16:03:23Z  
-**`sorry` occurrences:** 57 · 28 open · 38 blocked · 1097 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 29, 'provisional': 5, 'done': 1017} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T16:04:31Z  
+**`sorry` occurrences:** 57 · 28 open · 38 blocked · 1098 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 29, 'provisional': 5, 'done': 1018} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -152,6 +152,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.mono` | subgoal of Definition 2.7, L4.1: the capacity is monotone in the set | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae` | subgoal of Definition 2.7, countable subadditivity, step 1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder` | subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure` | subgoal of Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z| | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` | subgoal of Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0` | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero` | subgoal of Definition 2.7, countable subadditivity, step 3 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional` | subgoal of Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5 | 0 |

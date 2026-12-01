@@ -1646,6 +1646,27 @@ theorem lintegral_potential_le_of_nearer {ν : Measure (Rd d)} [IsFiniteMeasure 
     (hside x' (by rw [sub_self, norm_zero]; exact norm_nonneg _))
   rwa [hσx] at this
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the
+proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure,
+`y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z|)`. Sketch: the symmetric form holds on `C × C`
+by S2c and `le_total`, and is a closed condition; `closure (C × C) = closure C × closure C`). -/
+theorem norm_sub_le_max_of_mem_closure {C : Set (Rd d)}
+    (hC : ∀ y ∈ C, ∀ z ∈ C, ‖y‖ ≤ ‖z‖ → ‖z - y‖ ≤ ‖z‖) {y z : Rd d} (hy : y ∈ closure C)
+    (hz : z ∈ closure C) : ‖z - y‖ ≤ max ‖y‖ ‖z‖ := by
+  -- step 1: on `C × C` the symmetric form `|z - y| ≤ max(|y|, |z|)` holds
+  set S : Set (Rd d × Rd d) := {p | ‖p.2 - p.1‖ ≤ max ‖p.1‖ ‖p.2‖} with hS
+  have hSc : IsClosed S := isClosed_le (by fun_prop) (by fun_prop)
+  have hCS : C ×ˢ C ⊆ S := by
+    rintro ⟨a, b⟩ ⟨ha, hb⟩
+    simp only [hS, Set.mem_ofPred_eq]
+    rcases le_total ‖a‖ ‖b‖ with hab | hab
+    · exact (hC a ha b hb hab).trans (le_max_right _ _)
+    · rw [norm_sub_rev]; exact (hC b hb a ha hab).trans (le_max_left _ _)
+  -- step 2: pass to the closure, `closure (C × C) = closure C × closure C`
+  have hyz : (y, z) ∈ closure (C ×ˢ C) := by rw [closure_prod_eq]; exact ⟨hy, hz⟩
+  have hmem : (y, z) ∈ S := closure_minimal hCS hSc hyz
+  simpa only [hS, Set.mem_ofPred_eq] using hmem
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
 pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
 `u = g_1 ⋆ (g_1 ⋆ ν) ≤ M` on `supp ν` gives `u ≤ Q M` everywhere. Sketch: at `x`, split `ν`
@@ -1663,6 +1684,7 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
   have := @exists_cone_partition
   have := @measurePotential_reflect_le
   have := @lintegral_potential_le_of_nearer
+  have := @norm_sub_le_max_of_mem_closure
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:

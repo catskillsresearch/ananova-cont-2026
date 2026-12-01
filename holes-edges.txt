@@ -1049,6 +1049,8 @@ Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBro
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
 Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero -hard-> Bessel.BesselCapacity
@@ -1201,6 +1203,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.measurePotentia
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.mono
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
+Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
@@ -1883,6 +1886,7 @@ Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.measurePote
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.mono
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
+Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
@@ -1961,6 +1965,7 @@ Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.measur
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.mono
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
+Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional

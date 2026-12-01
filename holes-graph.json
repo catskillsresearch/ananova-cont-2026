@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T16:03:23Z",
+ "updated": "2026-12-01T16:04:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 57,
  "counts": {
   "open": 28,
   "blocked": 38,
   "provisional": 14,
-  "done": 1097
+  "done": 1098
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 29,
   "provisional": 5,
-  "done": 1017
+  "done": 1018
  },
  "untagged": [
   "Bessel.BesselCapacity::besselCapacity.S2b"
@@ -2924,7 +2924,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 60
+    "theorem": 61
    },
    "paperGoal": false,
    "verified": false,
@@ -2987,6 +2987,7 @@
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
+    "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
     "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
     "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional",
@@ -4657,6 +4658,7 @@
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer",
     "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+    "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -4667,11 +4669,11 @@
     "score": 93.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "88 tokens; 6 binders; cites 5; heavy: AM71; cites literature/standard",
+    "reason": "88 tokens; 6 binders; cites 6; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 88,
      "binders": 6,
-     "uses": 5,
+     "uses": 6,
      "deep": 0,
      "heavy": [
       "AM71"
@@ -4978,6 +4980,38 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.nonnegPotential_two_le_holder — subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
+   "label": "norm_sub_le_max_of_mem_closure",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z|",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z|)`. Sketch: the symmetric form holds on `C × C` by S2c and `le_total`, and is a closed condition; `closure (C × C) = closure C × closure C`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.norm_sub_le_max_of_mem_closure — subgoal of Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z| (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
@@ -49003,6 +49037,16 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49760,6 +49804,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
    "kind": "hard"
   },
   {
@@ -53174,6 +53223,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
    "kind": "hard"
   },
@@ -53560,6 +53614,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
    "kind": "hard"
   },
   {
@@ -89222,6 +89281,10 @@
    "to": "Bessel.BesselCapacity"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one"
   },
@@ -89408,6 +89471,10 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -90420,6 +90487,10 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
