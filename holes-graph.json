@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:37:15Z",
+ "updated": "2026-12-01T10:39:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1019
+  "done": 1020
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 941
+  "done": 942
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 194
+    "theorem": 195
    },
    "paperGoal": false,
    "verified": false,
@@ -8694,6 +8694,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
@@ -14139,6 +14140,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz — subgoal of Theorem 2.6, T4.1f, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "label": "ofReal_rieszTransform_steinOperator_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1i, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1i, our own argument; the paper cites [Ste70]): for Schwartz `f`, `R_j (T f)(x) = ∫ e^{2πi⟨ξ,x⟩} (-i ξ_j / |ξ|) 2π|ξ| (1 + 4π²|ξ|²)^{-1/2} f̂(ξ) dξ` (T4.1f applied to `T f`: `T f` is Lipschitz by T4.1h, integrable by T3.4, and `(T f)^ = 2π|ξ| (1 + 4π²|ξ|²)^{-1/2} f̂` by T3.5, a multiplier in `[0, 1]`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_rieszTransform_steinOperator_eq — subgoal of Theorem 2.6, T4.1i, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
@@ -48115,6 +48151,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "kind": "hard"
   },
@@ -52914,6 +52955,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -53175,6 +53221,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "kind": "uses"
   },
@@ -53391,6 +53442,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
    "kind": "uses"
   },
   {
@@ -76040,6 +76096,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "kind": "hard"
   },
@@ -80040,6 +80101,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "kind": "hard"
   },
@@ -82606,6 +82672,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
    "kind": "hard"
   },
   {
@@ -87153,6 +87224,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
    "to": "Bessel.Theorem26Steps"
   },
@@ -87270,6 +87345,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd"
   },
   {
@@ -87355,6 +87434,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",

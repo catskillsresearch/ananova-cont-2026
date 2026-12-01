@@ -5082,6 +5082,73 @@ theorem norm_steinOperator_sub_le {d : ℕ} {f : Rd d → ℝ} (hfc : Continuous
     _ = _ := by ring
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1i, our own argument; the paper cites [Ste70]): for Schwartz
+`f`, `R_j (T f)(x) = ∫ e^{2πi⟨ξ,x⟩} (-i ξ_j / |ξ|) 2π|ξ| (1 + 4π²|ξ|²)^{-1/2} f̂(ξ) dξ`
+(T4.1f applied to `T f`: `T f` is Lipschitz by T4.1h, integrable by T3.4, and
+`(T f)^ = 2π|ξ| (1 + 4π²|ξ|²)^{-1/2} f̂` by T3.5, a multiplier in `[0, 1]`). -/
+theorem ofReal_rieszTransform_steinOperator_eq {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    (rieszTransform d j (steinOperator d f) x : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ))) *
+        ((2 * Real.pi * ‖ξ‖ * (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+        𝓕 (fun z => (f z : ℂ)) ξ := by
+  set T := steinOperator d f with hTdef
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  have hM0 : 0 ≤ M := apply_nonneg _ _
+  have hTL := norm_steinOperator_sub_le f.continuous (schwartz_norm_sub_le f)
+    (SchwartzMap.norm_le_seminorm ℝ f)
+  have hTc : Continuous T := by
+    refine continuous_iff_continuousAt.2 fun x => tendsto_iff_norm_sub_tendsto_zero.2 ?_
+    refine squeeze_zero (fun _ => norm_nonneg _) (fun y => hTL y x) ?_
+    have := (((continuous_id.sub (continuous_const (y := x))).norm.tendsto x).const_mul (2 * M))
+    simpa using this
+  have hTi : Integrable T :=
+    memLp_one_iff_integrable.1 (eLpNorm_steinOperator_le le_rfl (f.memLp 1)).1
+  set c : Rd d → ℝ := fun ξ => 2 * Real.pi * ‖ξ‖ * (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ))
+    with hcdef
+  have hF : ∀ ξ, 𝓕 (fun z => (T z : ℂ)) ξ = (c ξ : ℂ) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+    intro ξ
+    rw [fourier_eq_integral_exp, fourier_eq_integral_exp, fourier_steinOperator f.integrable ξ]
+  have hc : ∀ ξ, 0 ≤ c ξ ∧ c ξ ≤ 1 := by
+    intro ξ
+    have h := sqrt_one_sub_inv_eq ‖ξ‖
+    rw [abs_norm] at h
+    simp only [hcdef, ← h]
+    refine ⟨Real.sqrt_nonneg _, Real.sqrt_le_one.2 ?_⟩
+    have : 0 ≤ (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2)⁻¹ := by positivity
+    linarith
+  have hcc : Continuous c := by
+    refine Continuous.mul (by fun_prop) (Continuous.rpow_const (by fun_prop) fun ξ => Or.inl ?_)
+    positivity
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  set Ff : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFf
+  have hFS : Ff = ⇑(𝓕 fc : SchwartzMap (Rd d) ℂ) := by rw [hFf, ← hfc, SchwartzMap.fourier_coe]
+  have hFfc : Continuous Ff := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).continuous
+  have hFfi : Integrable Ff := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable
+  have hFfi1 : Integrable fun ξ : Rd d => ‖ξ‖ ^ 1 * ‖Ff ξ‖ := by
+    rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable_pow_mul volume 1
+  have hFT : 𝓕 (fun z => (T z : ℂ)) = fun ξ => (c ξ : ℂ) * Ff ξ := funext hF
+  have hnorm : ∀ ξ, ‖(c ξ : ℂ) * Ff ξ‖ ≤ ‖Ff ξ‖ := by
+    intro ξ
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hc ξ).1]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hc ξ).2
+  have hFTc : Continuous (𝓕 (fun z => (T z : ℂ))) := by
+    rw [hFT]; exact (Complex.continuous_ofReal.comp hcc).mul hFfc
+  have hFTi : Integrable (𝓕 (fun z => (T z : ℂ))) := by
+    refine Integrable.mono' hFfi.norm hFTc.aestronglyMeasurable (ae_of_all _ fun ξ => ?_)
+    rw [hFT]; exact hnorm ξ
+  have hFTi1 : Integrable fun ξ : Rd d => ‖ξ‖ ^ 1 * ‖𝓕 (fun z => (T z : ℂ)) ξ‖ := by
+    refine Integrable.mono' hFfi1 (by fun_prop) (ae_of_all _ fun ξ => ?_)
+    rw [hFT, Real.norm_of_nonneg (by positivity)]
+    exact mul_le_mul_of_nonneg_left (hnorm ξ) (by positivity)
+  rw [ofReal_rieszTransform_eq_integral_fourier_of_lipschitz hd j hTc hTi (by positivity) hTL
+    hFTi hFTc hFTi1 x, hFT]
+  congr 1 with ξ
+  ring
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)

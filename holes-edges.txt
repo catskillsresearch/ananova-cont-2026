@@ -1256,6 +1256,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_inte
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
@@ -2216,6 +2217,7 @@ Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -hard-> Besse
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
@@ -2268,6 +2270,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz
@@ -2312,6 +2315,7 @@ Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
+Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub
 Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner -hard-> Bessel.Theorem26Steps
@@ -6841,6 +6845,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_f
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
@@ -7641,6 +7646,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
@@ -8155,6 +8161,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_od
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
