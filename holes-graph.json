@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:23:36Z",
+ "updated": "2026-12-01T12:24:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 28,
   "blocked": 45,
   "provisional": 16,
-  "done": 1056
+  "done": 1057
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 35,
   "provisional": 6,
-  "done": 978
+  "done": 979
  },
  "untagged": [],
  "legend": {
@@ -8528,7 +8528,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 225
+    "theorem": 226
    },
    "paperGoal": false,
    "verified": false,
@@ -8567,6 +8567,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le",
@@ -9763,6 +9764,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_nontangentialSup_le_memLp — subgoal of Theorem 2.6, T2.9m, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "label": "eLpNorm_potential_one_sub_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.3c: `g_1 ⋆` is a contraction on `L^p` for differences: `‖g_1 ⋆ a - g_1 ⋆ b‖_p ≤ ‖a - b‖_p`, `p ≥ 1` (Young, `‖g_1‖_1 = 1`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.3c: `g_1 ⋆` is a contraction on `L^p` for differences: `‖g_1 ⋆ a - g_1 ⋆ b‖_p ≤ ‖a - b‖_p`, `p ≥ 1` (Young, `‖g_1‖_1 = 1`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_potential_one_sub_le — subgoal of Theorem 2.6, T5.3c: `g_1 ⋆` is a contraction on `L^p` for differences: `‖g_1 ⋆ a - g_1 ⋆ b‖_p ≤ ‖a - b‖_p`, `p ≥ 1` (Young, `‖g_1‖_1 = 1` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -48458,6 +48495,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -49474,6 +49516,11 @@
   {
    "from": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
    "to": "Bessel.Theorem26Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
    "kind": "uses"
   },
   {
@@ -52558,6 +52605,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
    "kind": "uses"
   },
@@ -52635,6 +52687,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -54315,6 +54372,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
@@ -76883,6 +76945,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -81038,6 +81105,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "hard"
   },
@@ -83759,6 +83831,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
    "kind": "hard"
   },
   {
@@ -88470,6 +88547,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential"
   },
   {
@@ -88507,6 +88588,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -89303,6 +89388,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_potential_one_sub_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae",

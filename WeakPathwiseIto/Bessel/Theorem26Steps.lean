@@ -7359,6 +7359,17 @@ theorem eLpNorm_rieszTransform_steinOperator_sub_le {d : ℕ} (hd : 0 < d) (j : 
     _ = 2 * C * eLpNorm (fun x => a x - b x) (ENNReal.ofReal p) volume := by ring
 
 
+/-- **Subgoal** (Theorem 2.6, T5.3c: `g_1 ⋆` is a contraction on `L^p` for differences:
+`‖g_1 ⋆ a - g_1 ⋆ b‖_p ≤ ‖a - b‖_p`, `p ≥ 1` (Young, `‖g_1‖_1 = 1`)). -/
+theorem eLpNorm_potential_one_sub_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {a b : Rd d → ℝ}
+    (ha : MemLp a p) (hb : MemLp b p) :
+    eLpNorm (fun x => BesselSpace.potential d 1 a x - BesselSpace.potential d 1 b x) p volume ≤
+      eLpNorm (fun x => a x - b x) p volume := by
+  rw [eLpNorm_congr_ae (potential_sub_ae one_pos hp ha hb)]
+  have hle := BesselSpace.eLpNorm_potential_le one_pos hp (ha.sub hb)
+  rwa [eLpNorm_besselKernel one_pos, one_mul] at hle
+
+
 /-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
 (T5.1, T5.2, T2.9, T3.4, Young)). -/
 theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
