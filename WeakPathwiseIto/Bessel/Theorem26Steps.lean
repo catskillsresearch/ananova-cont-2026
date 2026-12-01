@@ -5288,10 +5288,25 @@ theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) (x : Rd d) :
     fderiv ℝ (BesselSpace.potential d 1 f) x (Rd.basisVec j) =
       -rieszTransform d j (steinOperator d f) x := by
-  have := @fourier_potential
-  have := @fourier_rieszTransform
-  have := @fourier_steinOperator
-  sorry
+  set h : SchwartzMap (Rd d) ℝ := LineDeriv.lineDerivOp (Rd.basisVec j) f with hhdef
+  have hh : (fun z => fderiv ℝ f z (Rd.basisVec j)) = ⇑h := by
+    funext z; rw [hhdef, SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  rw [fderiv_potential_schwartz one_pos j f x, hh]
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_neg, ofReal_potential_eq_integral_fourier one_pos h x,
+    ofReal_rieszTransform_steinOperator_eq hd j f x, ← integral_neg]
+  congr 1 with ξ
+  rw [← hh, fourier_fderiv_basisVec j f ξ]
+  have hk : (Rd.coord j ξ / ‖ξ‖) * ‖ξ‖ = Rd.coord j ξ := by
+    by_cases hξ : ξ = 0
+    · simp [hξ, Rd.coord]
+    · exact div_mul_cancel₀ _ (norm_ne_zero_iff.2 hξ)
+  have hk' : ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ) * (‖ξ‖ : ℂ) = (Rd.coord j ξ : ℂ) := by
+    exact_mod_cast hk
+  generalize ((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) = r
+  generalize Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) = E
+  simp only [Complex.ofReal_mul, Complex.ofReal_ofNat]
+  linear_combination (-E * Complex.I * 2 * Real.pi * (r : ℂ) * 𝓕 (fun z => (f z : ℂ)) ξ) * hk'
 
 /-- **Subgoal** (Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then
 `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ`). -/
