@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T21:23:26Z",
+ "updated": "2026-12-01T21:25:08Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 75,
+ "sorryCount": 74,
  "counts": {
-  "open": 43,
+  "open": 42,
   "blocked": 39,
   "provisional": 12,
-  "done": 1246
+  "done": 1247
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 86
  },
  "subgoalCounts": {
-  "open": 43,
+  "open": 42,
   "blocked": 31,
   "provisional": 5,
-  "done": 1160
+  "done": 1161
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 51 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 50 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 51,
+     "deep": 50,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 52 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 51 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 52,
+     "deep": 51,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 54 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 53 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 54,
+     "deep": 53,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2262,12 +2262,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 56 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 55 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 56,
+     "deep": 55,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6255,14 +6255,13 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 20,
+   "sorryCount": 19,
    "holes": [
     "exists_isOpen_lt_of_isCompact",
     "exists_subset_of_antitone_isCompact",
     "iInter_antitone_isCompact",
     "exists_admissible_lt",
     "le_midpoint",
-    "integral_sq_half_sub",
     "cauchySeq_admissible",
     "exists_tendsto_of_cauchySeq",
     "exists_fast_subseq",
@@ -6324,14 +6323,13 @@
     "Bessel.Capacitability::besselCapacity.exists_tendsto_of_cauchySeq",
     "Bessel.Capacitability::besselCapacity.iInter_antitone_isCompact",
     "Bessel.Capacitability::besselCapacity.iUnion_monotone",
-    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
     "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
     "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
     "Bessel.Capacitability::besselCapacity.le_midpoint",
     "Bessel.Capacitability::besselCapacity.nonnegPotential_le_add_abs_sub",
     "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional"
    ],
-   "detail": "20 sorry: exists_isOpen_lt_of_isCompact, exists_subset_of_antitone_isCompact, iInter_antitone_isCompact, exists_admissible_lt, le_midpoint, integral_sq_half_sub, cauchySeq_admissible, exists_tendsto_of_cauchySeq, exists_fast_subseq, eLpNorm_sq_le_of_tendsto, nonnegPotential_le_add_abs_sub, besselCapacity_iUnion_exceptional_le, one_le_nonnegPotential_off_exceptional, iUnion_monotone, ballCapacity, isPavingAnalytic_ball, isClosed_of_mem_countableInfClosure, exists_isCompact_of_ball, exists_ball_ne_zero"
+   "detail": "19 sorry: exists_isOpen_lt_of_isCompact, exists_subset_of_antitone_isCompact, iInter_antitone_isCompact, exists_admissible_lt, le_midpoint, cauchySeq_admissible, exists_tendsto_of_cauchySeq, exists_fast_subseq, eLpNorm_sq_le_of_tendsto, nonnegPotential_le_add_abs_sub, besselCapacity_iUnion_exceptional_le, one_le_nonnegPotential_off_exceptional, iUnion_monotone, ballCapacity, isPavingAnalytic_ball, isClosed_of_mem_countableInfClosure, exists_isCompact_of_ball, exists_ball_ne_zero"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
@@ -6377,12 +6375,12 @@
     "score": 26.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "29 tokens; 0 binders; cites 3; 12 more unfinished underneath; looks like bookkeeping",
+    "reason": "29 tokens; 0 binders; cites 3; 11 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 29,
      "binders": 0,
      "uses": 3,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6478,7 +6476,6 @@
     "Bessel.Theorem29Steps"
    ],
    "blockers": [
-    "Bessel.Capacitability::besselCapacity.integral_sq_half_sub",
     "Bessel.Capacitability::besselCapacity.le_midpoint"
    ],
    "detail": "sorry: besselCapacity.cauchySeq_admissible — subgoal of P1.2e; near-optimal admissible functions are Cauchy (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -6639,15 +6636,15 @@
    ],
    "detail": "sorry: besselCapacity.exists_ball_ne_zero — subgoal of P1.6; reduction to a ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 36.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "34 tokens; 1 binders; cites 1; 10 more unfinished underneath",
+    "score": 34.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "34 tokens; 1 binders; cites 1; 9 more unfinished underneath",
     "features": {
      "tokens": 34,
      "binders": 1,
      "uses": 1,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -6751,12 +6748,12 @@
     "score": 76.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "48 tokens; 1 binders; cites 3; 14 more unfinished underneath; heavy: capacitab",
+    "reason": "48 tokens; 1 binders; cites 3; 13 more unfinished underneath; heavy: capacitab",
     "features": {
      "tokens": 48,
      "binders": 1,
      "uses": 3,
-     "deep": 14,
+     "deep": 13,
      "heavy": [
       "capacitab"
      ],
@@ -7025,15 +7022,15 @@
    ],
    "detail": "sorry: besselCapacity.iUnion_monotone — subgoal of P1.2 (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 29.0,
+    "score": 27.5,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "39 tokens; 2 binders; cites 7; 3 more unfinished underneath; looks like bookkeeping",
+    "reason": "39 tokens; 2 binders; cites 7; 2 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 39,
      "binders": 2,
      "uses": 7,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -7051,10 +7048,8 @@
    "parentGoal": "Bessel.Capacitability",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.integral_sq_half_sub"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7063,34 +7058,17 @@
    "doc": "**Subgoal** (P1.2d; parallelogram law in `L²`): `‖(f - g)/2‖² = (‖f‖² + ‖g‖²)/2 - ‖(f + g)/2‖²`, as real integrals of squares.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem29Steps"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.integral_sq_half_sub — subgoal of P1.2d; parallelogram law in `L²` (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 28.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "74 tokens; 4 binders; cites 0",
-    "features": {
-     "tokens": 74,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.integral_sq_half_sub — subgoal of P1.2d; parallelogram law in `L²` (in Bessel.Capacitability) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
@@ -13874,12 +13852,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 51 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 50 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 51,
+     "deep": 50,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13983,12 +13961,12 @@
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 48 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 47 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 48,
+     "deep": 47,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -29196,12 +29174,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 58 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 57 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 58,
+     "deep": 57,
      "heavy": [
       "Itô integral"
      ],
@@ -30568,12 +30546,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 52 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 51 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 52,
+     "deep": 51,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -114433,15 +114411,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 12,
-   "T2": 17,
+   "T2": 16,
    "T3": 6,
    "T4": 8,
    "T5": 0
   },
   "blocked": {
    "T1": 2,
-   "T2": 5,
-   "T3": 7,
+   "T2": 6,
+   "T3": 6,
    "T4": 9,
    "T5": 8
   }

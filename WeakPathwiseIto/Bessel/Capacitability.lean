@@ -107,7 +107,15 @@ theorem le_midpoint {S₁ S₂ : Set (Rd d)} (hS : S₁ ⊆ S₂) {h₁ h₂ : R
 theorem integral_sq_half_sub {f g : Rd d → ℝ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
     ∫ x, ((f x - g x) / 2) ^ 2 =
       ((∫ x, f x ^ 2) + ∫ x, g x ^ 2) / 2 - ∫ x, ((f x + g x) / 2) ^ 2 := by
-  sorry
+  have h1 := hf.integrable_sq
+  have h2 := hg.integrable_sq
+  have h3 : Integrable (fun x => ((f x + g x) / 2) ^ 2) volume :=
+    (MemLp.integrable_sq (MemLp.const_mul (MemLp.add hf hg) 2⁻¹)).congr
+      (Eventually.of_forall fun x => by simp only [Pi.add_apply]; ring)
+  rw [← integral_add h1 h2, ← integral_div]
+  rw [← integral_sub (f := fun a => (f a ^ 2 + g a ^ 2) / 2) ((h1.add h2).div_const 2) h3]
+  congr 1 with x
+  ring
 
 /-- **Subgoal** (P1.2e; near-optimal admissible functions are Cauchy): for increasing `A_n` with
 `B(A_n) ≤ L < ∞`, admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` form a Cauchy sequence in
