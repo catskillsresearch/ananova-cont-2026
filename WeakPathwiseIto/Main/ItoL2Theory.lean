@@ -1492,7 +1492,60 @@ theorem tendsto_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (ω : CanonicalWienerSpace d T) :
     ∀ᵐ u ∂(volume.restrict (Ioc 0 t)),
       Tendsto (fun n => movingAverage H n u ω) atTop (𝓝 (H u ω)) := by
-  sorry
+  rcases le_or_gt t 0 with ht | ht
+  · rw [Ioc_eq_empty (not_lt.2 ht), Measure.restrict_empty]
+    simp
+  -- `f v = H (projIcc v) ω` is measurable and bounded, hence locally integrable
+  set f : ℝ → Rd d := fun v => H (projIcc 0 t ht.le v) ω with hfdef
+  have hf : Measurable f := by
+    have hHt := hH t ht.le
+    let _ : MeasurableSpace (Icc (0:ℝ) t × CanonicalWienerSpace d T) :=
+      MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T t)
+    exact hHt.comp (f := fun v => (projIcc 0 t ht.le v, ω))
+      ((continuous_projIcc (h := ht.le)).measurable.prodMk measurable_const)
+  have hfI : LocallyIntegrable f volume := by
+    intro x
+    refine ⟨Icc (x - 1) (x + 1), Icc_mem_nhds (by linarith) (by linarith), ?_⟩
+    refine Measure.integrableOn_of_bounded (M := C) measure_Icc_lt_top.ne
+      hf.aestronglyMeasurable ?_
+    exact ae_of_all _ fun v => hC _ _
+  have hL := IsUnifLocDoublingMeasure.ae_tendsto_average (μ := volume) hfI 1
+  filter_upwards [ae_restrict_of_ae hL, ae_restrict_mem measurableSet_Ioc] with u hu hut
+  have hfu : f u = H u ω := by
+    simp [hfdef, projIcc_of_mem ht.le (Ioc_subset_Icc_self hut)]
+  rw [← hfu]
+  have hδ : Tendsto (fun n : ℕ => 1 / (2 * (n : ℝ))) atTop (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
+    · have := (tendsto_const_div_atTop_nhds_zero_nat (1 / 2 : ℝ))
+      refine this.congr fun n => ?_
+      rw [div_div]
+    · filter_upwards [eventually_gt_atTop 0] with n hn
+      have : (0 : ℝ) < n := by exact_mod_cast hn
+      simp only [mem_Ioi]; positivity
+  have key := hu (fun n : ℕ => u - 1 / (2 * (n : ℝ))) (fun n : ℕ => 1 / (2 * (n : ℝ))) hδ
+    (Eventually.of_forall fun n => by
+      have h0 : (0 : ℝ) ≤ 1 / (2 * (n : ℝ)) := by positivity
+      rw [Real.closedBall_eq_Icc]; constructor <;> linarith)
+  refine key.congr' ?_
+  have hu0 : 0 < u := hut.1
+  filter_upwards [eventually_gt_atTop ⌈1 / u⌉₊] with n hn
+  have hn' : 1 / u < n := (Nat.le_ceil _).trans_lt (by exact_mod_cast hn)
+  have hnpos : (0 : ℝ) < n := (by positivity : (0:ℝ) < 1 / u).trans hn'
+  have hlt : 1 / (n : ℝ) < u := by
+    rw [div_lt_iff₀ hnpos]; rw [div_lt_iff₀ hu0] at hn'; linarith
+  have hball : Metric.closedBall (u - 1 / (2 * (n : ℝ))) (1 / (2 * (n : ℝ))) =
+      Icc (u - 1 / n) u := by
+    rw [Real.closedBall_eq_Icc]; congr 1 <;> field_simp <;> ring
+  rw [hball, setAverage_eq, Real.volume_real_Icc, integral_Icc_eq_integral_Ioc]
+  simp only [movingAverage]
+  rw [max_eq_left (by linarith : (0:ℝ) ≤ u - 1 / n)]
+  have hlen : max (u - (u - 1 / (n : ℝ))) 0 = 1 / n := by
+    rw [sub_sub_cancel]; exact max_eq_left (by positivity)
+  rw [hlen, one_div, inv_inv]
+  congr 1
+  refine setIntegral_congr_fun measurableSet_Ioc fun v hv => ?_
+  have hvI : v ∈ Icc 0 t := ⟨by rw [one_div] at hlt; linarith [hv.1], hv.2.trans hut.2⟩
+  simp [hfdef, projIcc_of_mem ht.le hvI]
 
 /-- **Subgoal** (L2.E, the truncation `H_n = H 1_{|H| ≤ n}`). -/
 def truncate (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
