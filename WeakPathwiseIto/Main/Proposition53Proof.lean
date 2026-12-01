@@ -462,9 +462,26 @@ theorem measurableSet_le_exitTime_of_nonneg (R : ℝ) {t : ℝ} (ht : 0 ≤ t) :
 theorem measurable_min_exitTime (R : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     Measurable[IsItoIntegral.naturalSigma d T r] (fun ω : CanonicalWienerSpace d T =>
       min (CanonicalWienerSpace.exitTime R ω) (ENNReal.ofReal r)) := by
-  have := @measurableSet_le_exitTime_of_nonneg
-  have := @itoL2.naturalSigma_mono
-  sorry
+  refine measurable_of_Ici fun c => ?_
+  by_cases hc : c ≤ ENNReal.ofReal r
+  · have hct : c ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hc
+    have hcr : c.toReal ≤ r := ENNReal.toReal_le_of_le_ofReal hr hc
+    have he : (fun ω : CanonicalWienerSpace d T =>
+        min (CanonicalWienerSpace.exitTime R ω) (ENNReal.ofReal r)) ⁻¹' Ici c =
+        {ω | ENNReal.ofReal c.toReal ≤ CanonicalWienerSpace.exitTime (T := T) R ω} := by
+      ext ω
+      simp only [mem_preimage, mem_Ici, le_min_iff, mem_ofPred_eq, ENNReal.ofReal_toReal hct]
+      exact ⟨fun h => h.1, fun h => ⟨h, hc⟩⟩
+    rw [he]
+    exact itoL2.naturalSigma_mono hcr _
+      (measurableSet_le_exitTime_of_nonneg R ENNReal.toReal_nonneg)
+  · have he : (fun ω : CanonicalWienerSpace d T =>
+        min (CanonicalWienerSpace.exitTime R ω) (ENNReal.ofReal r)) ⁻¹' Ici c = ∅ := by
+      ext ω
+      simp only [mem_preimage, mem_Ici, mem_empty_iff_false, iff_false]
+      exact fun h => hc (h.trans (min_le_right _ _))
+    rw [he]
+    exact @MeasurableSet.empty _ (IsItoIntegral.naturalSigma d T r)
 
 /-- **Subgoal** (P53.C, `1_{u ≤ τ_R}` is progressive): for `r ≥ 0`, the set
 `{(u, ω) ∈ [0, r] × Ω : u ≤ τ_R(ω)}` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable (for `u ≤ r`, `u ≤ τ_R` iff
