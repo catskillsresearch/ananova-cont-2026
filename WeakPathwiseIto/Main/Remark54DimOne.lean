@@ -20,7 +20,7 @@ derivative and `L²_loc` transfers. (⇒) the weak derivative `g ∈ L²_loc ⊂
 absolutely continuous primitive `P(t) = ∫_0^t g`, with `P' = g` a.e. and weak derivative `g`;
 `F - P` has weak derivative `0`, hence is a.e. constant (du Bois-Reymond), so `G := P + c`.
 
-All bodies are `sorry` (decomposition only). -/
+All steps are proved (no `sorry`). -/
 
 @[expose] public section
 

@@ -88,6 +88,7 @@ VERIFIED: set[str] = {
     "Main.DoobL2",
     "Main.SmoothItoAt",
     "Main.Eq18",
+    "Main.Remark54DimOne",
     "Sobolev.Lemma22",
     "Occupation.PathwiseSobolevSpace",
     "Occupation.OccupationSeminorm",
