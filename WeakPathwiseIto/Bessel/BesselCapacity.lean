@@ -347,7 +347,10 @@ theorem eq_empty_of_isNull_two_one_low (hd : d ≤ 1) {S : Set (Rd d)} (h : IsNu
 
 /-- **Subgoal** (Definition 2.7, L3: the empty set is `(α,2)`-null, witnessed by `h = 0`). -/
 theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
-  sorry
+  refine nonpos_iff_eq_zero.1 ?_
+  refine iInf_le_of_le 0 (iInf_le_of_le measurable_zero (iInf_le_of_le le_rfl
+    (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))
+  simp
 
 /-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
 governed by the logarithmic kernel `g_2 ~ log(1/|x|)`). -/

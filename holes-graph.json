@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:30:07Z",
+ "updated": "2026-12-01T05:31:17Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 146,
+ "sorryCount": 145,
  "counts": {
-  "open": 51,
+  "open": 50,
   "blocked": 108,
   "provisional": 18,
-  "done": 860
+  "done": 861
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 51,
+  "open": 50,
   "blocked": 95,
   "provisional": 9,
-  "done": 784
+  "done": 785
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 39 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 40,
+     "deep": 39,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 41 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 42,
+     "deep": 41,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 43 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 44,
+     "deep": 43,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 45 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 46,
+     "deep": 45,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,14 +2912,13 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
     "isNull_one_two_of_hausdorff",
     "besselKernel_two_le_zero",
     "eq_empty_of_isNull_two_one_low",
-    "isNull_empty_two",
     "one_two_of_two_one_dim_two",
     "one_two_of_two_p_low",
     "IsNull.one_two_of_two_one",
@@ -2970,13 +2969,12 @@
     "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "10 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, besselKernel_two_le_zero, eq_empty_of_isNull_two_one_low, isNull_empty_two, one_two_of_two_one_dim_two, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "9 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, isNull_one_two_of_hausdorff, besselKernel_two_le_zero, eq_empty_of_isNull_two_one_low, one_two_of_two_one_dim_two, one_two_of_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3053,15 +3051,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_one — subgoal of Lemma B.1 proof, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 3 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "AM71"
      ],
@@ -3563,10 +3561,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.isNull_empty_two"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3575,34 +3571,17 @@
    "doc": "**Subgoal** (Definition 2.7, L3: the empty set is `(α,2)`-null, witnessed by `h = 0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.isNull_empty_two — subgoal of Definition 2.7, L3: the empty set is `(α,2 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 12.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "12 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 12,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.isNull_empty_two — subgoal of Definition 2.7, L3: the empty set is `(α,2 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
@@ -3876,7 +3855,6 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
-    "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.one_two_of_two_one_low — subgoal of [AM71] in dimensions `d ≤ 2`, `(2,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -19519,12 +19497,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 87,
+     "deep": 86,
      "heavy": [
       "Itô integral"
      ],
@@ -21094,12 +21072,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 41 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 42,
+     "deep": 41,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -90938,7 +90916,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 15,
    "T4": 28,

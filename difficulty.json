@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T05:30:07Z",
+ "updated": "2026-12-01T05:31:17Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 0,
    "T3": 15,
    "T4": 28,
@@ -18,24 +18,6 @@
   }
  },
  "open": [
-  {
-   "id": "Bessel.BesselCapacity::besselCapacity.isNull_empty_two",
-   "score": 12.0,
-   "tier": "T1",
-   "tierName": "trivial",
-   "reason": "12 tokens; 0 binders; cites 0",
-   "features": {
-    "tokens": 12,
-    "binders": 0,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Definition 2.7, L3: the empty set is `(α,2"
-  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
    "score": 38.5,
@@ -1980,6 +1962,26 @@
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
+   "score": 66.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "0 tokens; 0 binders; cites 3; 3 more unfinished underneath; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 0,
+    "binders": 0,
+    "uses": 3,
+    "deep": 3,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, [AM71]"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
    "score": 66.5,
    "tier": "T4",
@@ -2082,26 +2084,6 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
-   "score": 68.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; 4 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 4,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, [AM71]"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "score": 68.3,
    "tier": "T4",
@@ -2181,12 +2163,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 43 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 44,
+    "deep": 43,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2563,12 +2545,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 41 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 42,
+    "deep": 41,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2642,12 +2624,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 41 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 42,
+    "deep": 41,
     "heavy": [
      "estimate (3"
     ],
@@ -2762,12 +2744,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 39 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 40,
+    "deep": 39,
     "heavy": [
      "AM71"
     ],
@@ -2782,12 +2764,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 45 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 46,
+    "deep": 45,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -2800,12 +2782,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 87,
+    "deep": 86,
     "heavy": [
      "Itô integral"
     ],
