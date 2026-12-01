@@ -79,6 +79,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_co
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -900,6 +901,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1663,6 +1665,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integra
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1867,6 +1870,7 @@ Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -hard-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier -uses-> Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2 -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2 -uses-> Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2
+Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2 -uses-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative -uses-> Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative
@@ -1875,6 +1879,7 @@ Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.Hittin
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
+Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isWeakGradient_add -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isWeakGradient_add -uses-> Bessel.HittingSteps::brownianHitting.minimizer_variational
 Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae -hard-> Bessel.HittingSteps
@@ -2336,6 +2341,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -3142,6 +3148,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_mul
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -3675,6 +3682,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_con
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -6966,6 +6974,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_mul
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_add
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -8711,6 +8720,7 @@ Sobolev.Theorem21First::theorem_2_1_first.tendsto_convolution_of_hasCompactSuppo
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -hard-> Sobolev.Theorem21First
 Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient -uses-> Sobolev.Theorem21Second
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative
+Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff
 Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single

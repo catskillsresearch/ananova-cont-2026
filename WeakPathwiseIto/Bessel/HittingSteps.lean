@@ -2276,6 +2276,71 @@ theorem fourier_isWeakDerivative {j : Fin d} {u g : Rd d → ℝ}
             SchwartzMap.lineDerivOp_apply_eq_fderiv]
   rw [eL, eR]
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.6; our own argument): converse of O2.5. If
+`u, g ∈ L²` and `ĝ(ξ) = 2πi ξ_j û(ξ)` a.e., then `g = ∂_j u` weakly.
+
+Sketch: for a real test function `φ`, Plancherel (O2.4c applied to `𝓕 φ` and `𝓕 ∂_j φ`) and
+`𝓕(∂_j φ) = 2πi ξ_j 𝓕 φ` give `∫ φ g = -∫ ∂_j φ u`. -/
+theorem isWeakDerivative_of_fourier {j : Fin d} {u g : Rd d → ℝ} (hu : MemLp u 2 volume)
+    (hg : MemLp g 2 volume)
+    (h : ((𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ)
+      =ᵐ[volume] fun ξ => 2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) *
+        (𝓕 ((hu.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ) :
+    IsWeakDerivative (Pi.single j 1) u g := by
+  refine ⟨hu.locallyIntegrable (by norm_num), hg.locallyIntegrable (by norm_num),
+    fun φ hφ hφc => ?_⟩
+  have hord : IsWeakDerivative.order (Pi.single j 1 : Fin d → ℕ) = 1 := by
+    simp [IsWeakDerivative.order]
+  rw [hord, pow_one, neg_one_mul]
+  simp only [theorem_2_1_first.testDeriv_single]
+  let φc : SchwartzMap (Rd d) ℂ :=
+    (hφc.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp hφ)
+  have hφcx : ∀ x, φc x = (φ x : ℂ) := fun x => rfl
+  set Dφ : SchwartzMap (Rd d) ℂ := LineDeriv.lineDerivOp (Rd.basisVec j) φc
+  have hDφ : ∀ x, Dφ x = (fderiv ℝ φ x (Rd.basisVec j) : ℂ) := by
+    intro x
+    rw [SchwartzMap.lineDerivOp_apply_eq_fderiv]
+    have : HasFDerivAt (φc : Rd d → ℂ) (Complex.ofRealCLM.comp (fderiv ℝ φ x)) x :=
+      Complex.ofRealCLM.hasFDerivAt.comp x
+        ((hφ.differentiable (by simp)) x).hasFDerivAt
+    rw [this.fderiv]; rfl
+  have ht : (fun x : Rd d => inner ℝ x (Rd.basisVec j)).HasTemperateGrowth :=
+    ((innerSL ℝ).flip (Rd.basisVec j)).hasTemperateGrowth
+  have hFD : ∀ ξ, 𝓕 Dφ ξ = 2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * 𝓕 φc ξ := by
+    intro ξ
+    rw [SchwartzMap.fourier_lineDerivOp_eq, smul_apply,
+      SchwartzMap.smulLeftCLM_apply_apply ht]
+    simp only [Rd.coord, smul_eq_mul, Complex.real_smul]
+    ring
+  -- `∫ conj(φ) g = ∫ conj(𝓕φ) ĝ` and `∫ conj(Dφ) u = ∫ conj(𝓕 Dφ) û` (Plancherel, O2.4c)
+  have e1 := integral_conj_mul_fourier_L2 (hg.ofReal (K := ℂ)) (𝓕 φc)
+  have e2 := integral_conj_mul_fourier_L2 (hu.ofReal (K := ℂ)) (𝓕 Dφ)
+  rw [← SchwartzMap.fourierInv_coe, FourierTransform.fourierInv_fourier_eq] at e1 e2
+  have key : ∫ x, ((g x * φ x : ℝ) : ℂ) =
+      -∫ x, ((u x * fderiv ℝ φ x (Rd.basisVec j) : ℝ) : ℂ) := by
+    calc ∫ x, ((g x * φ x : ℝ) : ℂ) = ∫ x, (starRingEnd ℂ) (φc x) * (g x : ℂ) := by
+          congr 1 with x; rw [hφcx, Complex.conj_ofReal]; push_cast; ring
+      _ = ∫ ξ, (starRingEnd ℂ) (𝓕 φc ξ) *
+          (𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ := by
+          rw [e1]; rfl
+      _ = -∫ ξ, (starRingEnd ℂ) (𝓕 Dφ ξ) *
+          (𝓕 ((hu.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ := by
+          rw [← integral_neg]
+          refine integral_congr_ae ?_
+          filter_upwards [h] with ξ hξ
+          rw [hξ, hFD, SchwartzMap.fourier_coe]
+          simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
+          ring
+      _ = -∫ x, (starRingEnd ℂ) (Dφ x) * (u x : ℂ) := by
+          rw [e2]; rfl
+      _ = _ := by
+          congr 1; congr 1 with x; rw [hDφ, Complex.conj_ofReal]; push_cast; ring
+  rw [integral_complex_ofReal, integral_complex_ofReal, ← Complex.ofReal_neg] at key
+  have := Complex.ofReal_injective key
+  rw [this]
+  simp only [neg_neg]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

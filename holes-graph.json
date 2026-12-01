@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:56:35Z",
+ "updated": "2026-12-01T19:58:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 34,
  "counts": {
   "open": 18,
   "blocked": 23,
   "provisional": 12,
-  "done": 1187
+  "done": 1188
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 18,
   "blocked": 16,
   "provisional": 4,
-  "done": 1104
+  "done": 1105
  },
  "untagged": [],
  "legend": {
@@ -6262,7 +6262,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 100
+    "theorem": 101
    },
    "paperGoal": false,
    "verified": false,
@@ -6319,6 +6319,7 @@
     "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
     "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
+    "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_congr_ae",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
@@ -8176,6 +8177,44 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.isOpen_superlevel_nonnegPotential — subgoal of Thm 4.2.1 route, C1 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "label": "isWeakDerivative_of_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.6; our own argument",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.6; our own argument): converse of O2.5. If `u, g ∈ L²` and `ĝ(ξ) = 2πi ξ_j û(ξ)` a.e., then `g = ∂_j u` weakly. Sketch: for a real test function `φ`, Plancherel (O2.4c applied to `𝓕 φ` and `𝓕 ∂_j φ`) and `𝓕(∂_j φ) = 2πi ξ_j 𝓕 φ` give `∫ φ g = -∫ ∂_j φ u`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.isWeakDerivative_of_fourier — subgoal of [Fuk93, Thm 4.2.1] route, O2.6; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
@@ -45846,6 +45885,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "kind": "hard"
   },
@@ -49951,6 +49995,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "kind": "hard"
   },
@@ -53766,6 +53815,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "kind": "hard"
   },
@@ -54785,6 +54839,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -54823,6 +54882,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
@@ -57127,6 +57191,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
    "kind": "hard"
   },
   {
@@ -61161,6 +61230,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "kind": "hard"
   },
@@ -63822,6 +63896,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
    "kind": "hard"
   },
   {
@@ -80281,6 +80360,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
    "kind": "hard"
   },
@@ -89006,6 +89090,11 @@
   },
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "uses"
   },
@@ -94547,6 +94636,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "to": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps"
   },
@@ -94561,6 +94654,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
    "to": "Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.isWeakDerivative_of_fourier",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isWeakGradient_add",
