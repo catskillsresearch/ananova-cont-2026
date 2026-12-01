@@ -76,11 +76,11 @@ theorem measure_hitAfter_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
     {s : ℝ} (hs : 0 < s) (hsT : s ≤ T) (x : Rd d) :
     CanonicalWienerSpace.P (T := T) x
       {ω | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} = 0 := by
-  have := @brownianHitting.hitAfter_eq_preimage_shift
-  have := @brownianHitting.ae_hitting_horizon_mono
-  have := @brownianHitting.analyticSet_hitEvent
-  have := @brownianHitting.measure_shift_preimage_eq_zero
-  sorry
+  rw [brownianHitting.hitAfter_eq_preimage_shift hs.le S]
+  have h' := brownianHitting.ae_hitting_horizon_mono (T := T) (T' := T - s) (by linarith)
+    (by linarith) hS h
+  exact brownianHitting.measure_shift_preimage_eq_zero hs hsT
+    (brownianHitting.analyticSet_hitEvent hS) h' x
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel
 `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability
