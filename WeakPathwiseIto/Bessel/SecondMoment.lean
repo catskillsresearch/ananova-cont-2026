@@ -156,9 +156,27 @@ theorem lintegral_heatKernel_le_conv {w : Rd d} (hw : w ≠ 0) :
     ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r w) ≤
       ENNReal.ofReal (2 * Real.exp (T / 2)) *
         ∫⁻ v, ENNReal.ofReal (besselKernel d 1 (w - v)) * ENNReal.ofReal (besselKernel d 1 v) := by
-  have := @besselKernel_two_eq_lintegral_heatKernel
-  have := @besselCapacity.besselKernel_conv_eq_of_ne
-  sorry
+  rw [besselCapacity.besselKernel_conv_eq_of_ne hw, besselKernel_two_eq_lintegral_heatKernel hw,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  calc ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r w)
+      ≤ ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (2 * Real.exp (T / 2)) *
+          ENNReal.ofReal (2⁻¹ * Real.exp (-r / 2) * heatKernel d r w) := by
+        refine setLIntegral_mono_ae ?_ (Eventually.of_forall fun r hr => ?_)
+        · exact (ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)).const_mul _
+            |>.aemeasurable
+        · have hr : r ∈ Ioo (0 : ℝ) T := hr
+          rw [← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 2 * Real.exp (T / 2))]
+          refine ENNReal.ofReal_le_ofReal ?_
+          have hp : 0 ≤ heatKernel d r w :=
+            mul_nonneg (Real.rpow_nonneg (by have := hr.1; positivity) _) (Real.exp_pos _).le
+          have he : 1 ≤ Real.exp (T / 2) * Real.exp (-r / 2) := by
+            rw [← Real.exp_add]; exact Real.one_le_exp (by linarith [hr.2])
+          calc heatKernel d r w = 1 * heatKernel d r w := (one_mul _).symm
+            _ ≤ (Real.exp (T / 2) * Real.exp (-r / 2)) * heatKernel d r w :=
+                mul_le_mul_of_nonneg_right he hp
+            _ = _ := by ring
+    _ ≤ _ := lintegral_mono_set Ioo_subset_Ioi_self
+
 
 /-! ### P3.2: two-time Markov property -/
 
