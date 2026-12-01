@@ -291,8 +291,34 @@ it over `ε`-balls: `∫ φ f_ε = ∫ (|B(0,ε)|⁻¹ ∫_{B(y,ε)} φ) dμ(y)`
 theorem lintegral_mul_mollified {ε : ℝ} {μ : Measure (Rd d)} [IsFiniteMeasure μ]
     {φ : Rd d → ℝ≥0∞} (hφ : Measurable φ) :
     ∫⁻ z, φ z * mollified ε μ z =
-      ∫⁻ y, (volume (Metric.ball (0 : Rd d) ε))⁻¹ * ∫⁻ z in Metric.ball y ε, φ z ∂μ := by
-  sorry
+      ∫⁻ y, (volume (Metric.ball (0 : Rd d) ε))⁻¹ * (∫⁻ z in Metric.ball y ε, φ z) ∂μ := by
+  set c := (volume (Metric.ball (0 : Rd d) ε))⁻¹
+  set G : Rd d → Rd d → ℝ≥0∞ := fun z y => c * (Metric.ball y ε).indicator φ z with hG
+  have hS : MeasurableSet {p : Rd d × Rd d | dist p.1 p.2 < ε} :=
+    (isOpen_lt continuous_dist continuous_const).measurableSet
+  have hGm : Measurable (Function.uncurry G) := by
+    have : Function.uncurry G = fun p : Rd d × Rd d =>
+        c * {p : Rd d × Rd d | dist p.1 p.2 < ε}.indicator (fun p => φ p.1) p := by
+      funext p; simp [hG, indicator, Metric.mem_ball, Function.uncurry]
+    rw [this]
+    exact ((hφ.comp measurable_fst).indicator hS).const_mul c
+  have h1 : ∀ z, φ z * mollified ε μ z = ∫⁻ y, G z y ∂μ := by
+    intro z
+    have : ∀ y, G z y = c * φ z * (Metric.ball z ε).indicator 1 y := by
+      intro y
+      simp only [hG, indicator, Metric.mem_ball, dist_comm z y, Pi.one_apply]
+      split_ifs <;> simp
+    simp_rw [this]
+    rw [lintegral_const_mul _ (measurable_one.indicator measurableSet_ball),
+      lintegral_indicator_one measurableSet_ball, mollified, div_eq_mul_inv]
+    ring
+  have h2 : ∀ y, ∫⁻ z, G z y = c * ∫⁻ z in Metric.ball y ε, φ z := by
+    intro y
+    rw [lintegral_const_mul _ (hφ.indicator measurableSet_ball),
+      lintegral_indicator measurableSet_ball]
+  simp_rw [h1, ← h2]
+  exact lintegral_lintegral_swap hGm.aemeasurable
+
 
 /-- **Subgoal** (P3.3; MP2; first moment): for `0 < s < T` and `μ` finite, nonzero, carried by the
 compact `K`, `𝔼_x Z_ε` is bounded below by a positive constant uniformly in `ε ∈ (0, 1]`.
