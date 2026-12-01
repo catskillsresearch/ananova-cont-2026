@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T13:26:20Z",
+ "updated": "2026-12-01T13:28:36Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -7,7 +7,7 @@
    "T2": 2,
    "T3": 10,
    "T4": 16,
-   "T5": 4
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
@@ -565,26 +565,6 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.exists_cone_partition",
-   "score": 76.0,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "93 tokens; 7 binders; cites 0; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 93,
-    "binders": 7,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71] Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3` with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch: cover the unit sphere by finitely many caps of angular radius `π/6` (compactness"
-  },
-  {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "score": 80.7,
    "tier": "T5",
@@ -1040,12 +1020,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 33 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 32 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 33,
+    "deep": 32,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1155,34 +1135,16 @@
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-   "score": 81.3,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 31 more unfinished underneath",
-   "features": {
-    "tokens": 152,
-    "binders": 11,
-    "uses": 4,
-    "deep": 31,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
-  },
-  {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
-   "score": 82.0,
+   "score": 80.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "36 tokens; 2 binders; cites 5; 2 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+   "reason": "36 tokens; 2 binders; cites 5; 1 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
    "features": {
     "tokens": 36,
     "binders": 2,
     "uses": 5,
-    "deep": 2,
+    "deep": 1,
     "heavy": [
      "AM71",
      "equilibrium"
@@ -1192,6 +1154,24 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+   "score": 81.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "152 tokens; 11 binders; cites 4; 30 more unfinished underneath",
+   "features": {
+    "tokens": 152,
+    "binders": 11,
+    "uses": 4,
+    "deep": 30,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
@@ -1218,12 +1198,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 31 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 30 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 31,
+    "deep": 30,
     "heavy": [
      "estimate (3"
     ],
@@ -1238,12 +1218,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 30 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 29 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 30,
+    "deep": 29,
     "heavy": [
      "AM71"
     ],
@@ -1258,12 +1238,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 35 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 34 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 35,
+    "deep": 34,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1276,12 +1256,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 37 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 36 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 37,
+    "deep": 36,
     "heavy": [
      "Itô integral"
     ],

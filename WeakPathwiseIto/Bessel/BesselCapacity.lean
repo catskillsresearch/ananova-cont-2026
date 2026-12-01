@@ -963,7 +963,93 @@ theorem exists_cone_partition : ∃ (N : ℕ) (C : Fin N → Set (Rd d)),
     (∀ i, MeasurableSet (C i)) ∧ (Pairwise fun i j => Disjoint (C i) (C j)) ∧
       (⋃ i, C i) = univ ∧
         ∀ i, ∀ y ∈ C i, ∀ z ∈ C i, ‖y‖ ≤ ‖z‖ → ‖z - y‖ ≤ ‖z‖ := by
-  sorry
+  -- step 1: two directions within `1/2` of a common `v` make an angle below `π/3`
+  have hgeom : ∀ y z v : Rd d, y ≠ 0 → z ≠ 0 → ‖‖y‖⁻¹ • y - v‖ < 1 / 2 →
+      ‖‖z‖⁻¹ • z - v‖ < 1 / 2 → ‖y‖ ≤ ‖z‖ → ‖z - y‖ ≤ ‖z‖ := by
+    intro y z v hy hz hyv hzv hyz
+    have ha : 0 < ‖y‖ := norm_pos_iff.2 hy
+    have hb : 0 < ‖z‖ := norm_pos_iff.2 hz
+    set y' := ‖y‖⁻¹ • y
+    set z' := ‖z‖⁻¹ • z
+    have hy1 : ‖y'‖ = 1 := norm_smul_inv_norm hy
+    have hz1 : ‖z'‖ = 1 := norm_smul_inv_norm hz
+    have hd : ‖y' - z'‖ < 1 := by
+      calc ‖y' - z'‖ ≤ ‖y' - v‖ + ‖v - z'‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
+        _ < 1 / 2 + 1 / 2 := by rw [norm_sub_rev v]; exact add_lt_add hyv hzv
+        _ = 1 := by norm_num
+    have hd2 : ‖y' - z'‖ ^ 2 = 2 - 2 * inner ℝ y' z' := by
+      rw [norm_sub_sq_real, hy1, hz1]; ring
+    have hin : 1 / 2 < inner ℝ y' z' := by
+      have : ‖y' - z'‖ ^ 2 < 1 := by
+        have h0 := norm_nonneg (y' - z')
+        nlinarith
+      linarith
+    have hyz' : inner ℝ y z = ‖y‖ * ‖z‖ * inner ℝ y' z' := by
+      simp only [y', z', real_inner_smul_left, real_inner_smul_right]
+      field_simp
+    have hmain : ‖z - y‖ ^ 2 ≤ ‖z‖ ^ 2 := by
+      rw [norm_sub_sq_real, real_inner_comm, hyz']
+      have : ‖y‖ * ‖z‖ / 2 ≤ ‖y‖ * ‖z‖ * inner ℝ y' z' := by
+        have := mul_pos ha hb
+        nlinarith
+      nlinarith
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hmain
+  -- step 2: finitely many directions `v_k` covering the unit sphere by `B(v_k, 1/2)`
+  obtain ⟨t, -, htf, hcov⟩ := finite_cover_balls_of_compact
+    (isCompact_sphere (0 : Rd d) 1) (by norm_num : (0 : ℝ) < 1 / 2)
+  obtain ⟨l, hl⟩ : ∃ l : List (Rd d), ∀ x, x ∈ l ↔ x ∈ t :=
+    ⟨htf.toFinset.toList, fun x => by simp⟩
+  -- step 3: the cones `E_0 = {0}`, `E_{k+1} = {y ≠ 0 : |ŷ - v_k| < 1/2}`, disjointified
+  set E : ℕ → Set (Rd d) := fun k => if k = 0 then {0} else
+    if h : k - 1 < l.length then {y | y ≠ 0 ∧ ‖‖y‖⁻¹ • y - l[k - 1]‖ < 1 / 2} else ∅ with hE
+  have hEm : ∀ k, MeasurableSet (E k) := by
+    intro k
+    simp only [hE]
+    split_ifs with h0 h1
+    · exact measurableSet_singleton 0
+    · exact (measurableSet_singleton 0).compl.inter
+        (measurableSet_lt ((measurable_norm.inv.smul measurable_id).sub_const _).norm
+          measurable_const)
+    · exact MeasurableSet.empty
+  have hEe : ∀ k, l.length + 1 ≤ k → E k = ∅ := by
+    intro k hk
+    simp only [hE]
+    split_ifs with h0 h1
+    · omega
+    · omega
+    · rfl
+  refine ⟨l.length + 1, fun i => disjointed E i, fun i => MeasurableSet.disjointed hEm i,
+    fun i j hij => disjoint_disjointed E (Fin.val_injective.ne hij), ?_, ?_⟩
+  · refine eq_univ_of_forall fun x => ?_
+    have hx : x ∈ ⋃ k, E k := by
+      by_cases hx0 : x = 0
+      · exact mem_iUnion.2 ⟨0, by simp [hE, hx0]⟩
+      · have hs : ‖x‖⁻¹ • x ∈ Metric.sphere (0 : Rd d) 1 := by
+          rw [mem_sphere_zero_iff_norm]; exact norm_smul_inv_norm hx0
+        obtain ⟨v, hvt, hv⟩ := mem_iUnion₂.1 (hcov hs)
+        obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.1 ((hl v).2 hvt)
+        refine mem_iUnion.2 ⟨k + 1, ?_⟩
+        simp only [hE]
+        split_ifs <;> first
+          | omega
+          | contradiction
+          | (simp only [Nat.add_sub_cancel]; exact ⟨hx0, by simpa [dist_eq_norm] using hv⟩)
+    rw [← iUnion_disjointed] at hx
+    obtain ⟨k, hk⟩ := mem_iUnion.1 hx
+    have hkn : k < l.length + 1 := by
+      by_contra h
+      have := disjointed_subset E k hk
+      rw [hEe k (by omega)] at this
+      exact this
+    exact mem_iUnion.2 ⟨⟨k, hkn⟩, hk⟩
+  · intro i y hy z hz hyz
+    have hy' := disjointed_subset E i hy
+    have hz' := disjointed_subset E i hz
+    simp only [hE] at hy' hz'
+    split_ifs at hy' hz' with h0 h1
+    · rw [mem_singleton_iff.1 hy', mem_singleton_iff.1 hz']; simp
+    · exact hgeom y z _ hy'.1 hz'.1 hy'.2 hz'.2 hyz
+    · exact hy'.elim
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
 pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
