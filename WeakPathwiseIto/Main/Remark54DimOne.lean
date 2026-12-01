@@ -473,7 +473,7 @@ theorem ac_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) (a b : ℝ) :
 /-- **Subgoal** (Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e.). -/
 theorem ae_deriv_primitive {g : ℝ → ℝ} (hg : LocallyIntegrable g) :
     deriv (fun t => ∫ s in (0 : ℝ)..t, g s) =ᵐ[volume] g := by
-  sorry
+  filter_upwards [_root_.LocallyIntegrable.ae_hasDerivAt_integral hg] with x hx using (hx 0).deriv
 
 /-- **Subgoal** (Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive). -/
 theorem integral_primitive_mul_deriv {g : ℝ → ℝ} (hg : LocallyIntegrable g) {φ : ℝ → ℝ}
