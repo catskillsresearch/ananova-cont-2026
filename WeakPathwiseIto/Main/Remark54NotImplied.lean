@@ -661,9 +661,74 @@ theorem norm_hessian_sub_le_near :
     ∃ C : ℝ, ∀ x y : Rd 10, x ≠ 0 → ‖y - x‖ < ‖x‖ / 2 →
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ ≤
         C * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ := by
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @contDiffOn_counterexample
-  sorry
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 3 (by norm_num)
+  let L : StrongDual ℝ (Rd 10) ≃ₗᵢ[ℝ] Rd 10 := (InnerProductSpace.toDual ℝ (Rd 10)).symm
+  have hg : gradient counterexample = L ∘ fderiv ℝ counterexample := rfl
+  set H := fderiv ℝ (fderiv ℝ counterexample) with hH
+  have hG : ∀ z, fderiv ℝ (gradient counterexample) z =
+      L.toLinearIsometry.toContinuousLinearMap.comp (H z) := fun z => by
+    rw [hg, L.comp_fderiv]; rfl
+  refine ⟨max C 0 * 2 ^ 7, fun x y hx hxy => ?_⟩
+  have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have hball : ∀ z ∈ Metric.ball x (‖x‖ / 2), ‖x‖ / 2 ≤ ‖z‖ := by
+    intro z hz
+    rw [Metric.mem_ball, dist_eq_norm] at hz
+    have := norm_sub_norm_le x z
+    rw [norm_sub_rev] at this
+    linarith
+  have hz0 : ∀ z ∈ Metric.ball x (‖x‖ / 2), z ≠ 0 := fun z hz h => by
+    have := hball z hz
+    rw [h, norm_zero] at this
+    linarith
+  have hdiff : ∀ z ∈ Metric.ball x (‖x‖ / 2),
+      DifferentiableAt ℝ (iteratedFDeriv ℝ 2 counterexample) z := fun z hz => by
+    have hF : ContDiffAt ℝ 3 counterexample z :=
+      (contDiffOn_counterexample.contDiffAt
+        (isOpen_compl_singleton.mem_nhds (hz0 z hz))).of_le (WithTop.coe_le_coe.mpr le_top)
+    exact hF.differentiableAt_iteratedFDeriv (by norm_num)
+  have hbd : ∀ z ∈ Metric.ball x (‖x‖ / 2),
+      ‖fderiv ℝ (iteratedFDeriv ℝ 2 counterexample) z‖ ≤ max C 0 * 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) :=
+      fun z hz => by
+    rw [norm_fderiv_iteratedFDeriv]
+    have h := hC z (hz0 z hz)
+    have hzp : 0 < ‖z‖ := norm_pos_iff.mpr (hz0 z hz)
+    have h7 : ‖z‖ ^ (-7 : ℝ) ≤ 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) := by
+      calc ‖z‖ ^ (-7 : ℝ) ≤ (‖x‖ / 2) ^ (-7 : ℝ) :=
+            Real.rpow_le_rpow_of_nonpos (by positivity) (hball z hz) (by norm_num)
+        _ = 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) := by
+            rw [div_eq_mul_inv, Real.mul_rpow hpos.le (by norm_num), Real.inv_rpow (by norm_num),
+              Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), inv_inv]
+            norm_num
+            ring
+    calc ‖iteratedFDeriv ℝ (2 + 1) counterexample z‖ ≤ C * ‖z‖ ^ (-4 - ((3 : ℕ) : ℝ)) := h
+      _ ≤ max C 0 * ‖z‖ ^ (-7 : ℝ) := by
+          norm_num
+          exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+      _ ≤ max C 0 * (2 ^ 7 * ‖x‖ ^ (-7 : ℝ)) := mul_le_mul_of_nonneg_left h7 (le_max_right _ _)
+      _ = max C 0 * 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) := by ring
+  have hmvt := (convex_ball x (‖x‖ / 2)).norm_image_sub_le_of_norm_fderiv_le hdiff hbd
+    (Metric.mem_ball_self (by positivity)) (by rwa [Metric.mem_ball, dist_eq_norm])
+  rw [norm_sub_rev y x] at hmvt
+  have hK : 0 ≤ max C 0 * 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ := by
+    have := le_max_right C 0
+    positivity
+  calc ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖
+      = ‖H x - H y‖ := by
+        rw [hG x, hG y, ← ContinuousLinearMap.comp_sub]
+        exact L.toLinearIsometry.norm_toContinuousLinearMap_comp
+    _ ≤ max C 0 * 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ := by
+      refine ContinuousLinearMap.opNorm_le_bound₂ _ hK fun u v => ?_
+      calc ‖(H x - H y) u v‖
+          = ‖(iteratedFDeriv ℝ 2 counterexample x - iteratedFDeriv ℝ 2 counterexample y)
+              ![u, v]‖ := by
+            simp [hH, iteratedFDeriv_two_apply]
+        _ ≤ ‖iteratedFDeriv ℝ 2 counterexample x - iteratedFDeriv ℝ 2 counterexample y‖ *
+              ∏ i, ‖(![u, v] : Fin 2 → Rd 10) i‖ := ContinuousMultilinearMap.le_opNorm _ _
+        _ = ‖iteratedFDeriv ℝ 2 counterexample x - iteratedFDeriv ℝ 2 counterexample y‖ *
+              ‖u‖ * ‖v‖ := by simp [Fin.prod_univ_two, mul_assoc]
+        _ ≤ max C 0 * 2 ^ 7 * ‖x‖ ^ (-7 : ℝ) * ‖x - y‖ * ‖u‖ * ‖v‖ := by
+          rw [norm_sub_rev (iteratedFDeriv ℝ 2 counterexample x)]
+          gcongr
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is
 finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2)). -/
