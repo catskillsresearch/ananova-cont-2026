@@ -2871,6 +2871,30 @@ theorem integral_conj_mul_fourierInv_L2 {d : ℕ} {h : Rd d → ℂ} (hh : MemLp
     FourierTransform.fourier_fourierInv_eq]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.5g, our own argument; the paper cites [Ste70]): for
+`h ∈ L¹ ∩ L²` the inverse Fourier integral agrees a.e. with the `L²` inverse Fourier transform
+(test against smooth compactly supported functions, T2.5e, T2.5f). -/
+theorem fourierInv_ae_eq_L2 {d : ℕ} {h : Rd d → ℂ} (hh : Integrable h)
+    (hh2 : MemLp h 2) :
+    𝓕⁻ h =ᵐ[volume] ((𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ) := by
+  have hc : Continuous (𝓕⁻ h) := by
+    rw [Real.fourierInv_eq_fourier_comp_neg]
+    exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
+      continuous_inner hh.comp_neg
+  refine ae_eq_of_integral_contDiff_smul_eq hc.locallyIntegrable
+    ((Lp.memLp _).locallyIntegrable (by norm_num)) fun g hg hgs => ?_
+  let φ : 𝓢(Rd d, ℂ) := (hgs.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp hg)
+  have hφ : ∀ x, (starRingEnd ℂ) (φ x) = (g x : ℂ) := fun x => by
+    show (starRingEnd ℂ) (g x : ℂ) = _
+    rw [Complex.conj_ofReal]
+  have e1 := integral_conj_mul_fourierInv hh φ
+  have e2 := integral_conj_mul_fourierInv_L2 hh2 φ
+  simp only [hφ] at e1 e2
+  simp only [Complex.real_smul]
+  rw [e1, e2]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)
