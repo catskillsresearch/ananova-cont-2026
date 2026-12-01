@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:37:31Z",
+ "updated": "2026-12-01T06:38:54Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 24,
+   "T4": 23,
    "T5": 8
   },
   "blocked": {
@@ -471,26 +471,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
-   "score": 66.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "124 tokens; 4 binders; cites 0; heavy: Gagliardo",
-   "features": {
-    "tokens": 124,
-    "binders": 4,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "Gagliardo"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le",
@@ -1443,6 +1423,24 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "score": 60.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "111 tokens; 4 binders; cites 7; 4 more unfinished underneath",
+   "features": {
+    "tokens": 111,
+    "binders": 4,
+    "uses": 7,
+    "deep": 4,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
    "score": 60.5,
    "tier": "T4",
@@ -1515,24 +1513,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-   "score": 62.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 5 more unfinished underneath",
-   "features": {
-    "tokens": 111,
-    "binders": 4,
-    "uses": 7,
-    "deep": 5,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",

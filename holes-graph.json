@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:37:31Z",
+ "updated": "2026-12-01T06:38:54Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 124,
+ "sorryCount": 123,
  "counts": {
-  "open": 44,
+  "open": 43,
   "blocked": 92,
   "provisional": 19,
-  "done": 901
+  "done": 902
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 44,
+  "open": 43,
   "blocked": 80,
   "provisional": 10,
-  "done": 824
+  "done": 825
  },
  "untagged": [],
  "legend": {
@@ -27708,9 +27708,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
-    "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
     "gagliardo_mul_cutoff_le",
     "exists_bounded_approx",
@@ -27792,12 +27791,11 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo"
    ],
-   "detail": "7 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
+   "detail": "6 sorry: eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -28087,15 +28085,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.0,
+    "score": 60.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 5 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 4 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28421,10 +28419,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.gagliardo_hessian_coord_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -28433,11 +28429,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A)_{ij}| ≤ ‖A‖`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Theorem52Mollify",
@@ -28450,25 +28445,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.gagliardo_hessian_coord_le — subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 66.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "124 tokens; 4 binders; cites 0; heavy: Gagliardo",
-    "features": {
-     "tokens": 124,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "Gagliardo"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.gagliardo_hessian_coord_le — subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
@@ -28627,7 +28604,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo"
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -92149,7 +92125,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 24,
+   "T4": 23,
    "T5": 8
   },
   "blocked": {

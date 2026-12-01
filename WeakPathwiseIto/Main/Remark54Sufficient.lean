@@ -176,7 +176,20 @@ theorem gagliardo_hessian_coord_le {d : ℕ} {s p : ℝ} (hp : 0 < p)
     (∫⁻ x, ∫⁻ y, ‖Rd.coord i (H x (Rd.basisVec j)) - Rd.coord i (H y (Rd.basisVec j))‖ₑ ^ p /
         edist x y ^ (s * p + d)) ≤
       ∫⁻ x, ∫⁻ y, ‖H x - H y‖ₑ ^ p / edist x y ^ (s * p + d) := by
-  sorry
+  have hb : ∀ k : Fin d, ‖Rd.basisVec k‖ = 1 := fun k => by simp [Rd.basisVec]
+  refine lintegral_mono fun x => lintegral_mono fun y => ?_
+  gcongr
+  rw [← ofReal_norm, ← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hsub : Rd.coord i (H x (Rd.basisVec j)) - Rd.coord i (H y (Rd.basisVec j)) =
+      ⟪(H x - H y) (Rd.basisVec j), Rd.basisVec i⟫ := by
+    simp [Rd.coord, inner_sub_left]
+  rw [hsub]
+  calc ‖⟪(H x - H y) (Rd.basisVec j), Rd.basisVec i⟫‖
+      ≤ ‖(H x - H y) (Rd.basisVec j)‖ * ‖Rd.basisVec i‖ := norm_inner_le_norm _ _
+    _ ≤ ‖H x - H y‖ * ‖Rd.basisVec j‖ * ‖Rd.basisVec i‖ := by
+        gcongr; exact (H x - H y).le_opNorm _
+    _ = ‖H x - H y‖ := by rw [hb, hb]; ring
 
 /-! ### S4. Fractional Sobolev embedding (DNPV, Section 6) -/
 
