@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:08:57Z",
+ "updated": "2026-12-01T09:10:55Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 986
+  "done": 987
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 908
+  "done": 909
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 164
+    "theorem": 165
    },
    "paperGoal": false,
    "verified": false,
@@ -8563,6 +8563,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
@@ -9363,6 +9364,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_steinOperator_le — subgoal of Theorem 2.6, T3.4: `T` is bounded on `L^p`, `‖T f‖_p ≤ 2 ‖f‖_p` (Young, T1.2, T3.1, T3.2 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "label": "eLpNorm_two_le_of_fourier_multiplier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6b, our own argument following [Ste70]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6b, our own argument following [Ste70]; the paper cites [Ste70]): if `g = 𝓕⁻(μ f̂)` pointwise for a measurable multiplier with `|μ| ≤ A`, then `‖g‖_2 ≤ A ‖f‖_2` (T2.5g and Plancherel; the argument of T2.5 with a general multiplier).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_two_le_of_fourier_multiplier — subgoal of Theorem 2.6, T2.6b, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -46456,6 +46490,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "kind": "hard"
   },
@@ -50268,6 +50307,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -73836,6 +73880,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "kind": "hard"
   },
@@ -77686,6 +77735,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
    "kind": "hard"
   },
@@ -80102,6 +80156,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
    "kind": "hard"
   },
   {
@@ -83305,6 +83364,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le"
   },
   {
@@ -84442,6 +84505,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le",
@@ -92165,6 +92232,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le"
   },
   {
@@ -92798,6 +92869,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_le_of_fourier_multiplier"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

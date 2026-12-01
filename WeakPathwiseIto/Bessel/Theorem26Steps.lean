@@ -3051,6 +3051,72 @@ theorem ofReal_rieszTruncation_eq_integral_fourier {d : ℕ} (hd : 0 < d) (j : F
   push_cast; ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6b, our own argument following [Ste70]; the paper cites
+[Ste70]): if `g = 𝓕⁻(μ f̂)` pointwise for a measurable multiplier with `|μ| ≤ A`, then
+`‖g‖_2 ≤ A ‖f‖_2` (T2.5g and Plancherel; the argument of T2.5 with a general multiplier). -/
+theorem eLpNorm_two_le_of_fourier_multiplier {d : ℕ} (f : SchwartzMap (Rd d) ℝ) {g : Rd d → ℝ}
+    {μ : Rd d → ℂ}
+    (hμm : Measurable μ) {A : ℝ} (hA : 0 ≤ A) (hμ : ∀ ξ, ‖μ ξ‖ ≤ A)
+    (hg : ∀ x, (g x : ℂ) = ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) * μ ξ *
+      𝓕 (fun z => (f z : ℂ)) ξ) :
+    eLpNorm g 2 volume ≤ ENNReal.ofReal A * eLpNorm (f : Rd d → ℝ) 2 volume := by
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFh
+  have hFS : Fh = ⇑(𝓕 fc : SchwartzMap (Rd d) ℂ) := by rw [hFh, ← hfc, SchwartzMap.fourier_coe]
+  set h : Rd d → ℂ := fun ξ => μ ξ * Fh ξ with hhdef
+  have hhle : ∀ ξ, ‖h ξ‖ ≤ ‖(A : ℂ) * Fh ξ‖ := fun ξ => by
+    rw [hhdef, norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hA]
+    exact mul_le_mul_of_nonneg_right (hμ ξ) (norm_nonneg _)
+  have hFm : AEStronglyMeasurable Fh volume := by
+    rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).continuous.aestronglyMeasurable
+  have hhm : AEStronglyMeasurable h volume := hμm.aestronglyMeasurable.mul hFm
+  have hF1 : Integrable Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable
+  have hF2 : MemLp Fh 2 := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).memLp 2
+  have hh1 : Integrable h := (hF1.const_mul (A : ℂ)).mono hhm (Eventually.of_forall hhle)
+  have hh2 : MemLp h 2 := (hF2.const_mul (A : ℂ)).of_le hhm (Eventually.of_forall hhle)
+  have hR : (fun x => (g x : ℂ)) = 𝓕⁻ h := by
+    funext x
+    rw [hg x, Real.fourierInv_eq']
+    congr 1 with ξ
+    simp only [smul_eq_mul, hhdef, hFh]
+    ring
+  have hae := fourierInv_ae_eq_L2 hh1 hh2
+  have hRc : Continuous fun x => (g x : ℂ) := by
+    rw [hR, Real.fourierInv_eq_fourier_comp_neg]
+    exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
+      continuous_inner hh1.comp_neg
+  have hRr : Continuous g := by
+    have := Complex.continuous_re.comp hRc
+    simpa [Function.comp_def] using this
+  calc eLpNorm g 2 volume
+      = eLpNorm (fun x => (g x : ℂ)) 2 volume :=
+        eLpNorm_congr_norm_ae hRr.aestronglyMeasurable hRc.aestronglyMeasurable
+          (Eventually.of_forall fun x => by rw [Complex.norm_real])
+    _ = eLpNorm ((𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ) 2 volume := by
+        rw [hR]; exact eLpNorm_congr_ae hae
+    _ = eLpNorm h 2 volume := by
+        rw [← Lp.enorm_def, ← ofReal_norm,
+          show ‖(𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d)))‖ = ‖hh2.toLp h‖ by
+            rw [← Lp.norm_fourier_eq, FourierTransform.fourier_fourierInv_eq],
+          ofReal_norm, Lp.enorm_def]
+        exact eLpNorm_congr_ae hh2.coeFn_toLp
+    _ ≤ eLpNorm (fun ξ => (A : ℂ) * Fh ξ) 2 volume := eLpNorm_mono hhm hhle
+    _ = ENNReal.ofReal A * eLpNorm Fh 2 volume := by
+        rw [show (fun ξ => (A : ℂ) * Fh ξ) = (A : ℂ) • Fh from rfl, eLpNorm_const_smul,
+          ← ofReal_norm, Complex.norm_real, Real.norm_eq_abs,
+          abs_of_nonneg hA]
+    _ = ENNReal.ofReal A * eLpNorm (fc : Rd d → ℂ) 2 volume := by
+        rw [hFS]
+        rw [← eLpNorm_congr_ae ((𝓕 fc : SchwartzMap (Rd d) ℂ).coeFn_toLp 2 volume),
+          ← eLpNorm_congr_ae (fc.coeFn_toLp 2 volume), ← Lp.enorm_def, ← Lp.enorm_def,
+          ← ofReal_norm, ← ofReal_norm, SchwartzMap.norm_fourier_toL2_eq]
+    _ = ENNReal.ofReal A * eLpNorm (f : Rd d → ℝ) 2 volume := by
+        rw [eLpNorm_congr_norm_ae fc.continuous.aestronglyMeasurable
+          f.continuous.aestronglyMeasurable
+          (Eventually.of_forall fun x => by rw [hfc, Complex.norm_real])]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :
