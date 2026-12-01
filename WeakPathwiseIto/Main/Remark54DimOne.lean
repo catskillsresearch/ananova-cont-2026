@@ -464,9 +464,29 @@ theorem integral_mul_eq_of_deriv_zero {u : ℝ → ℝ} (hu : LocallyIntegrable 
     (hψ₀1 : ∫ t, ψ₀ t = 1) :
     ∀ φ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
       ∫ t, u t * φ t = (∫ t, φ t) * ∫ t, u t * ψ₀ t := by
-  have := @exists_primitive_test
-  have := @exists_test_integral_one
-  sorry
+  intro φ hφ hφc
+  set c := ∫ t, φ t
+  have hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun t => φ t - c * ψ₀ t) :=
+    hφ.sub (contDiff_const.mul hψ₀)
+  have hχc : HasCompactSupport (fun t => φ t - c * ψ₀ t) :=
+    hφc.sub (hψ₀c.mul_left (f := fun _ => c))
+  have iφ : Integrable φ := hφ.continuous.integrable_of_hasCompactSupport hφc
+  have iψ : Integrable ψ₀ := hψ₀.continuous.integrable_of_hasCompactSupport hψ₀c
+  have h0 : ∫ t, (φ t - c * ψ₀ t) = 0 := by
+    rw [integral_sub iφ (iψ.const_mul c), integral_const_mul, hψ₀1, mul_one, sub_self]
+  obtain ⟨χ, hχs, hχcs, hd⟩ := exists_primitive_test hχ hχc h0
+  have hz := h χ hχs hχcs
+  rw [hd] at hz
+  have iuφ : Integrable (fun t => u t * φ t) :=
+    (hu.integrable_smul_right_of_hasCompactSupport hφ.continuous hφc).congr
+      (Eventually.of_forall fun t => by simp)
+  have iuψ : Integrable (fun t => u t * ψ₀ t) :=
+    (hu.integrable_smul_right_of_hasCompactSupport hψ₀.continuous hψ₀c).congr
+      (Eventually.of_forall fun t => by simp)
+  have e : ∀ t, u t * (φ t - c * ψ₀ t) = u t * φ t - c * (u t * ψ₀ t) := fun t => by ring
+  simp_rw [e] at hz
+  rw [integral_sub iuφ (iuψ.const_mul c), integral_const_mul] at hz
+  linarith
 
 /-- **Subgoal** (Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e.
 constant). -/
