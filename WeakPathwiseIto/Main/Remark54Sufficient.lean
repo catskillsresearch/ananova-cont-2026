@@ -31,7 +31,7 @@ Route (`F ∈ W^{2+s,p}`, so `∂_i F ∈ W^{1,p}` and `∂_j ∂_i F ∈ W^{s,p
   `d = 1` (absolutely continuous representative); `d = 0` (trivial).
 * S7–S8 `∇F ∈ L²_loc` and `F ∈ L²_loc`; S2 assembly into `W^{1,2}_loc`.
 
-All bodies are `sorry` (decomposition only). -/
+Proof status of each step is tracked on the holes board (`scripts/build_holes.py`). -/
 
 @[expose] public section
 
@@ -421,10 +421,69 @@ theorem tsum_le_of_antitone {d : ℕ} (hd : 0 < d) {s p : ℝ} (hs : s ∈ Ioo (
       ∑' k : ℤ, (a k : ℝ≥0∞) ^ (((d : ℝ) - s * p) / d) * ENNReal.ofReal T ^ k ≤
         C * ∑' k : ℤ, (if a k = 0 then 0 else
           (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-(s * p / d)) * ENNReal.ofReal T ^ k) := by
-  have := @tsum_le_of_antitone_step
-  have := @tsum_zpow_shift
-  have := @tsum_rpow_zpow_lt_top
-  sorry
+  have hd' : (0 : ℝ) < d := by exact_mod_cast hd
+  have hθ : 0 ≤ s * p / d := div_nonneg (mul_nonneg hs.1.le (by linarith)) hd'.le
+  have hγ : 0 < ((d : ℝ) - s * p) / d := div_pos (by linarith) hd'
+  have hθγ : ((d : ℝ) - s * p) / d = 1 + -(s * p / d) := by field_simp; ring
+  set γ := ((d : ℝ) - s * p) / d with hγdef
+  set θ := s * p / d with hθdef
+  set t := ENNReal.ofReal T with htdef
+  have ht1 : 1 < t := by simpa [t] using hT
+  have ht0 : t ≠ 0 := (zero_lt_one.trans ht1).ne'
+  have htt : t ≠ ⊤ := ENNReal.ofReal_ne_top
+  set lamR : ℝ := (2 * T) ^ (-1 / γ) with hlamR_def
+  have hlamR : 0 < lamR := Real.rpow_pos_of_pos (by linarith) _
+  set lam := ENNReal.ofReal lamR with hlam_def
+  have hl0 : lam ≠ 0 := (ENNReal.ofReal_pos.2 hlamR).ne'
+  have hlg : t * lam ^ γ = 2⁻¹ := by
+    rw [hlam_def, ENNReal.ofReal_rpow_of_pos hlamR, hlamR_def, ← Real.rpow_mul (by linarith),
+      show -1 / γ * γ = -1 by field_simp, Real.rpow_neg_one, htdef,
+      ← ENNReal.ofReal_mul (by linarith), show T * (2 * T)⁻¹ = 2⁻¹ by field_simp,
+      ENNReal.ofReal_inv_of_pos two_pos]
+    simp
+  set K := t * lam ^ (-θ) with hKdef
+  have hK : K ≠ ⊤ := by
+    refine ENNReal.mul_ne_top htt ?_
+    rw [ENNReal.rpow_neg]
+    exact ENNReal.inv_ne_top.2 (ENNReal.rpow_pos (pos_iff_ne_zero.2 hl0)
+      ENNReal.ofReal_ne_top).ne'
+  refine ⟨(2 * K).toNNReal, fun N a ha hM hN => ?_⟩
+  obtain ⟨M, hM⟩ := hM
+  rw [ENNReal.coe_toNNReal (ENNReal.mul_ne_top ENNReal.ofNat_ne_top hK)]
+  set R := ∑' k : ℤ, (if a k = 0 then 0 else
+    (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ) * t ^ k) with hR
+  set S := ∑' k : ℤ, (a k : ℝ≥0∞) ^ γ * t ^ k with hSdef
+  have hS : S < ⊤ := tsum_rpow_zpow_lt_top hγ hT N (fun k => (a k : ℝ≥0∞)) M
+    (fun k => ENNReal.coe_le_coe.2 (hM k)) (fun k hk => by simp [hN k hk])
+  have hstep : S ≤ 2⁻¹ * S + K * R := by
+    calc S = t * ∑' k : ℤ, (a (k + 1) : ℝ≥0∞) ^ γ * t ^ k :=
+          tsum_zpow_shift (fun k => (a k : ℝ≥0∞) ^ γ) ht0 htt
+      _ ≤ t * ∑' k : ℤ, (lam ^ γ * ((a k : ℝ≥0∞) ^ γ * t ^ k) + lam ^ (-θ) *
+          (if a k = 0 then 0 else (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ) * t ^ k)) := by
+        gcongr with k
+        have h1 := tsum_le_of_antitone_step hθ hγ hθγ hl0 (x := (a k : ℝ≥0∞))
+          (y := (a (k + 1) : ℝ≥0∞))
+          (ENNReal.coe_le_coe.2 (ha (by omega))) ENNReal.coe_ne_top
+        calc (a (k + 1) : ℝ≥0∞) ^ γ * t ^ k ≤ (lam ^ γ * (a k : ℝ≥0∞) ^ γ + lam ^ (-θ) *
+              (if (a k : ℝ≥0∞) = 0 then 0 else (a (k + 1) : ℝ≥0∞) * (a k : ℝ≥0∞) ^ (-θ))) *
+              t ^ k := by gcongr
+          _ = _ := by
+            by_cases h0 : a k = 0
+            · simp [h0]; ring
+            · simp [h0]; ring
+      _ = t * lam ^ γ * S + K * R := by
+        rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left, mul_add]; ring
+      _ = 2⁻¹ * S + K * R := by rw [hlg]
+  have hhalf : 2⁻¹ * S ≠ ⊤ := ENNReal.mul_ne_top (by simp) hS.ne
+  have h2 : 2⁻¹ * S ≤ K * R := by
+    refine ENNReal.le_of_add_le_add_left hhalf ?_
+    rw [← two_mul, ← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top,
+      one_mul]
+    exact hstep
+  calc S = 2 * (2⁻¹ * S) := by
+        rw [← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]
+    _ ≤ 2 * (K * R) := by gcongr
+    _ = 2 * K * R := by ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
 `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/

@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-01T05:55:34Z",
+ "updated": "2026-12-01T05:56:11Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 13,
-   "T4": 28,
-   "T5": 7
+   "T4": 27,
+   "T5": 8
   },
   "blocked": {
    "T1": 1,
    "T2": 8,
    "T3": 18,
    "T4": 36,
-   "T5": 25
+   "T5": 24
   }
  },
  "open": [
@@ -493,24 +493,6 @@
    "paper": "subgoal of Lemma B.2, estimate (36"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
-   "score": 62.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "198 tokens; 7 binders; cites 3",
-   "features": {
-    "tokens": 198,
-    "binders": 7,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
    "score": 62.8,
    "tier": "T4",
@@ -887,6 +869,26 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2]"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "score": 79.5,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
+   "features": {
+    "tokens": 135,
+    "binders": 6,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
@@ -1821,6 +1823,24 @@
    "paper": "subgoal of Lemma B.1 proof, [AM71]"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "score": 65.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "138 tokens; 2 binders; cites 12; 6 more unfinished underneath",
+   "features": {
+    "tokens": 138,
+    "binders": 2,
+    "uses": 12,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "score": 65.3,
    "tier": "T4",
@@ -1858,24 +1878,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-   "score": 66.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
-   "features": {
-    "tokens": 138,
-    "binders": 2,
-    "uses": 12,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.2: case (b"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
@@ -1942,6 +1944,24 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "score": 68.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "111 tokens; 4 binders; cites 7; 9 more unfinished underneath",
+   "features": {
+    "tokens": 111,
+    "binders": 4,
+    "uses": 7,
+    "deep": 9,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
    "score": 68.8,
    "tier": "T4",
@@ -1958,24 +1978,6 @@
     "light": false
    },
    "paper": "subgoal of L2.E, bounded progressive ⇒ continuous in time"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-   "score": 69.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
-   "features": {
-    "tokens": 111,
-    "binders": 4,
-    "uses": 7,
-    "deep": 10,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
@@ -2319,36 +2321,16 @@
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
   },
   {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
-   "score": 79.5,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "135 tokens; 6 binders; cites 2; heavy: Gagliardo",
-   "features": {
-    "tokens": 135,
-    "binders": 6,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [
-     "Gagliardo"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x"
-  },
-  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
-   "score": 79.5,
+   "score": 78.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "120 tokens; 2 binders; cites 3; 3 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
+   "reason": "120 tokens; 2 binders; cites 3; 2 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
    "features": {
     "tokens": 120,
     "binders": 2,
     "uses": 3,
-    "deep": 3,
+    "deep": 2,
     "heavy": [
      "Gagliardo",
      "Sobolev embedding"
