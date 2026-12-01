@@ -1306,6 +1306,19 @@ theorem integral_Ioi_pow_mul_gaussian {d : ℕ} (hd : 0 < d) :
   rw [show -((d : ℝ) + 1) / 2 = -(((d : ℝ) + 1) / 2) by ring, Real.rpow_neg Real.pi_pos.le]
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8c: `t ↦ sign t` is measurable on `ℝ`). -/
+theorem measurable_sign_real : Measurable fun t : ℝ => ((SignType.sign t : SignType) : ℝ) := by
+  have : (fun t : ℝ => ((SignType.sign t : SignType) : ℝ)) =
+      (Ioi (0 : ℝ)).indicator (fun _ => (1 : ℝ)) - (Iio (0 : ℝ)).indicator (fun _ => (1 : ℝ)) := by
+    funext t
+    rcases lt_trichotomy t 0 with h | rfl | h
+    · simp [sign_neg h, h, not_lt.2 h.le]
+    · simp
+    · simp [sign_pos h, h, not_lt.2 h.le]
+  rw [this]
+  exact (measurable_const.indicator measurableSet_Ioi).sub
+    (measurable_const.indicator measurableSet_Iio)
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :

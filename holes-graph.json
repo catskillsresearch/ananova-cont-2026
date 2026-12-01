@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:08:32Z",
+ "updated": "2026-12-01T04:09:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 814
+  "done": 815
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 738
+  "done": 739
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 140
+    "theorem": 141
    },
    "paperGoal": false,
    "verified": false,
@@ -8127,6 +8127,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.lintegral_lintegral_mul_shift",
     "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
     "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
@@ -11432,6 +11433,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.measurable_rieszKernel — subgoal of Theorem 2.6, T2.2c: the Riesz kernel `y_j / |y|^{d+1}` is measurable (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "label": "measurable_sign_real",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8c: `t ↦ sign t` is measurable on `ℝ`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8c: `t ↦ sign t` is measurable on `ℝ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.measurable_sign_real — subgoal of Theorem 2.6, T2.4c8c: `t ↦ sign t` is measurable on `ℝ` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -46805,6 +46839,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -50792,6 +50831,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -72675,6 +72719,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -76145,6 +76194,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "kind": "hard"
   },
@@ -78161,6 +78215,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
    "kind": "hard"
   },
   {
@@ -80634,6 +80693,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
   },
   {
@@ -81895,6 +81958,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
@@ -89010,6 +89077,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff"
   },
   {
@@ -89643,6 +89714,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
