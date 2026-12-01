@@ -1406,8 +1406,7 @@ theorem memW2PlusS_counterexample : MemW2PlusS (1 / 2) (3 / 2) counterexample :=
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10})`). -/
 theorem memW2Plus_counterexample : MemW2Plus (3 / 2) counterexample := by
-  have := @memW2PlusS_counterexample
-  sorry
+  exact ⟨1 / 2, ⟨by norm_num, by norm_num⟩, memW2PlusS_counterexample⟩
 
 /-! ### N7. `∇F ∉ L²_loc` -/
 
