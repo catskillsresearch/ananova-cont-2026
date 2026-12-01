@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T07:46:05Z",
+ "updated": "2026-12-01T07:48:26Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
-   "T4": 20,
+   "T3": 8,
+   "T4": 21,
    "T5": 2
   },
   "blocked": {
    "T1": 1,
    "T2": 4,
    "T3": 16,
-   "T4": 29,
+   "T4": 28,
    "T5": 19
   }
  },
@@ -109,27 +109,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel",
-   "score": 51.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "49 tokens; 2 binders; cites 0; heavy: Gaussian law, Tonelli and the Gaussian",
-   "features": {
-    "tokens": 49,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "Gaussian law",
-     "Tonelli and the Gaussian"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, Tonelli and the Gaussian law of `B(u"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -580,6 +559,27 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
+   "score": 74.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "72 tokens; 4 binders; cites 4; heavy: transition density, estimate (4",
+   "features": {
+    "tokens": 72,
+    "binders": 4,
+    "uses": 4,
+    "deep": 0,
+    "heavy": [
+     "transition density",
+     "estimate (4"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
    "score": 74.3,
    "tier": "T4",
@@ -697,15 +697,15 @@
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "score": 27.0,
+   "score": 25.5,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "114 tokens; 5 binders; cites 1; 1 more unfinished underneath; looks like bookkeeping",
+   "reason": "114 tokens; 5 binders; cites 1; looks like bookkeeping",
    "features": {
     "tokens": 114,
     "binders": 5,
     "uses": 1,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -948,6 +948,24 @@
    "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
+   "score": 52.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "157 tokens; 8 binders; cites 1",
+   "features": {
+    "tokens": 157,
+    "binders": 8,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable",
    "score": 53.3,
    "tier": "T3",
@@ -966,24 +984,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, `G(B"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-   "score": 53.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "157 tokens; 8 binders; cites 1; 1 more unfinished underneath",
-   "features": {
-    "tokens": 157,
-    "binders": 8,
-    "uses": 1,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime",
@@ -1549,27 +1549,6 @@
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
-   "score": 74.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "72 tokens; 4 binders; cites 4; heavy: transition density, estimate (4",
-   "features": {
-    "tokens": 72,
-    "binders": 4,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [
-     "transition density",
-     "estimate (4"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
    "score": 74.3,
    "tier": "T4",
@@ -1929,12 +1908,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 64 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 63 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 64,
+    "deep": 63,
     "heavy": [
      "Itô integral"
     ],

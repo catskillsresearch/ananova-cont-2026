@@ -239,7 +239,46 @@ theorem lintegral_path_eq_heatKernel (x₀ : Rd d) (g : Rd d → ℝ≥0∞) (hg
     ∫⁻ ω, (∫⁻ u in Ioc 0 T, g (CanonicalWienerSpace.path ω u))
         ∂CanonicalWienerSpace.P (T := T) x₀ =
       ∫⁻ x, g x * ∫⁻ u in Ioc 0 T, ENNReal.ofReal (heatKernel d u (x - x₀)) := by
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x₀ with hPdef
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x₀
+  rcases lt_or_ge T 0 with hT | hT
+  · simp [Ioc_eq_empty_of_le hT.le]
+  -- joint measurability of the clamped path (continuous in `u`, measurable in `ω`)
+  have hj : Measurable (Function.uncurry fun (u : ℝ) (ω : CanonicalWienerSpace d T) =>
+      ω (Set.projIcc 0 T hT u)) :=
+    measurable_uncurry_of_continuous_of_measurable
+      (fun ω => ω.continuous.comp continuous_projIcc)
+      (fun u => (continuous_eval_const _).measurable)
+  have hpath : ∀ ω : CanonicalWienerSpace d T, ∀ u ∈ Ioc (0 : ℝ) T,
+      CanonicalWienerSpace.path ω u = ω (Set.projIcc 0 T hT u) := fun ω u hu => by
+    unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
+    rw [dif_pos ⟨hu.1.le, hu.2⟩, Set.projIcc_of_mem hT ⟨hu.1.le, hu.2⟩]
+  have e1 : ∀ ω : CanonicalWienerSpace d T,
+      ∫⁻ u in Ioc 0 T, g (CanonicalWienerSpace.path ω u) =
+        ∫⁻ u in Ioc 0 T, g (ω (Set.projIcc 0 T hT u)) := fun ω =>
+    setLIntegral_congr_fun measurableSet_Ioc fun u hu => by rw [hpath ω u hu]
+  simp only [e1]
+  rw [lintegral_lintegral_swap (f := fun ω u => g (ω (Set.projIcc 0 T hT u))) (μ := P)
+    (ν := volume.restrict (Ioc 0 T)) (by exact (hg.comp (hj.comp measurable_swap)).aemeasurable)]
+  have e2 : ∀ u ∈ Ioc (0 : ℝ) T, ∫⁻ ω, g (ω (Set.projIcc 0 T hT u)) ∂P =
+      ∫⁻ z, ENNReal.ofReal (heatKernel d u (z - x₀)) * g z := fun u hu => by
+    have h := brownianHitting.lintegral_B_eq_heatSemigroup (T := T) hu.1 hu.2 hg x₀
+    unfold brownianHitting.heatSemigroup at h
+    rw [← h]
+    refine lintegral_congr fun ω => ?_
+    rw [← hpath ω u hu]; rfl
+  rw [setLIntegral_congr_fun measurableSet_Ioc e2]
+  have hk : Measurable (Function.uncurry fun (u : ℝ) (z : Rd d) =>
+      ENNReal.ofReal (heatKernel d u (z - x₀)) * g z) := by
+    unfold heatKernel
+    refine Measurable.mul ?_ (hg.comp measurable_snd)
+    refine ENNReal.measurable_ofReal.comp ?_
+    fun_prop
+  rw [lintegral_lintegral_swap hk.aemeasurable]
+  refine lintegral_congr fun z => ?_
+  have hm : Measurable fun u => ENNReal.ofReal (heatKernel d u (z - x₀)) :=
+    ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)
+  rw [lintegral_mul_const _ hm, mul_comm]
 
 /-- **Subgoal** (P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1`):
 `∫_{B̄_R} f = ∫_{B_R} f`. -/
