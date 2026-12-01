@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T17:22:45Z",
+ "updated": "2026-12-01T17:24:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 52,
+ "sorryCount": 51,
  "counts": {
   "open": 25,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 12,
-  "done": 1121
+  "done": 1122
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 9,
+  "open": 1,
+  "blocked": 8,
   "provisional": 9,
   "done": 80
  },
  "subgoalCounts": {
-  "open": 25,
+  "open": 24,
   "blocked": 27,
   "provisional": 3,
-  "done": 1041
+  "done": 1042
  },
  "untagged": [],
  "legend": {
@@ -9715,8 +9715,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [
-    "Bessel.Theorem26Steps",
-    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
+    "Bessel.Theorem26Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -9727,10 +9726,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "norm_equiv"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "def": 3,
     "theorem": 237
@@ -9738,7 +9735,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselKernel::besselKernel.integrable",
     "Bessel.BesselKernel::besselKernel.nonneg",
@@ -9993,10 +9990,8 @@
     "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
     "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
-   ],
-   "detail": "1 sorry: norm_equiv"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -15835,10 +15830,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.norm_equiv"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15847,15 +15840,13 @@
    "doc": "**Subgoal** (Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-    "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
     "Sobolev.MemW",
@@ -15863,23 +15854,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 47.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "108 tokens; 2 binders; cites 4",
-    "features": {
-     "tokens": 108,
-     "binders": 2,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
@@ -55180,11 +55155,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -91911,7 +91881,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv"
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
@@ -101466,7 +101436,7 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 10,
+   "T3": 9,
    "T4": 13,
    "T5": 0
   },

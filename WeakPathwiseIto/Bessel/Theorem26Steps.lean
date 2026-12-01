@@ -8645,11 +8645,17 @@ theorem norm_equiv {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     ∃ C₁ C₂ : ℝ≥0, 0 < C₁ ∧ 0 < C₂ ∧ ∀ F : Rd d → ℝ, MemW k (ENNReal.ofReal p) F →
       BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F ≤ C₁ * MemW.norm k (ENNReal.ofReal p) F ∧
       MemW.norm k (ENNReal.ofReal p) F ≤ C₂ * BesselSpace.norm (k : ℝ) (ENNReal.ofReal p) F := by
-  have := @dim_zero
-  have := @memW_one_of_bessel
-  have := @bessel_of_memW_one
-  have := @norm_equiv_succ
-  sorry
+  induction k, hk using Nat.le_induction with
+  | base =>
+    obtain ⟨C1, hC1⟩ := memW_one_of_bessel (d := d) hp
+    obtain ⟨C2, hC2⟩ := bessel_of_memW_one (d := d) hp
+    refine ⟨C2 + 1, C1 + 1, lt_of_lt_of_le one_pos le_add_self,
+      lt_of_lt_of_le one_pos le_add_self, fun F hF => ?_⟩
+    simp only [Nat.cast_one]
+    have hb := hC2 F hF
+    exact ⟨hb.2.trans (mul_le_mul_left (ENNReal.coe_le_coe.2 le_self_add) _),
+      (hC1 F hb.1).2.trans (mul_le_mul_left (ENNReal.coe_le_coe.2 le_self_add) _)⟩
+  | succ n hn ih => exact norm_equiv_succ hn hp ih
 
 end theorem_2_6
 
