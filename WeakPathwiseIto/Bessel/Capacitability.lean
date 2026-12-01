@@ -494,8 +494,13 @@ theorem exists_admissible_seq {A : ℕ → Set (Rd d)}
       (∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x) ∧
       ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
         besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹ := by
-  have := @exists_admissible_lt
-  sorry
+  have : ∀ n, ∃ h : Rd d → ℝ, Measurable h ∧ 0 ≤ h ∧
+      (∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 h x) ∧
+      eLpNorm h 2 volume ^ (2 : ℝ) < besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹ :=
+    fun n => exists_admissible_lt (ENNReal.lt_add_right (hfin n) (by simp))
+  choose h hm h0 ha hlt using this
+  exact ⟨h, hm, h0, ha, fun n => (hlt n).le⟩
+
 
 /-- **Subgoal** (P1.2o; geometric tails vanish): `∑_j 4^{-(j+J)} = 4^{-J} · 4/3 → 0`. -/
 theorem tendsto_tsum_quarter_pow :
