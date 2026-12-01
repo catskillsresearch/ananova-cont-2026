@@ -5132,8 +5132,26 @@ theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 
 theorem rieszTransform_add {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
     {f g : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) (hg : MemLp g (ENNReal.ofReal p)) :
     rieszTransform d j (f + g) =ᵐ[volume] rieszTransform d j f + rieszTransform d j g := by
-  have := @memLp_rieszTransform
-  sorry
+  filter_upwards [ae_exists_tendsto_rieszTruncation hd j hp hf,
+    ae_exists_tendsto_rieszTruncation hd j hp hg] with x ⟨Lf, hLf⟩ ⟨Lg, hLg⟩
+  have hsum := hLf.add hLg
+  have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      (Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)) +
+      (Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)) =
+      Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * (f + g) (x - z) := by
+    filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+    obtain ⟨hi1, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε hf x
+    obtain ⟨hi2, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε hg x
+    rw [← mul_add, ← integral_add hi1 hi2]
+    congr 2 with z
+    simp only [Pi.add_apply]; ring
+  have h := hsum.congr' hev
+  simp only [Pi.add_apply]
+  unfold rieszTransform
+  rw [h.limUnder_eq, hLf.limUnder_eq, hLg.limUnder_eq]
 
 /-! ### T3. Stein's lemma: the multiplier `2π|ξ|(1 + 4π²|ξ|²)^{-1/2}` -/
 
