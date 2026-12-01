@@ -161,7 +161,10 @@ subsequence with `‖h_{n_j} - g‖₂ ≤ (1/4)^j`. -/
 theorem exists_fast_subseq {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
     (hlim : Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0)) :
     ∃ n : ℕ → ℕ, StrictMono n ∧ ∀ j, eLpNorm (h (n j) - g) 2 volume ≤ (1 / 4 : ℝ≥0∞) ^ j := by
-  sorry
+  have hev : ∀ j : ℕ, ∀ᶠ k in atTop, eLpNorm (h k - g) 2 volume ≤ (1 / 4 : ℝ≥0∞) ^ j :=
+    fun j => (ENNReal.tendsto_nhds_zero.1 hlim) _
+      (ENNReal.pow_pos (by norm_num : (0 : ℝ≥0∞) < 1 / 4) j)
+  exact Filter.extraction_forall_of_eventually hev
 
 /-- **Subgoal** (P1.2h; the limit's norm): if `‖h_n‖₂² ≤ b_n` and `h_n → g` in `L²`, then
 `‖g‖₂² ≤ liminf b_n`; stated with an eventual bound `b_n ≤ L + 1/(n+1)`
