@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:13:16Z",
+ "updated": "2026-12-01T08:14:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 81,
+ "sorryCount": 80,
  "counts": {
-  "open": 28,
-  "blocked": 63,
+  "open": 29,
+  "blocked": 61,
   "provisional": 18,
-  "done": 960
+  "done": 961
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 28,
-  "blocked": 53,
+  "open": 29,
+  "blocked": 51,
   "provisional": 8,
-  "done": 882
+  "done": 883
  },
  "untagged": [],
  "legend": {
@@ -19391,7 +19391,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -19404,7 +19404,6 @@
    ],
    "blockers": [
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_sq_lt_top — subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19536,12 +19535,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 46 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 45 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 46,
+     "deep": 45,
      "heavy": [
       "Itô integral"
      ],
@@ -19819,7 +19818,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -19832,7 +19831,6 @@
    ],
    "blockers": [
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19918,10 +19916,9 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "exists_polar_E1",
-    "lintegral_stopped_le_potential",
     "exists_isLocalItoIntegral",
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
@@ -20033,11 +20030,10 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "7 sorry: exists_polar_E1, lintegral_stopped_le_potential, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
+   "detail": "6 sorry: exists_polar_E1, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -22227,10 +22223,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.lintegral_stopped_le_potential"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22239,13 +22233,13 @@
    "doc": "**Subgoal** (P53.C, stopped energy via the Brownian transition density and eq. (32) `∫_0^T p_s(x) ds ≤ C(R) ν(|x|)`; the paper cites it as \"estimate (46)\", a dangling reference): `E_{x₀} ∫_0^{T∧τ_R} f(B(s)) ds ≤ ∫_{B_R} f(x) ∫_0^T p_s(x - x₀) ds dx ≤ C_{R,x₀} ∫_{B_R} f(x) ν(|x - x₀|) dx`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
+    "Appendix.HeatKernel::heatKernel.integrableOn_Ioc",
     "Appendix.HeatKernel::heatKernel.integral_le_potentialProfile",
     "Appendix.LemmaB1",
     "Main.GeometricMeshDecay",
@@ -22263,31 +22257,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.lintegral_stopped_le_potential — subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 74.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "72 tokens; 4 binders; cites 4; heavy: transition density, estimate (4",
-    "features": {
-     "tokens": 72,
-     "binders": 4,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [
-      "transition density",
-      "estimate (4"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.lintegral_stopped_le_potential — subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
@@ -41432,6 +41403,11 @@
   {
    "from": "Appendix.HeatKernel::heatKernel.integrableOn_Ioc",
    "to": "Appendix.HeatKernel::heatKernel.riemannSum_le_integral",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.HeatKernel::heatKernel.integrableOn_Ioc",
+   "to": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
    "kind": "uses"
   },
   {
@@ -92353,15 +92329,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 8,
-   "T4": 16,
+   "T2": 1,
+   "T3": 9,
+   "T4": 15,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
-   "T3": 12,
+   "T2": 0,
+   "T3": 11,
    "T4": 23,
    "T5": 17
   }

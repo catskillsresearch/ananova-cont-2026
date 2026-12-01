@@ -301,11 +301,50 @@ theorem lintegral_stopped_le_potential (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) :
           then f (CanonicalWienerSpace.path ω u) else 0) ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R,
           f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @lintegral_stopped_le_closedBall
-  have := @lintegral_path_eq_heatKernel
-  have := @lintegral_closedBall_eq_ball
-  have := @heatKernel.integral_le_potentialProfile
-  sorry
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  obtain ⟨C, hC⟩ := heatKernel.integral_le_potentialProfile (d := d) T ((R : ℝ) + ‖x₀‖)
+  refine ⟨C.toNNReal, fun f hf => ?_⟩
+  set K : Rd d → ℝ≥0∞ := fun x => ∫⁻ u in Ioc 0 T, ENNReal.ofReal (heatKernel d u (x - x₀))
+    with hK
+  -- eq. (32) at `x - x₀` for `x ∈ B_R`, `x ≠ x₀`
+  have hKle : ∀ x ∈ Metric.ball (0 : Rd d) R, x ≠ x₀ →
+      K x ≤ C.toNNReal * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
+    intro x hx hne
+    have hne' : x - x₀ ≠ 0 := sub_ne_zero.mpr hne
+    have hnorm : ‖x - x₀‖ ≤ (R : ℝ) + ‖x₀‖ := by
+      have := mem_ball_zero_iff.mp hx
+      linarith [norm_sub_le x x₀]
+    have hν : 0 ≤ potentialProfile d ‖x - x₀‖ := by
+      unfold potentialProfile; split_ifs <;> positivity
+    have hint : K x = ENNReal.ofReal (∫ u in Ioc 0 T, heatKernel d u (x - x₀)) := by
+      rw [ofReal_integral_eq_lintegral_ofReal (heatKernel.integrableOn_Ioc (by omega) hne' T)]
+      refine ae_restrict_of_forall_mem measurableSet_Ioc fun u hu => ?_
+      have : (0 : ℝ) < u := hu.1
+      simp only [Pi.zero_apply, heatKernel]
+      positivity
+    rw [hint, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul NNReal.zero_le_coe]
+    refine ENNReal.ofReal_le_ofReal ((hC _ hne' hnorm).trans ?_)
+    exact mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal C) hν
+  have hg : Measurable ((Metric.closedBall (0 : Rd d) R).indicator f) :=
+    hf.indicator measurableSet_closedBall
+  calc _ ≤ ∫⁻ ω, (∫⁻ u in Ioc 0 T, (Metric.closedBall (0 : Rd d) R).indicator f
+          (CanonicalWienerSpace.path ω u)) ∂CanonicalWienerSpace.P (T := T) x₀ :=
+        lintegral_mono fun ω => lintegral_stopped_le_closedBall R f ω
+    _ = ∫⁻ x, (Metric.closedBall (0 : Rd d) R).indicator f x * K x :=
+        lintegral_path_eq_heatKernel x₀ _ hg
+    _ = ∫⁻ x in Metric.ball (0 : Rd d) R, f x * K x := by
+        rw [← lintegral_closedBall_eq_ball hd, ← lintegral_indicator measurableSet_closedBall]
+        refine lintegral_congr fun x => ?_
+        rw [indicator_mul_left]
+    _ ≤ ∫⁻ x in Metric.ball (0 : Rd d) R,
+          C.toNNReal * (f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) := by
+        refine lintegral_mono_ae ?_
+        filter_upwards [ae_restrict_mem measurableSet_ball,
+          ae_restrict_of_ae (Measure.ae_ne volume x₀)] with x hx hne
+        rw [mul_left_comm]
+        gcongr
+        exact hKle x hx hne
+    _ = _ := lintegral_const_mul' _ _ ENNReal.coe_ne_top
 
 /-- **Subgoal** (P53.C, `τ_R` is monotone in `R`). -/
 theorem exitTime_mono {R R' : ℝ} (h : R ≤ R') (ω : CanonicalWienerSpace d T) :
