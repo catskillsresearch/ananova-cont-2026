@@ -4593,10 +4593,9 @@ theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (
 for `p > 1`, every `(2, p)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_p {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
-  have := @hausdorff_null_of_two_p
-  have := @isNull_one_two_of_hausdorff
-  have := @one_two_of_two_p_low
-  sorry
+  rcases le_or_gt d 2 with hd | hd
+  · exact one_two_of_two_p_low hd hp h
+  · exact isNull_one_two_of_hausdorff hd (hausdorff_null_of_two_p hd hp h)
 
 end besselCapacity
 

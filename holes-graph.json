@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T17:49:26Z",
+ "updated": "2026-12-01T17:51:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 50,
+ "sorryCount": 49,
  "counts": {
   "open": 24,
-  "blocked": 34,
+  "blocked": 33,
   "provisional": 11,
-  "done": 1131
+  "done": 1132
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 8,
+  "open": 1,
+  "blocked": 7,
   "provisional": 8,
   "done": 82
  },
  "subgoalCounts": {
-  "open": 24,
+  "open": 23,
   "blocked": 26,
   "provisional": 3,
-  "done": 1049
+  "done": 1050
  },
  "untagged": [],
  "legend": {
@@ -2911,10 +2911,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsNull.one_two_of_two_p"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "def": 4,
     "theorem": 78
@@ -2922,7 +2920,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
@@ -3009,10 +3007,8 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p"
-   ],
-   "detail": "1 sorry: IsNull.one_two_of_two_p"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3096,10 +3092,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.IsNull.one_two_of_two_p"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3108,11 +3102,10 @@
    "doc": "**Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used in Appendix C: for `p > 1`, every `(2, p)`-polar set is `(1, 2)`-polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
@@ -3122,25 +3115,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 62.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 0,
-     "binders": 0,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero",
@@ -36305,7 +36280,6 @@
     "Sobolev.Theorem21Second"
    ],
    "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.Theorem29",
@@ -101810,7 +101784,7 @@
    "T1": 0,
    "T2": 2,
    "T3": 9,
-   "T4": 13,
+   "T4": 12,
    "T5": 0
   },
   "blocked": {
