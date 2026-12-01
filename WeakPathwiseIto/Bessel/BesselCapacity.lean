@@ -1013,7 +1013,48 @@ theorem energy_le_liminf {β : ℝ} (hβ : 0 < β) {ν : ℕ → ProbabilityMeas
     {μ : ProbabilityMeasure (Rd d)} (h : Tendsto ν atTop (𝓝 μ)) :
     ∫⁻ z, measurePotential d β μ z ^ 2 ≤
       liminf (fun n => ∫⁻ z, measurePotential d β (ν n) z ^ 2) atTop := by
-  sorry
+  have hlsc := lowerSemicontinuous_besselKernel (d := d) hβ
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) := hlsc.measurable
+  have hpm : ∀ (ρ : Measure (Rd d)) [SFinite ρ], Measurable (measurePotential d β ρ) :=
+    fun ρ _ => (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  -- step 1: portmanteau for the lower semicontinuous `y ↦ g_β(z - y)` (layer cake)
+  have hpt : ∀ z, measurePotential d β μ z ≤
+      liminf (fun n => measurePotential d β (ν n) z) atTop := by
+    intro z
+    have hnn : ∀ y, 0 ≤ besselKernel d β (z - y) := fun y => besselKernel.nonneg hβ _
+    have hm : Measurable fun y => besselKernel d β (z - y) := by
+      have : Measurable (besselKernel d β) := by
+        have h1 : Measurable fun x => (ENNReal.ofReal (besselKernel d β x)).toReal :=
+          hgm.ennreal_toReal
+        simpa [ENNReal.toReal_ofReal (besselKernel.nonneg hβ _)] using h1
+      exact this.comp (measurable_const.sub measurable_id)
+    have hopen : ∀ t : ℝ, 0 < t → IsOpen {y | t < besselKernel d β (z - y)} := by
+      intro t ht
+      have := (hlsc.isOpen_preimage (ENNReal.ofReal t)).preimage
+        (continuous_const.sub continuous_id : Continuous fun y : Rd d => z - y)
+      convert this using 1
+      ext y
+      simp [ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.le]
+    simp only [measurePotential]
+    rw [lintegral_eq_lintegral_meas_lt _ (Eventually.of_forall hnn) hm.aemeasurable]
+    simp_rw [lintegral_eq_lintegral_meas_lt _ (Eventually.of_forall hnn) hm.aemeasurable]
+    calc ∫⁻ t in Ioi 0, (μ : Measure (Rd d)) {a | t < besselKernel d β (z - a)}
+        ≤ ∫⁻ t in Ioi 0, liminf (fun n => (ν n : Measure (Rd d))
+            {a | t < besselKernel d β (z - a)}) atTop := by
+          refine setLIntegral_mono' measurableSet_Ioi fun t ht => ?_
+          exact ProbabilityMeasure.le_liminf_measure_open_of_tendsto h (hopen t ht)
+      _ ≤ _ := lintegral_liminf_le fun n => Antitone.measurable fun s t hst =>
+            measure_mono fun ω hω => lt_of_le_of_lt hst hω
+  -- step 2: square and Fatou
+  have hmono : Monotone fun x : ℝ≥0∞ => x ^ 2 := fun a b hab => pow_le_pow_left' hab 2
+  calc ∫⁻ z, measurePotential d β μ z ^ 2
+      ≤ ∫⁻ z, liminf (fun n => measurePotential d β (ν n) z ^ 2) atTop := by
+        refine lintegral_mono fun z => ?_
+        calc measurePotential d β μ z ^ 2
+            ≤ liminf (fun n => measurePotential d β (ν n) z) atTop ^ 2 := hmono (hpt z)
+          _ = _ := hmono.map_liminf_of_continuousAt (fun n => measurePotential d β (ν n) z)
+              (ENNReal.continuous_pow 2).continuousAt
+    _ ≤ _ := lintegral_liminf_le fun n => (hpm _).pow_const 2
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275,
 characterizes compact sets of infinite capacity instead): a compact set of positive volume
