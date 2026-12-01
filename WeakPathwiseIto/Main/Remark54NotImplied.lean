@@ -552,11 +552,31 @@ theorem memLp_counterexample :
 theorem memLp_gradient_counterexample (i : Fin 10) :
     MemLp (fun x => Rd.coord i (gradient counterexample x)) 1 ∧
       MemLp (fun x => Rd.coord i (gradient counterexample x)) (ENNReal.ofReal (3 / 2)) := by
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @counterexample_eq_zero
-  have := @integrableOn_ball_rpow
-  have := @exponents
-  sorry
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 1 (by norm_num)
+  have heq : (fun x => Rd.coord i (gradient counterexample x)) =
+      fun x => fderiv ℝ counterexample x (Rd.basisVec i) := by
+    funext x
+    simp only [Rd.coord, gradient, InnerProductSpace.toDual_symm_apply]
+  have hb : ∀ x : Rd 10, x ≠ 0 →
+      ‖fderiv ℝ counterexample x (Rd.basisVec i)‖ ≤ C * ‖x‖ ^ (-(5 : ℝ)) := fun x hx => by
+    have h := hC x hx
+    rw [norm_iteratedFDeriv_one] at h
+    have he : ‖Rd.basisVec (d := 10) i‖ = 1 := by simp [Rd.basisVec]
+    calc ‖fderiv ℝ counterexample x (Rd.basisVec i)‖
+        ≤ ‖fderiv ℝ counterexample x‖ * ‖Rd.basisVec (d := 10) i‖ := (fderiv ℝ _ x).le_opNorm _
+      _ ≤ C * ‖x‖ ^ (-(5 : ℝ)) := by
+        rw [he, mul_one]; convert h using 3; norm_num
+  have hz : ∀ x : Rd 10, 2 < ‖x‖ → fderiv ℝ counterexample x (Rd.basisVec i) = 0 := by
+    intro x hx
+    have hev : counterexample =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
+      exact counterexample_eq_zero (le_of_lt hy)
+    rw [hev.fderiv_eq]; simp
+  have hm : AEStronglyMeasurable (fun x => fderiv ℝ counterexample x (Rd.basisVec i)) :=
+    (measurable_fderiv_apply_const ℝ counterexample _).aestronglyMeasurable
+  rw [heq]
+  refine ⟨?_, memLp_of_norm_le_rpow hm hb hz (by norm_num) (by norm_num)⟩
+  simpa using memLp_of_norm_le_rpow hm hb hz one_pos (by norm_num)
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`)). -/
 theorem memLp_hessian_counterexample (i j : Fin 10) :
