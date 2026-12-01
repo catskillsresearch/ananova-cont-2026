@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:11:15Z",
+ "updated": "2026-12-01T05:11:39Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 159,
  "counts": {
   "open": 56,
   "blocked": 116,
   "provisional": 17,
-  "done": 843
+  "done": 844
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 56,
   "blocked": 103,
   "provisional": 8,
-  "done": 767
+  "done": 768
  },
  "untagged": [],
  "legend": {
@@ -26003,7 +26003,7 @@
    ],
    "declKinds": {
     "def": 2,
-    "theorem": 35
+    "theorem": 36
    },
    "paperGoal": false,
    "verified": false,
@@ -26036,6 +26036,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
@@ -27167,6 +27168,49 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "label": "memW_two_of_memLp",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5",
+   "parentGoal": "Main.Remark54NotImplied",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.IsWeakHessian",
+    "Sobolev.MemW",
+    "Sobolev.MemW2Plus",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.not_implied.memW_two_of_memLp — subgoal of Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5 (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
@@ -60515,6 +60559,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "uses"
   },
@@ -60695,6 +60744,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "uses"
   },
@@ -60711,6 +60765,11 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "uses"
   },
   {
@@ -60756,6 +60815,11 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "uses"
   },
   {
@@ -60844,6 +60908,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "to": "Main.Remark54NotImplied",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "to": "Main.Remark54",
    "kind": "uses"
@@ -60867,6 +60936,11 @@
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "uses"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
@@ -66665,6 +66739,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "hard"
   },
@@ -70930,6 +71009,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "hard"
   },
@@ -71496,6 +71580,11 @@
   {
    "from": "Sobolev.IsWeakHessian",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakHessian",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "hard"
   },
   {
@@ -73510,6 +73599,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "hard"
   },
@@ -74291,6 +74385,11 @@
   {
    "from": "Sobolev.MemW2Plus",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2Plus",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "hard"
   },
   {
@@ -75406,6 +75505,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "hard"
   },
   {
@@ -76976,6 +77080,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "hard"
   },
   {
@@ -79475,6 +79584,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "hard"
   },
@@ -79861,6 +79975,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
    "kind": "uses"
   },
   {
@@ -86173,11 +86292,19 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -86236,12 +86363,20 @@
    "to": "Main.Remark54NotImplied"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "to": "Main.Remark54NotImplied"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "to": "Main.Remark54NotImplied"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",

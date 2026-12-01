@@ -955,6 +955,22 @@ theorem multiIndex_cases_two {d : ℕ} (α : Fin d → ℕ) (h : IsWeakDerivativ
   · right; left; exact ⟨i, by rw [hαβ, hb, zero_add]⟩
   · right; right; exact ⟨j, i, by rw [hαβ, hj]⟩
 
+/-- **Subgoal** (Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are
+in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5)). -/
+theorem memW_two_of_memLp {p : ℝ≥0∞} (h0 : MemLp counterexample p)
+    (h1 : ∀ i : Fin 10, MemLp (fun x => Rd.coord i (gradient counterexample x)) p)
+    (h2 : ∀ i j : Fin 10,
+      MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))) p) :
+    MemW 2 p counterexample := by
+  have hfl : LocallyIntegrable counterexample :=
+    (memLp_one_iff_integrable.1 memLp_counterexample.1).locallyIntegrable
+  refine ⟨h0, fun α hα => ?_⟩
+  rcases multiIndex_cases_two α hα with rfl | ⟨i, rfl⟩ | ⟨i, j, rfl⟩
+  · refine ⟨counterexample, ⟨hfl, hfl, fun φ _ _ => ?_⟩, h0⟩
+    simp [IsWeakDerivative.testDeriv_zero, IsWeakDerivative.order]
+  · exact ⟨_, isWeakGradient_counterexample i, h1 i⟩
+  · exact ⟨_, isWeakHessian_counterexample i j, h2 i j⟩
+
 /-- **Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`). -/
 theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
   have := @multiIndex_cases_two

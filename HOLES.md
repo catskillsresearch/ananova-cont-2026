@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T05:11:15Z  
-**`sorry` occurrences:** 159 · 56 open · 116 blocked · 843 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 56, 'blocked': 103, 'provisional': 8, 'done': 767} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T05:11:39Z  
+**`sorry` occurrences:** 159 · 56 open · 116 blocked · 844 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 56, 'blocked': 103, 'provisional': 8, 'done': 768} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -638,6 +638,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow` | subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x | 0 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample` | subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} | 1 |
 | blocked | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` | subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} | 1 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp` | subgoal of Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5 | 0 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample` | subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} | 1 |
 | open | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample` | subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} | 1 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two` | subgoal of Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`, `e_i + e_j` | 0 |
