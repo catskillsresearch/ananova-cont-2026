@@ -3734,6 +3734,7 @@ Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagli
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -3755,6 +3756,7 @@ Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWL
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -4068,6 +4070,8 @@ Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b -hard->
 Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc
 Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc
+Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
@@ -4123,6 +4127,8 @@ Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le -hard-> Main.Re
 Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc
 Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
+Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
@@ -4336,6 +4342,55 @@ Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.theorem52_sub
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift
 Main.Theorem52Mollify -hard-> Main.Theorem52Steps
 Main.Theorem52Mollify -hard-> Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le
 Main.Theorem52Mollify -hard-> Main.Theorem52Steps::theorem_5_2.abs_setAverage_sub_le
@@ -4420,6 +4475,7 @@ Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub -hard-> Main.The
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub -uses-> Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport -hard-> Main.Theorem52Mollify
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport -uses-> Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub
+Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -hard-> Main.Theorem52Mollify
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Theorem52Steps::theorem_5_2.tendsto_lintegral_shift_mollify_sub
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Theorem52Steps::theorem_5_2.tendsto_mollify_hessian
@@ -5193,6 +5249,7 @@ Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.suff
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -5214,6 +5271,7 @@ Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.suff
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -6050,6 +6108,7 @@ Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.ga
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -6071,6 +6130,7 @@ Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.me
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -6571,6 +6631,7 @@ Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mu
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -6592,6 +6653,7 @@ Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -6763,6 +6825,7 @@ Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gaglia
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -6784,6 +6847,7 @@ Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLo
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -6959,6 +7023,7 @@ Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -6980,6 +7045,7 @@ Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_d
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -7277,6 +7343,7 @@ Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.ga
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -7298,6 +7365,7 @@ Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.me
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone
@@ -7348,6 +7416,7 @@ Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theor
 Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theorem23
 Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theorem23Steps::theorem_2_3.lintegral_abs_sub_average_ball_le
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
+Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Main.Theorem52
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Main.Theorem52PathSteps::theorem_5_2.exists_mollifier
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Occupation.Remark44
@@ -7780,6 +7849,7 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficie
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge
@@ -7801,6 +7871,7 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficie
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone

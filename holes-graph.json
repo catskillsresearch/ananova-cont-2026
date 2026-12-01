@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T05:56:11Z",
+ "updated": "2026-12-01T05:58:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 135,
+ "sorryCount": 136,
  "counts": {
-  "open": 48,
+  "open": 49,
   "blocked": 99,
-  "provisional": 18,
+  "provisional": 19,
   "done": 879
  },
  "goalCounts": {
@@ -15,9 +15,9 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 48,
+  "open": 49,
   "blocked": 87,
-  "provisional": 9,
+  "provisional": 10,
   "done": 802
  },
  "untagged": [],
@@ -27507,7 +27507,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 15,
+   "sorryCount": 16,
    "holes": [
     "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
@@ -27515,7 +27515,8 @@
     "gagliardo_mul_cutoff_le",
     "exists_bounded_approx",
     "memLp_of_gagliardo",
-    "exists_smooth_approx",
+    "gradient_mollify_eq",
+    "mollify_contDiff_hasCompactSupport",
     "memLp_of_compact_weakGradient",
     "memLp_loc_of_weakGradient",
     "grad_memLp_two_loc_case_a",
@@ -27526,7 +27527,7 @@
     "memLp_two_loc_of_grad"
    ],
    "declKinds": {
-    "theorem": 46
+    "theorem": 48
    },
    "paperGoal": false,
    "verified": false,
@@ -27553,6 +27554,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge",
@@ -27574,12 +27576,14 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
     "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.testDeriv_single_add_single",
     "Sobolev.IsWeakGradient",
@@ -27600,14 +27604,16 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
    ],
-   "detail": "15 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, exists_smooth_approx, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "16 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, gradient_mollify_eq, mollify_contDiff_hasCompactSupport, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -27635,6 +27641,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27672,6 +27679,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27714,6 +27722,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27774,6 +27783,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27832,6 +27842,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27879,6 +27890,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -27893,15 +27905,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.0,
+    "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 9 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 9,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27919,10 +27931,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.exists_smooth_approx"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27935,35 +27945,27 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "provisional",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+    "Main.Theorem52Mollify",
+    "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
     "Sobolev.MemW2PlusS",
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.exists_smooth_approx — subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 50.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "190 tokens; 7 binders; cites 0",
-    "features": {
-     "tokens": 190,
-     "binders": 7,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [
+    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: remark_5_4.sufficient.exists_smooth_approx — subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -27991,6 +27993,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28028,6 +28031,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28065,6 +28069,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28102,6 +28107,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28139,6 +28145,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28176,6 +28183,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28216,6 +28224,7 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28274,6 +28283,7 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28332,6 +28342,7 @@
    "status": "open",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28398,6 +28409,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28411,15 +28423,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_a — subgoal of Remark 5.4 sufficient, S7.1: case (a (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 56.8,
+    "score": 58.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "125 tokens; 2 binders; cites 8; 2 more unfinished underneath",
+    "reason": "125 tokens; 2 binders; cites 8; 3 more unfinished underneath",
     "features": {
      "tokens": 125,
      "binders": 2,
      "uses": 8,
-     "deep": 2,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28468,6 +28480,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28483,15 +28496,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 65.0,
+    "score": 66.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 6 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 6,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28527,6 +28540,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28537,6 +28551,63 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.grad_memLp_two_loc_dim_one — subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "label": "gradient_mollify_eq",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 1,
+   "holes": [
+    "remark_5_4.sufficient.gradient_mollify_eq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ)(x) = ∫ ψ(x - y) G(y) dy`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: remark_5_4.sufficient.gradient_mollify_eq — subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 33.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "113 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 113,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
@@ -28565,6 +28636,7 @@
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28602,6 +28674,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28640,6 +28713,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28677,6 +28751,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28714,6 +28789,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28751,6 +28827,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28788,6 +28865,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28833,6 +28911,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28846,15 +28925,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_loc_of_weakGradient — subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 59.7,
+    "score": 61.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "148 tokens; 5 binders; cites 4; 1 more unfinished underneath",
+    "reason": "148 tokens; 5 binders; cites 4; 2 more unfinished underneath",
     "features": {
      "tokens": 148,
      "binders": 5,
      "uses": 4,
-     "deep": 1,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28895,6 +28974,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
     "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -28908,15 +28988,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_compact_weakGradient — subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 41.3,
+    "score": 44.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 0 binders; cites 4",
+    "reason": "92 tokens; 0 binders; cites 4; 2 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 0,
      "uses": 4,
-     "deep": 0,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28956,6 +29036,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29015,6 +29096,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29052,6 +29134,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29091,6 +29174,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29134,6 +29218,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29148,15 +29233,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 31.8,
+    "score": 33.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "86 tokens; 4 binders; cites 3; 3 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 4 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 3,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29191,6 +29276,7 @@
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29234,6 +29320,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29247,15 +29334,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two — subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.7,
+    "score": 45.2,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "76 tokens; 4 binders; cites 3; 2 more unfinished underneath",
+    "reason": "76 tokens; 4 binders; cites 3; 3 more unfinished underneath",
     "features": {
      "tokens": 76,
      "binders": 4,
      "uses": 3,
-     "deep": 2,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29294,6 +29381,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29307,15 +29395,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_three_le — subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 42.3,
+    "score": 43.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 4 binders; cites 2; 2 more unfinished underneath",
+    "reason": "92 tokens; 4 binders; cites 2; 3 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 4,
      "uses": 2,
-     "deep": 2,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29349,6 +29437,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29389,6 +29478,7 @@
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29429,6 +29519,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29466,6 +29557,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29476,6 +29568,63 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.memW_one_of_memW_two — subgoal of Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}` (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+   "label": "mollify_contDiff_hasCompactSupport",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S5.3b: the mollification of a compactly supported locally integrable `u` is smooth and compactly supported",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 1,
+   "holes": [
+    "remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S5.3b: the mollification of a compactly supported locally integrable `u` is smooth and compactly supported).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "sorry: remark_5_4.sufficient.mollify_contDiff_hasCompactSupport — subgoal of Remark 5.4 sufficient, S5.3b: the mollification of a compactly supported locally integrable `u` is smooth and compactly supported (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 35.3,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "116 tokens; 4 binders; cites 0",
+    "features": {
+     "tokens": 116,
+     "binders": 4,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
@@ -29504,6 +29653,7 @@
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29542,6 +29692,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29579,6 +29730,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29616,6 +29768,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29653,6 +29806,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -29690,6 +29844,7 @@
    "status": "done",
    "deps": [
     "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.MemW",
@@ -59687,6 +59842,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -59788,6 +59948,11 @@
   {
    "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -61356,6 +61521,16 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -61628,6 +61803,16 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
    "kind": "uses"
   },
   {
@@ -62697,6 +62882,251 @@
   },
   {
    "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
    "to": "Main.Theorem52Steps",
    "kind": "hard"
   },
@@ -63113,6 +63543,11 @@
   {
    "from": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport",
    "to": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
    "kind": "uses"
   },
   {
@@ -66982,6 +67417,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -67083,6 +67523,11 @@
   {
    "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -71267,6 +71712,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -71368,6 +71818,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -73872,6 +74327,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -73973,6 +74433,11 @@
   {
    "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -74832,6 +75297,11 @@
   },
   {
    "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -74933,6 +75403,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -75812,6 +76287,11 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -75913,6 +76393,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -77402,6 +77887,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -77503,6 +77993,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -77753,6 +78248,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx",
    "kind": "uses"
   },
   {
@@ -79917,6 +80417,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "kind": "hard"
   },
@@ -80018,6 +80523,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "kind": "hard"
   },
   {
@@ -86040,10 +86550,6 @@
   },
   {
    "from": "Main.Remark54DimOne",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
-  },
-  {
-   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
   },
   {
@@ -86077,6 +86583,10 @@
   {
    "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
+  },
+  {
+   "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq"
   },
   {
    "from": "Main.Remark54DimOne",
@@ -86121,6 +86631,10 @@
   {
    "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
+  },
+  {
+   "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
   },
   {
    "from": "Main.Remark54DimOne",
@@ -86747,6 +87261,10 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a"
   },
@@ -86881,6 +87399,10 @@
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a"
+  },
+  {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
   },
   {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
@@ -87153,6 +87675,130 @@
   {
    "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift"
   },
   {
    "from": "Main.Theorem52Mollify",
@@ -88480,126 +89126,6 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift"
-  },
-  {
-   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Sobolev.Theorem21Second::theorem_2_1_second.abs_taylor_le"
   },
   {
@@ -89704,10 +90230,6 @@
   },
   {
    "from": "Sobolev.MemW2PlusS",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
-  },
-  {
-   "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
   },
   {
@@ -89741,6 +90263,10 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq"
   },
   {
    "from": "Sobolev.MemW2PlusS",
@@ -89785,6 +90311,10 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
   },
   {
    "from": "Sobolev.MemW2PlusS",
@@ -90445,126 +90975,6 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top"
-  },
-  {
-   "from": "Sobolev.Theorem21First",
-   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift"
   },
   {
    "from": "Sobolev.Theorem21First",
@@ -91266,7 +91676,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 13,
    "T4": 27,
    "T5": 8

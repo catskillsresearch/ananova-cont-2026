@@ -13,6 +13,7 @@ public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Main.Remark54DimOne
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Sobolev.Theorem21First
+public import WeakPathwiseIto.Main.Theorem52Mollify
 
 /-! # Remark 5.4, sufficient Sobolev embedding condition: subgoal decomposition
 
@@ -575,6 +576,23 @@ theorem norm_fderiv_eq_norm_gradient {d : ℕ} (u : Rd d → ℝ) (x : Rd d) :
   rw [gradient]
   exact ((InnerProductSpace.toDual ℝ (Rd d)).symm.norm_map _).symm
 
+/-- **Subgoal** (Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the
+mollified weak gradient, `∇(u ⋆ ψ)(x) = ∫ ψ(x - y) G(y) dy`). -/
+theorem gradient_mollify_eq {d : ℕ} {u : Rd d → ℝ} {G : Rd d → Rd d}
+    (hG : IsWeakGradient u G) (hGl : LocallyIntegrable G) {ψ : Rd d → ℝ}
+    (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) (x : Rd d) :
+    gradient (fun x => ∫ y, u y * ψ (x - y)) x = ∫ y, ψ (x - y) • G y := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S5.3b: the mollification of a compactly
+supported locally integrable `u` is smooth and compactly supported). -/
+theorem mollify_contDiff_hasCompactSupport {d : ℕ} {u : Rd d → ℝ} (hu : LocallyIntegrable u)
+    (hc : HasCompactSupport u) {ψ : Rd d → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ)
+    (hψc : HasCompactSupport ψ) :
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x => ∫ y, u y * ψ (x - y)) ∧
+      HasCompactSupport (fun x => ∫ y, u y * ψ (x - y)) := by
+  sorry
+
 /-- **Subgoal** (Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}`
 function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r`). -/
 theorem exists_smooth_approx {d : ℕ} {r : ℝ} (hr : 1 ≤ r) {u : Rd d → ℝ} {G : Rd d → Rd d}
@@ -586,7 +604,26 @@ theorem exists_smooth_approx {d : ℕ} {r : ℝ} (hr : 1 ≤ r) {u : Rd d → �
       (∀ᵐ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) ∧
       Tendsto (fun n => eLpNorm (fun x => gradient (v n) x - G x) (ENNReal.ofReal r) volume)
         atTop (𝓝 0) := by
-  sorry
+  have hr1 : 1 ≤ ENNReal.ofReal r := ENNReal.one_le_ofReal.2 hr
+  obtain ⟨ψ, hψs, hψc, hψ0, hψ1, hψsupp⟩ := theorem_2_1_first.exists_mollifier (d := d)
+  set w : ℕ → Rd d → ℝ := fun n x => ∫ y, u y * ψ n (x - y) with hw
+  have hwr : ∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (w n) ∧ HasCompactSupport (w n) :=
+    fun n => mollify_contDiff_hasCompactSupport (hu.locallyIntegrable hr1) hc (hψs n) (hψc n)
+  have h1 : Tendsto (fun n => eLpNorm (w n - u) (ENNReal.ofReal r) volume) atTop (𝓝 0) := by
+    refine (theorem_5_2.tendsto_eLpNorm_mollify_sub hr hu (fun n => (hψs n).continuous) hψ0
+      hψ1 hψsupp).congr fun n => ?_
+    congr 1; funext x
+    simp only [hw, Pi.sub_apply, smul_eq_mul, mul_comm]
+  have h2 : Tendsto (fun n => eLpNorm (fun x => gradient (w n) x - G x) (ENNReal.ofReal r)
+      volume) atTop (𝓝 0) := by
+    refine (theorem_5_2.tendsto_eLpNorm_mollify_sub hr hG2 (fun n => (hψs n).continuous) hψ0
+      hψ1 hψsupp).congr fun n => ?_
+    congr 1; funext x
+    rw [gradient_mollify_eq hG (hG2.locallyIntegrable hr1) (hψs n) (hψc n)]
+  obtain ⟨ns, hns, hae⟩ := (tendstoInMeasure_of_tendsto_eLpNorm
+    (ENNReal.ofReal_ne_zero_iff.2 (by linarith)) h1).exists_seq_tendsto_ae
+  exact ⟨fun k => w (ns k), fun k => hwr (ns k), h1.comp hns.tendsto_atTop, hae,
+    h2.comp hns.tendsto_atTop⟩
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`,
 `1 ≤ r < d`). -/
