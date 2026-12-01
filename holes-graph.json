@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:54:40Z",
+ "updated": "2026-12-01T09:56:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 71,
  "counts": {
   "open": 29,
   "blocked": 52,
   "provisional": 16,
-  "done": 1001
+  "done": 1002
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 42,
   "provisional": 6,
-  "done": 923
+  "done": 924
  },
  "untagged": [],
  "legend": {
@@ -8537,7 +8537,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 178
+    "theorem": 179
    },
    "paperGoal": false,
    "verified": false,
@@ -8549,6 +8549,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
     "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
@@ -8851,6 +8852,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ae_eq_zero_of_fourier_eq_zero — subgoal of Theorem 2.6, T1.3a: uniqueness of the Fourier transform on `L¹` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "label": "aestronglyMeasurable_rieszTruncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.7b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.7b, our own argument; the paper cites [Ste70]): the truncated Riesz operator maps a.e.-strongly measurable `g` to an a.e.-strongly measurable function (replace `g` by a measurable version, `z ↦ x - z` preserves volume; Fubini measurability).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.aestronglyMeasurable_rieszTruncation — subgoal of Theorem 2.6, T2.7b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
@@ -46857,6 +46892,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -50621,6 +50661,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51804,6 +51849,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
@@ -74462,6 +74512,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -78382,6 +78437,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "kind": "hard"
   },
@@ -80868,6 +80928,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "kind": "hard"
   },
   {
@@ -85301,6 +85366,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential"
   },
@@ -85807,6 +85876,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.list_get_cons",
    "to": "Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",

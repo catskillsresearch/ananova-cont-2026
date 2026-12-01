@@ -1109,6 +1109,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -1862,6 +1863,7 @@ Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -hard-> Besse
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one -hard-> Bessel.Theorem26Steps
@@ -2099,6 +2101,7 @@ Bessel.Theorem26Steps::theorem_2_6.list_get_cons -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::theorem_2_6.iteratedFDeriv_list_perm
 Bessel.Theorem26Steps::theorem_2_6.list_get_cons -uses-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszKernel_sin
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
@@ -6630,6 +6633,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -7414,6 +7418,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
@@ -7912,6 +7917,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.besselKernel_conv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff

@@ -3855,6 +3855,41 @@ theorem integrableOn_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ
     funext z; by_cases hz : r ≤ ‖z‖ <;> simp [hS, indicator, hz]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.7b, our own argument; the paper cites [Ste70]): the truncated
+Riesz operator maps a.e.-strongly measurable `g` to an a.e.-strongly measurable function (replace
+`g` by a measurable version, `z ↦ x - z` preserves volume; Fubini measurability). -/
+theorem aestronglyMeasurable_rieszTruncation {d : ℕ} (j : Fin d) (r : ℝ) {g : Rd d → ℝ}
+    (hg : AEStronglyMeasurable g volume) :
+    AEStronglyMeasurable (fun x => Real.Gamma (((d : ℝ) + 1) / 2) /
+      Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)) volume := by
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  set K : Rd d → ℝ := fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) with hK
+  set g' := hg.mk g with hg'
+  have hg'm : StronglyMeasurable g' := hg.stronglyMeasurable_mk
+  have heq : ∀ x, ∫ z in S, K z * g (x - z) = ∫ z, S.indicator K z * g' (x - z) := by
+    intro x
+    have hmp : MeasurePreserving (fun z : Rd d => x - z) volume volume :=
+      (volume : Measure (Rd d)).measurePreserving_sub_left x
+    have hae : (fun z => g (x - z)) =ᵐ[volume] fun z => g' (x - z) :=
+      hmp.quasiMeasurePreserving.ae_eq_comp hg.ae_eq_mk
+    rw [← integral_indicator hSm]
+    refine integral_congr_ae (hae.mono fun z hz => ?_)
+    by_cases h : z ∈ S
+    · simp only [indicator_of_mem h, hz]
+    · simp only [indicator_of_notMem h, zero_mul]
+  have hjm : StronglyMeasurable (fun p : Rd d × Rd d => S.indicator K p.2 * g' (p.1 - p.2)) :=
+    (((measurable_rieszKernel j).indicator hSm).comp measurable_snd).mul
+      (hg'm.measurable.comp (measurable_fst.sub measurable_snd)) |>.stronglyMeasurable
+  have hm : StronglyMeasurable (fun x : Rd d =>
+      ∫ z, S.indicator K z * g' (x - z) ∂(volume : Measure (Rd d))) :=
+    hjm.integral_prod_right'
+  refine (hm.aestronglyMeasurable.const_mul (Real.Gamma (((d : ℝ) + 1) / 2) /
+      Real.pi ^ (((d : ℝ) + 1) / 2))).congr (Eventually.of_forall fun x => ?_)
+  exact congrArg _ (heq x).symm
+
+
 /-- **Subgoal** (Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5:
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`)). -/
 theorem eLpNorm_rieszTransform_le_of_le_two {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
