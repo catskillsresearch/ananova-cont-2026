@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T23:39:34Z",
+ "updated": "2026-12-01T23:40:51Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 18,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 9,
   "provisional": 4,
-  "done": 1345
+  "done": 1346
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 2,
   "provisional": 3,
-  "done": 95
+  "done": 96
  },
  "subgoalCounts": {
   "open": 11,
@@ -28347,7 +28347,6 @@
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "13 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
@@ -28389,7 +28388,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.abs_sum_cells_sub_le — subgoal of P53.E, quadratic variation, deterministic step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28452,7 +28450,6 @@
    ],
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28519,7 +28516,6 @@
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28585,7 +28581,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28643,7 +28638,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28704,7 +28698,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.lintegral_stopped_sq_lt_top — subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28825,7 +28818,6 @@
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28885,7 +28877,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.tendsto_forall_of_rat — subgoal of P53.E, quadratic variation, from rational times to all times (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28945,7 +28936,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.tendsto_gradient_mollify_L2loc — subgoal of P53.E, mollified gradients converge in `L²_loc` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29003,7 +28993,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.theorem52_subseq — subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\" (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29067,7 +29056,6 @@
    ],
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.theorem_5_2_deterministic_grad — subgoal of P53.E, Theorem 5.2's construction with gradient convergence (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29128,7 +29116,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29186,7 +29173,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Proof",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.weakPathwiseIntegral_eq_limit — subgoal of P53.E, Theorem 5.1 identifies the limit (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29220,9 +29206,9 @@
     "theorem": 67
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -29318,7 +29304,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
