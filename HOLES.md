@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:50:45Z  
-**`sorry` occurrences:** 121 · 41 open · 92 blocked · 905 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 41, 'blocked': 80, 'provisional': 10, 'done': 828} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:51:55Z  
+**`sorry` occurrences:** 121 · 41 open · 92 blocked · 906 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 41, 'blocked': 80, 'provisional': 10, 'done': 829} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -371,6 +371,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm` | subgoal of Theorem 2.6, T4.3a: if `w n → h` in `L^q`, `q ≥ 1`, then `∫ w n * ψ → ∫ h * ψ` for continuous compactly supported `ψ` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div` | subgoal of Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div` | subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift` | subgoal of Theorem 2.6, T2.4d4b: for `g, |z|^d g ∈ L¹`, `∫_{|y| ≥ R} |y|^{-d} ∫_{|x| < R} |g(x - y | 0 |
 | provisional | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin` | subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists | 0 |
 | provisional | `Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub` | subgoal of Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y | 0 |

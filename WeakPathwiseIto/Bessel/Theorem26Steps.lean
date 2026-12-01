@@ -1707,6 +1707,117 @@ theorem lintegral_compl_ball_shell_le {d : ℕ} {R : ℝ} (hR : 0 < R) (w : Rd d
   rw [Real.rpow_neg hR.le, Real.rpow_natCast, h1]
   field_simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4d4b: for `g, |z|^d g ∈ L¹`,
+`∫_{|y| ≥ R} |y|^{-d} ∫_{|x| < R} |g(x - y)| dx dy → 0`, by Tonelli, the shell bound T2.4d4a and
+dominated convergence). -/
+theorem tendsto_lintegral_compl_ball_shift {d : ℕ} {g : Rd d → ℝ} (hg : Integrable g)
+    (hgd : Integrable fun z => ‖z‖ ^ d * ‖g z‖) :
+    Tendsto (fun R : ℝ => ∫⁻ y in (Metric.ball (0 : Rd d) R)ᶜ,
+        ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in Metric.ball (0 : Rd d) R, ‖g (x - y)‖ₑ)
+      atTop (𝓝 0) := by
+  set V : ℝ := volume.real (Metric.ball (0 : Rd d) 1) with hVdef
+  have hV0 : 0 ≤ V := measureReal_nonneg
+  set G : ℝ → ℝ≥0∞ := fun R =>
+    ∫⁻ z, ENNReal.ofReal (V * ((1 + ‖z‖ / R) ^ d - 1)) * ‖g z‖ₑ with hGdef
+  have hgm : AEMeasurable (fun z => ‖g z‖ₑ) volume := hg.aestronglyMeasurable.enorm
+  -- Tonelli and the shell bound
+  have hle : ∀ R : ℝ, 0 < R → ∫⁻ y in (Metric.ball (0 : Rd d) R)ᶜ,
+      ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in Metric.ball (0 : Rd d) R, ‖g (x - y)‖ₑ ≤
+        G R := by
+    intro R hR
+    set Φ : Rd d × Rd d → ℝ≥0∞ := fun p =>
+      {q : Rd d × Rd d | ‖q.2 + q.1‖ < R}.indicator
+        (fun q => ENNReal.ofReal (‖q.1‖ ^ (-(d : ℝ)))) p * ‖g p.2‖ₑ with hΦdef
+    have hin : ∀ y, ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) *
+        ∫⁻ x in Metric.ball (0 : Rd d) R, ‖g (x - y)‖ₑ = ∫⁻ z, Φ (y, z) := by
+      intro y
+      rw [← lintegral_indicator measurableSet_ball,
+        ← lintegral_add_right_eq_self _ y, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      congr 1; funext z
+      by_cases hz : ‖z + y‖ < R
+      · simp [hΦdef, hz]
+      · simp [hΦdef, hz]
+    simp_rw [hin]
+    have hΦm : AEMeasurable Φ ((volume.restrict (Metric.ball (0 : Rd d) R)ᶜ).prod volume) := by
+      refine AEMeasurable.mul ?_ hgm.comp_snd
+      refine (Measurable.indicator (by fun_prop) ?_).aemeasurable
+      exact measurableSet_lt (by fun_prop) measurable_const
+    rw [lintegral_lintegral_swap hΦm]
+    refine lintegral_mono fun z => ?_
+    simp only [hΦdef]
+    rw [lintegral_mul_const' _ _ enorm_ne_top]
+    gcongr ?_ * _
+    have hA := lintegral_compl_ball_shell_le (d := d) hR (-z)
+    rw [norm_neg] at hA
+    refine le_trans (le_of_eq ?_) hA
+    refine setLIntegral_congr_fun measurableSet_ball.compl fun y _ => ?_
+    by_cases hz : ‖z + y‖ < R
+    · have hz' : y ∈ Metric.ball (-z) R := by
+        rw [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add, add_comm]; exact hz
+      rw [indicator_of_mem hz']
+      rw [indicator_of_mem (show (y, z) ∈ {q : Rd d × Rd d | ‖q.2 + q.1‖ < R} from hz)]
+    · have hz' : y ∉ Metric.ball (-z) R := by
+        rw [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add, add_comm]; exact hz
+      rw [indicator_of_notMem hz']
+      rw [indicator_of_notMem (show (y, z) ∉ {q : Rd d × Rd d | ‖q.2 + q.1‖ < R} from hz)]
+  -- dominated convergence for `G`
+  set k : Rd d → ℝ := fun z => V * 2 ^ d * (‖g z‖ + ‖z‖ ^ d * ‖g z‖) with hkdef
+  have hk : Integrable k := ((hg.norm.add hgd).const_mul (V * 2 ^ d))
+  have hG : Tendsto G atTop (𝓝 0) := by
+    have := tendsto_lintegral_filter_of_dominated_convergence' (μ := volume) (l := atTop)
+      (F := fun R z => ENNReal.ofReal (V * ((1 + ‖z‖ / R) ^ d - 1)) * ‖g z‖ₑ)
+      (f := fun _ => 0) (fun z => ‖k z‖ₑ)
+      (Eventually.of_forall fun R =>
+        ((by fun_prop : Measurable fun z : Rd d =>
+          ENNReal.ofReal (V * ((1 + ‖z‖ / R) ^ d - 1)))).aemeasurable.mul hgm)
+      (by
+        filter_upwards [eventually_ge_atTop 1] with R hR
+        refine ae_of_all _ fun z => ?_
+        have hR0 : 0 < R := by linarith
+        set a := ‖z‖
+        have ha : 0 ≤ a := norm_nonneg _
+        have h1 : (1 + a / R) ^ d ≤ (1 + a) ^ d := by
+          gcongr; exact div_le_self ha hR
+        have h2 : (1 + a) ^ d ≤ 2 ^ d * (1 + a ^ d) := by
+          rcases le_total a 1 with h | h
+          · calc (1 + a) ^ d ≤ 2 ^ d := by gcongr; linarith
+              _ ≤ 2 ^ d * (1 + a ^ d) := by
+                  have : 0 ≤ a ^ d := by positivity
+                  nlinarith [pow_pos (by norm_num : (0:ℝ) < 2) d]
+          · calc (1 + a) ^ d ≤ (2 * a) ^ d := by gcongr; linarith
+              _ = 2 ^ d * a ^ d := mul_pow _ _ _
+              _ ≤ 2 ^ d * (1 + a ^ d) := by gcongr; linarith
+        have h3 : 1 ≤ (1 + a / R) ^ d := one_le_pow₀ (by
+          have : 0 ≤ a / R := by positivity
+          linarith)
+        rw [← ofReal_norm (k z), ← ofReal_norm (g z), ← ENNReal.ofReal_mul (by
+          have : 0 ≤ (1 + a / R) ^ d - 1 := by linarith
+          positivity)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        have hkz : ‖k z‖ = V * 2 ^ d * (‖g z‖ + a ^ d * ‖g z‖) := by
+          show ‖V * 2 ^ d * (‖g z‖ + ‖z‖ ^ d * ‖g z‖)‖ = _
+          rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        rw [hkz]
+        have hgz : 0 ≤ ‖g z‖ := norm_nonneg _
+        have : (1 + a / R) ^ d - 1 ≤ 2 ^ d * (1 + a ^ d) := by linarith
+        calc V * ((1 + a / R) ^ d - 1) * ‖g z‖ ≤ V * (2 ^ d * (1 + a ^ d)) * ‖g z‖ := by
+              gcongr
+          _ = V * 2 ^ d * (‖g z‖ + a ^ d * ‖g z‖) := by ring)
+      (hk.2.ne)
+      (ae_of_all _ fun z => by
+        have h0 : Tendsto (fun R : ℝ => ‖z‖ / R) atTop (𝓝 0) :=
+          tendsto_const_nhds.div_atTop tendsto_id
+        have h1 : Tendsto (fun R : ℝ => V * ((1 + ‖z‖ / R) ^ d - 1)) atTop
+            (𝓝 (V * ((1 + 0) ^ d - 1))) :=
+          (((tendsto_const_nhds.add h0).pow d).sub_const 1).const_mul V
+        have h2 := ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal h1)
+          (Or.inr (enorm_ne_top : ‖g z‖ₑ ≠ ∞))
+        simpa using h2)
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hG
+    (Eventually.of_forall fun _ => bot_le)
+    ((eventually_gt_atTop 0).mono fun R hR => hle R hR)
+
 /-- **Subgoal** (Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y) J_R(y) dy → 0`). -/
 theorem tendsto_compl_ball_rieszKernel_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
