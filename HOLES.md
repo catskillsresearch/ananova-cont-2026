@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T15:55:44Z  
-**`sorry` occurrences:** 57 · 28 open · 38 blocked · 1094 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 29, 'provisional': 5, 'done': 1014} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T16:02:16Z  
+**`sorry` occurrences:** 57 · 28 open · 38 blocked · 1095 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 29, 'provisional': 5, 'done': 1015} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -146,6 +146,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel` | subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential` | subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one` | subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.mono` | subgoal of Definition 2.7, L4.1: the capacity is monotone in the set | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae` | subgoal of Definition 2.7, countable subadditivity, step 1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder` | subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x | 0 |

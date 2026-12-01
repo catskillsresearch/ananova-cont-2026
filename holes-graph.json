@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T15:55:44Z",
+ "updated": "2026-12-01T16:02:16Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 57,
  "counts": {
   "open": 28,
   "blocked": 38,
   "provisional": 14,
-  "done": 1094
+  "done": 1095
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 29,
   "provisional": 5,
-  "done": 1014
+  "done": 1015
  },
  "untagged": [],
  "legend": {
@@ -2922,7 +2922,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 58
+    "theorem": 59
    },
    "paperGoal": false,
    "verified": false,
@@ -2979,6 +2979,7 @@
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
     "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
+    "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
@@ -4621,6 +4622,7 @@
     "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
     "Bessel.BesselCapacity::besselCapacity.exists_cone_partition",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
+    "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -4628,14 +4630,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.lintegral_potential_le_of_le_on_support — subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 85.7,
+    "score": 89.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "88 tokens; 6 binders; cites 3; heavy: AM71; cites literature/standard",
+    "reason": "88 tokens; 6 binders; cites 4; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 88,
      "binders": 6,
-     "uses": 3,
+     "uses": 4,
      "deep": 0,
      "heavy": [
       "AM71"
@@ -4779,6 +4781,39 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.mass_le_mul_besselCapacity_two_one — subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "label": "measurePotential_reflect_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2d, the step \"`g_1 ⋆ ν_i` is larger on that side\" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S2d, the step \"`g_1 ⋆ ν_i` is larger on that side\" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y) ≤ g_1 ⋆ ν(y)` for a.e. `y ∈ P₊`, `σ` the reflection in `⟪y, e⟫ = c`. Sketch: for `y, w ∈ P₊`, `|σ y - w|² = |y - w|² + 4(⟪y,e⟫ - c)(⟪w,e⟫ - c)`, so S2a applies when `w ≠ y`; the atoms of `ν` are countable, hence Lebesgue-null, so for a.e. `y` the exceptional point `w = y` is `ν`-null (our own detail: `g_1(0)` is never used)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.measurePotential_reflect_le — subgoal of Lemma B.1 proof, AM route, S2d, the step \"`g_1 ⋆ ν_i` is larger on that side\" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.mono",
@@ -48311,6 +48346,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -48813,6 +48853,16 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
    "kind": "uses"
   },
   {
@@ -49583,6 +49633,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
    "kind": "hard"
   },
   {
@@ -52982,6 +53037,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.mono",
    "kind": "hard"
   },
@@ -53353,6 +53413,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
    "kind": "hard"
   },
   {
@@ -88758,6 +88823,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le"
   },
@@ -88984,6 +89053,10 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.mono",

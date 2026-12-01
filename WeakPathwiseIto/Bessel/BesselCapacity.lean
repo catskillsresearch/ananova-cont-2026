@@ -1565,6 +1565,41 @@ theorem exists_cone_partition : ∃ (N : ℕ) (C : Fin N → Set (Rd d)),
     · exact hgeom y z _ hy'.1 hz'.1 hy'.2 hz'.2 hyz
     · exact hy'.elim
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side"
+in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space
+`P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y) ≤ g_1 ⋆ ν(y)` for a.e. `y ∈ P₊`, `σ` the reflection in
+`⟪y, e⟫ = c`. Sketch: for `y, w ∈ P₊`, `|σ y - w|² = |y - w|² + 4(⟪y,e⟫ - c)(⟪w,e⟫ - c)`, so
+S2a applies when `w ≠ y`; the atoms of `ν` are countable, hence Lebesgue-null, so for a.e. `y`
+the exceptional point `w = y` is `ν`-null (our own detail: `g_1(0)` is never used)). -/
+theorem measurePotential_reflect_le {e : Rd d} (he : ‖e‖ = 1) {c : ℝ}
+    {ν : Measure (Rd d)} [IsFiniteMeasure ν] (hν : ∀ᵐ w ∂ν, c ≤ ⟪w, e⟫) :
+    ∀ᵐ y, c ≤ ⟪y, e⟫ → measurePotential d 1 ν (y - (2 * (⟪y, e⟫ - c)) • e) ≤
+      measurePotential d 1 ν y := by
+  have : Nontrivial (Rd d) :=
+    ⟨⟨e, 0, fun h => by rw [h, norm_zero] at he; exact zero_ne_one he⟩⟩
+  -- step 1: the atoms of `ν` form a countable, hence Lebesgue-null, set
+  have hA : (volume : Measure (Rd d)) {y | 0 < ν {y}} = 0 :=
+    (Measure.countable_meas_pos_of_disjoint_iUnion (μ := ν) (As := fun y : Rd d => {y})
+      (fun _ => measurableSet_singleton _)
+      (fun y z hyz => disjoint_singleton.2 hyz)).measure_zero _
+  have hae : ∀ᵐ y : Rd d, ν {y} = 0 := by
+    rw [ae_iff]; simpa only [← pos_iff_ne_zero] using hA
+  filter_upwards [hae] with y hy hyc
+  -- step 2: for `w ≠ y` in the half-space, `|y - w| ≤ |σ y - w|` and S2a
+  unfold measurePotential
+  have hne : ∀ᵐ w ∂ν, w ≠ y := by
+    rw [ae_iff]; simpa only [not_not, ofPred_eq_eq_singleton] using hy
+  refine lintegral_mono_ae ?_
+  filter_upwards [hν, hne] with w hw hwy
+  refine ENNReal.ofReal_le_ofReal
+    (besselKernel_le_of_norm_le one_pos (sub_ne_zero.2 hwy.symm) ?_)
+  have hxy : y - (2 * (⟪y, e⟫ - c)) • e - w = (y - w) - (2 * (⟪y, e⟫ - c)) • e := by abel
+  have h2 : ‖y - w‖ ^ 2 ≤ ‖y - (2 * (⟪y, e⟫ - c)) • e - w‖ ^ 2 := by
+    rw [hxy, norm_sub_sq_real (y - w) ((2 * (⟪y, e⟫ - c)) • e), norm_smul,
+      real_inner_smul_right, he, inner_sub_left, Real.norm_eq_abs, mul_one, sq_abs]
+    nlinarith
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
 pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
 `u = g_1 ⋆ (g_1 ⋆ ν) ≤ M` on `supp ν` gives `u ≤ Q M` everywhere. Sketch: at `x`, split `ν`
@@ -1580,6 +1615,7 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
   have := @besselKernel_le_of_norm_le
   have := @lintegral_besselKernel_reflect_le
   have := @exists_cone_partition
+  have := @measurePotential_reflect_le
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
