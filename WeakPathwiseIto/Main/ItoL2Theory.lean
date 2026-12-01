@@ -1258,12 +1258,43 @@ theorem lintegral_sup_sq_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T →
     (hc : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => I t ω) (Icc 0 T)) :
     ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
       4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @lintegral_sup_sq_finite_le
-  have := @lintegral_sq_isL2ItoIntegral
-  have := @iSup_Icc_eq_iSup_dyadic
-  have := @monotone_iSup_dyadic
-  have := @iSup_sq_eq
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  rcases lt_or_ge T 0 with hT | hT
+  · have h0 : ∀ ω : CanonicalWienerSpace d T, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) = 0 := fun ω => by
+      rw [Icc_eq_empty (not_le.2 hT)]; simp
+    simp only [h0, lintegral_zero]
+    exact bot_le
+  set r : ∀ n : ℕ, Fin (2 ^ n + 1) → ℝ := fun n j => ((j : ℕ) : ℝ) * T / 2 ^ n with hr
+  have hrm : ∀ n, Monotone (r n) := fun n i j hij => by
+    simp only [hr]; gcongr; exact_mod_cast hij
+  have hr0 : ∀ n, 0 ≤ r n 0 := fun n => by simp [hr]
+  have hrl : ∀ n, r n (Fin.last (2 ^ n)) = T := fun n => by
+    simp only [hr, Fin.val_last]; push_cast; field_simp
+  have hrI : ∀ n j, r n j ∈ Icc 0 T := fun n j =>
+    ⟨(hr0 n).trans (hrm n (Fin.zero_le j)), (hrm n (Fin.le_last j)).trans (hrl n).le⟩
+  set g : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun n ω =>
+    ⨆ j : Fin (2 ^ n + 1), ‖I (r n j) ω‖ₑ ^ 2 with hg
+  have hgm : ∀ n, AEMeasurable (g n) (CanonicalWienerSpace.P (T := T) x) := fun n =>
+    AEMeasurable.iSup fun j =>
+      ((hI _ (hrI n j)).2.1.aestronglyMeasurable.aemeasurable.enorm).pow_const _
+  have hmono : ∀ ω, Monotone fun n => g n ω := fun ω =>
+    monotone_iSup_dyadic (T := T) (fun t => I t ω)
+  have hn : ∀ n, ∫⁻ ω, g n ω ∂CanonicalWienerSpace.P (T := T) x ≤
+      4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
+    intro n
+    have h1 := lintegral_sup_sq_finite_le x hI (hrm n) (hr0 n) (hrl n).le
+    rw [hrl n, lintegral_sq_isL2ItoIntegral x ⟨hT, le_rfl⟩ (hI T ⟨hT, le_rfl⟩)] at h1
+    refine le_trans (le_of_eq ?_) h1
+    refine lintegral_congr fun ω => ?_
+    simp only [hg]
+    rw [iSup_sq_eq]
+  calc ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖I t ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x
+      = ∫⁻ ω, ⨆ n, g n ω ∂CanonicalWienerSpace.P (T := T) x := by
+        refine lintegral_congr_ae (hc.mono fun ω hω => ?_)
+        exact iSup_Icc_eq_iSup_dyadic hT hω
+    _ = ⨆ n, ∫⁻ ω, g n ω ∂CanonicalWienerSpace.P (T := T) x :=
+        lintegral_iSup' hgm (Eventually.of_forall hmono)
+    _ ≤ _ := iSup_le hn
 
 /-- **Subgoal** (L2.E, the `n`-th dyadic grid of `[0, t]`, `s_j = j t / 2^n`). -/
 def dyadicGrid (t : ℝ) (n : ℕ) (j : Fin (2 ^ n + 1)) : ℝ := ((j : ℕ) : ℝ) * t / 2 ^ n

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:28:53Z  
-**`sorry` occurrences:** 108 · 34 open · 85 blocked · 927 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 34, 'blocked': 74, 'provisional': 8, 'done': 849} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:30:10Z  
+**`sorry` occurrences:** 107 · 35 open · 83 blocked · 928 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 72, 'provisional': 8, 'done': 850} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -456,9 +456,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq` | subgoal of L2.M, the isometry for differences | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul` | subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds | 0 |
-| blocked | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 1 |
+| open | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 1 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 0 |
-| open | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 1 |
+| done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 0 |
 | done | `Main.ItoL2Theory::itoL2.measurable_B_naturalSigma` | subgoal of L2.M, helper | 0 |
 | done | `Main.ItoL2Theory::itoL2.measurable_elementaryIntegral_naturalSigma` | subgoal of L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable | 0 |
 | done | `Main.ItoL2Theory::itoL2.measurable_path_naturalSigma` | subgoal of L2.E, the canonical process is adapted | 0 |
@@ -513,7 +513,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped` | subgoal of P53.D, `D_m^R → 0` | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of P53.D, Tonelli step | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc` | subgoal of P53.D, measurability of the running supremum | 0 |
-| blocked | `Main.Proposition53Proof::proposition_5_3.bdg_two` | subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` | 1 |
+| open | `Main.Proposition53Proof::proposition_5_3.bdg_two` | subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum` | subgoal of P53.D, `S` has continuous paths on `[0, T]` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq` | subgoal of P53.D, the integrand `g(B(η(u | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top` | subgoal of P53.D, `τ_R > T` for some `R` | 0 |
@@ -1098,7 +1098,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 4 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.Theorem52PathSteps` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 3 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.Theorem52PathSteps` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |
