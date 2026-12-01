@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:06:50Z  
-**`sorry` occurrences:** 22 · 14 open · 13 blocked · 1319 done + 10 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 4, 'provisional': 8, 'done': 88} · subgoals {'open': 13, 'blocked': 9, 'provisional': 2, 'done': 1231} · 4 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:07:45Z  
+**`sorry` occurrences:** 22 · 14 open · 13 blocked · 1321 done + 8 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 4, 'provisional': 6, 'done': 90} · subgoals {'open': 13, 'blocked': 9, 'provisional': 2, 'done': 1231} · 4 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -25,7 +25,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 | Module | Paper | `sorry` | Holes |
 |---|---|---|---|
-| `Bessel.SecondMoment` |  | 0 | (review → VERIFIED) |
+| `Main.Theorem52Steps` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1337,10 +1337,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Capacitability` |  | 0 |  |
 | done | `Bessel.FiniteEnergy` |  | 0 |  |
 | done | `Bessel.HittingSteps` |  | 0 |  |
-| provisional | `Bessel.IsBrownianPolar` | Definition 2.8 | 0 | `Bessel.SecondMoment` |
+| done | `Bessel.IsBrownianPolar` | Definition 2.8 | 0 |  |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
-| open | `Bessel.SecondMoment` |  | 0 |  |
+| done | `Bessel.SecondMoment` |  | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | done | `Bessel.Theorem29` | Theorem 2.9 | 0 |  |
@@ -1407,10 +1407,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
-| provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Bessel.IsBrownianPolar`, `Main.Theorem52PathSteps`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
+| provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Main.Theorem52PathSteps`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
 | done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
 | provisional | `Main.Theorem52PathSteps` |  | 0 | `Appendix.LemmaB1`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
-| provisional | `Main.Theorem52Steps` |  | 0 | `Bessel.IsBrownianPolar` |
+| open | `Main.Theorem52Steps` |  | 0 |  |
 | done | `Main.WeakCovariation` | Eq. (15) | 0 |  |
 | done | `Main.WeakPathwiseIntegral` | Eq. (16) | 0 |  |
 
@@ -1421,9 +1421,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.GaussianMoment` | Lemma A.1 c_{q,d} | 0 |  |
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
-| provisional | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps`, `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
-| blocked | `Appendix.LemmaB1Steps` |  | 1 | `Appendix.LemmaB1Steps::lemma_B_1.proof`, `Bessel.IsBrownianPolar` |
-| provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Bessel.IsBrownianPolar` |
-| blocked | `Appendix.LemmaB2Steps` |  | 7 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le`, `Bessel.IsBrownianPolar` |
+| provisional | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps`, `Appendix.LemmaB1Steps::lemma_B_1.proof` |
+| blocked | `Appendix.LemmaB1Steps` |  | 1 | `Appendix.LemmaB1Steps::lemma_B_1.proof` |
+| provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
+| blocked | `Appendix.LemmaB2Steps` |  | 7 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

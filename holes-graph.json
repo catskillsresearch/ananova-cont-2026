@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T23:06:50Z",
+ "updated": "2026-12-01T23:07:45Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 22,
  "counts": {
   "open": 14,
   "blocked": 13,
-  "provisional": 10,
-  "done": 1319
+  "provisional": 8,
+  "done": 1321
  },
  "goalCounts": {
   "open": 1,
   "blocked": 4,
-  "provisional": 8,
-  "done": 88
+  "provisional": 6,
+  "done": 90
  },
  "subgoalCounts": {
   "open": 13,
@@ -1131,8 +1131,7 @@
    ],
    "blockers": [
     "Appendix.LemmaB1Steps",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB1Steps::lemma_B_1.proof"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -1176,8 +1175,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB1Steps::lemma_B_1.proof"
    ],
    "detail": "1 sorry: proof"
   },
@@ -1593,9 +1591,7 @@
     "Bessel.NonnegPotentialBasic",
     "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 95.3,
@@ -1644,8 +1640,7 @@
    "blockers": [
     "Appendix.LemmaB2::lemma_B_2_literal",
     "Appendix.LemmaB2Steps",
-    "Appendix.LemmaB2Steps::lemma_B_2.proof",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -1682,8 +1677,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: lemma_B_2_literal — subgoal of Lemma B.2, literal reading (in Appendix.LemmaB2) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -1743,8 +1737,7 @@
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
    "detail": "7 sorry: lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, sum_heatKernel_le_potential, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
@@ -1897,8 +1890,7 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -1962,8 +1954,7 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2089,8 +2080,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB1"
    ],
    "detail": "sorry: lemma_B_2.lintegral_indicator_increment_le — subgoal of Lemma B.2, Markov property and the joint density of `(B(s (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2150,8 +2140,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB1"
    ],
    "detail": "sorry: lemma_B_2.lintegral_path_indicator_le_potential — subgoal of Lemma B.2, estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2255,8 +2244,7 @@
     "Appendix.LemmaB1",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2312,8 +2300,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB1",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB1"
    ],
    "detail": "sorry: lemma_B_2.sum_heatKernel_le_potential — subgoal of Lemma B.2, estimate (35 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2482,8 +2469,7 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-    "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
-    "Bessel.IsBrownianPolar"
+    "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential"
    ],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -12973,9 +12959,9 @@
     "theorem": 19
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13006,10 +12992,8 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.SecondMoment"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -13804,9 +13788,9 @@
     "theorem": 25
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
@@ -13838,7 +13822,7 @@
     "Bessel.SecondMoment::does"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
@@ -38675,7 +38659,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB2",
-    "Bessel.IsBrownianPolar",
     "Main.Theorem52PathSteps",
     "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
     "Main.Theorem52Steps"
@@ -40658,7 +40641,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "provisional",
+   "status": "open",
    "deps": [
     "Basic.ContDiffBounded",
     "Basic.SmoothHessian",
@@ -40705,10 +40688,8 @@
     "Sobolev.PreciseRepresentative",
     "Sobolev.Theorem21Second"
    ],
-   "blockers": [
-    "Bessel.IsBrownianPolar"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le",
