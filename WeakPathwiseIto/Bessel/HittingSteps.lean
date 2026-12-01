@@ -3912,7 +3912,7 @@ theorem lintegral_ofReal_sq_le_energyOne (w : Rd d → ℝ) (W : Rd d → Rd d) 
 theorem lintegral_sq_eq_of_ae_eq {v : Rd d → ℝ≥0∞} {w : Rd d → ℝ}
     (h : v =ᵐ[volume] fun x => ENNReal.ofReal (w x)) :
     ∫⁻ x, v x ^ 2 = ∫⁻ x, ENNReal.ofReal (w x) ^ 2 := by
-  sorry
+  exact lintegral_congr_ae (h.mono fun x hx => by simp only [hx])
 
 /-- **Subgoal** (Thm 4.2.1 route, O5): every `u` with `u ≥ 1` a.e. on the open `U` has a
 `1`-excessive majorant `v ≥ 1` on `U` with `∫ v² ≤ 𝓔_1(u,u)`. -/
