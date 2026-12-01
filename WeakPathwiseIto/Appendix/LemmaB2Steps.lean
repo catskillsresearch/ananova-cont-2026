@@ -684,11 +684,38 @@ theorem lintegral_An_le (Q : Partition T) (x₀ : Rd d) (R : ℕ) {h : Rd d → 
           ∫⁻ y in Metric.ball (0 : Rd d) R, ‖h x - h y‖ₑ *
             ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
               ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) := by
-  have := @enorm_sum_integral_increment_le
-  have := @lintegral_indicator_increment_le
-  have := @measurableSet_ballPaths
-  have := @measurable_increment_uncurry
-  sorry
+  set S := {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+    CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R} with hSdef
+  have hS : MeasurableSet S := measurableSet_ballPaths (R : ℝ)
+  have hT : 0 ≤ T := (Q.t_mem 0).2.trans' (Q.t_mem 0).1
+  set g : Fin Q.m → ℝ × CanonicalWienerSpace d T → ℝ≥0∞ := fun i p =>
+    ‖h (CanonicalWienerSpace.path p.2 (Q.left i)) - h (CanonicalWienerSpace.path p.2 p.1)‖ₑ
+    with hg
+  have hgm : ∀ i, Measurable (g i) := fun i => measurable_increment_uncurry hT hh (Q.left i)
+  set f : Fin Q.m → CanonicalWienerSpace d T → ℝ≥0∞ := fun i ω =>
+    ∫⁻ t in Ioc (Q.left i) (Q.right i), g i (t, ω) with hf
+  have hfm : ∀ i, Measurable (f i) := fun i => (hgm i).lintegral_prod_left'
+  have hpos : ∀ i : Fin Q.m, 1 ≤ (i : ℕ) → 0 < Q.left i := fun i hi => by
+    rw [← Q.t_zero]
+    exact Q.strictMono (by rw [Fin.lt_def]; simp; omega)
+  calc _ ≤ ∫⁻ ω, S.indicator (fun ω => ∑ i ∈ Finset.univ.filter
+        (fun i : Fin Q.m => 1 ≤ (i : ℕ)), f i ω) ω ∂CanonicalWienerSpace.P (T := T) x₀ :=
+        lintegral_mono fun ω => indicator_le_indicator
+          (enorm_sum_integral_increment_le Q (CanonicalWienerSpace.path ω) h)
+    _ = ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          ∫⁻ ω in S, f i ω ∂CanonicalWienerSpace.P (T := T) x₀ := by
+        rw [lintegral_indicator hS, lintegral_finsetSum _ fun i _ => hfm i]
+    _ ≤ _ := by
+        refine Finset.sum_le_sum fun i hi => ?_
+        have hi1 : 1 ≤ (i : ℕ) := (Finset.mem_filter.1 hi).2
+        simp only [hf]
+        have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x₀
+        rw [lintegral_lintegral_swap (f := fun ω t => g i (t, ω))
+          (((hgm i).comp measurable_swap).aemeasurable :)]
+        refine setLIntegral_mono' measurableSet_Ioc fun t ht => ?_
+        rw [← lintegral_indicator hS]
+        exact lintegral_indicator_increment_le x₀ R hh (hpos i hi1) ht.1
+          (ht.2.trans (Q.t_mem i.succ).2)
 
 /-- **Subgoal** (Lemma B.2, An.3; Assumption 1 on one interval): for `d ≥ 1`, `w ≠ 0` and
 `0 < a ≤ δ ≤ M a`, `∫_0^a p_u(w) du ≤ M a · δ⁻¹ ∫_0^δ p_u(w) du`. -/

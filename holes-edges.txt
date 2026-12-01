@@ -462,7 +462,6 @@ Appendix.LemmaB2Steps -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum -uses-> Appendix.LemmaB2Steps::lemma_B_2.proof
 Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
@@ -482,7 +481,6 @@ Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled -hard-> Appe
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential
@@ -490,9 +488,7 @@ Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential -hard-> A
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le
 Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.proof -uses-> Appendix.LemmaB2
 Appendix.LemmaB2Steps::lemma_B_2.proof -hard-> Appendix.LemmaB2Steps
@@ -4139,6 +4135,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.Hitting
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaA1
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaB2Steps
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
