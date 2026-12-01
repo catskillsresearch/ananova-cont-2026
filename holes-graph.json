@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:20:10Z",
+ "updated": "2026-12-01T23:22:46Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 21,
+ "sorryCount": 20,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 11,
   "provisional": 4,
-  "done": 1332
+  "done": 1333
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 95
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 8,
   "provisional": 1,
-  "done": 1237
+  "done": 1238
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,10 +1659,9 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "exists_polar_lintegral_path_lt_top",
-    "measure_pair_mem_prod",
     "lintegral_pair_eq",
     "lintegral_indicator_increment_le",
     "tsum_lintegral_An_le",
@@ -1710,11 +1709,10 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
-    "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
-   "detail": "7 sorry: exists_polar_lintegral_path_lt_top, measure_pair_mem_prod, lintegral_pair_eq, lintegral_indicator_increment_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "6 sorry: exists_polar_lintegral_path_lt_top, lintegral_pair_eq, lintegral_indicator_increment_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -2286,10 +2284,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.measure_pair_mem_prod"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2298,37 +2294,23 @@
    "doc": "**Subgoal** (Lemma B.2, B2.Ma; P3.2b and M2 on rectangles): for `0 < s < t ≤ T`, `P_{x₀}(B(s) ∈ A, B(t) ∈ A') = ∫_A p_s(x - x₀) ∫_{A'} p_{t-s}(y - x) dy dx`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.IsBrownianPolar",
+    "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+    "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.measure_pair_mem_prod — subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "61 tokens; 0 binders; cites 0",
-    "features": {
-     "tokens": 61,
-     "binders": 0,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.measure_pair_mem_prod — subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
@@ -61341,6 +61323,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
   },
@@ -63871,6 +63858,11 @@
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
    "to": "Bessel.SecondMoment",
    "kind": "subgoal"
   },
@@ -63992,6 +63984,11 @@
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "uses"
   },
   {
@@ -114864,7 +114861,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 5,
    "T4": 6,
    "T5": 0

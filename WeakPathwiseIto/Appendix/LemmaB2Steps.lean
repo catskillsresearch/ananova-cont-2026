@@ -175,7 +175,44 @@ theorem measure_pair_mem_prod (x₀ : Rd d) {s t : ℝ} (hs : 0 < s) (hst : s < 
         CanonicalWienerSpace.path ω t) ∈ A ×ˢ A'} =
       ∫⁻ x in A, ENNReal.ofReal (heatKernel d s (x - x₀)) *
         ∫⁻ y in A', ENNReal.ofReal (heatKernel d (t - s) (y - x)) := by
-  sorry
+  have hT : 0 ≤ T := hs.le.trans (hst.le.trans ht)
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT
+  have hBm : ∀ r, Measurable (CanonicalWienerSpace.B (d := d) (T := T) r) := fun r =>
+    hB.comp (measurable_const.prodMk measurable_id)
+  have hS : MeasurableSet {ω : CanonicalWienerSpace d T | (CanonicalWienerSpace.path ω s,
+      CanonicalWienerSpace.path ω t) ∈ A ×ˢ A'} := ((hBm s).prodMk (hBm t)) (hA.prod hA')
+  have hPf : Measurable (brownianHitting.heatSemigroup d (t - s) (A'.indicator 1)) := by
+    refine Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d =>
+      ENNReal.ofReal (heatKernel d (t - s) (p.2 - p.1)) * A'.indicator 1 p.2) ?_
+    exact (ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)).mul
+      ((measurable_one.indicator hA').comp measurable_snd)
+  rw [← lintegral_indicator_one hS]
+  have e1 : ∀ ω : CanonicalWienerSpace d T, {ω : CanonicalWienerSpace d T |
+      (CanonicalWienerSpace.path ω s, CanonicalWienerSpace.path ω t) ∈ A ×ˢ A'}.indicator
+        (1 : CanonicalWienerSpace d T → ℝ≥0∞) ω =
+      A.indicator (1 : Rd d → ℝ≥0∞) (CanonicalWienerSpace.B s ω) *
+        A'.indicator (1 : Rd d → ℝ≥0∞) (CanonicalWienerSpace.B t ω) := by
+    intro ω
+    by_cases h1 : CanonicalWienerSpace.B s ω ∈ A <;>
+      by_cases h2 : CanonicalWienerSpace.B t ω ∈ A' <;>
+      simp [indicator, CanonicalWienerSpace.path, h1, h2]
+  simp_rw [e1]
+  rw [brownianHitting.lintegral_B_mul_B_eq hs.le hst ht (measurable_one.indicator hA)
+    (measurable_one.indicator hA') x₀,
+    brownianHitting.lintegral_B_eq_heatSemigroup
+      (g := fun x => A.indicator 1 x * brownianHitting.heatSemigroup d (t - s) (A'.indicator 1) x)
+      hs (hst.le.trans ht) ((measurable_one.indicator hA).mul hPf) x₀]
+  unfold brownianHitting.heatSemigroup
+  rw [← lintegral_indicator hA]
+  refine lintegral_congr fun x => ?_
+  by_cases hx : x ∈ A
+  · simp only [indicator_of_mem hx, Pi.one_apply, one_mul]
+    congr 1
+    rw [← lintegral_indicator hA']
+    refine lintegral_congr fun y => ?_
+    by_cases hy : y ∈ A' <;> simp [indicator, hy]
+  · simp [indicator_of_notMem hx]
+
 
 /-- **Subgoal** (Lemma B.2, B2.Mb; the joint density of `(B(s), B(t))`): for `0 < s < t ≤ T` and
 measurable `F ≥ 0` on `ℝ^d × ℝ^d`,
