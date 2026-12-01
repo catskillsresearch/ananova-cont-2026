@@ -28,6 +28,7 @@ public import WeakPathwiseIto.Bessel.Capacitability
 public import WeakPathwiseIto.Bessel.FiniteEnergy
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Bessel.IsBrownianPolar
+public import WeakPathwiseIto.Bessel.SecondMoment
 public import WeakPathwiseIto.Bessel.Theorem26
 public import WeakPathwiseIto.Bessel.Theorem26Steps
 public import WeakPathwiseIto.Bessel.Theorem29

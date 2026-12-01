@@ -10,6 +10,7 @@ public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Bessel.Capacitability
 public import WeakPathwiseIto.Bessel.FiniteEnergy
+public import WeakPathwiseIto.Bessel.SecondMoment
 
 @[expose] public section
 
@@ -136,7 +137,7 @@ theorem makes every Borel set inner regular. -/
 theorem exists_isCompact_besselCapacity_ne_zero {A : Set (Rd d)} (hA : MeasurableSet A)
     (hpos : besselCapacity d 1 2 A ≠ 0) :
     ∃ K ⊆ A, IsCompact K ∧ besselCapacity d 1 2 K ≠ 0 := by
-  -- Reduce to a ball (P1.6), then Choquet's theorem on the ball (P1.5).
+  -- Reduce to a ball (P1.6), then apply Choquet capacitability in the ball (P1.5).
   obtain ⟨R, hR⟩ := besselCapacity.exists_ball_ne_zero hpos
   exact besselCapacity.exists_isCompact_of_ball hA R hR
 
@@ -167,6 +168,7 @@ theorem exists_hitting_pos_of_energy (hT : 0 < T) {K : Set (Rd d)} (hK : IsCompa
     (hE : ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤) :
     ∃ x, CanonicalWienerSpace.P (T := T) x
       {ω | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ K} ≠ 0 := by
+  have := @brownianHitting.measure_visit_pos
   sorry
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P4; the Borel case): for `T > 0`, a Borel polar set

@@ -1,29 +1,28 @@
 {
- "updated": "2026-12-01T21:17:47Z",
+ "updated": "2026-12-01T21:21:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 57,
+ "sorryCount": 76,
  "counts": {
-  "open": 32,
-  "blocked": 31,
-  "provisional": 13,
+  "open": 43,
+  "blocked": 40,
+  "provisional": 12,
   "done": 1247
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 7,
+  "blocked": 8,
   "provisional": 7,
   "done": 86
  },
  "subgoalCounts": {
-  "open": 32,
-  "blocked": 24,
-  "provisional": 6,
+  "open": 43,
+  "blocked": 32,
+  "provisional": 5,
   "done": 1161
  },
  "untagged": [
   "Bessel.Capacitability::besselCapacity.on",
-  "Bessel.Capacitability::is",
-  "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+  "Bessel.Capacitability::is"
  ],
  "legend": {
   "open": "All imported modules done — prove / verify next",
@@ -1604,12 +1603,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 13 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 52 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 13,
+     "deep": 52,
      "heavy": [
       "AM71"
      ],
@@ -1908,12 +1907,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 14 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 53 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 14,
+     "deep": 53,
      "heavy": [
       "estimate (3"
      ],
@@ -1973,12 +1972,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 16 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 55 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 16,
+     "deep": 55,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2266,12 +2265,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 18 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 57 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 18,
+     "deep": 57,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -13398,7 +13397,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
@@ -13409,7 +13408,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+    "Bessel.SecondMoment"
    ],
    "detail": "4 sorry: exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
   },
@@ -13444,7 +13443,8 @@
     "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13478,7 +13478,8 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.continuous_shiftPath — subgoal of P0b (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13513,7 +13514,8 @@
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.exists_borel_hull_isBrownianPolar — subgoal of P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13544,29 +13546,33 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment",
+    "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
    "blockers": [
     "Bessel.Capacitability",
-    "Bessel.FiniteEnergy"
+    "Bessel.FiniteEnergy",
+    "Bessel.SecondMoment",
+    "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 39.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "89 tokens; 3 binders; cites 0; cites literature/standard",
+    "score": 58.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "89 tokens; 3 binders; cites 1; 18 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 89,
      "binders": 3,
-     "uses": 0,
-     "deep": 0,
+     "uses": 1,
+     "deep": 18,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13603,12 +13609,18 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
-    "Bessel.FiniteEnergy"
+    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+    "Bessel.FiniteEnergy",
+    "Bessel.SecondMoment"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -13642,6 +13654,7 @@
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
+    "Bessel.SecondMoment",
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
    "blockers": [],
@@ -13679,7 +13692,8 @@
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.exists_measurable_dominating_hitProb — subgoal of Thm 4.2.1 route, A2 (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13719,14 +13733,16 @@
     "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
     "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
     "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
     "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
-    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening"
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+    "Bessel.SecondMoment"
    ],
    "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -13777,7 +13793,8 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero — subgoal of P0d; positivity of the heat kernel (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13811,7 +13828,8 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.hitAfter_eq_empty_of_lt — subgoal of Thm 4.2.1 route, B1 (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13847,7 +13865,8 @@
     "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
-    "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT"
+    "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.hitProb_le_of_subset_isOpen — subgoal of Thm 4.2.1 route, A1 (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13882,7 +13901,8 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.iUnion — subgoal of Definition 2.8, countable unions (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -13923,24 +13943,26 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+    "Bessel.SecondMoment"
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 13 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 52 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 13,
+     "deep": 52,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13981,12 +14003,14 @@
     "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+    "Bessel.SecondMoment"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -14026,26 +14050,28 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+    "Bessel.SecondMoment"
    ],
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+    "Bessel.SecondMoment"
    ],
    "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 10 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 49 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 10,
+     "deep": 49,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -14086,7 +14112,8 @@
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
-    "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero"
+    "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.measure_hitAfter_eq_zero — subgoal of Thm 4.2.1 route, B2; Markov property at time `s` (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -14124,7 +14151,8 @@
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.markov_property",
     "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup — subgoal of P0c; Markov property at time `s` (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -14159,7 +14187,8 @@
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.mono — subgoal of Definition 2.8, monotonicity (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
@@ -14196,47 +14225,11 @@
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
+    "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
+    "Bessel.SecondMoment"
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
-  },
-  {
-   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "label": "on",
-   "kind": "subgoal",
-   "section": "Bessel",
-   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Definition 2.8",
-   "parentGoal": "Bessel.IsBrownianPolar",
-   "tagged": false,
-   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 0,
-   "holes": [],
-   "declKinds": {
-    "theorem": 1
-   },
-   "paperGoal": false,
-   "verified": true,
-   "doc": "",
-   "status": "provisional",
-   "deps": [
-    "Bessel.BesselCapacity",
-    "Bessel.CanonicalWienerSpace",
-    "Bessel.Capacitability",
-    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
-    "Bessel.Capacitability::besselCapacity.on",
-    "Bessel.FiniteEnergy",
-    "Bessel.HittingSteps"
-   ],
-   "blockers": [
-    "Bessel.Capacitability",
-    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
-    "Bessel.FiniteEnergy"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.on — subgoal of Definition 2.8 (in Bessel.IsBrownianPolar) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
   {
    "id": "Bessel.NonnegPotential",
@@ -14312,6 +14305,1088 @@
    ],
    "blockers": [],
    "detail": "proved: BesselSpace.nonnegPotential_const_mul — subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` (in Bessel.NonnegPotentialBasic) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.SecondMoment",
+   "label": "SecondMoment",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": null,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 19,
+   "holes": [
+    "heatKernel_ge",
+    "heatKernel_le",
+    "besselKernel_two_eq_lintegral_heatKernel",
+    "lintegral_heatKernel_le_conv",
+    "setLIntegral_B_eq_heatSemigroup",
+    "lintegral_B_mul_B_eq",
+    "lintegral_mul_mollified",
+    "exists_le_lintegral_occupation",
+    "lintegral_sq_eq_two_mul",
+    "lintegral_occupation_sq_le",
+    "lintegral_mul_conv_eq_sq",
+    "lintegral_conv_mollified_sq_le",
+    "lintegral_occupation_sq_le_energy",
+    "lintegral_sq_le_mul_measure_ne_zero",
+    "exists_mem_dist_lt_of_mollified_ne_zero",
+    "exists_near_of_occupation_ne_zero",
+    "isOpen_near",
+    "iInter_near_subset",
+    "measure_visit_pos"
+   ],
+   "declKinds": {
+    "def": 2,
+    "theorem": 19
+   },
+   "paperGoal": false,
+   "verified": false,
+   "kind": "goal",
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+    "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+    "Bessel.SecondMoment::brownianHitting.isOpen_near",
+    "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+    "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+    "Bessel.SecondMoment::brownianHitting.isOpen_near",
+    "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
+   ],
+   "detail": "19 sorry: heatKernel_ge, heatKernel_le, besselKernel_two_eq_lintegral_heatKernel, lintegral_heatKernel_le_conv, setLIntegral_B_eq_heatSemigroup, lintegral_B_mul_B_eq, lintegral_mul_mollified, exists_le_lintegral_occupation, lintegral_sq_eq_two_mul, lintegral_occupation_sq_le, lintegral_mul_conv_eq_sq, lintegral_conv_mollified_sq_le, lintegral_occupation_sq_le_energy, lintegral_sq_le_mul_measure_ne_zero, exists_mem_dist_lt_of_mollified_ne_zero, exists_near_of_occupation_ne_zero, isOpen_near, iInter_near_subset, measure_visit_pos"
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "label": "besselKernel_two_eq_lintegral_heatKernel",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.1c; subordination",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.besselKernel_two_eq_lintegral_heatKernel"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.1c; subordination): off the origin, `g_2(w) = ∫_0^∞ ½ e^{-r/2} p_r(w) dr`. Sketch: substitute `δ = 2πr` in the defining integral of `g_2`: `e^{-π|w|²/δ} e^{-δ/4π} δ^{(2-d)/2} / (4π δ) dδ = ½ e^{-r/2} p_r(w) dr`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.besselKernel_two_eq_lintegral_heatKernel — subgoal of P3.1c; subordination (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 19.7,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "49 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 49,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "label": "exists_le_lintegral_occupation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.3; first moment",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.exists_le_lintegral_occupation"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.3; first moment): for `0 < s < T` and `μ` finite, nonzero, carried by the compact `K`, `𝔼_x Z_ε` is bounded below by a positive constant uniformly in `ε ∈ (0, 1]`. Sketch: `𝔼_x Z_ε = ∫_s^T P_t f_ε(x) dt` (Tonelli, M2); by P3.3a `P_t f_ε(x)` is a `μ`-average of ball averages of `p_t(· - x)` over points within `1` of `K`, which P3.1a bounds below by `c₀ > 0`; so `𝔼_x Z_ε ≥ (T - s) c₀ μ(ℝ^d)`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified"
+   ],
+   "detail": "sorry: brownianHitting.exists_le_lintegral_occupation — subgoal of P3.3; first moment (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 40.2,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "106 tokens; 3 binders; cites 2",
+    "features": {
+     "tokens": 106,
+     "binders": 3,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "label": "exists_mem_dist_lt_of_mollified_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.6a",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.6a): if `f_ε(z) ≠ 0` for `μ` carried by `K`, then `z` is within `ε` of `K`. Sketch: `μ(B(z, ε)) ≠ 0` and `μ(Kᶜ) = 0` give a point of `K` in `B(z, ε)`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero — subgoal of P3.6a (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 21.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "61 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 61,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "label": "exists_near_of_occupation_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.6b; P3.6a",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.exists_near_of_occupation_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.6b; P3.6a): if `Z_ε(ω) ≠ 0`, the path comes within `ε` of `K` at some time in `[s, T]`. Sketch: a nonzero lintegral has a point where the integrand is nonzero; P3.6a.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero"
+   ],
+   "detail": "sorry: brownianHitting.exists_near_of_occupation_ne_zero — subgoal of P3.6b; P3.6a (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 32.3,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "92 tokens; 2 binders; cites 1",
+    "features": {
+     "tokens": 92,
+     "binders": 2,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "label": "heatKernel_ge",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.1a",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.heatKernel_ge"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.1a): for `0 < s ≤ t ≤ T` and `‖w‖ ≤ R`, `p_t(w) ≥ (2πT)^{-d/2} e^{-R²/(2s)}`. Sketch: both factors of `p_t(w)` are monotone in `t`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.heatKernel_ge — subgoal of P3.1a (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 8.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "78 tokens; 0 binders; cites 0; looks like bookkeeping",
+    "features": {
+     "tokens": 78,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "label": "heatKernel_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.1b",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.heatKernel_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.1b): for `0 < s ≤ t`, `p_t(w) ≤ (2πs)^{-d/2}`. Sketch: `e^{-|w|²/2t} ≤ 1` and `(2πt)^{-d/2} ≤ (2πs)^{-d/2}`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.heatKernel_le — subgoal of P3.1b (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 18.2,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "49 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 49,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "label": "iInter_near_subset",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.7b; compactness",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.iInter_near_subset"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.7b; compactness): a path that comes within `1/(n+1)` of the compact `K` during `[s, T]` for every `n` visits `K` during `[s, T]`. Sketch: pick times `t_n` and points `y_n ∈ K`; extract a subsequence with `t_n → t ∈ [s, T]` and `y_n → y ∈ K` (compactness); continuity gives `ω t = y`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.iInter_near_subset — subgoal of P3.7b; compactness (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 18.3,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "104 tokens; 4 binders; cites 0; looks like bookkeeping",
+    "features": {
+     "tokens": 104,
+     "binders": 4,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "label": "isOpen_near",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.7a",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.isOpen_near"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.7a): the event \"the path comes within `ε` of `K` during `[s, T]`\" is open in the sup-norm topology. Sketch: if `dist (ω t) y < ε`, any `ω'` uniformly close to `ω` has `dist (ω' t) y < ε` too.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.isOpen_near — subgoal of P3.7a (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 22.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "58 tokens; 2 binders; cites 0",
+    "features": {
+     "tokens": 58,
+     "binders": 2,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "label": "lintegral_B_mul_B_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.2b; P3.2a extended from indicators",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_B_mul_B_eq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.2b; P3.2a extended from indicators): for `0 ≤ t < u ≤ T`, `𝔼_x[f(B_t) g(B_u)] = 𝔼_x[f(B_t) P_{u-t} g(B_t)]`. Sketch: `f ∘ B_t` is `𝓕_t`-measurable; induction on simple functions (`Measurable.ennreal_induction`) from P3.2a, then monotone convergence.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
+   ],
+   "detail": "sorry: brownianHitting.lintegral_B_mul_B_eq — subgoal of P3.2b; P3.2a extended from indicators (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 13.7,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "79 tokens; 1 binders; cites 1; looks like bookkeeping",
+    "features": {
+     "tokens": 79,
+     "binders": 1,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "label": "lintegral_conv_mollified_sq_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.4d; Jensen",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_conv_mollified_sq_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.4d; Jensen): mollifying does not increase the energy: `‖g_1 ⋆ f_ε‖_2² ≤ ‖g_1 ⋆ μ‖_2²`. Sketch: `g_1 ⋆ f_ε` is the average of the translates `(g_1 ⋆ μ)(· - v)`, `v ∈ B(0, ε)`; Jensen (or Cauchy–Schwarz) for the square and translation invariance of Lebesgue measure.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.lintegral_conv_mollified_sq_le — subgoal of P3.4d; Jensen (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 29.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "78 tokens; 4 binders; cites 0",
+    "features": {
+     "tokens": 78,
+     "binders": 4,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "label": "lintegral_heatKernel_le_conv",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.1d; truncated Green kernel",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_heatKernel_le_conv"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.1d; truncated Green kernel): off the origin, `∫_0^T p_r(w) dr ≤ 2 e^{T/2} (g_1 ⋆ g_1)(w)`. Sketch: `1 ≤ e^{T/2} e^{-r/2}` on `(0, T)`, P3.1c, and `g_1 ⋆ g_1 = g_2` off the origin (S0, `besselKernel_conv_eq_of_ne`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel"
+   ],
+   "detail": "sorry: brownianHitting.lintegral_heatKernel_le_conv — subgoal of P3.1d; truncated Green kernel (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 31.8,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "65 tokens; 2 binders; cites 2",
+    "features": {
+     "tokens": 65,
+     "binders": 2,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "label": "lintegral_mul_conv_eq_sq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.4c; Tonelli and `g_1(-v",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_mul_conv_eq_sq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.4c; Tonelli and `g_1(-v) = g_1(v)`): `∫∫ f(z) f(z') (g_1 ⋆ g_1)(z' - z) dz' dz = ∫ (g_1 ⋆ f)²`. Sketch: expand the convolution, substitute `w = z' - v`, and integrate `z` and `z'` first.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.lintegral_mul_conv_eq_sq — subgoal of P3.4c; Tonelli and `g_1(-v (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 31.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "81 tokens; 5 binders; cites 0",
+    "features": {
+     "tokens": 81,
+     "binders": 5,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "label": "lintegral_mul_mollified",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.3a; Tonelli",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_mul_mollified"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.3a; Tonelli): integrating a function against the mollified density averages it over `ε`-balls: `∫ φ f_ε = ∫ (|B(0,ε)|⁻¹ ∫_{B(y,ε)} φ) dμ(y)`. Sketch: `μ(B(z,ε)) = ∫ 1_{|z - y| < ε} dμ(y)` and swap the integrals.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.lintegral_mul_mollified — subgoal of P3.3a; Tonelli (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 28.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "81 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 81,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "label": "lintegral_occupation_sq_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.4b; Tonelli, P3.2b, P3.1b",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_occupation_sq_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.4b; Tonelli, P3.2b, P3.1b): the second moment is controlled by the truncated Green kernel: `𝔼_x Z_ε² ≤ 2 (2πs)^{-d/2} ∫∫ f_ε(z) f_ε(z') ∫_0^T p_r(z' - z) dr dz' dz`. Sketch: P3.4a, then `𝔼_x[f(B_t) f(B_u)] = ∫ p_t(z - x) f(z) ∫ p_{u-t}(z' - z) f(z') dz' dz` (P3.2b, M2), `p_t ≤ (2πs)^{-d/2}` for `t ≥ s` (P3.1b), and `∫_t^T p_{u-t} du ≤ ∫_0^T p_r dr`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+    "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul"
+   ],
+   "detail": "sorry: brownianHitting.lintegral_occupation_sq_le — subgoal of P3.4b; Tonelli, P3.2b, P3.1b (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 38.8,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "59 tokens; 1 binders; cites 4; 1 more unfinished underneath",
+    "features": {
+     "tokens": 59,
+     "binders": 1,
+     "uses": 4,
+     "deep": 1,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "label": "lintegral_occupation_sq_le_energy",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.4; second moment",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_occupation_sq_le_energy"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.4; second moment): for `0 < s < T`, `𝔼_x Z_ε²` is bounded uniformly in `ε > 0` by a finite multiple of the energy. Sketch: P3.4b; the truncated Green kernel is `≤ 2e^{T/2} g_1 ⋆ g_1` off the diagonal `z' = z`, a null set (P3.1d); then P3.4c and P3.4d.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+    "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le"
+   ],
+   "detail": "sorry: brownianHitting.lintegral_occupation_sq_le_energy — subgoal of P3.4; second moment (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 46.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "66 tokens; 1 binders; cites 4; 5 more unfinished underneath",
+    "features": {
+     "tokens": 66,
+     "binders": 1,
+     "uses": 4,
+     "deep": 5,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "label": "lintegral_sq_eq_two_mul",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.4a; symmetrization",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_sq_eq_two_mul"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.4a; symmetrization): `(∫_I F)² = 2 ∫∫_{t < u} F(t) F(u)` for `F ≥ 0` on an interval `I`. Sketch: Tonelli on `I × I`, split along the diagonal (null), swap on one half.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.lintegral_sq_eq_two_mul — subgoal of P3.4a; symmetrization (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 24.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "60 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 60,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "label": "lintegral_sq_le_mul_measure_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.5; Paley–Zygmund",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.lintegral_sq_le_mul_measure_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.5; Paley–Zygmund): for a probability measure `P` and measurable `Z ≥ 0`, `(𝔼 Z)² ≤ 𝔼 Z² · P(Z ≠ 0)`. Sketch: `𝔼 Z = 𝔼[Z 1_{Z ≠ 0}]` and Cauchy–Schwarz (Hölder with `p = q = 2`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.lintegral_sq_le_mul_measure_ne_zero — subgoal of P3.5; Paley–Zygmund (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 24.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "66 tokens; 2 binders; cites 0",
+    "features": {
+     "tokens": 66,
+     "binders": 2,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "label": "measure_visit_pos",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.7; P3.3–P3.6, P3.7a–b",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.measure_visit_pos"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.7; P3.3–P3.6, P3.7a–b): with `s = T/2`, the path visits `K` during `[s, T]` with positive probability. Sketch: by P3.5, P3.6b and P3.3–P3.4, each event of P3.7b has probability `≥ c²/C > 0` (`C < ∞` by finite energy); they are open (P3.7a) and decreasing, so their intersection has probability `≥ c²/C`, and P3.7b.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+    "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+    "Bessel.SecondMoment::brownianHitting.isOpen_near",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero"
+   ],
+   "blockers": [
+    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+    "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+    "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+    "Bessel.SecondMoment::brownianHitting.isOpen_near",
+    "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+    "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero"
+   ],
+   "detail": "sorry: brownianHitting.measure_visit_pos — subgoal of P3.7; P3.3–P3.6, P3.7a–b (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 63.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "92 tokens; 2 binders; cites 6; 12 more unfinished underneath",
+    "features": {
+     "tokens": 92,
+     "binders": 2,
+     "uses": 6,
+     "deep": 12,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
+   "label": "setLIntegral_B_eq_heatSemigroup",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.2a; M4 + M2",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 1,
+   "holes": [
+    "brownianHitting.setLIntegral_B_eq_heatSemigroup"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.2a; M4 + M2): for `0 ≤ t < u ≤ T` and `A ∈ 𝓕_t`, `𝔼_x[g(B_u); A] = 𝔼_x[P_{u-t} g(B_t); A]`. Sketch: `B_u = B_{u-t} ∘ θ_t`; apply the Markov property (M4) to `F = g ∘ B_{u-t}` and the law of `B_{u-t}` (M2) on the shifted space.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+    "Bessel.HittingSteps::brownianHitting.markov_property"
+   ],
+   "blockers": [],
+   "detail": "sorry: brownianHitting.setLIntegral_B_eq_heatSemigroup — subgoal of P3.2a; M4 + M2 (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 64.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "89 tokens; 1 binders; cites 2; heavy: Markov property",
+    "features": {
+     "tokens": 89,
+     "binders": 1,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [
+      "Markov property"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.Theorem26",
@@ -28204,12 +29279,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 20 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 59 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 20,
+     "deep": 59,
      "heavy": [
       "Itô integral"
      ],
@@ -29576,12 +30651,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 14 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 53 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 14,
+     "deep": 53,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -54398,7 +55473,102 @@
   },
   {
    "from": "Bessel.BesselCapacity",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.SecondMoment",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
   {
@@ -54604,6 +55774,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
    "kind": "uses"
   },
   {
@@ -58488,11 +59663,6 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.WienerLawExists",
    "kind": "hard"
   },
@@ -58787,11 +59957,6 @@
    "kind": "hard"
   },
   {
-   "from": "Bessel.Capacitability",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "kind": "hard"
-  },
-  {
    "from": "Bessel.Capacitability::besselCapacity.ballCapacity",
    "to": "Bessel.Capacitability",
    "kind": "subgoal"
@@ -58848,7 +60013,7 @@
   },
   {
    "from": "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
    "kind": "uses"
   },
   {
@@ -58868,7 +60033,7 @@
   },
   {
    "from": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
    "kind": "uses"
   },
   {
@@ -58997,11 +60162,6 @@
    "kind": "uses"
   },
   {
-   "from": "Bessel.Capacitability::besselCapacity.on",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "kind": "uses"
-  },
-  {
    "from": "Bessel.Capacitability::besselCapacity.one_le_nonnegPotential_off_exceptional",
    "to": "Bessel.Capacitability",
    "kind": "subgoal"
@@ -59114,11 +60274,6 @@
   {
    "from": "Bessel.FiniteEnergy",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.FiniteEnergy",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
    "kind": "hard"
   },
   {
@@ -59323,7 +60478,102 @@
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "to": "Bessel.SecondMoment",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
    "kind": "hard"
   },
   {
@@ -60273,6 +61523,16 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Main.Proposition53Proof",
    "kind": "uses"
   },
@@ -60449,6 +61709,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.markov_property",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.markov_property",
+   "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
    "kind": "uses"
   },
   {
@@ -61415,11 +62680,6 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "kind": "uses"
-  },
-  {
-   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "to": "Bessel.IsBrownianPolar",
-   "kind": "subgoal"
   },
   {
    "from": "Bessel.NonnegPotential",
@@ -62534,6 +63794,296 @@
   {
    "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
    "to": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
    "kind": "uses"
   },
   {
@@ -101332,10 +102882,6 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
   },
   {
-   "from": "Bessel.Capacitability",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
-  },
-  {
    "from": "Bessel.Capacitability::besselCapacity.ballCapacity",
    "to": "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
   },
@@ -101472,10 +103018,6 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
   },
   {
-   "from": "Bessel.FiniteEnergy",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
-  },
-  {
    "from": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
    "to": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le"
   },
@@ -101517,51 +103059,51 @@
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+   "to": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
+   "to": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_ge"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+   "to": "Bessel.SecondMoment::brownianHitting.heatKernel_le"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+   "to": "Bessel.SecondMoment::brownianHitting.iInter_near_subset"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero"
+   "to": "Bessel.SecondMoment::brownianHitting.isOpen_near"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt"
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen"
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero"
   },
   {
    "from": "Bessel.HittingSteps",
-   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+   "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
@@ -102420,10 +103962,6 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull"
   },
   {
-   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
-   "to": "Bessel.IsBrownianPolar"
-  },
-  {
    "from": "Bessel.NonnegPotential",
    "to": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul"
   },
@@ -102562,6 +104100,126 @@
   {
    "from": "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
    "to": "Bessel.NonnegPotentialBasic"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
+  },
+  {
+   "from": "Bessel.SecondMoment",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.heatKernel_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.isOpen_near",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
+   "to": "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
+   "to": "Bessel.SecondMoment"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq"
   },
   {
    "from": "Bessel.Theorem26",
@@ -112914,17 +114572,17 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 8,
-   "T2": 11,
-   "T3": 6,
-   "T4": 7,
+   "T1": 12,
+   "T2": 18,
+   "T3": 5,
+   "T4": 8,
    "T5": 0
   },
   "blocked": {
-   "T1": 1,
-   "T2": 3,
-   "T3": 5,
-   "T4": 7,
+   "T1": 2,
+   "T2": 5,
+   "T3": 8,
+   "T4": 9,
    "T5": 8
   }
  }
