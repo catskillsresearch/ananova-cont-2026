@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T04:51:27Z",
+ "updated": "2026-12-01T04:53:57Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 23,
-   "T4": 25,
+   "T4": 26,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
    "T2": 15,
-   "T3": 31,
-   "T4": 35,
+   "T3": 30,
+   "T4": 34,
    "T5": 29
   }
  },
@@ -75,24 +75,6 @@
    "paper": "subgoal of Theorem 2.9, `k = 0`, Lebesgue differentiation"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
-   "score": 45.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "122 tokens; 2 binders; cites 3",
-   "features": {
-    "tokens": 122,
-    "binders": 2,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB`"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
    "score": 45.3,
    "tier": "T3",
@@ -127,6 +109,24 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
+   "score": 48.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "86 tokens; 3 binders; cites 7",
+   "features": {
+    "tokens": 86,
+    "binders": 3,
+    "uses": 7,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S_n^m` is an elementary integral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.iSup_sq_eq",
@@ -958,6 +958,26 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
+   "score": 74.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "77 tokens; 1 binders; cites 6; heavy: BDG",
+   "features": {
+    "tokens": 77,
+    "binders": 1,
+    "uses": 6,
+    "deep": 0,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m`"
+  },
+  {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
    "score": 75.2,
    "tier": "T5",
@@ -1656,24 +1676,6 @@
    "paper": "subgoal of Remark 5.4 dim one, D3.10: (⇐"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum",
-   "score": 48.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "86 tokens; 3 binders; cites 7",
-   "features": {
-    "tokens": 86,
-    "binders": 3,
-    "uses": 7,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, `S_n^m` is an elementary integral"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
    "score": 49.8,
    "tier": "T3",
@@ -1970,12 +1972,12 @@
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 24 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 23 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 24,
+    "deep": 23,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2548,12 +2550,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 35 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 34 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 35,
+    "deep": 34,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2580,26 +2582,6 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-   "score": 74.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "77 tokens; 1 binders; cites 6; heavy: BDG",
-   "features": {
-    "tokens": 77,
-    "binders": 1,
-    "uses": 6,
-    "deep": 0,
-    "heavy": [
-     "BDG"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m`"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le",
@@ -3028,12 +3010,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 34 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 33 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 34,
+    "deep": 33,
     "heavy": [
      "Itô integral"
     ],
@@ -3048,12 +3030,12 @@
    "score": 96.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "101 tokens; 3 binders; cites 7; 16 more unfinished underneath; heavy: BDG",
+   "reason": "101 tokens; 3 binders; cites 7; 15 more unfinished underneath; heavy: BDG",
    "features": {
     "tokens": 101,
     "binders": 3,
     "uses": 7,
-    "deep": 16,
+    "deep": 15,
     "heavy": [
      "BDG"
     ],
@@ -3088,12 +3070,12 @@
    "score": 99.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "90 tokens; 6 binders; cites 5; 13 more unfinished underneath; heavy: BDG",
+   "reason": "90 tokens; 6 binders; cites 5; 12 more unfinished underneath; heavy: BDG",
    "features": {
     "tokens": 90,
     "binders": 6,
     "uses": 5,
-    "deep": 13,
+    "deep": 12,
     "heavy": [
      "BDG"
     ],
@@ -3146,12 +3128,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 92 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 91 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 92,
+    "deep": 91,
     "heavy": [
      "Itô integral"
     ],

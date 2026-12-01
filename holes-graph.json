@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:51:27Z",
+ "updated": "2026-12-01T04:53:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 165,
+ "sorryCount": 164,
  "counts": {
-  "open": 54,
-  "blocked": 124,
+  "open": 55,
+  "blocked": 122,
   "provisional": 17,
-  "done": 836
+  "done": 837
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 54,
-  "blocked": 111,
+  "open": 55,
+  "blocked": 109,
   "provisional": 8,
-  "done": 760
+  "done": 761
  },
  "untagged": [],
  "legend": {
@@ -15617,7 +15617,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 22,
+   "sorryCount": 21,
    "holes": [
     "aemeasurable_uncurry_of_isProgressive",
     "lintegral_elementaryIntegral_sub_sq",
@@ -15637,7 +15637,6 @@
     "exists_continuous_approx_of_bounded",
     "exists_elementary_approx",
     "exists_isL2ItoIntegral",
-    "isL2ItoIntegral_elementary",
     "lintegral_sup_elementary_le",
     "exists_tendstoUniformlyOn_of_fast",
     "exists_continuous_isL2ItoIntegral"
@@ -15737,7 +15736,6 @@
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
     "Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic",
     "Main.ItoL2Theory::itoL2.iSup_sq_eq",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
     "Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral",
@@ -15750,7 +15748,7 @@
     "Main.ItoL2Theory::itoL2.tendsto_movingAverage",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "22 sorry: aemeasurable_uncurry_of_isProgressive, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_energy, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_lintegral_of_bounded, tendsto_movingAverage, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, isL2ItoIntegral_elementary, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "21 sorry: aemeasurable_uncurry_of_isProgressive, lintegral_elementaryIntegral_sub_sq, tendsto_lintegral_energy, isL2ItoIntegral_unique, lintegral_sq_isL2ItoIntegral, condExp_isL2ItoIntegral, exists_martingale_sample, lintegral_sup_sq_finite_le, iSup_Icc_eq_iSup_dyadic, monotone_iSup_dyadic, iSup_sq_eq, lintegral_sup_sq_le, tendsto_lintegral_of_bounded, tendsto_movingAverage, exists_elementary_approx_of_continuous, exists_continuous_approx_of_bounded, exists_elementary_approx, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16527,7 +16525,6 @@
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
     "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Theorem52PathSteps"
@@ -17186,10 +17183,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.isL2ItoIntegral_elementary"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17198,40 +17193,23 @@
    "doc": "**Subgoal** (L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
+    "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
     "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
     "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
+    "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
     "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.isL2ItoIntegral_elementary — subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB` (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 45.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "122 tokens; 2 binders; cites 3",
-    "features": {
-     "tokens": 122,
-     "binders": 2,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.isL2ItoIntegral_elementary — subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB` (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
@@ -17623,7 +17601,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
     "Main.Theorem52PathSteps"
    ],
@@ -19256,12 +19233,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 35 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 34 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 35,
+     "deep": 34,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19501,12 +19478,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 92 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 91 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 92,
+     "deep": 91,
      "heavy": [
       "Itô integral"
      ],
@@ -20466,12 +20443,12 @@
     "score": 96.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "101 tokens; 3 binders; cites 7; 16 more unfinished underneath; heavy: BDG",
+    "reason": "101 tokens; 3 binders; cites 7; 15 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 101,
      "binders": 3,
      "uses": 7,
-     "deep": 16,
+     "deep": 15,
      "heavy": [
       "BDG"
      ],
@@ -20933,12 +20910,12 @@
     "score": 56.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "78 tokens; 4 binders; cites 3; 24 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 23 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 24,
+     "deep": 23,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21006,12 +20983,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 34 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 33 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 34,
+     "deep": 33,
      "heavy": [
       "Itô integral"
      ],
@@ -21285,7 +21262,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -21311,7 +21288,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum — subgoal of P53.D, `S_n^m` is an elementary integral (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -21358,7 +21334,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -21383,7 +21359,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz — subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22660,12 +22635,12 @@
     "score": 99.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "90 tokens; 6 binders; cites 5; 13 more unfinished underneath; heavy: BDG",
+    "reason": "90 tokens; 6 binders; cites 5; 12 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 90,
      "binders": 6,
      "uses": 5,
-     "deep": 13,
+     "deep": 12,
      "heavy": [
       "BDG"
      ],
@@ -56120,6 +56095,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "kind": "uses"
   },
@@ -56447,6 +56427,11 @@
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
+   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
@@ -83859,6 +83844,10 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique"
   },
   {
@@ -83972,6 +83961,10 @@
   {
    "from": "Main.ItoL2Theory::itoL2.isProgressive_truncate",
    "to": "Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
+   "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq",
@@ -90175,14 +90168,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 23,
-   "T4": 25,
+   "T4": 26,
    "T5": 6
   },
   "blocked": {
    "T1": 1,
    "T2": 15,
-   "T3": 31,
-   "T4": 35,
+   "T3": 30,
+   "T4": 34,
    "T5": 29
   }
  }

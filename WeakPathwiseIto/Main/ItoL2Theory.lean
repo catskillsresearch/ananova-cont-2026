@@ -1463,10 +1463,39 @@ theorem isL2ItoIntegral_elementary (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) {k 
     (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
     IsL2ItoIntegral x (IsItoIntegral.elementaryValue s ξ) t
       (IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ) := by
-  have := @exists_truncated_elementary
-  have := @isProgressive_elementaryValue
-  have := @memLp_elementaryIntegral
-  sorry
+  obtain ⟨ξ', hm, hm0, hml, hmξ, hmξ2, hI, hV⟩ :=
+    exists_truncated_elementary x (t := s (Fin.last k)) ht.1 hts hs hs0 rfl hξ hξ2
+  set P := CanonicalWienerSpace.P (T := T) x
+  have hT' : min (s (Fin.last k)) t ≤ T := (min_le_right _ _).trans ht.2
+  have hmem := memLp_elementaryIntegral x hm hm0 hT' hmξ hmξ2
+  have hIeq : IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ' =
+      IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ := funext hI
+  have hVeq : ∀ u ∈ Ioc 0 t, ∀ ω, IsItoIntegral.elementaryValue (fun j => min (s j) t) ξ' u ω =
+      IsItoIntegral.elementaryValue s ξ u ω := fun u hu ω => by
+    rw [hV]; simp [hu.2]
+  have hiso := lintegral_elementaryIntegral_sq x hm hm0 hT' hmξ hmξ2
+  rw [hml] at hiso
+  have hcongr : ∀ ω, ∫⁻ u in Ioc 0 t,
+      ‖IsItoIntegral.elementaryValue (fun j => min (s j) t) ξ' u ω‖ₑ ^ 2 =
+      ∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2 := fun ω =>
+    setLIntegral_congr_fun measurableSet_Ioc fun u hu => by rw [hVeq u hu ω]
+  simp_rw [hcongr] at hiso
+  have hfin : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2) ∂P < ∞ := by
+    rw [← hiso, ← eLpNorm_two_sq P _ hmem.aestronglyMeasurable]
+    exact ENNReal.pow_lt_top (MemLp.eLpNorm_lt_top hmem)
+  have hzero : ∀ ω, ∫⁻ u in Ioc 0 t,
+      ‖IsItoIntegral.elementaryValue (fun j => min (s j) t) ξ' u ω -
+        IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2 = 0 := fun ω => by
+    rw [setLIntegral_congr_fun measurableSet_Ioc (g := fun _ => 0)
+      fun u hu => by simp [hVeq u hu ω]]
+    simp
+  refine ⟨isProgressive_elementaryValue hξ, hIeq ▸ hmem, hfin, fun _ => k,
+    fun _ => fun j => min (s j) t, fun _ => ξ', fun _ => ⟨hm, hm0, hml⟩, fun _ => hmξ,
+    fun _ => hmξ2, ?_, ?_⟩
+  · simp only [hzero, lintegral_zero]
+    exact tendsto_const_nhds
+  · simp only [hIeq, sub_self, eLpNorm_zero]
+    exact tendsto_const_nhds
 
 /-- **Subgoal** (L2.E, Doob for elementary processes): for an adapted elementary `H` on a grid
 of `[0, T]`, `E sup_{t ≤ T} |∫_0^t H dB|² ≤ 4 E ∫_0^T |H|²`. -/
