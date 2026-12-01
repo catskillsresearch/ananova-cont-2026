@@ -2998,8 +2998,12 @@ theorem heatSemigroup_ofReal_eq {t : ℝ} (ht : 0 < t) {w : Rd d → ℝ} (hw : 
     (hw0 : 0 ≤ᵐ[volume] w) (y : Rd d) :
     heatSemigroup d t (fun x => ENNReal.ofReal (w x)) y =
       ENNReal.ofReal (∫ z, heatKernel d t (z - y) * w z) := by
-  have := @integrable_heatKernel_mul_of_memLp
-  sorry
+  have hint := integrable_heatKernel_mul_of_memLp ht hw y
+  have hnn : 0 ≤ᵐ[volume] fun z => heatKernel d t (z - y) * w z :=
+    hw0.mono fun z hz => mul_nonneg (heatKernel_nonneg t ht _) hz
+  rw [ofReal_integral_eq_lintegral_ofReal hint hnn, heatSemigroup]
+  refine lintegral_congr_ae (hw0.mono fun z hz => ?_)
+  simp only [ENNReal.ofReal_mul (heatKernel_nonneg t ht _)]
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
