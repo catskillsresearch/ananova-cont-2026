@@ -1,40 +1,76 @@
 {
- "updated": "2026-12-01T04:26:56Z",
+ "updated": "2026-12-01T04:27:35Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 27,
+   "T2": 2,
+   "T3": 29,
    "T4": 25,
    "T5": 4
   },
   "blocked": {
    "T1": 1,
    "T2": 13,
-   "T3": 38,
+   "T3": 33,
    "T4": 36,
    "T5": 31
   }
  },
  "open": [
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
-   "score": 37.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "50 tokens; 2 binders; cites 4",
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+   "score": 32.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "14 tokens; 0 binders; cites 5",
    "features": {
-    "tokens": 50,
-    "binders": 2,
-    "uses": 4,
+    "tokens": 14,
+    "binders": 0,
+    "uses": 5,
     "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 not implied, N3.4: `|D^k F(x"
+   "paper": "subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+   "score": 34.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "55 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 55,
+    "binders": 2,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
+   "score": 35.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "63 tokens; 2 binders; cites 3",
+   "features": {
+    "tokens": 63,
+    "binders": 2,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
@@ -125,6 +161,42 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
+   "score": 40.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "43 tokens; 2 binders; cites 5",
+   "features": {
+    "tokens": 43,
+    "binders": 2,
+    "uses": 5,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "score": 43.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "60 tokens; 2 binders; cites 5",
+   "features": {
+    "tokens": 60,
+    "binders": 2,
+    "uses": 5,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
@@ -1167,15 +1239,15 @@
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
-   "score": 29.0,
+   "score": 27.5,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "6 tokens; 0 binders; cites 3; 4 more unfinished underneath",
+   "reason": "6 tokens; 0 binders; cites 3; 3 more unfinished underneath",
    "features": {
     "tokens": 6,
     "binders": 0,
     "uses": 3,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1200,6 +1272,24 @@
     "light": false
    },
    "paper": "subgoal of P53.C, before `τ_R` the path stays in `B̄_R`"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
+   "score": 29.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "43 tokens; 1 binders; cites 2; 2 more unfinished underneath",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 2,
+    "deep": 2,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -1238,24 +1328,6 @@
    "paper": "subgoal of P53.C, `1_{u ≤ τ_R}` is progressive"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
-   "score": 31.2,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "43 tokens; 1 binders; cites 2; 3 more unfinished underneath",
-   "features": {
-    "tokens": 43,
-    "binders": 1,
-    "uses": 2,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero",
    "score": 32.0,
    "tier": "T2",
@@ -1272,24 +1344,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
-   "score": 32.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "14 tokens; 0 binders; cites 5",
-   "features": {
-    "tokens": 14,
-    "binders": 0,
-    "uses": 5,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0`"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
@@ -1310,34 +1364,34 @@
    "paper": "subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4`"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
-   "score": 34.2,
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "score": 33.8,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "55 tokens; 2 binders; cites 3",
+   "reason": "5 tokens; 0 binders; cites 7; 2 more unfinished underneath",
    "features": {
-    "tokens": 55,
-    "binders": 2,
-    "uses": 3,
-    "deep": 0,
+    "tokens": 5,
+    "binders": 0,
+    "uses": 7,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x"
+   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
    "score": 34.3,
    "tier": "T2",
    "tierName": "easy",
-   "reason": "8 tokens; 0 binders; cites 2; 13 more unfinished underneath",
+   "reason": "8 tokens; 0 binders; cites 2; 12 more unfinished underneath",
    "features": {
     "tokens": 8,
     "binders": 0,
     "uses": 2,
-    "deep": 13,
+    "deep": 12,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1364,40 +1418,22 @@
    "paper": "subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc`"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
-   "score": 35.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "5 tokens; 0 binders; cites 7; 3 more unfinished underneath",
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
+   "score": 34.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "11 tokens; 0 binders; cites 7; 2 more unfinished underneath",
    "features": {
-    "tokens": 5,
+    "tokens": 11,
     "binders": 0,
     "uses": 7,
-    "deep": 3,
+    "deep": 2,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10}"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
-   "score": 35.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "63 tokens; 2 binders; cites 3",
-   "features": {
-    "tokens": 63,
-    "binders": 2,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x"
+   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -1416,24 +1452,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5`"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
-   "score": 36.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "11 tokens; 0 binders; cites 7; 3 more unfinished underneath",
-   "features": {
-    "tokens": 11,
-    "binders": 0,
-    "uses": 7,
-    "deep": 3,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10}"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
@@ -1488,24 +1506,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
-   "score": 40.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "43 tokens; 2 binders; cites 5",
-   "features": {
-    "tokens": 43,
-    "binders": 2,
-    "uses": 5,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}`"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv",
@@ -1616,24 +1616,6 @@
    "paper": "subgoal of L2.M, the isometry for the `L²` integral"
   },
   {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
-   "score": 43.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "60 tokens; 2 binders; cites 5",
-   "features": {
-    "tokens": 60,
-    "binders": 2,
-    "uses": 5,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}`"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
    "score": 43.3,
    "tier": "T3",
@@ -1670,6 +1652,24 @@
    "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
+   "score": 43.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "11 tokens; 0 binders; cites 5; 8 more unfinished underneath",
+   "features": {
+    "tokens": 11,
+    "binders": 0,
+    "uses": 5,
+    "deep": 8,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
+  },
+  {
    "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
    "score": 44.7,
    "tier": "T3",
@@ -1686,24 +1686,6 @@
     "light": false
    },
    "paper": "subgoal of L2.M, martingale property"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
-   "score": 45.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "11 tokens; 0 binders; cites 5; 9 more unfinished underneath",
-   "features": {
-    "tokens": 11,
-    "binders": 0,
-    "uses": 5,
-    "deep": 9,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10}"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
@@ -2763,6 +2745,46 @@
    "paper": "subgoal of Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent"
   },
   {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
+   "score": 75.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 2 binders; cites 5; heavy: Gagliardo",
+   "features": {
+    "tokens": 73,
+    "binders": 2,
+    "uses": 5,
+    "deep": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
+   "score": 75.2,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "73 tokens; 2 binders; cites 6; heavy: Gagliardo",
+   "features": {
+    "tokens": 73,
+    "binders": 2,
+    "uses": 6,
+    "deep": 0,
+    "heavy": [
+     "Gagliardo"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive",
    "score": 75.3,
    "tier": "T5",
@@ -2883,46 +2905,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
-   "score": 76.7,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "73 tokens; 2 binders; cites 5; 1 more unfinished underneath; heavy: Gagliardo",
-   "features": {
-    "tokens": 73,
-    "binders": 2,
-    "uses": 5,
-    "deep": 1,
-    "heavy": [
-     "Gagliardo"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p"
-  },
-  {
-   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
-   "score": 76.7,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "73 tokens; 2 binders; cites 6; 1 more unfinished underneath; heavy: Gagliardo",
-   "features": {
-    "tokens": 73,
-    "binders": 2,
-    "uses": 6,
-    "deep": 1,
-    "heavy": [
-     "Gagliardo"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",

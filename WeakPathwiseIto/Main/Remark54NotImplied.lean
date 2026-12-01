@@ -338,10 +338,65 @@ theorem contDiffOn_counterexample :
 theorem norm_iteratedFDeriv_counterexample_le (k : ℕ) (hk : k ≤ 3) :
     ∃ C : ℝ, ∀ x : Rd 10, x ≠ 0 →
       ‖iteratedFDeriv ℝ k counterexample x‖ ≤ C * ‖x‖ ^ (-4 - (k : ℝ)) := by
-  have := @norm_iteratedFDeriv_rpow_norm_le
-  have := @contDiffOn_counterexample
-  have := @counterexample_eq_zero
-  sorry
+  have hbump : ∀ i : ℕ, ∃ M : ℝ, ∀ x : Rd 10,
+      ‖iteratedFDeriv ℝ i (fun y : Rd 10 => bump y) x‖ ≤ M := fun i =>
+    ((bump.contDiff (n := (⊤ : ℕ∞))).continuous_iteratedFDeriv
+      (by exact_mod_cast le_top)).bounded_above_of_compact_support
+      (bump.hasCompactSupport.iteratedFDeriv i)
+  choose M hM using hbump
+  choose Cr hCr using fun j : ℕ => norm_iteratedFDeriv_rpow_norm_le (d := 10) 4 j
+  set C : ℝ := ∑ i ∈ Finset.range (k + 1),
+    (k.choose i : ℝ) * (max (M i) 0 * max (Cr (k - i)) 0 * 8) with hC
+  have hC0 : 0 ≤ C := Finset.sum_nonneg fun i _ => by positivity
+  refine ⟨C, fun x hx => ?_⟩
+  have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx
+  by_cases h2 : 2 < ‖x‖
+  · have hnot : x ∉ tsupport counterexample := by
+      intro hmem
+      have h1 : tsupport counterexample ⊆ tsupport (fun y : Rd 10 => bump y) :=
+        tsupport_mul_subset_left
+      have := h1 hmem
+      rw [bump.tsupport_eq] at this
+      simp [bump] at this
+      linarith
+    have : iteratedFDeriv ℝ k counterexample x = 0 := by
+      by_contra hne
+      exact hnot (support_iteratedFDeriv_subset k hne)
+    rw [this, norm_zero]
+    positivity
+  replace h2 : ‖x‖ ≤ 2 := not_lt.1 h2
+  have hs : IsOpen ({0}ᶜ : Set (Rd 10)) := isOpen_compl_singleton
+  have hxs : x ∈ ({0}ᶜ : Set (Rd 10)) := hx
+  have hf : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y : Rd 10 => bump y) {0}ᶜ :=
+    bump.contDiff.contDiffOn
+  have hg : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y : Rd 10 => ‖y‖ ^ (-(4 : ℝ))) {0}ᶜ :=
+    fun y hy => (contDiffAt_rpow_norm 4 hy).contDiffWithinAt
+  have hL := norm_iteratedFDerivWithin_mul_le hf hg hs.uniqueDiffOn hxs
+    (n := k) (by exact_mod_cast le_top)
+  have hcx : counterexample = fun y : Rd 10 => bump y * ‖y‖ ^ (-(4 : ℝ)) := rfl
+  rw [← hcx, iteratedFDerivWithin_of_isOpen k hs hxs] at hL
+  refine hL.trans ?_
+  rw [hC, Finset.sum_mul]
+  refine Finset.sum_le_sum fun i hi => ?_
+  have hik : i ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+  rw [iteratedFDerivWithin_of_isOpen i hs hxs, iteratedFDerivWithin_of_isOpen (k - i) hs hxs]
+  have b1 := (hM i x).trans (le_max_left _ 0)
+  have b2 := (hCr (k - i) x hx).trans
+    (mul_le_mul_of_nonneg_right (le_max_left _ 0) (Real.rpow_nonneg hxpos.le _))
+  have hpow : ‖x‖ ^ (-4 - ((k - i : ℕ) : ℝ)) ≤ 8 * ‖x‖ ^ (-4 - (k : ℝ)) := by
+    rw [Nat.cast_sub hik, show -4 - ((k : ℝ) - i) = (-4 - k) + i by ring,
+      Real.rpow_add hxpos, Real.rpow_natCast, mul_comm]
+    refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hxpos.le _)
+    calc ‖x‖ ^ i ≤ 2 ^ i := pow_le_pow_left₀ hxpos.le h2 i
+      _ ≤ 2 ^ 3 := pow_le_pow_right₀ (by norm_num) (hik.trans hk)
+      _ = 8 := by norm_num
+  calc (k.choose i : ℝ) * ‖iteratedFDeriv ℝ i (fun y : Rd 10 => bump y) x‖ *
+        ‖iteratedFDeriv ℝ (k - i) (fun y : Rd 10 => ‖y‖ ^ (-(4 : ℝ))) x‖
+      ≤ (k.choose i : ℝ) * max (M i) 0 * (max (Cr (k - i)) 0 * ‖x‖ ^ (-4 - ((k - i : ℕ) : ℝ))) := by
+        gcongr
+    _ ≤ (k.choose i : ℝ) * max (M i) 0 * (max (Cr (k - i)) 0 * (8 * ‖x‖ ^ (-4 - (k : ℝ)))) := by
+        gcongr
+    _ = _ := by ring
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.5: `|∇F(x)| = 4 |x|^{-5}` on `B_1 \ {0}`). -/
 theorem norm_gradient_counterexample {x : Rd 10} (hx0 : x ≠ 0) (hx : ‖x‖ < 1) :
