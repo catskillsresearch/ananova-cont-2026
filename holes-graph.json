@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:18:11Z",
+ "updated": "2026-12-01T18:19:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 47,
  "counts": {
   "open": 24,
   "blocked": 30,
   "provisional": 11,
-  "done": 1141
+  "done": 1142
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 24,
   "blocked": 23,
   "provisional": 3,
-  "done": 1058
+  "done": 1059
  },
  "untagged": [],
  "legend": {
@@ -6275,7 +6275,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 75
+    "theorem": 76
    },
    "paperGoal": false,
    "verified": false,
@@ -6289,6 +6289,7 @@
     "Bessel.HittingSteps::brownianHitting.P_eq_map_shift",
     "Bessel.HittingSteps::brownianHitting.ae_B_zero",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
+    "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
@@ -6537,6 +6538,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.ae_eq_zero_of_forall_le — subgoal of Thm 4.2.1 route, G3; Chebyshev (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "label": "ae_eventually_small_maximal",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c): if `∫ D_k² ≤ 16^{-k}`, then for a.e. `x`, eventually in `k`, both `D_k(x)` and the centred maximal function `M D_k(x)` are `≤ 2^{-k}`. Sketch: Chebyshev and O3.4c bound the measure of the exceptional set by `(1 + C) 4^{-k}`, which is summable.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.ae_eventually_small_maximal — subgoal of Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
@@ -44659,6 +44697,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "kind": "hard"
   },
@@ -48639,6 +48682,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "kind": "hard"
   },
@@ -52269,6 +52317,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "kind": "hard"
   },
@@ -52923,6 +52976,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -53371,6 +53429,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
@@ -55140,6 +55203,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
    "kind": "hard"
   },
   {
@@ -58939,6 +59007,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "kind": "hard"
   },
@@ -61460,6 +61533,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
    "kind": "hard"
   },
   {
@@ -77799,6 +77877,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "kind": "hard"
   },
@@ -91800,6 +91883,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "to": "Bessel.HittingSteps"
   },
@@ -91990,6 +92077,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.markov_property",
    "to": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",

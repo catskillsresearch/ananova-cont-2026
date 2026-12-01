@@ -1545,6 +1545,56 @@ theorem tendsto_heatSemigroup_of_approx {g : Rd d → ℝ≥0∞} (x : Rd d) {ψ
       _ = _ := by rw [add_assoc]
   exact tendsto_of_le_liminf_of_limsup_le hinf hsup
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c): if
+`∫ D_k² ≤ 16^{-k}`, then for a.e. `x`, eventually in `k`, both `D_k(x)` and the centred maximal
+function `M D_k(x)` are `≤ 2^{-k}`. Sketch: Chebyshev and O3.4c bound the measure of the
+exceptional set by `(1 + C) 4^{-k}`, which is summable. -/
+theorem ae_eventually_small_maximal {D : ℕ → Rd d → ℝ≥0∞} (hD : ∀ k, Measurable (D k))
+    (h2 : ∀ k, ∫⁻ z, D k z ^ 2 ≤ ENNReal.ofReal ((1 / 16 : ℝ) ^ k)) :
+    ∀ᵐ x, ∀ᶠ k in atTop, D k x ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ k) ∧
+      (⨆ r : ℝ, ⨆ (_ : 0 < r), (volume (Metric.ball x r))⁻¹ *
+        ∫⁻ z in Metric.ball x r, D k z) ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ k) := by
+  obtain ⟨C, hC, hmax⟩ := meas_maximal_gt_le (d := d)
+  set a : ℕ → ℝ≥0∞ := fun k => ENNReal.ofReal ((1 / 2 : ℝ) ^ k) with hadef
+  have ha0 : ∀ k, a k ≠ 0 := fun k => (ENNReal.ofReal_pos.2 (by positivity)).ne'
+  have ha2 : ∀ k, a k ^ 2 = ENNReal.ofReal ((1 / 4 : ℝ) ^ k) := fun k => by
+    rw [hadef, ← ENNReal.ofReal_pow (by positivity), ← pow_mul, mul_comm, pow_mul]
+    norm_num
+  have hq : ∀ k, (∫⁻ z, D k z ^ 2) / a k ^ 2 ≤ ENNReal.ofReal ((1 / 4 : ℝ) ^ k) := fun k => by
+    rw [ha2, ENNReal.div_le_iff (by rw [← ha2]; exact pow_ne_zero 2 (ha0 k))
+      ENNReal.ofReal_ne_top, ← ENNReal.ofReal_mul (by positivity), ← mul_pow,
+      show (1 / 4 : ℝ) * (1 / 4) = 1 / 16 by norm_num]
+    exact h2 k
+  set s : ℕ → Set (Rd d) := fun k => {x | a k < D k x} ∪ {x | a k < ⨆ r : ℝ, ⨆ (_ : 0 < r),
+    (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, D k z} with hsdef
+  have hs : ∀ k, volume (s k) ≤ (1 + C) * ENNReal.ofReal ((1 / 4 : ℝ) ^ k) := by
+    intro k
+    have hc1 : volume {x | a k < D k x} ≤ (∫⁻ z, D k z ^ 2) / a k ^ 2 := by
+      have hsub : {x | a k < D k x} ⊆ {x | a k ^ 2 ≤ D k x ^ 2} := fun x hx =>
+        show a k ^ 2 ≤ D k x ^ 2 from
+          pow_le_pow_left₀ zero_le (le_of_lt (show a k < D k x from hx)) 2
+      exact (measure_mono hsub).trans
+        (meas_ge_le_lintegral_div ((hD k).pow_const 2).aemeasurable
+          (pow_ne_zero 2 (ha0 k)) (by rw [ha2]; exact ENNReal.ofReal_ne_top))
+    have hc2 := hmax (D k) (hD k) (a k) (ha0 k)
+    rw [mul_div_assoc] at hc2
+    calc volume (s k) ≤ volume {x | a k < D k x} + volume {x | a k < ⨆ r : ℝ, ⨆ (_ : 0 < r),
+          (volume (Metric.ball x r))⁻¹ * ∫⁻ z in Metric.ball x r, D k z} := measure_union_le _ _
+      _ ≤ ENNReal.ofReal ((1 / 4 : ℝ) ^ k) + C * ENNReal.ofReal ((1 / 4 : ℝ) ^ k) := by
+          gcongr
+          · exact hc1.trans (hq k)
+          · exact hc2.trans (by gcongr; exact hq k)
+      _ = (1 + C) * ENNReal.ofReal ((1 / 4 : ℝ) ^ k) := by ring
+  have hsum : ∑' k, volume (s k) ≠ ⊤ := by
+    refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hs)
+    rw [ENNReal.tsum_mul_left, ← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity)
+      (summable_geometric_of_lt_one (by norm_num) (by norm_num))]
+    exact ENNReal.mul_ne_top (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, hC⟩) ENNReal.ofReal_ne_top
+  filter_upwards [ae_eventually_notMem hsum] with x hx
+  filter_upwards [hx] with k hk
+  simp only [hsdef, mem_union, mem_setOf_eq, not_or, not_lt] at hk
+  exact hk
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
 `t ↓ 0` for `f ∈ L²` (true for continuous compactly supported `φ` (O3.4a); density of such `φ`
 in `L²` with the maximal bounds O3.4b, O3.4c controls `limsup |P_t f - f|`). -/
