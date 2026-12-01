@@ -590,7 +590,10 @@ theorem isPavingAnalytic_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : ℝ) 
 `countableInfClosure` of the closed paving). -/
 theorem isClosed_of_mem_countableInfClosure {X : Type*} [TopologicalSpace X] {t : Set X}
     (ht : t ∈ countableInfClosure {F : Set X | IsClosed F}) : IsClosed t := by
-  sorry
+  rw [mem_countableInfClosure_iff_iInf] at ht
+  obtain ⟨u, hu, rfl⟩ := ht
+  exact isClosed_iInter hu
+
 
 /-- **Subgoal** (P1.5; capacitability in a ball): if the trace `A ∩ closedBall 0 R` of a Borel
 `A` has positive capacity, `A` contains a compact set of positive capacity. Sketch: Choquet's
