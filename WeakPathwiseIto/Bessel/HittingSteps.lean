@@ -3892,16 +3892,41 @@ theorem memLp_two_of_energyOne_lt_top {w : Rd d → ℝ} {W : Rd d → Rd d}
   · simpa using h2
   · exact hm
 
+/-- **Subgoal** (Thm 4.2.1 route, O5.1; infinite-energy case): the constant `⊤` is
+`1`-excessive (constant, hence lower semicontinuous; `e^{-t} P_t ⊤ ≤ ⊤` trivially). -/
+theorem isOneExcessive_top : IsOneExcessive (fun _ : Rd d => (⊤ : ℝ≥0∞)) := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O5.2): the `L²` part of the energy bounds the square integral
+of the positive part, `∫ (w⁺)² ≤ 𝓔_1(w,w)` (`ofReal w ≤ ‖w‖ₑ`, and the gradient term is
+`≥ 0`). -/
+theorem lintegral_ofReal_sq_le_energyOne (w : Rd d → ℝ) (W : Rd d → Rd d) :
+    ∫⁻ x, ENNReal.ofReal (w x) ^ 2 ≤ energyOne w W := by
+  sorry
+
+/-- **Subgoal** (Thm 4.2.1 route, O5.3; a.e. versions have the same square integral): if
+`v = ofReal ∘ w` a.e. then `∫ v² = ∫ (w⁺)²` (`lintegral_congr_ae`). -/
+theorem lintegral_sq_eq_of_ae_eq {v : Rd d → ℝ≥0∞} {w : Rd d → ℝ}
+    (h : v =ᵐ[volume] fun x => ENNReal.ofReal (w x)) :
+    ∫⁻ x, v x ^ 2 = ∫⁻ x, ENNReal.ofReal (w x) ^ 2 := by
+  sorry
+
 /-- **Subgoal** (Thm 4.2.1 route, O5): every `u` with `u ≥ 1` a.e. on the open `U` has a
 `1`-excessive majorant `v ≥ 1` on `U` with `∫ v² ≤ 𝓔_1(u,u)`. -/
 theorem exists_isOneExcessive_majorant {U : Set (Rd d)} (hU : IsOpen U) {u : Rd d → ℝ}
     {G : Rd d → Rd d} (hG : IsWeakGradient u G) (hu : ∀ᵐ x ∂volume.restrict U, 1 ≤ u x) :
     ∃ v : Rd d → ℝ≥0∞, IsOneExcessive v ∧ (∀ x ∈ U, 1 ≤ v x) ∧
       ∫⁻ x, v x ^ 2 ≤ energyOne u G := by
+  -- Sketch: if `𝓔_1(u,u) = ⊤` take `v = ⊤` (O5.1). Otherwise take the obstacle minimizer `w`
+  -- (O1), which is a.e. supermedian (O2) and in `L²` (O4), and its excessive version `v` (O3);
+  -- then `∫ v² = ∫ (w⁺)² ≤ 𝓔_1(w,w) ≤ 𝓔_1(u,u)` (O5.3, O5.2).
+  have := @isOneExcessive_top
   have := @exists_energy_minimizer
   have := @minimizer_supermedian
   have := @exists_isOneExcessive_version
   have := @memLp_two_of_energyOne_lt_top
+  have := @lintegral_sq_eq_of_ae_eq
+  have := @lintegral_ofReal_sq_le_energyOne
   sorry
 
 /-! ### G: assembly -/
