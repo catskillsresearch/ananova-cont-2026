@@ -1,23 +1,41 @@
 {
- "updated": "2026-12-01T12:30:24Z",
+ "updated": "2026-12-01T12:33:51Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 2,
-   "T3": 10,
-   "T4": 15,
-   "T5": 1
+   "T1": 1,
+   "T2": 7,
+   "T3": 12,
+   "T4": 17,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 8,
-   "T4": 14,
-   "T5": 11
+   "T3": 9,
+   "T4": 13,
+   "T5": 14
   }
  },
  "open": [
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone",
+   "score": 8.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "51 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 51,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970 [9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch: `≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j"
+  },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one",
    "score": 22.8,
@@ -37,6 +55,42 @@
    "paper": "subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top",
+   "score": 24.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "66 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]: a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one",
+   "score": 24.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "54 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 54,
+    "binders": 1,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S7, the outer step: a `(2,1"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
    "tier": "T2",
@@ -53,6 +107,60 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.energy_le_liminf",
+   "score": 27.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 78,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]: the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_exhaustion",
+   "score": 29.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "74 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 74,
+    "binders": 5,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
+   "score": 31.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "101 tokens; 3 binders; cites 0",
+   "features": {
+    "tokens": 101,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]: probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and the portmanteau theorem keep the limit on `L`"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -89,6 +197,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin",
+   "score": 44.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "144 tokens; 7 binders; cites 0",
+   "features": {
+    "tokens": 144,
+    "binders": 7,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -163,6 +289,24 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2; Markovian contraction"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin",
+   "score": 52.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "184 tokens; 8 binders; cites 0",
+   "features": {
+    "tokens": 184,
+    "binders": 8,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9], first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -264,25 +408,45 @@
    "paper": "subgoal of Thm 4.2.1 route, E5"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one",
-   "score": 56.2,
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+   "score": 58.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "37 tokens; 0 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "reason": "48 tokens; 0 binders; cites 0; heavy: AM71; cites literature/standard",
    "features": {
-    "tokens": 37,
+    "tokens": 48,
     "binders": 0,
     "uses": 0,
     "deep": 0,
     "heavy": [
-     "Hausdorff",
      "AM71"
     ],
     "cite": true,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of [AM71], `(2,1"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing, `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "score": 58.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "43 tokens; 1 binders; cites 0; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71",
+     "Tonelli and the Gaussian"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
@@ -424,6 +588,27 @@
    "paper": "subgoal of Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
+   "score": 66.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "81 tokens; 2 binders; cites 0; heavy: AM71, duality; cites literature/standard",
+   "features": {
+    "tokens": 81,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71",
+     "duality"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "score": 67.2,
    "tier": "T4",
@@ -484,25 +669,24 @@
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one",
-   "score": 71.5,
+   "id": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
+   "score": 72.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "93 tokens; 4 binders; cites 0; heavy: Hausdorff, AM71; cites literature/standard",
+   "reason": "101 tokens; 4 binders; cites 0; heavy: AM71; cites literature/standard",
    "features": {
-    "tokens": 93,
+    "tokens": 101,
     "binders": 4,
     "uses": 0,
     "deep": 0,
     "heavy": [
-     "Hausdorff",
      "AM71"
     ],
     "cite": true,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of [AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content comparison: a `(2,1"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -543,6 +727,46 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_cone_partition",
+   "score": 76.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "93 tokens; 7 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 93,
+    "binders": 7,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71] Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3` with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch: cover the unit sphere by finitely many caps of angular radius `π/6` (compactness"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
+   "score": 80.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "157 tokens; 3 binders; cites 0; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 157,
+    "binders": 3,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
@@ -691,6 +915,24 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
+   "score": 49.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "151 tokens; 7 binders; cites 1",
+   "features": {
+    "tokens": 151,
+    "binders": 7,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
@@ -861,26 +1103,6 @@
    "paper": "subgoal of Appendix C proof of Theorem 5.2, [AM71]"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
-   "score": 63.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "0 tokens; 0 binders; cites 3; 1 more unfinished underneath; heavy: AM71; cites literature/standard",
-   "features": {
-    "tokens": 0,
-    "binders": 0,
-    "uses": 3,
-    "deep": 1,
-    "heavy": [
-     "AM71"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, [AM71]"
-  },
-  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -980,12 +1202,12 @@
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 28 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 43 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 28,
+    "deep": 43,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1099,12 +1321,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 26 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 41 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 26,
+    "deep": 41,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1113,16 +1335,36 @@
    "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
+   "score": 85.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "88 tokens; 6 binders; cites 3; heavy: AM71; cites literature/standard",
+   "features": {
+    "tokens": 88,
+    "binders": 6,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [
+     "AM71"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 26 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 41 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 26,
+    "deep": 41,
     "heavy": [
      "estimate (3"
     ],
@@ -1133,16 +1375,57 @@
    "paper": "subgoal of Lemma B.2, first claim"
   },
   {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
+   "score": 92.5,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "36 tokens; 2 binders; cites 5; 9 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+   "features": {
+    "tokens": 36,
+    "binders": 2,
+    "uses": 5,
+    "deep": 9,
+    "heavy": [
+     "AM71",
+     "equilibrium"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+   "score": 95.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "147 tokens; 6 binders; cites 5; 1 more unfinished underneath; heavy: equilibrium",
+   "features": {
+    "tokens": 147,
+    "binders": 6,
+    "uses": 5,
+    "deep": 1,
+    "heavy": [
+     "equilibrium"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman"
+  },
+  {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 24 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 40 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 24,
+    "deep": 40,
     "heavy": [
      "AM71"
     ],
@@ -1157,12 +1440,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 30 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 45 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 30,
+    "deep": 45,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -1175,12 +1458,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 32 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 47 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 32,
+    "deep": 47,
     "heavy": [
      "Itô integral"
     ],

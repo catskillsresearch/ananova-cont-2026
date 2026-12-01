@@ -320,12 +320,6 @@ theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
     simpa using this
   exact le_antisymm (ge_of_tendsto' hlim hbound) bot_le
 
-/-- **Subgoal** ([AM71], `(2,1)`-null sets are `𝓗^{d-2}`-null for `d ≥ 3`: for `p = 1` the
-capacity `B_{2,1}` is comparable to the Hausdorff content `𝓗^{d-2}_∞`). -/
-theorem hausdorff_null_of_two_one (hd : 3 ≤ d) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
-    μH[(d : ℝ) - 2] S = 0 := by
-  sorry
-
 /-- **Subgoal** ([AM71], `(2,p)`-null sets, `p > 1`, are `𝓗^s`-null for every `s > d - 2p`, in
 particular `𝓗^{d-2}`-null for `d ≥ 3`). -/
 theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
@@ -685,240 +679,6 @@ theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
     (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))
   simp
 
-/-- **Subgoal** ([AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content
-comparison: a `(2,1)`-null set of `ℝ²` has zero Hausdorff content for the gauge
-`1/g_2(r) ~ (log(1/r))⁻¹`, i.e. it has countable covers by balls of radii `r_n ≤ 1/2` with
-`∑ (log(1/r_n))⁻¹` arbitrarily small). -/
-theorem exists_cover_log_of_isNull_two_one {S : Set (Rd 2)} (h : IsNull 2 2 1 S) {ε : ℝ}
-    (hε : 0 < ε) :
-    ∃ (c : ℕ → Rd 2) (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n ≤ 1 / 2) ∧
-      S ⊆ ⋃ n, Metric.closedBall (c n) (r n) ∧
-      ∑' n, ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ < ENNReal.ofReal ε := by
-  sorry
-
-/-- **Subgoal** ([AM71] in dimension 2, L4.3: `g_1(z) ≥ c₀/|z|` for `0 < |z| ≤ 2` in `ℝ²`). -/
-theorem besselKernel_one_ge_inv : ∃ c₀ : ℝ, 0 < c₀ ∧
-    ∀ z : Rd 2, z ≠ 0 → ‖z‖ ≤ 2 → c₀ / ‖z‖ ≤ besselKernel 2 1 z := by
-  set K : ℝ := ((4 * Real.pi) ^ ((1 : ℝ) / 2) * Real.Gamma ((1 : ℝ) / 2))⁻¹ *
-    Real.pi ^ (((1 : ℝ) - ((2 : ℕ) : ℝ)) / 2) with hK_def
-  have hK : 0 < K := mul_pos (inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
-    (Real.Gamma_pos_of_pos (by norm_num)))) (Real.rpow_pos_of_pos Real.pi_pos _)
-  refine ⟨K * (Real.exp (-3) / 2), by positivity, fun z hz hz2 => ?_⟩
-  have hm := besselKernel.mul_eq_integral (d := 2) (α := 1) hz
-  have e1 : ((2 : ℕ) : ℝ) - 1 = 1 := by norm_num
-  rw [e1, Real.rpow_one] at hm
-  have hr : 0 < ‖z‖ := norm_pos_iff.2 hz
-  set r := ‖z‖ with hr_def
-  set F : ℝ → ℝ := fun u => Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) *
-    u ^ ((1 : ℝ) / 2 - 1) with hF
-  have hFnn : ∀ u, 0 < u → 0 ≤ F u := fun u hu => by
-    simp only [hF]; exact mul_nonneg (by positivity) (Real.rpow_nonneg hu.le _)
-  have hInt : IntegrableOn F (Ioi 0) := by
-    refine Integrable.mono' (Real.GammaIntegral_convergent (s := 1 / 2) (by norm_num))
-      (show Measurable F by simp only [hF]; fun_prop).aestronglyMeasurable ?_
-    filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
-    have hu' : (0 : ℝ) < u := hu
-    rw [Real.norm_of_nonneg (hFnn u hu')]
-    simp only [hF]
-    have h1 : Real.exp (-r ^ 2 / (4 * u)) ≤ 1 :=
-      Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by nlinarith) (by positivity))
-    have h2 := Real.rpow_nonneg hu'.le ((1 : ℝ) / 2 - 1)
-    have h3 := (Real.exp_pos (-u)).le
-    calc Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ ((1 : ℝ) / 2 - 1)
-        ≤ Real.exp (-u) * 1 * u ^ ((1 : ℝ) / 2 - 1) := by gcongr
-      _ = Real.exp (-u) * u ^ ((1 : ℝ) / 2 - 1) := by ring
-  have hsub : Icc (1 : ℝ) 2 ⊆ Ioi 0 := fun u hu => lt_of_lt_of_le one_pos hu.1
-  have hlow : ∀ u ∈ Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ F u := by
-    intro u hu
-    have hu0 : 0 < u := hsub hu
-    simp only [hF]
-    have h1 : Real.exp (-2) ≤ Real.exp (-u) := Real.exp_le_exp.2 (by linarith [hu.2])
-    have h2 : Real.exp (-1) ≤ Real.exp (-r ^ 2 / (4 * u)) := by
-      apply Real.exp_le_exp.2
-      rw [neg_div, neg_le_neg_iff, div_le_iff₀ (by positivity)]
-      nlinarith [hu.1, norm_nonneg z]
-    have h3 : (2 : ℝ) ^ ((1 : ℝ) / 2 - 1) ≤ u ^ ((1 : ℝ) / 2 - 1) :=
-      Real.rpow_le_rpow_of_nonpos hu0 hu.2 (by norm_num)
-    have h4 : (1 : ℝ) / 2 ≤ (2 : ℝ) ^ ((1 : ℝ) / 2 - 1) := by
-      have := Real.rpow_le_rpow_of_exponent_le (x := 2) (by norm_num)
-        (show (-1 : ℝ) ≤ 1 / 2 - 1 by norm_num)
-      rw [Real.rpow_neg_one] at this
-      linarith
-    have h5 : Real.exp (-3) = Real.exp (-2) * Real.exp (-1) := by
-      rw [← Real.exp_add]; norm_num
-    rw [h5]
-    calc Real.exp (-2) * Real.exp (-1) / 2 = Real.exp (-2) * Real.exp (-1) * (1 / 2) := by ring
-      _ ≤ Real.exp (-u) * Real.exp (-r ^ 2 / (4 * u)) * u ^ ((1 : ℝ) / 2 - 1) := by
-        gcongr
-        exact h4.trans h3
-  have hI : Real.exp (-3) / 2 ≤ ∫ u in Ioi 0, F u := by
-    have hstep1 : ∫ u in Icc (1 : ℝ) 2, F u ≤ ∫ u in Ioi 0, F u :=
-      setIntegral_mono_set hInt
-        (by filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu; exact hFnn u hu)
-        (Eventually.of_forall hsub)
-    have hstep2 : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 ≤ ∫ u in Icc (1 : ℝ) 2, F u :=
-      setIntegral_mono_on (continuousOn_const.integrableOn_compact isCompact_Icc)
-        (hInt.mono_set hsub) measurableSet_Icc hlow
-    have hval : ∫ u in Icc (1 : ℝ) 2, Real.exp (-3) / 2 = Real.exp (-3) / 2 := by
-      simp; norm_num
-    linarith
-  have hm' : r * besselKernel 2 1 z = K * ∫ u in Ioi 0, F u := by rw [hm, hK_def]
-  have hKI := mul_le_mul_of_nonneg_left hI hK.le
-  rw [div_le_iff₀ hr]
-  linarith [hm', hKI]
-
-/-- **Subgoal** ([AM71] in dimension 2, L4.4: small balls have `(1,2)`-capacity
-`≲ (log(1/r))⁻¹`, tested with `h = (π c₀ log(1/r))⁻¹ |y - c|⁻¹ 1_{r ≤ |y - c| ≤ 1}`). -/
-theorem besselCapacity_closedBall_le_log : ∃ C : ℝ, 0 < C ∧
-    ∀ (c : Rd 2) (r : ℝ), 0 < r → r ≤ 1 / 2 →
-      besselCapacity 2 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * (Real.log r⁻¹)⁻¹) := by
-  obtain ⟨c₀, hc₀, hg⟩ := besselKernel_one_ge_inv
-  refine ⟨2 / (Real.pi * c₀ ^ 2), by positivity, fun c r hr hr2 => ?_⟩
-  have hr1 : r < 1 := by linarith
-  set L : ℝ := Real.log r⁻¹ with hLdef
-  have hL : 0 < L := Real.log_pos ((one_lt_inv₀ hr).2 hr1)
-  set A : ℝ := (c₀ * Real.pi * L)⁻¹ with hAdef
-  have hA : 0 < A := by positivity
-  -- the annulus integral `∫_{r < |w| ≤ 1} |w|⁻² dw = 2π log(1/r)`
-  have hJ : ∫ w : Rd 2, (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) ‖w‖ =
-      2 * Real.pi * L := by
-      rw [integral_fun_norm_addHaar volume (fun s : ℝ => (Ioc r 1).indicator (fun s => s⁻¹ ^ 2) s)]
-      have hdim : Module.finrank ℝ (Rd 2) = 2 := finrank_euclideanSpace_fin
-      have hball : volume.real (Metric.ball (0 : Rd 2) 1) = Real.pi := by
-        simp [Measure.real, Real.pi_pos.le]
-      have hI : ∫ y in Ioi (0 : ℝ), y ^ (2 - 1) • (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) y =
-          Real.log r⁻¹ := by
-        have : (fun y : ℝ => y ^ (2 - 1) • (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) y) =
-            (Ioc r 1).indicator (fun s : ℝ => s⁻¹) := by
-          funext y
-          by_cases hy : y ∈ Ioc r 1
-          · have hy0 : y ≠ 0 := (hr.trans hy.1).ne'
-            simp [indicator_of_mem hy]; field_simp
-          · simp [indicator_of_notMem hy]
-        rw [this, setIntegral_indicator measurableSet_Ioc,
-          inter_eq_right.2 fun y (hy : y ∈ Ioc r 1) => mem_Ioi.2 (hr.trans hy.1),
-          ← intervalIntegral.integral_of_le hr1.le,
-          integral_inv_of_pos hr one_pos, one_div]
-      rw [hdim, hball, hI]
-      simp; rw [hLdef, Real.log_inv]; ring
-  set ψ : ℝ → ℝ := (Ioc r 1).indicator (fun s : ℝ => s⁻¹ ^ 2) with hψdef
-  set h : Rd 2 → ℝ := fun y => A * (Ioc r 1).indicator (fun s : ℝ => s⁻¹) ‖y - c‖ with hhdef
-  have hψm : Measurable ψ := (by fun_prop : Measurable fun s : ℝ => s⁻¹ ^ 2).indicator
-    measurableSet_Ioc
-  have hψ0 : ∀ s, 0 ≤ ψ s := fun s => indicator_nonneg (fun _ _ => by positivity) s
-  have hψI : Integrable (fun w : Rd 2 => ψ ‖w‖) volume := by
-    have hsupp : Function.support (fun w : Rd 2 => ψ ‖w‖) ⊆ Metric.closedBall 0 1 := by
-      intro w hw
-      by_contra hc
-      apply hw
-      have : ‖w‖ ∉ Ioc r 1 := fun h' => hc (by simpa using h'.2)
-      simp [hψdef, indicator_of_notMem this]
-    rw [← integrableOn_iff_integrable_of_support_subset hsupp]
-    refine Measure.integrableOn_of_bounded (M := r⁻¹ ^ 2) measure_closedBall_lt_top.ne
-      (hψm.comp measurable_norm).aestronglyMeasurable (ae_of_all _ fun w => ?_)
-    by_cases hw : ‖w‖ ∈ Ioc r 1
-    · have hw0 : 0 < ‖w‖ := hr.trans hw.1
-      simp only [hψdef, indicator_of_mem hw, Real.norm_eq_abs]
-      rw [abs_of_nonneg (by positivity)]
-      gcongr
-      exact hw.1.le
-    · simp [hψdef, indicator_of_notMem hw]; positivity
-  have hJc : ∫⁻ y, ENNReal.ofReal (ψ ‖y - c‖) = ENNReal.ofReal (2 * Real.pi * L) := by
-    rw [lintegral_sub_right_eq_self (fun w : Rd 2 => ENNReal.ofReal (ψ ‖w‖)) c, ← hJ,
-      ofReal_integral_eq_lintegral_ofReal hψI (ae_of_all _ fun w => hψ0 _)]
-  have hm : Measurable h := measurable_const.mul
-    (((by fun_prop : Measurable fun s : ℝ => s⁻¹).indicator measurableSet_Ioc).comp
-      (measurable_norm.comp (measurable_id.sub_const c)))
-  have h0 : 0 ≤ h := fun y => mul_nonneg hA.le
-    (indicator_nonneg (fun s (hs : s ∈ Ioc r 1) => inv_nonneg.2 (hr.le.trans hs.1.le)) _)
-  have hS : ∀ x ∈ Metric.closedBall c r, 1 ≤ BesselSpace.nonnegPotential 2 1 h x := by
-    intro x hx
-    rw [Metric.mem_closedBall, dist_eq_norm] at hx
-    unfold BesselSpace.nonnegPotential
-    simp only [one_ne_zero, ↓reduceIte]
-    have ha : 0 ≤ c₀ * A / 2 := by positivity
-    calc (1 : ℝ≥0∞) = ENNReal.ofReal (c₀ * A / 2) * ENNReal.ofReal (2 * Real.pi * L) := by
-          rw [← ENNReal.ofReal_mul ha, hAdef]
-          rw [show c₀ * (c₀ * Real.pi * L)⁻¹ / 2 * (2 * Real.pi * L) = 1 by
-            field_simp]
-          simp
-      _ = ∫⁻ y, ENNReal.ofReal (c₀ * A / 2 * ψ ‖y - c‖) := by
-          rw [← hJc, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-          congr 1; funext y; rw [ENNReal.ofReal_mul ha]
-      _ ≤ _ := lintegral_mono fun y => ?_
-    rw [mul_comm (ENNReal.ofReal _), ← ENNReal.ofReal_mul (h0 y)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    by_cases hy : ‖y - c‖ ∈ Ioc r 1
-    · set s := ‖y - c‖ with hsdef
-      have hs0 : 0 < s := hr.trans hy.1
-      have hxy : ‖x - y‖ ≤ 2 * s := by
-        have := norm_sub_le_norm_sub_add_norm_sub x c y
-        rw [norm_sub_rev c y] at this; linarith [hy.1]
-      have hxy0 : 0 < ‖x - y‖ := by
-        have := norm_sub_le_norm_sub_add_norm_sub y x c
-        rw [norm_sub_rev y x] at this; linarith [hy.1]
-      have hne : x - y ≠ 0 := norm_pos_iff.1 hxy0
-      have hhy : h y = A * s⁻¹ := by simp [hhdef, ← hsdef, indicator_of_mem hy]
-      simp only [hψdef, indicator_of_mem hy, hhy]
-      calc c₀ * A / 2 * s⁻¹ ^ 2 = c₀ / (2 * s) * (A * s⁻¹) := by field_simp
-        _ ≤ c₀ / ‖x - y‖ * (A * s⁻¹) := by gcongr
-        _ ≤ besselKernel 2 1 (x - y) * (A * s⁻¹) := by
-            gcongr; exact hg _ hne (by linarith [hy.2])
-        _ = A * s⁻¹ * besselKernel 2 1 (x - y) := mul_comm _ _
-    · simp [hψdef, hhdef, indicator_of_notMem hy]
-  refine (iInf_le_of_le h (iInf_le_of_le hm (iInf_le_of_le h0 (iInf_le_of_le hS ?_))))
-  refine le_of_eq ?_
-  have hp : eLpNorm h 2 volume ^ (2 : ℝ≥0∞).toReal = ∫⁻ y, ‖h y‖ₑ ^ (2 : ℝ) := by
-    simpa using eLpNorm_nnreal_pow_eq_lintegral (μ := volume) (p := 2) two_ne_zero
-      hm.aestronglyMeasurable
-  rw [hp]
-  have hpt : ∀ y, ‖h y‖ₑ ^ (2 : ℝ) = ENNReal.ofReal (A ^ 2) * ENNReal.ofReal (ψ ‖y - c‖) := by
-    intro y
-    rw [Real.enorm_of_nonneg (h0 y), ENNReal.ofReal_rpow_of_nonneg (h0 y) (by norm_num),
-      ← ENNReal.ofReal_mul (by positivity)]
-    congr 1
-    rw [Real.rpow_two]
-    by_cases hy : ‖y - c‖ ∈ Ioc r 1
-    · simp [hhdef, hψdef, indicator_of_mem hy]; ring
-    · simp [hhdef, hψdef, indicator_of_notMem hy]
-  simp_rw [hpt]
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hJc, ← ENNReal.ofReal_mul (by positivity)]
-  congr 1
-  rw [hAdef]
-  field_simp
-
-/-- **Subgoal** ([AM71] in dimension 2, L4: `(2,1)`-null sets are `(1,2)`-null; both classes are
-governed by the logarithmic kernel `g_2 ~ log(1/|x|)`: cover by balls (L4.2), bound each ball
-(L4.4), and sum by countable subadditivity). -/
-theorem one_two_of_two_one_dim_two {S : Set (Rd 2)} (h : IsNull 2 2 1 S) : IsNull 2 1 2 S := by
-  obtain ⟨C, hC0, hC⟩ := besselCapacity_closedBall_le_log
-  show besselCapacity 2 1 2 S = 0
-  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
-  rw [zero_add]
-  obtain ⟨c, r, hr, hS, hsum⟩ :=
-    exists_cover_log_of_isNull_two_one h (ε := (ε : ℝ) / C) (by positivity)
-  calc besselCapacity 2 1 2 S ≤ besselCapacity 2 1 2 (⋃ n, Metric.closedBall (c n) (r n)) :=
-        mono hS
-    _ ≤ ∑' n, besselCapacity 2 1 2 (Metric.closedBall (c n) (r n)) := iUnion_le _ _ _
-    _ ≤ ∑' n, ENNReal.ofReal C * ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ :=
-        ENNReal.tsum_le_tsum fun n =>
-          (hC _ _ (hr n).1 (hr n).2).trans (ENNReal.ofReal_mul hC0.le).le
-    _ = ENNReal.ofReal C * ∑' n, ENNReal.ofReal (Real.log (r n)⁻¹)⁻¹ := ENNReal.tsum_mul_left
-    _ ≤ ENNReal.ofReal C * ENNReal.ofReal ((ε : ℝ) / C) := by gcongr
-    _ = ε := by
-        rw [← ENNReal.ofReal_mul hC0.le, mul_div_cancel₀ _ hC0.ne', ENNReal.ofReal_coe_nnreal]
-
-/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, `(2,1)` case: for `d ≤ 1` only `∅` is
-`(2,1)`-null (`g_2` is bounded); for `d = 2` both classes are governed by the logarithmic
-kernel `g_2 ~ log(1/|x|)`). -/
-theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1 S) :
-    IsNull d 1 2 S := by
-  rcases Nat.lt_or_ge d 2 with h1 | h2
-  · rw [eq_empty_of_isNull_two_one_low (by omega) h]
-    exact isNull_empty_two 1
-  · obtain rfl : d = 2 := by omega
-    exact one_two_of_two_one_dim_two h
-
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`,
 `∫ e^{-qπ|x|²/δ} dx = (δ/q)^{d/2}`). -/
 theorem lintegral_exp_slice_rpow {δ q : ℝ} (hδ : 0 < δ) (hq : 0 < q) :
@@ -1100,14 +860,274 @@ theorem one_two_of_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd 
   rw [eq_empty_of_isNull_two_p_low hd hp h]
   exact isNull_empty_two 1
 
+/-! ### `(2,1)`-null sets are `(1,2)`-null: the Adams–Meyers duality route
+
+Divergence from the paper (flagged): Ananova–Cont cite [AM71, Thm. 1] for `p = 1`, but
+Adams–Meyers (Indiana Univ. Math. J. 22 (1973), `sources/ADAMS-BesselPotentialsInclusion-1973.pdf`)
+treat only `1 < p < ∞`, and at `p = 1` the Hausdorff-content comparison fails (their
+Prop. 3.1, p. 890). We instead assemble their Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, with
+the boundedness principle Thm. 2.3 (pp. 883–884) and the duality `B_{2,1} ≥ mass`
+(S1), following the model of their proof of Thm. 2.1 (pp. 881–882). Measure potentials are
+written as `g_1 ⋆ (g_1 ⋆ μ)` (AM's `k_1 ⋆ (k_2 ⋆ μ)^{1/(p-1)}` at `p = 2`) so that no value
+of a kernel at the origin is ever used. -/
+
+/-- The potential of a measure, `(g_β ⋆ μ)(z) = ∫ g_β(z - y) dμ(y) ∈ [0, ∞]` ([AM71] §1). -/
+def measurePotential (d : ℕ) (β : ℝ) (μ : Measure (Rd d)) (z : Rd d) : ℝ≥0∞ :=
+  ∫⁻ y, ENNReal.ofReal (besselKernel d β (z - y)) ∂μ
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
+every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
+Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
+the profile integral defining `g_2(x)`, finite for `x ≠ 0` ([AM71] §1, p. 875)). -/
+theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
+    ∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (besselKernel d 1 y) =
+      ENNReal.ofReal (besselKernel d 2 x) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
+`L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d) ≤ M · B_{2,1}(L)`. Sketch: for every test
+function `h` of `B_{2,1}(L)`, by Tonelli
+`ν(ℝ^d) ≤ ∫ g_2 ⋆ h dν = ∫ h(y) ∫ g_2(x - y) dν(x) dy ≤ M ‖h‖_1`; take the infimum
+([AM71] Cor. 2.2 and Def. 2.1, p. 885, the inequality `S_{k,p} ≤ C_{k,p}` at `p = 1`)). -/
+theorem mass_le_mul_besselCapacity_two_one {ν : Measure (Rd d)} [IsFiniteMeasure ν]
+    {L : Set (Rd d)} (hL : ν Lᶜ = 0) {M : ℝ≥0∞} (hM : M ≠ ⊤)
+    (hgM : ∀ᵐ y, ∫⁻ x, ENNReal.ofReal (besselKernel d 2 (x - y)) ∂ν ≤ M) :
+    ν univ ≤ M * besselCapacity d 2 1 L := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing,
+`|z| ≤ |w|`, `z ≠ 0` gives `g_α(w) ≤ g_α(z)`. Sketch: every slice
+`e^{-π|z|²/δ}` of the subordination integral is nonincreasing in `|z|` ([AM71] §1, p. 875)). -/
+theorem besselKernel_le_of_norm_le {α : ℝ} (hα : 0 < α) {z w : Rd d} (hz : z ≠ 0)
+    (h : ‖z‖ ≤ ‖w‖) : besselKernel d α w ≤ besselKernel d α z := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8), p. 883:
+let `σ` be the reflection in the hyperplane `⟪y, e⟫ = c` and `P₊ = {⟪y, e⟫ ≥ c}`. If
+`f ≥ 0` satisfies `f(σ y) ≤ f(y)` for a.e. `y ∈ P₊`, then `g_α ⋆ f(σ x) ≤ g_α ⋆ f(x)` for
+`x ∈ P₊`. Sketch: pair `y ∈ P₊` with `σ y`; with `a = g_α(x - y) ≥ b = g_α(σx - y)` (S2a)
+the difference of the two integrands is `(a - b)(f(y) - f(σ y)) ≥ 0`). -/
+theorem lintegral_besselKernel_reflect_le {α : ℝ} (hα : 0 < α) {e : Rd d} (he : ‖e‖ = 1)
+    {c : ℝ} {f : Rd d → ℝ≥0∞} (hf : Measurable f)
+    (hfs : ∀ᵐ y, c ≤ ⟪y, e⟫ → f (y - (2 * (⟪y, e⟫ - c)) • e) ≤ f y) {x : Rd d}
+    (hx : c ≤ ⟪x, e⟫) :
+    ∫⁻ y, ENNReal.ofReal (besselKernel d α (x - (2 * (⟪x, e⟫ - c)) • e - y)) * f y ≤
+      ∫⁻ y, ENNReal.ofReal (besselKernel d α (x - y)) * f y := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71]
+Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3`
+with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch:
+cover the unit sphere by finitely many caps of angular radius `π/6` (compactness) and
+disjointify; if the angle `θ` between `y, z` is `≤ π/3` then
+`|z - y|² = |z|² + |y|² - 2|y||z| cos θ ≤ |z|²`). -/
+theorem exists_cone_partition : ∃ (N : ℕ) (C : Fin N → Set (Rd d)),
+    (∀ i, MeasurableSet (C i)) ∧ (Pairwise fun i j => Disjoint (C i) (C j)) ∧
+      (⋃ i, C i) = univ ∧
+        ∀ i, ∀ y ∈ C i, ∀ z ∈ C i, ‖y‖ ≤ ‖z‖ → ‖z - y‖ ≤ ‖z‖ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
+pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
+`u = g_1 ⋆ (g_1 ⋆ ν) ≤ M` on `supp ν` gives `u ≤ Q M` everywhere. Sketch: at `x`, split `ν`
+over the translated cones `x + C_i` (S2c); for each nonzero piece `ν_i` take `x_i ∈ supp ν_i`
+nearest to `x`; the bisector of `x, x_i` leaves `supp ν_i` on the side of `x_i`, so
+`g_1 ⋆ ν_i` is larger on that side (S2a) and the reflection lemma (S2b) gives
+`u_i(x) ≤ u_i(x_i) ≤ u(x_i) ≤ M`; sum over the `N` cones, `Q = N`). -/
+theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Measure (Rd d))
+    [IsFiniteMeasure ν] (M : ℝ≥0∞),
+    (∀ x ∈ ν.support,
+      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z ≤ M) →
+    ∀ x, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z ≤ Q * M := by
+  have := @besselKernel_le_of_norm_le
+  have := @lintegral_besselKernel_reflect_le
+  have := @exists_cone_partition
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
+if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`.
+Sketch: at `x₀ ∈ U` average over truncated cones `Γ_ε ⊆ U` with vertex `x₀`; with
+`ψ_ε = |Γ_ε|⁻¹ 1_{Γ_ε}`, `ψ_ε ⋆ g_α → g_α` and `ψ_ε ⋆ g_α ≤ Q g_α`, using
+`r^{-d} ∫_0^r g_α(t) t^{d-1} dt ≤ Q₀ g_α(r)` near `0` and exponential decay at `∞`; dominated
+convergence gives `g_α ⋆ f(x₀) = lim ψ_ε ⋆ (g_α ⋆ f)(x₀) ≥ 1`). -/
+theorem one_le_lintegral_besselKernel_of_ae {α : ℝ} (hα : 0 < α) {f : Rd d → ℝ≥0∞}
+    (hf : Measurable f) {U : Set (Rd d)} (hU : IsOpen U)
+    (h : ∀ᵐ x, x ∈ U → 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z) :
+    ∀ x ∈ U, 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]:
+probability measures carried by a compact set `L` are sequentially compact for weak
+convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and
+the portmanteau theorem keep the limit on `L`). -/
+theorem exists_tendsto_probabilityMeasure_of_isCompact {L : Set (Rd d)} (hL : IsCompact L)
+    (ν : ℕ → ProbabilityMeasure (Rd d)) (hν : ∀ n, (ν n : Measure (Rd d)) Lᶜ = 0) :
+    ∃ (μ : ProbabilityMeasure (Rd d)) (φ : ℕ → ℕ), (μ : Measure (Rd d)) Lᶜ = 0 ∧
+      StrictMono φ ∧ Tendsto (fun n => ν (φ n)) atTop (𝓝 μ) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]:
+the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch:
+`y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so `g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)`
+for every `z` (portmanteau); then Fatou). -/
+theorem energy_le_liminf {β : ℝ} (hβ : 0 < β) {ν : ℕ → ProbabilityMeasure (Rd d)}
+    {μ : ProbabilityMeasure (Rd d)} (h : Tendsto ν atTop (𝓝 μ)) :
+    ∫⁻ z, measurePotential d β μ z ^ 2 ≤
+      liminf (fun n => ∫⁻ z, measurePotential d β (ν n) z ^ 2) atTop := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]:
+a compact set of positive volume carries a probability measure of finite energy. Sketch:
+normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`). -/
+theorem exists_probabilityMeasure_energy_lt_top {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
+    (hL : IsCompact L) (hvol : 0 < volume L) :
+    ∃ ν : Measure (Rd d), IsProbabilityMeasure ν ∧ ν Lᶜ = 0 ∧
+      ∫⁻ z, measurePotential d β ν z ^ 2 < ⊤ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9],
+first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability
+measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of
+finite energy. Sketch: `t ↦ ‖g_β ⋆ ((1-t)μ + tν)‖_2²` is a quadratic with minimum at
+`t = 0`; its derivative there is `2(∫ g_β ⋆ μ · g_β ⋆ ν - W)`, and by Tonelli and
+`g_β(-z) = g_β(z)` the cross term is `∫ g_β ⋆ (g_β ⋆ μ) dν`). -/
+theorem energy_le_lintegral_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
+    {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
+    (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
+      ∫⁻ z, measurePotential d β μ z ^ 2 ≤ ∫⁻ z, measurePotential d β ν z ^ 2)
+    (hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤)
+    {ν : Measure (Rd d)} [IsProbabilityMeasure ν] (hνL : ν Lᶜ = 0)
+    (hνfin : ∫⁻ z, measurePotential d β ν z ^ 2 < ⊤) :
+    ∫⁻ z, measurePotential d β μ z ^ 2 ≤
+      ∫⁻ x, ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z ∂ν := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]:
+for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L`. Sketch: if
+`E = {x ∈ L : g_β ⋆ (g_β ⋆ μ)(x) < W}` had positive volume, normalized Lebesgue measure on
+`E` has finite energy (S4c) and contradicts S4d). -/
+theorem le_lintegral_ae_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCompact L)
+    {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
+    (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
+      ∫⁻ z, measurePotential d β μ z ^ 2 ≤ ∫⁻ z, measurePotential d β ν z ^ 2)
+    (hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤) :
+    ∀ᵐ x, x ∈ L → ∫⁻ z, measurePotential d β μ z ^ 2 ≤
+      ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z := by
+  have := @energy_le_lintegral_of_isMin
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]:
+for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on `supp μ`. Sketch: the potential `u` is
+lower semicontinuous, so `u(x₀) > W` at `x₀ ∈ supp μ` gives `u > W + η` on a ball `B` with
+`μ(B) > 0`; since `∫ u dμ = W`, `A = {u ≤ W}` has `μ(A) > 0`; moving mass `t μ|_B` to
+`t μ(B)/μ(A) μ|_A` lowers the energy at first order by `2t(∫_B u dμ - μ(B)/μ(A) ∫_A u dμ)`,
+which is `≥ 2tημ(B) > 0`, contradicting minimality). -/
+theorem lintegral_le_of_mem_support_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
+    {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
+    (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
+      ∫⁻ z, measurePotential d β μ z ^ 2 ≤ ∫⁻ z, measurePotential d β ν z ^ 2)
+    (hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤) :
+    ∀ x ∈ μ.support, ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) *
+      measurePotential d β μ z ≤ ∫⁻ z, measurePotential d β μ z ^ 2 := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman); AM cite
+Meyers 1970 [9] for capacitary distributions (Props. 1.8, 1.9): a compact `L` with
+`|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)`
+with `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence
+(finite infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b;
+`W > 0` as `g_β > 0`; then S4e and S4f). -/
+theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCompact L)
+    (hvol : 0 < volume L) :
+    ∃ (μ : Measure (Rd d)) (W : ℝ≥0∞), IsProbabilityMeasure μ ∧ μ Lᶜ = 0 ∧ 0 < W ∧ W < ⊤ ∧
+      ∫⁻ z, measurePotential d β μ z ^ 2 = W ∧
+      (∀ᵐ x, x ∈ L →
+        W ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z) ∧
+      ∀ x ∈ μ.support,
+        ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z ≤ W := by
+  have := @exists_tendsto_probabilityMeasure_of_isCompact
+  have := @energy_le_liminf
+  have := @exists_probabilityMeasure_energy_lt_top
+  have := @le_lintegral_ae_of_isMin
+  have := @lintegral_le_of_mem_support_of_isMin
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
+[AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
+`B_{1,2}(G) ≤ Q · B_{2,1}(cl G)`. Sketch: if `|cl G| = 0` then `G = ∅`. Otherwise let `μ, W`
+be the equilibrium of `L = cl G` for `β = 1` (S4) and `ν = W⁻¹ μ`, `u = g_1 ⋆ (g_1 ⋆ ν)`.
+Then `u ≥ 1` a.e. on `G`, hence everywhere on `G` (S3), so `h = g_1 ⋆ ν` tests `B_{1,2}(G)`
+with `‖h‖_2² = W⁻¹`. And `u ≤ 1` on `supp ν`, so `u ≤ Q` everywhere (S2); by S0,
+`g_2 ⋆ ν = u ≤ Q` a.e., and S1 gives `W⁻¹ = ν(ℝ^d) ≤ Q B_{2,1}(cl G)`). -/
+theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d), IsOpen G →
+    Bornology.IsBounded G → besselCapacity d 1 2 G ≤ Q * besselCapacity d 2 1 (closure G) := by
+  have := @besselKernel_conv_eq_of_ne
+  have := @mass_le_mul_besselCapacity_two_one
+  have := @lintegral_potential_le_of_le_on_support
+  have := @one_le_lintegral_besselKernel_of_ae
+  have := @exists_equilibrium
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970
+[9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch:
+`≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j) < ∞`; the minimal-norm test functions
+`h_j` of the closed convex sets `{h ≥ 0 : g_1 ⋆ h ≥ 1 on G_j}` of `L^2` have norms increasing
+to the supremum, and the parallelogram law makes `(h_j)` Cauchy; its limit `h` satisfies
+`g_1 ⋆ h ≥ liminf g_1 ⋆ h_j ≥ 1` on `⋃ G_j` along an a.e. convergent subsequence (Fatou), so
+`h` tests the union). -/
+theorem besselCapacity_one_two_iUnion_of_monotone {G : ℕ → Set (Rd d)}
+    (hG : ∀ j, IsOpen (G j)) (hmono : Monotone G) :
+    besselCapacity d 1 2 (⋃ j, G j) = ⨆ j, besselCapacity d 1 2 (G j) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S7, the outer step: a `(2,1)`-null set lies in open
+sets of arbitrarily small `(2,1)`-capacity. Sketch: take a test function `h` with
+`‖h‖_1 < ε/2`; `G = {x : 1 < 2 g_2 ⋆ h(x)}` is open since the potential is lower
+semicontinuous, contains `S`, and is tested by `2h`). -/
+theorem exists_isOpen_superset_of_isNull_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S)
+    {ε : ℝ≥0∞} (hε : 0 < ε) :
+    ∃ G : Set (Rd d), IsOpen G ∧ S ⊆ G ∧ besselCapacity d 2 1 G ≤ ε := by
+  have := @lowerSemicontinuous_nonnegPotential
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union
+of bounded open sets whose closures lie inside it. Sketch:
+`K_j = {x : |x| < j, closedBall(x, 1/(j+1)) ⊆ G}`). -/
+theorem exists_exhaustion {G : Set (Rd d)} (hG : IsOpen G) :
+    ∃ K : ℕ → Set (Rd d), (∀ j, IsOpen (K j)) ∧ (∀ j, Bornology.IsBounded (K j)) ∧
+      Monotone K ∧ (∀ j, closure (K j) ⊆ G) ∧ ⋃ j, K j = G := by
+  sorry
+
 /-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
 in Lemma B.1:
-every `(2, 1)`-polar set is `(1, 2)`-polar. -/
+every `(2, 1)`-polar set is `(1, 2)`-polar.
+Divergence (flagged): [AM71] treats only `p > 1`; for `d ≥ 2` we assemble AM Cor. 2.2
+(`p = 2`, `k = g_1`), Thm. 2.3 and duality (S0–S8): `B_{1,2}(S) ≤ B_{1,2}(G')`
+`= sup_j B_{1,2}(K_j) ≤ Q B_{2,1}(G') ≤ Q ε` for open `G' ⊇ S` (S7) exhausted by bounded open
+`K_j` (S8, S6, S5); for `d ≤ 1` only `∅` is `(2,1)`-null (L2). -/
 theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull d 1 2 S := by
-  have := @hausdorff_null_of_two_one
-  have := @isNull_one_two_of_hausdorff
-  have := @one_two_of_two_one_low
-  sorry
+  rcases Nat.lt_or_ge d 2 with hd | -
+  · rw [eq_empty_of_isNull_two_one_low (by omega) h]
+    exact isNull_empty_two 1
+  obtain ⟨Q, hQ⟩ := besselCapacity_one_two_le_two_one (d := d)
+  show besselCapacity d 1 2 S = 0
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
+  rw [zero_add]
+  set ε' : ℝ≥0 := ε / (Q + 1) with hε'
+  have hε'0 : (0 : ℝ≥0∞) < ε' := by
+    rw [hε']; exact_mod_cast div_pos hε (by positivity)
+  obtain ⟨G', hG'o, hSG', hG'c⟩ := exists_isOpen_superset_of_isNull_two_one h hε'0
+  obtain ⟨K, hKo, hKb, hKm, hKcl, hKU⟩ := exists_exhaustion hG'o
+  have hQε : Q * ε' ≤ ε := by
+    calc Q * ε' ≤ (Q + 1) * ε' := by gcongr; exact le_self_add
+      _ = ε := by rw [hε']; field_simp
+  calc besselCapacity d 1 2 S ≤ besselCapacity d 1 2 G' := mono hSG'
+    _ = ⨆ j, besselCapacity d 1 2 (K j) := by
+        rw [← hKU]; exact besselCapacity_one_two_iUnion_of_monotone hKo hKm
+    _ ≤ Q * besselCapacity d 2 1 G' :=
+        iSup_le fun j => (hQ _ (hKo j) (hKb j)).trans (by gcongr; exact mono (hKcl j))
+    _ ≤ Q * ε' := by gcongr
+    _ ≤ ε := by exact_mod_cast hQε
 
 /-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes
 [AM71, Thm. 1], as used in Appendix C:
