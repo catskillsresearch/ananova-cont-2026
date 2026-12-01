@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:19:58Z  
-**`sorry` occurrences:** 78 · 28 open · 60 blocked · 964 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 50, 'provisional': 8, 'done': 886} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:22:01Z  
+**`sorry` occurrences:** 77 · 28 open · 59 blocked · 965 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 49, 'provisional': 8, 'done': 887} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -678,7 +678,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff` | subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf` | subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded` | subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x | 0 |
-| blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx` | subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx` | subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff` | subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set | 0 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` | subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx` | subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` | 0 |
@@ -691,7 +691,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level` | subgoal of Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 0 |
-| open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 1 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 0 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b` | subgoal of Remark 5.4 sufficient, S7.2: case (b | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ | 0 |
@@ -1115,7 +1115,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
 | done | `Main.Remark54NotImplied` |  | 0 |  |
-| blocked | `Main.Remark54Sufficient` |  | 5 | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
+| blocked | `Main.Remark54Sufficient` |  | 4 | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |

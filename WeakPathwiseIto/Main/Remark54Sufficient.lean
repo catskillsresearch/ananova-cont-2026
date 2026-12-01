@@ -952,7 +952,84 @@ theorem gagliardo_mul_cutoff_le {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 
         (∫⁻ x, ∫⁻ y, ‖ψ x * u x - ψ y * u y‖ₑ ^ p / edist x y ^ (s * p + d)) ≤
           C * ((∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
             eLpNorm u (ENNReal.ofReal p) volume ^ p) := by
-  sorry
+  have hp0 : 0 < p := by linarith
+  have hfin := lintegral_cutoff_kernel_lt_top (d := d) hs hp K
+  set C₀ : ℝ≥0∞ := ∫⁻ z : Rd d, (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ (s * p + d) with hC₀
+  refine ⟨2 ^ (p - 1) * max 1 C₀.toNNReal, fun ψ hψ hψ01 u hu => ?_⟩
+  have hC : ((2 ^ (p - 1) * max 1 C₀.toNNReal : ℝ≥0) : ℝ≥0∞) = 2 ^ (p - 1) * max 1 C₀ := by
+    rw [ENNReal.coe_mul, ENNReal.coe_rpow_of_ne_zero two_ne_zero, ENNReal.coe_max,
+      ENNReal.coe_toNNReal hfin.ne]
+    simp
+  rw [hC]
+  set G := ∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) with hG
+  set N := eLpNorm u (ENNReal.ofReal p) volume ^ p with hN
+  set k : Rd d → Rd d → ℝ≥0∞ := fun x y =>
+    (min ((K : ℝ≥0∞) * edist x y) 1) ^ p / edist x y ^ (s * p + d) with hk
+  -- `|ψ(x) - ψ(y)| ≤ min(K|x - y|, 1)`
+  have hψd : ∀ x y, ‖ψ x - ψ y‖ₑ ≤ min ((K : ℝ≥0∞) * edist x y) 1 := by
+    intro x y
+    refine le_min ?_ ?_
+    · rw [← edist_eq_enorm_sub]; exact hψ.edist_le_mul x y
+    · rw [Real.enorm_eq_ofReal_abs]
+      refine ENNReal.ofReal_le_one.2 (abs_sub_le_iff.2 ⟨?_, ?_⟩) <;>
+        linarith [hψ01 x, hψ01 y]
+  -- pointwise: `ψ(x)u(x) - ψ(y)u(y) = ψ(y)(u(x) - u(y)) + u(x)(ψ(x) - ψ(y))`
+  have hpt : ∀ x y, ‖ψ x * u x - ψ y * u y‖ₑ ^ p / edist x y ^ (s * p + d) ≤
+      2 ^ (p - 1) * (‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) + ‖u x‖ₑ ^ p * k x y) := by
+    intro x y
+    have h1 : ‖ψ x * u x - ψ y * u y‖ₑ ≤
+        ‖u x - u y‖ₑ + ‖u x‖ₑ * min ((K : ℝ≥0∞) * edist x y) 1 := by
+      have he : ψ x * u x - ψ y * u y = ψ y * (u x - u y) + u x * (ψ x - ψ y) := by ring
+      rw [he]
+      refine (enorm_add_le _ _).trans (add_le_add ?_ ?_)
+      · rw [enorm_mul]
+        have : ‖ψ y‖ₑ ≤ 1 := by
+          rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (hψ01 y).1]
+          exact ENNReal.ofReal_le_one.2 (hψ01 y).2
+        calc ‖ψ y‖ₑ * ‖u x - u y‖ₑ ≤ 1 * ‖u x - u y‖ₑ := by gcongr
+          _ = _ := one_mul _
+      · rw [enorm_mul]; gcongr; exact hψd x y
+    calc ‖ψ x * u x - ψ y * u y‖ₑ ^ p / edist x y ^ (s * p + d)
+        ≤ (‖u x - u y‖ₑ + ‖u x‖ₑ * min ((K : ℝ≥0∞) * edist x y) 1) ^ p /
+            edist x y ^ (s * p + d) := by gcongr
+      _ ≤ 2 ^ (p - 1) * (‖u x - u y‖ₑ ^ p + (‖u x‖ₑ * min ((K : ℝ≥0∞) * edist x y) 1) ^ p) /
+            edist x y ^ (s * p + d) := by
+          gcongr; exact ENNReal.rpow_add_le_mul_rpow_add_rpow _ _ hp
+      _ = _ := by
+          rw [ENNReal.mul_rpow_of_nonneg _ _ hp0.le, mul_div_assoc, ENNReal.add_div,
+            mul_div_assoc]
+  -- the kernel integrates to `C₀` in `y`, by translation
+  have hkx : ∀ x, ∫⁻ y, k x y = C₀ := by
+    intro x
+    have := lintegral_sub_left_eq_self (μ := (volume : Measure (Rd d)))
+      (fun z : Rd d => (min ((K : ℝ≥0∞) * ‖z‖ₑ) 1) ^ p / ‖z‖ₑ ^ (s * p + d)) x
+    simpa only [hk, edist_eq_enorm_sub] using this
+  have hmu : AEMeasurable (fun x => ‖u x‖ₑ ^ p * C₀) :=
+    (hu.aestronglyMeasurable.aemeasurable.enorm.pow_const p).mul_const _
+  have hk_meas : ∀ x, Measurable (k x) := fun x => by
+    simp only [hk]; fun_prop
+  have hNeq : ∫⁻ x, ‖u x‖ₑ ^ p = N := by
+    rw [hN, eLpNorm_eq_lintegral_rpow_enorm_toReal (by simp [hp0]) ENNReal.ofReal_ne_top,
+      ENNReal.toReal_ofReal hp0.le, one_div, ENNReal.rpow_inv_rpow hp0.ne']
+    exact hu.aestronglyMeasurable
+  calc (∫⁻ x, ∫⁻ y, ‖ψ x * u x - ψ y * u y‖ₑ ^ p / edist x y ^ (s * p + d))
+      ≤ ∫⁻ x, ∫⁻ y, 2 ^ (p - 1) *
+          (‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) + ‖u x‖ₑ ^ p * k x y) :=
+        lintegral_mono fun x => lintegral_mono fun y => hpt x y
+    _ = 2 ^ (p - 1) * ∫⁻ x, ((∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d)) +
+          ‖u x‖ₑ ^ p * C₀) := by
+        rw [← lintegral_const_mul' _ _ (by simp)]
+        refine lintegral_congr fun x => ?_
+        rw [lintegral_const_mul' _ _ (by simp), lintegral_add_right' _
+          ((hk_meas x).const_mul _).aemeasurable, lintegral_const_mul' _ _
+          (ENNReal.rpow_ne_top_of_nonneg hp0.le enorm_ne_top), hkx]
+    _ = 2 ^ (p - 1) * (G + C₀ * N) := by
+        rw [lintegral_add_right' _ hmu, lintegral_mul_const' _ _ hfin.ne, hNeq, mul_comm N]
+    _ ≤ 2 ^ (p - 1) * (max 1 C₀ * G + max 1 C₀ * N) := by
+        gcongr
+        · exact le_mul_of_one_le_left' (le_max_left _ _)
+        · exact le_max_right _ _
+    _ = 2 ^ (p - 1) * max 1 C₀ * (G + N) := by ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence). -/
 theorem eLpNorm_le_liminf {d : ℕ} {q : ℝ≥0∞} {u : Rd d → ℝ} {v : ℕ → Rd d → ℝ}
