@@ -1698,6 +1698,21 @@ theorem isWeakGradient_of_tendsto {u : ℕ → Rd d → ℝ} {G : ℕ → Rd d �
     (by rw [hp2]; exact hw) (by rw [hp2]; exact hWi) (by rw [hp2]; exact hu)
     (by rw [hp2]; exact hGi)
 
+/-- **Subgoal** (O1.4; closedness of the obstacle constraint): if `f_n → g` in `L²` and
+`f_n ≥ 1` a.e. on `U`, then `g ≥ 1` a.e. on `U`. Sketch: `L²` convergence gives convergence in
+measure, hence an a.e. convergent subsequence, and `≥ 1` passes to a.e. limits. -/
+theorem ae_restrict_one_le_of_tendsto {U : Set (Rd d)} {f : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
+    (hfU : ∀ n, ∀ᵐ x ∂volume.restrict U, 1 ≤ f n x)
+    (hl : Tendsto (fun n => eLpNorm (f n - g) 2 volume) atTop (𝓝 0)) :
+    ∀ᵐ x ∂volume.restrict U, 1 ≤ g x := by
+  -- Step 1: `L²` convergence gives convergence in measure, hence an a.e. convergent subsequence.
+  have hm : TendstoInMeasure volume f atTop g :=
+    tendstoInMeasure_of_tendsto_eLpNorm two_ne_zero hl
+  obtain ⟨ns, -, hns⟩ := hm.exists_seq_tendsto_ae
+  -- Step 2: the bound `≥ 1` passes to the a.e. limit.
+  filter_upwards [ae_restrict_of_ae hns, ae_all_iff.2 fun n => hfU (ns n)] with x hx hxU
+  exact ge_of_tendsto' hx fun n => hxU n
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}

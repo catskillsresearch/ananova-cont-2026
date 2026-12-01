@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:11:28Z",
+ "updated": "2026-12-01T19:12:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 41,
  "counts": {
   "open": 22,
   "blocked": 26,
   "provisional": 11,
-  "done": 1162
+  "done": 1163
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 19,
   "provisional": 3,
-  "done": 1079
+  "done": 1080
  },
  "untagged": [],
  "legend": {
@@ -6265,7 +6265,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 86
+    "theorem": 87
    },
    "paperGoal": false,
    "verified": false,
@@ -6281,6 +6281,7 @@
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+    "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
     "Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum",
@@ -6607,6 +6608,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.ae_hitting_horizon_mono — subgoal of Thm 4.2.1 route, P3 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "label": "ae_restrict_one_le_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O1.4; closedness of the obstacle constraint",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O1.4; closedness of the obstacle constraint): if `f_n → g` in `L²` and `f_n ≥ 1` a.e. on `U`, then `g ≥ 1` a.e. on `U`. Sketch: `L²` convergence gives convergence in measure, hence an a.e. convergent subsequence, and `≥ 1` passes to a.e. limits.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.ae_restrict_one_le_of_tendsto — subgoal of O1.4; closedness of the obstacle constraint (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
@@ -45096,6 +45133,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
@@ -49131,6 +49173,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
@@ -52836,6 +52883,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
@@ -53583,6 +53635,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
@@ -55877,6 +55934,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
   {
@@ -59831,6 +59893,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
@@ -62412,6 +62479,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
   {
@@ -78806,6 +78878,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "kind": "hard"
   },
@@ -90518,6 +90595,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
   },
   {
@@ -91587,6 +91668,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -92953,6 +93038,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
    "to": "Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent"
   },
@@ -93639,6 +93728,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -95478,6 +95571,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent"
   },
   {
@@ -96063,6 +96160,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
   },
   {
    "from": "Main.IsItoIntegral",
