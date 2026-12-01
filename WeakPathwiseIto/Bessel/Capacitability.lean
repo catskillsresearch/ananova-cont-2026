@@ -56,7 +56,7 @@ theorem exists_isOpen_lt_of_isCompact {K : Set (Rd d)} (hK : IsCompact K) {c : �
 theorem exists_subset_of_antitone_isCompact {K : ℕ → Set (Rd d)} (hK : Antitone K)
     (hKc : ∀ n, IsCompact (K n)) {U : Set (Rd d)} (hU : IsOpen U) (hKU : ⋂ n, K n ⊆ U) :
     ∃ n, K n ⊆ U := by
-  sorry
+  exact exists_subset_nhds_of_isCompact (hK.directed_ge) hKc (hU.mem_nhdsSet.2 hKU)
 
 /-- **Subgoal** (P1.1): `B_{1,2}` is continuous along decreasing sequences of compact sets.
 Sketch: `≤` by monotonicity; for `c > B(⋂ K_n)` take `U` from P1.1a and `n` from P1.1b. -/
