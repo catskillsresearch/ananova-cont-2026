@@ -1012,6 +1012,29 @@ theorem memLp_two_loc_of_grad_dim_one {F : Rd 1 → ℝ} {G : Rd 1 → Rd 1}
     (hG : IsWeakGradient F G) : ∀ K : Set (Rd 1), IsCompact K → MemLp F 2 (volume.restrict K) := by
   exact memLp_two_loc_dim_one (hG 0)
 
+/-- **Subgoal** (Remark 5.4 sufficient, S8.3a: one GNS step (S5.7) with
+`r = d/(d - k) ∈ [1, 2]`: `F ∈ L^{d/(d-k)}_loc`, `∇F ∈ L²_loc` give `F ∈ L^{d/(d-k-1)}_loc`). -/
+theorem memLp_loc_step {d k : ℕ} (hk : k + 2 ≤ d) (hk2 : 2 * k ≤ d) {F : Rd d → ℝ}
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K))
+    (hF : ∀ K : Set (Rd d), IsCompact K →
+      MemLp F (ENNReal.ofReal (d / (d - k))) (volume.restrict K)) :
+    ∀ K : Set (Rd d), IsCompact K →
+      MemLp F (ENNReal.ofReal (d / (d - (k + 1)))) (volume.restrict K) := by
+  sorry
+
+/-- **Subgoal** (Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`:
+`F ∈ L^{d/(d-k)}_loc` for `2k ≤ d + 1`). -/
+theorem memLp_loc_iterate {d : ℕ} (hd : 2 ≤ d) {F : Rd d → ℝ} {G : Rd d → Rd d}
+    (hG : IsWeakGradient F G)
+    (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
+      MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
+    ∀ k : ℕ, 2 * k ≤ d + 1 → ∀ K : Set (Rd d), IsCompact K →
+      MemLp F (ENNReal.ofReal (d / (d - k))) (volume.restrict K) := by
+  have := @memLp_loc_step
+  sorry
+
 /-- **Subgoal** (Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`). -/
 theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
     (hG : IsWeakGradient F G)
@@ -1023,16 +1046,25 @@ theorem memLp_two_loc_of_grad_dim_two {F : Rd 2 → ℝ} {G : Rd 2 → Rd 2}
   have := @memLp_restrict_mono_exponent
   sorry
 
-/-- **Subgoal** (Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`,
-`L^{2d/(d-2)}_loc ⊂ L²_loc`). -/
+/-- **Subgoal** (Remark 5.4 sufficient, S8.3: `d ≥ 3`: bootstrap GNS from `L¹_loc` (S8.3b) up to
+`L^{d/(d-k)}_loc ⊂ L²_loc` with `k = ⌈d/2⌉`). -/
 theorem memLp_two_loc_of_grad_three_le {d : ℕ} (hd : 3 ≤ d) {F : Rd d → ℝ} {G : Rd d → Rd d}
     (hG : IsWeakGradient F G)
     (hG2 : ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K → MemLp F 2 (volume.restrict K) := by
-  have := @memLp_loc_of_weakGradient
-  have := @memLp_restrict_mono_exponent
-  sorry
+  intro K hK
+  have h := memLp_loc_iterate (by omega) hG hG2 ((d + 1) / 2) (by omega) K hK
+  refine memLp_restrict_mono_exponent ?_ hK h
+  have hk : (d : ℝ) ≤ 2 * (((d + 1) / 2 : ℕ) : ℝ) := by
+    have : d ≤ 2 * ((d + 1) / 2) := by omega
+    exact_mod_cast this
+  have hk' : (((d + 1) / 2 : ℕ) : ℝ) < d := by
+    have : (d + 1) / 2 < d := by omega
+    exact_mod_cast this
+  have hdk : (0 : ℝ) < d - (((d + 1) / 2 : ℕ) : ℝ) := by linarith
+  rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num]
+  exact ENNReal.ofReal_le_ofReal (by rw [le_div_iff₀ hdk]; linarith)
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc`
 (S8.1–S8.3; `d = 0` trivially)). -/

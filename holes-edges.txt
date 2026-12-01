@@ -3784,7 +3784,9 @@ Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.linte
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Main.Remark54DimOne -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -4130,11 +4132,14 @@ Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp -uses-
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
+Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two
-Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le
+Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step -hard-> Main.Remark54Sufficient
+Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo -hard-> Main.Remark54Sufficient
@@ -4411,7 +4416,9 @@ Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lin
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Main.Theorem52Mollify -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -5298,7 +5305,9 @@ Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.suff
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Occupation.PathwiseSobolevSpace -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -6157,7 +6166,9 @@ Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.li
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.IsWeakGradient -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -6680,7 +6691,9 @@ Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_co
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.MemW -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -6874,7 +6887,9 @@ Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.linteg
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.MemW2PlusS -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -7072,7 +7087,9 @@ Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.MemWLoc -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -7392,7 +7409,9 @@ Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.li
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.Theorem21First -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
@@ -7899,7 +7918,9 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficie
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient
+Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent
