@@ -101,9 +101,11 @@ Sketch: `≤` by monotonicity; for `c > B(⋂ K_n)` take `U` from P1.1a and `n` 
 theorem iInter_antitone_isCompact {K : ℕ → Set (Rd d)} (hK : Antitone K)
     (hKc : ∀ n, IsCompact (K n)) :
     besselCapacity d 1 2 (⋂ n, K n) = ⨅ n, besselCapacity d 1 2 (K n) := by
-  have := @exists_isOpen_lt_of_isCompact
-  have := @exists_subset_of_antitone_isCompact
-  sorry
+  refine le_antisymm (le_iInf fun n => mono (iInter_subset _ n)) ?_
+  refine le_of_forall_gt fun c hc => ?_
+  obtain ⟨U, hU, hKU, hUc⟩ := exists_isOpen_lt_of_isCompact hc
+  obtain ⟨n, hn⟩ := exists_subset_of_antitone_isCompact hK hKc hU hKU
+  exact (iInf_le _ n).trans_lt ((mono hn).trans_lt hUc)
 
 /-! ### P1.2: continuity along increasing sequences ([AH96, Prop 2.3.12]) -/
 
