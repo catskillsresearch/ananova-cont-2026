@@ -100,7 +100,8 @@ theorem supFn_props {h : ℕ → Rd d → ℝ} (hm : ∀ n, Measurable (h n)) :
     · rw [hy, ENNReal.top_rpow_of_pos hq]; exact le_top
     · rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hy]
 
-/-- **Subgoal** (Definition 2.7, countable subadditivity [Fuk93]). Countable subadditivity of the Bessel capacity [Fuk93]. -/
+/-- **Subgoal** (Definition 2.7, countable subadditivity [Fuk93]). Countable subadditivity of the
+Bessel capacity [Fuk93]. -/
 theorem iUnion_le (α : ℝ) (p : ℝ≥0∞) (S : ℕ → Set (Rd d)) :
     besselCapacity d α p (⋃ n, S n) ≤ ∑' n, besselCapacity d α p (S n) := by
   rcases (ENNReal.toReal_nonneg (a := p)).eq_or_lt with hp | hp
@@ -151,17 +152,20 @@ theorem iUnion_le (α : ℝ) (p : ℝ≥0∞) (S : ℕ → Set (Rd d)) :
     · exact (hS n x hn).trans (nonnegPotential_mono_ae hα (hfin.mono fun y hy => hFge n y hy) x)
   · rw [eLpNorm_rpow_eq hp hFm]; exact hint
 
-/-- **Subgoal** (Definition 2.7, countable unions). A countable union of `(α, p)`-polar sets is `(α, p)`-polar. -/
+/-- **Subgoal** (Definition 2.7, countable unions). A countable union of `(α, p)`-polar sets is
+`(α, p)`-polar. -/
 theorem IsNull.iUnion {α : ℝ} {p : ℝ≥0∞} {S : ℕ → Set (Rd d)} (h : ∀ n, IsNull d α (p) (S n)) :
     IsNull d α p (⋃ n, S n) := by
   refine le_antisymm ((iUnion_le α p S).trans ?_) zero_le
   simp only [IsNull] at h
   simp [h]
 
-/-- **Subgoal** (Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π)} δ^{(α-d)/2}/δ` is nonincreasing in `|z|` for `δ > 0`). -/
+/-- **Subgoal** (Definition 2.7 LSC, step 1: the subordination integrand
+`e^{-π|z|²/δ} e^{-δ/(4π)} δ^{(α-d)/2}/δ` is nonincreasing in `|z|` for `δ > 0`). -/
 theorem besselKernel_slice_le {α : ℝ} {z w : Rd d} (h : ‖w‖ ≤ ‖z‖) {δ : ℝ} (hδ : 0 < δ) :
     Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ ≤
-      Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ := by
+      Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) *
+        δ ^ ((α - d) / 2) / δ := by
   have hsq : ‖w‖ * ‖w‖ ≤ ‖z‖ * ‖z‖ := mul_self_le_mul_self (norm_nonneg w) h
   have he : Real.exp (-Real.pi * ‖z‖ ^ 2 / δ) ≤ Real.exp (-Real.pi * ‖w‖ ^ 2 / δ) :=
     Real.exp_le_exp.2 (div_le_div_of_nonneg_right (by nlinarith [Real.pi_pos]) hδ.le)
@@ -182,7 +186,8 @@ theorem lowerSemicontinuous_besselKernel {α : ℝ} (hα : 0 < α) :
       (Real.rpow_nonneg hδ.le _)) hδ.le
   -- continuity of the kernel at `z` from a dominating integrable slice
   have hcont : ∀ w : Rd d, ∀ U ∈ 𝓝 z, (∀ z' ∈ U, ‖w‖ ≤ ‖z'‖) →
-      IntegrableOn (k w) (Ioi 0) → ContinuousAt (fun z => ENNReal.ofReal (besselKernel d α z)) z := by
+      IntegrableOn (k w) (Ioi 0) →
+        ContinuousAt (fun z => ENNReal.ofReal (besselKernel d α z)) z := by
     intro w U hU hUw hw
     refine ENNReal.continuous_ofReal.continuousAt.comp ?_
     unfold besselKernel
@@ -200,7 +205,8 @@ theorem lowerSemicontinuous_besselKernel {α : ℝ} (hα : 0 < α) :
         exact this.continuousAt
   by_cases hz : z = 0
   · by_cases hi : IntegrableOn (k z) (Ioi 0)
-    · exact (hcont z univ univ_mem (fun z' _ => by rw [hz, norm_zero]; exact norm_nonneg _) hi).lowerSemicontinuousAt
+    · exact (hcont z univ univ_mem (fun z' _ => by rw [hz, norm_zero]; exact norm_nonneg _)
+        hi).lowerSemicontinuousAt
     · have h0 : besselKernel d α z = 0 := by
         unfold besselKernel
         rw [integral_undef hi, mul_zero]
@@ -239,7 +245,8 @@ theorem lowerSemicontinuous_nonnegPotential {α : ℝ} (hα : 0 < α) {h : Rd d 
   obtain ⟨xs, hxs, hle⟩ := exists_seq_forall_of_frequently hcon
   simp only [not_lt] at hle
   have hpt : ∀ y, ENNReal.ofReal (besselKernel d α (x - y)) * ENNReal.ofReal (h y) ≤
-      liminf (fun n => ENNReal.ofReal (besselKernel d α (xs n - y)) * ENNReal.ofReal (h y)) atTop := by
+      liminf (fun n => ENNReal.ofReal (besselKernel d α (xs n - y)) * ENNReal.ofReal (h y))
+        atTop := by
     intro y
     refine le_of_not_gt fun hlt => ?_
     obtain ⟨s, hs2, hs⟩ := exists_between hlt
@@ -307,7 +314,8 @@ theorem exists_isGδ_isNull {S : Set (Rd d)} (h : IsNull d 1 2 S) :
     gcongr
     exact (hnlt n).le
   have hlim : Tendsto (fun n : ℕ => 4 * (n : ℝ≥0∞)⁻¹) atTop (𝓝 0) := by
-    have := ENNReal.Tendsto.const_mul ENNReal.tendsto_inv_nat_nhds_zero (Or.inr (by norm_num : (4 : ℝ≥0∞) ≠ ⊤))
+    have := ENNReal.Tendsto.const_mul ENNReal.tendsto_inv_nat_nhds_zero
+      (Or.inr (by norm_num : (4 : ℝ≥0∞) ≠ ⊤))
     simpa using this
   exact le_antisymm (ge_of_tendsto' hlim hbound) bot_le
 
@@ -323,11 +331,58 @@ theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (
     (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
   sorry
 
+/-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/
+theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
+    besselCapacity d α p S ≤ besselCapacity d α p T := by
+  unfold besselCapacity
+  refine iInf_mono fun g => iInf_mono fun _ => iInf_mono fun _ => ?_
+  exact iInf_mono' fun hT => ⟨fun x hx => hT x (hST hx), le_rfl⟩
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded
+below by the Riesz kernel, `g_1(z) ≥ c₀ |z|^{1-d}` for `0 < |z| ≤ 2`). -/
+theorem besselKernel_one_ge_rpow : ∃ c₀ : ℝ, 0 < c₀ ∧
+    ∀ z : Rd d, z ≠ 0 → ‖z‖ ≤ 2 → c₀ * ‖z‖ ^ (1 - (d : ℝ)) ≤ besselKernel d 1 z := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H2: small balls have `(1,2)`-capacity
+`≲ r^{d-2}`, tested with `h = (c₀ |B_1| r)⁻¹ 1_{B(c, 2r)}`). -/
+theorem besselCapacity_closedBall_le (hd : 3 ≤ d) : ∃ C : ℝ, 0 < C ∧
+    ∀ (c : Rd d) (r : ℝ), 0 < r → r ≤ 1 →
+      besselCapacity d 1 2 (Metric.closedBall c r) ≤ ENNReal.ofReal (C * r ^ ((d : ℝ) - 2)) := by
+  sorry
+
+/-- **Subgoal** ([AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has
+countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small). -/
+theorem exists_cover_of_hausdorff_null {s : ℝ} (hs : 0 < s) {S : Set (Rd d)}
+    (h : μH[s] S = 0) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (c : ℕ → Rd d) (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n ≤ 1) ∧
+      S ⊆ ⋃ n, Metric.closedBall (c n) (r n) ∧
+      ∑' n, ENNReal.ofReal (r n ^ s) < ENNReal.ofReal ε := by
+  sorry
+
 /-- **Subgoal** ([AM71], `𝓗^{d-2}`-null sets are `(1,2)`-null for `d ≥ 3`: sets of finite
 `𝓗^{d-βq}` measure have zero `(β,q)`-capacity, `q > 1`, `βq < d`). -/
 theorem isNull_one_two_of_hausdorff (hd : 3 ≤ d) {S : Set (Rd d)}
     (h : μH[(d : ℝ) - 2] S = 0) : IsNull d 1 2 S := by
-  sorry
+  obtain ⟨C, hC0, hC⟩ := besselCapacity_closedBall_le hd
+  have hs : (0 : ℝ) < (d : ℝ) - 2 := by
+    have : (3 : ℝ) ≤ d := by exact_mod_cast hd
+    linarith
+  show besselCapacity d 1 2 S = 0
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
+  rw [zero_add]
+  obtain ⟨c, r, hr, hS, hsum⟩ := exists_cover_of_hausdorff_null hs h (ε := (ε : ℝ) / C)
+    (by positivity)
+  calc besselCapacity d 1 2 S ≤ besselCapacity d 1 2 (⋃ n, Metric.closedBall (c n) (r n)) :=
+        mono hS
+    _ ≤ ∑' n, besselCapacity d 1 2 (Metric.closedBall (c n) (r n)) := iUnion_le _ _ _
+    _ ≤ ∑' n, ENNReal.ofReal C * ENNReal.ofReal (r n ^ ((d : ℝ) - 2)) :=
+        ENNReal.tsum_le_tsum fun n =>
+          (hC _ _ (hr n).1 (hr n).2).trans (ENNReal.ofReal_mul hC0.le).le
+    _ = ENNReal.ofReal C * ∑' n, ENNReal.ofReal (r n ^ ((d : ℝ) - 2)) := ENNReal.tsum_mul_left
+    _ ≤ ENNReal.ofReal C * ENNReal.ofReal ((ε : ℝ) / C) := by gcongr
+    _ = ε := by
+        rw [← ENNReal.ofReal_mul hC0.le, mul_div_cancel₀ _ hC0.ne', ENNReal.ofReal_coe_nnreal]
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at
 the origin, hence bounded). -/
@@ -393,13 +448,6 @@ theorem isNull_empty_two (α : ℝ) : IsNull d α 2 ∅ := by
   refine iInf_le_of_le 0 (iInf_le_of_le measurable_zero (iInf_le_of_le le_rfl
     (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))
   simp
-
-/-- **Subgoal** (Definition 2.7, L4.1: the capacity is monotone in the set). -/
-theorem mono {α : ℝ} {p : ℝ≥0∞} {S T : Set (Rd d)} (hST : S ⊆ T) :
-    besselCapacity d α p S ≤ besselCapacity d α p T := by
-  unfold besselCapacity
-  refine iInf_mono fun g => iInf_mono fun _ => iInf_mono fun _ => ?_
-  exact iInf_mono' fun hT => ⟨fun x hx => hT x (hST hx), le_rfl⟩
 
 /-- **Subgoal** ([AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content
 comparison: a `(2,1)`-null set of `ℝ²` has zero Hausdorff content for the gauge
@@ -529,7 +577,8 @@ theorem one_two_of_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd 
     (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used in Lemma B.1:
+/-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
+in Lemma B.1:
 every `(2, 1)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull d 1 2 S := by
   have := @hausdorff_null_of_two_one
@@ -537,7 +586,8 @@ theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull
   have := @one_two_of_two_one_low
   sorry
 
-/-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used in Appendix C:
+/-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes
+[AM71, Thm. 1], as used in Appendix C:
 for `p > 1`, every `(2, p)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_p {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : IsNull d 1 2 S := by
