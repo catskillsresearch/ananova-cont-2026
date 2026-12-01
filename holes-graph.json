@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:58:38Z",
+ "updated": "2026-12-01T07:00:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 117,
+ "sorryCount": 116,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 90,
   "provisional": 18,
-  "done": 911
+  "done": 912
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 78,
   "provisional": 9,
-  "done": 834
+  "done": 835
  },
  "untagged": [],
  "legend": {
@@ -16174,12 +16174,11 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "exists_martingale_sample",
     "lintegral_sup_sq_finite_le",
     "lintegral_sup_sq_le",
-    "exists_isL2ItoIntegral",
     "lintegral_sup_elementary_le",
     "exists_tendstoUniformlyOn_of_fast",
     "exists_continuous_isL2ItoIntegral"
@@ -16269,7 +16268,6 @@
    ],
    "blockers": [
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_martingale_sample",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
@@ -16277,7 +16275,7 @@
     "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "7 sorry: exists_martingale_sample, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, exists_isL2ItoIntegral, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
+   "detail": "6 sorry: exists_martingale_sample, lintegral_sup_sq_finite_le, lintegral_sup_sq_le, lintegral_sup_elementary_le, exists_tendstoUniformlyOn_of_fast, exists_continuous_isL2ItoIntegral"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16986,7 +16984,6 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
     "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
     "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Theorem52PathSteps"
@@ -17172,10 +17169,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.exists_isL2ItoIntegral"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -17184,45 +17179,19 @@
    "doc": "**Subgoal** (L2.E, existence at a fixed time): the elementary integrals of an approximating sequence are Cauchy in `L²(ℙ_x)` by the isometry; their limit is the `L²` integral.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-    "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
-    "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
     "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-    "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
-    "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
-    "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
-    "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 44.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "66 tokens; 2 binders; cites 8",
-    "features": {
-     "tokens": 66,
-     "binders": 2,
-     "uses": 8,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.exists_isL2ItoIntegral — subgoal of L2.E, existence at a fixed time (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
@@ -19448,12 +19417,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 20 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 19 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 20,
+     "deep": 19,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19693,12 +19662,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 75 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 74 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 75,
+     "deep": 74,
      "heavy": [
       "Itô integral"
      ],
@@ -21120,15 +21089,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 54.5,
+    "score": 53.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "78 tokens; 4 binders; cites 3; 9 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 8 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21196,12 +21165,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 19 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 18 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 19,
+     "deep": 18,
      "heavy": [
       "Itô integral"
      ],
@@ -56426,11 +56395,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "kind": "uses"
   },
@@ -56571,11 +56535,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
    "kind": "uses"
   },
@@ -56653,11 +56612,6 @@
    "from": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
@@ -56861,11 +56815,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.isProgressive_elementaryValue",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
    "kind": "uses"
   },
@@ -56931,11 +56880,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "kind": "uses"
   },
@@ -56957,11 +56901,6 @@
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
    "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "kind": "uses"
   },
   {
@@ -57087,11 +57026,6 @@
   {
    "from": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
    "to": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "kind": "uses"
   },
   {
@@ -85758,10 +85692,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.eLpNorm_two_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary"
   },
   {
@@ -85794,7 +85724,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
@@ -85894,10 +85824,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
    "to": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique"
   },
   {
@@ -85943,10 +85869,6 @@
   {
    "from": "Main.ItoL2Theory::itoL2.measurable_sample",
    "to": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
-   "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.memLp_elementaryIntegral",
@@ -92141,7 +92063,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 13,
+   "T3": 12,
    "T4": 18,
    "T5": 8
   },

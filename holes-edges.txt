@@ -3058,7 +3058,6 @@ Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
-Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate
@@ -3087,7 +3086,6 @@ Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.tendsto_eleme
 Main.ItoL2Theory::itoL2.dyadicGrid_props -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid_props -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_sq_of_eLpNorm
@@ -3104,7 +3102,6 @@ Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral -uses-> Main.Propositi
 Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral -uses-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral -uses-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
 Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_elementary_approx -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_elementary_approx -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_elementary_approx -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
@@ -3145,7 +3142,6 @@ Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.Proposition53Proof::
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
-Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral
@@ -3159,13 +3155,11 @@ Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -uses-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -uses-> Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_sq_le
 Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
-Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
@@ -3191,7 +3185,6 @@ Main.ItoL2Theory::itoL2.measurable_sample -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.measurable_sample -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
-Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.memLp_elementaryIntegral -uses-> Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral

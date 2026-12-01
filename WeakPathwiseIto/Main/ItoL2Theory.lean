@@ -1775,15 +1775,53 @@ theorem exists_isL2ItoIntegral (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T)
     {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H)
     (hE : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x < ∞) :
     ∃ I : CanonicalWienerSpace d T → ℝ, IsL2ItoIntegral x H t I := by
-  have := @exists_elementary_approx
-  have := @lintegral_elementaryIntegral_sub_sq
-  have := @lintegral_sub_sq_le_two_mul.{0}
-  have := @aemeasurable_lintegral_sub_of_isProgressive
-  have := @isProgressive_elementaryValue
-  have := @eLpNorm_two_sq.{0}
-  have := @memLp_elementaryIntegral
-  have := @exists_eLpNorm_tendsto_of_cauchy.{0}
-  sorry
+  obtain ⟨k, s, ξ, hs, hξ, hξ2, hL⟩ := exists_elementary_approx x ht hH hE
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  set X : ℕ → CanonicalWienerSpace d T → ℝ := fun n =>
+    IsItoIntegral.elementaryIntegral (s n) (ξ n) with hXdef
+  set V : ℕ → ℝ → CanonicalWienerSpace d T → Rd d := fun n =>
+    IsItoIntegral.elementaryValue (s n) (ξ n) with hVdef
+  set D : ℕ → ℝ≥0∞ := fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖V n u ω - H u ω‖ₑ ^ 2) ∂P with hDdef
+  have hX : ∀ n, MemLp (X n) 2 P := fun n =>
+    memLp_elementaryIntegral x (hs n).1 (hs n).2.1 ((hs n).2.2.le.trans ht.2) (hξ n) (hξ2 n)
+  have hV : ∀ n, IsProgressive (V n) := fun n => isProgressive_elementaryValue (hξ n)
+  -- `‖X_n - X_m‖₂² ≤ 2 D_n + 2 D_m` by the isometry and the squared triangle inequality
+  have hsq : ∀ n m, eLpNorm (X n - X m) 2 P ^ 2 ≤ 2 * D n + 2 * D m := by
+    intro n m
+    rw [eLpNorm_two_sq P _ ((hX n).sub (hX m)).aestronglyMeasurable]
+    simp only [Pi.sub_apply, hXdef]
+    rw [lintegral_elementaryIntegral_sub_sq x ht (hs n).1 (hs n).2.1 (hs n).2.2 (hs m).1
+      (hs m).2.1 (hs m).2.2 (hξ n) (hξ m) (hξ2 n) (hξ2 m)]
+    have hm := aemeasurable_lintegral_sub_of_isProgressive x t (hV n) hH
+    have h := lintegral_sub_sq_le_two_mul P (volume.restrict (Ioc 0 t))
+      (f := V n) (g := H) (h := V m) hm.1 hm.2
+    refine h.trans (le_of_eq ?_)
+    congr 2
+    refine lintegral_congr fun ω => lintegral_congr fun u => ?_
+    rw [enorm_sub_rev]
+  have hc : ∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ n ≥ N, ∀ m ≥ N, eLpNorm (X n - X m) 2 P < ε := by
+    intro ε hε
+    set η : ℝ≥0∞ := min ε 1 with hηdef
+    have hη0 : 0 < η := lt_min hε one_pos
+    have hη1 : η ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _)
+    set c : ℝ≥0∞ := η ^ 2 * 4⁻¹ with hcdef
+    have hc0 : 0 < c := ENNReal.mul_pos (pow_ne_zero 2 hη0.ne') (by simp)
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (hL.eventually (gt_mem_nhds hc0))
+    refine ⟨N, fun n hn m hm => ?_⟩
+    have h4 : 2 * c + 2 * c = η ^ 2 := by
+      rw [show 2 * c + 2 * c = c * 4 by ring, hcdef, mul_assoc,
+        ENNReal.inv_mul_cancel (by norm_num) (by norm_num), mul_one]
+    have hlt : eLpNorm (X n - X m) 2 P ^ 2 < η ^ 2 := by
+      refine (hsq n m).trans_lt ?_
+      rw [← h4]
+      exact ENNReal.add_lt_add (by gcongr; exacts [by norm_num, hN n hn])
+        (by gcongr; exacts [by norm_num, hN m hm])
+    refine lt_of_lt_of_le ?_ (min_le_left ε 1)
+    by_contra hge
+    push Not at hge
+    exact absurd hlt (not_lt.2 (pow_le_pow_left₀ bot_le hge 2))
+  obtain ⟨I, hI, hlim⟩ := exists_eLpNorm_tendsto_of_cauchy hX hc
+  exact ⟨I, hH, hI, hE, k, s, ξ, hs, hξ, hξ2, hL, hlim⟩
 
 /-- **Subgoal** (L2.E, elementary integral processes `t ↦ ∫_0^{s ∧ t} H dB` have continuous
 paths on `[0, T]`). -/
