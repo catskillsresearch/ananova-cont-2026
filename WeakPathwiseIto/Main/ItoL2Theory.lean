@@ -606,7 +606,19 @@ theorem ae_eq_of_tendsto_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     (hXI : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0))
     (hYI : Tendsto (fun n => eLpNorm (Y n - I') 2 μ) atTop (𝓝 0))
     (hXY : Tendsto (fun n => eLpNorm (X n - Y n) 2 μ) atTop (𝓝 0)) : I =ᵐ[μ] I' := by
-  sorry
+  have hsum : Tendsto (fun n => eLpNorm (X n - Y n) 2 μ + eLpNorm (Y n - I') 2 μ +
+      eLpNorm (X n - I) 2 μ) atTop (𝓝 0) := by
+    simpa using (hXY.add hYI).add hXI
+  have hb : ∀ n, eLpNorm (I - I') 2 μ ≤ eLpNorm (X n - Y n) 2 μ + eLpNorm (Y n - I') 2 μ +
+      eLpNorm (X n - I) 2 μ := fun n => by
+    calc eLpNorm (I - I') 2 μ = eLpNorm ((X n - Y n + (Y n - I')) - (X n - I)) 2 μ := by
+          congr 1; abel
+      _ ≤ eLpNorm (X n - Y n + (Y n - I')) 2 μ + eLpNorm (X n - I) 2 μ :=
+          eLpNorm_sub_le one_le_two
+      _ ≤ _ := add_le_add_left (eLpNorm_add_le one_le_two) _
+  have h0 : eLpNorm (I - I') 2 μ = 0 := le_antisymm (ge_of_tendsto' hsum hb) bot_le
+  filter_upwards [(eLpNorm_eq_zero_iff two_ne_zero).1 h0] with ω hω
+  exact sub_eq_zero.1 hω
 
 /-- **Subgoal** (L2.M helper: `(x + y)² ≤ 2x² + 2y²` in `ℝ≥0∞`). -/
 theorem ennreal_add_sq_le (x y : ℝ≥0∞) : (x + y) ^ 2 ≤ 2 * x ^ 2 + 2 * y ^ 2 := by
