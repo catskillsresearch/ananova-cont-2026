@@ -4613,6 +4613,59 @@ theorem cotlar_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) :
   exact hW
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9g, our own argument; the paper cites [Ste70]): nontangential
+Cotlar bound: for `r < R` and `x' ∈ B(x, R)`, `‖T_R g x'‖ₑ ≤ 4 M(T_r g) x + C M g x` (T2.9f plus
+the vendored Carleson `estimate_x_shift`). -/
+theorem cotlar_rieszTruncation_ball {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C : ℝ≥0, ∀ r R : ℝ, 0 < r → r < R → ∀ g : Rd d → ℝ, BoundedFiniteSupport g volume →
+      ∀ x x' : Rd d, x' ∈ Metric.ball x R →
+        ‖Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x' - z)‖ₑ ≤
+          4 * globalMaximalFunction volume 1 (fun y => Real.Gamma (((d : ℝ) + 1) / 2) /
+            Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z)) x +
+          C * globalMaximalFunction volume 1 g x := by
+  obtain ⟨C₀, hC₀⟩ := cotlar_rieszTruncation hd j
+  obtain ⟨a₀, ha₀⟩ := isTwoSidedKernel_riesz hd j
+  set a := max (max a₀ 4) d with hadef
+  refine ⟨C₀ + C10_1_2 a, fun r R hr hrR g hg x x' hx' => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K₂ : Rd d → Rd d → ℂ := fun x y =>
+    ((c * (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) with hK₂
+  have hK := ha₀ a (by omega)
+  have hdA : (2 : ℝ≥0) ^ Module.finrank ℝ (Rd d) ≤ ((defaultA a : ℕ) : ℝ≥0) := by
+    simp only [finrank_euclideanSpace_fin, defaultA, Nat.cast_pow, Nat.cast_ofNat]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  set G : Rd d → ℂ := fun y => (g y : ℂ) with hG
+  have hGb : BoundedFiniteSupport G volume := by
+    refine ⟨hg.memLp_top.ofReal, ?_⟩
+    have : Function.support G = Function.support g := by
+      ext y; simp [hG]
+    rw [this]; exact hg.measure_support_lt
+  have hR : 0 < R := hr.trans hrR
+  have hxx : dist x x' ≤ R := by rw [dist_comm]; exact (Metric.mem_ball.1 hx').le
+  have hS := @estimate_x_shift (Rd d) a _ (InnerProductSpace.DoublingMeasure.mono hdA) R K₂
+    x x' hK (by omega) G hGb hR hxx
+  have hen : ∀ t : ℝ, ‖(t : ℂ)‖ₑ = ‖t‖ₑ := fun t => by
+    simp only [enorm, Complex.nnnorm_real]
+  have e3 : globalMaximalFunction volume 1 G x = globalMaximalFunction volume 1 g x := by
+    simp only [globalMaximalFunction, maximalFunction, hG, hen]
+  have e1 : ∀ y, czOperator K₂ R G y = ((c * ∫ z in {z : Rd d | R ≤ ‖z‖},
+      Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (y - z) : ℝ) : ℂ) :=
+    fun y => (czOperator_riesz_ofReal hd j (hg.memLp 2) hR y).2
+  rw [e1, e1, e3, edist_eq_enorm_sub, ← Complex.ofReal_sub, hen] at hS
+  have hC := hC₀ r R hr hrR.le g hg x
+  calc _ ≤ ‖c * ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)‖ₑ +
+        ‖(c * ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)) -
+          c * ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x' - z)‖ₑ := by
+        have key : ∀ u v : ℝ, ‖v‖ₑ ≤ ‖u‖ₑ + ‖u - v‖ₑ := fun u v => by
+          simpa using enorm_sub_le (a := u) (b := u - v)
+        exact key _ _
+    _ ≤ _ := by
+        rw [ENNReal.coe_add, add_mul, ← add_assoc]
+        exact add_le_add hC hS
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :

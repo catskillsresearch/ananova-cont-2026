@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:05:52Z",
+ "updated": "2026-12-01T11:09:02Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1030
+  "done": 1031
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 952
+  "done": 953
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 204
+    "theorem": 205
    },
    "paperGoal": false,
    "verified": false,
@@ -8557,6 +8557,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
     "Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
     "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
@@ -9240,6 +9241,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.cotlar_rieszTruncation — subgoal of Theorem 2.6, T2.9f, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "label": "cotlar_rieszTruncation_ball",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9g, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9g, our own argument; the paper cites [Ste70]): nontangential Cotlar bound: for `r < R` and `x' ∈ B(x, R)`, `‖T_R g x'‖ₑ ≤ 4 M(T_r g) x + C M g x` (T2.9f plus the vendored Carleson `estimate_x_shift`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.cotlar_rieszTruncation_ball — subgoal of Theorem 2.6, T2.9g, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
@@ -47759,6 +47795,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -51733,6 +51774,16 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52705,6 +52756,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
    "kind": "uses"
   },
   {
@@ -75824,6 +75880,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -79874,6 +79935,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal",
    "kind": "hard"
   },
@@ -82490,6 +82556,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
    "kind": "hard"
   },
   {
@@ -87084,6 +87155,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball",
    "to": "Bessel.Theorem26Steps"
   },
   {

@@ -1120,6 +1120,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -1915,6 +1916,8 @@ Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div
 Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation -uses-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
+Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff
@@ -2110,6 +2113,7 @@ Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> 
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -uses-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation
+Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -uses-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
 Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
@@ -6733,6 +6737,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_mollify
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -7543,6 +7548,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_molli
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
@@ -8067,6 +8073,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.continuous_integral_sin_div
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.cotlar_rieszTruncation_ball
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.czOperator_riesz_ofReal
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm
