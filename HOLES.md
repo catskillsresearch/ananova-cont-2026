@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:24:19Z  
-**`sorry` occurrences:** 133 · 49 open · 96 blocked · 891 done + 20 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 49, 'blocked': 84, 'provisional': 11, 'done': 814} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:24:41Z  
+**`sorry` occurrences:** 132 · 49 open · 95 blocked · 892 done + 20 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 49, 'blocked': 83, 'provisional': 11, 'done': 815} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -693,9 +693,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge` | subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp` | subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord` | subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries | 0 |
-| blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate` | subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k | 1 |
+| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate` | subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient` | subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r | 0 |
-| open | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step` | subgoal of Remark 5.4 sufficient, S8.3a: one GNS step (S5.7 | 1 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step` | subgoal of Remark 5.4 sufficient, S8.3a: one GNS step (S5.7 | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient` | subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` | 0 |
 | blocked | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` | subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent` | subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K | 0 |
@@ -1101,7 +1101,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54NotImplied`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample`, `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
 | blocked | `Main.Remark54NotImplied` |  | 4 | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` |
-| blocked | `Main.Remark54Sufficient` |  | 13 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` |
+| blocked | `Main.Remark54Sufficient` |  | 12 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |

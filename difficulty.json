@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:24:19Z",
+ "updated": "2026-12-01T06:24:41Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -12,7 +12,7 @@
   "blocked": {
    "T1": 1,
    "T2": 8,
-   "T3": 16,
+   "T3": 15,
    "T4": 36,
    "T5": 23
   }
@@ -55,6 +55,24 @@
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
+   "score": 40.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "115 tokens; 5 binders; cites 1",
+   "features": {
+    "tokens": 115,
+    "binders": 5,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two",
    "score": 40.7,
    "tier": "T3",
@@ -71,24 +89,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step",
-   "score": 42.8,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "152 tokens; 5 binders; cites 0",
-   "features": {
-    "tokens": 152,
-    "binders": 5,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.3a: one GNS step (S5.7"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -1062,6 +1062,24 @@
    "paper": "subgoal of P53.C, stopping at `τ_R` preserves progressivity"
   },
   {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
+   "score": 28.8,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "86 tokens; 4 binders; cites 3; 1 more unfinished underneath; looks like bookkeeping",
+   "features": {
+    "tokens": 86,
+    "binders": 4,
+    "uses": 3,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially"
+  },
+  {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall",
    "score": 29.3,
    "tier": "T2",
@@ -1096,24 +1114,6 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad",
-   "score": 30.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "86 tokens; 4 binders; cites 3; 2 more unfinished underneath; looks like bookkeeping",
-   "features": {
-    "tokens": 86,
-    "binders": 4,
-    "uses": 3,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
@@ -1204,24 +1204,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`"
-  },
-  {
-   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate",
-   "score": 40.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "115 tokens; 5 binders; cites 1",
-   "features": {
-    "tokens": 115,
-    "binders": 5,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",

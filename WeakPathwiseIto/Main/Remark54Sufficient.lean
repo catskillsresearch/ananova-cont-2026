@@ -1022,7 +1022,24 @@ theorem memLp_loc_step {d k : ℕ} (hk : k + 2 ≤ d) (hk2 : 2 * k ≤ d) {F : R
       MemLp F (ENNReal.ofReal (d / (d - k))) (volume.restrict K)) :
     ∀ K : Set (Rd d), IsCompact K →
       MemLp F (ENNReal.ofReal (d / (d - (k + 1)))) (volume.restrict K) := by
-  sorry
+  have hkR : (k : ℝ) + 2 ≤ d := by exact_mod_cast hk
+  have hk2R : 2 * (k : ℝ) ≤ d := by exact_mod_cast hk2
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have hdk : (0 : ℝ) < d - k := by linarith
+  have hdk1 : (0 : ℝ) < d - (k + 1) := by linarith
+  set r : ℝ := d / (d - k) with hr_def
+  have hr1 : 1 ≤ r := by rw [hr_def, le_div_iff₀ hdk]; linarith
+  have hrd : r < d := by rw [hr_def, div_lt_iff₀ hdk]; nlinarith
+  have hr2 : r ≤ 2 := by rw [hr_def, div_le_iff₀ hdk]; linarith
+  have h := memLp_loc_of_weakGradient hr1 hrd hF hG fun i K hK =>
+    memLp_restrict_mono_exponent ((ENNReal.ofReal_le_ofReal hr2).trans_eq (by norm_num)) hK
+      (hG2 i K hK)
+  have heq : (d : ℝ) * r / (d - r) = d / (d - (k + 1)) := by
+    rw [div_eq_div_iff (sub_ne_zero.2 hrd.ne') hdk1.ne', hr_def]
+    field_simp
+    ring
+  rw [heq] at h
+  exact h
 
 /-- **Subgoal** (Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`:
 `F ∈ L^{d/(d-k)}_loc` for `2k ≤ d + 1`). -/
