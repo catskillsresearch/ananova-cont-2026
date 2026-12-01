@@ -1483,6 +1483,68 @@ theorem meas_maximal_gt_le : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g : Rd d → 
         norm_num at h'
         simpa only [hKdef, hMf, globalMaximalFunction, finrank_euclideanSpace_fin] using h'
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.4d; pointwise approximation): if `g ≤ ψ_k + D_k` and
+`ψ_k ≤ g + D_k` everywhere, `P_t ψ_k(x) → ψ_k(x)` as `t ↓ 0`, and eventually in `k` both
+`D_k(x)` and `sup_{t>0} P_t D_k(x)` are `≤ e_k → 0`, then `P_t g(x) → g(x)`. Sketch:
+`limsup P_t g(x) ≤ ψ_k(x) + e_k ≤ g(x) + 2e_k` and `g(x) ≤ ψ_k(x) + e_k ≤ liminf P_t g(x) + 2e_k`
+(the heat semigroup is additive and monotone); let `k → ∞`. -/
+theorem tendsto_heatSemigroup_of_approx {g : Rd d → ℝ≥0∞} (x : Rd d) {ψ D : ℕ → Rd d → ℝ≥0∞}
+    (hψ : ∀ k, Measurable (ψ k)) (hgm : Measurable g)
+    (h1 : ∀ k z, g z ≤ ψ k z + D k z) (h2 : ∀ k z, ψ k z ≤ g z + D k z)
+    (hψt : ∀ k, Tendsto (fun t => heatSemigroup d t (ψ k) x) (𝓝[>] 0) (𝓝 (ψ k x)))
+    {e : ℕ → ℝ≥0∞} (he : Tendsto e atTop (𝓝 0))
+    (hDx : ∀ᶠ k in atTop, D k x ≤ e k ∧ ∀ t, 0 < t → heatSemigroup d t (D k) x ≤ e k) :
+    Tendsto (fun t => heatSemigroup d t g x) (𝓝[>] 0) (𝓝 (g x)) := by
+  have hK : ∀ t, Measurable fun z : Rd d => ENNReal.ofReal (heatKernel d t (z - x)) := by
+    intro t
+    refine ENNReal.measurable_ofReal.comp ?_
+    have : Continuous fun z : Rd d => heatKernel d t (z - x) := by unfold heatKernel; fun_prop
+    exact this.measurable
+  have hle : ∀ t (u v w : Rd d → ℝ≥0∞), Measurable u → (∀ z, w z ≤ u z + v z) →
+      heatSemigroup d t w x ≤ heatSemigroup d t u x + heatSemigroup d t v x := by
+    intro t u v w hu hw
+    unfold heatSemigroup
+    rw [← lintegral_add_left (f := fun z => ENNReal.ofReal (heatKernel d t (z - x)) * u z)
+      ((hK t).mul hu)]
+    refine lintegral_mono fun z => ?_
+    rw [← mul_add]
+    gcongr; exact hw z
+  have hpos : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := eventually_mem_nhdsWithin
+  have h2e : Tendsto (fun k => e k + e k) atTop (𝓝 0) := by simpa using he.add he
+  -- upper bound
+  have hsup : limsup (fun t => heatSemigroup d t g x) (𝓝[>] 0) ≤ g x := by
+    have hgt : Tendsto (fun k => g x + (e k + e k)) atTop (𝓝 (g x)) := by
+      simpa using (tendsto_const_nhds (x := g x)).add h2e
+    refine ge_of_tendsto hgt ?_
+    filter_upwards [hDx] with k hk
+    calc limsup (fun t => heatSemigroup d t g x) (𝓝[>] 0)
+        ≤ limsup (fun t => heatSemigroup d t (ψ k) x + e k) (𝓝[>] 0) := by
+          refine limsup_le_limsup ?_ (by isBoundedDefault) (by isBoundedDefault)
+          filter_upwards [hpos] with t ht
+          exact (hle t _ _ _ (hψ k) (h1 k)).trans (add_le_add_right (hk.2 t ht) _)
+      _ = ψ k x + e k := ((hψt k).add tendsto_const_nhds).limsup_eq
+      _ ≤ g x + D k x + e k := by gcongr; exact h2 k x
+      _ ≤ g x + (e k + e k) := by rw [add_assoc]; gcongr; exact hk.1
+  -- lower bound
+  have hinf : g x ≤ liminf (fun t => heatSemigroup d t g x) (𝓝[>] 0) := by
+    have hgt : Tendsto (fun k => liminf (fun t => heatSemigroup d t g x) (𝓝[>] 0) + (e k + e k))
+        atTop (𝓝 (liminf (fun t => heatSemigroup d t g x) (𝓝[>] 0))) := by
+      simpa using tendsto_const_nhds.add h2e
+    refine ge_of_tendsto hgt ?_
+    filter_upwards [hDx] with k hk
+    have hl : ψ k x ≤ liminf (fun t => heatSemigroup d t g x) (𝓝[>] 0) + e k := by
+      rw [← liminf_add_const _ _ _ (by isBoundedDefault) (by isBoundedDefault),
+        ← (hψt k).liminf_eq]
+      refine liminf_le_liminf ?_ (by isBoundedDefault) (by isBoundedDefault)
+      filter_upwards [hpos] with t ht
+      exact (hle t _ _ _ hgm (h2 k)).trans (add_le_add_right (hk.2 t ht) _)
+    calc g x ≤ ψ k x + D k x := h1 k x
+      _ ≤ liminf (fun t => heatSemigroup d t g x) (𝓝[>] 0) + e k + e k := by
+          gcongr
+          exact hk.1
+      _ = _ := by rw [add_assoc]
+  exact tendsto_of_le_liminf_of_limsup_le hinf hsup
+
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as
 `t ↓ 0` for `f ∈ L²` (true for continuous compactly supported `φ` (O3.4a); density of such `φ`
 in `L²` with the maximal bounds O3.4b, O3.4c controls `limsup |P_t f - f|`). -/

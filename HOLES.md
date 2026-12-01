@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:12:32Z  
-**`sorry` occurrences:** 47 · 24 open · 30 blocked · 1140 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 24, 'blocked': 23, 'provisional': 3, 'done': 1057} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:18:11Z  
+**`sorry` occurrences:** 47 · 24 open · 30 blocked · 1141 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 24, 'blocked': 23, 'provisional': 3, 'done': 1058} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -264,6 +264,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit` | subgoal of Thm 4.2.1 route, E8 | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae` | subgoal of Thm 4.2.1 route, O3.4; approximate identity | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator` | subgoal of Thm 4.2.1 route, O3.3 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx` | subgoal of Thm 4.2.1 route, O3.4d; pointwise approximation | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous` | subgoal of Thm 4.2.1 route, O3.4a | 0 |
 | blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull` | subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting | 1 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.iUnion` | subgoal of Definition 2.8, countable unions | 0 |

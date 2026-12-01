@@ -105,6 +105,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.supermartingale
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Appendix.HeatKernel -hard-> Main.Proposition53Proof
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq
@@ -900,6 +901,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.supermartinga
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
@@ -1625,6 +1627,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.superma
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
@@ -1835,6 +1838,7 @@ Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae -hard-> Bessel.Hit
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
+Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Bessel.IsBrownianPolar -hard-> Appendix.LemmaB1
@@ -2198,6 +2202,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.supermartinga
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.Theorem26Steps -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le -hard-> Bessel.Theorem26Steps
@@ -2956,6 +2961,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.supermarting
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.WienerLawExists -hard-> Main.Proposition53Steps
 Bessel.WienerLawExists -hard-> Main.Proposition53Steps::proposition_5_3.coord_apply
@@ -3460,6 +3466,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.supermartingale_
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Main.IsItoIntegral -hard-> Main.IsL2ItoIntegral
 Main.IsItoIntegral -hard-> Main.IsProgressive
@@ -6726,6 +6733,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.supermarting
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Sobolev.IsWeakGradient -hard-> Main.Proposition53
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof

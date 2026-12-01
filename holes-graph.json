@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:12:32Z",
+ "updated": "2026-12-01T18:18:11Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 47,
  "counts": {
   "open": 24,
   "blocked": 30,
   "provisional": 11,
-  "done": 1140
+  "done": 1141
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 24,
   "blocked": 23,
   "provisional": 3,
-  "done": 1057
+  "done": 1058
  },
  "untagged": [],
  "legend": {
@@ -6275,7 +6275,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 74
+    "theorem": 75
    },
    "paperGoal": false,
    "verified": false,
@@ -6358,6 +6358,7 @@
     "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator",
+    "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
     "Bessel.Theorem26Steps",
     "Bessel.WienerLawExists",
@@ -9470,6 +9471,42 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.tendsto_heatSemigroup_indicator — subgoal of Thm 4.2.1 route, O3.3 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "label": "tendsto_heatSemigroup_of_approx",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, O3.4d; pointwise approximation",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, O3.4d; pointwise approximation): if `g ≤ ψ_k + D_k` and `ψ_k ≤ g + D_k` everywhere, `P_t ψ_k(x) → ψ_k(x)` as `t ↓ 0`, and eventually in `k` both `D_k(x)` and `sup_{t>0} P_t D_k(x)` are `≤ e_k → 0`, then `P_t g(x) → g(x)`. Sketch: `limsup P_t g(x) ≤ ψ_k(x) + e_k ≤ g(x) + 2e_k` and `g(x) ≤ ψ_k(x) + e_k ≤ liminf P_t g(x) + 2e_k` (the heat semigroup is additive and monotone); let `k → ∞`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.tendsto_heatSemigroup_of_approx — subgoal of Thm 4.2.1 route, O3.4d; pointwise approximation (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
@@ -44967,6 +45004,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "hard"
   },
@@ -48942,6 +48984,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "hard"
   },
@@ -52567,6 +52614,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "hard"
   },
@@ -53614,6 +53666,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
@@ -55428,6 +55485,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
    "kind": "hard"
   },
   {
@@ -59222,6 +59284,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "hard"
   },
@@ -61738,6 +61805,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_indicator",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
    "kind": "hard"
   },
   {
@@ -78072,6 +78144,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "kind": "hard"
   },
@@ -89535,6 +89612,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit"
   },
   {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx"
+  },
+  {
    "from": "Appendix.HeatKernel::heatKernel.div_scaling",
    "to": "Appendix.HeatKernel::heatKernel.integral_div_le"
   },
@@ -90561,6 +90642,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -92027,6 +92112,10 @@
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_ae"
   },
@@ -92505,6 +92594,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -94300,6 +94393,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Main.Proposition53Steps::proposition_5_3.coord_apply"
   },
   {
@@ -94841,6 +94938,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.tendsto_dyadicHit"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_approx"
   },
   {
    "from": "Main.IsItoIntegral",
