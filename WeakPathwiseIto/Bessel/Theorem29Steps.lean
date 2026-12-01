@@ -568,8 +568,15 @@ theorem isLebesguePoint_of_not_mem_limsup {k : ℕ} {f : Rd d → ℝ} {fj : ℕ
       localMaximalFunction 1 (BesselSpace.potential d k f - BesselSpace.potential d k (fj j)) x})
       atTop) :
     IsLebesguePoint (BesselSpace.potential d k f) x := by
-  have := @isLebesguePoint_of_tendsto_maximal
-  sorry
+  refine isLebesguePoint_of_tendsto_maximal hFj ?_
+  rw [Filter.mem_limsup_iff_frequently_mem, Filter.not_frequently] at hx
+  have h2 : Tendsto (fun j : ℕ => ENNReal.ofReal ((1 / 2 : ℝ) ^ j)) atTop (𝓝 0) := by
+    rw [← ENNReal.ofReal_zero]
+    exact ENNReal.tendsto_ofReal (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+      (by norm_num))
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h2
+    (Eventually.of_forall fun _ => zero_le) (hx.mono fun j hj => ?_)
+  simpa using hj
 
 /-- **Subgoal** (Theorem 2.9, T9.6, inclusion): if `F = g_k ⋆ f` a.e., every non-Lebesgue point
 of `F` lies in `limsup S_j` (T9.5 and `isLebesguePoint_congr_ae`). -/

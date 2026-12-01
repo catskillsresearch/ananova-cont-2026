@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T20:40:56Z",
+ "updated": "2026-12-01T20:42:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 37,
+ "sorryCount": 36,
  "counts": {
   "open": 19,
-  "blocked": 25,
+  "blocked": 24,
   "provisional": 13,
-  "done": 1224
+  "done": 1225
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 19,
-  "blocked": 18,
+  "blocked": 17,
   "provisional": 5,
-  "done": 1141
+  "done": 1142
  },
  "untagged": [],
  "legend": {
@@ -20978,11 +20978,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
     "besselCapacity_superlevel_approx_le",
     "tsum_besselCapacity_superlevel_lt_top",
-    "isLebesguePoint_of_not_mem_limsup",
     "nonLebesgue_subset_limsup",
     "proof_pos"
    ],
@@ -21029,13 +21028,12 @@
    ],
    "blockers": [
     "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_approx_le",
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
     "Bessel.Theorem29Steps::theorem_2_9.proof",
     "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
     "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top"
    ],
-   "detail": "5 sorry: besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, isLebesguePoint_of_not_mem_limsup, nonLebesgue_subset_limsup, proof_pos"
+   "detail": "4 sorry: besselCapacity_superlevel_approx_le, tsum_besselCapacity_superlevel_lt_top, nonLebesgue_subset_limsup, proof_pos"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le",
@@ -21324,10 +21322,8 @@
    "parentGoal": "Bessel.Theorem29Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem29Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_9.isLebesguePoint_of_not_mem_limsup"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21336,11 +21332,10 @@
    "doc": "**Subgoal** (Theorem 2.9, T9.5, Lebesgue points off the limsup): if `x ∉ limsup S_j` then eventually `M_1(g_k ⋆ f - F_j)(x) ≤ 2^{-j} → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a Lebesgue point of `g_k ⋆ f` (`isLebesguePoint_of_tendsto_maximal`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -21352,23 +21347,7 @@
     "Sobolev.MemW"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_9.isLebesguePoint_of_not_mem_limsup — subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 34.0,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "102 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 102,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_9.isLebesguePoint_of_not_mem_limsup — subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup (in Bessel.Theorem29Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_tendsto_maximal",
@@ -21542,7 +21521,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.NonnegPotentialBasic",
@@ -21554,9 +21533,7 @@
     "Sobolev.LocalMaximalFunction",
     "Sobolev.MemW"
    ],
-   "blockers": [
-    "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_9.nonLebesgue_subset_limsup — subgoal of Theorem 2.9, T9.6, inclusion (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 38.7,
@@ -21702,15 +21679,15 @@
    ],
    "detail": "sorry: theorem_2_9.proof_pos — subgoal of Theorem 2.9, T9.7, case `k ≥ 1` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 27.8,
+    "score": 26.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "59 tokens; 0 binders; cites 7; 2 more unfinished underneath; looks like bookkeeping",
+    "reason": "59 tokens; 0 binders; cites 7; 1 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 59,
      "binders": 0,
      "uses": 7,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -109407,15 +109384,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 8,
+   "T2": 1,
+   "T3": 9,
    "T4": 9,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 5,
    "T5": 6
   }

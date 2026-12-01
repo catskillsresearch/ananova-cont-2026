@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T20:40:56Z",
+ "updated": "2026-12-01T20:42:21Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 8,
+   "T2": 1,
+   "T3": 9,
    "T4": 9,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 5,
    "T5": 6
   }
@@ -35,24 +35,6 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
-  },
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.isLebesguePoint_of_not_mem_limsup",
-   "score": 34.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "102 tokens; 2 binders; cites 1",
-   "features": {
-    "tokens": 102,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -89,6 +71,24 @@
     "light": true
    },
    "paper": "subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\""
+  },
+  {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
+   "score": 38.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "106 tokens; 2 binders; cites 2",
+   "features": {
+    "tokens": 106,
+    "binders": 2,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.9, T9.6, inclusion"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
@@ -399,6 +399,24 @@
    "paper": "subgoal of Thm 4.2.1 route, G1"
   },
   {
+   "id": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
+   "score": 26.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "59 tokens; 0 binders; cites 7; 1 more unfinished underneath; looks like bookkeeping",
+   "features": {
+    "tokens": 59,
+    "binders": 0,
+    "uses": 7,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Theorem 2.9, T9.7, case `k ≥ 1`"
+  },
+  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "score": 26.8,
    "tier": "T2",
@@ -415,42 +433,6 @@
     "light": true
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case"
-  },
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.proof_pos",
-   "score": 27.8,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "59 tokens; 0 binders; cites 7; 2 more unfinished underneath; looks like bookkeeping",
-   "features": {
-    "tokens": 59,
-    "binders": 0,
-    "uses": 7,
-    "deep": 2,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of Theorem 2.9, T9.7, case `k ≥ 1`"
-  },
-  {
-   "id": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
-   "score": 38.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "106 tokens; 2 binders; cites 2",
-   "features": {
-    "tokens": 106,
-    "binders": 2,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.9, T9.6, inclusion"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.tsum_besselCapacity_superlevel_lt_top",
