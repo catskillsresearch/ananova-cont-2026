@@ -227,10 +227,13 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
     ∃ E₁ : Set (Rd d), IsBrownianPolar d T E₁ ∧ ∀ x₀ ∉ E₁, ∀ R : ℕ, 1 ≤ R →
       ∫⁻ x, HR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ ∧
       ∫⁻ x, GR R x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @exists_polar_family
-  have := @isBrownianPolar_union
-  have := @IsBrownianPolar.iUnion
-  sorry
+  obtain ⟨E1, hE1, hb1⟩ := exists_polar_family (T := T) HR hHm hH
+  obtain ⟨E2, hE2, hb2⟩ := exists_polar_family (T := T) GR hGm hG
+  refine ⟨⋃ R, (E1 R ∪ E2 R),
+    IsBrownianPolar.iUnion fun R => isBrownianPolar_union (hE1 R) (hE2 R),
+    fun x₀ hx₀ R hR => ?_⟩
+  have hx : x₀ ∉ E1 R ∪ E2 R := fun h => hx₀ (mem_iUnion.2 ⟨R, h⟩)
+  exact ⟨hb1 R hR x₀ fun h => hx (Or.inl h), hb2 R hR x₀ fun h => hx (Or.inr h)⟩
 
 /-- **Subgoal** (P53.C, `τ_R` is a first exit time): for `t ≥ 0`, `t ≤ τ_R` iff the path stays
 in the open ball `B_R` on `[0, t)`. -/

@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T23:33:44Z",
+ "updated": "2026-12-01T23:34:09Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 20,
+ "sorryCount": 19,
  "counts": {
   "open": 13,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 4,
-  "done": 1341
+  "done": 1342
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 3,
+  "open": 1,
+  "blocked": 2,
   "provisional": 3,
   "done": 95
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 7,
   "provisional": 1,
-  "done": 1246
+  "done": 1247
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -28776,7 +28776,6 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29165,17 +29164,15 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "exists_polar_E1"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 67
    },
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -29270,10 +29267,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
-   ],
-   "detail": "1 sorry: exists_polar_E1"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -30110,10 +30105,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_polar_E1"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30122,11 +30115,10 @@
    "doc": "**Subgoal** (P53.C, the polar set `E_1` via Lemma B.1): for families `H_R`, `G_R` (`R ≥ 1`) of finite integral, Lemma B.1 gives polar sets `E_R^1`, `E_R^2` with `∫ H_R(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R^1` and `∫ G_R(x) ν(|x - x₀|) dx < ∞` for `x₀ ∉ E_R^2`; `E_1 := ⋃_{R ≥ 1} (E_R^1 ∪ E_R^2)` is polar.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -30146,23 +30138,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 62.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 3",
-    "features": {
-     "tokens": 152,
-     "binders": 11,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_family",
@@ -115757,7 +115733,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 5,
-   "T4": 6,
+   "T4": 5,
    "T5": 1
   },
   "blocked": {
