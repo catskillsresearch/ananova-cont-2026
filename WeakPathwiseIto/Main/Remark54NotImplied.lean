@@ -583,11 +583,47 @@ theorem memLp_hessian_counterexample (i j : Fin 10) :
     MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))) 1 ∧
       MemLp (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)))
         (ENNReal.ofReal (3 / 2)) := by
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @counterexample_eq_zero
-  have := @integrableOn_ball_rpow
-  have := @exponents
-  sorry
+  have hX3 : ∃ C : ℝ, ∀ x : Rd 10,
+      (x ≠ 0 → ‖fderiv ℝ (gradient counterexample) x‖ ≤ C * ‖x‖ ^ (-6 : ℝ)) ∧
+        (2 < ‖x‖ → fderiv ℝ (gradient counterexample) x = 0) := by
+    obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 2 (by norm_num)
+    let L : StrongDual ℝ (Rd 10) ≃ₗᵢ[ℝ] Rd 10 := (InnerProductSpace.toDual ℝ (Rd 10)).symm
+    have hg : gradient counterexample = L ∘ fderiv ℝ counterexample := rfl
+    refine ⟨C, fun x => ⟨fun hx => ?_, fun hx => ?_⟩⟩
+    · have h := hC x hx
+      have h2 : ‖iteratedFDeriv ℝ 2 counterexample x‖ = ‖fderiv ℝ (fderiv ℝ counterexample) x‖ := by
+        rw [← norm_iteratedFDeriv_one, ← norm_iteratedFDeriv_fderiv]
+      rw [h2] at h
+      rw [hg, L.comp_fderiv]
+      refine (le_of_eq L.toLinearIsometry.norm_toContinuousLinearMap_comp).trans ?_
+      convert h using 3; norm_num
+    · have hev : gradient counterexample =ᶠ[𝓝 x] fun _ => 0 := by
+        filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
+        have hev' : counterexample =ᶠ[𝓝 y] fun _ => 0 := by
+          filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hy] with z hz
+          exact counterexample_eq_zero (le_of_lt hz)
+        simp [hg, hev'.fderiv_eq]
+      rw [hev.fderiv_eq]; simp
+  obtain ⟨C, hC⟩ := hX3
+  have he : ∀ k : Fin 10, ‖Rd.basisVec (d := 10) k‖ = 1 := fun k => by simp [Rd.basisVec]
+  have hb : ∀ x : Rd 10, x ≠ 0 →
+      ‖Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))‖ ≤
+        C * ‖x‖ ^ (-(6 : ℝ)) := fun x hx => by
+    calc ‖Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))‖
+        ≤ ‖fderiv ℝ (gradient counterexample) x (Rd.basisVec j)‖ * ‖Rd.basisVec (d := 10) i‖ :=
+          by rw [Rd.coord, Real.norm_eq_abs]; exact abs_real_inner_le_norm _ _
+      _ ≤ ‖fderiv ℝ (gradient counterexample) x‖ * ‖Rd.basisVec (d := 10) j‖ := by
+          rw [he, mul_one]; exact (fderiv ℝ _ x).le_opNorm _
+      _ ≤ C * ‖x‖ ^ (-(6 : ℝ)) := by rw [he, mul_one]; exact (hC x).1 hx
+  have hz : ∀ x : Rd 10, 2 < ‖x‖ →
+      Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j)) = 0 := fun x hx => by
+    simp [(hC x).2 hx, Rd.coord]
+  have hm : AEStronglyMeasurable
+      (fun x => Rd.coord i (fderiv ℝ (gradient counterexample) x (Rd.basisVec j))) :=
+    ((continuous_id.inner continuous_const).measurable.comp
+      (measurable_fderiv_apply_const ℝ (gradient counterexample) _)).aestronglyMeasurable
+  refine ⟨?_, memLp_of_norm_le_rpow hm hb hz (by norm_num) (by norm_num)⟩
+  simpa using memLp_of_norm_le_rpow hm hb hz one_pos (by norm_num)
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`,
 `e_i + e_j`). -/
