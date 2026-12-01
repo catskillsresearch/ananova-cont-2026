@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:25:06Z",
+ "updated": "2026-12-01T11:27:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1038
+  "done": 1039
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 960
+  "done": 961
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 212
+    "theorem": 213
    },
    "paperGoal": false,
    "verified": false,
@@ -8593,6 +8593,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
     "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+    "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz",
@@ -10524,6 +10525,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport — subgoal of Theorem 2.6, T5.1e: mollification step: a compactly supported `W^{1,p}` function is a `W^{1,p}`-limit of smooth compactly supported functions `ρ_ε ⋆ F`, `1 ≤ p < ∞` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "label": "exists_tendsto_of_approx",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9o, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9o, our own argument; the paper cites [Ste70]): a real function that is uniformly within every `δ > 0` of some convergent function along a nontrivial filter converges (Cauchy criterion; the Banach-principle step).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.exists_tendsto_of_approx — subgoal of Theorem 2.6, T2.9o, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
@@ -48222,6 +48256,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
    "kind": "hard"
   },
@@ -52464,6 +52503,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
@@ -76422,6 +76466,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
    "kind": "hard"
   },
@@ -80512,6 +80561,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
    "kind": "hard"
   },
@@ -83168,6 +83222,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
    "kind": "hard"
   },
   {
@@ -86498,6 +86557,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz"
   },
   {
@@ -87807,6 +87870,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single",
@@ -95738,6 +95805,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz"
   },
   {
@@ -96439,6 +96510,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_tendsto"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.exists_tendsto_of_approx"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

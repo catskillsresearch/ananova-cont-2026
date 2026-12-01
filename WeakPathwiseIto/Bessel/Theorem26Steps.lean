@@ -4992,6 +4992,27 @@ theorem volume_maximalTruncation_gt_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
   exact ENNReal.rpow_le_rpow (hC (1 / ((n : ℝ) + 1)) (by positivity) f hf) (by linarith)
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9o, our own argument; the paper cites [Ste70]): a real function
+that is uniformly within every `δ > 0` of some convergent function along a nontrivial filter
+converges (Cauchy criterion; the Banach-principle step). -/
+theorem exists_tendsto_of_approx {l : Filter ℝ} [l.NeBot] {g : ℝ → ℝ}
+    (h : ∀ δ > 0, ∃ u : ℝ → ℝ, (∃ L, Tendsto u l (𝓝 L)) ∧ ∀ᶠ ε in l, |g ε - u ε| ≤ δ) :
+    ∃ L, Tendsto g l (𝓝 L) := by
+  refine cauchy_map_iff_exists_tendsto.1 (Metric.cauchy_iff.2 ⟨inferInstance, fun e he => ?_⟩)
+  obtain ⟨u, ⟨L, hL⟩, hgu⟩ := h (e / 5) (by positivity)
+  have hb : ∀ᶠ s in l, dist (u s) L < e / 5 := hL (Metric.ball_mem_nhds L (by positivity))
+  set S := {s | |g s - u s| ≤ e / 5 ∧ dist (u s) L < e / 5} with hS
+  have hSl : S ∈ l := hgu.and hb
+  refine ⟨g '' S, image_mem_map hSl, ?_⟩
+  rintro _ ⟨s, ⟨hs1, hs2⟩, rfl⟩ _ ⟨s', ⟨hs1', hs2'⟩, rfl⟩
+  rw [Real.dist_eq] at hs2 hs2' ⊢
+  obtain ⟨a1, a2⟩ := abs_le.1 hs1
+  obtain ⟨b1, b2⟩ := abs_lt.1 hs2
+  obtain ⟨c1, c2⟩ := abs_le.1 hs1'
+  obtain ⟨d1, d2⟩ := abs_lt.1 hs2'
+  exact abs_sub_lt_iff.2 ⟨by linarith, by linarith⟩
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
