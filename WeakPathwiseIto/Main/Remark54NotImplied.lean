@@ -635,9 +635,24 @@ theorem memW_two_three_halves_counterexample :
 theorem norm_hessian_counterexample_le :
     ∃ C : ℝ, ∀ x : Rd 10, (x ≠ 0 → ‖fderiv ℝ (gradient counterexample) x‖ ≤ C * ‖x‖ ^ (-6 : ℝ)) ∧
       (2 < ‖x‖ → fderiv ℝ (gradient counterexample) x = 0) := by
-  have := @norm_iteratedFDeriv_counterexample_le
-  have := @counterexample_eq_zero
-  sorry
+  obtain ⟨C, hC⟩ := norm_iteratedFDeriv_counterexample_le 2 (by norm_num)
+  let L : StrongDual ℝ (Rd 10) ≃ₗᵢ[ℝ] Rd 10 := (InnerProductSpace.toDual ℝ (Rd 10)).symm
+  have hg : gradient counterexample = L ∘ fderiv ℝ counterexample := rfl
+  refine ⟨C, fun x => ⟨fun hx => ?_, fun hx => ?_⟩⟩
+  · have h := hC x hx
+    have h2 : ‖iteratedFDeriv ℝ 2 counterexample x‖ = ‖fderiv ℝ (fderiv ℝ counterexample) x‖ := by
+      rw [← norm_iteratedFDeriv_one, ← norm_iteratedFDeriv_fderiv]
+    rw [h2] at h
+    rw [hg, L.comp_fderiv]
+    refine (le_of_eq L.toLinearIsometry.norm_toContinuousLinearMap_comp).trans ?_
+    convert h using 3; norm_num
+  · have hev : gradient counterexample =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
+      have hev' : counterexample =ᶠ[𝓝 y] fun _ => 0 := by
+        filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hy] with z hz
+        exact counterexample_eq_zero (le_of_lt hz)
+      simp [hg, hev'.fderiv_eq]
+    rw [hev.fderiv_eq]; simp
 
 /-- **Subgoal** (Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean
 value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives

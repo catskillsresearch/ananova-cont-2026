@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:48:25Z",
+ "updated": "2026-12-01T04:48:48Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 170,
+ "sorryCount": 169,
  "counts": {
   "open": 57,
-  "blocked": 126,
+  "blocked": 125,
   "provisional": 17,
-  "done": 831
+  "done": 832
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 57,
-  "blocked": 113,
+  "blocked": 112,
   "provisional": 8,
-  "done": 755
+  "done": 756
  },
  "untagged": [],
  "legend": {
@@ -26065,7 +26065,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 15,
+   "sorryCount": 14,
    "holes": [
     "isWeakDerivative_of_smooth_off_zero",
     "isWeakGradient_counterexample",
@@ -26074,7 +26074,6 @@
     "memLp_hessian_counterexample",
     "memW_two_one_counterexample",
     "memW_two_three_halves_counterexample",
-    "norm_hessian_counterexample_le",
     "norm_hessian_sub_le_near",
     "gagliardo_near_lt_top",
     "gagliardo_far_lt_top",
@@ -26147,11 +26146,10 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "15 sorry: isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
+   "detail": "14 sorry: isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26515,7 +26513,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
@@ -26528,9 +26526,7 @@
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.gagliardo_far_lt_top — subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 75.2,
@@ -26592,7 +26588,6 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near"
    ],
    "detail": "sorry: remark_5_4.not_implied.gagliardo_near_lt_top — subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27201,15 +27196,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 40.8,
+    "score": 39.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "11 tokens; 0 binders; cites 5; 6 more unfinished underneath",
+    "reason": "11 tokens; 0 binders; cites 5; 5 more unfinished underneath",
     "features": {
      "tokens": 11,
      "binders": 0,
      "uses": 5,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27258,15 +27253,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2Plus_counterexample — subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 34.3,
+    "score": 32.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "8 tokens; 0 binders; cites 2; 10 more unfinished underneath",
+    "reason": "8 tokens; 0 binders; cites 2; 9 more unfinished underneath",
     "features": {
      "tokens": 8,
      "binders": 0,
      "uses": 2,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27485,10 +27480,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.norm_hessian_counterexample_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27497,11 +27490,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N6.1: `|∇²F(x)| ≤ C |x|^{-6}` and `∇²F = 0` off `B_2`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
@@ -27513,23 +27505,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.norm_hessian_counterexample_le — subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 34.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "55 tokens; 2 binders; cites 3",
-    "features": {
-     "tokens": 55,
-     "binders": 2,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.norm_hessian_counterexample_le — subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
@@ -90319,17 +90295,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 27,
    "T4": 25,
-   "T5": 4
+   "T5": 5
   },
   "blocked": {
    "T1": 1,
    "T2": 14,
    "T3": 31,
    "T4": 36,
-   "T5": 31
+   "T5": 30
   }
  }
 }
