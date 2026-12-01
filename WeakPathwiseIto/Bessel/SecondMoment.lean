@@ -457,7 +457,30 @@ theorem lintegral_occupation_sq_le_energy {s : ℝ} (hs : 0 < s) (hsT : s < T)
 theorem lintegral_sq_le_mul_measure_ne_zero {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {Z : Ω → ℝ≥0∞} (hZ : Measurable Z) :
     (∫⁻ ω, Z ω ∂P) ^ 2 ≤ (∫⁻ ω, Z ω ^ 2 ∂P) * P {ω | Z ω ≠ 0} := by
-  sorry
+  set A := {ω | Z ω ≠ 0}
+  have hA : MeasurableSet A := (hZ (measurableSet_singleton 0)).compl
+  have h1 : ∫⁻ ω, Z ω ∂P = ∫⁻ ω, Z ω * A.indicator 1 ω ∂P := by
+    congr 1; funext ω
+    by_cases h : Z ω = 0
+    · simp [h]
+    · simp [A, indicator, h]
+  have hpq : (2 : ℝ).HolderConjugate 2 := Real.HolderConjugate.two_two
+  have hCS := ENNReal.lintegral_mul_le_Lp_mul_Lq P hpq hZ.aemeasurable
+    (measurable_one.indicator hA).aemeasurable
+  have hI : ∫⁻ ω, A.indicator (1 : Ω → ℝ≥0∞) ω ^ (2 : ℝ) ∂P = P A := by
+    rw [← lintegral_indicator_one hA]
+    congr 1; funext ω
+    by_cases h : ω ∈ A <;> simp [indicator, h]
+  rw [hI] at hCS
+  rw [h1]
+  calc (∫⁻ ω, Z ω * A.indicator 1 ω ∂P) ^ 2
+      ≤ ((∫⁻ ω, Z ω ^ (2 : ℝ) ∂P) ^ (1 / 2 : ℝ) * P A ^ (1 / 2 : ℝ)) ^ 2 := by
+        gcongr; simpa using hCS
+    _ = (∫⁻ ω, Z ω ^ 2 ∂P) * P A := by
+        rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast (P A ^ _),
+          ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
+        norm_num
+
 
 /-- **Subgoal** (P3.6a; MP7): if `f_ε(z) ≠ 0` for `μ` carried by `K`, then `z` is within `ε` of `K`.
 Sketch: `μ(B(z, ε)) ≠ 0` and `μ(Kᶜ) = 0` give a point of `K` in `B(z, ε)`. -/
