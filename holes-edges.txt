@@ -1905,6 +1905,7 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -hard-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two -hard-> Bessel.Theorem26Steps
@@ -1924,8 +1925,10 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -uses-> Bessel.
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.enorm_ball_odd_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le -uses-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz
 Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero -hard-> Bessel.Theorem26Steps
@@ -2138,6 +2141,7 @@ Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_tsum_stein -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
 Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation -hard-> Bessel.Theorem26Steps

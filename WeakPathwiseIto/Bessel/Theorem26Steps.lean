@@ -4310,9 +4310,33 @@ theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {
     ∃ C : ℝ≥0, ∀ f : SchwartzMap (Rd d) ℝ,
       eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
         C * eLpNorm (f : Rd d → ℝ) (ENNReal.ofReal p) volume := by
-  have := @integral_rieszTransform_mul
-  have := @eLpNorm_rieszTransform_le_of_le_two
-  sorry
+  rcases hp.lt_or_eq with hp2 | rfl
+  swap
+  · exact eLpNorm_rieszTransform_le_of_le_two hd j one_lt_two le_rfl
+  have hp1 : 1 < p := by linarith
+  have hq1 : 1 < p / (p - 1) := by
+    rw [one_lt_div (by linarith)]; linarith
+  have hq2 : p / (p - 1) ≤ 2 := by
+    rw [div_le_iff₀ (by linarith)]; linarith
+  obtain ⟨C, hC⟩ := eLpNorm_rieszTransform_le_of_le_two hd j hq1 hq2
+  refine ⟨C, fun f => ?_⟩
+  have : ENNReal.HolderConjugate (ENNReal.ofReal p) (ENNReal.ofReal (p / (p - 1))) :=
+    ((Real.holderConjugate_iff_eq_conjExponent hp1).2 rfl).ennrealOfReal
+  have : Fact ((1 : ℝ≥0∞) ≤ ENNReal.ofReal (p / (p - 1))) :=
+    ⟨ENNReal.one_le_ofReal.2 hq1.le⟩
+  have hRf := memLp_rieszTransform_of_two_le hd j hp f
+  refine eLpNorm_le_of_dual hp1 hRf fun G hG => ?_
+  refine enorm_integral_mul_le_of_schwartz ENNReal.ofReal_ne_top hRf (fun g => ?_) G hG
+  rw [integral_rieszTransform_mul hd j f g, enorm_neg]
+  have hRg := (memLp_rieszTransform_of_two_le hd j le_rfl g).aestronglyMeasurable
+  calc ‖∫ x, f x * rieszTransform d j g x‖ₑ
+      ≤ eLpNorm (f : Rd d → ℝ) (ENNReal.ofReal p) volume *
+          eLpNorm (rieszTransform d j g) (ENNReal.ofReal (p / (p - 1))) volume :=
+        enorm_integral_mul_le (f.memLp 1).aestronglyMeasurable hRg
+    _ ≤ eLpNorm (f : Rd d → ℝ) (ENNReal.ofReal p) volume *
+          (C * eLpNorm (g : Rd d → ℝ) (ENNReal.ofReal (p / (p - 1))) volume) :=
+        mul_le_mul_of_nonneg_left (hC g) bot_le
+    _ = _ := by ring
 
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
