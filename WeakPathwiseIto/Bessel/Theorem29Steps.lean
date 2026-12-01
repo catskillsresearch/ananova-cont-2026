@@ -271,10 +271,49 @@ theorem besselCapacity_maximal_superlevel_le {k : ℕ} (hk : 1 ≤ k) {p : ℝ} 
       besselCapacity d k (ENNReal.ofReal p)
           {x | ENNReal.ofReal c < localMaximalFunction 1 (BesselSpace.potential d k u) x} ≤
         C * ENNReal.ofReal (c ^ (-p)) * eLpNorm u (ENNReal.ofReal p) volume ^ p := by
-  have := @localMaximal_potential_le
-  have := @besselCapacity_superlevel_le
-  have := @hardyLittlewood.lintegral_rpow_le
-  sorry
+  have hp0 : 0 < p := zero_lt_one.trans hp
+  have hk0 : (k : ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  set C' : ℝ≥0∞ := ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1))
+    with hC'def
+  have hC' : C' ≠ ∞ := by
+    refine ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+      (ENNReal.mul_ne_top ENNReal.ofNat_ne_top
+        (ENNReal.pow_ne_top (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)))) ?_
+    exact ENNReal.div_ne_top (ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp))
+      (by simpa using hp)
+  refine ⟨C'.toNNReal, fun u hu c hc => ?_⟩
+  rw [ENNReal.coe_toNNReal hC']
+  have hLp : ∀ f : Rd d → ℝ, AEStronglyMeasurable f volume →
+      eLpNorm f (ENNReal.ofReal p) volume ^ p = ∫⁻ y, ‖f y‖ₑ ^ p := fun f hf => by
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top hf,
+      ENNReal.toReal_ofReal hp0.le, one_div, ENNReal.rpow_inv_rpow hp0.ne']
+  -- Step 1: `M_1(g_k ⋆ u) ≤ g_k ⋆ M_1 u`, so the superlevel set grows.
+  set h : Rd d → ℝ := fun y => (localMaximalFunction 1 u y).toReal with hhdef
+  have hhm : Measurable h := (localMaximalFunction.measurable u).ennreal_toReal
+  have hsub : {x | ENNReal.ofReal c < localMaximalFunction 1 (BesselSpace.potential d k u) x} ⊆
+      {x | ENNReal.ofReal c < BesselSpace.nonnegPotential d k h x} := fun x hx =>
+    lt_of_lt_of_le hx (localMaximal_potential_le hk hp hu x)
+  -- Step 2: the capacity of superlevel sets of potentials (Definition 2.7).
+  refine (besselCapacity.mono hsub).trans
+    ((besselCapacity_superlevel_le hk0 hp hhm (fun y => ENNReal.toReal_nonneg) hc).trans ?_)
+  -- Step 3: Hardy–Littlewood for a Borel representative `v` of `u`.
+  set v := hu.aestronglyMeasurable.mk u with hvdef
+  have hv : Measurable v := hu.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have huv : u =ᵐ[volume] v := hu.aestronglyMeasurable.ae_eq_mk
+  have hMv : localMaximalFunction 1 u = localMaximalFunction 1 v :=
+    localMaximalFunction.congr_ae huv
+  rw [hLp h hhm.aestronglyMeasurable, hLp u hu.aestronglyMeasurable, mul_comm (C' : ℝ≥0∞),
+    mul_assoc]
+  gcongr
+  calc ∫⁻ y, ‖h y‖ₑ ^ p ≤ ∫⁻ y, localMaximalFunction 1 v y ^ p := by
+        refine lintegral_mono fun y => ?_
+        gcongr
+        rw [hhdef, ← hMv]
+        exact (Real.enorm_eq_ofReal ENNReal.toReal_nonneg).le.trans ENNReal.ofReal_toReal_le
+    _ ≤ C' * ∫⁻ y, ‖v y‖ₑ ^ p := hardyLittlewood.lintegral_rpow_le hv hp
+    _ = C' * ∫⁻ y, ‖u y‖ₑ ^ p := by
+        congr 1
+        exact lintegral_congr_ae (huv.mono fun y hy => by simp only [hy])
 
 /-- **Subgoal** (Theorem 2.9, Borel–Cantelli for capacities): if `∑_j B_{α,p}(S_j) < ∞` then
 `limsup_j S_j` is `(α, p)`-null (countable subadditivity). -/

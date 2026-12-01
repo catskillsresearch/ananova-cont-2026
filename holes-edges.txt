@@ -1131,6 +1131,7 @@ Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::bessel
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
+Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Theorem29Steps
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
@@ -2991,7 +2992,6 @@ Bessel.Theorem29Steps -hard-> Bessel.Theorem29
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le -uses-> Bessel.Theorem29Steps::theorem_2_9.proof
 Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le -hard-> Bessel.Theorem29Steps
-Bessel.Theorem29Steps::theorem_2_9.besselCapacity_superlevel_le -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
 Bessel.Theorem29Steps::theorem_2_9.continuous_potential -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.continuous_potential -uses-> Bessel.Theorem29Steps::theorem_2_9.proof
 Bessel.Theorem29Steps::theorem_2_9.exists_continuous_approx -hard-> Bessel.Theorem29Steps
@@ -3007,7 +3007,6 @@ Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable -uses-> Bessel.Theo
 Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.isNull_zero_of_volume_eq_zero -uses-> Bessel.Theorem29Steps::theorem_2_9.proof
 Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le -hard-> Bessel.Theorem29Steps
-Bessel.Theorem29Steps::theorem_2_9.localMaximal_potential_le -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
 Bessel.Theorem29Steps::theorem_2_9.proof -uses-> Bessel.Theorem29
 Bessel.Theorem29Steps::theorem_2_9.proof -hard-> Bessel.Theorem29Steps
 Bessel.Theorem29Steps::theorem_2_9.proof -uses-> Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue
@@ -6735,7 +6734,6 @@ Sobolev.HardyLittlewood -hard-> Main.Theorem52Steps::theorem_5_2.tendsto_mollify
 Sobolev.HardyLittlewood -hard-> Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null
 Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction -hard-> Sobolev.HardyLittlewood
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Bessel.Theorem29Steps
-Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Main.Theorem52Steps::theorem_5_2.ae_localMaximalFunction_ne_top
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Main.Theorem52Steps::theorem_5_2.eLpNorm_maximal_le
 Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le -uses-> Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le_of_measurable
