@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:22:01Z",
+ "updated": "2026-12-01T08:23:01Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 77,
+ "sorryCount": 76,
  "counts": {
   "open": 28,
-  "blocked": 59,
+  "blocked": 58,
   "provisional": 18,
-  "done": 965
+  "done": 966
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 28,
-  "blocked": 49,
+  "blocked": 48,
   "provisional": 8,
-  "done": 887
+  "done": 888
  },
  "untagged": [],
  "legend": {
@@ -19267,7 +19267,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof",
@@ -19284,7 +19284,6 @@
    ],
    "blockers": [
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Theorem52"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -19534,12 +19533,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 44 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 43 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 44,
+     "deep": 43,
      "heavy": [
       "Itô integral"
      ],
@@ -19915,12 +19914,11 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
     "exists_polar_E1",
     "lintegral_sup_itoRiemannSum_sub_le",
-    "ae_tendsto_sup_itoRiemannSum_sub",
-    "ae_tendsto_sup_stopped"
+    "ae_tendsto_sup_itoRiemannSum_sub"
    ],
    "declKinds": {
     "theorem": 63
@@ -20023,12 +20021,11 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-    "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "4 sorry: exists_polar_E1, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
+   "detail": "3 sorry: exists_polar_E1, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20378,10 +20375,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_tendsto_sup_stopped"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20390,11 +20385,10 @@
    "doc": "**Subgoal** (P53.D, `D_m^R → 0`): for `D_m^R(t) := ∫_0^{t∧τ_R} (g_m(B) - G(B)) dB`, BDG and Tonelli with `∑_m E ∫_0^{T∧τ_R} |g_m(B(s)) - G(B(s))|² ds < ∞` (bounded through `H_R`) give `sup_{t ≤ T} |D_m^R(t)| → 0` almost surely.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20403,10 +20397,6 @@
     "Main.ItoL2Theory",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
-    "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
-    "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
-    "Main.Proposition53Proof::proposition_5_3.bdg_two",
-    "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
@@ -20414,30 +20404,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.ae_tendsto_sup_stopped — subgoal of P53.D, `D_m^R → 0` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 81.3,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "107 tokens; 5 binders; cites 4; heavy: BDG",
-    "features": {
-     "tokens": 107,
-     "binders": 5,
-     "uses": 4,
-     "deep": 0,
-     "heavy": [
-      "BDG"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.ae_tendsto_sup_stopped — subgoal of P53.D, `D_m^R → 0` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
@@ -57954,11 +57922,6 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
@@ -57969,19 +57932,9 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
@@ -58551,11 +58504,6 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
    "kind": "uses"
   },
   {
@@ -85496,6 +85444,10 @@
   },
   {
    "from": "Main.IsLocalItoIntegral",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
+  },
+  {
+   "from": "Main.IsLocalItoIntegral",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
   },
   {
@@ -85629,6 +85581,10 @@
   {
    "from": "Main.ItoL2Theory",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
+  },
+  {
+   "from": "Main.ItoL2Theory",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
   },
   {
    "from": "Main.ItoL2Theory",
@@ -86164,6 +86120,10 @@
   },
   {
    "from": "Main.ItoRiemannSum",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
+  },
+  {
+   "from": "Main.ItoRiemannSum",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
   },
   {
@@ -86293,6 +86253,10 @@
   {
    "from": "Main.PartitionEta",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn"
+  },
+  {
+   "from": "Main.PartitionEta",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
   },
   {
    "from": "Main.PartitionEta",
@@ -86587,20 +86551,8 @@
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub"
   },
   {
-   "from": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
-  },
-  {
    "from": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.bdg_two",
@@ -86841,10 +86793,6 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window",
@@ -90996,6 +90944,10 @@
   },
   {
    "from": "Sobolev.MemWLoc",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top"
   },
   {
@@ -92348,14 +92300,14 @@
    "T1": 0,
    "T2": 1,
    "T3": 9,
-   "T4": 14,
-   "T5": 4
+   "T4": 15,
+   "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 11,
-   "T4": 23,
+   "T4": 22,
    "T5": 15
   }
  }

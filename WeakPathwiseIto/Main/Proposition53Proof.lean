@@ -1691,11 +1691,35 @@ theorem ae_tendsto_sup_stopped (x₀ : Rd d) (R : ℕ) (g : ℕ → Rd d → Rd 
         u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
       Tendsto (fun m => ⨆ t ∈ Icc 0 T, ‖D m t ω‖ₑ) atTop (𝓝 0) := by
-  have := @bdg_two
-  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
-  have := @tendsto_iSup_of_tendsto_iSup_sq
-  have := @aemeasurable_iSup_Icc.{0}
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x₀ with hPdef
+  obtain ⟨C, hC⟩ := bdg_two (d := d) (T := T)
+  set X : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun m ω => ⨆ t ∈ Icc 0 T, ‖D m t ω‖ₑ ^ 2
+    with hXdef
+  -- the running supremum is a.e.-measurable (extend `D m` by `0` off `[0, T]`)
+  have hXm : ∀ m, AEMeasurable (X m) P := by
+    intro m
+    classical
+    set D' : ℝ → CanonicalWienerSpace d T → ℝ := fun t ω =>
+      if t ∈ Icc 0 T then D m t ω else 0 with hD'
+    have h1 : ∀ t, AEMeasurable (D' t) P := by
+      intro t
+      by_cases ht : t ∈ Icc 0 T
+      · simp only [hD', ht, ite_true]
+        exact (hD m t ht).2.1.aestronglyMeasurable.aemeasurable
+      · simp only [hD', ht, ite_false]
+        exact aemeasurable_const
+    have h2 : ∀ᵐ ω ∂P, ContinuousOn (fun t => D' t ω) (Icc 0 T) := by
+      filter_upwards [hDc m] with ω hω
+      exact hω.congr fun t ht => by simp only [hD', ht, ite_true]
+    refine (aemeasurable_iSup_Icc h1 h2).congr (Eventually.of_forall fun ω => ?_)
+    exact iSup_congr fun t => iSup_congr fun ht => by simp only [hD', ht, ite_true]
+  -- BDG and summability
+  have hsum : ∑' m, ∫⁻ ω, X m ω ∂P < ∞ := by
+    refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun m => hC x₀ _ (D m) (hD m) (hDc m)) ?_
+    rw [ENNReal.tsum_mul_left]
+    exact ENNReal.mul_lt_top ENNReal.coe_lt_top h
+  filter_upwards [ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
+  exact tendsto_iSup_of_tendsto_iSup_sq (f := fun m t => D m t ω) hω
 
 /-- **Subgoal** (P53.D, `D_m^R = J_m - J` when `τ_R > T`): almost surely, on paths with
 `τ_R = ∞` (the path stays in `B_R` on `[0, T]`), `D_m^R(t) = J_m(t) - J(t)` for `t ∈ [0, T]`. -/
