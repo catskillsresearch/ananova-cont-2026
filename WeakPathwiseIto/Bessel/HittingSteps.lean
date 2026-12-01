@@ -1713,6 +1713,13 @@ theorem ae_restrict_one_le_of_tendsto {U : Set (Rd d)} {f : ℕ → Rd d → ℝ
   filter_upwards [ae_restrict_of_ae hns, ae_all_iff.2 fun n => hfU (ns n)] with x hx hxU
   exact ge_of_tendsto' hx fun n => hxU n
 
+/-- **Subgoal** (O1.5): for `f ∈ L²`, `∫ |f|² = ‖f‖²_{L²}` (as `ℝ≥0∞`). -/
+theorem lintegral_Lp_two_sq {E : Type*} [NormedAddCommGroup E]
+    (f : Lp E 2 (volume : Measure (Rd d))) :
+    ∫⁻ x, ‖f x‖ₑ ^ 2 = ENNReal.ofReal (‖f‖ ^ 2) := by
+  rw [← eLpNorm_two_sq (Lp.aestronglyMeasurable f), ← Lp.enorm_def, ← ofReal_norm,
+    ENNReal.ofReal_pow (norm_nonneg _)]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}

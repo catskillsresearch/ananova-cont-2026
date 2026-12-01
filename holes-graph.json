@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:12:23Z",
+ "updated": "2026-12-01T19:13:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 41,
  "counts": {
   "open": 22,
   "blocked": 26,
   "provisional": 11,
-  "done": 1163
+  "done": 1164
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 19,
   "provisional": 3,
-  "done": 1080
+  "done": 1081
  },
  "untagged": [],
  "legend": {
@@ -6265,7 +6265,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 87
+    "theorem": 88
    },
    "paperGoal": false,
    "verified": false,
@@ -6318,6 +6318,7 @@
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul",
     "Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+    "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
     "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
     "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
     "Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod",
@@ -8043,6 +8044,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.lintegral_B_eq_heatSemigroup — subgoal of Thm 4.2.1 route, M2 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "label": "lintegral_Lp_two_sq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O1.5",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O1.5): for `f ∈ L²`, `∫ |f|² = ‖f‖²_{L²}` (as `ℝ≥0∞`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_Lp_two_sq — subgoal of O1.5 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
@@ -45318,6 +45356,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
@@ -49358,6 +49401,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
@@ -53068,6 +53116,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
@@ -53678,6 +53731,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
    "kind": "uses"
   },
@@ -53980,6 +54038,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Main.Proposition53Proof",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
@@ -56119,6 +56182,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
    "kind": "hard"
   },
   {
@@ -60078,6 +60146,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
@@ -62664,6 +62737,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
    "kind": "hard"
   },
   {
@@ -79063,6 +79141,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",
    "kind": "hard"
   },
@@ -93055,6 +93138,10 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
+   "to": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein"
   },
   {
@@ -93192,6 +93279,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal",

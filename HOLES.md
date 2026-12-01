@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T19:12:23Z  
-**`sorry` occurrences:** 41 · 22 open · 26 blocked · 1163 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 22, 'blocked': 19, 'provisional': 3, 'done': 1080} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T19:13:27Z  
+**`sorry` occurrences:** 41 · 22 open · 26 blocked · 1164 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 22, 'blocked': 19, 'provisional': 3, 'done': 1081} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -234,6 +234,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul` | subgoal of Thm 4.2.1 route, C4.1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto` | subgoal of O1.3; closedness of the graph of `∇` in `L² × L²` | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup` | subgoal of Thm 4.2.1 route, M2 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq` | subgoal of O1.5 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal` | subgoal of Thm 4.2.1 route, O3.4b.2 | 0 |
 | blocked | `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le` | subgoal of Thm 4.2.1 route, G1 | 1 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_fin_prod_eq_prod` | subgoal of Thm 4.2.1 route, M2.2; Tonelli in `n` variables | 0 |
