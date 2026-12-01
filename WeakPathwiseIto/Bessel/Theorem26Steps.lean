@@ -1192,7 +1192,9 @@ theorem tendsto_integral_Ioi_sin_exp :
 /-- **Subgoal** (Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2`). -/
 theorem tendsto_integral_sin_div :
     Tendsto (fun X : ℝ => ∫ u in (0 : ℝ)..X, Real.sin u / u) atTop (𝓝 (Real.pi / 2)) := by
-  sorry
+  refine tendsto_integral_Ioi_sin_exp.congr' ?_
+  filter_upwards [eventually_ge_atTop 0] with X hX
+  exact (integral_sin_div_eq_Ioi hX).symm
 
 /-- **Subgoal** (Theorem 2.6, T2.4c3: `X ↦ ∫_0^X sin u / u du` is continuous). -/
 theorem continuous_integral_sin_div :
