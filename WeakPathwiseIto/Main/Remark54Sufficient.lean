@@ -503,7 +503,11 @@ theorem gagliardo_clamp_le {d : ℕ} {s p : ℝ} (hp : 0 < p) (u : Rd d → ℝ)
     (∫⁻ x, ∫⁻ y, ‖max (min (u x) M) (-M) - max (min (u y) M) (-M)‖ₑ ^ p /
         edist x y ^ (s * p + d)) ≤
       ∫⁻ x, ∫⁻ y, ‖u x - u y‖ₑ ^ p / edist x y ^ (s * p + d) := by
-  sorry
+  refine lintegral_mono fun x => lintegral_mono fun y => ?_
+  gcongr
+  rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs]
+  exact ENNReal.ofReal_le_ofReal ((abs_max_sub_max_le_abs _ _ _).trans
+    ((abs_min_sub_min_le_max _ _ _ _).trans (by simp)))
 
 /-- **Subgoal** (Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz
 cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}`). -/

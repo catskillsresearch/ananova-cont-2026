@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:36:24Z  
-**`sorry` occurrences:** 125 · 45 open · 92 blocked · 900 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 45, 'blocked': 80, 'provisional': 10, 'done': 823} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:37:31Z  
+**`sorry` occurrences:** 124 · 44 open · 92 blocked · 901 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 44, 'blocked': 80, 'provisional': 10, 'done': 824} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -679,7 +679,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r` | subgoal of Remark 5.4 sufficient, S6.3: case (b | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp` | subgoal of Remark 5.4 sufficient, S6.2: case (b | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le` | subgoal of Remark 5.4 sufficient, S6.4: case (b | 0 |
-| open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 1 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 0 |
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 1 |
 | open | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 1 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 0 |
@@ -1101,7 +1101,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54NotImplied`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample`, `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
 | blocked | `Main.Remark54NotImplied` |  | 4 | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample`, `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` |
-| blocked | `Main.Remark54Sufficient` |  | 8 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
+| blocked | `Main.Remark54Sufficient` |  | 7 | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le`, `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b`, `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |

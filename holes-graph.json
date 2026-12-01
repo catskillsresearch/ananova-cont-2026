@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:36:24Z",
+ "updated": "2026-12-01T06:37:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 125,
+ "sorryCount": 124,
  "counts": {
-  "open": 45,
+  "open": 44,
   "blocked": 92,
   "provisional": 19,
-  "done": 900
+  "done": 901
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 45,
+  "open": 44,
   "blocked": 80,
   "provisional": 10,
-  "done": 823
+  "done": 824
  },
  "untagged": [],
  "legend": {
@@ -27708,11 +27708,10 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
-    "gagliardo_clamp_le",
     "gagliardo_mul_cutoff_le",
     "exists_bounded_approx",
     "memLp_of_gagliardo",
@@ -27793,13 +27792,12 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo"
    ],
-   "detail": "8 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
+   "detail": "7 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -27979,7 +27977,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le"
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_bounded_approx — subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28090,15 +28087,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 63.5,
+    "score": 62.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 6 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 5 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28386,10 +28383,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.gagliardo_clamp_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -28398,11 +28393,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S4.4: truncation `max (min u M) (-M)` does not increase the Gagliardo seminorm).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Theorem52Mollify",
@@ -28415,25 +28409,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.gagliardo_clamp_le — subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 65.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "118 tokens; 4 binders; cites 0; heavy: Gagliardo",
-    "features": {
-     "tokens": 118,
-     "binders": 4,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "Gagliardo"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.gagliardo_clamp_le — subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le",
@@ -28656,15 +28632,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 62.0,
+    "score": 60.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 4 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 3 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29227,15 +29203,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_gagliardo — subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 78.0,
+    "score": 76.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "120 tokens; 2 binders; cites 3; 2 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
+    "reason": "120 tokens; 2 binders; cites 3; 1 more unfinished underneath; heavy: Gagliardo, Sobolev embedding",
     "features": {
      "tokens": 120,
      "binders": 2,
      "uses": 3,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "Gagliardo",
       "Sobolev embedding"
@@ -92173,7 +92149,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 25,
+   "T4": 24,
    "T5": 8
   },
   "blocked": {
