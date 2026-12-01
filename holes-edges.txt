@@ -2366,6 +2366,7 @@ Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto -hard-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
+Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Main.Proposition53Proof
@@ -2892,8 +2893,10 @@ Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul -hard-> Bessel.Seco
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -uses-> Bessel.SecondMoment::brownianHitting.measure_visit_pos
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.SecondMoment::brownianHitting.measurable_mollified -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
 Bessel.SecondMoment::brownianHitting.measure_visit_pos -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
@@ -4073,6 +4076,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bess
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive

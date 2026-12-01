@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:00:25Z  
-**`sorry` occurrences:** 26 · 14 open · 18 blocked · 1310 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 14, 'blocked': 12, 'provisional': 6, 'done': 1222} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:02:03Z  
+**`sorry` occurrences:** 25 · 13 open · 18 blocked · 1311 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 13, 'blocked': 12, 'provisional': 6, 'done': 1223} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -388,7 +388,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 0 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel` | subgoal of P3.1c; MP5; subordination | 0 |
-| open | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation` | subgoal of P3.3; MP2; first moment | 1 |
+| done | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation` | subgoal of P3.3; MP2; first moment | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero` | subgoal of P3.6a; MP7 | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero` | subgoal of P3.6b; MP7; P3.6a | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.heatKernel_ge` | subgoal of P3.1a; MP2 | 0 |
@@ -1337,7 +1337,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 1 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.SecondMoment` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
-| blocked | `Bessel.SecondMoment` |  | 3 | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation`, `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy`, `Bessel.SecondMoment::brownianHitting.measure_visit_pos` |
+| blocked | `Bessel.SecondMoment` |  | 2 | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy`, `Bessel.SecondMoment::brownianHitting.measure_visit_pos` |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |
 | done | `Bessel.Theorem26Steps` |  | 0 |  |
 | done | `Bessel.Theorem29` | Theorem 2.9 | 0 |  |

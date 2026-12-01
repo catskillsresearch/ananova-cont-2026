@@ -320,6 +320,40 @@ theorem lintegral_mul_mollified {ε : ℝ} {μ : Measure (Rd d)} [IsFiniteMeasur
   exact lintegral_lintegral_swap hGm.aemeasurable
 
 
+/-- **Subgoal** (P3.4b0; measurability): `z ↦ f_ε(z) = μ(B(z,ε))/|B(0,ε)|` is measurable
+(`μ(B(z,ε)) = ∫ 1_{|y - z| < ε} dμ(y)`, Tonelli measurability). -/
+theorem measurable_mollified (ε : ℝ) (μ : Measure (Rd d)) [IsFiniteMeasure μ] :
+    Measurable (mollified ε μ) := by
+  have hS : MeasurableSet {p : Rd d × Rd d | dist p.2 p.1 < ε} :=
+    (isOpen_lt (continuous_snd.dist continuous_fst) continuous_const).measurableSet
+  have h : (fun z => μ (Metric.ball z ε)) =
+      fun z => ∫⁻ y, {p : Rd d × Rd d | dist p.2 p.1 < ε}.indicator 1 (z, y) ∂μ := by
+    funext z
+    rw [← lintegral_indicator_one measurableSet_ball]
+    congr 1
+  have hm : Measurable fun z => μ (Metric.ball z ε) := by
+    rw [h]; exact (measurable_one.indicator hS).lintegral_prod_right'
+  exact hm.div_const _
+
+
+/-- **Subgoal** (P3.4b1; joint measurability of the coordinate process): `(t, ω) ↦ B_t(ω)` is
+measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`). -/
+theorem measurable_B_uncurry (hT : 0 ≤ T) :
+    Measurable fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2 := by
+  have hev : Continuous fun q : C(Icc (0 : ℝ) T, Rd d) × Icc (0 : ℝ) T => q.1 q.2 :=
+    continuous_eval
+  have hc : Continuous fun p : ℝ × CanonicalWienerSpace d T => p.2 (projIcc 0 T hT p.1) :=
+    hev.comp (continuous_snd.prodMk ((continuous_projIcc (h := hT)).comp continuous_fst))
+  have : (fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2) =
+      fun p => if p.1 ∈ Icc 0 T then p.2 (projIcc 0 T hT p.1) else 0 := by
+    funext p
+    by_cases hp : p.1 ∈ Icc 0 T
+    · simp [CanonicalWienerSpace.B, hp, projIcc_of_mem hT hp]
+    · simp [CanonicalWienerSpace.B, hp]
+  rw [this]
+  exact Measurable.ite (measurableSet_Icc.preimage measurable_fst) hc.measurable measurable_const
+
+
 /-- **Subgoal** (P3.3; MP2; first moment): for `0 < s < T` and `μ` finite, nonzero, carried by the
 compact `K`, `𝔼_x Z_ε` is bounded below by a positive constant uniformly in `ε ∈ (0, 1]`.
 Sketch: `𝔼_x Z_ε = ∫_s^T P_t f_ε(x) dt` (Tonelli, M2); by P3.3a `P_t f_ε(x)` is a `μ`-average
@@ -330,9 +364,56 @@ theorem exists_le_lintegral_occupation {s : ℝ} (hs : 0 < s) (hsT : s < T) {K :
     (x : Rd d) :
     ∃ c : ℝ≥0∞, 0 < c ∧ ∀ ε ∈ Ioc (0 : ℝ) 1,
       c ≤ ∫⁻ ω, occupation s ε μ ω ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @heatKernel_ge
-  have := @lintegral_mul_mollified
-  sorry
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x
+  obtain ⟨R₀, hR₀⟩ := hK.isBounded.subset_closedBall x
+  set R := R₀ + 1
+  set k₀ : ℝ := (2 * Real.pi * T) ^ (-(d : ℝ) / 2) * Real.exp (-R ^ 2 / (2 * s))
+  have hT : 0 < T := hs.trans hsT
+  have hk₀ : 0 < k₀ := by positivity
+  refine ⟨ENNReal.ofReal (T - s) * (ENNReal.ofReal k₀ * μ univ), ?_, fun ε hε => ?_⟩
+  · exact ENNReal.mul_pos (ENNReal.ofReal_pos.2 (sub_pos.2 hsT)).ne'
+      (ENNReal.mul_pos (ENNReal.ofReal_pos.2 hk₀).ne' (Measure.measure_univ_ne_zero.2 hμ)).ne'
+  have hB := measurable_B_uncurry (d := d) hT.le
+  have hf : Measurable (mollified ε μ) := measurable_mollified ε μ
+  set cε := volume (Metric.ball (0 : Rd d) ε)
+  have hc0 : cε ≠ 0 := (Metric.measure_ball_pos volume 0 hε.1).ne'
+  have hct : cε ≠ ⊤ := measure_ball_lt_top.ne
+  -- pointwise in time: `𝔼_x f_ε(B_t) ≥ k₀ μ(ℝ^d)`
+  have hpt : ∀ t ∈ Ioo s T, ENNReal.ofReal k₀ * μ univ ≤
+      ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω) ∂CanonicalWienerSpace.P (T := T) x := by
+    intro t ht
+    have ht0 : 0 < t := hs.trans ht.1
+    have hφ : Measurable fun z : Rd d => ENNReal.ofReal (heatKernel d t (z - x)) :=
+      ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)
+    rw [lintegral_B_eq_heatSemigroup ht0 ht.2.le hf x, heatSemigroup,
+      lintegral_mul_mollified hφ, ← lintegral_const _ ]
+    refine lintegral_mono_ae ?_
+    have hKae : ∀ᵐ y ∂μ, y ∈ K := measure_eq_zero_iff_ae_notMem.1 hμK |>.mono fun y hy => by
+      simpa using hy
+    filter_upwards [hKae] with y hy
+    have hle : ∫⁻ _ in Metric.ball y ε, ENNReal.ofReal k₀ ≤
+        ∫⁻ z in Metric.ball y ε, ENNReal.ofReal (heatKernel d t (z - x)) := by
+      refine setLIntegral_mono hφ fun z hz => ENNReal.ofReal_le_ofReal ?_
+      refine heatKernel_ge hs ht.1.le ht.2.le ?_
+      have h1 : ‖z - y‖ < ε := by rw [← dist_eq_norm]; exact hz
+      have h2 : ‖y - x‖ ≤ R₀ := by rw [← dist_eq_norm]; exact hR₀ hy
+      calc ‖z - x‖ = ‖(z - y) + (y - x)‖ := by rw [sub_add_sub_cancel]
+        _ ≤ ‖z - y‖ + ‖y - x‖ := norm_add_le _ _
+        _ ≤ R := by simp only [R]; linarith [hε.2]
+    rw [setLIntegral_const, Measure.addHaar_ball_center] at hle
+    calc ENNReal.ofReal k₀ = cε⁻¹ * (ENNReal.ofReal k₀ * cε) := by
+          rw [mul_comm (ENNReal.ofReal k₀), ← mul_assoc, ENNReal.inv_mul_cancel hc0 hct, one_mul]
+      _ ≤ _ := mul_le_mul' le_rfl hle
+  calc ENNReal.ofReal (T - s) * (ENNReal.ofReal k₀ * μ univ)
+      = ∫⁻ _ in Ioo s T, ENNReal.ofReal k₀ * μ univ := by
+        rw [setLIntegral_const, Real.volume_Ioo, mul_comm]
+    _ ≤ ∫⁻ t in Ioo s T, ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω)
+          ∂CanonicalWienerSpace.P (T := T) x := setLIntegral_mono' measurableSet_Ioo hpt
+    _ = ∫⁻ ω, occupation s ε μ ω ∂CanonicalWienerSpace.P (T := T) x := by
+        unfold occupation
+        rw [lintegral_lintegral_swap]
+        exact (hf.comp hB).aemeasurable
+
 
 /-- **Subgoal** (P3.4a; MP3; symmetrization): `(∫_I F)² = 2 ∫∫_{t < u} F(t) F(u)` for `F ≥ 0` on an
 interval `I`. Sketch: Tonelli on `I × I`, split along the diagonal (null), swap on one half. -/
@@ -396,40 +477,6 @@ theorem lintegral_sq_eq_two_mul {a b : ℝ} {F : ℝ → ℝ≥0∞} (hF : Measu
     exact hj.lintegral_prod_right'
   rw [h1, setLIntegral_congr_fun measurableSet_Ioo (fun t _ => h2 t),
     lintegral_add_left hAm, setLIntegral_congr_fun measurableSet_Ioo h3, h4, two_mul]
-
-
-/-- **Subgoal** (P3.4b0; measurability): `z ↦ f_ε(z) = μ(B(z,ε))/|B(0,ε)|` is measurable
-(`μ(B(z,ε)) = ∫ 1_{|y - z| < ε} dμ(y)`, Tonelli measurability). -/
-theorem measurable_mollified (ε : ℝ) (μ : Measure (Rd d)) [IsFiniteMeasure μ] :
-    Measurable (mollified ε μ) := by
-  have hS : MeasurableSet {p : Rd d × Rd d | dist p.2 p.1 < ε} :=
-    (isOpen_lt (continuous_snd.dist continuous_fst) continuous_const).measurableSet
-  have h : (fun z => μ (Metric.ball z ε)) =
-      fun z => ∫⁻ y, {p : Rd d × Rd d | dist p.2 p.1 < ε}.indicator 1 (z, y) ∂μ := by
-    funext z
-    rw [← lintegral_indicator_one measurableSet_ball]
-    congr 1
-  have hm : Measurable fun z => μ (Metric.ball z ε) := by
-    rw [h]; exact (measurable_one.indicator hS).lintegral_prod_right'
-  exact hm.div_const _
-
-
-/-- **Subgoal** (P3.4b1; joint measurability of the coordinate process): `(t, ω) ↦ B_t(ω)` is
-measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`). -/
-theorem measurable_B_uncurry (hT : 0 ≤ T) :
-    Measurable fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2 := by
-  have hev : Continuous fun q : C(Icc (0 : ℝ) T, Rd d) × Icc (0 : ℝ) T => q.1 q.2 :=
-    continuous_eval
-  have hc : Continuous fun p : ℝ × CanonicalWienerSpace d T => p.2 (projIcc 0 T hT p.1) :=
-    hev.comp (continuous_snd.prodMk ((continuous_projIcc (h := hT)).comp continuous_fst))
-  have : (fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2) =
-      fun p => if p.1 ∈ Icc 0 T then p.2 (projIcc 0 T hT p.1) else 0 := by
-    funext p
-    by_cases hp : p.1 ∈ Icc 0 T
-    · simp [CanonicalWienerSpace.B, hp, projIcc_of_mem hT hp]
-    · simp [CanonicalWienerSpace.B, hp]
-  rw [this]
-  exact Measurable.ite (measurableSet_Icc.preimage measurable_fst) hc.measurable measurable_const
 
 
 /-- **Subgoal** (P3.4b2; MP5; time shift): for `t ≥ 0`,

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:00:25Z",
+ "updated": "2026-12-01T23:02:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 26,
+ "sorryCount": 25,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 18,
   "provisional": 13,
-  "done": 1310
+  "done": 1311
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 88
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 12,
   "provisional": 6,
-  "done": 1222
+  "done": 1223
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1599,15 +1599,15 @@
    ],
    "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 100.0,
+    "score": 99.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 4 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 3 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "AM71"
      ],
@@ -1903,15 +1903,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 77.7,
+    "score": 76.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 4 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 3 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,15 +1968,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 64.7,
+    "score": 63.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 5 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,15 +2261,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 97.0,
+    "score": 95.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -13168,15 +13168,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 46.3,
+    "score": 44.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "89 tokens; 3 binders; cites 1; 2 more unfinished underneath; cites literature/standard",
+    "reason": "89 tokens; 3 binders; cites 1; 1 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 89,
      "binders": 3,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13838,9 +13838,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "exists_le_lintegral_occupation",
     "lintegral_occupation_sq_le_energy",
     "measure_visit_pos"
    ],
@@ -13882,11 +13881,10 @@
     "Bessel.SecondMoment::does"
    ],
    "blockers": [
-    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
-   "detail": "3 sorry: exists_le_lintegral_occupation, lintegral_occupation_sq_le_energy, measure_visit_pos"
+   "detail": "2 sorry: lintegral_occupation_sq_le_energy, measure_visit_pos"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
@@ -13930,10 +13928,8 @@
    "parentGoal": "Bessel.SecondMoment",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.exists_le_lintegral_occupation"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -13942,35 +13938,22 @@
    "doc": "**Subgoal** (P3.3; MP2; first moment): for `0 < s < T` and `μ` finite, nonzero, carried by the compact `K`, `𝔼_x Z_ε` is bounded below by a positive constant uniformly in `ε ∈ (0, 1]`. Sketch: `𝔼_x Z_ε = ∫_s^T P_t f_ε(x) dt` (Tonelli, M2); by P3.3a `P_t f_ε(x)` is a `μ`-average of ball averages of `p_t(· - x)` over points within `1` of `K`, which P3.1a bounds below by `c₀ > 0`; so `𝔼_x Z_ε ≥ (T - s) c₀ μ(ℝ^d)`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.SecondMoment::brownianHitting.heatKernel_ge",
-    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified"
+    "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
+    "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+    "Bessel.SecondMoment::brownianHitting.measurable_mollified",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.exists_le_lintegral_occupation — subgoal of P3.3; MP2; first moment (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 40.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "106 tokens; 3 binders; cites 2",
-    "features": {
-     "tokens": 106,
-     "binders": 3,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: brownianHitting.exists_le_lintegral_occupation — subgoal of P3.3; MP2; first moment (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
@@ -14670,7 +14653,6 @@
     "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero"
    ],
    "blockers": [
-    "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
    ],
    "detail": "sorry: brownianHitting.measure_visit_pos — subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28641,12 +28623,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 9 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 10,
+     "deep": 9,
      "heavy": [
       "Itô integral"
      ],
@@ -30010,15 +29992,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 72.3,
+    "score": 70.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 4; 4 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 3 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -61260,6 +61242,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le",
    "kind": "uses"
   },
@@ -63890,6 +63877,11 @@
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq",
    "kind": "uses"
   },
@@ -63897,6 +63889,11 @@
    "from": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
    "to": "Bessel.SecondMoment",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
@@ -69791,6 +69788,11 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
    "kind": "uses"
   },
   {
@@ -104229,7 +104231,15 @@
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
+   "to": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation"
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
@@ -114616,7 +114626,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 6,
+   "T3": 5,
    "T4": 7,
    "T5": 0
   },
