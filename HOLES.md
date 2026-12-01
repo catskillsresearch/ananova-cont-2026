@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T08:51:38Z  
-**`sorry` occurrences:** 73 · 29 open · 54 blocked · 979 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 901} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T08:54:46Z  
+**`sorry` occurrences:** 73 · 29 open · 54 blocked · 980 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 44, 'provisional': 6, 'done': 902} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -283,6 +283,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian` | subgoal of Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking `|ξ| e_1` to `ξ`, T2.4c8e | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian` | subgoal of Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere` | subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszOdd_eq_fourier` | subgoal of Theorem 2.6, T2.5c, our own argument following [Ste70]; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform` | subgoal of Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero` | subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 | 0 |
