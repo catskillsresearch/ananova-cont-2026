@@ -1190,8 +1190,45 @@ theorem le_lintegral_ae_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL 
     (hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤) :
     ∀ᵐ x, x ∈ L → ∫⁻ z, measurePotential d β μ z ^ 2 ≤
       ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z := by
-  have := @energy_le_lintegral_of_isMin
-  sorry
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) :=
+    (lowerSemicontinuous_besselKernel hβ).measurable
+  set u := measurePotential d β μ with hu
+  set W := ∫⁻ z, u z ^ 2 with hW
+  have hum : Measurable u := (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  set P : Rd d → ℝ≥0∞ := fun x => ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * u z with hP
+  have hPm : Measurable P :=
+    ((hgm.comp (measurable_fst.sub measurable_snd)).mul
+      (hum.comp measurable_snd)).lintegral_prod_right'
+  -- step 1: the bad set `E = {x ∈ L : P x < W}`
+  by_contra hne
+  rw [ae_iff] at hne
+  set E := {x | ¬(x ∈ L → W ≤ P x)} with hE
+  have hEeq : E = L ∩ {x | P x < W} := by
+    ext x; simp [hE, not_le]
+  have hEm : MeasurableSet E :=
+    hEeq ▸ hL.measurableSet.inter (measurableSet_lt hPm measurable_const)
+  have hEL : E ⊆ L := hEeq ▸ inter_subset_left
+  -- step 2: a compact `K ⊆ E` of positive volume (inner regularity)
+  obtain ⟨K, hKE, hK, hKpos⟩ := hEm.exists_lt_isCompact_of_ne_top
+    ((measure_mono hEL).trans_lt hL.measure_lt_top).ne (pos_iff_ne_zero.2 hne)
+  -- step 3: a probability measure `ν` on `K` of finite energy (S4c), tested in S4d
+  obtain ⟨ν, hνp, hνK, hνfin⟩ := exists_probabilityMeasure_energy_lt_top hβ hK hKpos
+  have hνL : ν Lᶜ = 0 := measure_mono_null (compl_subset_compl.2 (hKE.trans hEL)) hνK
+  have h1 := energy_le_lintegral_of_isMin hβ hμL hmin hfin hνL hνfin
+  -- step 4: but `P < W` `ν`-a.e., so `∫ P dν < W`
+  have hlt : ∀ᵐ x ∂ν, P x < W := by
+    have : ∀ᵐ x ∂ν, x ∈ K := mem_ae_iff.2 hνK
+    filter_upwards [this] with x hx
+    have := hKE hx
+    rw [hEeq] at this
+    exact this.2
+  have hWfin : W ≠ ⊤ := hfin.ne
+  have h2 : ∫⁻ x, P x ∂ν < ∫⁻ _, W ∂ν := by
+    refine lintegral_strict_mono (IsProbabilityMeasure.ne_zero ν) aemeasurable_const ?_ hlt
+    refine ne_top_of_le_ne_top (b := ∫⁻ _, W ∂ν) ?_ (lintegral_mono_ae (hlt.mono fun x hx => hx.le))
+    simp [hWfin]
+  simp only [lintegral_const, measure_univ, mul_one] at h2
+  exact absurd (h1.trans_lt h2) (lt_irrefl _)
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to
 Thm. 16 (p. 278; AM Prop. 1.9(iii)): for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on
