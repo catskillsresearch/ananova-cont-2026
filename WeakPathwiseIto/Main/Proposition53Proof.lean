@@ -1634,10 +1634,27 @@ theorem ae_stopped_eq_sub (x₀ : Rd d) {R : ℕ} (hR : 1 ≤ R) (g G : Rd d →
     (hJ : IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, CanonicalWienerSpace.exitTime R ω = ⊤ →
       ∀ t ∈ Icc 0 T, D t ω = Jm t ω - J t ω := by
-  have := @isL2ItoIntegral_sub
-  have := @ae_eq_zero_of_eq_zero_before_exitTime
-  have := @ae_forall_of_continuousOn.{0}
-  sorry
+  obtain ⟨JR, -, hJR, hJRc, -, -, -, hJJR⟩ := hJ
+  -- `D - (J_m - J^R)` integrates an integrand vanishing on `{u ≤ τ_R}`
+  have hfix : ∀ t ∈ Icc 0 T, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω →
+        D t ω = Jm t ω - JR R t ω := by
+    intro t ht
+    have h := itoL2.isL2ItoIntegral_sub x₀ (hD t ht)
+      (itoL2.isL2ItoIntegral_sub x₀ (hJm t ht) (hJR R hR t ht))
+    have h0 := ae_eq_zero_of_eq_zero_before_exitTime x₀ (R := (R : ℝ)) (fun u ω hu => by
+      simp only [stoppedIntegrand, hu]
+      simp) ht h
+    filter_upwards [h0] with ω hω hτ
+    have := hω hτ
+    simp only [Pi.sub_apply] at this
+    linarith
+  have hall := ae_forall_of_continuousOn (T := T)
+    (σ := CanonicalWienerSpace.exitTime (T := T) (R : ℝ)) hDc
+    (by filter_upwards [hJmc, hJRc R hR] with ω h1 h2 using h1.sub h2) hfix
+  filter_upwards [hall, hJJR R hR] with ω h1 h2 hτ t ht
+  have hle : ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω := by rw [hτ]; exact le_top
+  rw [h1 t ht hle, h2 t ht hle]
 
 end proposition_5_3
 

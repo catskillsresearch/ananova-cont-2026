@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:10:51Z",
+ "updated": "2026-12-01T08:12:29Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 83,
+ "sorryCount": 82,
  "counts": {
-  "open": 29,
+  "open": 28,
   "blocked": 64,
   "provisional": 18,
-  "done": 958
+  "done": 959
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 29,
+  "open": 28,
   "blocked": 54,
   "provisional": 8,
-  "done": 880
+  "done": 881
  },
  "untagged": [],
  "legend": {
@@ -19284,7 +19284,6 @@
    ],
    "blockers": [
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Theorem52"
    ],
@@ -19537,12 +19536,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 48 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 47 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 48,
+     "deep": 47,
      "heavy": [
       "Itô integral"
      ],
@@ -19919,7 +19918,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
     "exists_polar_E1",
     "lintegral_stopped_le_potential",
@@ -19928,8 +19927,7 @@
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_sup_itoRiemannSum_sub_le",
     "ae_tendsto_sup_itoRiemannSum_sub",
-    "ae_tendsto_sup_stopped",
-    "ae_stopped_eq_sub"
+    "ae_tendsto_sup_stopped"
    ],
    "declKinds": {
     "theorem": 63
@@ -20032,7 +20030,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-    "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
@@ -20042,7 +20039,7 @@
     "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "9 sorry: exists_polar_E1, lintegral_stopped_le_potential, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "8 sorry: exists_polar_E1, lintegral_stopped_le_potential, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20296,10 +20293,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_stopped_eq_sub"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20308,22 +20303,21 @@
    "doc": "**Subgoal** (P53.D, `D_m^R = J_m - J` when `τ_R > T`): almost surely, on paths with `τ_R = ∞` (the path stays in `B_R` on `[0, T]`), `D_m^R(t) = J_m(t) - J(t)` for `t ∈ [0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
     "Main.GeometricMeshDecay",
     "Main.IsLocalItoIntegral",
     "Main.ItoL2Theory",
+    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
     "Main.ItoRiemannSum",
     "Main.PartitionEta",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
     "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Steps",
     "Main.Theorem51Steps",
     "Main.Theorem52PathSteps",
@@ -20331,28 +20325,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 42.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "95 tokens; 3 binders; cites 3",
-    "features": {
-     "tokens": 95,
-     "binders": 3,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
@@ -56469,6 +56443,11 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
+   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
    "kind": "uses"
   },
@@ -58280,11 +58259,6 @@
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
    "kind": "uses"
   },
   {
@@ -86753,10 +86727,6 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
-   "to": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
    "to": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le"
   },
   {
@@ -92416,7 +92386,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
+   "T3": 8,
    "T4": 17,
    "T5": 3
   },
