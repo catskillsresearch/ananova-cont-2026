@@ -505,8 +505,18 @@ theorem exists_near_of_occupation_ne_zero {s ε : ℝ} (hs : 0 ≤ s) {K : Set (
     {μ : Measure (Rd d)} (hμK : μ Kᶜ = 0) {ω : CanonicalWienerSpace d T}
     (hω : occupation s ε μ ω ≠ 0) :
     ∃ t : Icc (0 : ℝ) T, s ≤ (t : ℝ) ∧ ∃ y ∈ K, dist (ω t) y < ε := by
-  have := @exists_mem_dist_lt_of_mollified_ne_zero
-  sorry
+  by_contra hno
+  push Not at hno
+  apply hω
+  unfold occupation
+  rw [setLIntegral_congr_fun measurableSet_Ioo (g := fun _ => 0) fun t ht => ?_, lintegral_zero]
+  have htI : t ∈ Icc (0 : ℝ) T := ⟨hs.trans ht.1.le, ht.2.le⟩
+  by_contra hne
+  obtain ⟨y, hyK, hy⟩ := exists_mem_dist_lt_of_mollified_ne_zero hμK hne
+  have := hno ⟨t, htI⟩ ht.1.le y hyK
+  simp only [CanonicalWienerSpace.B, htI, dite_true] at hy
+  exact absurd hy (not_lt.2 this)
+
 
 /-- **Subgoal** (P3.7a; MP7): the event "the path comes within `ε` of `K` during `[s, T]`" is open
 in
