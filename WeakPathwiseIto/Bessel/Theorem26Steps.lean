@@ -1514,7 +1514,44 @@ theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d
       ∫ ω, Rd.coord j (ω : Rd d) * (Real.pi / 2 * (SignType.sign ⟪(ω : Rd d), ξ⟫ : ℝ))
         ∂(volume : Measure (Rd d)).toSphere =
       Rd.coord j ξ / ‖ξ‖ := by
-  sorry
+  set h : Rd d → ℝ := fun x => Rd.coord j x * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) / ‖x‖
+  have hh : ∀ r : ℝ, 0 < r → ∀ x : Rd d, h (r • x) = h x := by
+    intro r hr x
+    simp only [h, Rd.coord, inner_smul_left, norm_smul, Real.norm_eq_abs, abs_of_pos hr,
+      RCLike.conj_to_real, sign_mul, sign_pos hr, one_mul]
+    rcases eq_or_ne x 0 with rfl | hx
+    · simp
+    · have := norm_pos_iff.2 hx
+      field_simp
+  have hP := integral_mul_homogeneous_polar hd (fun r => r * Real.exp (-Real.pi * r ^ 2)) h hh
+  have hL : ∫ x : Rd d, ‖x‖ * Real.exp (-Real.pi * ‖x‖ ^ 2) * h x =
+      Rd.coord j ξ / (Real.pi * ‖ξ‖) := by
+    rw [← integral_coord_sign_gaussian hd j ξ hξ]
+    congr 1 with x
+    rcases eq_or_ne x 0 with rfl | hx
+    · simp [h, Rd.coord]
+    · have := norm_pos_iff.2 hx
+      simp only [h]
+      field_simp
+  have hS : ∫ ω, h (ω : Rd d) ∂(volume : Measure (Rd d)).toSphere =
+      ∫ ω, Rd.coord j (ω : Rd d) * ((SignType.sign ⟪(ω : Rd d), ξ⟫ : SignType) : ℝ)
+        ∂(volume : Measure (Rd d)).toSphere := by
+    congr 1 with ω
+    have : ‖(ω : Rd d)‖ = 1 := by simp
+    simp only [h, this, div_one]
+  rw [hL, hS, integral_Ioi_pow_mul_gaussian hd] at hP
+  have hn : 0 < ‖ξ‖ := norm_pos_iff.2 hξ
+  have hG : 0 < Real.Gamma (((d : ℝ) + 1) / 2) := Real.Gamma_pos_of_pos (by positivity)
+  have hp : 0 < Real.pi ^ (((d : ℝ) + 1) / 2) := by positivity
+  simp_rw [← mul_assoc, mul_comm _ (Real.pi / 2), mul_assoc]
+  rw [integral_const_mul]
+  set I := ∫ ω, Rd.coord j (ω : Rd d) * ((SignType.sign ⟪(ω : Rd d), ξ⟫ : SignType) : ℝ)
+    ∂(volume : Measure (Rd d)).toSphere
+  have hI : I = Rd.coord j ξ / (Real.pi * ‖ξ‖) * (2 * Real.pi ^ (((d : ℝ) + 1) / 2)) /
+      Real.Gamma (((d : ℝ) + 1) / 2) := by
+    rw [hP]; field_simp
+  rw [hI]
+  field_simp
 
 /-- **Subgoal** (Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2]):
 `c_d ∫_{|y| < M} y_j / |y|^{d+1} sin(2π⟨y,ξ⟩) dy → ξ_j / |ξ|` as `M → ∞`). -/
