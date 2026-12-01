@@ -192,6 +192,86 @@ theorem heatSemigroup_eq_zero_of_eq_zero {s : ℝ} (hs : 0 < s) {g : Rd d → �
     rw [hz, mul_zero])]
   exact lintegral_zero
 
+/-- **Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set
+`S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence "polar" in the
+paper's sense is the same as "contained in a Borel polar set" (Fukushima's sense of a polar set
+being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact
+wording ([Fuk93] = LNM 1563, pp. 21–53) is not yet checked: the source is not in `sources/`.
+Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with
+`ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ`
+(a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths
+`θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and
+`ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all
+`x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes. -/
+theorem exists_borel_hull_isBrownianPolar {S : Set (Rd d)}
+    (h : IsBrownianPolar d T S) : ∃ B, MeasurableSet B ∧ S ⊆ B ∧ IsBrownianPolar d T B := by
+  set E := {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, 0 < (t : ℝ) ∧ ω t ∈ S}
+  -- Step 1 (P0a): compact sets of paths from `0` that avoid `S` at positive times.
+  have hK : ∀ n : ℕ, ∃ K, IsCompact K ∧ Disjoint K E ∧
+      CanonicalWienerSpace.P (T := T) (0 : Rd d) Kᶜ < (n : ℝ≥0∞)⁻¹ := fun n =>
+    exists_isCompact_disjoint_compl_lt (h 0) (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top n))
+  choose K hKc hKE hKP using hK
+  -- Step 2: the σ-compact set `R` they visit at positive times; `B = Rᶜ`.
+  set W : ℕ → Set (Icc (0 : ℝ) T) := fun m => {t | 1 / ((m : ℝ) + 1) ≤ (t : ℝ)} with hWdef
+  have hWc : ∀ m, IsCompact (W m) := fun m =>
+    (isClosed_le continuous_const continuous_subtype_val).isCompact
+  set ev : CanonicalWienerSpace d T × Icc (0 : ℝ) T → Rd d := fun p => p.1 p.2 with hev_def
+  have hev : Continuous ev := continuous_eval
+  set R : ℕ → ℕ → Set (Rd d) := fun n m => ev '' (K n ×ˢ W m) with hRdef
+  have hRc : ∀ n m, IsCompact (R n m) := fun n m => ((hKc n).prod (hWc m)).image hev
+  set B := (⋃ n, ⋃ m, R n m)ᶜ with hBdef
+  have hBm : MeasurableSet B := (MeasurableSet.iUnion fun n => MeasurableSet.iUnion fun m =>
+    (hRc n m).isClosed.measurableSet).compl
+  have hnot : ∀ (n m : ℕ) (ω : CanonicalWienerSpace d T) (t : Icc (0 : ℝ) T), ω ∈ K n →
+      1 / ((m : ℝ) + 1) ≤ t → ω t ∉ B := fun n m ω t hω ht hB =>
+    hB (mem_iUnion.2 ⟨n, mem_iUnion.2 ⟨m, ⟨(ω, t), ⟨hω, ht⟩, rfl⟩⟩⟩)
+  refine ⟨B, hBm, fun y hy hyR => ?_, fun x => ?_⟩
+  · simp only [mem_iUnion, hRdef] at hyR
+    obtain ⟨n, m, ⟨ω, t⟩, ⟨hω, ht⟩, rfl⟩ := hyR
+    have ht0 : (0 : ℝ) < t := lt_of_lt_of_le (by positivity) ht
+    exact Set.disjoint_left.1 (hKE n) hω ⟨t, ht0, hy⟩
+  -- Step 3: from any `x`, visiting `B` during `[s, T]` is null (`s = 1/(m+1)`).
+  rw [brownianHitting.hitPos_eq_iUnion]
+  refine measure_iUnion_null fun m => ?_
+  set s : ℝ := 1 / ((m : ℝ) + 1) with hsdef
+  have hs : 0 < s := by positivity
+  by_cases hsT : s ≤ T
+  swap
+  · refine measure_mono_null (fun ω hω => ?_) measure_empty
+    obtain ⟨t, ht, -⟩ := hω
+    exact absurd (ht.trans t.2.2) hsT
+  rw [brownianHitting.hitAfter_eq_preimage_shift hs.le B]
+  set θ := brownianHitting.shiftPath (d := d) (T := T) s hs.le with hθdef
+  set A : Set (CanonicalWienerSpace d (T - s)) := ⋂ n, (θ '' K n)ᶜ with hAdef
+  have hAm : MeasurableSet A := MeasurableSet.iInter fun n =>
+    (((hKc n).image (continuous_shiftPath hs.le)).isClosed.measurableSet).compl
+  -- Step 3a: shifted `K_n`-paths only visit `R`, so they never hit `B`.
+  have hsub : brownianHitting.hitEvent d (T - s) B ⊆ A := by
+    rintro ω' ⟨u, hu⟩
+    refine mem_iInter.2 fun n hω' => ?_
+    obtain ⟨ω, hω, rfl⟩ := hω'
+    exact hnot n m ω ⟨(u : ℝ) + s, by linarith [u.2.1], by linarith [u.2.2]⟩ hω
+      (by show s ≤ (u : ℝ) + s; linarith [u.2.1]) hu
+  -- Step 3b: from `0`, `θ_s⁻¹ A ⊆ K_nᶜ` for all `n`, so it is null.
+  have h0 : CanonicalWienerSpace.P (T := T) (0 : Rd d) (θ ⁻¹' A) = 0 := by
+    have hle : ∀ n : ℕ, CanonicalWienerSpace.P (T := T) (0 : Rd d) (θ ⁻¹' A) ≤ (n : ℝ≥0∞)⁻¹ :=
+      fun n => (measure_mono (show θ ⁻¹' A ⊆ (K n)ᶜ from
+        fun ω hω hωK =>
+        (mem_iInter.1 (show θ ω ∈ A from hω) n) ⟨ω, hωK, rfl⟩)).trans (hKP n).le
+    by_contra hne
+    obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt hne
+    exact (hle n).not_gt hn
+  -- Step 3c (P0c, P0d): Markov at time `s`; positivity of `p_s` moves this to every `x`.
+  have hg : Measurable fun z => CanonicalWienerSpace.P (T := T - s) z A := by
+    have := brownianHitting.measurable_lintegral_P (d := d) (T := T - s)
+      (measurable_one.indicator hAm :
+        Measurable (A.indicator (1 : CanonicalWienerSpace d (T - s) → ℝ≥0∞)))
+    simpa only [lintegral_indicator_one hAm] using this
+  rw [measure_shiftPath_preimage_eq_heatSemigroup hs hsT hAm] at h0
+  refine measure_mono_null (preimage_mono hsub) ?_
+  rw [measure_shiftPath_preimage_eq_heatSemigroup hs hsT hAm]
+  exact heatSemigroup_eq_zero_of_eq_zero hs hg h0 x
+
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no

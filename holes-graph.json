@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:25:21Z",
+ "updated": "2026-12-01T19:26:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 40,
  "counts": {
   "open": 21,
   "blocked": 26,
   "provisional": 11,
-  "done": 1170
+  "done": 1171
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 21,
   "blocked": 19,
   "provisional": 3,
-  "done": 1087
+  "done": 1088
  },
  "untagged": [],
  "legend": {
@@ -9846,7 +9846,7 @@
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 14
+    "theorem": 15
    },
    "paperGoal": false,
    "verified": false,
@@ -9856,8 +9856,12 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps",
+    "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
+    "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
+    "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
@@ -9975,6 +9979,39 @@
    ],
    "blockers": [],
    "detail": "proved: IsBrownianPolar.continuous_shiftPath — subgoal of P0b (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "label": "exists_borel_hull_isBrownianPolar",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence \"polar\" in the paper's sense is the same as \"contained in a Borel polar set\" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact wording ([Fuk93] = LNM 1563, pp. 21–53) is not yet checked: the source is not in `sources/`. Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ` (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths `θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and `ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all `x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+   ],
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.exists_borel_hull_isBrownianPolar — subgoal of P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
@@ -49804,6 +49841,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "kind": "hard"
   },
@@ -53544,6 +53586,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "kind": "hard"
   },
@@ -53810,6 +53857,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
    "kind": "hard"
   },
   {
@@ -54154,6 +54206,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "kind": "uses"
   },
@@ -54171,6 +54228,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
@@ -54485,6 +54547,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
    "to": "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
+   "to": "Bessel.IsBrownianPolar",
    "kind": "uses"
   },
   {
@@ -55078,6 +55145,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "to": "Bessel.IsBrownianPolar",
    "kind": "subgoal"
@@ -55101,6 +55173,11 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
    "to": "Bessel.IsBrownianPolar",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "uses"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -93916,6 +93993,10 @@
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "to": "Bessel.IsBrownianPolar"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
   },
@@ -93925,7 +94006,7 @@
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
-   "to": "Bessel.IsBrownianPolar"
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
