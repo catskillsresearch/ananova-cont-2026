@@ -59,6 +59,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -849,6 +850,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1569,6 +1571,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitEven
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -1720,6 +1723,7 @@ Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT -hard-> Bessel.HittingSte
 Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull
 Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset -uses-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
+Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.HittingSteps::brownianHitting.exists_compact_subset_measure_ge
 Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
@@ -2132,6 +2136,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -2885,6 +2890,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mon
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -3382,6 +3388,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mono
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul
@@ -6643,6 +6650,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitEvent_mon
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.iInter_closure_image_subset
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.indepFun_pi_of_iIndepFun
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul

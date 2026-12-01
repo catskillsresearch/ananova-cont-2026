@@ -443,6 +443,45 @@ theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
   rw [hP, AEMeasurable.map_map_of_aemeasurable hr.aemeasurable hG]
   rfl
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4.1; independence of vector functionals): if
+`X_1, …, X_d` are independent and, for each `i`, `φ(X_i)` and `ψ(X_i)` are independent, then the
+vectors `(φ(X_i))_i` and `(ψ(X_i))_i` are independent. Sketch: the joint law of
+`((φ X_i, ψ X_i))_i` is `⊗_i (law φX_i ⊗ law ψX_i)`; regroup it with the measurable equivalence
+`(ι → α × β) ≃ (ι → α) × (ι → β)` (Mathlib's `measurePreserving_arrowProdEquivProdArrow`). -/
+theorem indepFun_pi_of_iIndepFun {Ω ι γ α β : Type*} [MeasurableSpace Ω] [Fintype ι]
+    [MeasurableSpace γ] [MeasurableSpace α] [MeasurableSpace β] {Q : Measure Ω}
+    [IsProbabilityMeasure Q] {X : ι → Ω → γ} (hX : ∀ i, AEMeasurable (X i) Q)
+    (hind : ProbabilityTheory.iIndepFun X Q) {φ : γ → α} {ψ : γ → β} (hφ : Measurable φ)
+    (hψ : Measurable ψ)
+    (hpair : ∀ i, ProbabilityTheory.IndepFun (fun ω => φ (X i ω)) (fun ω => ψ (X i ω)) Q) :
+    ProbabilityTheory.IndepFun (fun ω i => φ (X i ω)) (fun ω i => ψ (X i ω)) Q := by
+  have hφX : ∀ i, AEMeasurable (fun ω => φ (X i ω)) Q := fun i => hφ.comp_aemeasurable (hX i)
+  have hψX : ∀ i, AEMeasurable (fun ω => ψ (X i ω)) Q := fun i => hψ.comp_aemeasurable (hX i)
+  have hpX : ∀ i, AEMeasurable (fun ω => (φ (X i ω), ψ (X i ω))) Q := fun i =>
+    (hφX i).prodMk (hψX i)
+  have hΦ : AEMeasurable (fun ω i => φ (X i ω)) Q := AEMeasurable.of_eval hφX
+  have hΨ : AEMeasurable (fun ω i => ψ (X i ω)) Q := AEMeasurable.of_eval hψX
+  have hiφ : ProbabilityTheory.iIndepFun (fun i ω => φ (X i ω)) Q :=
+    hind.comp (fun _ => φ) fun _ => hφ
+  have hiψ : ProbabilityTheory.iIndepFun (fun i ω => ψ (X i ω)) Q :=
+    hind.comp (fun _ => ψ) fun _ => hψ
+  have hip : ProbabilityTheory.iIndepFun (fun i ω => (φ (X i ω), ψ (X i ω))) Q :=
+    hind.comp (fun _ g => (φ g, ψ g)) fun _ => hφ.prodMk hψ
+  have : ∀ i, IsProbabilityMeasure (Q.map fun ω => φ (X i ω)) := fun i =>
+    (Measure.isProbabilityMeasure_map_iff (hφX i)).2 inferInstance
+  have : ∀ i, IsProbabilityMeasure (Q.map fun ω => ψ (X i ω)) := fun i =>
+    (Measure.isProbabilityMeasure_map_iff (hψX i)).2 inferInstance
+  rw [ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map hΦ hΨ,
+    (ProbabilityTheory.iIndepFun_iff_map_fun_eq_pi_map hφX).1 hiφ,
+    (ProbabilityTheory.iIndepFun_iff_map_fun_eq_pi_map hψX).1 hiψ]
+  have hpi := (ProbabilityTheory.iIndepFun_iff_map_fun_eq_pi_map hpX).1 hip
+  simp_rw [fun i => (ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map (hφX i)
+    (hψX i)).1 (hpair i)] at hpi
+  rw [← (measurePreserving_arrowProdEquivProdArrow α β ι _ _).map_eq, ← hpi,
+    AEMeasurable.map_map_of_aemeasurable (MeasurableEquiv.measurable _).aemeasurable
+      (AEMeasurable.of_eval hpX)]
+  rfl
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, M4): simple Markov property at time `s` for the natural
 filtration: `𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]` for `A ∈ 𝓕_s`. -/
 theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (CanonicalWienerSpace d T)}
