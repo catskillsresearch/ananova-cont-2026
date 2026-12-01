@@ -333,8 +333,28 @@ theorem isNull_one_two_of_hausdorff (hd : 3 ≤ d) {S : Set (Rd d)}
 the origin, hence bounded). -/
 theorem besselKernel_two_le_zero (hd : d ≤ 1) (x : Rd d) :
     besselKernel d 2 x ≤ besselKernel d 2 0 := by
-  have := @besselKernel_slice_le
-  sorry
+  have hdR : (d : ℝ) ≤ 1 := by exact_mod_cast hd
+  unfold besselKernel
+  refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 (mul_pos (Real.rpow_pos_of_pos
+    (by positivity) _) (Real.Gamma_pos_of_pos (by norm_num))).le)
+  have hint : IntegrableOn (fun δ : ℝ => Real.exp (-Real.pi * ‖(0 : Rd d)‖ ^ 2 / δ) *
+      Real.exp (-δ / (4 * Real.pi)) * δ ^ ((2 - (d : ℝ)) / 2) / δ) (Ioi 0) := by
+    refine (besselKernel.integrableOn_profile (α := 2 - (d : ℝ)) (by linarith)).congr_fun
+      (fun δ hδ => ?_) measurableSet_Ioi
+    have hδ' : (0 : ℝ) < δ := hδ
+    beta_reduce
+    rw [Real.rpow_sub_one hδ'.ne', Real.rpow_one,
+      show -(1 / (4 * Real.pi)) * δ = -δ / (4 * Real.pi) by ring]
+    simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
+      zero_div, Real.exp_zero, one_mul]
+    ring
+  refine integral_mono_of_nonneg ?_ hint ?_
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with δ hδ
+    have hδ' : (0 : ℝ) < δ := hδ
+    exact div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+      (Real.rpow_nonneg hδ'.le _)) hδ'.le
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with δ hδ
+    exact besselKernel_slice_le (by simp) hδ
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1)`-null, since
 `g_2 ⋆ h ≤ g_2(0) ‖h‖_1`). -/
