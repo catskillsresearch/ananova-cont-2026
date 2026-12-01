@@ -162,12 +162,22 @@ theorem eLpNorm_sq_le_of_tendsto {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
 /-- **Subgoal** (P1.2i; potentials are subadditive under perturbation):
 `g_1 ⋆ h' ≤ g_1 ⋆ h + g_1 ⋆ |h' - h|` pointwise, for measurable `h, h'` (`ofReal` is
 subadditive, then `lintegral_add_right`). -/
-theorem nonnegPotential_le_add_abs_sub {h h' : Rd d → ℝ} (hm : Measurable h)
-    (hm' : Measurable h') (x : Rd d) :
+theorem nonnegPotential_le_add_abs_sub {h h' : Rd d → ℝ} (hm : Measurable h) (x : Rd d) :
     BesselSpace.nonnegPotential d 1 h' x ≤
       BesselSpace.nonnegPotential d 1 h x +
         BesselSpace.nonnegPotential d 1 (fun y => |h' y - h y|) x := by
-  sorry
+  simp only [BesselSpace.nonnegPotential, one_ne_zero, ite_false]
+  have hg : Measurable fun y : Rd d => ENNReal.ofReal (besselKernel d 1 (x - y)) :=
+    (lowerSemicontinuous_besselKernel (d := d) one_pos).measurable.comp
+      (measurable_const.sub measurable_id)
+  rw [← lintegral_add_left (f := fun y => ENNReal.ofReal (besselKernel d 1 (x - y)) *
+    ENNReal.ofReal (h y)) (hg.mul (ENNReal.measurable_ofReal.comp hm))]
+  refine lintegral_mono fun y => ?_
+  rw [← mul_add]
+  gcongr
+  calc ENNReal.ofReal (h' y) ≤ ENNReal.ofReal (h y + |h' y - h y|) :=
+        ENNReal.ofReal_le_ofReal (by linarith [le_abs_self (h' y - h y)])
+    _ ≤ _ := ENNReal.ofReal_add_le
 
 /-- **Subgoal** (P1.2j; exceptional sets have small capacity): if `‖u_j‖₂ ≤ (1/4)^j`, the sets
 `E_j = {g_1 ⋆ |u_j| > (1/2)^j}` satisfy `B(⋃_{j ≥ J} E_j) ≤ ∑_j 4^{-(j+J)}` (countable
