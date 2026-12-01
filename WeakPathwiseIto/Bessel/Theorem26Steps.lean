@@ -4789,6 +4789,41 @@ theorem memLp_rieszKernel_truncation {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ
     positivity
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9k, our own argument; the paper cites [Ste70]): for `f ∈ L^p`,
+`1 < p`, the truncated integral at every `x` converges absolutely and is bounded by
+`‖K_j 1_{|y| ≥ r}‖_{p'} ‖f‖_p` (Hölder with T2.9j). -/
+theorem integrableOn_rieszTruncation_memLp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
+    {r : ℝ} (hr : 0 < r)
+    {f : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p) volume) (x : Rd d) :
+    IntegrableOn (fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z))
+        {z : Rd d | r ≤ ‖z‖} volume ∧
+      ‖∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)‖ₑ ≤
+        eLpNorm ({y : Rd d | r ≤ ‖y‖}.indicator fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))
+          (ENNReal.ofReal (p / (p - 1))) volume * eLpNorm f (ENNReal.ofReal p) volume := by
+  have hq1 : 1 < p / (p - 1) := by
+    rw [one_lt_div (by linarith)]; linarith
+  have : ENNReal.HolderConjugate (ENNReal.ofReal (p / (p - 1))) (ENNReal.ofReal p) :=
+    (((Real.holderConjugate_iff_eq_conjExponent hp).2 rfl).ennrealOfReal).symm
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  have hSm : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  have hK := memLp_rieszKernel_truncation hd j hr hq1
+  have hmp : MeasurePreserving (fun y : Rd d => x - y) volume volume :=
+    (volume : Measure (Rd d)).measurePreserving_sub_left x
+  have hf' : MemLp (fun y => f (x - y)) (ENNReal.ofReal p) volume := hf.comp_measurePreserving hmp
+  have hn : eLpNorm (fun y => f (x - y)) (ENNReal.ofReal p) volume =
+      eLpNorm f (ENNReal.ofReal p) volume :=
+    eLpNorm_comp_measurePreserving hf.aestronglyMeasurable hmp
+  have hI : Integrable (fun z => S.indicator (fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)) z *
+      f (x - z)) := hK.integrable_mul hf'
+  have he : (fun z => S.indicator (fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)) z * f (x - z)) =
+      S.indicator (fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)) := by
+    funext z; by_cases hz : z ∈ S <;> simp [hz]
+  rw [he] at hI
+  refine ⟨(integrable_indicator_iff hSm).1 hI, ?_⟩
+  rw [← integral_indicator hSm, ← he, ← hn]
+  exact enorm_integral_mul_le hK.aestronglyMeasurable hf'.aestronglyMeasurable
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
