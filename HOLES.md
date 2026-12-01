@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T16:50:02Z  
-**`sorry` occurrences:** 61 · 32 open · 38 blocked · 1105 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 32, 'blocked': 29, 'provisional': 5, 'done': 1025} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T16:53:57Z  
+**`sorry` occurrences:** 66 · 36 open · 39 blocked · 1105 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 36, 'blocked': 30, 'provisional': 5, 'done': 1025} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -99,12 +99,15 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.IsNull.iUnion` | subgoal of Definition 2.7, countable unions | 0 |
 | provisional | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one` | subgoal of Lemma B.1 proof, [AM71] | 0 |
 | blocked | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Appendix C proof of Theorem 5.2, [AM71] | 1 |
+| open | `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero` | subgoal of Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le` | subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2 | 0 |
+| open | `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two` | subgoal of Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2 | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le` | subgoal of Lemma B.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4, p. 261: strong convergence gives convergence of potentials off sets of small capacity | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone` | subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one` | subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 | 1 |
+| blocked | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one` | subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le` | subgoal of Lemma B.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne` | subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x | 0 |
+| open | `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since `∫ g_α = ĝ_α(0 | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul` | subgoal of Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm` | subgoal of Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le` | subgoal of Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing, `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w | 0 |
@@ -141,6 +144,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub` | subgoal of Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le` | subgoal of Lemma B.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for `k = g_α`, `k(r | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8 | 0 |
+| open | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq` | subgoal of Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`, `g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub` | subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
@@ -164,6 +168,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.supFn` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.supFn_props` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x | 0 |
+| open | `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total mass `1` | 1 |
 | done | `Bessel.BesselKernel::besselKernel.asymptotic_origin` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_eq` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_fubini` | subgoal of Definition 2.4, Fourier transform step 2: Fubini | 0 |
@@ -1164,7 +1169,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 3 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 8 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq`, `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

@@ -3303,6 +3303,39 @@ theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCo
   rw [hone] at this
   exact one_ne_zero this
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`,
+`g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν)`. Sketch: swap the integrals,
+`∫ g_1(y - z) (g_1 ⋆ ν)(z) dz = ∫ (∫ g_1(y - z) g_1(z - x) dz) dν(x)`; the inner integral is
+`g_2(y - x) = g_2(x - y)` for `x ≠ y` by S0 (translate `z = x + w`), and `{x = y}` is
+`ν`-null; in dimension `0` the inner identity holds at every point (S5c, S5e)). -/
+theorem lintegral_besselKernel_two_eq {ν : Measure (Rd d)} [IsFiniteMeasure ν] {y : Rd d}
+    (hy : d = 0 ∨ ν {y} = 0) :
+    ∫⁻ x, ENNReal.ofReal (besselKernel d 2 (x - y)) ∂ν =
+      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (y - z)) * measurePotential d 1 ν z := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has
+Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so
+at most countably many, and singletons are Lebesgue-null). -/
+theorem ae_measure_singleton_eq_zero (hd : 0 < d) (ν : Measure (Rd d)) [IsFiniteMeasure ν] :
+    ∀ᵐ y : Rd d, ν {y} = 0 := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since
+`∫ g_α = ĝ_α(0) = 1` and `|ℝ⁰| = 1` (S5e)). -/
+theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKernel 0 α x = 1 := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
+witnessed by `h = 0`). -/
+theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := by
+  sorry
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
+mass `1`). -/
+theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
+  sorry
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
 `B_{1,2}(G) ≤ Q · B_{2,1}(cl G)`. Sketch: if `|cl G| = 0` then `G = ∅`. Otherwise let `μ, W`
@@ -3317,6 +3350,11 @@ theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d),
   have := @lintegral_potential_le_of_le_on_support
   have := @one_le_lintegral_besselKernel_of_ae
   have := @exists_equilibrium
+  have := @lintegral_besselKernel_two_eq
+  have := @ae_measure_singleton_eq_zero
+  have := @besselKernel_dim_zero
+  have := @besselCapacity_empty_two
+  have := @volume_univ_dim_zero
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260), the capacitary
