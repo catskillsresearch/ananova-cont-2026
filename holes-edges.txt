@@ -1283,6 +1283,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -hard-> Bessel.BesselSpace
 Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential -uses-> Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -hard-> Bessel.BesselSpace
@@ -1951,6 +1952,7 @@ Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -hard-> Bessel.Theorem2
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_testDeriv -hard-> Bessel.Theorem26Steps
@@ -2046,6 +2048,7 @@ Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -hard-> 
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isProbabilityMeasure_volume_dim_zero -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero
 Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
@@ -2278,6 +2281,7 @@ Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow -hard-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow -uses-> Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz
 Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
+Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation -hard-> Bessel.Theorem26Steps
 Bessel.Theorem29 -hard-> Main.Theorem52Steps
 Bessel.Theorem29 -hard-> Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le
 Bessel.Theorem29 -hard-> Main.Theorem52Steps::theorem_5_2.abs_setAverage_sub_le
@@ -6788,6 +6792,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Sobolev.MemW -hard-> Bessel.Theorem29
 Sobolev.MemW -hard-> Bessel.Theorem29Steps
 Sobolev.MemW -hard-> Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le
@@ -7568,6 +7573,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Sobolev.Theorem21First -hard-> Main.Remark54NotImplied
 Sobolev.Theorem21First -hard-> Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative
 Sobolev.Theorem21First -hard-> Main.Remark54NotImplied::remark_5_4.not_implied.bump
@@ -8062,6 +8068,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.tendsto_r
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const
 Sobolev.WeakDerivativeBasic -hard-> Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test

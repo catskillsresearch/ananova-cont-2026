@@ -3664,6 +3664,54 @@ theorem hasBoundedStrongType_czOperator_riesz {d : ℕ} (hd : 0 < d) (j : Fin d)
     _ ≤ (C_Ts a : ℝ≥0∞) * eLpNorm f 2 volume := by gcongr
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70]): weak type
+`(1,1)` of the truncated Riesz operators, uniformly in `r > 0`, on bounded real data with
+finite-measure support: Carleson's `czOperator_weak_1_1` with T2.6i, T2.6j, doubling `2^d ≤ 2^a`. -/
+theorem weakType_one_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, BoundedFiniteSupport g volume →
+      ∀ t : ℝ, 0 < t →
+        ENNReal.ofReal t * volume {x | t < |Real.Gamma (((d : ℝ) + 1) / 2) /
+          Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)|} ≤
+          C * eLpNorm g 1 volume := by
+  obtain ⟨a₀, ha₀⟩ := isTwoSidedKernel_riesz hd j
+  obtain ⟨a₁, ha₁⟩ := hasBoundedStrongType_czOperator_riesz hd j
+  set a := max (max a₀ a₁) (max 4 d) with hadef
+  refine ⟨C10_0_3 a, fun r hr g hg t ht => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K₂ : Rd d → Rd d → ℂ := fun x y =>
+    ((c * (Rd.coord j (x - y) / ‖x - y‖ ^ ((d : ℝ) + 1)) : ℝ) : ℂ) with hK₂
+  have hK := ha₀ a (by omega)
+  have hT := ha₁ a (by omega) r hr
+  have hdA : (2 : ℝ≥0) ^ Module.finrank ℝ (Rd d) ≤ ((defaultA a : ℕ) : ℝ≥0) := by
+    simp only [finrank_euclideanSpace_fin, defaultA, Nat.cast_pow, Nat.cast_ofNat]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  have hW := @czOperator_weak_1_1 (Rd d) a _ (InnerProductSpace.DoublingMeasure.mono hdA) r K₂
+    hK (by omega) hr hT
+  set G : Rd d → ℂ := fun y => (g y : ℂ) with hG
+  have hGb : BoundedFiniteSupport G volume := by
+    refine ⟨hg.memLp_top.ofReal, ?_⟩
+    have : Function.support G = Function.support g := by
+      ext y; simp [hG]
+    rw [this]; exact hg.measure_support_lt
+  obtain ⟨hTm, hTw⟩ := hW G hGb
+  rw [wnorm_one hTm] at hTw
+  have h1 := (le_iSup (fun s : ℝ≥0 => (s : ℝ≥0∞) * distribution (czOperator K₂ r G) s volume)
+    t.toNNReal).trans hTw
+  have hset : {x | t < |c * ∫ z in {z : Rd d | r ≤ ‖z‖},
+      Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)|} =
+      {x | ((t.toNNReal : ℝ≥0) : ℝ≥0∞) < ‖czOperator K₂ r G x‖ₑ} := by
+    ext x
+    simp only [mem_ofPred_eq]
+    rw [(czOperator_riesz_ofReal hd j (hg.memLp 2) hr x).2, ← ofReal_norm, Complex.norm_real,
+      Real.norm_eq_abs, ENNReal.ofNNReal_toNNReal, ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.le]
+  have hnorm : eLpNorm G 1 volume = eLpNorm g 1 volume :=
+    eLpNorm_congr_norm_ae hGb.aestronglyMeasurable hg.aestronglyMeasurable
+      (Eventually.of_forall fun y => Complex.norm_real _)
+  rw [hset, ← ENNReal.ofNNReal_toNNReal, ← hnorm]
+  exact h1
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

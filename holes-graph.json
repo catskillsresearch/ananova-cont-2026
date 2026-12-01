@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:41:14Z",
+ "updated": "2026-12-01T09:43:26Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 996
+  "done": 997
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 918
+  "done": 919
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 174
+    "theorem": 175
    },
    "paperGoal": false,
    "verified": false,
@@ -8724,6 +8724,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
     "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
@@ -15176,6 +15177,41 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "label": "weakType_one_rieszTruncation",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70]): weak type `(1,1)` of the truncated Riesz operators, uniformly in `r > 0`, on bounded real data with finite-measure support: Carleson's `czOperator_weak_1_1` with T2.6i, T2.6j, doubling `2^d ≤ 2^a`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+    "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.weakType_one_rieszTruncation — subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29",
@@ -47609,6 +47645,11 @@
    "kind": "hard"
   },
   {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "hard"
+  },
+  {
    "from": "Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential",
    "to": "Bessel.BesselSpace",
    "kind": "subgoal"
@@ -50949,6 +50990,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51422,6 +51468,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
@@ -52582,6 +52633,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem29",
@@ -75135,6 +75191,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem29",
    "kind": "hard"
   },
@@ -79035,6 +79096,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied",
    "kind": "hard"
   },
@@ -81501,6 +81567,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
    "kind": "hard"
   },
   {
@@ -85233,7 +85304,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasBoundedStrongType_czOperator_riesz",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.hasCompactSupport_mollify",
@@ -85437,7 +85508,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add",
@@ -85954,6 +86025,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem29",
