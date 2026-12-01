@@ -4164,6 +4164,82 @@ theorem enorm_integral_mul_le {d : ℕ} {P Q : ℝ≥0∞} [ENNReal.HolderConjug
   · exact hu.mul hv
 
 
+/-- **Subgoal** (Theorem 2.6, T2.8c2, our own argument; the paper cites [Ste70]): norming
+function. If `h ∈ L^p`, `1 < p < ∞`, and `‖∫ h G‖ ≤ M ‖G‖_{p'}` for all `G ∈ L^{p'}`, then
+`‖h‖_p ≤ M`. Test against `G = |h|^{p-2} h`, so `h G = |h|^p` and
+`‖G‖_{p'} = ‖h‖_p^{p-1}`. -/
+theorem eLpNorm_le_of_dual {d : ℕ} {p : ℝ} (hp : 1 < p) {h : Rd d → ℝ}
+    (hh : MemLp h (ENNReal.ofReal p) volume) {M : ℝ≥0∞}
+    (hM : ∀ G : Rd d → ℝ, MemLp G (ENNReal.ofReal (p / (p - 1))) volume →
+      ‖∫ x, h x * G x‖ₑ ≤ M * eLpNorm G (ENNReal.ofReal (p / (p - 1))) volume) :
+    eLpNorm h (ENNReal.ofReal p) volume ≤ M := by
+  have hp0 : 0 < p := by linarith
+  have hp1 : 0 < p - 1 := by linarith
+  set G : Rd d → ℝ := fun x => |h x| ^ (p - 2) * h x with hGdef
+  have hnG : ∀ x, ‖G x‖ = ‖h x‖ ^ (p - 1) := by
+    intro x
+    simp only [hGdef, Real.norm_eq_abs, abs_mul]
+    rw [abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
+    rcases eq_or_lt_of_le (abs_nonneg (h x)) with h0 | h0
+    · rw [← h0]; simp [Real.zero_rpow hp1.ne']
+    · rw [← Real.rpow_add_one h0.ne']; congr 1; ring
+  have hhG : ∀ x, h x * G x = ‖h x‖ ^ p := by
+    intro x
+    simp only [hGdef, Real.norm_eq_abs]
+    rcases eq_or_lt_of_le (abs_nonneg (h x)) with h0 | h0
+    · have : h x = 0 := abs_eq_zero.1 h0.symm
+      rw [this]; simp [Real.zero_rpow hp0.ne']
+    · have hsq : h x * h x = |h x| * |h x| := (abs_mul_abs_self _).symm
+      calc h x * (|h x| ^ (p - 2) * h x) = |h x| ^ (p - 2) * (h x * h x) := by ring
+        _ = |h x| ^ (p - 2) * |h x| * |h x| := by rw [hsq]; ring
+        _ = |h x| ^ p := by
+          rw [← Real.rpow_add_one h0.ne', ← Real.rpow_add_one h0.ne']; congr 1; ring
+  have hGm : AEStronglyMeasurable G volume :=
+    ((continuous_abs.comp_aestronglyMeasurable hh.aestronglyMeasurable).aemeasurable.pow_const
+      (p - 2)).aestronglyMeasurable.mul hh.aestronglyMeasurable
+  have hPQ : ENNReal.ofReal p / ENNReal.ofReal (p - 1) = ENNReal.ofReal (p / (p - 1)) :=
+    (ENNReal.ofReal_div_of_pos hp1).symm
+  have hQ1 : ENNReal.ofReal (p / (p - 1)) * ENNReal.ofReal (p - 1) = ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_mul (by positivity)]; congr 1; field_simp
+  have hr : MemLp (fun x => ‖h x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1))) volume := by
+    have := hh.norm_rpow_div (ENNReal.ofReal (p - 1))
+    rwa [ENNReal.toReal_ofReal hp1.le, hPQ] at this
+  have hGL : MemLp G (ENNReal.ofReal (p / (p - 1))) volume :=
+    hr.congr_norm hGm (ae_of_all _ fun x => by
+      rw [hnG x,
+        Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)])
+  have hGn : eLpNorm G (ENNReal.ofReal (p / (p - 1))) volume =
+      eLpNorm h (ENNReal.ofReal p) volume ^ (p - 1) := by
+    rw [eLpNorm_congr_norm_ae (g := fun x => ‖h x‖ ^ (p - 1)) hGm hr.aestronglyMeasurable
+      (ae_of_all _ fun x => by
+        rw [hnG x, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]),
+      eLpNorm_norm_rpow _ hh.aestronglyMeasurable hp1, hQ1]
+  have key := hM G hGL
+  rw [hGn] at key
+  simp only [hhG] at key
+  have hN := hh.eLpNorm_eq_integral_rpow_norm (by simpa using hp0) ENNReal.ofReal_ne_top
+  rw [ENNReal.toReal_ofReal hp0.le] at hN
+  have hI0 : 0 ≤ ∫ x, ‖h x‖ ^ p := integral_nonneg fun x => by positivity
+  set I := ∫ x, ‖h x‖ ^ p with hI
+  have hn0 : 0 ≤ I ^ p⁻¹ := Real.rpow_nonneg hI0 _
+  set n := I ^ p⁻¹ with hn
+  rw [hN] at key ⊢
+  rw [ENNReal.ofReal_rpow_of_nonneg hn0 hp1.le, Real.enorm_eq_ofReal hI0] at key
+  by_cases hMt : M = ⊤
+  · simp [hMt]
+  rw [← ENNReal.ofReal_toReal hMt] at key ⊢
+  rw [← ENNReal.ofReal_mul ENNReal.toReal_nonneg] at key
+  have key' := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 key
+  rcases eq_or_lt_of_le hn0 with h0 | h0
+  · rw [← h0]; simp
+  apply ENNReal.ofReal_le_ofReal
+  have hnp : n * n ^ (p - 1) = I := by
+    rw [Real.rpow_sub_one h0.ne', mul_div_cancel₀ _ h0.ne', hn, Real.rpow_inv_rpow hI0 hp0.ne']
+  have hpos : 0 < n ^ (p - 1) := Real.rpow_pos_of_pos h0 _
+  rw [← hnp] at key'
+  exact le_of_mul_le_mul_right key' hpos
+
+
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
 theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
