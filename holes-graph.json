@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:58:03Z",
+ "updated": "2026-12-01T23:58:44Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 19,
+ "sorryCount": 18,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 8,
   "provisional": 4,
-  "done": 1355
+  "done": 1356
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 96
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 6,
   "provisional": 1,
-  "done": 1259
+  "done": 1260
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,9 +1659,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
-    "ae_lintegral_path_ball_lt_top",
     "lintegral_path_eq_indicator_ball",
     "lintegral_path_lt_top_of_dim_zero",
     "exists_polar_lintegral_path_lt_top",
@@ -1722,14 +1721,13 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero",
     "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "6 sorry: ae_lintegral_path_ball_lt_top, lintegral_path_eq_indicator_ball, lintegral_path_lt_top_of_dim_zero, exists_polar_lintegral_path_lt_top, exists_polar_tendsto_riemannSum, proof"
+   "detail": "5 sorry: lintegral_path_eq_indicator_ball, lintegral_path_lt_top_of_dim_zero, exists_polar_lintegral_path_lt_top, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
@@ -1741,10 +1739,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.ae_lintegral_path_ball_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1753,40 +1749,22 @@
    "doc": "**Subgoal** (Lemma B.2, P0.b; estimate (36) and Markov): for `d ≥ 1`, if `∫_{K_R} f ν(|x - x₀|) < ∞` then `∫_0^T 1_{K_R} f(B(t)) dt < ∞` `P_{x₀}`-almost surely.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Bessel.IsBrownianPolar",
+    "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.ae_lintegral_path_ball_lt_top — subgoal of Lemma B.2, P0.b; estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 59.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "76 tokens; 2 binders; cites 1; heavy: estimate (3",
-    "features": {
-     "tokens": 76,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [
-      "estimate (3"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.ae_lintegral_path_ball_lt_top — subgoal of Lemma B.2, P0.b; estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1971,7 +1949,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero"
    ],
@@ -2855,15 +2832,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 89.5,
+    "score": 88.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 3 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 2 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -65105,6 +65082,11 @@
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
    "kind": "uses"
   },
@@ -116734,7 +116716,7 @@
    "T1": 1,
    "T2": 2,
    "T3": 4,
-   "T4": 6,
+   "T4": 5,
    "T5": 0
   },
   "blocked": {

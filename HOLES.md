@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:58:03Z  
-**`sorry` occurrences:** 19 · 13 open · 8 blocked · 1355 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 13, 'blocked': 6, 'provisional': 1, 'done': 1259} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:58:44Z  
+**`sorry` occurrences:** 18 · 12 open · 8 blocked · 1356 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 12, 'blocked': 6, 'provisional': 1, 'done': 1260} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -72,7 +72,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le` | subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 0 |
 | provisional | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top` | subgoal of Lemma B.2, P0.b; estimate (36 | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top` | subgoal of Lemma B.2, P0.b; estimate (36 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum` | subgoal of Lemma B.2, Assumption 1 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le` | subgoal of Lemma B.2, An.1; pathwise | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path` | subgoal of Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`" | 0 |
@@ -1446,6 +1446,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 6 | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
+| blocked | `Appendix.LemmaB2Steps` |  | 5 | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

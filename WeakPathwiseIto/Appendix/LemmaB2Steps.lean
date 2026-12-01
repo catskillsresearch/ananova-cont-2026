@@ -176,8 +176,15 @@ theorem ae_lintegral_path_ball_lt_top (hd : 1 ≤ d) (x₀ : Rd d) (R : ℕ) {f 
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
       ∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
         (CanonicalWienerSpace.path ω t) < ∞ := by
-  have := @lintegral_path_indicator_le_potential
-  sorry
+  rcases le_or_gt T 0 with hT | hT
+  · exact Eventually.of_forall fun ω => by simp [Ioc_eq_empty_of_le hT]
+  obtain ⟨C, hC⟩ := lintegral_path_indicator_le_potential (T := T) hd x₀ R
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT.le
+  have hm : Measurable fun ω : CanonicalWienerSpace d T => ∫⁻ t in Ioc 0 T,
+      (Metric.ball (0 : Rd d) R).indicator f (CanonicalWienerSpace.path ω t) :=
+    ((hf.indicator measurableSet_ball).comp hB).lintegral_prod_left'
+  refine ae_lt_top hm ?_
+  exact ((hC f hf).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hfin)).ne
 
 /-- **Subgoal** (Lemma B.2, P0.c): on `Ω_R` (the path stays in `K_R`),
 `∫_0^T f(B) = ∫_0^T 1_{K_R} f(B)`. -/
