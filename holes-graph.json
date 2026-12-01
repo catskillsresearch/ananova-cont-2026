@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:19:30Z",
+ "updated": "2026-12-01T04:20:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 818
+  "done": 819
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 742
+  "done": 743
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 144
+    "theorem": 145
    },
    "paperGoal": false,
    "verified": false,
@@ -8099,6 +8099,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel",
     "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
     "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul",
     "Bessel.Theorem26Steps::theorem_2_6.integral_potential_mul_holder",
@@ -10431,6 +10432,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_besselKernel_dim_zero — subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "label": "integral_inner_sign_gaussian_eq_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8g: for `v ⊥ ξ`, `∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥`",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8g: for `v ⊥ ξ`, `∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥`)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_inner_sign_gaussian_eq_zero — subgoal of Theorem 2.6, T2.4c8g: for `v ⊥ ξ`, `∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -46803,6 +46837,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -50595,6 +50634,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -72723,6 +72767,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -76213,6 +76262,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
    "kind": "hard"
   },
@@ -78249,6 +78303,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
    "kind": "hard"
   },
   {
@@ -80810,6 +80869,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate"
   },
   {
@@ -81991,6 +82054,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate",
@@ -89210,6 +89277,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_mul_odd_translate"
   },
   {
@@ -89851,6 +89922,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_inner_sign_gaussian_eq_zero"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

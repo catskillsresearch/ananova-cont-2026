@@ -1377,6 +1377,33 @@ theorem integral_abs_inner_gaussian {d : ℕ} (hd : 0 < d) (ξ : Rd d) :
   rw [integral_const_mul, integral_abs_coord_gaussian hd]
   ring
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8g: for `v ⊥ ξ`,
+`∫ ⟨x,v⟩ sign⟨x,ξ⟩ e^{-π|x|²} dx = 0` (reflection in `v^⊥`)). -/
+theorem integral_inner_sign_gaussian_eq_zero {d : ℕ} (ξ v : Rd d) (hv : ⟪v, ξ⟫ = 0) :
+    ∫ x : Rd d, ⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2) = 0 := by
+  set R := (ℝ ∙ v)ᗮ.reflection
+  have hRv : R v = -v := Submodule.reflection_orthogonalComplement_singleton_eq_neg v
+  have hRξ : R ξ = ξ := Submodule.reflection_mem_subspace_eq_self
+    ((Submodule.mem_orthogonal_singleton_iff_inner_right).2 hv)
+  have k1 : ∀ x : Rd d, ⟪R x, v⟫ = -⟪x, v⟫ := by
+    intro x
+    have : v = R (-v) := by rw [map_neg, hRv, neg_neg]
+    conv_lhs => rw [this]
+    rw [LinearIsometryEquiv.inner_map_map, inner_neg_right]
+  have k2 : ∀ x : Rd d, ⟪R x, ξ⟫ = ⟪x, ξ⟫ := by
+    intro x
+    conv_lhs => rw [← hRξ]
+    rw [LinearIsometryEquiv.inner_map_map]
+  have h := (R.measurePreserving).integral_comp R.toHomeomorph.measurableEmbedding
+    (fun x : Rd d => ⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2))
+  have hneg : ∀ x : Rd d, -⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2) = -(⟪x, v⟫ * ((SignType.sign ⟪x, ξ⟫ : SignType) : ℝ) *
+      Real.exp (-Real.pi * ‖x‖ ^ 2)) := fun x => by ring
+  simp only [k1, k2, LinearIsometryEquiv.norm_map, hneg, integral_neg] at h
+  linarith
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
