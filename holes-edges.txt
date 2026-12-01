@@ -1095,6 +1095,7 @@ Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_sum_schwartz
@@ -1376,6 +1377,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransf
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
@@ -2054,6 +2056,7 @@ Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae
 Bessel.Theorem26Steps::theorem_2_6.ae_eq_zero_of_fourier_eq_zero -hard-> Bessel.Theorem26Steps
@@ -2452,6 +2455,8 @@ Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Step
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
+Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
@@ -7136,6 +7141,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
@@ -7972,6 +7978,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTr
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
@@ -8522,6 +8529,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_ri
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_injective

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T15:02:03Z",
+ "updated": "2026-12-01T15:03:23Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 62,
  "counts": {
   "open": 28,
   "blocked": 44,
   "provisional": 15,
-  "done": 1086
+  "done": 1087
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 34,
   "provisional": 5,
-  "done": 1008
+  "done": 1009
  },
  "untagged": [],
  "legend": {
@@ -9324,7 +9324,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 230
+    "theorem": 231
    },
    "paperGoal": false,
    "verified": false,
@@ -9515,6 +9515,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTruncation_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
     "Bessel.Theorem26Steps::theorem_2_6.potential_injective",
@@ -15068,6 +15069,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
@@ -15079,11 +15081,11 @@
     "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 9",
+    "reason": "92 tokens; 2 binders; cites 10",
     "features": {
      "tokens": 92,
      "binders": 2,
-     "uses": 9,
+     "uses": 10,
      "deep": 0,
      "heavy": [],
      "cite": false,
@@ -15882,6 +15884,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.order_add_single — subgoal of Theorem 2.6, T6.2 helper (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "label": "potential_add_sum_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.5d: linearity a.e. for finite sums, as T1.6a: `g_α ⋆ (a + ∑_j b_j",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.5d: linearity a.e. for finite sums, as T1.6a: `g_α ⋆ (a + ∑_j b_j) = g_α ⋆ a + ∑_j g_α ⋆ b_j` a.e. for `a, b_j ∈ L^p`, `p ≥ 1`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselKernel::besselKernel.integrable",
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.potential_add_sum_ae — subgoal of Theorem 2.6, T6.5d: linearity a.e. for finite sums, as T1.6a: `g_α ⋆ (a + ∑_j b_j (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
@@ -49214,6 +49251,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "kind": "uses"
   },
@@ -50615,6 +50657,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
    "kind": "hard"
   },
   {
@@ -54009,6 +54056,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "kind": "uses"
   },
@@ -55995,6 +56047,16 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
   {
@@ -79419,6 +79481,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
    "kind": "hard"
   },
@@ -83599,6 +83666,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
    "kind": "hard"
   },
@@ -86345,6 +86417,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
    "kind": "hard"
   },
   {
@@ -90431,6 +90508,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.potential_potential"
   },
   {
@@ -91360,6 +91441,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",

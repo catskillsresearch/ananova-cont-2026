@@ -8200,6 +8200,24 @@ theorem eq_potential_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) {F : Rd d → 
     exact sub_eq_zero.1 hx
   exact hFu
 
+/-- **Subgoal** (Theorem 2.6, T6.5d: linearity a.e. for finite sums, as T1.6a:
+`g_α ⋆ (a + ∑_j b_j) = g_α ⋆ a + ∑_j g_α ⋆ b_j` a.e. for `a, b_j ∈ L^p`, `p ≥ 1`). -/
+theorem potential_add_sum_ae {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (hp : 1 ≤ p) {a : Rd d → ℝ}
+    {b : Fin d → Rd d → ℝ} (ha : MemLp a p) (hb : ∀ j, MemLp (b j) p) :
+    BesselSpace.potential d α (fun x => a x + ∑ j, b j x) =ᵐ[volume]
+      fun x => BesselSpace.potential d α a x + ∑ j, BesselSpace.potential d α (b j) x := by
+  have hK := besselKernel.integrable (d := d) hα
+  filter_upwards [ae_convolutionExistsAt_of_memLp hK hp ha,
+    ae_all_iff.2 fun j => ae_convolutionExistsAt_of_memLp hK hp (hb j)] with x h1 h2
+  rw [convolutionExistsAt_iff_integrable_swap] at h1
+  have h2' := fun j => (convolutionExistsAt_iff_integrable_swap).1 (h2 j)
+  simp only [ContinuousLinearMap.mul_apply'] at h1 h2'
+  simp only [BesselSpace.potential, hα.ne', ite_false]
+  rw [← integral_finsetSum _ fun j _ => h2' j, ← integral_add h1 (integrable_finsetSum _
+    fun j _ => h2' j)]
+  congr 1 with y
+  rw [mul_add, Finset.mul_sum]
+
 /-- **Subgoal** (Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies
 `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3)). -/
 theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
@@ -8215,6 +8233,7 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
   have := @memLp_potential
   have := @rieszTransform_steinOperator_potential
   have := @eq_potential_of_memW_one
+  have := @potential_add_sum_ae
   sorry
 
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,
