@@ -2111,7 +2111,6 @@ Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_ball_rieszOdd
 Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_prod_rieszOdd
-Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_schwartz -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd
 Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq -hard-> Bessel.Theorem26Steps
@@ -2139,6 +2138,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
@@ -2208,7 +2208,6 @@ Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self -hard-> Bessel.T
 Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mul_sub_self -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_Ioi_sin_exp -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd -hard-> Bessel.Theorem26Steps
-Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_ball_odd -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto
 Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div -hard-> Bessel.Theorem26Steps

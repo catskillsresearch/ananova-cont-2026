@@ -2151,7 +2151,9 @@ theorem tendsto_lintegral_ball_shift_far {d : ℕ} {g : Rd d → ℝ} (hg : Inte
 
 
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
-`∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
+`∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0`; our own argument, the paper cites
+[Ste70]: the difference is bounded by `|K_j(y)| ∫_{|x| ≥ R} |f(x - y) - f(x + y)| dx` (T2.4d3c),
+split into `|y| < 1` (T2.4d3d) and `1 ≤ |y| < R` (T2.4d3f with `|K_j| ≤ C |y|^{-d}`)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
     Tendsto (fun R : ℝ => ∫ y in Metric.ball (0 : Rd d) R,
@@ -2162,9 +2164,84 @@ theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
           -(Complex.I * (Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℂ)) *
             ∫ x, Complex.exp (-(2 * Real.pi * ⟪x, ξ⟫ : ℝ) * Complex.I) * (f x : ℂ)))
       atTop (𝓝 0) := by
-  have := @tendsto_integral_ball_odd
-  have := @norm_rieszOdd_le
-  sorry
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set g : Rd d → ℝ := fun z => f (-z) with hgdef
+  have hfI : Integrable (fun z => f z) := f.integrable
+  have hfd : Integrable fun z : Rd d => ‖z‖ ^ d * ‖f z‖ := f.integrable_pow_mul volume d
+  have hgI : Integrable g := hfI.comp_neg
+  have hgd : Integrable fun z : Rd d => ‖z‖ ^ d * ‖g z‖ := by
+    simpa [hgdef] using hfd.comp_neg
+  have hN := tendsto_lintegral_ball_one_riesz_odd hd j f
+  have hS := tendsto_lintegral_ball_shift_far hfI hfd
+  have hT := tendsto_lintegral_ball_shift_far hgI hgd
+  -- the `f (x + y)` integral over `|x| ≥ R` is the `g (x - y)` integral after `x ↦ -x`
+  have hneg : ∀ R : ℝ, ∀ y : Rd d, ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x + y)‖ₑ =
+      ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ := by
+    intro R y
+    rw [← lintegral_indicator measurableSet_ball.compl,
+      ← lintegral_indicator measurableSet_ball.compl, ← lintegral_neg_eq_self]
+    congr 1; funext x
+    by_cases hx : x ∈ (Metric.ball (0 : Rd d) R)ᶜ
+    · have hx' : -x ∈ (Metric.ball (0 : Rd d) R)ᶜ := by simpa using hx
+      rw [indicator_of_mem hx, indicator_of_mem hx']
+      simp [hgdef, neg_add_eq_sub]
+    · have hx' : -x ∉ (Metric.ball (0 : Rd d) R)ᶜ := by simpa using hx
+      rw [indicator_of_notMem hx, indicator_of_notMem hx']
+  set k : Rd d → ℝ≥0∞ := fun y => ‖Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1)‖ₑ with hkdef
+  set U : ℝ → ℝ≥0∞ := fun R => (∫⁻ y in Metric.ball (0 : Rd d) 1, k y *
+        ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ) +
+      ENNReal.ofReal C * ((∫⁻ y in Metric.ball (0 : Rd d) R ∩ (Metric.ball 0 1)ᶜ,
+          ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y)‖ₑ) +
+        ∫⁻ y in Metric.ball (0 : Rd d) R ∩ (Metric.ball 0 1)ᶜ,
+          ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) * ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ)
+    with hUdef
+  have hU : Tendsto U atTop (𝓝 0) := by
+    rw [show (0 : ℝ≥0∞) = 0 + ENNReal.ofReal C * (0 + 0) by simp]
+    exact hN.add (ENNReal.Tendsto.const_mul (hS.add hT) (Or.inr ENNReal.ofReal_ne_top))
+  refine tendsto_zero_iff_enorm_tendsto_zero.2 ?_
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hU (fun _ => bot_le) ?_
+  intro R
+  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (lintegral_mono (g := fun y => k y *
+      ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ) fun y => ?_).trans ?_
+  · rw [enorm_mul]
+    have hky : ‖((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ)‖ₑ = k y := by
+      rw [hkdef, ← ofReal_norm, Complex.norm_real, ofReal_norm]
+    rw [hky]
+    exact mul_le_mul_of_nonneg_left (enorm_ball_odd_sub_le f ξ y R)
+      (by simp)
+  rw [← lintegral_inter_add_sdiff _ (Metric.ball (0 : Rd d) R)
+    (measurableSet_ball (x := 0) (ε := 1))]
+  refine add_le_add ?_ ?_
+  · exact lintegral_mono_set inter_subset_right
+  · rw [Set.sdiff_eq, ← lintegral_add_left (f := fun y => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) *
+        ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y)‖ₑ)
+      ((by fun_prop : Measurable fun y : Rd d => ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))).mul
+        ((f.continuous.comp (continuous_snd.sub continuous_fst)).measurable.enorm
+          |>.lintegral_prod_right')), ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine setLIntegral_mono' (measurableSet_ball.inter measurableSet_ball.compl) fun y hy => ?_
+    have hy1 : 1 ≤ ‖y‖ := by simpa using hy.2
+    have hy0 : y ≠ 0 := norm_pos_iff.1 (by linarith)
+    have hK : k y ≤ ENNReal.ofReal C * ENNReal.ofReal (‖y‖ ^ (-(d : ℝ))) := by
+      have hC0 : 0 ≤ C := by
+        have := (hC y hy0).1
+        have hp : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (by linarith) _
+        nlinarith [abs_nonneg (Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1))]
+      rw [hkdef, ← ENNReal.ofReal_mul hC0]
+      show ‖_‖ₑ ≤ _
+      rw [← ofReal_norm, Real.norm_eq_abs]
+      exact ENNReal.ofReal_le_ofReal (hC y hy0).1
+    have hM : ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ ≤
+        (∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y)‖ₑ) +
+          ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ := by
+      rw [← hneg, ← lintegral_add_left (f := fun x => ‖f (x - y)‖ₑ)
+        ((f.continuous.comp (continuous_id.sub continuous_const)).measurable.enorm)]
+      exact lintegral_mono fun x => enorm_sub_le
+    calc k y * ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y) - f (x + y)‖ₑ
+        ≤ (ENNReal.ofReal C * ENNReal.ofReal (‖y‖ ^ (-(d : ℝ)))) *
+          ((∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖f (x - y)‖ₑ) +
+            ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ, ‖g (x - y)‖ₑ) := by gcongr
+      _ = _ := by ring
 
 /-- **Subgoal** (Theorem 2.6, T2.4d4a: shell bound
 `∫_{|y| ≥ R, |y - w| < R} |y|^{-d} dy ≤ |B_1| ((1 + |w|/R)^d - 1)`, since the region lies in
