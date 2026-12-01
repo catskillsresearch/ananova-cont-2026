@@ -402,7 +402,17 @@ theorem lintegral_sq_eq_two_mul {a b : ℝ} {F : ℝ → ℝ≥0∞} (hF : Measu
 (`μ(B(z,ε)) = ∫ 1_{|y - z| < ε} dμ(y)`, Tonelli measurability). -/
 theorem measurable_mollified (ε : ℝ) (μ : Measure (Rd d)) [IsFiniteMeasure μ] :
     Measurable (mollified ε μ) := by
-  sorry
+  have hS : MeasurableSet {p : Rd d × Rd d | dist p.2 p.1 < ε} :=
+    (isOpen_lt (continuous_snd.dist continuous_fst) continuous_const).measurableSet
+  have h : (fun z => μ (Metric.ball z ε)) =
+      fun z => ∫⁻ y, {p : Rd d × Rd d | dist p.2 p.1 < ε}.indicator 1 (z, y) ∂μ := by
+    funext z
+    rw [← lintegral_indicator_one measurableSet_ball]
+    congr 1
+  have hm : Measurable fun z => μ (Metric.ball z ε) := by
+    rw [h]; exact (measurable_one.indicator hS).lintegral_prod_right'
+  exact hm.div_const _
+
 
 /-- **Subgoal** (P3.4b1; joint measurability of the coordinate process): `(t, ω) ↦ B_t(ω)` is
 measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`). -/
