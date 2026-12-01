@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:58:56Z",
+ "updated": "2026-12-01T05:59:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 136,
+ "sorryCount": 135,
  "counts": {
-  "open": 49,
+  "open": 48,
   "blocked": 99,
   "provisional": 19,
-  "done": 879
+  "done": 880
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 49,
+  "open": 48,
   "blocked": 87,
   "provisional": 10,
-  "done": 802
+  "done": 803
  },
  "untagged": [],
  "legend": {
@@ -27507,7 +27507,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 16,
+   "sorryCount": 15,
    "holes": [
     "gagliardo_hessian_coord_le",
     "eLpNorm_rpow_le_gagliardo_of_bounded",
@@ -27515,7 +27515,6 @@
     "gagliardo_mul_cutoff_le",
     "exists_bounded_approx",
     "memLp_of_gagliardo",
-    "gradient_mollify_eq",
     "mollify_contDiff_hasCompactSupport",
     "memLp_of_compact_weakGradient",
     "memLp_loc_of_weakGradient",
@@ -27604,7 +27603,6 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a",
     "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
@@ -27613,7 +27611,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le",
     "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
    ],
-   "detail": "16 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, gradient_mollify_eq, mollify_contDiff_hasCompactSupport, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
+   "detail": "15 sorry: gagliardo_hessian_coord_le, eLpNorm_rpow_le_gagliardo_of_bounded, gagliardo_clamp_le, gagliardo_mul_cutoff_le, exists_bounded_approx, memLp_of_gagliardo, mollify_contDiff_hasCompactSupport, memLp_of_compact_weakGradient, memLp_loc_of_weakGradient, grad_memLp_two_loc_case_a, grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc, memLp_two_loc_of_grad_dim_two, memLp_two_loc_of_grad_three_le, memLp_two_loc_of_grad"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -27905,15 +27903,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 69.5,
+    "score": 68.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "111 tokens; 4 binders; cites 7; 10 more unfinished underneath",
+    "reason": "111 tokens; 4 binders; cites 7; 9 more unfinished underneath",
     "features": {
      "tokens": 111,
      "binders": 4,
      "uses": 7,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27962,7 +27960,6 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
     "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: remark_5_4.sufficient.exists_smooth_approx — subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -28423,15 +28420,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_a — subgoal of Remark 5.4 sufficient, S7.1: case (a (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 58.3,
+    "score": 56.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "125 tokens; 2 binders; cites 8; 3 more unfinished underneath",
+    "reason": "125 tokens; 2 binders; cites 8; 2 more unfinished underneath",
     "features": {
      "tokens": 125,
      "binders": 2,
      "uses": 8,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28496,15 +28493,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 66.5,
+    "score": 65.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12; 7 more unfinished underneath",
+    "reason": "138 tokens; 2 binders; cites 12; 6 more unfinished underneath",
     "features": {
      "tokens": 138,
      "binders": 2,
      "uses": 12,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28562,10 +28559,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.gradient_mollify_eq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -28574,11 +28569,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ)(x) = ∫ ψ(x - y) G(y) dy`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Theorem52Mollify",
@@ -28588,26 +28582,11 @@
     "Sobolev.MemW2PlusS",
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First",
+    "Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.gradient_mollify_eq — subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 33.3,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "113 tokens; 3 binders; cites 0",
-    "features": {
-     "tokens": 113,
-     "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.gradient_mollify_eq — subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord",
@@ -28925,15 +28904,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_loc_of_weakGradient — subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 61.2,
+    "score": 59.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "148 tokens; 5 binders; cites 4; 2 more unfinished underneath",
+    "reason": "148 tokens; 5 binders; cites 4; 1 more unfinished underneath",
     "features": {
      "tokens": 148,
      "binders": 5,
      "uses": 4,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -28988,15 +28967,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_of_compact_weakGradient — subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 44.3,
+    "score": 42.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 0 binders; cites 4; 2 more unfinished underneath",
+    "reason": "92 tokens; 0 binders; cites 4; 1 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 0,
      "uses": 4,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29233,15 +29212,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad — subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.3,
+    "score": 31.8,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "86 tokens; 4 binders; cites 3; 4 more unfinished underneath; looks like bookkeeping",
+    "reason": "86 tokens; 4 binders; cites 3; 3 more unfinished underneath; looks like bookkeeping",
     "features": {
      "tokens": 86,
      "binders": 4,
      "uses": 3,
-     "deep": 4,
+     "deep": 3,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29334,15 +29313,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two — subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 45.2,
+    "score": 43.7,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "76 tokens; 4 binders; cites 3; 3 more unfinished underneath",
+    "reason": "76 tokens; 4 binders; cites 3; 2 more unfinished underneath",
     "features": {
      "tokens": 76,
      "binders": 4,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -29395,15 +29374,15 @@
    ],
    "detail": "sorry: remark_5_4.sufficient.memLp_two_loc_of_grad_three_le — subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: GNS with `r = 2`, `L^{2d/(d-2 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.8,
+    "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 4 binders; cites 2; 3 more unfinished underneath",
+    "reason": "92 tokens; 4 binders; cites 2; 2 more unfinished underneath",
     "features": {
      "tokens": 92,
      "binders": 4,
      "uses": 2,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -78177,6 +78156,11 @@
   },
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution",
    "to": "Sobolev.Theorem21First",
    "kind": "subgoal"
   },
@@ -91676,7 +91660,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 13,
    "T4": 27,
    "T5": 8

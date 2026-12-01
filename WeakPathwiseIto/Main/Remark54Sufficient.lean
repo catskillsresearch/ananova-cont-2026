@@ -582,7 +582,20 @@ theorem gradient_mollify_eq {d : ℕ} {u : Rd d → ℝ} {G : Rd d → Rd d}
     (hG : IsWeakGradient u G) (hGl : LocallyIntegrable G) {ψ : Rd d → ℝ}
     (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) (x : Rd d) :
     gradient (fun x => ∫ y, u y * ψ (x - y)) x = ∫ y, ψ (x - y) • G y := by
-  sorry
+  rw [(theorem_2_1_first.contDiff_convolution hG hψ hψc).2 x]
+  have hI : Integrable (fun y => ψ (x - y) • G y) :=
+    hGl.integrable_smul_left_of_hasCompactSupport
+      (hψ.continuous.comp (continuous_sub_left x)) (hψc.comp_homeomorph (Homeomorph.subLeft x))
+  have hexp := (EuclideanSpace.basisFun (Fin d) ℝ).sum_repr' (∫ y, ψ (x - y) • G y)
+  rw [← hexp]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hb : (EuclideanSpace.basisFun (Fin d) ℝ) i = Rd.basisVec i := by
+    simp [Rd.basisVec]
+  rw [hb, ← integral_inner hI]
+  congr 1
+  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+  simp only [Rd.coord, inner_smul_right, real_inner_comm]
+  ring
 
 /-- **Subgoal** (Remark 5.4 sufficient, S5.3b: the mollification of a compactly
 supported locally integrable `u` is smooth and compactly supported). -/
