@@ -1719,6 +1719,7 @@ Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le -uses-> Bessel.Hit
 Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.dyadicStopped_eq_sum -uses-> Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.eLpNorm_two_sq
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
@@ -1797,6 +1798,7 @@ Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -uses-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz
 Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.lintegral_weakGradient_sq_eq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi -hard-> Bessel.HittingSteps
@@ -1852,6 +1854,7 @@ Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity -uses-> Bess
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one -uses-> Bessel.HittingSteps::brownianHitting.energyOne_potential_le
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein
 Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel -hard-> Bessel.HittingSteps
@@ -2391,7 +2394,6 @@ Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec -uses-> Bessel.Hittin
 Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
-Bessel.Theorem26Steps::theorem_2_6.fourier_potential -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.Theorem26Steps::theorem_2_6.fourier_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator -hard-> Bessel.Theorem26Steps
@@ -2676,6 +2678,7 @@ Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Step
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
+Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one
 Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution

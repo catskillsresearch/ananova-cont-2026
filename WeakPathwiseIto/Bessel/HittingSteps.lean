@@ -497,8 +497,16 @@ theorem lintegral_weakGradient_sq_eq (hd : 0 < d) {h : Rd d → ℝ}
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)
     {G : Rd d → Rd d} (hG : IsWeakGradient (BesselSpace.potential d 1 h) G) :
     (∫⁻ x, ‖BesselSpace.potential d 1 h x‖ₑ ^ 2) + ∫⁻ x, ‖G x‖ₑ ^ 2 = eLpNorm h 2 volume ^ 2 := by
-  have := @theorem_2_6.fourier_potential
-  sorry
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · -- Dimension `0`: `g_1 ⋆ h = h` (T7.1c) and `ℝ⁰ = {0}`, so `G = 0`.
+    have hG0 : ∀ x, ‖G x‖ₑ = 0 := fun x => by
+      rw [Subsingleton.elim (G x) 0, enorm_zero]
+    simp only [hG0, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, lintegral_zero,
+      add_zero, theorem_2_6.potential_dim_zero one_pos]
+    exact (eLpNorm_two_sq h2.aestronglyMeasurable).symm
+  · -- `d > 0`: C3.2d then C3.2c.
+    rw [lintegral_weakGradient_sq_eq hd h2 hG]
+    exact plancherel_potential_one_rieszStein hd h2
 
 /-- **Subgoal** (Thm 4.2.1 route, C3): `𝓔_1(g_1 ⋆ h) ≤ ‖h‖²_{L²}` (the factor `½` only
 helps). -/
