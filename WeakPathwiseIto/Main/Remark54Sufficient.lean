@@ -1579,19 +1579,41 @@ theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
     (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) {F : Rd d → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
     ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
-  have := @exponents_case_b_sp
-  have := @exponents_case_b_r
-  have := @exponents_case_b_two_le
-  have := @exponents_case_b_le
-  have := @exists_weakGradient
-  have := @isWeakDerivative_gradient_coord
-  have := @memLp_hessian_coord
-  have := @gagliardo_hessian_coord_le
-  have := @memLp_of_gagliardo
-  have := @memLp_restrict_of_memLp
-  have := @memLp_loc_of_weakGradient
-  have := @memLp_restrict_mono_exponent
-  sorry
+  obtain ⟨hW2, H, hH, hHg⟩ := hF
+  have hd0 : 0 < d := by omega
+  have hsp := exponents_case_b_sp hd hs hp hcase
+  obtain ⟨hr1, hrd⟩ := exponents_case_b_r hd hs hp hcase
+  have h2 := exponents_case_b_two_le hd hs hp hcase hcond
+  obtain ⟨hpd, hrle⟩ := exponents_case_b_le hd hs hp hcase
+  obtain ⟨G', hG', hG'p⟩ := exists_weakGradient (memW_one_of_memW_two hW2)
+  have hfp : MemLp (fun x => Rd.coord i (G x)) (ENNReal.ofReal p) :=
+    (hG'p i).ae_eq (IsWeakDerivative.ae_unique (hG' i) (hG i))
+  -- the gradient `G_i` of `∂_i F`: the `i`-th row of the Hessian
+  set Gi : Rd d → Rd d := fun x => ∑ j, Rd.coord i (H x (Rd.basisVec j)) • Rd.basisVec j
+    with hGi
+  have hc : ∀ x j, Rd.coord j (Gi x) = Rd.coord i (H x (Rd.basisVec j)) := fun x j => by
+    simp [hGi, Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
+  have hGiw : IsWeakGradient (fun x => Rd.coord i (G x)) Gi := fun j => by
+    simp only [hc]; exact isWeakDerivative_gradient_coord hG hH i j
+  -- `∂_j ∂_i F ∈ W^{s,p} ⊂ L^r`, `r = dp/(d - sp)` (S4.8)
+  have hHr : ∀ j, MemLp (fun x => Rd.coord i (H x (Rd.basisVec j)))
+      (ENNReal.ofReal (d * p / (d - s * p))) := fun j =>
+    memLp_of_gagliardo hd0 hs hp.le hsp (memLp_hessian_coord hW2 hH i j)
+      ((gagliardo_hessian_coord_le (by linarith) H i j).trans_lt hHg)
+  -- `∂_i F ∈ W^{1,p}_loc ⊂ L^{dp/(d-p)}_loc ⊂ L^r_loc` (S5.7, S6.5)
+  have hfq := memLp_loc_of_weakGradient hp.le hpd (fun K _ => memLp_restrict_of_memLp hfp K)
+    hGiw fun j K _ => by
+      simp only [hc]; exact memLp_restrict_of_memLp (memLp_hessian_coord hW2 hH i j) K
+  have hfr : ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x))
+      (ENNReal.ofReal (d * p / (d - s * p))) (volume.restrict K) := fun K hK =>
+    memLp_restrict_mono_exponent (ENNReal.ofReal_le_ofReal hrle) hK (hfq K hK)
+  -- GNS with exponent `r` (S5.7, S6.4)
+  have h := memLp_loc_of_weakGradient hr1 hrd hfr hGiw fun j K _ => by
+    simp only [hc]; exact memLp_restrict_of_memLp (hHr j) K
+  intro K hK
+  refine memLp_restrict_mono_exponent ?_ hK (h K hK)
+  rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num]
+  exact ENNReal.ofReal_le_ofReal h2
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ)` is `L²_loc`
 (S6.6)). -/

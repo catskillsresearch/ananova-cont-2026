@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T15:15:15Z",
+ "updated": "2026-12-01T15:16:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 59,
+ "sorryCount": 58,
  "counts": {
   "open": 29,
-  "blocked": 40,
+  "blocked": 39,
   "provisional": 15,
-  "done": 1090
+  "done": 1091
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 29,
-  "blocked": 30,
+  "blocked": 29,
   "provisional": 5,
-  "done": 1012
+  "done": 1013
  },
  "untagged": [],
  "legend": {
@@ -30103,9 +30103,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "grad_memLp_two_loc_case_b",
     "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
@@ -30184,10 +30183,9 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
-    "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
+    "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc"
    ],
-   "detail": "2 sorry: grad_memLp_two_loc_case_b, exists_grad_memLp_two_loc"
+   "detail": "1 sorry: exists_grad_memLp_two_loc"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -30407,7 +30405,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -30426,9 +30424,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.sufficient.exists_grad_memLp_two_loc — subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 54.5,
@@ -30928,10 +30924,8 @@
    "parentGoal": "Main.Remark54Sufficient",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.sufficient.grad_memLp_two_loc_case_b"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30940,11 +30934,10 @@
    "doc": "**Subgoal** (Remark 5.4 sufficient, S7.2: case (b), `d ≥ 2`: `∂_j ∂_i F ∈ W^{s,p} ⊂ L^r` (S4.8), `∂_i F ∈ L^r_loc`, then GNS (S5.7) gives `∂_i F ∈ L^{dr/(d-r)}_loc ⊂ L²_loc`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient",
@@ -30959,6 +30952,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent",
     "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
     "Main.Theorem52Mollify",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
@@ -30966,26 +30960,11 @@
     "Sobolev.MemW2PlusS",
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First",
-    "Sobolev.WeakDerivativeBasic"
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 56.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "138 tokens; 2 binders; cites 12",
-    "features": {
-     "tokens": 138,
-     "binders": 2,
-     "uses": 12,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.sufficient.grad_memLp_two_loc_case_b — subgoal of Remark 5.4 sufficient, S7.2: case (b (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one",
@@ -66908,6 +66887,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -87434,6 +87418,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord",
    "kind": "uses"
   },
@@ -95359,6 +95348,10 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx"
   },
@@ -100011,14 +100004,14 @@
   "open": {
    "T1": 0,
    "T2": 2,
-   "T3": 10,
-   "T4": 16,
+   "T3": 11,
+   "T4": 15,
    "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 8,
+   "T3": 7,
    "T4": 10,
    "T5": 11
   }
