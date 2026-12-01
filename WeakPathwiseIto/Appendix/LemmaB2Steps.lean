@@ -787,9 +787,47 @@ theorem sum_kernel_le_avg (hd : 0 < d) (Q : Partition T) {M₁ : ℝ} (hQ : Q.me
       ENNReal.ofReal M₁ * ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
           heatKernel d (Q.left i) (x - x₀) * (Q.right i - Q.left i)) *
         ENNReal.ofReal (Q.mesh⁻¹ * ∫ u in (0 : ℝ)..Q.mesh, heatKernel d u (y - x)) := by
-  have := @lintegral_Ioc_comp_sub
-  have := @lintegral_Ioc_heatKernel_le_avg
-  sorry
+  set A := ENNReal.ofReal (Q.mesh⁻¹ * ∫ u in (0 : ℝ)..Q.mesh, heatKernel d u (y - x))
+  have hw : y - x ≠ 0 := sub_ne_zero.2 hyx
+  have hp : ∀ s w, 0 ≤ s → 0 ≤ heatKernel d s w := fun s w hs => by
+    unfold heatKernel
+    exact mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.exp_pos _).le
+  have hgap : ∀ i, 0 < Q.right i - Q.left i := fun i => sub_pos.2 (Q.left_lt_right i)
+  have hmin : ∀ i : Fin Q.m, 0 < Q.minGap ∧ Q.minGap ≤ Q.right i - Q.left i := fun i => by
+    have : Nonempty (Fin Q.m) := ⟨i⟩
+    obtain ⟨l, hl⟩ := exists_eq_ciInf_of_finite (f := fun i => Q.right i - Q.left i)
+    refine ⟨?_, ciInf_le (f := fun i => Q.right i - Q.left i) (Set.finite_range _).bddBelow i⟩
+    rw [Partition.minGap, ← hl]; exact hgap l
+  have hM : ∀ i : Fin Q.m, 0 ≤ M₁ := fun i =>
+    (div_nonneg Q.mesh_nonneg (hmin i).1.le).trans hQ
+  have hstep : ∀ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+      ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+        ∫⁻ t in Ioc (Q.left i) (Q.right i),
+          ENNReal.ofReal (heatKernel d (t - Q.left i) (y - x)) ≤
+      ENNReal.ofReal M₁ * A * ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀) *
+        (Q.right i - Q.left i)) := by
+    intro i _
+    rw [lintegral_Ioc_comp_sub (fun u => ENNReal.ofReal (heatKernel d u (y - x)))]
+    have hδ : Q.mesh ≤ M₁ * (Q.right i - Q.left i) := by
+      have h1 : Q.mesh ≤ M₁ * Q.minGap := (div_le_iff₀ (hmin i).1).1 hQ
+      exact h1.trans (mul_le_mul_of_nonneg_left (hmin i).2 (hM i))
+    have key := lintegral_Ioc_heatKernel_le_avg hd hw (hgap i) (Q.gap_le_mesh i) hδ
+    calc ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+          ∫⁻ u in Ioc 0 (Q.right i - Q.left i), ENNReal.ofReal (heatKernel d u (y - x))
+        ≤ ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀)) *
+            (ENNReal.ofReal (M₁ * (Q.right i - Q.left i)) * A) := by gcongr
+      _ = _ := by
+        rw [ENNReal.ofReal_mul (hM i), ENNReal.ofReal_mul
+          (hp (Q.left i) (x - x₀) (Q.t_mem i.castSucc).1)]
+        ring
+  calc _ ≤ ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+        ENNReal.ofReal M₁ * A * ENNReal.ofReal (heatKernel d (Q.left i) (x - x₀) *
+          (Q.right i - Q.left i)) := Finset.sum_le_sum hstep
+    _ = _ := by
+        rw [← Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+          (f := fun i => heatKernel d (Q.left i) (x - x₀) * (Q.right i - Q.left i)) fun i _ =>
+          mul_nonneg (hp (Q.left i) (x - x₀) (Q.t_mem i.castSucc).1) (hgap i).le]
+        ring
 
 /-- **Subgoal** (Lemma B.2, An.4a; estimate (35), An.3 and the geometric decay bound): for
 `x ≠ x₀` and `y ≠ x`, `∑_n ∑_{i ≥ 1} p_{t_i}(x - x₀) ∫_{t_i}^{t_{i+1}} p_{t - t_i}(y - x) dt
