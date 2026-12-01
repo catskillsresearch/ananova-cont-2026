@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:41:18Z",
+ "updated": "2026-12-01T22:42:55Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 32,
+ "sorryCount": 31,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 21,
   "provisional": 11,
-  "done": 1301
+  "done": 1302
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 88
  },
  "subgoalCounts": {
-  "open": 17,
+  "open": 16,
   "blocked": 15,
   "provisional": 4,
-  "done": 1213
+  "done": 1214
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1602,12 +1602,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 9 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 8 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 9,
+     "deep": 8,
      "heavy": [
       "AM71"
      ],
@@ -1903,15 +1903,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 86.7,
+    "score": 85.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 10 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 9 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 10,
+     "deep": 9,
      "heavy": [
       "estimate (3"
      ],
@@ -1971,12 +1971,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 12 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 11 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2264,12 +2264,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 14 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 13 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 14,
+     "deep": 13,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -12967,9 +12967,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
-    "exists_measure_energy_lt_top",
     "exists_hitting_pos_of_energy",
     "isNull_of_isBrownianPolar_of_measurableSet",
     "iff_isNull"
@@ -13014,13 +13013,12 @@
    ],
    "blockers": [
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.SecondMoment"
    ],
-   "detail": "4 sorry: exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
+   "detail": "3 sorry: exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -13309,10 +13307,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.exists_measure_energy_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -13321,11 +13317,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean`): a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy `∫ (g_1 ⋆ μ)² < ∞`. Sketch: P2.3 gives probability measures `ν_n` on the neighbourhoods `cthickening (1/(n+1)) K` with energy `≤ B_{1,2}(K)⁻¹`; P2.5 a weak limit `μ` carried by `K`; P2.6 bounds its energy by `B_{1,2}(K)⁻¹ < ∞`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13337,28 +13332,8 @@
     "Bessel.HittingSteps",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.SecondMoment"
-   ],
-   "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 78.3,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "71 tokens; 3 binders; cites 3; heavy: equilibrium; cites literature/standard",
-    "features": {
-     "tokens": 71,
-     "binders": 3,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [
-      "equilibrium"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
@@ -13548,15 +13523,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 53.8,
+    "score": 52.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 9 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 8 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13647,7 +13622,6 @@
    ],
    "blockers": [
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.SecondMoment"
    ],
    "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -28603,12 +28577,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 16 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 15 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 16,
+     "deep": 15,
      "heavy": [
       "Itô integral"
      ],
@@ -29972,15 +29946,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.3,
+    "score": 79.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 10 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 9 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -114428,7 +114402,7 @@
    "T2": 3,
    "T3": 6,
    "T4": 7,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,

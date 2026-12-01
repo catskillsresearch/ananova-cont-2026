@@ -151,10 +151,16 @@ theorem exists_measure_energy_lt_top {K : Set (Rd d)} (hK : IsCompact K)
     (hpos : besselCapacity d 1 2 K ≠ 0) :
     ∃ μ : Measure (Rd d), IsFiniteMeasure μ ∧ μ Kᶜ = 0 ∧ μ ≠ 0 ∧
       ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤ := by
-  have := @besselCapacity.exists_seq_energy_le
-  have := @besselCapacity.exists_tendsto_of_cthickening
-  have := @besselCapacity.energy_le_of_tendsto
-  sorry
+  obtain ⟨ν, hνK, hνE⟩ := besselCapacity.exists_seq_energy_le hK hpos
+  obtain ⟨μ, φ, hμK, -, hlim⟩ := besselCapacity.exists_tendsto_of_cthickening hK hνK
+  refine ⟨μ, inferInstance, hμK, ?_, ?_⟩
+  · intro h0
+    have := measure_univ (μ := (μ : Measure (Rd d)))
+    rw [h0] at this
+    simp at this
+  · exact (besselCapacity.energy_le_of_tendsto hlim fun n => hνE (φ n)).trans_lt
+      (ENNReal.inv_lt_top.2 (pos_iff_ne_zero.2 hpos))
+
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23],
 adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean`): if a compact `K`
