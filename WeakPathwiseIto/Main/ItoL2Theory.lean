@@ -1034,7 +1034,8 @@ theorem condExp_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T
       ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hE (fun n => zero_le)
       fun n => lintegral_mono fun ω => ?_
-    rw [setLIntegral_congr_fun measurableSet_Ioc (fun u hu => by rw [hV n u ω, ite_eq_left_iff.2 (fun h => absurd hu.2 h)])]
+    rw [setLIntegral_congr_fun measurableSet_Ioc (fun u hu => by
+      rw [hV n u ω, ite_eq_left_iff.2 (fun h => absurd hu.2 h)])]
     exact lintegral_mono_set (Ioc_subset_Ioc_right htt)
   have hLn : Tendsto (fun n => eLpNorm (IsItoIntegral.elementaryIntegral
       (fun j => min (s n j) t') (ξ' n) - (CanonicalWienerSpace.P (T := T) x)[I |
