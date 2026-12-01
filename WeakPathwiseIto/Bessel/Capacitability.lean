@@ -185,10 +185,35 @@ theorem integral_sq_half_sub_le {A : ℕ → Set (Rd d)} (hA : Monotone A) {h : 
     ∫ x, ((h n x - h m x) / 2) ^ 2 ≤
       ((besselCapacity d 1 2 (A m)).toReal - (besselCapacity d 1 2 (A n)).toReal) / 2 +
         1 / ((n : ℝ) + 1) := by
-  have := @le_midpoint
-  have := @integral_sq_half_sub
-  have := @eLpNorm_rpow_two_eq_ofReal_integral
-  sorry
+  -- `∫ h_k² ≤ B(A_k) + 1/(k+1)`
+  have hk : ∀ k : ℕ,
+      ∫ x, h k x ^ 2 ≤ (besselCapacity d 1 2 (A k)).toReal + 1 / ((k : ℝ) + 1) := by
+    intro k
+    have hne : besselCapacity d 1 2 (A k) + ((k : ℝ≥0∞) + 1)⁻¹ ≠ ⊤ :=
+      ENNReal.add_ne_top.2 ⟨hfin k, ENNReal.inv_ne_top.2 (by positivity)⟩
+    have := ENNReal.toReal_mono hne (hle k)
+    rw [eLpNorm_rpow_two_eq_ofReal_integral (hL2 k),
+      ENNReal.toReal_ofReal (integral_nonneg fun x => sq_nonneg _),
+      ENNReal.toReal_add (hfin k) (ENNReal.inv_ne_top.2 (by positivity)),
+      ENNReal.toReal_inv] at this
+    have hk1 : ((k : ℝ≥0∞) + 1).toReal = (k : ℝ) + 1 := by
+      rw [ENNReal.toReal_add (by simp) (by simp)]; simp
+    rw [hk1] at this
+    simpa [one_div] using this
+  -- `B(A_n) ≤ ∫ ((h_n + h_m)/2)²` (P1.2c)
+  have hmid : (besselCapacity d 1 2 (A n)).toReal ≤ ∫ x, ((h n x + h m x) / 2) ^ 2 := by
+    have hL : MemLp (fun y => (h n y + h m y) / 2) 2 volume := by
+      have := MemLp.const_mul (MemLp.add (hL2 n) (hL2 m)) 2⁻¹
+      convert this using 1
+      funext y; simp only [Pi.add_apply]; ring
+    have := le_midpoint (hA hnm) (hm n) (hm m) (h0 n) (h0 m) (ha n) (ha m)
+    rw [eLpNorm_rpow_two_eq_ofReal_integral hL] at this
+    have := ENNReal.toReal_mono ENNReal.ofReal_ne_top this
+    rwa [ENNReal.toReal_ofReal (integral_nonneg fun x => sq_nonneg _)] at this
+  have hpar := integral_sq_half_sub (hL2 n) (hL2 m)
+  have hnm' : 1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
+    one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hnm 1)
+  linarith [hk n, hk m]
 
 /-- **Subgoal** (P1.2e2; `L²` distance of the classes): for `f, g ∈ L²`,
 `dist (f, g)² = 4 ∫ ((f - g)/2)²` in `Lp ℝ 2` (`Lp.dist_def`, `toLp_sub`, P1.2e0). -/
