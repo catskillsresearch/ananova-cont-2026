@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:51:54Z",
+ "updated": "2026-12-01T07:52:29Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 95,
+ "sorryCount": 94,
  "counts": {
-  "open": 31,
+  "open": 30,
   "blocked": 74,
   "provisional": 18,
-  "done": 942
+  "done": 943
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 31,
+  "open": 30,
   "blocked": 64,
   "provisional": 8,
-  "done": 864
+  "done": 865
  },
  "untagged": [],
  "legend": {
@@ -19529,7 +19529,6 @@
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-    "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Theorem52"
@@ -19921,7 +19920,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 21,
+   "sorryCount": 20,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -19937,7 +19936,6 @@
     "ae_eq_zero_of_eq_zero_before_exitTime",
     "ae_stopped_consistent",
     "exists_isLocalItoIntegral",
-    "exists_isL2ItoIntegral_of_lipschitz",
     "isL2ItoIntegral_itoRiemannSum_of_lipschitz",
     "lintegral_lipschitz_comp_sub_le",
     "lintegral_sup_itoRiemannSum_sub_le",
@@ -20037,7 +20035,6 @@
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
-    "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
@@ -20054,7 +20051,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "21 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "20 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20880,10 +20877,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.exists_isL2ItoIntegral_of_lipschitz"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -20892,11 +20887,10 @@
    "doc": "**Subgoal** (P53.D, existence of `J_m`): for globally Lipschitz `g` (the paper's `∇F_m`, `F_m ∈ C^2_b`), `J_m(t) = ∫_0^t g(B(s)) dB(s)` exists as an `L²` stochastic integral with continuous paths on `[0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -20915,28 +20909,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 41.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "78 tokens; 4 binders; cites 3",
-    "features": {
-     "tokens": 78,
-     "binders": 4,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
@@ -92141,7 +92115,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
+   "T3": 8,
    "T4": 20,
    "T5": 2
   },

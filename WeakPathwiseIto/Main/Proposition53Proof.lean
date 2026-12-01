@@ -979,10 +979,8 @@ theorem exists_isL2ItoIntegral_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : 
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       (∀ t ∈ Icc 0 T, IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω u)) t (J t)) ∧
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T) := by
-  have := @isProgressive_comp_path
-  have := @lintegral_comp_path_sq_lt_top
-  have := @itoL2.exists_continuous_isL2ItoIntegral
-  sorry
+  exact itoL2.exists_continuous_isL2ItoIntegral x (isProgressive_comp_path hg.continuous)
+    (lintegral_comp_path_sq_lt_top x hg)
 
 /-- **Subgoal** (P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case
 needed in the BDG bound for `S_n^m - J_m`). -/
