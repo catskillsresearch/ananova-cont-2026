@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T15:16:45Z",
+ "updated": "2026-12-01T15:39:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 57,
  "counts": {
   "open": 29,
   "blocked": 38,
-  "provisional": 15,
-  "done": 1092
+  "provisional": 14,
+  "done": 1093
  },
  "goalCounts": {
   "open": 1,
   "blocked": 9,
-  "provisional": 10,
-  "done": 78
+  "provisional": 9,
+  "done": 79
  },
  "subgoalCounts": {
   "open": 28,
@@ -26895,7 +26895,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "provisional",
+   "status": "open",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
@@ -26912,10 +26912,8 @@
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Remark54Sufficient"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Remark54DimOne",
@@ -30108,9 +30106,9 @@
     "theorem": 55
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne",
     "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
@@ -30180,7 +30178,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff",
