@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T15:00:43Z",
+ "updated": "2026-12-01T15:02:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 62,
  "counts": {
   "open": 28,
   "blocked": 44,
   "provisional": 15,
-  "done": 1085
+  "done": 1086
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 34,
   "provisional": 5,
-  "done": 1007
+  "done": 1008
  },
  "untagged": [],
  "legend": {
@@ -9324,7 +9324,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 229
+    "theorem": 230
    },
    "paperGoal": false,
    "verified": false,
@@ -9378,6 +9378,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
     "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
@@ -9572,6 +9573,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
     "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
     "Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases",
     "Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero"
    ],
@@ -11067,6 +11069,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eq_of_isWeakDerivative_dim_zero — subgoal of Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "label": "eq_potential_of_memW_one",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.5c, the identity inside T5.3: for `F ∈ W^{1,p}`, `p > 1`, with weak derivatives `D_j = ∂_j F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T D_j",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.5c, the identity inside T5.3: for `F ∈ W^{1,p}`, `p > 1`, with weak derivatives `D_j = ∂_j F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T D_j)` a.e.; the proof of T5.3 without the norm bound (T5.1, T5.2, T5.3a-c)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eq_potential_of_memW_one — subgoal of Theorem 2.6, T6.5c, the identity inside T5.3: for `F ∈ W^{1,p}`, `p > 1`, with weak derivatives `D_j = ∂_j F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T D_j (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
@@ -15024,6 +15062,7 @@
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
@@ -15040,11 +15079,11 @@
     "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 8",
+    "reason": "92 tokens; 2 binders; cites 9",
     "features": {
      "tokens": 92,
      "binders": 2,
-     "uses": 8,
+     "uses": 9,
      "deep": 0,
      "heavy": [],
      "cite": false,
@@ -49895,6 +49934,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -54429,6 +54473,16 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -55585,6 +55639,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
    "kind": "uses"
   },
@@ -56165,6 +56224,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "uses"
   },
@@ -56476,6 +56540,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
    "kind": "uses"
   },
   {
@@ -78665,6 +78734,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -82840,6 +82914,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -85585,6 +85664,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "kind": "hard"
   },
@@ -87287,6 +87371,11 @@
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Theorem51Steps::theorem_5_1.tendsto_integral",
    "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "uses"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
@@ -90557,6 +90646,10 @@
    "to": "Bessel.Theorem26Steps"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
    "to": "Bessel.Theorem26Steps"
   },
@@ -91098,6 +91191,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
   },
   {
@@ -91519,6 +91616,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",

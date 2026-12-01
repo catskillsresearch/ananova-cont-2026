@@ -1239,6 +1239,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin
@@ -2146,6 +2147,8 @@ Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz -uses-> Bes
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le
 Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin -hard-> Bessel.Theorem26Steps
@@ -2377,6 +2380,7 @@ Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation -hard-> Bessel.T
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation -uses-> Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one
+Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
@@ -2493,6 +2497,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
@@ -2556,6 +2561,7 @@ Bessel.Theorem26Steps::theorem_2_6.steinCoeff_nonneg -uses-> Bessel.Theorem26Ste
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_steinOperator_sub_le
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le
+Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz
@@ -6993,6 +6999,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin
@@ -7828,6 +7835,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin
@@ -8377,6 +8385,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_int
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin
@@ -8718,6 +8727,7 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.isWeakHessi
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.pathwiseCovariation_sub
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.tendsto_covariation
 Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.tendsto_integral
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_memW_norm
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify

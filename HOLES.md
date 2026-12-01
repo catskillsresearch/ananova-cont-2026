@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T15:00:43Z  
-**`sorry` occurrences:** 62 · 28 open · 44 blocked · 1085 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 34, 'provisional': 5, 'done': 1007} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T15:02:03Z  
+**`sorry` occurrences:** 62 · 28 open · 44 blocked · 1086 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 34, 'provisional': 5, 'done': 1008} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -290,6 +290,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.enorm_integral_mul_le_of_schwartz` | subgoal of Theorem 2.6, T2.8c3, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le` | subgoal of Theorem 2.6, T5.1e.11: Jensen: `|(f ⋆ ψ | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero` | subgoal of Theorem 2.6, T7.1e: on `ℝ⁰` the only multi-index is `0` and `D^0 F = F`: any weak derivative of `F` equals `F` | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one` | subgoal of Theorem 2.6, T6.5c, the identity inside T5.3: for `F ∈ W^{1,p}`, `p > 1`, with weak derivatives `D_j = ∂_j F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T D_j | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth` | subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim` | subgoal of Theorem 2.6, T5.2 in every dimension: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T(∂_j F | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin` | subgoal of Theorem 2.6, T2.5a, our own argument following [Ste70, Ch. II §4.2]; the paper cites [Ste70] | 0 |
