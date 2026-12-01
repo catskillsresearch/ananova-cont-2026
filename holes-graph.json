@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:00:51Z",
+ "updated": "2026-12-01T11:03:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1028
+  "done": 1029
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 950
+  "done": 951
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 202
+    "theorem": 203
    },
    "paperGoal": false,
    "verified": false,
@@ -8560,6 +8560,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_mollify_le",
     "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -9338,6 +9339,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eLpNorm_besselKernel — subgoal of Theorem 2.6, T1.2: `‖g_α‖_1 = 1` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "label": "eLpNorm_globalMaximalFunction_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70]): the uncentred Hardy-Littlewood maximal function is bounded on `L^p(ℝ^d)` for `1 < p` (vendored Carleson `hasStrongType_maximalFunction`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eLpNorm_globalMaximalFunction_le — subgoal of Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -47704,6 +47738,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -51691,6 +51730,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -75739,6 +75783,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -79779,6 +79828,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
    "kind": "hard"
   },
@@ -82385,6 +82439,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
    "kind": "hard"
   },
   {
@@ -85782,6 +85841,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual"
   },
   {
@@ -86971,6 +87034,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual",
@@ -94950,6 +95017,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_of_dual"
   },
   {
@@ -95639,6 +95710,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.directions_add_single_perm"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",

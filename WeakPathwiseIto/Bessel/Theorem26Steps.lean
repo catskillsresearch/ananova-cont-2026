@@ -4551,6 +4551,18 @@ theorem eLpNorm_rieszTruncation_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} 
     exact ⟨C, fun r hr g hg1 hg2 _ => hC r hr g hg1 hg2⟩
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9e, our own argument; the paper cites [Ste70]): the uncentred
+Hardy-Littlewood maximal function is bounded on `L^p(ℝ^d)` for `1 < p` (vendored Carleson
+`hasStrongType_maximalFunction`). -/
+theorem eLpNorm_globalMaximalFunction_le {d : ℕ} {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) volume →
+      eLpNorm (globalMaximalFunction volume 1 f) (ENNReal.ofReal p) volume ≤
+        C * eLpNorm f (ENNReal.ofReal p) volume := by
+  have hp' : (1 : ℝ≥0) < p.toNNReal := by
+    rw [← Real.toNNReal_one]; exact (Real.toNNReal_lt_toNNReal_iff (by linarith)).2 hp
+  exact ⟨_, fun f hf => (hasStrongType_maximalFunction zero_lt_one hp' f hf).2⟩
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
