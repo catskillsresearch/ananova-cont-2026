@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T13:42:44Z",
+ "updated": "2026-12-01T13:51:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 64,
+ "sorryCount": 63,
  "counts": {
-  "open": 30,
+  "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1076
+  "done": 1077
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 998
+  "done": 999
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 27 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 26 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 27,
+     "deep": 26,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 28 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 27 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 28,
+     "deep": 27,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 30 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 29 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 30,
+     "deep": 29,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 32 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 31 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 32,
+     "deep": 31,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,13 +2912,12 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "hausdorff_null_of_two_p",
     "besselKernel_conv_eq_of_ne",
     "lintegral_potential_le_of_le_on_support",
     "one_le_lintegral_besselKernel_of_ae",
-    "exists_equilibrium",
     "besselCapacity_one_two_le_two_one",
     "IsNull.one_two_of_two_p"
    ],
@@ -2996,12 +2995,11 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
-    "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
    ],
-   "detail": "7 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, exists_equilibrium, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
+   "detail": "6 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3273,7 +3271,6 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
-    "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
    ],
@@ -3791,10 +3788,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.exists_equilibrium"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3803,41 +3798,26 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8), and its properties, Thm. 16 and Corollary (pp. 276–278; AM Prop. 1.9), at `p = 2`, `k = g_β`, with the measure normalized to mass 1 (Meyers maximizes `‖ν‖_1` subject to `‖g_β ⋆ ν‖_2 ≤ 1`; we minimize `‖g_β ⋆ μ‖_2²` over probability measures, the same problem after scaling): a compact `L` with `|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)` with `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence (finite infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b; `W > 0` as `g_β > 0`; then S4e and S4f).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.energy_le_liminf",
     "Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top",
     "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin",
+    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+    "Bessel.BesselKernel::besselKernel.fourier_eq",
+    "Bessel.BesselKernel::besselKernel.integrable",
+    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_equilibrium — subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 93.5,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "147 tokens; 6 binders; cites 5; heavy: equilibrium",
-    "features": {
-     "tokens": 147,
-     "binders": 6,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "equilibrium"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.exists_equilibrium — subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_exhaustion",
@@ -22600,12 +22580,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 34 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 33 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 34,
+     "deep": 33,
      "heavy": [
       "Itô integral"
      ],
@@ -23972,12 +23952,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 28 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 27 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 28,
+     "deep": 27,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -48517,6 +48497,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
    "to": "Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top",
    "kind": "uses"
   },
@@ -48797,6 +48782,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.fourier_eq",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.fourier_eq",
    "to": "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
    "kind": "uses"
   },
@@ -48843,6 +48833,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.integrable",
    "to": "Appendix.LemmaB1Steps",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integrable",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
    "kind": "uses"
   },
   {
@@ -49033,6 +49028,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.nonneg",
+   "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
    "kind": "uses"
   },
   {
@@ -99349,7 +99349,7 @@
    "T2": 2,
    "T3": 10,
    "T4": 15,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 0,

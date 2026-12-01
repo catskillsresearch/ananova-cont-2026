@@ -1005,6 +1005,7 @@ Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top -hard-> Bess
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_liminf
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
@@ -1061,6 +1062,7 @@ Bessel.BesselKernel -hard-> Bessel.BesselSpace::BesselSpace.enorm_potential_le
 Bessel.BesselKernel -hard-> Bessel.NonnegPotential
 Bessel.BesselKernel::besselKernel.asymptotic_origin -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Bessel.BesselKernel::besselKernel.asymptotic_origin -hard-> Bessel.BesselKernel
+Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one
 Bessel.BesselKernel::besselKernel.fourier_eq -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.fourier_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_ofReal_besselKernel
@@ -1071,6 +1073,7 @@ Bessel.BesselKernel::besselKernel.fourier_fubini -uses-> Bessel.BesselKernel::be
 Bessel.BesselKernel::besselKernel.fourier_slice -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.fourier_slice -uses-> Bessel.BesselKernel::besselKernel.fourier_eq
 Bessel.BesselKernel::besselKernel.integrable -uses-> Appendix.LemmaB1Steps
+Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one
 Bessel.BesselKernel::besselKernel.integrable -uses-> Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder
@@ -1109,6 +1112,7 @@ Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_liminf
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one
 Bessel.BesselKernel::besselKernel.nonneg -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top

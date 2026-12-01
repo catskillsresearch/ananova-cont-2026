@@ -1789,12 +1789,66 @@ theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCo
         W ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z) ∧
       ∀ x ∈ μ.support,
         ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z ≤ W := by
-  have := @exists_tendsto_probabilityMeasure_of_isCompact
-  have := @energy_le_liminf
-  have := @exists_probabilityMeasure_energy_lt_top
-  have := @le_lintegral_ae_of_isMin
-  have := @lintegral_le_of_mem_support_of_isMin
-  sorry
+  classical
+  set S : Set ℝ≥0∞ := {e | ∃ ν : Measure (Rd d), IsProbabilityMeasure ν ∧ ν Lᶜ = 0 ∧
+    ∫⁻ z, measurePotential d β ν z ^ 2 = e} with hS
+  obtain ⟨ν0, hν0p, hν0L, hν0f⟩ := exists_probabilityMeasure_energy_lt_top hβ hL hvol
+  have hSne : S.Nonempty := ⟨_, ν0, hν0p, hν0L, rfl⟩
+  -- a minimizing sequence
+  obtain ⟨u, -, hu, huS⟩ := exists_seq_tendsto_sInf hSne (OrderBot.bddBelow S)
+  choose ν hνp hνL hνE using huS
+  let νP : ℕ → ProbabilityMeasure (Rd d) := fun n => ⟨ν n, hνp n⟩
+  obtain ⟨μ, φ, hμL, hφ, hlim⟩ :=
+    exists_tendsto_probabilityMeasure_of_isCompact hL νP (fun n => hνL n)
+  have hle := energy_le_liminf hβ hlim
+  have hliminf : liminf (fun n => ∫⁻ z, measurePotential d β (νP (φ n)) z ^ 2) atTop =
+      sInf S := by
+    have : (fun n => ∫⁻ z, measurePotential d β (νP (φ n)) z ^ 2) = u ∘ φ :=
+      funext fun n => hνE (φ n)
+    rw [this]; exact (hu.comp hφ.tendsto_atTop).liminf_eq
+  have hmS : sInf S ≤ ∫⁻ z, measurePotential d β μ z ^ 2 :=
+    sInf_le (show _ ∈ S from ⟨μ, inferInstance, hμL, rfl⟩)
+  have hEμ : ∫⁻ z, measurePotential d β μ z ^ 2 = sInf S :=
+    le_antisymm (hle.trans hliminf.le) hmS
+  have hmin : ∀ ν' : Measure (Rd d), IsProbabilityMeasure ν' → ν' Lᶜ = 0 →
+      ∫⁻ z, measurePotential d β μ z ^ 2 ≤ ∫⁻ z, measurePotential d β ν' z ^ 2 :=
+    fun ν' hp hL' => hEμ.le.trans (sInf_le (show _ ∈ S from ⟨ν', hp, hL', rfl⟩))
+  have hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤ :=
+    hEμ.le.trans_lt ((sInf_le (show _ ∈ S from ⟨ν0, hν0p, hν0L, rfl⟩)).trans_lt hν0f)
+  refine ⟨μ, _, inferInstance, hμL, ?_, hfin, rfl,
+    le_lintegral_ae_of_isMin hβ hL hμL hmin hfin,
+    lintegral_le_of_mem_support_of_isMin hβ hμL hmin hfin⟩
+  -- `W > 0`: otherwise `g_β ⋆ μ = 0` a.e., but `∫ g_β ⋆ μ = μ(ℝ^d) ∫ g_β = 1`
+  have hint : ∫ x, besselKernel d β x = 1 := by
+    have h := besselKernel.fourier_eq (d := d) hβ 0
+    simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, neg_zero, zero_mul,
+      Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+    rw [integral_complex_ofReal] at h
+    exact_mod_cast h
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) :=
+    (lowerSemicontinuous_besselKernel (d := d) hβ).measurable
+  have hmeas : Measurable (Function.uncurry fun (z y : Rd d) =>
+      ENNReal.ofReal (besselKernel d β (z - y))) := hGm.comp (measurable_fst.sub measurable_snd)
+  have hPm : Measurable (measurePotential d β (μ : Measure (Rd d))) :=
+    hmeas.lintegral_prod_right'
+  have hone : ∫⁻ z, measurePotential d β (μ : Measure (Rd d)) z = 1 := by
+    unfold measurePotential
+    rw [lintegral_lintegral_swap hmeas.aemeasurable]
+    have : ∀ y : Rd d, ∫⁻ z, ENNReal.ofReal (besselKernel d β (z - y)) = 1 := fun y => by
+      rw [lintegral_sub_right_eq_self (fun z => ENNReal.ofReal (besselKernel d β z)) y,
+        ← ofReal_integral_eq_lintegral_ofReal (besselKernel.integrable hβ)
+          (Eventually.of_forall fun x => besselKernel.nonneg hβ x), hint, ENNReal.ofReal_one]
+    simp only [this, lintegral_const, measure_univ, one_mul]
+  rw [pos_iff_ne_zero]
+  intro h0
+  have hae := (lintegral_eq_zero_iff (hPm.pow_const 2)).1 h0
+  have : ∫⁻ z, measurePotential d β (μ : Measure (Rd d)) z = 0 := by
+    rw [lintegral_eq_zero_iff hPm]
+    filter_upwards [hae] with z hz
+    simpa using hz
+  rw [hone] at this
+  exact one_ne_zero this
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
