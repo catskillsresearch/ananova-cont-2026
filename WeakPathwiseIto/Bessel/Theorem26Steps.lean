@@ -3712,6 +3712,36 @@ theorem weakType_one_rieszTruncation {d : ℕ} (hd : 0 < d) (j : Fin d) :
   exact h1
 
 
+/-- **Subgoal** (Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70]): weak-type
+bounds pass to pointwise limits: if `F_n → G` pointwise and `t μ{|F_n| > t} ≤ B` for all `n`, then
+`t μ{|G| > t} ≤ B` (`{|G| > t} ⊆ ⋃_M ⋂_{n ≥ M} {|F_n| > t}`, continuity from below). -/
+theorem weak_bound_of_tendsto {X : Type*} [MeasurableSpace X] (μ : Measure X) {F : ℕ → X → ℝ}
+    {G : X → ℝ}
+    (hF : ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (G x))) {t : ℝ} {B : ℝ≥0∞}
+    (hB : ∀ n, ENNReal.ofReal t * μ {x | t < |F n x|} ≤ B) :
+    ENNReal.ofReal t * μ {x | t < |G x|} ≤ B := by
+  set S : ℕ → Set X := fun M => ⋂ n ≥ M, {x | t < |F n x|} with hS
+  have hmono : Monotone S := by
+    intro M M' hMM' x hx
+    simp only [hS, mem_iInter] at hx ⊢
+    exact fun n hn => hx n (hMM'.trans hn)
+  have hsub : {x | t < |G x|} ⊆ ⋃ M, S M := by
+    intro x hx
+    have h := ((hF x).abs.eventually (lt_mem_nhds hx))
+    obtain ⟨M, hM⟩ := eventually_atTop.1 h
+    exact mem_iUnion.2 ⟨M, by simp only [hS, mem_iInter]; exact fun n hn => hM n hn⟩
+  calc ENNReal.ofReal t * μ {x | t < |G x|} ≤ ENNReal.ofReal t * μ (⋃ M, S M) := by
+        gcongr
+    _ = ⨆ M, ENNReal.ofReal t * μ (S M) := by
+        rw [hmono.measure_iUnion, ENNReal.mul_iSup]
+    _ ≤ B := by
+        refine iSup_le fun M => le_trans ?_ (hB M)
+        gcongr
+        intro x hx
+        simp only [hS, mem_iInter] at hx
+        exact hx M le_rfl
+
+
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,
 T2.1, T2.5; cf. Carleson's `WeakCalderonZygmund`)). -/
 theorem weakType_one_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) :

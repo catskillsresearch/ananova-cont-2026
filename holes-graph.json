@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:43:26Z",
+ "updated": "2026-12-01T09:45:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 997
+  "done": 998
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 919
+  "done": 920
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 175
+    "theorem": 176
    },
    "paperGoal": false,
    "verified": false,
@@ -8725,6 +8725,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
     "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
@@ -15212,6 +15213,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.weakType_one_rieszTruncation — subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
+   "label": "weak_bound_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70]): weak-type bounds pass to pointwise limits: if `F_n → G` pointwise and `t μ{|F_n| > t} ≤ B` for all `n`, then `t μ{|G| > t} ≤ B` (`{|G| > t} ⊆ ⋃_M ⋂_{n ≥ M} {|F_n| > t}`, continuity from below).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.weak_bound_of_tendsto — subgoal of Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem29",
@@ -47650,6 +47684,11 @@
    "kind": "hard"
   },
   {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
+   "kind": "hard"
+  },
+  {
    "from": "Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential",
    "to": "Bessel.BesselSpace",
    "kind": "subgoal"
@@ -52636,6 +52675,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -75196,6 +75240,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem29",
    "kind": "hard"
   },
@@ -79101,6 +79150,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied",
    "kind": "hard"
   },
@@ -81572,6 +81626,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "kind": "hard"
   },
   {
@@ -84319,6 +84378,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow"
   },
   {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto"
+  },
+  {
    "from": "Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential",
    "to": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le"
   },
@@ -86028,6 +86091,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto",
    "to": "Bessel.Theorem26Steps"
   },
   {
@@ -93256,6 +93323,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.bump"
   },
   {
@@ -93909,6 +93980,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
