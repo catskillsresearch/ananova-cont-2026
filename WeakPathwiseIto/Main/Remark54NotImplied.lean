@@ -422,7 +422,36 @@ theorem exists_shrinking_cutoff (d : ℕ) :
     ∃ C : ℝ, ∀ ε : ℝ, 0 < ε → ∃ η : Rd d → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η ∧
       (∀ x, ‖x‖ ≤ ε → η x = 1) ∧ (∀ x, 2 * ε ≤ ‖x‖ → η x = 0) ∧
       (∀ x, 0 ≤ η x ∧ η x ≤ 1) ∧ ∀ x, ‖fderiv ℝ η x‖ ≤ C / ε := by
-  sorry
+  let φ : ContDiffBump (0 : Rd d) := ⟨1, 2, one_pos, one_lt_two⟩
+  obtain ⟨C, hC⟩ := ((φ.contDiff (n := 1)).continuous_fderiv
+    one_ne_zero).bounded_above_of_compact_support
+    (φ.hasCompactSupport.fderiv (𝕜 := ℝ))
+  refine ⟨C, fun ε hε => ⟨fun x => φ (ε⁻¹ • x), ?_, ?_, ?_, ?_, ?_⟩⟩
+  · exact φ.contDiff.comp (contDiff_const_smul _)
+  · intro x hx
+    refine φ.one_of_mem_closedBall ?_
+    simp only [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+      abs_inv, abs_of_pos hε, φ]
+    rw [inv_mul_le_iff₀ hε, mul_one]; exact hx
+  · intro x hx
+    refine φ.zero_of_le_dist ?_
+    simp only [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hε, φ]
+    rw [le_inv_mul_iff₀ hε]; linarith
+  · intro x; exact ⟨φ.nonneg, φ.le_one⟩
+  · intro x
+    have hd : HasFDerivAt (fun x : Rd d => φ (ε⁻¹ • x))
+        ((fderiv ℝ φ (ε⁻¹ • x)).comp (ε⁻¹ • ContinuousLinearMap.id ℝ (Rd d))) x :=
+      ((φ.contDiff (n := 1)).differentiable one_ne_zero (ε⁻¹ • x)).hasFDerivAt.comp x
+        ((hasFDerivAt_id x).const_smul ε⁻¹)
+    rw [hd.fderiv]
+    calc ‖(fderiv ℝ φ (ε⁻¹ • x)).comp (ε⁻¹ • ContinuousLinearMap.id ℝ (Rd d))‖
+        ≤ ‖fderiv ℝ φ (ε⁻¹ • x)‖ * ‖ε⁻¹ • ContinuousLinearMap.id ℝ (Rd d)‖ :=
+          ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ C * ε⁻¹ := by
+          refine mul_le_mul (hC _) ?_ (norm_nonneg _) ((norm_nonneg _).trans (hC 0))
+          rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hε]
+          exact mul_le_of_le_one_right (inv_nonneg.2 hε.le) ContinuousLinearMap.norm_id_le
+      _ = C / ε := by rw [div_eq_mul_inv]
 
 /-- **Subgoal** (Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c`). -/
 theorem integral_fderiv_eq_zero {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 1 u)

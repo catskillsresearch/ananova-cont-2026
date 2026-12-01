@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:27:35Z",
+ "updated": "2026-12-01T04:27:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 174,
+ "sorryCount": 173,
  "counts": {
   "open": 60,
-  "blocked": 127,
+  "blocked": 126,
   "provisional": 17,
-  "done": 826
+  "done": 827
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 114,
+  "blocked": 113,
   "provisional": 8,
-  "done": 750
+  "done": 751
  },
  "untagged": [],
  "legend": {
@@ -26114,9 +26114,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 17,
+   "sorryCount": 16,
    "holes": [
-    "exists_shrinking_cutoff",
     "isWeakDerivative_of_smooth_off_zero",
     "isWeakGradient_counterexample",
     "isWeakHessian_counterexample",
@@ -26186,7 +26185,6 @@
    ],
    "blockers": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
@@ -26203,7 +26201,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "17 sorry: exists_shrinking_cutoff, isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
+   "detail": "16 sorry: isWeakDerivative_of_smooth_off_zero, isWeakGradient_counterexample, isWeakHessian_counterexample, memLp_counterexample, memLp_gradient_counterexample, memLp_hessian_counterexample, memW_two_one_counterexample, memW_two_three_halves_counterexample, norm_hessian_counterexample_le, norm_hessian_sub_le_near, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26246,15 +26244,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.ae_eq_of_isWeakDerivative — subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 29.7,
+    "score": 28.2,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "43 tokens; 1 binders; cites 2; 2 more unfinished underneath",
+    "reason": "43 tokens; 1 binders; cites 2; 1 more unfinished underneath",
     "features": {
      "tokens": 43,
      "binders": 1,
      "uses": 2,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -26483,10 +26481,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.exists_shrinking_cutoff"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26495,11 +26491,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -26508,23 +26503,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.exists_shrinking_cutoff — subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 37.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "102 tokens; 7 binders; cites 0",
-    "features": {
-     "tokens": 102,
-     "binders": 7,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.exists_shrinking_cutoff — subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
@@ -26815,7 +26794,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
     "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
@@ -26826,9 +26805,7 @@
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero — subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 49.3,
@@ -26892,15 +26869,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.isWeakGradient_counterexample — subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.0,
+    "score": 31.5,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "9 tokens; 0 binders; cites 6; 1 more unfinished underneath",
+    "reason": "9 tokens; 0 binders; cites 6",
     "features": {
      "tokens": 9,
      "binders": 0,
      "uses": 6,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -26954,15 +26931,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.isWeakHessian_counterexample — subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 36.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "18 tokens; 1 binders; cites 6; 1 more unfinished underneath",
+    "score": 34.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "18 tokens; 1 binders; cites 6",
     "features": {
      "tokens": 18,
      "binders": 1,
      "uses": 6,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27259,15 +27236,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW2PlusS_counterexample — subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 43.8,
+    "score": 42.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "11 tokens; 0 binders; cites 5; 8 more unfinished underneath",
+    "reason": "11 tokens; 0 binders; cites 5; 7 more unfinished underneath",
     "features": {
      "tokens": 11,
      "binders": 0,
      "uses": 5,
-     "deep": 8,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27319,12 +27296,12 @@
     "score": 34.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "8 tokens; 0 binders; cites 2; 12 more unfinished underneath",
+    "reason": "8 tokens; 0 binders; cites 2; 11 more unfinished underneath",
     "features": {
      "tokens": 8,
      "binders": 0,
      "uses": 2,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27382,15 +27359,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW_two_one_counterexample — subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 33.8,
+    "score": 32.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "5 tokens; 0 binders; cites 7; 2 more unfinished underneath",
+    "reason": "5 tokens; 0 binders; cites 7; 1 more unfinished underneath",
     "features": {
      "tokens": 5,
      "binders": 0,
      "uses": 7,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27448,15 +27425,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.memW_two_three_halves_counterexample — subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 34.8,
+    "score": 33.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "11 tokens; 0 binders; cites 7; 2 more unfinished underneath",
+    "reason": "11 tokens; 0 binders; cites 7; 1 more unfinished underneath",
     "features": {
      "tokens": 11,
      "binders": 0,
      "uses": 7,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -27833,15 +27810,15 @@
    ],
    "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 27.5,
+    "score": 26.0,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "6 tokens; 0 binders; cites 3; 3 more unfinished underneath",
+    "reason": "6 tokens; 0 binders; cites 3; 2 more unfinished underneath",
     "features": {
      "tokens": 6,
      "binders": 0,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -90356,8 +90333,8 @@
   },
   "blocked": {
    "T1": 1,
-   "T2": 13,
-   "T3": 33,
+   "T2": 14,
+   "T3": 31,
    "T4": 36,
    "T5": 31
   }
