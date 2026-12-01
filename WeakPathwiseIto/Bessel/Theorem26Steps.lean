@@ -4151,6 +4151,19 @@ theorem memLp_rieszTransform_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
   simp only [trnc, trunc, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_le_ofReal (hB x), ite_true]
 
 
+/-- **Subgoal** (Theorem 2.6, T2.8c1, our own argument; the paper cites [Ste70]): Hölder for
+real integrals, `‖∫ u v‖ ≤ ‖u‖_P ‖v‖_Q` for conjugate `P, Q`
+(Mathlib's `eLpNorm_smul_le_mul_eLpNorm`). -/
+theorem enorm_integral_mul_le {d : ℕ} {P Q : ℝ≥0∞} [ENNReal.HolderConjugate P Q] {u v : Rd d → ℝ}
+    (hu : AEStronglyMeasurable u volume) (hv : AEStronglyMeasurable v volume) :
+    ‖∫ x, u x * v x‖ₑ ≤ eLpNorm u P volume * eLpNorm v Q volume := by
+  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  have h := eLpNorm_smul_le_mul_eLpNorm (p := P) (q := Q) (r := 1) hu hv
+  rw [eLpNorm_one_eq_lintegral_enorm] at h
+  · exact h
+  · exact hu.mul hv
+
+
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
 theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
