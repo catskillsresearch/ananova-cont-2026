@@ -4079,6 +4079,42 @@ theorem eLpNorm_rieszTransform_le_of_le_two {d : ℕ} (hd : 0 < d) (j : Fin d) {
     rw [ENNReal.ofReal_ofNat, ENNReal.coe_one, one_mul]
     exact eLpNorm_two_rieszTransform_le hd j f
 
+/-- **Subgoal** (Theorem 2.6, T2.8a, our own argument; the paper cites [Ste70]): for Schwartz
+`f`, `R_j f` is bounded: integrate the uniform bound T2.3b on the odd part (`|y|^{1-d}` is
+integrable on the unit ball, `‖f(x ∓ ·)‖₁ = ‖f‖₁`). -/
+theorem abs_rieszTransform_le_const {d : ℕ} (hd : 0 < d) (j : Fin d) (f : SchwartzMap (Rd d) ℝ) :
+    ∃ B : ℝ, ∀ x : Rd d, |rieszTransform d j f x| ≤ B := by
+  obtain ⟨C, hC0, hC⟩ := norm_rieszOdd_le hd j f
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  have hc : 0 < c := div_pos (Real.Gamma_pos_of_pos (by positivity)) (by positivity)
+  set M := SchwartzMap.seminorm ℝ 0 1 f
+  set φ : Rd d → ℝ := (Metric.ball (0 : Rd d) 1).indicator
+    (fun y => C * M * ‖y‖ ^ (-((d : ℝ) - 1))) with hφ
+  have hfin : (Module.finrank ℝ (Rd d) : ℝ) = d := by simp
+  have hφi : Integrable φ := by
+    refine (integrable_indicator_iff measurableSet_ball).2 ?_
+    refine integrableOn_ball_of_norm_le_rpow (C := C * M) (α := (d : ℝ) - 1) (by simp; omega)
+      (by rw [hfin]; linarith) (Eventually.of_forall fun y => ?_)
+      ((measurable_const.mul (measurable_norm.pow_const _)).aestronglyMeasurable)
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  have hfi : Integrable (fun y : Rd d => ‖f y‖) := (f.integrable (μ := volume)).norm
+  refine ⟨c * ((∫ y, φ y) + C * ((∫ y, ‖f y‖) + ∫ y, ‖f y‖)), fun x => ?_⟩
+  have hs : Integrable (fun y : Rd d => ‖f (x - y)‖) :=
+    ((f.integrable (μ := volume)).comp_sub_left x).norm
+  have ha : Integrable (fun y : Rd d => ‖f (x + y)‖) :=
+    ((f.integrable (μ := volume)).comp_add_left x).norm
+  have hr : Integrable (fun y : Rd d => C * (‖f (x - y)‖ + ‖f (x + y)‖)) :=
+    (hs.add ha).const_mul C
+  have hb : Integrable (fun y : Rd d => φ y + C * (‖f (x - y)‖ + ‖f (x + y)‖)) := hφi.add hr
+  have h1 : ∫ y, ‖f (x - y)‖ = ∫ y, ‖f y‖ := integral_sub_left_eq_self (fun y => ‖f y‖) volume x
+  have h2 : ∫ y, ‖f (x + y)‖ = ∫ y, ‖f y‖ := integral_add_left_eq_self (fun y => ‖f y‖) x
+  rw [rieszTransform_eq_odd hd j f x, abs_mul, abs_of_pos hc]
+  gcongr
+  refine (norm_integral_le_of_norm_le hb (Eventually.of_forall fun y => hC x y)).trans
+    (le_of_eq ?_)
+  rw [integral_add hφi hr, integral_const_mul, integral_add hs ha, h1, h2]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
 theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
