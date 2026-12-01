@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T21:05:30Z  
-**`sorry` occurrences:** 28 · 16 open · 17 blocked · 1244 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 5, 'provisional': 7, 'done': 86} · subgoals {'open': 16, 'blocked': 12, 'provisional': 4, 'done': 1158} · 5 file(s) with `sorry`.
+**Updated:** 2026-12-01T21:06:17Z  
+**`sorry` occurrences:** 27 · 15 open · 17 blocked · 1245 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 5, 'provisional': 7, 'done': 86} · subgoals {'open': 15, 'blocked': 12, 'provisional': 4, 'done': 1159} · 5 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -346,7 +346,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero` | subgoal of Thm 4.2.1 route, B2; Markov property at time `s` | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup` | subgoal of P0c; Markov property at time `s` | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
-| open | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 1 |
+| done | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 0 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le` | subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const` | subgoal of Theorem 2.6, T2.8a, our own argument; the paper cites [Ste70] | 0 |
@@ -1268,7 +1268,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
 | done | `Bessel.HittingSteps` |  | 0 |  |
-| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 6 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
+| blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 5 | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | done | `Bessel.Theorem26` | Theorem 2.6 | 0 |  |

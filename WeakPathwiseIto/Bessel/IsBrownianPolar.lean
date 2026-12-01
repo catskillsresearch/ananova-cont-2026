@@ -119,12 +119,12 @@ theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
 theorem of_ae_hitting_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0) :
     IsBrownianPolar d T S := by
-  -- Sketch: P1 writes the event as `⋃_n {visit during [1/(n+1), T]}`; each piece is null by B2
-  -- (if `1/(n+1) ≤ T`) or empty by B1; countable union of null sets.
-  have := @brownianHitting.hitPos_eq_iUnion
-  have := @hitAfter_eq_empty_of_lt
-  have := @measure_hitAfter_eq_zero
-  sorry
+  intro x
+  rw [brownianHitting.hitPos_eq_iUnion]
+  refine measure_iUnion_null fun n => ?_
+  rcases le_or_gt (1 / ((n : ℝ) + 1)) T with hsT | hTs
+  · exact measure_hitAfter_eq_zero hS h (by positivity) hsT x
+  · rw [hitAfter_eq_empty_of_lt hTs, measure_empty]
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11]
 via Choquet's theorem): a Borel set of positive `(1,2)`-capacity contains a compact set of
