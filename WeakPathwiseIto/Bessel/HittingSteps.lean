@@ -1654,6 +1654,18 @@ theorem isWeakGradient_congr_ae {u u' : Rd d → ℝ} {G G' : Rd d → Rd d} (hG
   congr 1
   exact integral_congr_ae (hge.mono fun x hx => by simp only [hx])
 
+/-- **Subgoal** (O1.2; linearity): weak gradients add. Sketch: coordinatewise, via
+`theorem_2_6.isWeakDerivative_add`, since `⟪G + H, e_i⟫ = ⟪G, e_i⟫ + ⟪H, e_i⟫`. -/
+theorem isWeakGradient_add {u v : Rd d → ℝ} {G H : Rd d → Rd d} (hG : IsWeakGradient u G)
+    (hH : IsWeakGradient v H) : IsWeakGradient (fun x => u x + v x) (fun x => G x + H x) := by
+  intro i
+  have h := theorem_2_6.isWeakDerivative_add (hG i) (hH i)
+  have e : (fun x => Rd.coord i (G x + H x)) =
+      (fun x => Rd.coord i (G x)) + fun x => Rd.coord i (H x) := by
+    funext x; simp [Rd.coord, inner_add_left]
+  rw [e]
+  exact h
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`): the
 obstacle problem `min {𝓔_1(w,w) : w ≥ 1 a.e. on U}` has a minimizer. -/
 theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d → Rd d}
