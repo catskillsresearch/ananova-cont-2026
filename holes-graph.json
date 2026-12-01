@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:02:03Z",
+ "updated": "2026-12-01T23:03:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 25,
  "counts": {
   "open": 13,
   "blocked": 18,
   "provisional": 13,
-  "done": 1311
+  "done": 1312
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 13,
   "blocked": 12,
   "provisional": 6,
-  "done": 1223
+  "done": 1224
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -13845,7 +13845,7 @@
    ],
    "declKinds": {
     "def": 2,
-    "theorem": 24
+    "theorem": 25
    },
    "paperGoal": false,
    "verified": false,
@@ -13867,6 +13867,7 @@
     "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
     "Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le",
     "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
+    "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
     "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
     "Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq",
@@ -14306,6 +14307,37 @@
    "detail": "proved: brownianHitting.lintegral_heatKernel_le_conv — subgoal of P3.1d; MP5; truncated Green kernel (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
+   "label": "lintegral_heatKernel_le_conv_of_eq_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P3.1e; MP5; dimension `0`, where P3.1d's diagonal is not null",
+   "parentGoal": "Bessel.SecondMoment",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P3.1e; MP5; dimension `0`, where P3.1d's diagonal is not null): for `d = 0`, `∫_0^T p_r(w) dr ≤ 2 e^{T/2} (g_1 ⋆ g_1)(w)`. Sketch: `ℝ^0 = {0}`, so `p_r(0) = 1`, the left side is `T`; `g_1(0) = ((4π)^{1/2} Γ(1/2))⁻¹ ∫_0^∞ e^{-δ/4π} δ^{-1/2} dδ = 1` (Euler's integral) and `|ℝ^0| = 1`, so the right side is `2 e^{T/2} ≥ T + 2`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero — subgoal of P3.1e; MP5; dimension `0`, where P3.1d's diagonal is not null (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
    "label": "lintegral_mul_conv_eq_sq",
    "kind": "subgoal",
@@ -14456,7 +14488,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (P3.4; MP5; second moment): for `0 < s < T`, `𝔼_x Z_ε²` is bounded uniformly in `ε > 0` by a finite multiple of the energy. Sketch: P3.4b; the truncated Green kernel is `≤ 2e^{T/2} g_1 ⋆ g_1` off the diagonal `z' = z`, a null set (P3.1d); then P3.4c and P3.4d.",
+   "doc": "**Subgoal** (P3.4; MP5; second moment): for `0 < s < T`, `𝔼_x Z_ε²` is bounded uniformly in `ε > 0` by a finite multiple of the energy. Sketch: P3.4b; the truncated Green kernel is `≤ 2e^{T/2} g_1 ⋆ g_1` off the diagonal `z' = z`, a null set (P3.1d; P3.1e when `d = 0`); then P3.4c and P3.4d.",
    "axioms": [
     "propext",
     "sorryAx",
@@ -54922,6 +54954,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
    "kind": "hard"
   },
@@ -60232,6 +60269,11 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
    "kind": "hard"
   },
@@ -63799,6 +63841,11 @@
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
+   "to": "Bessel.SecondMoment",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",
@@ -103075,6 +103122,10 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq"
   },
   {
@@ -104196,6 +104247,10 @@
   {
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero",
+   "to": "Bessel.SecondMoment"
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq",

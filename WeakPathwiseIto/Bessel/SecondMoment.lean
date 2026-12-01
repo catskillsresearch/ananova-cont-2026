@@ -178,6 +178,51 @@ theorem lintegral_heatKernel_le_conv {w : Rd d} (hw : w ≠ 0) :
     _ ≤ _ := lintegral_mono_set Ioo_subset_Ioi_self
 
 
+/-- **Subgoal** (P3.1e; MP5; dimension `0`, where P3.1d's diagonal is not null): for `d = 0`,
+`∫_0^T p_r(w) dr ≤ 2 e^{T/2} (g_1 ⋆ g_1)(w)`. Sketch: `ℝ^0 = {0}`, so `p_r(0) = 1`, the left side is
+`T`; `g_1(0) = ((4π)^{1/2} Γ(1/2))⁻¹ ∫_0^∞ e^{-δ/4π} δ^{-1/2} dδ = 1` (Euler's integral) and
+`|ℝ^0| = 1`, so the right side is `2 e^{T/2} ≥ T + 2`. -/
+theorem lintegral_heatKernel_le_conv_of_eq_zero (hd : d = 0) (w : Rd d) :
+    ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r w) ≤
+      ENNReal.ofReal (2 * Real.exp (T / 2)) *
+        ∫⁻ v, ENNReal.ofReal (besselKernel d 1 (w - v)) * ENNReal.ofReal (besselKernel d 1 v) := by
+  subst hd
+  have h0 : ∀ v : Rd 0, v = 0 := fun v => Subsingleton.elim v 0
+  -- `g_1(0) = 1` in dimension `0`
+  have hg : besselKernel 0 1 (0 : Rd 0) = 1 := by
+    have hpi : (0 : ℝ) < 4 * Real.pi := by positivity
+    have hI : ∫ δ in Ioi (0 : ℝ), Real.exp (-Real.pi * ‖(0 : Rd 0)‖ ^ 2 / δ) *
+        Real.exp (-δ / (4 * Real.pi)) * δ ^ ((1 - ((0 : ℕ) : ℝ)) / 2) / δ =
+        ∫ δ in Ioi (0 : ℝ), δ ^ (-(1 / 2) : ℝ) * Real.exp (-(4 * Real.pi)⁻¹ * δ ^ (1 : ℝ)) := by
+      refine setIntegral_congr_fun measurableSet_Ioi fun δ hδ => ?_
+      have hδ : (0 : ℝ) < δ := hδ
+      simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
+        zero_div, Real.exp_zero, one_mul, Nat.cast_zero, sub_zero, Real.rpow_one]
+      rw [show -(1 / 2 : ℝ) = 1 / 2 - 1 by norm_num, Real.rpow_sub_one hδ.ne']
+      rw [show -δ / (4 * Real.pi) = -(4 * Real.pi)⁻¹ * δ by field_simp]
+      ring
+    unfold besselKernel
+    rw [hI, integral_rpow_mul_exp_neg_mul_rpow one_pos (by norm_num) (inv_pos.2 hpi)]
+    rw [show (-(-(1 / 2 : ℝ) + 1) / 1) = -(1 / 2 : ℝ) by norm_num,
+      show ((-(1 / 2 : ℝ) + 1) / 1) = (1 : ℝ) / 2 by norm_num,
+      Real.inv_rpow hpi.le, Real.rpow_neg hpi.le, inv_inv]
+    have hG : Real.Gamma (1 / 2) ≠ 0 := (Real.Gamma_pos_of_pos (by norm_num)).ne'
+    have hP : (4 * Real.pi) ^ ((1 : ℝ) / 2) ≠ 0 := (Real.rpow_pos_of_pos hpi _).ne'
+    field_simp
+  have hk : ∀ r, heatKernel 0 r w = 1 := by
+    intro r; simp [heatKernel, h0 w]
+  have hvol : 1 ≤ (volume : Measure (Rd 0)) univ := by
+    rw [← (stdOrthonormalBasis ℝ (Rd 0)).volume_parallelepiped]
+    exact measure_mono (subset_univ _)
+  have hg' : ∀ v : Rd 0, besselKernel 0 1 v = 1 := fun v => by rw [h0 v]; exact hg
+  simp_rw [hk, hg', ENNReal.ofReal_one, one_mul, lintegral_const,
+    one_mul, Measure.restrict_apply MeasurableSet.univ, univ_inter, Real.volume_Ioo, sub_zero]
+  calc ENNReal.ofReal T ≤ ENNReal.ofReal (2 * Real.exp (T / 2)) := by
+        apply ENNReal.ofReal_le_ofReal
+        nlinarith [Real.add_one_le_exp (T / 2)]
+    _ ≤ _ := le_mul_of_one_le_right' hvol
+
+
 /-! ### P3.2: two-time Markov property -/
 
 /-- **Subgoal** (P3.2a; MP4; M4 + M2): for `0 ≤ t < u ≤ T` and `A ∈ 𝓕_t`,
@@ -786,7 +831,8 @@ theorem lintegral_conv_mollified_sq_le {ε : ℝ} (hε : 0 < ε) {μ : Measure (
 
 /-- **Subgoal** (P3.4; MP5; second moment): for `0 < s < T`, `𝔼_x Z_ε²` is bounded uniformly in
 `ε > 0` by a finite multiple of the energy. Sketch: P3.4b; the truncated Green kernel is
-`≤ 2e^{T/2} g_1 ⋆ g_1` off the diagonal `z' = z`, a null set (P3.1d); then P3.4c and P3.4d. -/
+`≤ 2e^{T/2} g_1 ⋆ g_1` off the diagonal `z' = z`, a null set (P3.1d;
+P3.1e when `d = 0`); then P3.4c and P3.4d. -/
 theorem lintegral_occupation_sq_le_energy {s : ℝ} (hs : 0 < s) (hsT : s < T)
     {μ : Measure (Rd d)} [IsFiniteMeasure μ] (x : Rd d) {ε : ℝ} (hε : 0 < ε) :
     ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x ≤

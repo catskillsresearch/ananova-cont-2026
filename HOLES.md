@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:02:03Z  
-**`sorry` occurrences:** 25 · 13 open · 18 blocked · 1311 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 13, 'blocked': 12, 'provisional': 6, 'done': 1223} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:03:47Z  
+**`sorry` occurrences:** 25 · 13 open · 18 blocked · 1312 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 88} · subgoals {'open': 13, 'blocked': 12, 'provisional': 6, 'done': 1224} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -400,6 +400,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le` | subgoal of P3.4d; MP5; Jensen | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le` | subgoal of P3.4b3; MP4; P3.2b, M2, P3.1b | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv` | subgoal of P3.1d; MP5; truncated Green kernel | 0 |
+| done | `Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero` | subgoal of P3.1e; MP5; dimension `0`, where P3.1d's diagonal is not null | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq` | subgoal of P3.4c; MP5; Tonelli and `g_1(-v | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified` | subgoal of P3.3a; MP2; Tonelli | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq` | subgoal of P3.4b4; MP3; P3.4a + Tonelli | 0 |

@@ -1102,6 +1102,7 @@ Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_Ioo
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv
+Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified
 Bessel.BesselCapacity -hard-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
@@ -2164,6 +2165,7 @@ Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_Ioo_h
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv
+Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified
 Bessel.HittingSteps -hard-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
@@ -2878,6 +2880,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le -hard-> Bessel.Sec
 Bessel.SecondMoment::brownianHitting.lintegral_f_B_mul_f_B_le -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
 Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
+Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv_of_eq_zero -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified -hard-> Bessel.SecondMoment
