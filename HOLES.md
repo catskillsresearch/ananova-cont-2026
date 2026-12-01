@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T18:54:48Z  
-**`sorry` occurrences:** 42 · 23 open · 26 blocked · 1157 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 19, 'provisional': 3, 'done': 1074} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T18:58:04Z  
+**`sorry` occurrences:** 42 · 23 open · 26 blocked · 1158 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 23, 'blocked': 19, 'provisional': 3, 'done': 1075} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -215,6 +215,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc` | subgoal of Thm 4.2.1 route, E3 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq` | subgoal of Thm 4.2.1 route, O3.2b; completing the square | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_add` | subgoal of Thm 4.2.1 route, O3.2 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian` | subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled` | subgoal of Thm 4.2.1 route, O3.3b; translation and Brownian scaling `z = y + √t v` | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal` | subgoal of Thm 4.2.1 route, O3.4b; radially decreasing integrable kernel | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift` | subgoal of Thm 4.2.1 route, P2 | 0 |

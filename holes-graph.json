@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:54:48Z",
+ "updated": "2026-12-01T18:58:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 42,
  "counts": {
   "open": 23,
   "blocked": 26,
   "provisional": 11,
-  "done": 1157
+  "done": 1158
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 23,
   "blocked": 19,
   "provisional": 3,
-  "done": 1074
+  "done": 1075
  },
  "untagged": [],
  "legend": {
@@ -6266,7 +6266,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 82
+    "theorem": 83
    },
    "paperGoal": false,
    "verified": false,
@@ -6300,6 +6300,7 @@
     "Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc",
     "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_le_maximal",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
@@ -7363,6 +7364,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.heatSemigroup_add — subgoal of Thm 4.2.1 route, O3.2 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "label": "heatSemigroup_antitone_of_supermedian",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup): if `e^{-r} P_r g ≤ g` a.e. for every `r > 0`, then `t ↦ e^{-t} P_t g(y)` is antitone on `(0, ∞)` at every point `y`. Sketch: for `t' = t + r`, `e^{-t'} P_{t'} g = e^{-t} P_t (e^{-r} P_r g)` (O3.2), and `P_t` integrates against a density, so the a.e. bound is enough.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.heatSemigroup_antitone_of_supermedian — subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
@@ -45060,6 +45098,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
    "kind": "hard"
   },
@@ -49075,6 +49118,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
    "kind": "hard"
   },
@@ -52760,6 +52808,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
    "kind": "hard"
   },
@@ -53577,6 +53630,16 @@
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
@@ -55776,6 +55839,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
    "kind": "hard"
   },
   {
@@ -59695,6 +59763,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
    "kind": "hard"
   },
@@ -62256,6 +62329,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
    "kind": "hard"
   },
   {
@@ -78630,6 +78708,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",
    "kind": "hard"
   },
@@ -92705,6 +92788,14 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
    "to": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
+   "to": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.heatSemigroup_eq_lintegral_scaled",

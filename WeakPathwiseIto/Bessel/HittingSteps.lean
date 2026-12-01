@@ -2292,6 +2292,35 @@ theorem tendsto_heatSemigroup_ae {f : Rd d → ℝ} (hf : MemLp f 2 volume) :
   simp only [hP, hfx]
   exact key
 
+/-- **Subgoal** (Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup): if
+`e^{-r} P_r g ≤ g` a.e. for every `r > 0`, then `t ↦ e^{-t} P_t g(y)` is antitone on `(0, ∞)` at
+every point `y`. Sketch: for `t' = t + r`, `e^{-t'} P_{t'} g = e^{-t} P_t (e^{-r} P_r g)` (O3.2),
+and `P_t` integrates against a density, so the a.e. bound is enough. -/
+theorem heatSemigroup_antitone_of_supermedian {g : Rd d → ℝ≥0∞} (hg : Measurable g)
+    (hsup : ∀ r : ℝ, 0 < r → ∀ᵐ y, ENNReal.ofReal (Real.exp (-r)) * heatSemigroup d r g y ≤ g y)
+    {t t' : ℝ} (ht : 0 < t) (htt' : t ≤ t') (y : Rd d) :
+    ENNReal.ofReal (Real.exp (-t')) * heatSemigroup d t' g y ≤
+      ENNReal.ofReal (Real.exp (-t)) * heatSemigroup d t g y := by
+  rcases htt'.eq_or_lt with rfl | hlt
+  · exact le_rfl
+  set r := t' - t with hr
+  have hr0 : 0 < r := sub_pos.2 hlt
+  have ht' : t' = t + r := by rw [hr]; ring
+  -- Step 1: `P_{t+r} g = P_t (P_r g)` (O3.2) and `e^{-(t+r)} = e^{-t} e^{-r}`.
+  rw [ht', ← heatSemigroup_add ht hr0 hg, show -(t + r) = -t + -r by ring, Real.exp_add,
+    ENNReal.ofReal_mul (Real.exp_pos _).le, mul_assoc]
+  gcongr
+  -- Step 2: pull the constant inside and use `e^{-r} P_r g ≤ g` a.e. under the integral.
+  unfold heatSemigroup
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine lintegral_mono_ae ((hsup r hr0).mono fun z hz => ?_)
+  calc ENNReal.ofReal (Real.exp (-r)) * (ENNReal.ofReal (heatKernel d t (z - y)) *
+        ∫⁻ z', ENNReal.ofReal (heatKernel d r (z' - z)) * g z')
+      = ENNReal.ofReal (heatKernel d t (z - y)) *
+        (ENNReal.ofReal (Real.exp (-r)) * heatSemigroup d r g z) := by
+        unfold heatSemigroup; ring
+    _ ≤ ENNReal.ofReal (heatKernel d t (z - y)) * g z := by gcongr
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O3; excessive regularization
 `v = sup_{t > 0} e^{-t} P_t w`): an a.e. `1`-supermedian `w ∈ L²` with `w ≥ 1` a.e. on the open
 `U` has a `1`-excessive version `v ≥ 1` everywhere on `U`. -/
