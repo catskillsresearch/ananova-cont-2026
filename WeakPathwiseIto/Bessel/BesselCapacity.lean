@@ -3398,17 +3398,91 @@ with `‖h‖_2² = W⁻¹`. And `u ≤ 1` on `supp ν`, so `u ≤ Q` everywhere
 `g_2 ⋆ ν = u ≤ Q` a.e., and S1 gives `W⁻¹ = ν(ℝ^d) ≤ Q B_{2,1}(cl G)`). -/
 theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d), IsOpen G →
     Bornology.IsBounded G → besselCapacity d 1 2 G ≤ Q * besselCapacity d 2 1 (closure G) := by
-  have := @besselKernel_conv_eq_of_ne
-  have := @mass_le_mul_besselCapacity_two_one
-  have := @lintegral_potential_le_of_le_on_support
-  have := @one_le_lintegral_besselKernel_of_ae
-  have := @exists_equilibrium
-  have := @lintegral_besselKernel_two_eq
-  have := @ae_measure_singleton_eq_zero
-  have := @besselKernel_dim_zero
-  have := @besselCapacity_empty_two
-  have := @volume_univ_dim_zero
-  sorry
+  obtain ⟨Q, hQ⟩ := lintegral_potential_le_of_le_on_support (d := d)
+  refine ⟨Q, fun G hG hb => ?_⟩
+  have hLc : IsCompact (closure G) := hb.isCompact_closure
+  -- `|cl G| = 0` forces `G = ∅`
+  rcases eq_zero_or_pos (volume (closure G)) with h0 | hpos
+  · have : G = ∅ := (hG.measure_eq_zero_iff volume).1 (measure_mono_null subset_closure h0)
+    rw [this, besselCapacity_empty_two]
+    exact zero_le
+  -- the equilibrium `μ, W` of `cl G` (S4) and `ν = W⁻¹ μ`
+  obtain ⟨μ, W, hμP, hμL, hW0, hWt, hE, hge, hle⟩ := exists_equilibrium one_pos hLc hpos
+  have hWi : W⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.2 hW0.ne'
+  set c : ℝ≥0 := (W⁻¹).toNNReal with hc
+  have hcW : (c : ℝ≥0∞) = W⁻¹ := ENNReal.coe_toNNReal hWi
+  set ν : Measure (Rd d) := c • μ with hν
+  have hPν : ∀ z, measurePotential d 1 ν z = W⁻¹ * measurePotential d 1 μ z := fun z => by
+    simp only [measurePotential, hν, lintegral_smul_measure, ENNReal.smul_def, smul_eq_mul, hcW]
+  set u : Rd d → ℝ≥0∞ := fun x =>
+    ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 μ z with hu
+  have huν : ∀ x, ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z =
+      W⁻¹ * u x := fun x => by
+    simp only [hPν, hu]
+    rw [← lintegral_const_mul' _ _ hWi]
+    congr 1 with z
+    ring
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel one_pos).measurable
+  have hPm : Measurable (measurePotential d 1 ν) :=
+    (hGm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  -- the energy of `ν` is `W⁻¹`, so `g_1 ⋆ ν < ∞` a.e.
+  have hEν : ∫⁻ z, measurePotential d 1 ν z ^ 2 = W⁻¹ := by
+    simp only [hPν, mul_pow]
+    rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top hWi), hE, pow_two, mul_assoc,
+      ENNReal.inv_mul_cancel hW0.ne' hWt.ne, mul_one]
+  have hfin : ∀ᵐ z, measurePotential d 1 ν z < ⊤ := by
+    have := ae_lt_top' (hPm.pow_const 2).aemeasurable (by rw [hEν]; exact hWi)
+    filter_upwards [this] with z hz
+    exact lt_top_iff_ne_top.2 fun h => by simp [h] at hz
+  set h : Rd d → ℝ := fun z => (measurePotential d 1 ν z).toReal with hh
+  have hofh : ∀ᵐ z, ENNReal.ofReal (h z) = measurePotential d 1 ν z :=
+    hfin.mono fun z hz => ENNReal.ofReal_toReal hz.ne
+  -- `g_1 ⋆ (g_1 ⋆ ν) ≥ 1` a.e. on `G`, hence everywhere on `G` (S3)
+  have hone : ∀ x ∈ G,
+      1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 ν z := by
+    refine one_le_lintegral_besselKernel_of_ae one_pos hPm hG ?_
+    filter_upwards [hge] with x hx hxG
+    rw [huν, ← ENNReal.inv_mul_cancel hW0.ne' hWt.ne]
+    gcongr
+    exact hx (subset_closure hxG)
+  -- so `h = g_1 ⋆ ν` tests `B_{1,2}(G)`, with `‖h‖_2² = W⁻¹`
+  have hcap : besselCapacity d 1 2 G ≤ W⁻¹ := by
+    refine iInf_le_of_le h (iInf_le_of_le hPm.ennreal_toReal (iInf_le_of_le
+      (fun z => ENNReal.toReal_nonneg) (iInf_le_of_le ?_ ?_)))
+    · intro x hx
+      simp only [BesselSpace.nonnegPotential, one_ne_zero, ite_false]
+      rw [lintegral_congr_ae (hofh.mono fun z hz => by rw [hz])]
+      exact hone x hx
+    · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
+        ← ENNReal.rpow_mul]
+      simp only [ENNReal.toReal_ofNat]
+      rw [show (1 / 2 * 2 : ℝ) = 1 by norm_num, ENNReal.rpow_one, ← hEν]
+      refine (lintegral_congr_ae ?_).le
+      filter_upwards [hofh] with z hz
+      rw [Real.enorm_of_nonneg ENNReal.toReal_nonneg, hz, ENNReal.rpow_two]
+      exact hPm.ennreal_toReal.aestronglyMeasurable
+  -- `g_1 ⋆ (g_1 ⋆ ν) ≤ 1` on `supp ν`, so `≤ Q` everywhere (S2)
+  have hup : ∀ y,
+      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (y - z)) * measurePotential d 1 ν z ≤ Q := by
+    intro y
+    rw [huν]
+    calc W⁻¹ * u y ≤ W⁻¹ * (Q * W) := by gcongr; exact hQ μ W hle y
+      _ = Q := by rw [mul_left_comm, ENNReal.inv_mul_cancel hW0.ne' hWt.ne, mul_one]
+  have hνL : ν (closure G)ᶜ = 0 := by simp [hν, hμL]
+  have hνu : ν univ = W⁻¹ := by simp [hν, hcW]
+  have hat : ∀ᵐ y : Rd d, d = 0 ∨ ν {y} = 0 := by
+    rcases Nat.eq_zero_or_pos d with hd | hd
+    · exact Eventually.of_forall fun _ => Or.inl hd
+    · exact (ae_measure_singleton_eq_zero hd ν).mono fun _ h => Or.inr h
+  -- S0 and S1: `g_2 ⋆ ν ≤ Q` a.e., so `W⁻¹ = ν(ℝ^d) ≤ Q B_{2,1}(cl G)`
+  calc besselCapacity d 1 2 G ≤ W⁻¹ := hcap
+    _ = ν univ := hνu.symm
+    _ ≤ Q * besselCapacity d 2 1 (closure G) := by
+        refine mass_le_mul_besselCapacity_two_one hνL ENNReal.coe_ne_top ?_
+        filter_upwards [hat] with y hy
+        rw [lintegral_besselKernel_two_eq hy]
+        exact hup y
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260), the capacitary
 Chebyshev bound at `k = g_1`, `p = 2`: `B_{1,2}{g_1 ⋆ h ≥ a} ≤ a^{-2} ‖h‖_2²` for measurable
