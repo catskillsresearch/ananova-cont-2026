@@ -111,9 +111,13 @@ theorem exists_probabilityMeasure_energy_le {L : Set (Rd d)} (hL : IsCompact L)
     (hvol : 0 < volume L) :
     ∃ μ : Measure (Rd d), IsProbabilityMeasure μ ∧ μ Lᶜ = 0 ∧
       ∫⁻ z, measurePotential d 1 μ z ^ 2 ≤ (besselCapacity d 1 2 (interior L))⁻¹ := by
-  have := @besselCapacity_le_inv_of_ae
-  have := @exists_equilibrium
-  sorry
+  obtain ⟨μ, W, hμP, hμL, hW0, hWt, hE, hge, -⟩ := exists_equilibrium one_pos hL hvol
+  refine ⟨μ, hμP, hμL, ?_⟩
+  have hcap := besselCapacity_le_inv_of_ae isOpen_interior hW0 hWt hE
+    (hge.mono fun x hx hxi => hx (interior_subset hxi))
+  rw [hE]
+  exact ENNReal.le_inv_iff_le_inv.1 hcap
+
 
 /-- **Subgoal** (P2.2a): a set of nonzero `B_{1,2}`-capacity is nonempty. Sketch:
 `B_{1,2}(∅) = 0` (`besselCapacity_empty_two`). -/
