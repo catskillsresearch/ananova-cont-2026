@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T21:04:22Z",
+ "updated": "2026-12-01T21:05:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 29,
+ "sorryCount": 28,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 17,
   "provisional": 11,
-  "done": 1243
+  "done": 1244
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 86
  },
  "subgoalCounts": {
-  "open": 17,
+  "open": 16,
   "blocked": 12,
   "provisional": 4,
-  "done": 1157
+  "done": 1158
  },
  "untagged": [],
  "legend": {
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 6 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 5 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "AM71"
      ],
@@ -1900,15 +1900,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 82.2,
+    "score": 80.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 7 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 6 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "estimate (3"
      ],
@@ -1965,15 +1965,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 69.2,
+    "score": 67.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 9 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 8 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 11 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 10 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 11,
+     "deep": 10,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -11567,9 +11567,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
-    "ae_hitting_eq_zero_of_isNull",
     "of_ae_hitting_eq_zero",
     "exists_isCompact_besselCapacity_ne_zero",
     "exists_measure_energy_lt_top",
@@ -11613,7 +11612,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -11622,7 +11620,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
-   "detail": "7 sorry: ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
+   "detail": "6 sorry: of_ae_hitting_eq_zero, exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -11634,10 +11632,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.ae_hitting_eq_zero_of_isNull"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -11646,11 +11642,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting): a Borel `(1,2)`-null set is hit during `[0, T]` from Lebesgue-almost every starting point with probability `0` (`B_{1,2}` is the `1`-order capacity of the Dirichlet form of Brownian motion, `‖g_1 ⋆ h‖_{H¹} = ‖h‖_2`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -11659,23 +11654,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb"
    ],
    "blockers": [],
-   "detail": "sorry: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 34.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "32 tokens; 1 binders; cites 2; cites literature/standard",
-    "features": {
-     "tokens": 32,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: IsBrownianPolar.ae_hitting_eq_zero_of_isNull — subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
@@ -12133,7 +12112,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
@@ -26379,12 +26357,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 13 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 12 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 13,
+     "deep": 12,
      "heavy": [
       "Itô integral"
      ],
@@ -27748,15 +27726,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 76.8,
+    "score": 75.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 7 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 6 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -109774,7 +109752,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 6,
    "T4": 9,
    "T5": 0

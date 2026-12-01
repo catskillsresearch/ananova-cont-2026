@@ -101,10 +101,18 @@ theorem measure_hitAfter_eq_zero {S : Set (Rd d)} (hS : MeasurableSet S)
 theorem ae_hitting_eq_zero_of_isNull {S : Set (Rd d)} (hS : MeasurableSet S)
     (h : besselCapacity.IsNull d 1 2 S) :
     ∀ᵐ y, CanonicalWienerSpace.P (T := T) y {ω | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = 0 := by
-  -- Sketch: `T < 0` is trivial (no times); otherwise G3 with the dominating functions of A2.
-  have := @exists_measurable_dominating_hitProb
-  have := @brownianHitting.ae_eq_zero_of_forall_le
-  sorry
+  -- `T < 0`: no times, so the event is empty.
+  rcases lt_or_ge T 0 with hT | hT
+  · refine Eventually.of_forall fun y => ?_
+    have he : {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, ω t ∈ S} = ∅ := by
+      ext ω
+      simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
+      intro t _
+      exact absurd (t.2.1.trans t.2.2) (not_le.2 hT)
+    rw [he, measure_empty]
+  -- `T ≥ 0`: G3 with the dominating functions of A2.
+  exact brownianHitting.ae_eq_zero_of_forall_le fun ε hε =>
+    exists_measurable_dominating_hitProb hT h hε
 
 /-- **Subgoal** (Markov property at a small time `s` and absolute continuity of the law of
 `B(s)`): if a Borel set is a.e.-not hit, it is not hit at positive times from any start. -/
