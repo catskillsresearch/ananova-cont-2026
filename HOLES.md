@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T06:53:18Z  
-**`sorry` occurrences:** 120 · 40 open · 92 blocked · 907 done + 19 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 40, 'blocked': 80, 'provisional': 10, 'done': 830} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T06:56:03Z  
+**`sorry` occurrences:** 119 · 39 open · 92 blocked · 909 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 39, 'blocked': 80, 'provisional': 9, 'done': 832} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -109,7 +109,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low` | subgoal of [AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low` | subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one` | subgoal of [AM71] in dimension 2, L4.2: the case `p = 1` of the capacity / Hausdorff content comparison: a `(2,1 | 1 |
-| open | `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null` | subgoal of [AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null` | subgoal of [AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_feasible_lt` | subgoal of Definition 2.7, countable subadditivity, step 5 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull` | subgoal of Definition 2.7, outer regularity of null sets | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one` | subgoal of [AM71], `(2,1 | 1 |
@@ -117,7 +117,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_empty_two` | subgoal of Definition 2.7, L3: the empty set is `(α,2 | 0 |
-| provisional | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π | 0 |
@@ -1033,7 +1033,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 6 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 5 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.exists_cover_log_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two`, `Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

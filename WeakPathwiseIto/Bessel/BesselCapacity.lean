@@ -523,7 +523,78 @@ theorem exists_cover_of_hausdorff_null {s : ℝ} (hs : 0 < s) {S : Set (Rd d)}
     ∃ (c : ℕ → Rd d) (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n ≤ 1) ∧
       S ⊆ ⋃ n, Metric.closedBall (c n) (r n) ∧
       ∑' n, ENNReal.ofReal (r n ^ s) < ENNReal.ofReal ε := by
-  sorry
+  -- a `1/2`-fine cover with small `∑ diam^s`
+  have hinf : (⨅ (t : ℕ → Set (Rd d)) (_ : S ⊆ ⋃ n, t n) (_ : ∀ n, Metric.ediam (t n) ≤ 2⁻¹),
+      ∑' n, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s) < ENNReal.ofReal (ε / 2) := by
+    have := le_iSup₂ (f := fun (r : ℝ≥0∞) (_ : 0 < r) =>
+      ⨅ (t : ℕ → Set (Rd d)) (_ : S ⊆ ⋃ n, t n) (_ : ∀ n, Metric.ediam (t n) ≤ r),
+        ∑' n, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s) (2⁻¹ : ℝ≥0∞) (by simp)
+    rw [← Measure.hausdorffMeasure_apply, h] at this
+    exact lt_of_le_of_lt this (by simp; linarith)
+  obtain ⟨t, hinf⟩ := iInf_lt_iff.1 hinf
+  obtain ⟨hcov, hinf⟩ := iInf_lt_iff.1 hinf
+  obtain ⟨hdiam, hsum⟩ := iInf_lt_iff.1 hinf
+  -- small extra radii with `∑ δ_n = ε/2`
+  set δ : ℕ → ℝ := fun n => ε / 4 * (1 / 2) ^ n with hδdef
+  have hδ0 : ∀ n, 0 < δ n := fun n => by positivity
+  set σ : ℕ → ℝ := fun n => min (1 / 2) (δ n ^ s⁻¹) with hσdef
+  have hσ0 : ∀ n, 0 < σ n := fun n => lt_min (by norm_num) (Real.rpow_pos_of_pos (hδ0 n) _)
+  have hσs : ∀ n, σ n ^ s ≤ δ n := fun n => by
+    calc σ n ^ s ≤ (δ n ^ s⁻¹) ^ s :=
+          Real.rpow_le_rpow (hσ0 n).le (min_le_right _ _) hs.le
+      _ = δ n := Real.rpow_inv_rpow (hδ0 n).le hs.ne'
+  have hδsum : ∑' n, ENNReal.ofReal (δ n) = ENNReal.ofReal (ε / 2) := by
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => (hδ0 n).le)]
+    · congr 1
+      simp only [hδdef]
+      rw [tsum_mul_left, tsum_geometric_two]; ring
+    · exact (summable_geometric_two).mul_left _
+  have hfin : ∀ n, Metric.ediam (t n) ≠ ∞ := fun n =>
+    ne_top_of_le_ne_top (by simp) (hdiam n)
+  set D : ℕ → ℝ := fun n => (Metric.ediam (t n)).toReal with hDdef
+  have hD0 : ∀ n, 0 ≤ D n := fun n => ENNReal.toReal_nonneg
+  have hD1 : ∀ n, D n ≤ 1 / 2 := fun n => by
+    have := ENNReal.toReal_mono (by simp) (hdiam n)
+    simpa [hDdef] using this
+  classical
+  set c : ℕ → Rd d := fun n => if hn : (t n).Nonempty then hn.some else 0 with hcdef
+  refine ⟨c, fun n => max (D n) (σ n), fun n => ⟨lt_max_of_lt_right (hσ0 n),
+    max_le (by linarith [hD1 n]) (min_le_left _ _ |>.trans (by norm_num))⟩, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨n, hn⟩ := mem_iUnion.1 (hcov hx)
+    have hne : (t n).Nonempty := ⟨x, hn⟩
+    refine mem_iUnion.2 ⟨n, ?_⟩
+    have hc : c n = hne.some := by simp [hcdef, hne]
+    rw [Metric.mem_closedBall, hc]
+    refine le_trans ?_ (le_max_left _ _)
+    exact Metric.dist_le_diam_of_mem' (hfin n) hn hne.some_mem
+  · have hterm : ∀ n, ENNReal.ofReal (max (D n) (σ n) ^ s) ≤
+        (⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s) + ENNReal.ofReal (δ n) := by
+      intro n
+      have hDs : ENNReal.ofReal (D n ^ s) ≤ ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s := by
+        by_cases hne : (t n).Nonempty
+        · refine le_trans (le_of_eq ?_) (le_iSup (fun _ : (t n).Nonempty => _) hne)
+          rw [← ENNReal.ofReal_rpow_of_nonneg (hD0 n) hs.le, hDdef]
+          simp only
+          rw [ENNReal.ofReal_toReal (hfin n)]
+        · have : t n = ∅ := not_nonempty_iff_eq_empty.1 hne
+          simp [hDdef, this, Real.zero_rpow hs.ne']
+      refine le_trans ?_ (add_le_add hDs le_rfl)
+      rw [← ENNReal.ofReal_add (by positivity) (hδ0 n).le]
+      refine ENNReal.ofReal_le_ofReal ?_
+      have h1 : 0 ≤ D n ^ s := Real.rpow_nonneg (hD0 n) _
+      rcases le_total (D n) (σ n) with hle | hle
+      · rw [max_eq_right hle]; linarith [hσs n]
+      · rw [max_eq_left hle]; linarith [(hδ0 n).le]
+    calc ∑' n, ENNReal.ofReal (max (D n) (σ n) ^ s)
+        ≤ ∑' n, ((⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s) + ENNReal.ofReal (δ n)) :=
+          ENNReal.tsum_le_tsum hterm
+      _ = (∑' n, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ s) + ENNReal.ofReal (ε / 2) := by
+          rw [ENNReal.tsum_add, hδsum]
+      _ < ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) :=
+          ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hsum
+      _ = ENNReal.ofReal ε := by
+          rw [← ENNReal.ofReal_add (by positivity) (by positivity), add_halves]
 
 /-- **Subgoal** ([AM71], `𝓗^{d-2}`-null sets are `(1,2)`-null for `d ≥ 3`: sets of finite
 `𝓗^{d-βq}` measure have zero `(β,q)`-capacity, `q > 1`, `βq < d`). -/
