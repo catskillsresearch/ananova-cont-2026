@@ -2986,16 +2986,55 @@ theorem ae_hitting_horizon_mono {T' : ℝ} (hT' : 0 ≤ T') (h' : T' ≤ T) {S :
   exact ⟨⟨t, t.2.1, t.2.2.trans h'⟩, ht⟩
 
 /-- **Subgoal** (Thm 4.2.1 route, P5; Markov property at time `s > 0` and absolute
-continuity of the law of `B(s)`): if `A` is `ℙ_z`-null for a.e. `z`, then `θ_s^{-1} A` is
-`ℙ_x`-null for every `x`. -/
+continuity of the law of `B(s)`): if an analytic `A` is `ℙ_z`-null for a.e. `z`, then
+`θ_s^{-1} A` is `ℙ_x`-null for every `x`. Sketch: `A` is null-measurable for `Q = θ_s ℙ_x`, so it
+has a measurable kernel `M ⊆ A` of full `Q`-measure; Markov gives `ℙ_x(θ_s⁻¹ M) = (P_s ℙ_·(M))(x)`
+and `ℙ_z(M) = 0` a.e. (Hypothesis changed from "null-measurable for each `ℙ_z`" to "analytic",
+which the hitting events of Borel sets satisfy, `analyticSet_hitEvent`.) -/
 theorem measure_shift_preimage_eq_zero {s : ℝ} (hs : 0 < s) (hsT : s ≤ T)
-    {A : Set (CanonicalWienerSpace d (T - s))}
-    (hA : ∀ z, NullMeasurableSet A (CanonicalWienerSpace.P (T := T - s) z))
+    {A : Set (CanonicalWienerSpace d (T - s))} (hA : MeasureTheory.AnalyticSet A)
     (h0 : ∀ᵐ z, CanonicalWienerSpace.P (T := T - s) z A = 0) (x : Rd d) :
     CanonicalWienerSpace.P (T := T) x (shiftPath s hs.le ⁻¹' A) = 0 := by
-  have := @markov_property
-  have := @lintegral_B_eq_heatSemigroup
-  sorry
+  have hPx := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x
+  have hθc : Continuous (shiftPath (d := d) (T := T) s hs.le) :=
+    ContinuousMap.continuous_precomp (Z := Rd d)
+      (⟨fun u : Icc (0 : ℝ) (T - s) =>
+        (⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩ : Icc (0 : ℝ) T), by fun_prop⟩ :
+        C(Icc (0 : ℝ) (T - s), Icc (0 : ℝ) T))
+  have hθ := hθc.measurable
+  set Q := (CanonicalWienerSpace.P (T := T) x).map (shiftPath s hs.le) with hQ
+  -- Step 1: `A` is analytic, hence `Q`-null-measurable: a measurable `M ⊆ A` with `M = A` `Q`-a.e.
+  obtain ⟨M, hMA, hMm, hMe⟩ :=
+    (nullMeasurableSet_of_analyticSet Q hA).exists_measurable_subset_ae_eq
+  -- Step 2: `ℙ_x(θ_s⁻¹ A) ≤ Q(A) = Q(M) = ℙ_x(θ_s⁻¹ M)`.
+  have hle : CanonicalWienerSpace.P (T := T) x (shiftPath s hs.le ⁻¹' A) ≤ Q A :=
+    Measure.le_map_apply hθ.aemeasurable A
+  rw [← measure_congr hMe, hQ, Measure.map_apply hθ hMm] at hle
+  -- Step 3: Markov property at time `s`: `ℙ_x(θ_s⁻¹ M) = (P_s ℙ_·(M))(x)`.
+  have hf : Measurable (M.indicator (1 : CanonicalWienerSpace d (T - s) → ℝ≥0∞)) :=
+    measurable_one.indicator hMm
+  have hg : Measurable fun z => CanonicalWienerSpace.P (T := T - s) z M := by
+    have := measurable_lintegral_P (d := d) (T := T - s) hf
+    simpa only [lintegral_indicator_one hMm] using this
+  have h1 := markov_property hs.le hsT (A := Set.univ) MeasurableSet.univ hf x
+  simp only [Measure.restrict_univ, lintegral_indicator_one hMm] at h1
+  rw [lintegral_B_eq_heatSemigroup hs hsT hg x] at h1
+  have h2 : CanonicalWienerSpace.P (T := T) x (shiftPath s hs.le ⁻¹' M) =
+      heatSemigroup d s (fun z => CanonicalWienerSpace.P (T := T - s) z M) x := by
+    rw [← h1, ← lintegral_indicator_one (hθ hMm)]
+    refine lintegral_congr fun ω => ?_
+    by_cases h : shiftPath s hs.le ω ∈ M <;> simp [h]
+  -- Step 4: `ℙ_z(M) ≤ ℙ_z(A) = 0` for a.e. `z`, so the heat integral vanishes.
+  have hz : ∀ᵐ z, CanonicalWienerSpace.P (T := T - s) z M = 0 :=
+    h0.mono fun z hz => measure_mono_null hMA hz
+  have h3 : heatSemigroup d s (fun z => CanonicalWienerSpace.P (T := T - s) z M) x = 0 := by
+    unfold heatSemigroup
+    have hae : (fun z => ENNReal.ofReal (heatKernel d s (z - x)) *
+        CanonicalWienerSpace.P (T := T - s) z M) =ᵐ[volume] 0 :=
+      hz.mono fun z hz => by simp only [hz, mul_zero, Pi.zero_apply]
+    rw [lintegral_congr_ae hae]
+    exact lintegral_zero
+  exact le_antisymm (hle.trans (h2.trans h3).le) bot_le
 
 end brownianHitting
 

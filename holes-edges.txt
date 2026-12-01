@@ -1877,6 +1877,7 @@ Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingS
 Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
+Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.IsBrownianPolar
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -hard-> Bessel.HittingSteps
@@ -1901,6 +1902,7 @@ Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -hard-> Bessel.H
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -hard-> Bessel.HittingSteps
+Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_forall_compact -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_of_analyticSet
@@ -3233,6 +3235,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -uses-> Bessel.Hitting
 Bessel.WienerLawExists::CanonicalWienerSpace.isLaw_unique -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Appendix.LemmaA1
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_lintegral_P
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
