@@ -170,11 +170,38 @@ theorem exists_fast_subseq {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
 `‖g‖₂² ≤ liminf b_n`; stated with an eventual bound `b_n ≤ L + 1/(n+1)`
 (continuity of the `L²` norm). -/
 theorem eLpNorm_sq_le_of_tendsto {h : ℕ → Rd d → ℝ} {g : Rd d → ℝ}
-    (hL2 : ∀ n, MemLp (h n) 2 volume) (hg : MemLp g 2 volume)
     (hlim : Tendsto (fun n => eLpNorm (h n - g) 2 volume) atTop (𝓝 0)) {L : ℝ≥0∞}
     (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤ L + ((n : ℝ≥0∞) + 1)⁻¹) :
     eLpNorm g 2 volume ^ (2 : ℝ) ≤ L := by
-  sorry
+  -- `‖g‖ ≤ ‖h_n‖ + ‖h_n - g‖ ≤ (L + 1/(n+1))^{1/2} + ‖h_n - g‖ → L^{1/2}`
+  have hb : ∀ n : ℕ, eLpNorm g 2 volume ≤
+      (L + ((n : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ) + eLpNorm (h n - g) 2 volume := by
+    intro n
+    have hgn : g = h n - (h n - g) := by funext x; simp
+    calc eLpNorm g 2 volume = eLpNorm (h n - (h n - g)) 2 volume := by rw [← hgn]
+      _ ≤ eLpNorm (h n) 2 volume + eLpNorm (h n - g) 2 volume :=
+          eLpNorm_sub_le one_le_two
+      _ ≤ _ := by
+          gcongr
+          calc eLpNorm (h n) 2 volume = (eLpNorm (h n) 2 volume ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
+                rw [← ENNReal.rpow_mul]; norm_num
+            _ ≤ _ := ENNReal.rpow_le_rpow (hle n) (by norm_num)
+  have hinv : Tendsto (fun n : ℕ => ((n : ℝ≥0∞) + 1)⁻¹) atTop (𝓝 0) := by
+    have := ENNReal.tendsto_inv_nat_nhds_zero.comp (tendsto_add_atTop_nat 1)
+    simpa [Function.comp_def, Nat.cast_add, Nat.cast_one] using this
+  have hT : Tendsto (fun n : ℕ => (L + ((n : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ) +
+      eLpNorm (h n - g) 2 volume) atTop (𝓝 (L ^ (1 / 2 : ℝ) + 0)) := by
+    refine Tendsto.add ?_ hlim
+    have h1 : Tendsto (fun n : ℕ => L + ((n : ℝ≥0∞) + 1)⁻¹) atTop (𝓝 (L + 0)) :=
+      tendsto_const_nhds.add hinv
+    rw [add_zero] at h1
+    exact (ENNReal.continuous_rpow_const.tendsto L).comp h1
+  have hgL : eLpNorm g 2 volume ≤ L ^ (1 / 2 : ℝ) := by
+    rw [← add_zero (L ^ (1 / 2 : ℝ))]
+    exact ge_of_tendsto' hT hb
+  calc eLpNorm g 2 volume ^ (2 : ℝ) ≤ (L ^ (1 / 2 : ℝ)) ^ (2 : ℝ) :=
+        ENNReal.rpow_le_rpow hgL (by norm_num)
+    _ = L := by rw [← ENNReal.rpow_mul]; norm_num
 
 /-- **Subgoal** (P1.2i; potentials are subadditive under perturbation):
 `g_1 ⋆ h' ≤ g_1 ⋆ h + g_1 ⋆ |h' - h|` pointwise, for measurable `h, h'` (`ofReal` is
