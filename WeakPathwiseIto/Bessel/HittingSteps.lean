@@ -2057,6 +2057,25 @@ theorem integral_mul_fderiv_of_isWeakDerivative {j : Fin d} {u g : Rd d → ℝ}
   have := tendsto_nhds_unique ((t1.add t2).congr fun n => hn n) t3.neg
   simpa using this
 
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.3; our own argument): an `L²` function with
+`∫ f φ ≥ 0` for every smooth compactly supported `φ ≥ 0` is `≥ 0` a.e.
+
+Sketch: the mollifications `f ⋆ ψ_n` are `≥ 0` pointwise (test with `ψ_n(x - ·)`), converge to
+`f` in `L²` (T5.1e.14), hence a subsequence converges a.e. -/
+theorem ae_nonneg_of_integral_mul_nonneg {f : Rd d → ℝ} (hf : MemLp f 2 volume)
+    (h : ∀ φ : Rd d → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
+      (∀ x, 0 ≤ φ x) → 0 ≤ ∫ x, f x * φ x) :
+    0 ≤ᵐ[volume] f := by
+  obtain ⟨ψ, hψs, hψc, hψ0, hψ1, hψsupp⟩ := theorem_2_1_first.exists_mollifier (d := d)
+  have hf2 : MemLp f (ENNReal.ofReal 2) volume := by simpa using hf
+  have hlim := theorem_2_6.tendsto_eLpNorm_mollify (p := 2) (by norm_num) hf2 hψ0
+    (fun n => (hψs n).continuous) hψc hψ1 hψsupp
+  obtain ⟨ns, -, hns⟩ := (tendstoInMeasure_of_tendsto_eLpNorm (by simp) hlim).exists_seq_tendsto_ae
+  filter_upwards [hns] with x hx
+  refine ge_of_tendsto' hx fun n => h _ ?_ ?_ fun y => hψ0 _ _
+  · exact (hψs (ns n)).comp (contDiff_const.sub contDiff_id)
+  · exact (hψc (ns n)).comp_homeomorph ((Homeomorph.neg (Rd d)).trans (Homeomorph.addLeft x))
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

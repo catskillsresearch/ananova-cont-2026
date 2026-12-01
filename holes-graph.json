@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:48:05Z",
+ "updated": "2026-12-01T19:49:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 34,
  "counts": {
   "open": 18,
   "blocked": 23,
   "provisional": 12,
-  "done": 1180
+  "done": 1181
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 18,
   "blocked": 16,
   "provisional": 4,
-  "done": 1097
+  "done": 1098
  },
  "untagged": [],
  "legend": {
@@ -6262,7 +6262,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 93
+    "theorem": 94
    },
    "paperGoal": false,
    "verified": false,
@@ -6278,6 +6278,7 @@
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+    "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
     "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
     "Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le",
@@ -6608,6 +6609,44 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.ae_hitting_horizon_mono — subgoal of Thm 4.2.1 route, P3 (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "label": "ae_nonneg_of_integral_mul_nonneg",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.3; our own argument",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.3; our own argument): an `L²` function with `∫ f φ ≥ 0` for every smooth compactly supported `φ ≥ 0` is `≥ 0` a.e. Sketch: the mollifications `f ⋆ ψ_n` are `≥ 0` pointwise (test with `ψ_n(x - ·)`), converge to `f` in `L²` (T5.1e.14), hence a subsequence converges a.e.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.ae_nonneg_of_integral_mul_nonneg — subgoal of [Fuk93, Thm 4.2.1] route, O2.3; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
@@ -45376,6 +45415,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
@@ -49446,6 +49490,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
@@ -53226,6 +53275,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
@@ -54058,6 +54112,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
@@ -56502,6 +56561,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
    "kind": "hard"
   },
   {
@@ -59886,6 +59950,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -60487,6 +60556,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
    "kind": "hard"
   },
   {
@@ -63117,6 +63191,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
    "kind": "hard"
   },
   {
@@ -79541,6 +79620,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "kind": "hard"
   },
@@ -88251,6 +88335,11 @@
   },
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
    "kind": "uses"
   },
@@ -91293,6 +91382,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
   },
   {
@@ -92374,6 +92467,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -93768,6 +93865,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto",
    "to": "Bessel.HittingSteps"
   },
@@ -94522,6 +94623,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -96373,6 +96478,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto"
   },
   {
@@ -96970,6 +97079,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg"
   },
   {
    "from": "Main.IsItoIntegral",

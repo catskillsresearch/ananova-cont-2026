@@ -38,6 +38,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -852,6 +853,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -1608,6 +1610,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_B_ze
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -1775,6 +1778,7 @@ Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le -uses-> Bessel.IsBr
 Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
+Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
@@ -2264,6 +2268,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -2940,6 +2945,7 @@ Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -hard-> Be
 Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub
 Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub
+Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify -uses-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Bessel.Theorem26Steps::theorem_2_6.tendsto_eLpNorm_mollify_of_continuous -hard-> Bessel.Theorem26Steps
@@ -3061,6 +3067,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -3587,6 +3594,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -6871,6 +6879,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_B_zero
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
@@ -8613,6 +8622,7 @@ Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theor
 Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theorem21Second::theorem_2_1_second.poincare2_ae
 Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theorem23
 Sobolev.Theorem21First::theorem_2_1_first.coord_integrable -uses-> Sobolev.Theorem23Steps::theorem_2_3.lintegral_abs_sub_average_ball_le
+Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier -uses-> Main.Theorem52

@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T19:48:05Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1180 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1097} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T19:49:33Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1181 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1098} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -197,6 +197,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le` | subgoal of Thm 4.2.1 route, G3; Chebyshev | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal` | subgoal of Thm 4.2.1 route, O3.4e; Borel–Cantelli with the maximal bound O3.4c | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono` | subgoal of Thm 4.2.1 route, P3 | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.ae_nonneg_of_integral_mul_nonneg` | subgoal of [Fuk93, Thm 4.2.1] route, O2.3; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.ae_restrict_one_le_of_tendsto` | subgoal of O1.4; closedness of the obstacle constraint | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent` | subgoal of Thm 4.2.1 route, P4.1 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le` | subgoal of Thm 4.2.1 route, C4 | 0 |
