@@ -343,7 +343,17 @@ theorem lintegral_closedBall_le_holder {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ�
     (hf : Measurable f) (x : Rd d) (r : ℝ) :
     ∫⁻ y in Metric.closedBall x r, f y ≤ volume (Metric.closedBall x r) ^ (1 - 1 / p) *
       (∫⁻ y in Metric.closedBall x r, f y ^ p) ^ (1 / p) := by
-  sorry
+  set q := p.conjExponent
+  have hpq : p.HolderConjugate q := Real.HolderConjugate.conjExponent hp
+  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Metric.closedBall x r))
+    hpq.symm (f := fun _ => (1 : ℝ≥0∞)) (g := f) aemeasurable_const hf.aemeasurable
+  simp only [Pi.mul_apply, one_mul, ENNReal.one_rpow, lintegral_const,
+    Measure.restrict_apply_univ] at h
+  have hq : 1 / q = 1 - 1 / p := by
+    have := hpq.inv_add_inv_eq_one
+    rw [one_div, one_div]
+    linarith
+  rwa [hq] at h
 
 /-- **Subgoal** ([AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k})} f^p ≤
 η 2^{-k(d-2)}` for all `k ≥ 0`, then `g_2 ⋆ f(x) ≤ K η^{1/p} + A ‖f‖_p`. Sketch: split

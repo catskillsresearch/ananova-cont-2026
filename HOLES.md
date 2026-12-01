@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:28:18Z  
-**`sorry` occurrences:** 57 · 30 open · 36 blocked · 1122 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 29, 'blocked': 28, 'provisional': 3, 'done': 1042} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:31:14Z  
+**`sorry` occurrences:** 56 · 29 open · 36 blocked · 1123 done + 12 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 8, 'provisional': 9, 'done': 80} · subgoals {'open': 28, 'blocked': 28, 'provisional': 3, 'done': 1043} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -151,7 +151,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq` | subgoal of Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`, `g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder` | subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder` | subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub` | subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.lintegral_far_le` | subgoal of [AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by `‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e | 1 |
@@ -1177,7 +1177,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 8 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover`, `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 7 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow`, `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover`, `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_far_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

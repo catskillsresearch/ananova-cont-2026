@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T17:28:18Z",
+ "updated": "2026-12-01T17:31:14Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 57,
+ "sorryCount": 56,
  "counts": {
-  "open": 30,
+  "open": 29,
   "blocked": 36,
   "provisional": 12,
-  "done": 1122
+  "done": 1123
  },
  "goalCounts": {
   "open": 1,
@@ -15,10 +15,10 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 29,
+  "open": 28,
   "blocked": 28,
   "provisional": 3,
-  "done": 1042
+  "done": 1043
  },
  "untagged": [],
  "legend": {
@@ -2911,11 +2911,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "besselKernel_two_le_rpow",
     "lintegral_far_le",
-    "lintegral_closedBall_le_holder",
     "lintegral_potential_two_le_of_balls",
     "exists_disjoint_cover",
     "hausdorffMeasure_eq_zero_of_covers",
@@ -3022,11 +3021,10 @@
     "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
     "Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
-   "detail": "8 sorry: besselKernel_two_le_rpow, lintegral_far_le, lintegral_closedBall_le_holder, lintegral_potential_two_le_of_balls, exists_disjoint_cover, hausdorffMeasure_eq_zero_of_covers, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
+   "detail": "7 sorry: besselKernel_two_le_rpow, lintegral_far_le, lintegral_potential_two_le_of_balls, exists_disjoint_cover, hausdorffMeasure_eq_zero_of_covers, hausdorff_null_of_two_p, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3140,15 +3138,15 @@
    ],
    "detail": "sorry: besselCapacity.IsNull.one_two_of_two_p — subgoal of Appendix C proof of Theorem 5.2, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 71.0,
+    "score": 69.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "0 tokens; 0 binders; cites 3; 6 more unfinished underneath; heavy: AM71; cites literature/standard",
+    "reason": "0 tokens; 0 binders; cites 3; 5 more unfinished underneath; heavy: AM71; cites literature/standard",
     "features": {
      "tokens": 0,
      "binders": 0,
      "uses": 3,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "AM71"
      ],
@@ -4467,7 +4465,6 @@
     "Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow",
     "Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover",
     "Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder",
     "Bessel.BesselCapacity::besselCapacity.lintegral_far_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls"
    ],
@@ -4942,10 +4939,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.lintegral_closedBall_le_holder"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4954,36 +4949,17 @@
    "doc": "**Subgoal** ([AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p)^{1/p}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lintegral_closedBall_le_holder — subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 67.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "84 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 84,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.lintegral_closedBall_le_holder — subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
@@ -102001,7 +101977,7 @@
    "T1": 0,
    "T2": 2,
    "T3": 9,
-   "T4": 15,
+   "T4": 14,
    "T5": 3
   },
   "blocked": {
