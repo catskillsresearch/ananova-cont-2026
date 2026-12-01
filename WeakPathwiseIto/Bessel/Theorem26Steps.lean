@@ -1787,6 +1787,49 @@ theorem norm_sub_mul_pow_le_of_schwartz {d : ℕ} (f : SchwartzMap (Rd d) ℝ) :
     _ = 2 * C * 2 ^ (d + 1) * ‖y‖ / ‖x‖ ^ (d + 1) := by ring
 
 
+/-- **Subgoal** (Theorem 2.6, T2.4d3b, our own argument; the paper cites [Ste70]): the tail
+`∫_{|x| ≥ R} |x|^{-(d+1)} dx → 0` (dominated by `2^{d+1} (1 + |x|)^{-(d+1)}` for `R ≥ 1`). -/
+theorem tendsto_lintegral_compl_ball_inv_pow {d : ℕ} :
+    Tendsto (fun R : ℝ => ∫⁻ x in (Metric.ball (0 : Rd d) R)ᶜ,
+      ENNReal.ofReal ((‖x‖ ^ (d + 1))⁻¹)) atTop (𝓝 0) := by
+  have hfr : (Module.finrank ℝ (Rd d) : ℝ) < (d : ℝ) + 1 := by
+    rw [finrank_euclideanSpace_fin]; linarith
+  have hfin := finite_integral_one_add_norm (μ := (volume : Measure (Rd d))) hfr
+  set b : Rd d → ℝ≥0∞ := fun x =>
+    ENNReal.ofReal (2 ^ (d + 1)) * ENNReal.ofReal ((1 + ‖x‖) ^ (-((d : ℝ) + 1))) with hb
+  have hbi : ∫⁻ x, b x ≠ ⊤ := by
+    rw [hb, lintegral_const_mul _ (by fun_prop)]
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin.ne
+  simp_rw [← lintegral_indicator measurableSet_ball.compl]
+  have := tendsto_lintegral_filter_of_dominated_convergence (μ := (volume : Measure (Rd d)))
+    (l := atTop) (F := fun R x => (Metric.ball (0 : Rd d) R)ᶜ.indicator
+      (fun x => ENNReal.ofReal ((‖x‖ ^ (d + 1))⁻¹)) x) (f := fun _ => 0) b
+    (Eventually.of_forall fun R => Measurable.indicator (by fun_prop) measurableSet_ball.compl)
+    (by
+      filter_upwards [eventually_ge_atTop 1] with R hR
+      refine ae_of_all _ fun x => ?_
+      by_cases hx : x ∈ (Metric.ball (0 : Rd d) R)ᶜ
+      · rw [indicator_of_mem hx]
+        have hxR : R ≤ ‖x‖ := by simpa using hx
+        have hx1 : 1 ≤ ‖x‖ := hR.trans hxR
+        have hx0 : 0 < ‖x‖ := by linarith
+        show _ ≤ ENNReal.ofReal (2 ^ (d + 1)) * ENNReal.ofReal ((1 + ‖x‖) ^ (-((d : ℝ) + 1)))
+        rw [← ENNReal.ofReal_mul (by positivity)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        rw [Real.rpow_neg (by positivity), show (d : ℝ) + 1 = ((d + 1 : ℕ) : ℝ) by push_cast; ring,
+          Real.rpow_natCast, ← div_eq_mul_inv, le_div_iff₀ (by positivity),
+          inv_mul_le_iff₀ (by positivity), ← mul_pow]
+        gcongr
+        linarith
+      · rw [indicator_of_notMem hx]; exact bot_le)
+    hbi
+    (ae_of_all _ fun x => by
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [eventually_gt_atTop ‖x‖] with R hR
+      rw [indicator_of_notMem (by simpa using hR)])
+  simpa using this
+
+
 /-- **Subgoal** (Theorem 2.6, T2.4d3: inner part of the interchange:
 `∫_{B_R} K_j(y) (J_R(y) - (-i sin(2π⟨y,ξ⟩) f̂(ξ))) dy → 0` (T2.4b, dominated convergence)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)

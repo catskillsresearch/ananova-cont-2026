@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:29:45Z",
+ "updated": "2026-12-01T08:31:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 74,
  "counts": {
   "open": 27,
   "blocked": 57,
   "provisional": 18,
-  "done": 969
+  "done": 970
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 27,
   "blocked": 47,
   "provisional": 8,
-  "done": 891
+  "done": 892
  },
  "untagged": [],
  "legend": {
@@ -8540,7 +8540,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 151
+    "theorem": 152
    },
    "paperGoal": false,
    "verified": false,
@@ -8697,6 +8697,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+    "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
@@ -14195,6 +14196,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.tendsto_integral_sin_mul_div — subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "label": "tendsto_lintegral_compl_ball_inv_pow",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4d3b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4d3b, our own argument; the paper cites [Ste70]): the tail `∫_{|x| ≥ R} |x|^{-(d+1)} dx → 0` (dominated by `2^{d+1} (1 + |x|)^{-(d+1)}` for `R ≥ 1`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.tendsto_lintegral_compl_ball_inv_pow — subgoal of Theorem 2.6, T2.4d3b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
@@ -46729,6 +46763,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
    "kind": "hard"
   },
@@ -51476,6 +51515,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
@@ -73939,6 +73983,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
    "kind": "hard"
   },
@@ -77724,6 +77773,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
    "kind": "hard"
   },
@@ -80075,6 +80129,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
    "kind": "hard"
   },
   {
@@ -82793,6 +82852,10 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift"
   },
   {
@@ -84342,6 +84405,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift",
@@ -91537,6 +91604,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift"
   },
   {
@@ -92134,6 +92205,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_mul_of_eLpNorm"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_inv_pow"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
