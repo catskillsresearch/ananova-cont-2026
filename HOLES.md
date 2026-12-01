@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T16:22:11Z  
-**`sorry` occurrences:** 62 · 32 open · 39 blocked · 1098 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 32, 'blocked': 30, 'provisional': 5, 'done': 1018} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T16:23:59Z  
+**`sorry` occurrences:** 61 · 31 open · 39 blocked · 1099 done + 14 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 31, 'blocked': 30, 'provisional': 5, 'done': 1019} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -111,7 +111,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow` | subgoal of [AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded below by the Riesz kernel, `g_1(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le` | subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero` | subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off the origin | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off the origin | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq` | subgoal of Definition 2.7, countable subadditivity, step 2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq` | subgoal of Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.energy_le_liminf` | subgoal of Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ | 0 |
@@ -1158,7 +1158,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 10 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul`, `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm`, `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae`, `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 9 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul`, `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae`, `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

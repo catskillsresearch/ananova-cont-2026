@@ -1756,7 +1756,38 @@ Sketch: for `|y| ≥ |x|/2` the subordination integrand is dominated by the slic
 which is integrable (`integrableOn_besselKernel_slice`); continuity of parametric integrals). -/
 theorem continuousAt_besselKernel {α : ℝ} (hα : 0 < α) {x : Rd d} (hx : x ≠ 0) :
     ContinuousAt (besselKernel d α) x := by
-  sorry
+  set F : Rd d → ℝ → ℝ := fun y δ => Real.exp (-Real.pi * ‖y‖ ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ ((α - d) / 2) / δ with hF
+  have hx2 : (2⁻¹ : ℝ) • x ≠ 0 := smul_ne_zero (by norm_num) hx
+  -- step 1: near `x`, `|y| ≥ |x|/2`, so the slice at `x/2` dominates
+  have hnear : ∀ᶠ y in 𝓝 x, ‖(2⁻¹ : ℝ) • x‖ ≤ ‖y‖ := by
+    have hlt : ‖(2⁻¹ : ℝ) • x‖ < ‖x‖ := by
+      rw [norm_smul]; have := norm_pos_iff.2 hx; norm_num; linarith
+    filter_upwards [(continuous_norm.tendsto x).eventually (lt_mem_nhds hlt)] with y hy
+    exact hy.le
+  have hcont : ContinuousAt (fun y => ∫ δ in Ioi (0 : ℝ), F y δ) x := by
+    refine continuousAt_of_dominated (bound := F ((2⁻¹ : ℝ) • x)) ?_ ?_
+      (integrableOn_besselKernel_slice hα hx2) ?_
+    · exact Eventually.of_forall fun y =>
+        (by rw [hF]; fun_prop : Measurable (F y)).aestronglyMeasurable
+    · filter_upwards [hnear] with y hy
+      refine (ae_restrict_mem measurableSet_Ioi).mono fun δ hδ => ?_
+      have hδ' : 0 < δ := hδ
+      have hnn : 0 ≤ F y δ := div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le
+        (Real.exp_pos _).le) (Real.rpow_nonneg hδ'.le _)) hδ'.le
+      rw [Real.norm_eq_abs, abs_of_nonneg hnn, hF]
+      dsimp only
+      have h2 : ‖(2⁻¹ : ℝ) • x‖ ^ 2 ≤ ‖y‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hy 2
+      have hpi := Real.pi_pos
+      have he : Real.exp (-Real.pi * ‖y‖ ^ 2 / δ) ≤
+          Real.exp (-Real.pi * ‖(2⁻¹ : ℝ) • x‖ ^ 2 / δ) := by
+        refine Real.exp_le_exp.2 (div_le_div_of_nonneg_right ?_ hδ'.le)
+        nlinarith
+      gcongr
+    · exact Eventually.of_forall fun δ =>
+        (by rw [hF]; fun_prop : Continuous fun y => F y δ).continuousAt
+  -- step 2: multiply by the normalising constant
+  exact (continuousAt_const.mul hcont)
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for
 `k = g_α`, `k(r) ~ r^{-n} ∫_0^r k(t) t^{n-1} dt` as `r → 0` (p. 879), upper half, in volume
