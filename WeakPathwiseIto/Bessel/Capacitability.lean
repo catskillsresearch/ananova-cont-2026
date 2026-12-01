@@ -568,11 +568,12 @@ def ballCapacity (R : ℝ) :
   capacityOf S := besselCapacity d 1 2 (Subtype.val '' S)
   mono' S T hST := mono (image_mono hST)
   capacityOf_iUnion f hf := by
-    have := @iUnion_monotone
-    sorry
+    rw [image_iUnion]
+    exact iUnion_monotone fun m n hmn => image_mono (hf hmn)
   capacityOf_iInter f hf hp := by
-    have := @iInter_antitone_isCompact
-    sorry
+    rw [InjOn.image_iInter_eq Subtype.val_injective.injOn]
+    exact iInter_antitone_isCompact (fun m n hmn => image_mono (hf hmn))
+      fun n => isCompact_image_ball (hp n)
 
 /-- **Subgoal** (P1.4; Borel sets are analytic for the closed paving of the ball): the trace on
 `closedBall 0 R` of a Borel set is `IsPavingAnalytic` for the closed sets (the ball is Polish,
