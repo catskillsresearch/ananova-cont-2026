@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T23:16:49Z",
+ "updated": "2026-12-01T23:18:24Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 3,
-   "T3": 6,
+   "T3": 5,
    "T4": 5,
    "T5": 0
   },
@@ -107,27 +107,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
-   "score": 51.2,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "49 tokens; 2 binders; cites 0; heavy: Gaussian law, Tonelli and the Gaussian",
-   "features": {
-    "tokens": 49,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "Gaussian law",
-     "Tonelli and the Gaussian"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -404,15 +383,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
-   "score": 74.7,
+   "score": 73.2,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "58 tokens; 4 binders; cites 4; 2 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 2,
+    "deep": 1,
     "heavy": [
      "estimate (3"
     ],
@@ -424,15 +403,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 94.0,
+   "score": 92.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; 6 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 6,
+    "deep": 5,
     "heavy": [],
     "cite": false,
     "assembly": true,

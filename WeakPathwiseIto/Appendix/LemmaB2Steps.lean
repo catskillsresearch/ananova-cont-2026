@@ -68,7 +68,34 @@ theorem lintegral_path_eq_heatKernel (x₀ : Rd d) {F : Rd d → ℝ≥0∞} (hF
     ∫⁻ ω, (∫⁻ t in Ioc 0 T, F (CanonicalWienerSpace.path ω t))
         ∂CanonicalWienerSpace.P (T := T) x₀ =
       ∫⁻ x, F x * ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t (x - x₀)) := by
-  sorry
+  rcases le_or_gt T 0 with hT | hT
+  · simp [Ioc_eq_empty_of_le hT]
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x₀
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT.le
+  have hG : Measurable fun p : ℝ × Rd d =>
+      ENNReal.ofReal (heatKernel d p.1 (p.2 - x₀)) * F p.2 :=
+    (ENNReal.measurable_ofReal.comp
+      (by unfold heatKernel; fun_prop :
+        Measurable fun p : ℝ × Rd d => heatKernel d p.1 (p.2 - x₀))).mul
+      (hF.comp measurable_snd)
+  calc ∫⁻ ω, (∫⁻ t in Ioc 0 T, F (CanonicalWienerSpace.path ω t))
+        ∂CanonicalWienerSpace.P (T := T) x₀
+      = ∫⁻ t in Ioc 0 T, ∫⁻ ω, F (CanonicalWienerSpace.B t ω)
+          ∂CanonicalWienerSpace.P (T := T) x₀ :=
+        lintegral_lintegral_swap
+          (hF.comp (hB.comp (measurable_snd.prodMk measurable_fst))).aemeasurable
+    _ = ∫⁻ t in Ioc 0 T, ∫⁻ x, ENNReal.ofReal (heatKernel d t (x - x₀)) * F x :=
+        setLIntegral_congr_fun measurableSet_Ioc fun t ht =>
+          brownianHitting.lintegral_B_eq_heatSemigroup ht.1 ht.2 hF x₀
+    _ = ∫⁻ x, ∫⁻ t in Ioc 0 T, ENNReal.ofReal (heatKernel d t (x - x₀)) * F x :=
+        lintegral_lintegral_swap hG.aemeasurable
+    _ = _ := by
+        refine lintegral_congr fun x => ?_
+        rw [lintegral_mul_const (f := fun t => ENNReal.ofReal (heatKernel d t (x - x₀))) _
+          (ENNReal.measurable_ofReal.comp
+            (by unfold heatKernel; fun_prop : Measurable fun t : ℝ => heatKernel d t (x - x₀))),
+          mul_comm]
+
 
 /-- **Subgoal** (Lemma B.2, B2.36b; eq. (32) in `ℝ≥0∞` form): for `d ≥ 1`, `w ≠ 0`, `|w| ≤ R`,
 `∫_0^T p_t(w) dt ≤ C ν(|w|)` (`heatKernel.integral_le_potentialProfile` and integrability of

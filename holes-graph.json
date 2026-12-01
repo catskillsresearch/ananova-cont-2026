@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:16:49Z",
+ "updated": "2026-12-01T23:18:24Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 24,
+ "sorryCount": 23,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 13,
   "provisional": 4,
-  "done": 1329
+  "done": 1330
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 95
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 10,
   "provisional": 1,
-  "done": 1234
+  "done": 1235
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,9 +1659,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
-    "lintegral_path_eq_heatKernel",
     "lintegral_heatKernel_le_potentialProfile",
     "lintegral_path_indicator_le_potential",
     "exists_polar_lintegral_path_lt_top",
@@ -1714,13 +1713,12 @@
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
-   "detail": "10 sorry: lintegral_path_eq_heatKernel, lintegral_heatKernel_le_potentialProfile, lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, measure_pair_mem_prod, lintegral_pair_eq, lintegral_indicator_increment_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "9 sorry: lintegral_heatKernel_le_potentialProfile, lintegral_path_indicator_le_potential, exists_polar_lintegral_path_lt_top, measure_pair_mem_prod, lintegral_pair_eq, lintegral_indicator_increment_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1873,15 +1871,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 74.7,
+    "score": 73.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "58 tokens; 4 binders; cites 4; 2 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 2,
+     "deep": 1,
      "heavy": [
       "estimate (3"
      ],
@@ -2201,10 +2199,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.lintegral_path_eq_heatKernel"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2213,40 +2209,23 @@
    "doc": "**Subgoal** (Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t)` (M2)): for measurable `F ≥ 0`, `E_{x₀} ∫_0^T F(B(t)) dt = ∫ F(x) ∫_0^T p_t(x - x₀) dt dx`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.IsBrownianPolar",
+    "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+    "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.lintegral_path_eq_heatKernel — subgoal of Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 51.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "49 tokens; 2 binders; cites 0; heavy: Gaussian law, Tonelli and the Gaussian",
-    "features": {
-     "tokens": 49,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "Gaussian law",
-      "Tonelli and the Gaussian"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.lintegral_path_eq_heatKernel — subgoal of Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential",
@@ -2286,8 +2265,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel"
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile"
    ],
    "detail": "sorry: lemma_B_2.lintegral_path_indicator_le_potential — subgoal of Lemma B.2, estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -2447,15 +2425,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 94.0,
+    "score": 92.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 6 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 6,
+     "deep": 5,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -61395,6 +61373,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
   },
@@ -64042,6 +64025,11 @@
    "from": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
    "to": "Bessel.SecondMoment",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
+   "kind": "uses"
   },
   {
    "from": "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
@@ -69941,6 +69929,11 @@
   {
    "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
    "to": "Appendix.LemmaA1",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
    "kind": "uses"
   },
   {
@@ -114909,7 +114902,7 @@
   "open": {
    "T1": 0,
    "T2": 3,
-   "T3": 6,
+   "T3": 5,
    "T4": 5,
    "T5": 0
   },
