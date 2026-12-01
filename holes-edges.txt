@@ -932,8 +932,10 @@ Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one -uses-> 
 Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
+Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq
 Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
+Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq
 Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le
 Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm -hard-> Bessel.BesselCapacity
@@ -1044,6 +1046,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer
@@ -1089,6 +1092,7 @@ Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel -uses-
 Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero
+Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible
 Bessel.BesselKernel -hard-> Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm

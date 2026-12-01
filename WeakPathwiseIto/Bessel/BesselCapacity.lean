@@ -3303,17 +3303,6 @@ theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCo
   rw [hone] at this
   exact one_ne_zero this
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`,
-`g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν)`. Sketch: swap the integrals,
-`∫ g_1(y - z) (g_1 ⋆ ν)(z) dz = ∫ (∫ g_1(y - z) g_1(z - x) dz) dν(x)`; the inner integral is
-`g_2(y - x) = g_2(x - y)` for `x ≠ y` by S0 (translate `z = x + w`), and `{x = y}` is
-`ν`-null; in dimension `0` the inner identity holds at every point (S5c, S5e)). -/
-theorem lintegral_besselKernel_two_eq {ν : Measure (Rd d)} [IsFiniteMeasure ν] {y : Rd d}
-    (hy : d = 0 ∨ ν {y} = 0) :
-    ∫⁻ x, ENNReal.ofReal (besselKernel d 2 (x - y)) ∂ν =
-      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (y - z)) * measurePotential d 1 ν z := by
-  sorry
-
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has
 Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so
 at most countably many, and singletons are Lebesgue-null). -/
@@ -3359,6 +3348,46 @@ theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := b
   refine le_antisymm (iInf_le_of_le 0 (iInf_le_of_le measurable_const (iInf_le_of_le le_rfl
     (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))) zero_le
   simp
+
+/-- **Subgoal** (Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`,
+`g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν)`. Sketch: swap the integrals,
+`∫ g_1(y - z) (g_1 ⋆ ν)(z) dz = ∫ (∫ g_1(y - z) g_1(z - x) dz) dν(x)`; the inner integral is
+`g_2(y - x) = g_2(x - y)` for `x ≠ y` by S0 (translate `z = x + w`), and `{x = y}` is
+`ν`-null; in dimension `0` the inner identity holds at every point (S5c, S5e)). -/
+theorem lintegral_besselKernel_two_eq {ν : Measure (Rd d)} [IsFiniteMeasure ν] {y : Rd d}
+    (hy : d = 0 ∨ ν {y} = 0) :
+    ∫⁻ x, ENNReal.ofReal (besselKernel d 2 (x - y)) ∂ν =
+      ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (y - z)) * measurePotential d 1 ν z := by
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel one_pos).measurable
+  have hmeas : Measurable (Function.uncurry fun (z x : Rd d) =>
+      ENNReal.ofReal (besselKernel d 1 (y - z)) * ENNReal.ofReal (besselKernel d 1 (z - x))) :=
+    (hgm.comp (measurable_const.sub measurable_fst)).mul
+      (hgm.comp (measurable_fst.sub measurable_snd))
+  have hinner : ∀ x, d = 0 ∨ x ≠ y → ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (y - z)) *
+      ENNReal.ofReal (besselKernel d 1 (z - x)) = ENNReal.ofReal (besselKernel d 2 (x - y)) := by
+    intro x hx
+    rw [← lintegral_add_right_eq_self (μ := volume)
+      (fun z => ENNReal.ofReal (besselKernel d 1 (y - z)) *
+        ENNReal.ofReal (besselKernel d 1 (z - x))) x]
+    have e : ∀ w, y - (w + x) = (y - x) - w := fun w => by abel
+    simp only [add_sub_cancel_right, e]
+    have hs : besselKernel d 2 (x - y) = besselKernel d 2 (y - x) := by
+      simp only [besselKernel, norm_sub_rev]
+    rw [hs]
+    rcases hx with rfl | hx
+    · simp only [besselKernel_dim_zero one_pos, besselKernel_dim_zero two_pos,
+        ENNReal.ofReal_one, mul_one, lintegral_const, volume_univ_dim_zero]
+    · exact besselKernel_conv_eq_of_ne (sub_ne_zero.2 hx.symm)
+  symm
+  unfold measurePotential
+  simp_rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  rw [lintegral_lintegral_swap hmeas.aemeasurable]
+  rcases hy with hd | hy
+  · exact lintegral_congr fun x => hinner x (Or.inl hd)
+  · refine lintegral_congr_ae ?_
+    filter_upwards [measure_eq_zero_iff_ae_notMem.1 hy] with x hx
+    exact hinner x (Or.inr hx)
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
