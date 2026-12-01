@@ -617,16 +617,23 @@ theorem exists_ac_of_memWLoc (F : Rd 1 → ℝ) (hF : MemWLoc 1 2 F) :
     ∃ G : ℝ → ℝ, (∀ᵐ v, F v = G (Rd.coord 0 v)) ∧
       (∀ a b, AbsolutelyContinuousOnInterval G a b) ∧
       ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b)) := by
-  have := @exists_weakDeriv_real
-  have := @ac_primitive
-  have := @ae_deriv_primitive
-  have := @integral_sub_mul_deriv_eq_zero
-  have := @ae_eq_const_of_deriv_zero
-  have := @locallyIntegrable_primitive
-  have := @ac_add_const
-  have := @memLp_Icc_of_ae_eq
-  have := @ae_comp_coord_zero_iff
-  sorry
+  obtain ⟨g, hu, hg, hg2, huw⟩ := exists_weakDeriv_real hF
+  have hP := locallyIntegrable_primitive hg
+  have hPw := fun φ (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) =>
+    integral_primitive_mul_deriv hg hφ hφc
+  obtain ⟨c, hc⟩ := ae_eq_const_of_deriv_zero
+    (u := fun t => F (EuclideanSpace.single (0 : Fin 1) t) - ∫ s in (0 : ℝ)..t, g s)
+    (hu.sub hP) (integral_sub_mul_deriv_eq_zero hu hP huw hPw)
+  obtain ⟨hac, hder⟩ := ac_add_const (ac_primitive hg) c
+  refine ⟨fun t => (∫ s in (0 : ℝ)..t, g s) + c, ?_, hac, ?_⟩
+  · have ht : ∀ᵐ t : ℝ, F (EuclideanSpace.single (0 : Fin 1) t) =
+        (∫ s in (0 : ℝ)..t, g s) + c := by
+      filter_upwards [hc] with t ht
+      linarith
+    filter_upwards [ae_comp_coord_zero_iff.2 ht] with v hv
+    rw [← hv, single_coord_zero]
+  · rw [hder]
+    exact memLp_Icc_of_ae_eq (ae_deriv_primitive hg) hg2
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally
 integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰)` a.e.
