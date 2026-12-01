@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:48:26Z",
+ "updated": "2026-12-01T07:49:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 99,
+ "sorryCount": 98,
  "counts": {
   "open": 31,
-  "blocked": 78,
+  "blocked": 77,
   "provisional": 18,
-  "done": 938
+  "done": 939
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 31,
-  "blocked": 68,
+  "blocked": 67,
   "provisional": 8,
-  "done": 860
+  "done": 861
  },
  "untagged": [],
  "legend": {
@@ -19294,12 +19294,12 @@
     "score": 74.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 12 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 11 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19539,12 +19539,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 63 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 62 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 63,
+     "deep": 62,
      "heavy": [
       "Itô integral"
      ],
@@ -19921,7 +19921,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 25,
+   "sorryCount": 24,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -19931,7 +19931,6 @@
     "measurableSet_le_exitTime_of_nonneg",
     "measurable_min_exitTime",
     "measurableSet_le_exitTime_prod",
-    "measurable_projIcc_eval_prod",
     "measurable_path_prod",
     "isProgressive_comp_path_of_measurable",
     "isProgressive_stoppedIntegrand_of",
@@ -20059,10 +20058,9 @@
     "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod",
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Proposition53Proof::proposition_5_3.measurable_path_prod",
-    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "25 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_projIcc_eval_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "24 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, measurable_path_prod, isProgressive_comp_path_of_measurable, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isProgressive_comp_path, exists_isL2ItoIntegral_of_lipschitz, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20931,15 +20929,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_isL2ItoIntegral_of_lipschitz — subgoal of P53.D, existence of `J_m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 45.5,
+    "score": 44.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "78 tokens; 4 binders; cites 3; 3 more unfinished underneath",
+    "reason": "78 tokens; 4 binders; cites 3; 2 more unfinished underneath",
     "features": {
      "tokens": 78,
      "binders": 4,
      "uses": 3,
-     "deep": 3,
+     "deep": 2,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21006,12 +21004,12 @@
     "score": 93.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 11 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 10 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 11,
+     "deep": 10,
      "heavy": [
       "Itô integral"
      ],
@@ -21544,15 +21542,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path — subgoal of P53.D, `g(B(u (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 24.8,
+    "score": 23.3,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "38 tokens; 1 binders; cites 1; 2 more unfinished underneath",
+    "reason": "38 tokens; 1 binders; cites 1; 1 more unfinished underneath",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 1,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -21611,15 +21609,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_comp_path_of_measurable — subgoal of P53.C, `G(B (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 53.3,
+    "score": 51.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "38 tokens; 1 binders; cites 1; 1 more unfinished underneath; heavy: jointly measurable",
+    "reason": "38 tokens; 1 binders; cites 1; heavy: jointly measurable",
     "features": {
      "tokens": 38,
      "binders": 1,
      "uses": 1,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "jointly measurable"
      ],
@@ -21684,15 +21682,15 @@
    ],
    "detail": "sorry: proposition_5_3.isProgressive_stoppedIntegrand — subgoal of P53.C, the stopped integrand is progressive (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 65.7,
+    "score": 64.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "28 tokens; 0 binders; cites 3; 6 more unfinished underneath; heavy: stopping time, first exit, exit time",
+    "reason": "28 tokens; 0 binders; cites 3; 5 more unfinished underneath; heavy: stopping time, first exit, exit time",
     "features": {
      "tokens": 28,
      "binders": 0,
      "uses": 3,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "stopping time",
       "first exit",
@@ -22877,7 +22875,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22898,7 +22896,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.measurable_path_prod — subgoal of P53.C, joint measurability of `B`, piecewise (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -22931,10 +22928,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.measurable_projIcc_eval_prod"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -22943,11 +22938,10 @@
    "doc": "**Subgoal** (P53.C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`, `(u, ω) ↦ ω(proj_{[0,T]} u)` on `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: it is continuous in `u` and `𝓕_r`-measurable in `ω` (`measurable_uncurry_of_continuous_of_measurable`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -22964,31 +22958,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.measurable_projIcc_eval_prod — subgoal of P53.C, joint measurability of the clamped path, Carathéodory (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 57.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "71 tokens; 1 binders; cites 1; heavy: joint measurab, Carathéodory",
-    "features": {
-     "tokens": 71,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [
-      "joint measurab",
-      "Carathéodory"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.measurable_projIcc_eval_prod — subgoal of P53.C, joint measurability of the clamped path, Carathéodory (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj",
@@ -92261,7 +92232,7 @@
    "T1": 1,
    "T2": 4,
    "T3": 16,
-   "T4": 28,
+   "T4": 27,
    "T5": 19
   }
  }

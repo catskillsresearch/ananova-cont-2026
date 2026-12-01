@@ -381,8 +381,25 @@ theorem measurable_projIcc_eval_prod (hT : 0 ≤ T) {r : ℝ} (hr : 0 ≤ r) :
     Measurable[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))
       (IsItoIntegral.naturalSigma d T r)]
       (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => p.2 (Set.projIcc 0 T hT (p.1 : ℝ))) := by
-  have := @itoL2.measurable_path_naturalSigma
-  sorry
+  have hmeas : ∀ i : Icc (0 : ℝ) r, Measurable[IsItoIntegral.naturalSigma d T r]
+      (fun ω : CanonicalWienerSpace d T => ω (Set.projIcc 0 T hT (i : ℝ))) := by
+    intro i
+    have hp : ((Set.projIcc 0 T hT (i : ℝ) : Icc (0 : ℝ) T) : ℝ) ≤ r := by
+      rw [Set.coe_projIcc]
+      exact max_le hr ((min_le_right _ _).trans i.2.2)
+    have h := itoL2.measurable_path_naturalSigma (d := d) (T := T)
+      (Set.projIcc 0 T hT (i : ℝ)).2.1 hp
+    have he : (fun ω : CanonicalWienerSpace d T =>
+        CanonicalWienerSpace.path ω ((Set.projIcc 0 T hT (i : ℝ) : Icc (0 : ℝ) T) : ℝ)) =
+        fun ω => ω (Set.projIcc 0 T hT (i : ℝ)) := by
+      funext ω
+      unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
+      rw [dite_eq_left_of_eq_true (eq_true (Set.projIcc 0 T hT (i : ℝ)).2)]
+    rwa [he] at h
+  exact @measurable_uncurry_of_continuous_of_measurable _ _ (Icc (0 : ℝ) r) _ _ _ _ _ _ _ _ _
+    (IsItoIntegral.naturalSigma d T r)
+    (fun (i : Icc (0 : ℝ) r) (ω : CanonicalWienerSpace d T) => ω (Set.projIcc 0 T hT (i : ℝ)))
+    (fun ω => ω.continuous.comp (continuous_projIcc.comp continuous_subtype_val)) hmeas
 
 /-- **Subgoal** (P53.C, joint measurability of `B`, piecewise): for `r ≥ 0`, `(u, ω) ↦ B(u)(ω)` on
 `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: glue `ω(proj u)` on `{u ≤ T}` with `0` on
