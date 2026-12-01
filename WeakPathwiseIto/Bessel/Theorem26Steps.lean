@@ -8224,17 +8224,71 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
     (ih : ∀ F : Rd d → ℝ, F ∈ BesselSpace d k (ENNReal.ofReal p) ↔ MemW k (ENNReal.ofReal p) F) :
     ∀ F : Rd d → ℝ, F ∈ BesselSpace d (k + 1 : ℕ) (ENNReal.ofReal p) ↔
       MemW (k + 1) (ENNReal.ofReal p) F := by
-  have := @isWeakDerivative_potential
-  have := @memW_succ_iff
-  have := @bessel_succ_iff
-  have := @isWeakDerivative_potential_one
-  have := @memW_one_of_bessel
-  have := @bessel_of_memW_one
-  have := @memLp_potential
-  have := @rieszTransform_steinOperator_potential
-  have := @eq_potential_of_memW_one
-  have := @potential_add_sum_ae
-  sorry
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hcast : ((k + 1 : ℕ) : ℝ) = k + 1 := by push_cast; ring
+  have hRT : ∀ j : Fin d, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) →
+      MemLp (rieszTransform d j (steinOperator d f)) (ENNReal.ofReal p) := fun j f hf => by
+    obtain ⟨C, hC⟩ := memLp_rieszTransform (Fin.pos j) j hp
+    exact (hC _ (eLpNorm_steinOperator_le hp1 hf).1).1
+  have hcongr : ∀ {G G' : Rd d → ℝ}, G =ᵐ[volume] G' →
+      BesselSpace.potential d 1 G = BesselSpace.potential d 1 G' := fun {G G'} h => by
+    funext x
+    simp only [BesselSpace.potential, one_ne_zero, ite_false]
+    exact integral_congr_ae (h.mono fun y hy => by simp only [hy])
+  obtain ⟨C1, hC1⟩ := memW_one_of_bessel (d := d) hp
+  intro F
+  rw [memW_succ_iff hp1]
+  constructor
+  · -- `𝓛^p_{k+1} ⊂ W^{k+1,p}`: `∂_j F = g_k ⋆ (-R_j T f)` (T4.4, T6.1)
+    rintro ⟨f, hf, hF⟩
+    rw [hcast] at hF
+    have h1f := memLp_potential one_pos hp1 hf
+    refine ⟨(hC1 F ⟨BesselSpace.potential d k f, memLp_potential hk0 hp1 hf,
+      hF.trans (by rw [add_comm]; exact (potential_potential one_pos hk0 hp1 hf).symm)⟩).1,
+      fun j => ?_⟩
+    have hR := (hRT j f hf).neg
+    refine ⟨BesselSpace.potential d k (fun x => -rieszTransform d j (steinOperator d f) x),
+      ?_, (ih _).1 ⟨_, hR, EventuallyEq.rfl⟩⟩
+    have hW := isWeakDerivative_potential hk0 hp h1f hR
+      (isWeakDerivative_potential_one (Fin.pos j) j hp hf)
+    exact isWeakDerivative_congr_ae_left hW (hF.trans (potential_potential hk0 one_pos hp1 hf).symm)
+  · -- `W^{k+1,p} ⊂ 𝓛^p_{k+1}`: `F = g_1 ⋆ u`, `u = g_1 ⋆ F + ∑_j R_j T(∂_j F) ∈ 𝓛^p_k`
+    -- (T5.3, T6.5b, T6.4)
+    rintro ⟨hF1, hder⟩
+    choose D hD hDk using hder
+    have hFk : MemW k (ENNReal.ofReal p) F :=
+      ⟨hF1.1, fun α hα => (memW_succ_iff hp1).2 ⟨hF1, fun j => ⟨D j, hD j, hDk j⟩⟩ |>.2 α
+        (hα.trans (Nat.le_succ k))⟩
+    obtain ⟨f0, hf0, hF0⟩ := (ih F).2 hFk
+    choose h hh hDh using fun j => (ih (D j)).2 (hDk j)
+    -- the weak derivatives `g_k ⋆ h_j` of `F`
+    have hD' : ∀ j, IsWeakDerivative (Pi.single j 1) F (BesselSpace.potential d k (h j)) :=
+      fun j => by
+        obtain ⟨hl, hgl, hI⟩ := hD j
+        refine ⟨hl, hgl.congr (hDh j), fun φ hφ hφc => ?_⟩
+        rw [hI φ hφ hφc]
+        congr 1
+        exact integral_congr_ae ((hDh j).mono fun y hy => by simp only [hy])
+    have hFu := eq_potential_of_memW_one hp hF1 hD'
+    refine (bessel_succ_iff hk hp).2 ⟨_, ⟨fun x => BesselSpace.potential d 1 f0 x +
+      ∑ j, rieszTransform d j (steinOperator d (h j)) x,
+      (memLp_potential one_pos hp1 hf0).add (memLp_finsetSum _ fun j _ => hRT j _ (hh j)), ?_⟩,
+      hFu⟩
+    -- `u = g_k ⋆ (g_1 ⋆ f_0 + ∑_j R_j T h_j)` a.e.
+    have hsum := potential_add_sum_ae hk0 hp1 (memLp_potential one_pos hp1 hf0)
+      (fun j => hRT j _ (hh j))
+    have hA : BesselSpace.potential d 1 F =ᵐ[volume]
+        BesselSpace.potential d k (BesselSpace.potential d 1 f0) := by
+      rw [hcongr hF0]
+      exact (potential_potential one_pos hk0 hp1 hf0).trans
+        (by rw [add_comm]; exact (potential_potential hk0 one_pos hp1 hf0).symm)
+    have hB : ∀ j, rieszTransform d j (steinOperator d (BesselSpace.potential d k (h j)))
+        =ᵐ[volume] BesselSpace.potential d k (rieszTransform d j (steinOperator d (h j))) :=
+      fun j => rieszTransform_steinOperator_potential (Fin.pos j) j hk0 hp (hh j)
+    filter_upwards [hsum, hA, ae_all_iff.2 hB] with x hx hAx hBx
+    rw [hx, hAx, Finset.sum_congr rfl fun j _ => hBx j]
 
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,
 T4.5, T5.3)). -/

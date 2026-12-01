@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T15:03:23Z",
+ "updated": "2026-12-01T15:04:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 62,
+ "sorryCount": 61,
  "counts": {
-  "open": 28,
-  "blocked": 44,
+  "open": 29,
+  "blocked": 42,
   "provisional": 15,
-  "done": 1087
+  "done": 1088
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 28,
-  "blocked": 34,
+  "open": 29,
+  "blocked": 32,
   "provisional": 5,
-  "done": 1009
+  "done": 1010
  },
  "untagged": [],
  "legend": {
@@ -9315,9 +9315,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
-    "mem_iff_succ",
     "norm_equiv_succ",
     "mem_iff",
     "norm_equiv"
@@ -9580,11 +9579,10 @@
    ],
    "blockers": [
     "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
     "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
    ],
-   "detail": "4 sorry: mem_iff_succ, norm_equiv_succ, mem_iff, norm_equiv"
+   "detail": "3 sorry: norm_equiv_succ, mem_iff, norm_equiv"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le",
@@ -15000,7 +14998,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -15011,9 +15009,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.mem_iff — subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 36.7,
@@ -15042,10 +15038,8 @@
    "parentGoal": "Bessel.Theorem26Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "theorem_2_6.mem_iff_succ"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -15054,45 +15048,33 @@
    "doc": "**Subgoal** (Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
-    "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_memW_one",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.potential_add_sum_ae",
+    "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
     "Sobolev.MemW",
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: theorem_2_6.mem_iff_succ — subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 48.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 10",
-    "features": {
-     "tokens": 92,
-     "binders": 2,
-     "uses": 10,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: theorem_2_6.mem_iff_succ — subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_multiIndices_iff",
@@ -15301,15 +15283,15 @@
    ],
    "detail": "sorry: theorem_2_6.norm_equiv — subgoal of Theorem 2.6, T7.3: norm equivalence, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.6 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 48.5,
+    "score": 47.0,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "108 tokens; 2 binders; cites 4; 1 more unfinished underneath",
+    "reason": "108 tokens; 2 binders; cites 4",
     "features": {
      "tokens": 108,
      "binders": 2,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -15343,7 +15325,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
@@ -15356,9 +15338,7 @@
     "Sobolev.Theorem21First",
     "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
-   ],
+   "blockers": [],
    "detail": "sorry: theorem_2_6.norm_equiv_succ — subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3 (in Bessel.Theorem26Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 66.0,
@@ -18323,15 +18303,15 @@
    ],
    "detail": "sorry: theorem_2_9.proof — subgoal of Theorem 2.9, assembly; same statement as `theorem_2_9` (in Bessel.Theorem29Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 52.0,
+    "score": 50.5,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "54 tokens; 0 binders; cites 9; 2 more unfinished underneath; assembly step",
+    "reason": "54 tokens; 0 binders; cites 9; 1 more unfinished underneath; assembly step",
     "features": {
      "tokens": 54,
      "binders": 0,
      "uses": 9,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -54136,11 +54116,6 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
    "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
    "kind": "uses"
   },
@@ -54447,6 +54422,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_steinOperator_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
   {
@@ -55351,6 +55331,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
@@ -55702,6 +55687,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
   {
@@ -56101,6 +56091,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.potential_potential",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential",
    "kind": "uses"
   },
@@ -56342,6 +56337,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
   {
@@ -56637,6 +56637,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
    "kind": "uses"
   },
   {
@@ -90548,7 +90553,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
-   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
@@ -100064,14 +100073,14 @@
    "T1": 0,
    "T2": 2,
    "T3": 10,
-   "T4": 14,
+   "T4": 15,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 8,
-   "T4": 13,
+   "T3": 7,
+   "T4": 12,
    "T5": 12
   }
  }

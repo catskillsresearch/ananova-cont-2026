@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T15:03:23Z",
+ "updated": "2026-12-01T15:04:43Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 2,
    "T3": 10,
-   "T4": 14,
+   "T4": 15,
    "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 8,
-   "T4": 13,
+   "T3": 7,
+   "T4": 12,
    "T5": 12
   }
  },
@@ -53,6 +53,24 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
+   "score": 36.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "55 tokens; 1 binders; cites 4",
+   "features": {
+    "tokens": 55,
+    "binders": 1,
+    "uses": 4,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -127,24 +145,6 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O1; projection onto a closed convex set of `H¹`"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
-   "score": 48.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "92 tokens; 2 binders; cites 10",
-   "features": {
-    "tokens": 92,
-    "binders": 2,
-    "uses": 10,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
@@ -403,6 +403,24 @@
    "paper": "subgoal of Thm 4.2.1 route, O3.4c; Hardy–Littlewood maximal inequality in `L²`, weak form"
   },
   {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
+   "score": 66.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "209 tokens; 4 binders; cites 6",
+   "features": {
+    "tokens": 209,
+    "binders": 4,
+    "uses": 6,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3"
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "score": 67.2,
    "tier": "T4",
@@ -619,24 +637,6 @@
    "paper": "subgoal of Thm 4.2.1 route, O3.4; approximate identity"
   },
   {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
-   "score": 36.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "55 tokens; 1 binders; cites 4",
-   "features": {
-    "tokens": 55,
-    "binders": 1,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
    "score": 37.5,
    "tier": "T3",
@@ -674,15 +674,15 @@
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv",
-   "score": 48.5,
+   "score": 47.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "108 tokens; 2 binders; cites 4; 1 more unfinished underneath",
+   "reason": "108 tokens; 2 binders; cites 4",
    "features": {
     "tokens": 108,
     "binders": 2,
     "uses": 4,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -710,15 +710,15 @@
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.proof",
-   "score": 52.0,
+   "score": 50.5,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "54 tokens; 0 binders; cites 9; 2 more unfinished underneath; assembly step",
+   "reason": "54 tokens; 0 binders; cites 9; 1 more unfinished underneath; assembly step",
    "features": {
     "tokens": 54,
     "binders": 0,
     "uses": 9,
-    "deep": 2,
+    "deep": 1,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -875,24 +875,6 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
-  },
-  {
-   "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
-   "score": 66.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "209 tokens; 4 binders; cites 6",
-   "features": {
-    "tokens": 209,
-    "binders": 4,
-    "uses": 6,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
