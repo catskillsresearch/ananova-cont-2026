@@ -1915,13 +1915,161 @@ theorem one_le_lintegral_besselKernel_of_ae {α : ℝ} (hα : 0 < α) {f : Rd d 
     (hf : Measurable f) {U : Set (Rd d)} (hU : IsOpen U)
     (h : ∀ᵐ x, x ∈ U → 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z) :
     ∀ x ∈ U, 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z := by
-  have := @continuousAt_besselKernel
-  have := @lintegral_ball_besselKernel_le
-  have := @besselKernel_le_mul_of_norm_le_two_mul
-  have := @besselKernel_le_mul_of_one_le_norm
-  have := @lintegral_smul_besselKernel_le
-  have := @tendsto_lintegral_smul_besselKernel
-  sorry
+  intro x₀ hx₀
+  set u : Rd d → ℝ≥0∞ := fun x => ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z
+    with hu
+  show 1 ≤ u x₀
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d α z) :=
+    (lowerSemicontinuous_besselKernel hα).measurable
+  -- step 0: `d = 0`, a single point of positive measure
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · by_contra hlt
+    have h0 : volume ({x₀} : Set (Rd 0)) = 0 :=
+      measure_mono_null (fun y hy => by
+        rw [mem_singleton_iff.1 hy]; exact fun hP => hlt (hP hx₀)) (ae_iff.1 h)
+    have : ({x₀} : Set (Rd 0)) = univ := eq_univ_of_forall fun y => Subsingleton.elim y x₀
+    rw [this] at h0
+    exact (isOpen_univ.measure_pos volume univ_nonempty).ne' h0
+  rcases eq_or_ne (u x₀) ⊤ with htop | hfin
+  · rw [htop]; exact le_top
+  -- step 1: the truncated right circular cone `Γ = {|h| < 1, |h| < 2⟪h, v⟫}`
+  set v : Rd d := EuclideanSpace.single (⟨0, hd⟩ : Fin d) 1 with hv
+  have hv1 : ‖v‖ = 1 := by simp [hv]
+  set Γ : Set (Rd d) := {h | ‖h‖ < 1 ∧ ‖h‖ < 2 * ⟪h, v⟫} with hΓ
+  have hΓm : MeasurableSet Γ :=
+    (measurableSet_lt measurable_norm measurable_const).inter
+      (measurableSet_lt measurable_norm (measurable_const.mul
+        (measurable_id.inner measurable_const)))
+  have hΓb : Γ ⊆ Metric.ball 0 1 := fun h hh => by simpa using hh.1
+  have hΓ0 : volume Γ ≠ 0 := by
+    refine (lt_of_lt_of_le (Metric.measure_ball_pos volume ((2⁻¹ : ℝ) • v)
+      (by norm_num : (0 : ℝ) < 8⁻¹)) (measure_mono fun h hh => ?_)).ne'
+    rw [Metric.mem_ball, dist_eq_norm] at hh
+    have hk := abs_real_inner_le_norm (h - (2⁻¹ : ℝ) • v) v
+    rw [hv1, mul_one] at hk
+    have hin : ⟪h, v⟫ = ⟪h - (2⁻¹ : ℝ) • v, v⟫ + 2⁻¹ := by
+      rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq, hv1]; ring
+    have hn : ‖h‖ ≤ ‖h - (2⁻¹ : ℝ) • v‖ + 2⁻¹ := by
+      calc ‖h‖ = ‖(h - (2⁻¹ : ℝ) • v) + (2⁻¹ : ℝ) • v‖ := by rw [sub_add_cancel]
+        _ ≤ _ := by
+          refine (norm_add_le _ _).trans (le_of_eq ?_)
+          rw [norm_smul, hv1]; norm_num
+    refine ⟨by linarith, ?_⟩
+    rw [hin]
+    linarith [(abs_le.1 hk).1]
+  -- step 2: the cone averages, `εΓ ⊆ U - x₀` for `ε < r`
+  obtain ⟨Q, hQ, hdom⟩ := lintegral_smul_besselKernel_le hα hΓm hΓb hΓ0
+  obtain ⟨r, hr, hrU⟩ := Metric.isOpen_iff.1 hU x₀ hx₀
+  set S : ℝ → Set (Rd d) := fun ε => (ε • ·) '' Γ with hS
+  have hΓt : volume Γ ≠ ⊤ := (measure_mono hΓb |>.trans_lt measure_ball_lt_top).ne
+  have hSm : ∀ ε : ℝ, 0 < ε → MeasurableSet (S ε) := fun ε hε =>
+    (MeasurableEquiv.smul₀ ε hε.ne').measurableSet_image.2 hΓm
+  have hvol : ∀ ε : ℝ, 0 < ε → volume (S ε) = ENNReal.ofReal (ε ^ d) * volume Γ := by
+    intro ε hε
+    show volume ((ε • ·) '' Γ) = _
+    open scoped Pointwise in
+    rw [Set.image_smul, Measure.addHaar_smul, finrank_euclideanSpace, Fintype.card_fin,
+      abs_of_pos (pow_pos hε d)]
+  have hV0 : ∀ ε : ℝ, 0 < ε → volume (S ε) ≠ 0 := fun ε hε => by
+    rw [hvol ε hε]
+    exact mul_ne_zero (by simpa using pow_pos hε d) hΓ0
+  have hVt : ∀ ε : ℝ, 0 < ε → volume (S ε) ≠ ⊤ := fun ε hε => by
+    rw [hvol ε hε]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hΓt
+  have hball : ∀ ε : ℝ, 0 < ε → ∀ h ∈ S ε, ‖h‖ < ε := by
+    rintro ε hε _ ⟨k, hk, rfl⟩
+    have hk1 : ‖k‖ < 1 := by simpa using hΓb hk
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hε]
+    nlinarith [norm_nonneg k]
+  set ε : ℕ → ℝ := fun n => min (1 / 4) (r / 2) / (n + 1) with hε
+  have hm0 : 0 < min (1 / 4 : ℝ) (r / 2) := lt_min (by norm_num) (by linarith)
+  have hε0 : ∀ n, 0 < ε n := fun n => div_pos hm0 (by positivity)
+  have hεle : ∀ n, ε n ≤ min (1 / 4 : ℝ) (r / 2) := fun n =>
+    div_le_self hm0.le (by have := n.cast_nonneg (α := ℝ); linarith)
+  have hε4 : ∀ n, ε n ≤ 1 / 4 := fun n => (hεle n).trans (min_le_left _ _)
+  have hεr : ∀ n, ε n < r := fun n => ((hεle n).trans (min_le_right _ _)).trans_lt
+    (by linarith)
+  have hεt : Tendsto ε atTop (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall hε0⟩
+    simpa using tendsto_const_div_atTop_nhds_zero_nat (min (1 / 4 : ℝ) (r / 2)) |>.comp
+      (tendsto_add_atTop_nat 1) |>.congr fun n => by simp [hε]
+  set A : ℕ → Rd d → ℝ≥0∞ := fun n z => (volume (S (ε n)))⁻¹ *
+    ∫⁻ h in S (ε n), ENNReal.ofReal (besselKernel d α (x₀ - z + h)) with hA
+  -- step 3: `1 ≤ ψ_ε ⋆ u(x₀) = ∫ (ψ_ε ⋆ g_α)(x₀ - z) f(z) dz` (Tonelli)
+  have hmeas2 : Measurable fun p : Rd d × Rd d =>
+      ENNReal.ofReal (besselKernel d α (x₀ - p.1 + p.2)) :=
+    hgm.comp ((measurable_const.sub measurable_fst).add measurable_snd)
+  have hAm : ∀ n, Measurable fun z => A n z * f z := fun n =>
+    (measurable_const.mul hmeas2.lintegral_prod_right').mul hf
+  have hone : ∀ n, 1 ≤ ∫⁻ z, A n z * f z := by
+    intro n
+    set V := volume (S (ε n))
+    have hae : ∀ᵐ h ∂(volume.restrict (S (ε n))), 1 ≤ u (x₀ + h) := by
+      have h1 := (measurePreserving_add_left volume x₀).quasiMeasurePreserving.ae h
+      filter_upwards [ae_restrict_of_ae h1, ae_restrict_mem (hSm _ (hε0 n))] with h hh hS'
+      refine hh (hrU ?_)
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+      exact (hball _ (hε0 n) h hS').trans (hεr n)
+    have hswap : ∫⁻ z, A n z * f z = V⁻¹ * ∫⁻ h in S (ε n), u (x₀ + h) := by
+      have hG : ∀ z, Measurable fun h => ENNReal.ofReal (besselKernel d α (x₀ - z + h)) :=
+        fun z => hgm.comp (measurable_const.add measurable_id)
+      have hGf : Measurable fun z =>
+          (∫⁻ h in S (ε n), ENNReal.ofReal (besselKernel d α (x₀ - z + h))) * f z :=
+        (hmeas2.lintegral_prod_right' : Measurable fun z =>
+          ∫⁻ h in S (ε n), ENNReal.ofReal (besselKernel d α (x₀ - z + h))).mul hf
+      simp only [hA, hu, mul_assoc]
+      rw [lintegral_const_mul _ hGf]
+      congr 1
+      have hmc : ∀ z, (∫⁻ h in S (ε n), ENNReal.ofReal (besselKernel d α (x₀ - z + h))) * f z =
+          ∫⁻ h in S (ε n), ENNReal.ofReal (besselKernel d α (x₀ - z + h)) * f z :=
+        fun z => (lintegral_mul_const _ (hG z)).symm
+      simp_rw [hmc]
+      rw [lintegral_lintegral_swap ((hmeas2.mul (hf.comp measurable_fst)).aemeasurable)]
+      refine lintegral_congr fun h => lintegral_congr fun z => by rw [sub_add_eq_add_sub]
+    rw [hswap]
+    calc (1 : ℝ≥0∞) = V⁻¹ * (1 * V) := by
+          rw [one_mul, ENNReal.inv_mul_cancel (hV0 _ (hε0 n)) (hVt _ (hε0 n))]
+      _ ≤ _ := by
+        gcongr
+        rw [← setLIntegral_const]
+        exact lintegral_mono_ae hae
+  -- step 4: domination (S3e) and convergence (S3f) off `z = x₀`
+  have : Nontrivial (Rd d) :=
+    ⟨⟨v, 0, fun h0 => by rw [h0, norm_zero] at hv1; exact zero_ne_one hv1⟩⟩
+  have hne : ∀ᵐ z : Rd d, z ≠ x₀ := by
+    rw [ae_iff]; simp only [not_not, ofPred_eq_eq_singleton]; exact measure_singleton x₀
+  have hAle : ∀ n z, z ≠ x₀ → A n z ≤ Q * ENNReal.ofReal (besselKernel d α (x₀ - z)) := by
+    intro n z hz
+    have := hdom (ε n) (hε0 n) (hε4 n) (x₀ - z) (sub_ne_zero.2 hz.symm)
+    calc A n z ≤ (volume (S (ε n)))⁻¹ *
+          (Q * volume (S (ε n)) * ENNReal.ofReal (besselKernel d α (x₀ - z))) := by
+          simp only [hA]
+          gcongr
+      _ = _ := by
+        rw [mul_comm Q, mul_assoc, ← mul_assoc _ (volume _),
+          ENNReal.inv_mul_cancel (hV0 _ (hε0 n)) (hVt _ (hε0 n)), one_mul]
+  have hfinQ : ∫⁻ z, Q * ENNReal.ofReal (besselKernel d α (x₀ - z)) * f z ≠ ⊤ := by
+    simp_rw [mul_assoc]
+    rw [lintegral_const_mul' _ _ hQ]
+    exact ENNReal.mul_ne_top hQ hfin
+  have hfz : ∀ᵐ z, ENNReal.ofReal (besselKernel d α (x₀ - z)) * f z < ⊤ :=
+    ae_lt_top ((hgm.comp (measurable_const.sub measurable_id)).mul hf) hfin
+  have hlim := tendsto_lintegral_of_dominated_convergence
+    (f := fun z => ENNReal.ofReal (besselKernel d α (x₀ - z)) * f z)
+    (fun z => Q * ENNReal.ofReal (besselKernel d α (x₀ - z)) * f z) hAm
+    (fun n => hne.mono fun z hz => mul_le_mul_left (hAle n z hz) _) hfinQ
+    (by
+      filter_upwards [hne, hfz] with z hz hzf
+      have hT := (tendsto_lintegral_smul_besselKernel hα hΓm hΓb hΓ0
+        (sub_ne_zero.2 hz.symm)).comp hεt
+      by_cases hft : f z = ⊤
+      · have hg0 : ENNReal.ofReal (besselKernel d α (x₀ - z)) = 0 := by
+          by_contra hg; rw [hft, ENNReal.mul_top hg] at hzf; exact lt_irrefl _ hzf
+        have : ∀ n, A n z * f z = 0 := fun n => by
+          have := hAle n z hz; rw [hg0, mul_zero] at this
+          rw [le_zero_iff.1 this, zero_mul]
+        simp only [this, hg0, zero_mul]; exact tendsto_const_nhds
+      · exact ENNReal.Tendsto.mul_const hT (Or.inr hft))
+  exact ge_of_tendsto' hlim hone
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13
 (p. 272; AM Prop. 1.8): probability measures carried by a compact set `L` are sequentially
