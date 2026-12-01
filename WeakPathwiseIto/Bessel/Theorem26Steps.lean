@@ -8313,7 +8313,11 @@ theorem memW_norm_lt_top {d : ℕ} {k : ℕ} {p : ℝ≥0∞} {F : Rd d → ℝ}
 theorem exists_rep_of_norm_lt_top {d : ℕ} {α : ℝ} {p : ℝ≥0∞} {F : Rd d → ℝ}
     (h : BesselSpace.norm α p F < ⊤) :
     ∃ f : Rd d → ℝ, MemLp f p ∧ F =ᵐ[volume] BesselSpace.potential d α f := by
-  sorry
+  unfold BesselSpace.norm at h
+  obtain ⟨f, hf⟩ := iInf_lt_iff.1 h
+  obtain ⟨hfm, hf⟩ := iInf_lt_iff.1 hf
+  obtain ⟨hF, -⟩ := iInf_lt_iff.1 hf
+  exact ⟨f, hfm, hF⟩
 
 /-- **Subgoal** (Theorem 2.6, T6.6d: `R_j T` is bounded on `L^p`, `1 < p < ∞`, with one constant
 for all `j` (T2.9, T3.4)). -/
