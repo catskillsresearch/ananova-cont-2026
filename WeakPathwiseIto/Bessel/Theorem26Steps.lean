@@ -1060,9 +1060,112 @@ theorem integral_ball_rieszKernel_sin_eq_sphere {d : ℕ} (hd : 0 < d) (j : Fin 
       ∫ ω, Rd.coord j (ω : Rd d) *
         (∫ r in (0 : ℝ)..M, Real.sin (2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * r) / r)
         ∂(volume : Measure (Rd d)).toSphere := by
-  have := MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd
-    (volume : Measure (Rd d))
-  sorry
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have hfin : Module.finrank ℝ (Rd d) = d := finrank_euclideanSpace_fin
+  have hmp := (volume : Measure (Rd d)).measurePreserving_homeomorphUnitSphereProd
+  set g : Rd d → ℝ := fun y =>
+    Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) with hgdef
+  set G : Metric.sphere (0 : Rd d) 1 × Ioi (0 : ℝ) → ℝ := fun p =>
+    Rd.coord j (p.1 : Rd d) * (Iio M).indicator
+      (fun r => Real.sin (2 * Real.pi * ⟪(p.1 : Rd d), ξ⟫ * r) / r) (p.2 : ℝ) /
+        (p.2 : ℝ) ^ (d - 1) with hGdef
+  have hcoord : ∀ v : Rd d, |Rd.coord j v| ≤ ‖v‖ := fun v => by
+    have he : ‖Rd.basisVec (d := d) j‖ = 1 := by simp [Rd.basisVec]
+    show |⟪v, Rd.basisVec j⟫| ≤ ‖v‖
+    simpa [he] using abs_real_inner_le_norm v (Rd.basisVec j)
+  have hcsmul : ∀ (c : ℝ) (v : Rd d), Rd.coord j (c • v) = c * Rd.coord j v := fun c v => by
+    simp [Rd.coord, real_inner_smul_left]
+  -- `g ∘ Φ⁻¹ = G` on `ℝ^d \ {0}`
+  have hcomp : ∀ x : ({(0 : Rd d)}ᶜ : Set (Rd d)),
+      (Metric.ball (0 : Rd d) M).indicator g x.1 = G (homeomorphUnitSphereProd (Rd d) x) := by
+    intro x
+    have hx : 0 < ‖(x : Rd d)‖ := by simpa [-Subtype.coe_prop] using x.2
+    set r := ‖(x : Rd d)‖ with hr
+    simp only [hGdef, homeomorphUnitSphereProd_apply_fst_coe,
+      homeomorphUnitSphereProd_apply_snd_coe]
+    rw [hcsmul, real_inner_smul_left]
+    by_cases hxM : r < M
+    · rw [indicator_of_mem (by simpa [mem_ball_zero_iff] using hxM),
+        indicator_of_mem (show r ∈ Iio M from hxM), hgdef]
+      simp only
+      rw [show 2 * Real.pi * (r⁻¹ * ⟪(x : Rd d), ξ⟫) * r = 2 * Real.pi * ⟪(x : Rd d), ξ⟫ by
+        field_simp]
+      rw [Real.rpow_add hx, Real.rpow_one, Real.rpow_natCast]
+      have hd1 : r ^ d = r ^ (d - 1) * r := by
+        rw [← pow_succ, Nat.sub_add_cancel hd]
+      rw [hd1]
+      field_simp
+      rw [← hr]
+      field_simp
+    · rw [indicator_of_notMem (by simpa [mem_ball_zero_iff] using hxM),
+        indicator_of_notMem (show r ∉ Iio M from hxM)]
+      simp
+  -- integrability of `g` on the ball
+  have hgint : Integrable ((Metric.ball (0 : Rd d) M).indicator g) := by
+    rw [integrable_indicator_iff measurableSet_ball]
+    refine integrableOn_ball_of_norm_le_rpow (μ := volume) (C := 2 * Real.pi * ‖ξ‖)
+      (α := (d : ℝ) - 1) (by rw [hfin]; exact hd) (by rw [hfin]; linarith)
+      (Eventually.of_forall fun y => ?_) (by
+        refine Measurable.aestronglyMeasurable ?_
+        simp only [hgdef, Rd.coord]; fun_prop)
+    simp only [hgdef]
+    rcases eq_or_ne y 0 with rfl | hy
+    · simp [Rd.coord]
+      exact mul_nonneg (by positivity) (Real.rpow_nonneg le_rfl _)
+    have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
+    rw [Real.norm_eq_abs, abs_mul, abs_div, abs_of_pos (Real.rpow_pos_of_pos hy0 _)]
+    have hs : |Real.sin (2 * Real.pi * ⟪y, ξ⟫)| ≤ 2 * Real.pi * (‖y‖ * ‖ξ‖) := by
+      refine (Real.abs_sin_le_abs).trans ?_
+      rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
+      exact mul_le_mul_of_nonneg_left (abs_real_inner_le_norm y ξ) (by positivity)
+    calc |Rd.coord j y| / ‖y‖ ^ ((d : ℝ) + 1) * |Real.sin (2 * Real.pi * ⟪y, ξ⟫)|
+        ≤ ‖y‖ / ‖y‖ ^ ((d : ℝ) + 1) * (2 * Real.pi * (‖y‖ * ‖ξ‖)) := by
+          gcongr; exact hcoord y
+      _ = 2 * Real.pi * ‖ξ‖ * ‖y‖ ^ (-((d : ℝ) - 1)) := by
+          rw [Real.rpow_add hy0, Real.rpow_one, Real.rpow_neg hy0.le,
+            Real.rpow_sub hy0, Real.rpow_one]
+          field_simp
+  have hGint : Integrable G ((volume : Measure (Rd d)).toSphere.prod
+      (Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1))) := by
+    rw [← hmp.integrable_comp_emb (Homeomorph.measurableEmbedding _)]
+    have := (integrableOn_iff_comap_subtypeVal (measurableSet_singleton (0 : Rd d)).compl).1
+      hgint.integrableOn
+    exact this.congr (Eventually.of_forall fun x => hcomp x)
+  -- the inner radial integral
+  have hinner : ∀ ω : Metric.sphere (0 : Rd d) 1,
+      ∫ r : Ioi (0 : ℝ), G (ω, r) ∂(Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1)) =
+        Rd.coord j (ω : Rd d) *
+          ∫ r in (0 : ℝ)..M, Real.sin (2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * r) / r := by
+    intro ω
+    rw [hfin]
+    simp only [Measure.volumeIoiPow, ENNReal.ofReal]
+    rw [integral_withDensity_eq_integral_smul (by
+        exact (measurable_subtype_coe.pow_const _).real_toNNReal),
+      integral_subtype_comap measurableSet_Ioi (fun a => Real.toNNReal (a ^ (d - 1)) •
+        (Rd.coord j (ω : Rd d) * (Iio M).indicator
+          (fun r => Real.sin (2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * r) / r) a / a ^ (d - 1)))]
+    rw [setIntegral_congr_fun measurableSet_Ioi (g := fun a => Rd.coord j (ω : Rd d) *
+        (Iio M).indicator (fun r => Real.sin (2 * Real.pi * ⟪(ω : Rd d), ξ⟫ * r) / r) a)
+        fun x hx => by
+      rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg hx.out.le _), smul_eq_mul]
+      field_simp [(pow_pos hx.out (d - 1)).ne']]
+    rw [integral_const_mul, integral_indicator measurableSet_Iio,
+      Measure.restrict_restrict measurableSet_Iio, Iio_inter_Ioi,
+      intervalIntegral.integral_of_le hM.le, integral_Ioc_eq_integral_Ioo]
+  calc ∫ y in Metric.ball (0 : Rd d) M, g y
+      = ∫ x : ({(0 : Rd d)}ᶜ : Set (Rd d)), (Metric.ball (0 : Rd d) M).indicator g x.1
+          ∂(volume.comap (Subtype.val : ({(0 : Rd d)}ᶜ : Set (Rd d)) → Rd d)) := by
+        rw [integral_subtype_comap (measurableSet_singleton _).compl
+          (fun x => (Metric.ball (0 : Rd d) M).indicator g x),
+          restrict_compl_singleton, integral_indicator measurableSet_ball]
+    _ = ∫ p, G p ∂((volume : Measure (Rd d)).toSphere.prod
+          (Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1))) := by
+        rw [← hmp.integral_comp (Homeomorph.measurableEmbedding _)]
+        exact integral_congr_ae (Eventually.of_forall fun x => hcomp x)
+    _ = ∫ ω, ∫ r : Ioi (0 : ℝ), G (ω, r)
+          ∂(Measure.volumeIoiPow (Module.finrank ℝ (Rd d) - 1))
+          ∂(volume : Measure (Rd d)).toSphere := integral_prod G hGint
+    _ = _ := integral_congr_ae (Eventually.of_forall fun ω => hinner ω)
 
 /-- **Subgoal** (Theorem 2.6, T2.4c2a: `∫_0^X sin u e^{-ut} du =
 (1 - e^{-Xt}(t sin X + cos X)) / (1 + t²)`). -/

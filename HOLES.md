@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:12:51Z  
-**`sorry` occurrences:** 112 · 36 open · 87 blocked · 918 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 36, 'blocked': 76, 'provisional': 9, 'done': 840} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:15:59Z  
+**`sorry` occurrences:** 111 · 35 open · 87 blocked · 920 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 842} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -280,7 +280,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian` | subgoal of Theorem 2.6, T2.4c8e: `∫_{ℝ^d} |x_1| e^{-π|x|²} dx = 1/π` (product structure, T2.4c8a | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian` | subgoal of Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking `|ξ| e_1` to `ξ`, T2.4c8e | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian` | subgoal of Theorem 2.6, T2.4c8a: `∫_ℝ |t| e^{-πt²} dt = 1/π` | 0 |
-| open | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere` | subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere` | subgoal of Theorem 2.6, T2.4c1: polar coordinates `y = rω` ([Ste70, Ch. II §4.2] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform` | subgoal of Theorem 2.6, T2.4a: Fubini on `B_R × ℝ^d` (T2.3a, T2.3b | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel` | subgoal of Theorem 2.6, T1.1: `∫ g_α = ĝ_α(0 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.integral_besselKernel_dim_zero` | subgoal of Theorem 2.6, T7.1b: `∫_{ℝ⁰} g_α = ĝ_α(0 | 0 |
@@ -372,7 +372,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_div` | subgoal of Theorem 2.6, T2.4c2: Dirichlet integral `∫_0^X sin u / u du → π/2` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_integral_sin_mul_div` | subgoal of Theorem 2.6, T2.4c7: `∫_0^M sin(a r | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift` | subgoal of Theorem 2.6, T2.4d4b: for `g, |z|^d g ∈ L¹`, `∫_{|y| ≥ R} |y|^{-d} ∫_{|x| < R} |g(x - y | 0 |
-| provisional | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin` | subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin` | subgoal of Theorem 2.6, T2.4c: the multiplier of the Riesz kernel ([Ste70, Ch. II §4.2] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation` | subgoal of Theorem 2.6, T2.2: cancellation: the Riesz kernel has mean zero on spheres, so the truncated integrals of a Schwartz function converge (the principal value exists | 0 |
 | provisional | `Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub` | subgoal of Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single` | subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives | 0 |
@@ -1043,7 +1043,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | provisional | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
-| blocked | `Bessel.Theorem26Steps` |  | 17 | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszKernel_sin`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
+| blocked | `Bessel.Theorem26Steps` |  | 16 | `Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_two_le`, `Bessel.Theorem26Steps::theorem_2_6.eLpNorm_two_rieszTransform_le`, `Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth`, `Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz`, `Bessel.Theorem26Steps::theorem_2_6.fourier_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one`, `Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform`, `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ`, `Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub`, `Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub`, `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
 | blocked | `Bessel.Theorem29Steps` |  | 4 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |
