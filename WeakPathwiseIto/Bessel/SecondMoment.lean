@@ -525,7 +525,15 @@ the sup-norm topology. Sketch: if `dist (ω t) y < ε`, any `ω'` uniformly clos
 theorem isOpen_near (s ε : ℝ) (K : Set (Rd d)) :
     IsOpen {ω : CanonicalWienerSpace d T |
       ∃ t : Icc (0 : ℝ) T, s ≤ (t : ℝ) ∧ ∃ y ∈ K, dist (ω t) y < ε} := by
-  sorry
+  have : {ω : CanonicalWienerSpace d T |
+      ∃ t : Icc (0 : ℝ) T, s ≤ (t : ℝ) ∧ ∃ y ∈ K, dist (ω t) y < ε} =
+      ⋃ t : Icc (0 : ℝ) T, ⋃ (_ : s ≤ (t : ℝ)), ⋃ y ∈ K,
+        {ω : CanonicalWienerSpace d T | dist (ω t) y < ε} := by
+    ext ω; simp
+  rw [this]
+  exact isOpen_iUnion fun t => isOpen_iUnion fun _ => isOpen_biUnion fun y _ =>
+    isOpen_lt ((continuous_eval_const t).dist continuous_const) continuous_const
+
 
 /-- **Subgoal** (P3.7b; MP7; compactness): a path that comes within `1/(n+1)` of the compact `K`
 during
