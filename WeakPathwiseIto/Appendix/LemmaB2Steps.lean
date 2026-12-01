@@ -160,8 +160,13 @@ theorem exists_polar_lintegral_potential_lt_top {f : Rd d → ℝ≥0∞} (hf : 
     (hfi : ∫⁻ x, f x < ∞) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @lemma_B_1.proof
-  sorry
+  have hi := integrable_toReal_of_lintegral_ne_top hf.aemeasurable hfi.ne
+  have hae : ∀ᵐ x, f x < ∞ := ae_lt_top hf hfi.ne
+  obtain ⟨E, hE, hb⟩ := lemma_B_1.proof T hi
+  refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
+  refine lt_of_eq_of_lt (lintegral_congr_ae (hae.mono fun x hx => ?_)) (hb x₀ hx₀)
+  show f x * _ = ‖(f x).toReal‖ₑ * _
+  rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hx.ne]
 
 /-- **Subgoal** (Lemma B.2, P0.b; estimate (36) and Markov): for `d ≥ 1`, if
 `∫_{K_R} f ν(|x - x₀|) < ∞` then `∫_0^T 1_{K_R} f(B(t)) dt < ∞` `P_{x₀}`-almost surely. -/
