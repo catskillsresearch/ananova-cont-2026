@@ -2889,7 +2889,9 @@ Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul -hard-> Bessel.Seco
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -uses-> Bessel.SecondMoment::brownianHitting.measure_visit_pos
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.SecondMoment::brownianHitting.measurable_mollified -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.SecondMoment::brownianHitting.measurable_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
 Bessel.SecondMoment::brownianHitting.measure_visit_pos -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy
 Bessel.SecondMoment::brownianHitting.measure_visit_pos -hard-> Bessel.SecondMoment
@@ -4068,6 +4070,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bess
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.nullMeasurableSet_hitEvent
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -hard-> Bessel.WienerLawExists
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.aemeasurable_uncurry_of_isProgressive
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.condExp_elementaryIntegral

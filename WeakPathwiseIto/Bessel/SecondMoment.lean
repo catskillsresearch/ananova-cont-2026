@@ -487,7 +487,48 @@ theorem lintegral_occupation_sq_eq {s : ℝ} (hs : 0 < s) (hsT : s < T) {ε : �
     ∫⁻ ω, occupation s ε μ ω ^ 2 ∂CanonicalWienerSpace.P (T := T) x =
       2 * ∫⁻ t in Ioo s T, ∫⁻ u in Ioo t T, ∫⁻ ω, mollified ε μ (CanonicalWienerSpace.B t ω) *
         mollified ε μ (CanonicalWienerSpace.B u ω) ∂CanonicalWienerSpace.P (T := T) x := by
-  sorry
+  have := CanonicalWienerSpace.isProbabilityMeasure_P (d := d) (T := T) x
+  set f := mollified ε μ
+  have hf : Measurable f := measurable_mollified ε μ
+  have hB := measurable_B_uncurry (d := d) (hs.le.trans hsT.le)
+  -- the joint integrand on `((ω, t), u)`
+  set G : (CanonicalWienerSpace d T × ℝ) × ℝ → ℝ≥0∞ := fun q =>
+    if q.1.2 < q.2 ∧ q.2 < T then
+      f (CanonicalWienerSpace.B q.1.2 q.1.1) * f (CanonicalWienerSpace.B q.2 q.1.1)
+    else 0 with hGdef
+  have hG : Measurable G := by
+    refine Measurable.ite ((measurableSet_lt (measurable_snd.comp measurable_fst)
+      measurable_snd).inter (measurableSet_lt measurable_snd measurable_const)) ?_
+      measurable_const
+    exact (hf.comp (hB.comp ((measurable_snd.comp measurable_fst).prodMk
+      (measurable_fst.comp measurable_fst)))).mul
+      (hf.comp (hB.comp (measurable_snd.prodMk (measurable_fst.comp measurable_fst))))
+  have hinner : ∀ (ω : CanonicalWienerSpace d T) (t : ℝ),
+      ∫⁻ u in Ioo t T, f (CanonicalWienerSpace.B t ω) * f (CanonicalWienerSpace.B u ω) =
+        ∫⁻ u, G ((ω, t), u) := by
+    intro ω t
+    rw [← lintegral_indicator measurableSet_Ioo]
+    congr 1; funext u
+    simp [hGdef, indicator, mem_Ioo]
+  have hHm : Measurable fun p : CanonicalWienerSpace d T × ℝ => ∫⁻ u, G (p, u) :=
+    hG.lintegral_prod_right'
+  -- pointwise symmetrization (P3.4a)
+  have hsq : ∀ ω : CanonicalWienerSpace d T, occupation s ε μ ω ^ 2 =
+      2 * ∫⁻ t in Ioo s T, ∫⁻ u in Ioo t T,
+        f (CanonicalWienerSpace.B t ω) * f (CanonicalWienerSpace.B u ω) := fun ω =>
+    lintegral_sq_eq_two_mul (hf.comp (hB.comp (measurable_id.prodMk measurable_const)))
+  simp_rw [hsq, hinner]
+  rw [lintegral_const_mul _ ?_]
+  · congr 1
+    rw [lintegral_lintegral_swap hHm.aemeasurable]
+    refine setLIntegral_congr_fun measurableSet_Ioo fun t _ => ?_
+    simp_rw [← hinner]
+    rw [lintegral_lintegral_swap (μ := CanonicalWienerSpace.P (T := T) x)
+      (ν := volume.restrict (Ioo t T)) ?_]
+    exact ((hf.comp (hB.comp (measurable_const.prodMk measurable_fst))).mul
+      (hf.comp (hB.comp (measurable_snd.prodMk measurable_fst)))).aemeasurable
+  · exact hHm.lintegral_prod_right'
+
 
 /-- **Subgoal** (P3.4b; MP4; Tonelli, P3.2b, P3.1b): the second moment is controlled by the
 truncated Green kernel:
