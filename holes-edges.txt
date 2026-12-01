@@ -77,6 +77,7 @@ Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gauss
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Appendix.HeatKernel -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -876,6 +877,7 @@ Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gau
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Bessel.BesselCapacity -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -1605,6 +1607,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegr
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Bessel.CanonicalWienerSpace -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -1781,6 +1784,7 @@ Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.Hit
 Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one -uses-> Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous
 Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod -uses-> Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity
+Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_version
 Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi -hard-> Bessel.HittingSteps
@@ -2182,6 +2186,7 @@ Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gau
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Bessel.Theorem26Steps -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -2354,6 +2359,7 @@ Bessel.Theorem26Steps::theorem_2_6.fderiv_mollify_single -uses-> Bessel.Theorem2
 Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.fourierInv_ae_eq_L2 -uses-> Bessel.HittingSteps
 Bessel.Theorem26Steps::theorem_2_6.fourierInv_ae_eq_L2 -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
@@ -2629,6 +2635,7 @@ Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier -hard-> Bessel
 Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier_of_integrable -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
+Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier -uses-> Bessel.HittingSteps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier_of_lipschitz -hard-> Bessel.Theorem26Steps
@@ -2944,6 +2951,7 @@ Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ga
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Bessel.WienerLawExists -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -3453,6 +3461,7 @@ Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_gaussi
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Main.IsItoIntegral -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -6723,6 +6732,7 @@ Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_ga
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod
+Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.map_W_eval_eq_pi
 Sobolev.IsWeakGradient -hard-> Bessel.HittingSteps::brownianHitting.map_restrictPath

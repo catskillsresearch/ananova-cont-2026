@@ -214,6 +214,76 @@ theorem eLpNorm_two_sq {E : Type*} [NormedAddCommGroup E] {f : Rd d → E}
     ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
 
+/-- **Subgoal** (Thm 4.2.1 route, C3.2a; Plancherel for Schwartz data): for Schwartz `ψ`,
+`∫ |g_1 ⋆ ψ|² = ∫ |(1 + 4π²|ξ|²)^{-1/2} ψ̂(ξ)|² dξ`. Sketch: `g_1 ⋆ ψ = 𝓕⁻(m ψ̂)` pointwise
+(T4.1l), `m ψ̂ ∈ L¹ ∩ L²` since `|m| ≤ 1`, so the integral inverse transform agrees a.e. with the
+`L²` one (T2.5g), and the `L²` transform is an isometry. The argument is copied from
+`theorem_2_6.eLpNorm_two_rieszTransform_le` (T2.5) with the Riesz multiplier replaced by `m`. -/
+theorem lintegral_potential_one_sq_schwartz (ψ : SchwartzMap (Rd d) ℝ) :
+    ∫⁻ x, ‖BesselSpace.potential d 1 ψ x‖ₑ ^ 2 =
+      ∫⁻ ξ, ‖(((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+        𝓕 (fun z => (ψ z : ℂ)) ξ‖ₑ ^ 2 := by
+  set ψc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM ψ
+  have hψc : (ψc : Rd d → ℂ) = fun z => (ψ z : ℂ) := rfl
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (ψ z : ℂ)) with hFh
+  have hFS : Fh = ⇑(𝓕 ψc : SchwartzMap (Rd d) ℂ) := by
+    rw [hFh, ← hψc, SchwartzMap.fourier_coe]
+  set m : Rd d → ℂ := fun ξ => (((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)
+    with hmdef
+  -- Step 1: the multiplier `m(ξ) = (1 + 4π²|ξ|²)^{-1/2}` is measurable and `|m| ≤ 1`.
+  have hm : ∀ ξ, ‖m ξ‖ ≤ 1 := by
+    intro ξ
+    simp only [hmdef, Complex.norm_real, Real.norm_eq_abs]
+    have h1 : (1 : ℝ) ≤ 1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 := by
+      have : 0 ≤ 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 := by positivity
+      linarith
+    rw [abs_of_nonneg (Real.rpow_nonneg (by linarith) _)]
+    exact Real.rpow_le_one_of_one_le_of_nonpos h1 (by norm_num)
+  have hmm : Measurable m := by
+    simp only [hmdef]
+    fun_prop
+  set h : Rd d → ℂ := fun ξ => m ξ * Fh ξ with hhdef
+  have hhle : ∀ ξ, ‖h ξ‖ ≤ ‖Fh ξ‖ := fun ξ => by
+    rw [hhdef, norm_mul]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hm ξ)
+  have hFm : AEStronglyMeasurable Fh volume := by
+    rw [hFS]; exact (𝓕 ψc : SchwartzMap (Rd d) ℂ).continuous.aestronglyMeasurable
+  have hhm : AEStronglyMeasurable h volume := hmm.aestronglyMeasurable.mul hFm
+  have hF1 : Integrable Fh := by rw [hFS]; exact (𝓕 ψc : SchwartzMap (Rd d) ℂ).integrable
+  have hF2 : MemLp Fh 2 := by rw [hFS]; exact (𝓕 ψc : SchwartzMap (Rd d) ℂ).memLp 2
+  have hh1 : Integrable h := hF1.mono hhm (Eventually.of_forall hhle)
+  have hh2 : MemLp h 2 := hF2.of_le hhm (Eventually.of_forall hhle)
+  -- Step 2: `g_1 ⋆ ψ = 𝓕⁻(m ψ̂)` pointwise (T4.1l).
+  have hR : (fun x => (BesselSpace.potential d 1 ψ x : ℂ)) = 𝓕⁻ h := by
+    funext x
+    rw [theorem_2_6.ofReal_potential_eq_integral_fourier one_pos ψ x, Real.fourierInv_eq']
+    congr 1 with ξ
+    simp only [smul_eq_mul, hhdef, hmdef, hFh]
+    ring_nf
+  have hae := theorem_2_6.fourierInv_ae_eq_L2 hh1 hh2
+  have hRc : Continuous fun x => (BesselSpace.potential d 1 ψ x : ℂ) := by
+    rw [hR, Real.fourierInv_eq_fourier_comp_neg]
+    exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
+      continuous_inner hh1.comp_neg
+  have hRr : Continuous (BesselSpace.potential d 1 ψ) := by
+    have := Complex.continuous_re.comp hRc
+    simpa [Function.comp_def] using this
+  -- Step 3: Plancherel on `L²` for the inverse transform.
+  rw [← eLpNorm_two_sq hRr.aestronglyMeasurable, ← eLpNorm_two_sq hhm]
+  congr 1
+  calc eLpNorm (BesselSpace.potential d 1 ψ) 2 volume
+      = eLpNorm (fun x => (BesselSpace.potential d 1 ψ x : ℂ)) 2 volume :=
+        eLpNorm_congr_norm_ae hRr.aestronglyMeasurable hRc.aestronglyMeasurable
+          (Eventually.of_forall fun x => by rw [Complex.norm_real])
+    _ = eLpNorm ((𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ) 2 volume := by
+        rw [hR]; exact eLpNorm_congr_ae hae
+    _ = eLpNorm h 2 volume := by
+        rw [← Lp.enorm_def, ← ofReal_norm,
+          show ‖(𝓕⁻ (hh2.toLp h) : Lp ℂ 2 (volume : Measure (Rd d)))‖ = ‖hh2.toLp h‖ by
+            rw [← Lp.norm_fourier_eq, FourierTransform.fourier_fourierInv_eq],
+          ofReal_norm, Lp.enorm_def]
+        exact eLpNorm_congr_ae hh2.coeFn_toLp
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)
