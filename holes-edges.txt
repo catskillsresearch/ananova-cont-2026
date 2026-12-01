@@ -1723,9 +1723,7 @@ Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps:
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Bessel.HittingSteps::brownianHitting.plancherel_potential_one_rieszStein
 Bessel.HittingSteps::brownianHitting.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.eLpNorm_two_sq
 Bessel.HittingSteps::brownianHitting.energyOne_const_smul -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.energyOne_const_smul -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.energyOne_potential_le -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.energyOne_potential_le -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.eqPotT_le_of_isOneExcessive -uses-> Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le
 Bessel.HittingSteps::brownianHitting.exists_bounds_measure_image_ge -hard-> Bessel.HittingSteps
@@ -1775,7 +1773,6 @@ Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs -uses-> Bessel.Hittin
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.exists_open_capOneOpen_lt
 Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Main.Proposition53Proof
@@ -1833,7 +1830,6 @@ Bessel.HittingSteps::brownianHitting.memLp_two_of_energyOne_lt_top -uses-> Besse
 Bessel.HittingSteps::brownianHitting.minimizer_supermedian -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.minimizer_supermedian -uses-> Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae -hard-> Bessel.HittingSteps
-Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae -uses-> Bessel.HittingSteps::brownianHitting.capOneOpen_superlevel_le
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_ae
 Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae -hard-> Bessel.HittingSteps

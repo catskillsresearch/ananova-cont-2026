@@ -560,11 +560,30 @@ theorem capOneOpen_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 
     (h2 : MemLp h 2 volume) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     capOneOpen {x | ENNReal.ofReal (1 - δ) < BesselSpace.nonnegPotential d 1 h x} ≤
       ENNReal.ofReal (((1 - δ)⁻¹) ^ 2) * eLpNorm h 2 volume ^ 2 := by
-  have := @nonnegPotential_eq_ofReal_ae
-  have := @energyOne_potential_le
-  have := @isWeakGradient_const_smul
-  have := @energyOne_const_smul
-  sorry
+  have hc0 : 0 < 1 - δ := by linarith
+  set U := {x | ENNReal.ofReal (1 - δ) < BesselSpace.nonnegPotential d 1 h x} with hUdef
+  have hUm : MeasurableSet U := (isOpen_superlevel_nonnegPotential hm h0 _).measurableSet
+  -- Step 1: the test function `u = (1-δ)^{-1} g_1 ⋆ h` with gradient `(1-δ)^{-1} G` (C3, C4.1).
+  obtain ⟨G, hG, hE⟩ := energyOne_potential_le hm h2
+  -- Step 2: `u ≥ 1` a.e. on `U`, since `g_1 ⋆ h` agrees a.e. with its `[0, ∞]` version (C2).
+  have hu : ∀ᵐ x ∂volume.restrict U, 1 ≤ (1 - δ)⁻¹ * BesselSpace.potential d 1 h x := by
+    filter_upwards [ae_restrict_of_ae (nonnegPotential_eq_ofReal_ae hm h0 h2),
+      ae_restrict_mem hUm] with x hx hxU
+    have hlt : 1 - δ < BesselSpace.potential d 1 h x := by
+      have : ENNReal.ofReal (1 - δ) < ENNReal.ofReal (BesselSpace.potential d 1 h x) := by
+        rw [← hx]; exact hxU
+      exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hc0.le).1 this
+    rw [le_inv_mul_iff₀ hc0, mul_one]
+    exact hlt.le
+  -- Step 3: `Cap_1(U) ≤ 𝓔_1(u) = (1-δ)^{-2} 𝓔_1(g_1 ⋆ h) ≤ (1-δ)^{-2} ‖h‖²` (C4.2).
+  calc capOneOpen U
+      ≤ energyOne (fun x => (1 - δ)⁻¹ * BesselSpace.potential d 1 h x)
+          (fun x => (1 - δ)⁻¹ • G x) :=
+        iInf_le_of_le _ (iInf_le_of_le _ (iInf_le_of_le (isWeakGradient_const_smul hG _)
+          (iInf_le _ hu)))
+    _ = ENNReal.ofReal (((1 - δ)⁻¹) ^ 2) * energyOne (BesselSpace.potential d 1 h) G :=
+        energyOne_const_smul _ _ _
+    _ ≤ _ := by gcongr
 
 /-- **Subgoal** (Thm 4.2.1 route, C5): a `(1,2)`-null set (Definition 2.7) lies in open sets
 of arbitrarily small `1`-capacity. -/
