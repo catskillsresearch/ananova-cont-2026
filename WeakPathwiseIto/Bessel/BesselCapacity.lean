@@ -869,7 +869,10 @@ Prop. 3.1, p. 890). We instead assemble their Cor. 2.2 (p. 885) at `p = 2`, `k =
 the boundedness principle Thm. 2.3 (pp. 883–884) and the duality `B_{2,1} ≥ mass`
 (S1), following the model of their proof of Thm. 2.1 (pp. 881–882). Measure potentials are
 written as `g_1 ⋆ (g_1 ⋆ μ)` (AM's `k_1 ⋆ (k_2 ⋆ μ)^{1/(p-1)}` at `p = 2`) so that no value
-of a kernel at the origin is ever used. -/
+of a kernel at the origin is ever used. Steps S4 and S6 follow N. G. Meyers, "A theory of
+capacities for potentials of functions in Lebesgue classes", Math. Scand. 26 (1970) 255–292
+(`sources/meyers1970.pdf`), whose theorems AM Props. 1.1–1.10 restate (Prop. 1.4 = Thm. 8,
+1.8 = Thm. 13, 1.9 = Thm. 16 and Corollary, 1.10 = Corollary 2 to Thm. 9). -/
 
 /-- The potential of a measure, `(g_β ⋆ μ)(z) = ∫ g_β(z - y) dμ(y) ∈ [0, ∞]` ([AM71] §1). -/
 def measurePotential (d : ℕ) (β : ℝ) (μ : Measure (Rd d)) (z : Rd d) : ℝ≥0∞ :=
@@ -956,41 +959,44 @@ theorem one_le_lintegral_besselKernel_of_ae {α : ℝ} (hα : 0 < α) {f : Rd d 
     ∀ x ∈ U, 1 ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d α (x - z)) * f z := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]:
-probability measures carried by a compact set `L` are sequentially compact for weak
-convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and
-the portmanteau theorem keep the limit on `L`). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13
+(p. 272; AM Prop. 1.8): probability measures carried by a compact set `L` are sequentially
+compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov
+(Meyers: weak compactness of test measures in `𝓛_1⁺`); `L` closed and the portmanteau theorem
+keep the limit on `L`). -/
 theorem exists_tendsto_probabilityMeasure_of_isCompact {L : Set (Rd d)} (hL : IsCompact L)
     (ν : ℕ → ProbabilityMeasure (Rd d)) (hν : ∀ n, (ν n : Measure (Rd d)) Lᶜ = 0) :
     ∃ (μ : ProbabilityMeasure (Rd d)) (φ : ℕ → ℕ), (μ : Measure (Rd d)) Lᶜ = 0 ∧
       StrictMono φ ∧ Tendsto (fun n => ν (φ n)) atTop (𝓝 μ) := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]:
-the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch:
-`y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so `g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)`
-for every `z` (portmanteau); then Fatou). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ)` is
+lower semicontinuous on `𝓜⁺ × 𝓜⁺`): the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for
+weak convergence. Sketch: `y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so
+`g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)` for every `z` (portmanteau); then Fatou). -/
 theorem energy_le_liminf {β : ℝ} (hβ : 0 < β) {ν : ℕ → ProbabilityMeasure (Rd d)}
     {μ : ProbabilityMeasure (Rd d)} (h : Tendsto ν atTop (𝓝 μ)) :
     ∫⁻ z, measurePotential d β μ z ^ 2 ≤
       liminf (fun n => ∫⁻ z, measurePotential d β (ν n) z ^ 2) atTop := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]:
-a compact set of positive volume carries a probability measure of finite energy. Sketch:
-normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275,
+characterizes compact sets of infinite capacity instead): a compact set of positive volume
+carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`;
+Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`). -/
 theorem exists_probabilityMeasure_energy_lt_top {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
     (hL : IsCompact L) (hvol : 0 < volume L) :
     ∃ ν : Measure (Rd d), IsProbabilityMeasure ν ∧ ν Lᶜ = 0 ∧
       ∫⁻ z, measurePotential d β ν z ^ 2 < ⊤ := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9],
-first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability
-measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of
-finite energy. Sketch: `t ↦ ‖g_β ⋆ ((1-t)μ + tν)‖_2²` is a quadratic with minimum at
-`t = 0`; its derivative there is `2(∫ g_β ⋆ μ · g_β ⋆ ν - W)`, and by Tonelli and
-`g_β(-z) = g_β(z)` the cross term is `∫ g_β ⋆ (g_β ⋆ μ) dν`). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of
+Thm. 9 (p. 264) and the saddle point of Thm. 16(ii) (p. 276; AM Prop. 1.9), first variation:
+if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then
+`W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of finite energy. Sketch:
+`t ↦ ‖g_β ⋆ ((1-t)μ + tν)‖_2²` is a quadratic with minimum at `t = 0`; its derivative there
+is `2(∫ g_β ⋆ μ · g_β ⋆ ν - W)`, and by Tonelli and `g_β(-z) = g_β(z)` the cross term is
+`∫ g_β ⋆ (g_β ⋆ μ) dν`). -/
 theorem energy_le_lintegral_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
     {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
     (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
@@ -1002,10 +1008,12 @@ theorem energy_le_lintegral_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
       ∫⁻ x, ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * measurePotential d β μ z ∂ν := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]:
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii) (p. 276: the
+capacitary potential is `≥ 1` on `A` `C_{k,p}`-a.e., proved by testing against the capacitary
+distribution of a compact subset); here a.e. for Lebesgue measure, which suffices with S3:
 for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L`. Sketch: if
 `E = {x ∈ L : g_β ⋆ (g_β ⋆ μ)(x) < W}` had positive volume, normalized Lebesgue measure on
-`E` has finite energy (S4c) and contradicts S4d). -/
+`E` has finite energy (as in S4c) and contradicts S4d). -/
 theorem le_lintegral_ae_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCompact L)
     {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
     (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
@@ -1016,12 +1024,14 @@ theorem le_lintegral_ae_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL 
   have := @energy_le_lintegral_of_isMin
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]:
-for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on `supp μ`. Sketch: the potential `u` is
-lower semicontinuous, so `u(x₀) > W` at `x₀ ∈ supp μ` gives `u > W + η` on a ball `B` with
-`μ(B) > 0`; since `∫ u dμ = W`, `A = {u ≤ W}` has `μ(A) > 0`; moving mass `t μ|_B` to
-`t μ(B)/μ(A) μ|_A` lowers the energy at first order by `2t(∫_B u dμ - μ(B)/μ(A) ∫_A u dμ)`,
-which is `≥ 2tημ(B) > 0`, contradicting minimality). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to
+Thm. 16 (p. 278; AM Prop. 1.9(iii)): for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on
+`supp μ`. Meyers obtains it by approximation through compact sets and Lemma 1; our own
+argument is a direct variation: the potential `u` is lower semicontinuous, so `u(x₀) > W` at
+`x₀ ∈ supp μ` gives `u > W + η` on a ball `B` with `μ(B) > 0`; since `∫ u dμ = W`,
+`A = {u ≤ W}` has `μ(A) > 0`; moving mass `t μ|_B` to `t μ(B)/μ(A) μ|_A` lowers the energy at
+first order by `2t(∫_B u dμ - μ(B)/μ(A) ∫_A u dμ) ≥ 2tημ(B) > 0`, contradicting
+minimality). -/
 theorem lintegral_le_of_mem_support_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
     {μ : Measure (Rd d)} [IsProbabilityMeasure μ] (hμL : μ Lᶜ = 0)
     (hmin : ∀ ν : Measure (Rd d), IsProbabilityMeasure ν → ν Lᶜ = 0 →
@@ -1031,12 +1041,15 @@ theorem lintegral_le_of_mem_support_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set 
       measurePotential d β μ z ≤ ∫⁻ z, measurePotential d β μ z ^ 2 := by
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman); AM cite
-Meyers 1970 [9] for capacitary distributions (Props. 1.8, 1.9): a compact `L` with
-`|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)`
-with `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence
-(finite infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b;
-`W > 0` as `g_β > 0`; then S4e and S4f). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the
+`c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8), and its properties,
+Thm. 16 and Corollary (pp. 276–278; AM Prop. 1.9), at `p = 2`, `k = g_β`, with the measure
+normalized to mass 1 (Meyers maximizes `‖ν‖_1` subject to `‖g_β ⋆ ν‖_2 ≤ 1`; we minimize
+`‖g_β ⋆ μ‖_2²` over probability measures, the same problem after scaling): a compact `L` with
+`|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)` with
+`g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence (finite
+infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b; `W > 0`
+as `g_β > 0`; then S4e and S4f). -/
 theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCompact L)
     (hvol : 0 < volume L) :
     ∃ (μ : Measure (Rd d)) (W : ℝ≥0∞), IsProbabilityMeasure μ ∧ μ Lᶜ = 0 ∧ 0 < W ∧ W < ⊤ ∧
@@ -1068,15 +1081,19 @@ theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d),
   have := @exists_equilibrium
   sorry
 
-/-- **Subgoal** (Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970
-[9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch:
-`≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j) < ∞`; the minimal-norm test functions
-`h_j` of the closed convex sets `{h ≥ 0 : g_1 ⋆ h ≥ 1 on G_j}` of `L^2` have norms increasing
-to the supremum, and the parallelogram law makes `(h_j)` Cauchy; its limit `h` satisfies
-`g_1 ⋆ h ≥ liminf g_1 ⋆ h_j ≥ 1` on `⋃ G_j` along an a.e. convergent subsequence (Fatou), so
-`h` tests the union). -/
+/-- **Subgoal** (Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives
+`C_{k,p}(A_i) ↑ C_{k,p}(A)`, behind AM Props. 1.4 and 1.10) at `k = g_1`, `p = 2`:
+`B_{1,2}` is continuous along increasing unions. Sketch, following Meyers: `≥` is monotonicity.
+For `≤` assume `L = sup_j B_{1,2}(G_j) < ∞` and take test functions `f_j` for `G_j` with
+`‖f_j‖_2² ≤ B_{1,2}(G_j) + 1/j`. They are bounded in `L^2`, so (Meyers Thm. 5, Banach–Saks)
+convex combinations `h_j` of `{f_i : i ≥ j}`, still test functions for `G_j` as the sets
+increase, converge strongly to some `f ≥ 0` with `‖f‖_2² ≤ L`. By the capacitary Chebyshev
+bound (Meyers Thm. 2: `B_{1,2}{g_1 ⋆ |u| ≥ a} ≤ a^{-2} ‖u‖_2²`) along a fast subsequence
+(Meyers Thm. 4), `g_1 ⋆ h_j → g_1 ⋆ f` uniformly off a set `E` with `B_{1,2}(E) ≤ ε`; so
+`(1 + δ) f` tests `⋃ G_j \ E`, and countable subadditivity gives
+`B_{1,2}(⋃ G_j) ≤ (1 + δ)² L + ε`). -/
 theorem besselCapacity_one_two_iUnion_of_monotone {G : ℕ → Set (Rd d)}
-    (hG : ∀ j, IsOpen (G j)) (hmono : Monotone G) :
+    (hmono : Monotone G) :
     besselCapacity d 1 2 (⋃ j, G j) = ⨆ j, besselCapacity d 1 2 (G j) := by
   sorry
 
@@ -1123,7 +1140,7 @@ theorem IsNull.one_two_of_two_one {S : Set (Rd d)} (h : IsNull d 2 1 S) : IsNull
       _ = ε := by rw [hε']; field_simp
   calc besselCapacity d 1 2 S ≤ besselCapacity d 1 2 G' := mono hSG'
     _ = ⨆ j, besselCapacity d 1 2 (K j) := by
-        rw [← hKU]; exact besselCapacity_one_two_iUnion_of_monotone hKo hKm
+        rw [← hKU]; exact besselCapacity_one_two_iUnion_of_monotone hKm
     _ ≤ Q * besselCapacity d 2 1 G' :=
         iSup_le fun j => (hQ _ (hKo j) (hKb j)).trans (by gcongr; exact mono (hKcl j))
     _ ≤ Q * ε' := by gcongr

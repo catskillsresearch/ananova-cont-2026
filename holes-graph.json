@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:33:51Z",
+ "updated": "2026-12-01T12:40:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 77,
  "counts": {
@@ -3198,7 +3198,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970 [9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch: `≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -3211,7 +3211,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970 [9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch: `≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j) < ∞`; the minimal-norm test functions `h_j` of the closed convex sets `{h ≥ 0 : g_1 ⋆ h ≥ 1 on G_j}` of `L^2` have norms increasing to the supremum, and the parallelogram law makes `(h_j)` Cauchy; its limit `h` satisfies `g_1 ⋆ h ≥ liminf g_1 ⋆ h_j ≥ 1` on `⋃ G_j` along an a.e. convergent subsequence (Fatou), so `h` tests the union).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i) ↑ C_{k,p}(A)`, behind AM Props. 1.4 and 1.10) at `k = g_1`, `p = 2`: `B_{1,2}` is continuous along increasing unions. Sketch, following Meyers: `≥` is monotonicity. For `≤` assume `L = sup_j B_{1,2}(G_j) < ∞` and take test functions `f_j` for `G_j` with `‖f_j‖_2² ≤ B_{1,2}(G_j) + 1/j`. They are bounded in `L^2`, so (Meyers Thm. 5, Banach–Saks) convex combinations `h_j` of `{f_i : i ≥ j}`, still test functions for `G_j` as the sets increase, converge strongly to some `f ≥ 0` with `‖f‖_2² ≤ L`. By the capacitary Chebyshev bound (Meyers Thm. 2: `B_{1,2}{g_1 ⋆ |u| ≥ a} ≤ a^{-2} ‖u‖_2²`) along a fast subsequence (Meyers Thm. 4), `g_1 ⋆ h_j → g_1 ⋆ f` uniformly off a set `E` with `B_{1,2}(E) ≤ ε`; so `(1 + δ) f` tests `⋃ G_j \\ E`, and countable subadditivity gives `B_{1,2}(⋃ G_j) ≤ (1 + δ)² L + ε`).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -3225,15 +3225,15 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.besselCapacity_one_two_iUnion_of_monotone — subgoal of Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970 [9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch: `≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.besselCapacity_one_two_iUnion_of_monotone — subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 8.0,
+    "score": 4.5,
     "tier": "T1",
     "tierName": "trivial",
-    "reason": "51 tokens; 3 binders; cites 0; looks like bookkeeping",
+    "reason": "39 tokens; 2 binders; cites 0; looks like bookkeeping",
     "features": {
-     "tokens": 51,
-     "binders": 3,
+     "tokens": 39,
+     "binders": 2,
      "uses": 0,
      "deep": 0,
      "heavy": [],
@@ -3551,7 +3551,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]: the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -3564,7 +3564,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]: the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so `g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)` for every `z` (portmanteau); then Fatou).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ)` is lower semicontinuous on `𝓜⁺ × 𝓜⁺`): the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so `g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)` for every `z` (portmanteau); then Fatou).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -3578,7 +3578,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.energy_le_liminf — subgoal of Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]: the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.energy_le_liminf — subgoal of Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 27.5,
     "tier": "T2",
@@ -3602,7 +3602,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9], first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -3615,7 +3615,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9], first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of finite energy. Sketch: `t ↦ ‖g_β ⋆ ((1-t)μ + tν)‖_2²` is a quadratic with minimum at `t = 0`; its derivative there is `2(∫ g_β ⋆ μ · g_β ⋆ ν - W)`, and by Tonelli and `g_β(-z) = g_β(z)` the cross term is `∫ g_β ⋆ (g_β ⋆ μ) dν`).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264) and the saddle point of Thm. 16(ii) (p. 276; AM Prop. 1.9), first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of finite energy. Sketch: `t ↦ ‖g_β ⋆ ((1-t)μ + tν)‖_2²` is a quadratic with minimum at `t = 0`; its derivative there is `2(∫ g_β ⋆ μ · g_β ⋆ ν - W)`, and by Tonelli and `g_β(-z) = g_β(z)` the cross term is `∫ g_β ⋆ (g_β ⋆ μ) dν`).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -3629,7 +3629,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.energy_le_lintegral_of_isMin — subgoal of Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9], first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.energy_le_lintegral_of_isMin — subgoal of Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 52.0,
     "tier": "T3",
@@ -3807,7 +3807,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -3820,7 +3820,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman); AM cite Meyers 1970 [9] for capacitary distributions (Props. 1.8, 1.9): a compact `L` with `|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)` with `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence (finite infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b; `W > 0` as `g_β > 0`; then S4e and S4f).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8), and its properties, Thm. 16 and Corollary (pp. 276–278; AM Prop. 1.9), at `p = 2`, `k = g_β`, with the measure normalized to mass 1 (Meyers maximizes `‖ν‖_1` subject to `‖g_β ⋆ ν‖_2 ≤ 1`; we minimize `‖g_β ⋆ μ‖_2²` over probability measures, the same problem after scaling): a compact `L` with `|L| > 0` carries a probability measure `μ` of minimal energy `W = ‖g_β ⋆ μ‖_2² ∈ (0, ∞)` with `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L` and `≤ W` on `supp μ`. Sketch: a minimizing sequence (finite infimum by S4c) has a weakly convergent subsequence (S4a); the limit minimizes by S4b; `W > 0` as `g_β > 0`; then S4e and S4f).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -3845,7 +3845,7 @@
     "Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin"
    ],
-   "detail": "sorry: besselCapacity.exists_equilibrium — subgoal of Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.exists_equilibrium — subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 95.0,
     "tier": "T5",
@@ -4041,7 +4041,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]: a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -4054,7 +4054,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]: a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead): a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -4068,7 +4068,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_probabilityMeasure_energy_lt_top — subgoal of Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]: a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}` (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.exists_probabilityMeasure_energy_lt_top — subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 24.0,
     "tier": "T2",
@@ -4092,7 +4092,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]: probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and the portmanteau theorem keep the limit on `L`",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -4105,7 +4105,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]: probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and the portmanteau theorem keep the limit on `L`).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8): probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov (Meyers: weak compactness of test measures in `𝓛_1⁺`); `L` closed and the portmanteau theorem keep the limit on `L`).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -4119,7 +4119,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact — subgoal of Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]: probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and the portmanteau theorem keep the limit on `L` (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact — subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 31.3,
     "tier": "T2",
@@ -4336,7 +4336,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -4349,7 +4349,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L`. Sketch: if `E = {x ∈ L : g_β ⋆ (g_β ⋆ μ)(x) < W}` had positive volume, normalized Lebesgue measure on `E` has finite energy (S4c) and contradicts S4d).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii) (p. 276: the capacitary potential is `≥ 1` on `A` `C_{k,p}`-a.e., proved by testing against the capacitary distribution of a compact subset); here a.e. for Lebesgue measure, which suffices with S3: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L`. Sketch: if `E = {x ∈ L : g_β ⋆ (g_β ⋆ μ)(x) < W}` had positive volume, normalized Lebesgue measure on `E` has finite energy (as in S4c) and contradicts S4d).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -4366,7 +4366,7 @@
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin"
    ],
-   "detail": "sorry: besselCapacity.le_lintegral_ae_of_isMin — subgoal of Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.le_lintegral_ae_of_isMin — subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 49.7,
     "tier": "T3",
@@ -4508,7 +4508,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii",
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
@@ -4521,7 +4521,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on `supp μ`. Sketch: the potential `u` is lower semicontinuous, so `u(x₀) > W` at `x₀ ∈ supp μ` gives `u > W + η` on a ball `B` with `μ(B) > 0`; since `∫ u dμ = W`, `A = {u ≤ W}` has `μ(A) > 0`; moving mass `t μ|_B` to `t μ(B)/μ(A) μ|_A` lowers the energy at first order by `2t(∫_B u dμ - μ(B)/μ(A) ∫_A u dμ)`, which is `≥ 2tημ(B) > 0`, contradicting minimality).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii)): for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on `supp μ`. Meyers obtains it by approximation through compact sets and Lemma 1; our own argument is a direct variation: the potential `u` is lower semicontinuous, so `u(x₀) > W` at `x₀ ∈ supp μ` gives `u > W + η` on a ball `B` with `μ(B) > 0`; since `∫ u dμ = W`, `A = {u ≤ W}` has `μ(A) > 0`; moving mass `t μ|_B` to `t μ(B)/μ(A) μ|_A` lowers the energy at first order by `2t(∫_B u dμ - μ(B)/μ(A) ∫_A u dμ) ≥ 2tημ(B) > 0`, contradicting minimality).",
    "axioms": [
     "propext",
     "sorryAx",
@@ -4535,7 +4535,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lintegral_le_of_mem_support_of_isMin — subgoal of Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: besselCapacity.lintegral_le_of_mem_support_of_isMin — subgoal of Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 44.5,
     "tier": "T3",

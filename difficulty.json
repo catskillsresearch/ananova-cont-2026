@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:33:51Z",
+ "updated": "2026-12-01T12:40:20Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -20,13 +20,13 @@
  "open": [
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone",
-   "score": 8.0,
+   "score": 4.5,
    "tier": "T1",
    "tierName": "trivial",
-   "reason": "51 tokens; 3 binders; cites 0; looks like bookkeeping",
+   "reason": "39 tokens; 2 binders; cites 0; looks like bookkeeping",
    "features": {
-    "tokens": 51,
-    "binders": 3,
+    "tokens": 39,
+    "binders": 2,
     "uses": 0,
     "deep": 0,
     "heavy": [],
@@ -34,7 +34,7 @@
     "assembly": false,
     "light": true
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S6, our own argument; replaces the cited Meyers 1970 [9] Props. 1.4, 1.10: `B_{1,2}` is continuous along increasing unions of open sets. Sketch: `≥` is monotonicity. For `≤` assume `sup_j B_{1,2}(G_j"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_weakGradient_potential_one",
@@ -70,7 +70,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4c, our own argument; AM cite Meyers 1970 [9]: a compact set of positive volume carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`; Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one",
@@ -124,7 +124,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4b, our own argument; AM cite Meyers 1970 [9]: the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for weak convergence. Sketch: `y ↦ g_β(z - y"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_exhaustion",
@@ -160,7 +160,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4a, our own argument; AM cite Meyers 1970 [9]: probability measures carried by a compact set `L` are sequentially compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov; `L` closed and the portmanteau theorem keep the limit on `L`"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -214,7 +214,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4f, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -306,7 +306,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, our own argument; AM cite Meyers 1970 [9], first variation: if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then `W ≤ ∫ g_β ⋆ (g_β ⋆ μ"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -932,7 +932,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, our own argument; AM cite Meyers 1970 [9]: for an energy minimizer, `g_β ⋆ (g_β ⋆ μ"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
@@ -1413,7 +1413,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S4, our own argument (Gauss–Frostman"
+   "paper": "subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
