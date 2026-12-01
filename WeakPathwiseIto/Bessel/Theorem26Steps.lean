@@ -1326,6 +1326,38 @@ theorem mul_sign_real (t : ℝ) : t * ((SignType.sign t : SignType) : ℝ) = |t|
   · simp
   · simp [sign_pos h, abs_of_pos h]
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8e: `∫_{ℝ^d} |x_1| e^{-π|x|²} dx = 1/π`
+(product structure, T2.4c8a)). -/
+theorem integral_abs_coord_gaussian {d : ℕ} (hd : 0 < d) :
+    ∫ x : Rd d, |x ⟨0, hd⟩| * Real.exp (-Real.pi * ‖x‖ ^ 2) = 1 / Real.pi := by
+  obtain ⟨n, rfl⟩ : ∃ n, d = n + 1 := ⟨d - 1, by omega⟩
+  set f : Fin (n + 1) → ℝ → ℝ := fun i t =>
+    (if i = 0 then |t| else 1) * Real.exp (-Real.pi * t ^ 2) with hf
+  have hpt : ∀ y : Fin (n + 1) → ℝ, ∏ i, f i (y i) =
+      |y 0| * Real.exp (-Real.pi * ∑ i, y i ^ 2) := by
+    intro y
+    rw [Finset.prod_mul_distrib, Finset.mul_sum, Real.exp_sum]
+    congr 1
+    rw [Fin.prod_univ_succ]
+    simp
+  have hmp := (PiLp.volume_preserving_ofLp (ι := Fin (n + 1)))
+  calc ∫ x : Rd (n + 1), |x ⟨0, hd⟩| * Real.exp (-Real.pi * ‖x‖ ^ 2)
+      = ∫ x : Rd (n + 1), (fun y : Fin (n + 1) → ℝ => ∏ i, f i (y i)) (WithLp.ofLp x) := by
+        congr 1 with x
+        simp only []
+        rw [hpt, EuclideanSpace.real_norm_sq_eq]
+        rfl
+    _ = ∫ y : Fin (n + 1) → ℝ, ∏ i, f i (y i) :=
+        hmp.integral_comp (MeasurableEquiv.toLp 2 (Fin (n + 1) → ℝ)).symm.measurableEmbedding
+          (fun y : Fin (n + 1) → ℝ => ∏ i, f i (y i))
+    _ = ∏ i, ∫ t, f i t := integral_fintype_prod_eq_prod f
+    _ = 1 / Real.pi := by
+        rw [Fin.prod_univ_succ]
+        simp only [hf, Fin.succ_ne_zero, ↓reduceIte, one_mul]
+        rw [integral_abs_mul_gaussian, integral_gaussian, div_self Real.pi_pos.ne',
+          Real.sqrt_one]
+        simp
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
