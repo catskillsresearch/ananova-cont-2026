@@ -4480,13 +4480,113 @@ with `η r^{d-2} < ∫_{B(x,r)} h^p ≤ m`; the Vitali cover H2e gives `5×` bal
 `≤ 5 (m/η)^{1/(d-2)}` with `∑ (5r)^{d-2} ≤ 5^{d-2} m / η`, and H2f concludes as `m → 0`. -/
 theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}
     (h : IsNull d 2 (ENNReal.ofReal p) S) : μH[(d : ℝ) - 2] S = 0 := by
-  have := @besselKernel_two_le_rpow
-  have := @lintegral_far_le
-  have := @lintegral_closedBall_le_holder
-  have := @lintegral_potential_two_le_of_balls
-  have := @exists_disjoint_cover
-  have := @hausdorffMeasure_eq_zero_of_covers
-  sorry
+  have hd3 : (3 : ℝ) ≤ d := by exact_mod_cast hd
+  have hp0 : 0 < p := by linarith
+  set s : ℝ := (d : ℝ) - 2 with hsdef
+  have hs : 0 < s := by rw [hsdef]; linarith
+  obtain ⟨K, A, hK, hA, hpot⟩ := lintegral_potential_two_le_of_balls hd hp
+  refine hausdorffMeasure_eq_zero_of_covers hs fun ε hε R hR => ?_
+  set a : ℝ := 1 / (3 * (K.toReal + 1)) with hadef
+  have ha0 : 0 < a := by positivity
+  have hKa : K.toReal * a ≤ 1 / 3 := by
+    have hK0 := ENNReal.toReal_nonneg (a := K)
+    rw [hadef, mul_one_div, div_le_iff₀ (by positivity)]
+    linarith
+  set b : ℝ := 1 / (3 * (A.toReal + 1)) with hbdef
+  have hb0 : 0 < b := by positivity
+  have hAb : A.toReal * b ≤ 1 / 3 := by
+    have hA0 := ENNReal.toReal_nonneg (a := A)
+    rw [hbdef, mul_one_div, div_le_iff₀ (by positivity)]
+    linarith
+  set η0 : ℝ := a ^ p with hη0def
+  have hη0 : 0 < η0 := by positivity
+  set η : ℝ≥0∞ := ENNReal.ofReal η0 with hηdef
+  have hηp : η ^ (1 / p) = ENNReal.ofReal a := by
+    rw [hηdef, ENNReal.ofReal_rpow_of_nonneg hη0.le (by positivity), hη0def,
+      ← Real.rpow_mul ha0.le, mul_one_div_cancel hp0.ne', Real.rpow_one]
+  set m : ℝ := min (b ^ p) (min (η0 * (R / 5) ^ s) (η0 * ε / 5 ^ s)) with hmdef
+  have hm0 : 0 < m := lt_min (by positivity) (lt_min (by positivity) (by positivity))
+  have hlt : besselCapacity d 2 (ENNReal.ofReal p) S < ENNReal.ofReal m := by
+    rw [show besselCapacity d 2 (ENNReal.ofReal p) S = 0 from h]
+    exact ENNReal.ofReal_pos.2 hm0
+  obtain ⟨g, hg, hg0, hgS, hgm⟩ : ∃ g : Rd d → ℝ, Measurable g ∧ 0 ≤ g ∧
+      (∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 2 g x) ∧
+      eLpNorm g (ENNReal.ofReal p) volume ^ (ENNReal.ofReal p).toReal < ENNReal.ofReal m := by
+    simp only [besselCapacity, iInf_lt_iff] at hlt
+    obtain ⟨g, hg, hg0, hgS, hgm⟩ := hlt
+    exact ⟨g, hg, hg0, hgS, hgm⟩
+  rw [eLpNorm_rpow_eq (by rw [ENNReal.toReal_ofReal hp0.le]; exact hp0) hg,
+    ENNReal.toReal_ofReal hp0.le] at hgm
+  set F : Rd d → ℝ≥0∞ := fun y => ENNReal.ofReal (g y) ^ p with hF
+  have hFeq : ∫⁻ y, ‖g y‖ₑ ^ p = ∫⁻ y, F y := by
+    congr 1
+    ext y
+    rw [hF, Real.enorm_eq_ofReal (hg0 y)]
+  rw [hFeq] at hgm
+  have hfm : Measurable fun y => ENNReal.ofReal (g y) := ENNReal.measurable_ofReal.comp hg
+  have hex : ∀ x, ∃ k : ℕ, x ∈ S → η * ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ s) <
+      ∫⁻ y in Metric.closedBall x ((1 / 2 : ℝ) ^ k), F y := by
+    intro x
+    by_contra hcon
+    push_neg at hcon
+    obtain ⟨hxS, -⟩ := hcon 0
+    have h1 := hgS x hxS
+    have h2 := hpot _ hfm x η fun k => (hcon k).2
+    rw [BesselSpace.nonnegPotential, if_neg two_ne_zero] at h1
+    have hK' : K * η ^ (1 / p) ≤ ENNReal.ofReal (1 / 3) := by
+      rw [hηp, ← ENNReal.ofReal_toReal hK, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg]
+      exact ENNReal.ofReal_le_ofReal hKa
+    have hA' : A * (∫⁻ y, F y) ^ (1 / p) ≤ ENNReal.ofReal (1 / 3) := by
+      calc A * (∫⁻ y, F y) ^ (1 / p) ≤ A * ENNReal.ofReal (b ^ p) ^ (1 / p) := by
+            gcongr
+            exact hgm.le.trans (ENNReal.ofReal_le_ofReal (min_le_left _ _))
+        _ = ENNReal.ofReal (A.toReal * b) := by
+            rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity),
+              ← Real.rpow_mul hb0.le, mul_one_div_cancel hp0.ne', Real.rpow_one,
+              ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hA]
+        _ ≤ ENNReal.ofReal (1 / 3) := ENNReal.ofReal_le_ofReal hAb
+    have h3 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (1 / 3 + 1 / 3) := by
+      rw [ENNReal.ofReal_add (by norm_num) (by norm_num)]
+      exact h1.trans (h2.trans (add_le_add hK' hA'))
+    rw [← ENNReal.ofReal_one, ENNReal.ofReal_le_ofReal_iff (by norm_num)] at h3
+    norm_num at h3
+  choose k hk using hex
+  set r : Rd d → ℝ := fun x => (1 / 2 : ℝ) ^ k x with hrdef
+  have hr0 : ∀ x, 0 < r x := fun x => by positivity
+  have hrR : ∀ x ∈ S, r x ≤ R / 5 := by
+    intro x hx
+    by_contra hcon
+    push_neg at hcon
+    have h1 : η * ENNReal.ofReal (r x ^ s) < ∫⁻ y in Metric.closedBall x (r x), F y := hk x hx
+    have h2 : ∫⁻ y in Metric.closedBall x (r x), F y ≤ ∫⁻ y, F y := setLIntegral_le_lintegral _ _
+    have h3 : ENNReal.ofReal m ≤ η * ENNReal.ofReal (r x ^ s) := by
+      rw [hηdef, ← ENNReal.ofReal_mul hη0.le]
+      apply ENNReal.ofReal_le_ofReal
+      calc m ≤ η0 * (R / 5) ^ s := (min_le_right _ _).trans (min_le_left _ _)
+        _ ≤ η0 * r x ^ s := by gcongr
+    exact absurd (h3.trans_lt (h1.trans_le (h2.trans hgm.le))) (lt_irrefl _)
+  obtain ⟨u, huS, hu, hcov, hsum⟩ := exists_disjoint_cover (F := F) (r := r) (R := R) (s := s)
+    (η := η) (fun x hx => ⟨hr0 x, (hrR x hx).trans (by linarith)⟩) (fun x hx => (hk x hx).le)
+  refine ⟨u, fun x => 5 * r x, hu, fun x hx => ⟨by linarith [hr0 x],
+    by linarith [hrR x (huS hx)]⟩, hcov, ?_⟩
+  have hT : ∑' x : u, ENNReal.ofReal (r x ^ s) ≤ ENNReal.ofReal (m / η0) := by
+    rw [ENNReal.ofReal_div_of_pos hη0, ENNReal.le_div_iff_mul_le
+      (Or.inl (ENNReal.ofReal_pos.2 hη0).ne') (Or.inl ENNReal.ofReal_ne_top), mul_comm]
+    exact hsum.trans hgm.le
+  calc ∑' x : u, ENNReal.ofReal ((5 * r x) ^ s)
+      = ENNReal.ofReal (5 ^ s) * ∑' x : u, ENNReal.ofReal (r x ^ s) := by
+        rw [← ENNReal.tsum_mul_left]
+        congr 1
+        ext x
+        rw [Real.mul_rpow (by norm_num) (hr0 x).le, ENNReal.ofReal_mul (by positivity)]
+    _ ≤ ENNReal.ofReal (5 ^ s) * ENNReal.ofReal (m / η0) := by gcongr
+    _ = ENNReal.ofReal (5 ^ s * (m / η0)) := (ENNReal.ofReal_mul (by positivity)).symm
+    _ ≤ ENNReal.ofReal ε := by
+        apply ENNReal.ofReal_le_ofReal
+        have hm : m ≤ η0 * ε / 5 ^ s := (min_le_right _ _).trans (min_le_right _ _)
+        rw [le_div_iff₀ (by positivity)] at hm
+        rw [mul_div_assoc', div_le_iff₀ hη0]
+        linarith
 
 /-- **Subgoal** (Appendix C proof of Theorem 5.2, [AM71]). Inclusion of exceptional classes
 [AM71, Thm. 1], as used in Appendix C:

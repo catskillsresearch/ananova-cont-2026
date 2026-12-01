@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:46:28Z  
-**`sorry` occurrences:** 51 · 24 open · 35 blocked · 1130 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 24, 'blocked': 27, 'provisional': 3, 'done': 1048} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:49:26Z  
+**`sorry` occurrences:** 50 · 24 open · 34 blocked · 1131 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 8, 'done': 82} · subgoals {'open': 24, 'blocked': 26, 'provisional': 3, 'done': 1049} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -98,7 +98,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Basic.Partition::Partition.t_mem` | subgoal of Section 3 partitions | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.IsNull.iUnion` | subgoal of Definition 2.7, countable unions | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one` | subgoal of Lemma B.1 proof, [AM71] | 0 |
-| blocked | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Appendix C proof of Theorem 5.2, [AM71] | 1 |
+| open | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Appendix C proof of Theorem 5.2, [AM71] | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero` | subgoal of Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le` | subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two` | subgoal of Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2 | 0 |
@@ -135,7 +135,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy` | subgoal of Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers` | subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice` | subgoal of Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d | 0 |
@@ -1175,7 +1175,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 2 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 1 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

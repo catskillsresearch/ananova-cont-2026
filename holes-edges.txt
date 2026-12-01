@@ -951,7 +951,6 @@ Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le -uses-> Bessel.Besse
 Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero
 Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel
 Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls
 Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low
@@ -975,7 +974,6 @@ Bessel.BesselCapacity::besselCapacity.exists_cone_partition -uses-> Bessel.Besse
 Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null -uses-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
 Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.exists_equilibrium -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.exists_equilibrium -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.exists_exhaustion -hard-> Bessel.BesselCapacity
@@ -997,7 +995,6 @@ Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCom
 Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
 Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum -hard-> Bessel.BesselCapacity
@@ -1036,12 +1033,10 @@ Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq -uses-> Bess
 Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low
 Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne
 Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_far_le -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.lintegral_far_le -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.lintegral_far_le -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls
 Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
@@ -1049,7 +1044,6 @@ Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support -h
 Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls -uses-> Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p
 Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le -uses-> Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae
