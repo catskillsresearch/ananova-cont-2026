@@ -93,7 +93,12 @@ Sketch: `x` in every neighbourhood has `infDist x K ≤ 1/(n+1)` for all `n`, so
 `infDist x K = 0` and `x ∈ closure K = K`. -/
 theorem iInter_cthickening_eq {K : Set (Rd d)} (hK : IsClosed K) :
     ⋂ n : ℕ, Metric.cthickening (1 / ((n : ℝ) + 1)) K = K := by
-  sorry
+  refine Subset.antisymm (fun x hx => ?_) (subset_iInter fun n => Metric.self_subset_cthickening K)
+  rw [← hK.closure_eq, Metric.closure_eq_iInter_cthickening]
+  refine mem_iInter₂.2 fun δ hδ => ?_
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hδ
+  exact Metric.cthickening_mono hn.le K (mem_iInter.1 hx n)
+
 
 /-- **Subgoal** (P2.3; P2.1, P2.2a–c): a compact `K` with `B_{1,2}(K) ≠ 0` carries, on each
 neighbourhood `K_n = cthickening (1/(n+1)) K`, a probability measure of energy at most
