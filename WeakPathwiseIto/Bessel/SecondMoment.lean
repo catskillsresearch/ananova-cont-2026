@@ -76,7 +76,19 @@ theorem heatKernel_ge {s t R : ℝ} (hs : 0 < s) (hst : s ≤ t) (htT : t ≤ T)
 and `(2πt)^{-d/2} ≤ (2πs)^{-d/2}`. -/
 theorem heatKernel_le {s t : ℝ} (hs : 0 < s) (hst : s ≤ t) (w : Rd d) :
     heatKernel d t w ≤ (2 * Real.pi * s) ^ (-(d : ℝ) / 2) := by
-  sorry
+  have ht : 0 < t := hs.trans_le hst
+  unfold heatKernel
+  have h1 : (2 * Real.pi * t) ^ (-(d : ℝ) / 2) ≤ (2 * Real.pi * s) ^ (-(d : ℝ) / 2) :=
+    Real.rpow_le_rpow_of_nonpos (by positivity) (by gcongr)
+      (by have : (0 : ℝ) ≤ d := Nat.cast_nonneg d; linarith)
+  have h2 : Real.exp (-‖w‖ ^ 2 / (2 * t)) ≤ 1 :=
+    Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg ‖w‖])
+      (by positivity))
+  calc (2 * Real.pi * t) ^ (-(d : ℝ) / 2) * Real.exp (-‖w‖ ^ 2 / (2 * t))
+      ≤ (2 * Real.pi * t) ^ (-(d : ℝ) / 2) * 1 :=
+        mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ ≤ _ := by rw [mul_one]; exact h1
+
 
 /-- **Subgoal** (P3.1c; MP5; subordination): off the origin,
 `g_2(w) = ∫_0^∞ ½ e^{-r/2} p_r(w) dr`. Sketch: substitute `δ = 2πr` in the defining integral of
