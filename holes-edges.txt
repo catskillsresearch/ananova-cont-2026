@@ -117,6 +117,7 @@ Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Appendix.HeatKernel -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -248,6 +249,7 @@ Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Appendix.LemmaB1 -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -2697,6 +2699,7 @@ Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.cell_le
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.GeometricMeshDecay -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -2963,6 +2966,7 @@ Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.cell_le
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.IsLocalItoIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -3027,6 +3031,7 @@ Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -3110,6 +3115,7 @@ Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.tendsto_eleme
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid
 Main.ItoL2Theory::itoL2.dyadicGrid_props -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid_props -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
+Main.ItoL2Theory::itoL2.dyadicGrid_props -uses-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
 Main.ItoL2Theory::itoL2.eLpNorm_two_sq -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
@@ -3138,8 +3144,10 @@ Main.ItoL2Theory::itoL2.exists_martingale_sample -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_martingale_sample -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le
 Main.ItoL2Theory::itoL2.exists_merge_grid -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_merge_grid -uses-> Main.ItoL2Theory::itoL2.exists_elementary_sub
+Main.ItoL2Theory::itoL2.exists_merge_grid -uses-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.ItoL2Theory::itoL2.exists_refine_elementary -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_refine_elementary -uses-> Main.ItoL2Theory::itoL2.exists_elementary_sub
+Main.ItoL2Theory::itoL2.exists_refine_elementary -uses-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_truncated_elementary -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_truncated_elementary -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
@@ -3289,6 +3297,7 @@ Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_s
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.ItoRiemannSum -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -3352,6 +3361,7 @@ Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_su
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.PartitionEta -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -3479,6 +3489,7 @@ Main.Proposition53Proof::proposition_5_3.bdg_two -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.bdg_two -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped
 Main.Proposition53Proof::proposition_5_3.bdg_two -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
 Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid -hard-> Main.Proposition53Proof
+Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid -uses-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -uses-> Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub
 Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le
@@ -3488,6 +3499,7 @@ Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq -uses-> Main.
 Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top -uses-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
+Main.Proposition53Proof::proposition_5_3.exists_fine_elementary -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.exists_glued -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.exists_glued -uses-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
 Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz -uses-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
@@ -3683,6 +3695,7 @@ Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.Proposition53Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -4294,6 +4307,7 @@ Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.Theorem51Steps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -4665,6 +4679,7 @@ Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.cell_le
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Main.Theorem52PathSteps -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -5586,6 +5601,7 @@ Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Smooth.FollmerIntegral -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -6119,6 +6135,7 @@ Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Sobolev.IsWeakGradient -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
@@ -7013,6 +7030,7 @@ Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top
+Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_fine_elementary
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_glued
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz
 Sobolev.MemWLoc -hard-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral

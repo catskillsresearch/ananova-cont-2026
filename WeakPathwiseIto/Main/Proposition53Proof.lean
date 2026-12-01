@@ -800,6 +800,39 @@ theorem tendsto_lintegral_exitTime_window (x : Rd d) (R : ℝ) {t : ℝ}
       rw [ite_eq_right_iff.2 fun h => absurd h.1 hu]
 
 
+/-- **Subgoal** (P53.Cd, approximations with vanishing mesh): an `L²` integral on `[0, t]` has
+approximating adapted elementary integrands whose `n`-th grid has mesh `≤ t / 2^n`. -/
+theorem exists_fine_elementary (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
+    (ht : 0 ≤ t) {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I) :
+    ∃ (k : ℕ → ℕ) (s : ∀ n, Fin (k n + 1) → ℝ)
+      (ξ : ∀ n, Fin (k n) → CanonicalWienerSpace d T → Rd d),
+      (∀ n, Monotone (s n) ∧ s n 0 = 0 ∧ s n (Fin.last (k n)) = t) ∧
+      (∀ n j, Measurable[IsItoIntegral.naturalSigma d T (s n j.castSucc)] (ξ n j)) ∧
+      (∀ n j, MemLp (ξ n j) 2 (CanonicalWienerSpace.P (T := T) x)) ∧
+      (∀ n (i : Fin (k n)), s n i.succ - s n i.castSucc ≤ t / 2 ^ n) ∧
+      Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+          ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
+          ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) ∧
+      Tendsto (fun n => eLpNorm (IsItoIntegral.elementaryIntegral (s n) (ξ n) - I) 2
+          (CanonicalWienerSpace.P (T := T) x)) atTop (𝓝 0) := by
+  obtain ⟨-, -, -, k, s, ξ, hs, hξ, hξ2, hD, hL⟩ := hI
+  -- merge each grid with the `n`-th dyadic grid and refine
+  choose k'' s'' hm h0 hl hsub hsubd using fun n =>
+    itoL2.exists_merge_grid (hs n).1 (hs n).2.1 (hs n).2.2 (itoL2.dyadicGrid_props ht n).1
+      (itoL2.dyadicGrid_props ht n).2.1 (itoL2.dyadicGrid_props ht n).2.2
+  choose ξ'' hξ'' hξ2'' hInt hVal using fun n =>
+    itoL2.exists_refine_elementary x (hs n).1 (hs n).2.1 (hs n).2.2 (hm n) (h0 n) (hl n)
+      (hsub n) (hξ n) (hξ2 n)
+  refine ⟨k'', s'', ξ'', fun n => ⟨hm n, h0 n, hl n⟩, hξ'', hξ2'', fun n i =>
+    cell_le_of_sub_dyadicGrid ht n (hm n) (h0 n) (hl n) (hsubd n) i, ?_, ?_⟩
+  · refine hD.congr fun n => ?_
+    simp only [hVal]
+  · refine hL.congr fun n => ?_
+    congr 1
+    funext ω
+    simp only [Pi.sub_apply, hInt]
+
+
 /-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
 `u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
 and use `{t ≤ τ_R} ∈ 𝓕_t`). -/
