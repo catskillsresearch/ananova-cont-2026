@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:52:29Z",
+ "updated": "2026-12-01T07:53:02Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 94,
+ "sorryCount": 93,
  "counts": {
-  "open": 30,
+  "open": 29,
   "blocked": 74,
   "provisional": 18,
-  "done": 943
+  "done": 944
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 29,
   "blocked": 64,
   "provisional": 8,
-  "done": 865
+  "done": 866
  },
  "untagged": [],
  "legend": {
@@ -19291,15 +19291,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 72.5,
+    "score": 71.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5; 9 more unfinished underneath",
+    "reason": "120 tokens; 6 binders; cites 5; 8 more unfinished underneath",
     "features": {
      "tokens": 120,
      "binders": 6,
      "uses": 5,
-     "deep": 9,
+     "deep": 8,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -19538,12 +19538,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 59 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 58 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 59,
+     "deep": 58,
      "heavy": [
       "Itô integral"
      ],
@@ -19920,7 +19920,7 @@
    "sectionTitle": "§5 Main results",
    "paper": "Proposition 5.3 proof steps C–E (per the paper)",
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 20,
+   "sorryCount": 19,
    "holes": [
     "bdg_two",
     "exists_polar_E1",
@@ -19932,7 +19932,6 @@
     "measurableSet_le_exitTime_prod",
     "isProgressive_stoppedIntegrand_of",
     "isProgressive_stoppedIntegrand",
-    "isL2ItoIntegral_sub",
     "ae_eq_zero_of_eq_zero_before_exitTime",
     "ae_stopped_consistent",
     "exists_isLocalItoIntegral",
@@ -20038,7 +20037,6 @@
     "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of",
     "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat",
@@ -20051,7 +20049,7 @@
     "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "20 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, isL2ItoIntegral_sub, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
+   "detail": "19 sorry: bdg_two, exists_polar_E1, lintegral_stopped_le_potential, le_exitTime_iff_rat, measurableSet_le_exitTime, measurableSet_le_exitTime_of_nonneg, measurable_min_exitTime, measurableSet_le_exitTime_prod, isProgressive_stoppedIntegrand_of, isProgressive_stoppedIntegrand, ae_eq_zero_of_eq_zero_before_exitTime, ae_stopped_consistent, exists_isLocalItoIntegral, isL2ItoIntegral_itoRiemannSum_of_lipschitz, lintegral_lipschitz_comp_sub_le, lintegral_sup_itoRiemannSum_sub_le, ae_tendsto_sup_itoRiemannSum_sub, ae_tendsto_sup_stopped, ae_stopped_eq_sub"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
@@ -20306,7 +20304,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_consistent — subgoal of P53.C, consistency of the stopped integrals (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -20376,7 +20373,6 @@
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Theorem52PathSteps"
    ],
    "detail": "sorry: proposition_5_3.ae_stopped_eq_sub — subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -20455,15 +20451,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub — subgoal of P53.D, Tonelli for `S_n^m` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 85.8,
+    "score": 84.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "101 tokens; 3 binders; cites 7; 3 more unfinished underneath; heavy: BDG",
+    "reason": "101 tokens; 3 binders; cites 7; 2 more unfinished underneath; heavy: BDG",
     "features": {
      "tokens": 101,
      "binders": 3,
      "uses": 7,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "BDG"
      ],
@@ -20968,15 +20964,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_isLocalItoIntegral — subgoal of P53.C, the local Itô integral `J` (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 90.2,
+    "score": 88.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "73 tokens; 4 binders; cites 5; 8 more unfinished underneath; heavy: Itô integral",
+    "reason": "73 tokens; 4 binders; cites 5; 7 more unfinished underneath; heavy: Itô integral",
     "features": {
      "tokens": 73,
      "binders": 4,
      "uses": 5,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "Itô integral"
      ],
@@ -21357,10 +21353,8 @@
    "parentGoal": "Main.Proposition53Proof",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Proof.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.isL2ItoIntegral_sub"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -21369,11 +21363,10 @@
    "doc": "**Subgoal** (P53.C, linearity of the `L²` Itô integral): `I - I'` is the integral of `H - H'`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -21390,30 +21383,8 @@
     "Sobolev.IsWeakGradient",
     "Sobolev.MemWLoc"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: proposition_5_3.isL2ItoIntegral_sub — subgoal of P53.C, linearity of the `L²` Itô integral (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 59.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "85 tokens; 1 binders; cites 1; heavy: Itô integral",
-    "features": {
-     "tokens": 85,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [
-      "Itô integral"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: proposition_5_3.isL2ItoIntegral_sub — subgoal of P53.C, linearity of the `L²` Itô integral (in Main.Proposition53Proof) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta",
@@ -22464,7 +22435,6 @@
     "Main.ItoL2Theory",
     "Main.Proposition53Proof::proposition_5_3.bdg_two",
     "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub",
     "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le",
     "Main.Theorem52PathSteps"
    ],
@@ -92116,7 +92086,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 8,
-   "T4": 20,
+   "T4": 19,
    "T5": 2
   },
   "blocked": {

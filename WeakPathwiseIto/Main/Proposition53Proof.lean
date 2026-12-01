@@ -469,7 +469,7 @@ theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T 
     (ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (hI' : IsL2ItoIntegral x H' t I') :
     IsL2ItoIntegral x (fun u ω => H u ω - H' u ω) t (I - I') := by
-  sorry
+  exact itoL2.isL2ItoIntegral_sub x hI hI'
 
 /-- **Subgoal** (P53.C, local property of the `L²` integral at `τ_R`): if `H(u) = 0` whenever
 `u ≤ τ_R`, then `I(t) = 0` almost surely on `{t ≤ τ_R}` (approximate by elementary integrands
