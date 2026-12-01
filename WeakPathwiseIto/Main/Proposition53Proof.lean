@@ -432,8 +432,7 @@ theorem measurable_path_prod {r : ℝ} (hr : 0 ≤ r) :
 progressive (compose the jointly measurable `measurable_path_prod` with `G`). -/
 theorem isProgressive_comp_path_of_measurable {G : Rd d → Rd d} (hG : Measurable G) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => G (CanonicalWienerSpace.path ω u)) := by
-  have := @measurable_path_prod
-  sorry
+  exact fun _ hr => hG.comp (measurable_path_prod hr)
 
 /-- **Subgoal** (P53.C, stopping at `τ_R` preserves progressivity): if `H` is progressive, so is
 `1_{u ≤ τ_R} H(u)`, a piecewise function on the set of `measurableSet_le_exitTime_prod`. -/
