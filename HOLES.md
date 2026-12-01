@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:00:23Z  
-**`sorry` occurrences:** 116 · 38 open · 90 blocked · 912 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 38, 'blocked': 78, 'provisional': 9, 'done': 835} · 12 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:05:12Z  
+**`sorry` occurrences:** 116 · 38 open · 90 blocked · 913 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 12, 'provisional': 9, 'done': 77} · subgoals {'open': 38, 'blocked': 78, 'provisional': 9, 'done': 836} · 12 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -648,6 +648,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero` | subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample` | subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample` | subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` | 0 |
+| done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top` | subgoal of Remark 5.4 not implied, N6.4a: for `c > 0`, `∫ |∇²F(z | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near` | subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0` | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail` | subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ | 0 |
 | done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample` | subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0` | 0 |

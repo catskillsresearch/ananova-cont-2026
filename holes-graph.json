@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:00:23Z",
+ "updated": "2026-12-01T07:05:12Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 116,
  "counts": {
   "open": 38,
   "blocked": 90,
   "provisional": 18,
-  "done": 912
+  "done": 913
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 38,
   "blocked": 78,
   "provisional": 9,
-  "done": 835
+  "done": 836
  },
  "untagged": [],
  "legend": {
@@ -25949,7 +25949,7 @@
    ],
    "declKinds": {
     "def": 2,
-    "theorem": 36
+    "theorem": 37
    },
    "paperGoal": false,
    "verified": false,
@@ -25974,6 +25974,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
     "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
@@ -26751,6 +26752,46 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.isWeakHessian_counterexample — subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "label": "lintegral_hessian_mul_tail_lt_top",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 not implied, N6.4a: for `c > 0`, `∫ |∇²F(z",
+   "parentGoal": "Main.Remark54NotImplied",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 not implied, N6.4a: for `c > 0`, `∫ |∇²F(z)|^p ∫_{|w - z| ≥ |z|/c} |w - z|^{-(d + sp)} dw dz < ∞`, by N1.4 with `σ = sp = 3/4`, N6.1 and `|z|^{-9 - 3/4}` integrable on `B_3` (N1.2)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.IsWeakHessian",
+    "Sobolev.MemW",
+    "Sobolev.MemW2Plus",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top — subgoal of Remark 5.4 not implied, N6.4a: for `c > 0`, `∫ |∇²F(z (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
@@ -60950,6 +60991,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
    "kind": "uses"
   },
@@ -61179,6 +61225,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "to": "Main.Remark54NotImplied",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "to": "Main.Remark54NotImplied",
    "kind": "subgoal"
@@ -61196,6 +61247,11 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "uses"
   },
   {
@@ -61371,6 +61427,11 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "uses"
   },
   {
@@ -67385,6 +67446,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "kind": "hard"
   },
@@ -71690,6 +71756,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "kind": "hard"
   },
@@ -72296,6 +72367,11 @@
   {
    "from": "Sobolev.IsWeakHessian",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakHessian",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "hard"
   },
   {
@@ -74325,6 +74401,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "kind": "hard"
   },
@@ -75146,6 +75227,11 @@
   {
    "from": "Sobolev.MemW2Plus",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2Plus",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "hard"
   },
   {
@@ -76301,6 +76387,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "hard"
   },
   {
@@ -77921,6 +78012,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "hard"
   },
   {
@@ -80476,6 +80572,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
    "kind": "hard"
   },
   {
@@ -87419,12 +87520,20 @@
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top",
+   "to": "Main.Remark54NotImplied"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
@@ -87497,6 +87606,10 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top"
+  },
+  {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",

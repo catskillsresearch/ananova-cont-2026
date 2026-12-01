@@ -157,7 +157,8 @@ theorem lintegral_kernel_tail {d : ℕ} (hd : 0 < d) {σ : ℝ} (hσ : 0 < σ) :
           simp only [hGdef, hgdef, indicator_of_notMem hmem]
           exact zero_le
     _ = ENNReal.ofReal ρ ^ (-σ) * ∫⁻ y, k y := by
-        rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_ne_zero hρE0 ENNReal.ofReal_ne_top), ← mul_assoc]
+        rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_ne_zero hρE0 ENNReal.ofReal_ne_top),
+          ← mul_assoc]
         · congr 1
           rw [abs_of_pos (by positivity), inv_pow, inv_inv, ENNReal.ofReal_pow hρ.le,
             ← ENNReal.rpow_natCast, ← ENNReal.rpow_add _ _ hρE0 ENNReal.ofReal_ne_top]
@@ -191,7 +192,8 @@ theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
     simp [Real.zero_rpow hβ.ne']
   have hint : IntegrableOn (fun h : Rd d => ‖h‖ ^ (β - d)) (Metric.ball 0 ρ) := by
     rw [integrableOn_fun_norm_addHaar (volume : Measure (Rd d)) (f := fun y => y ^ (β - d))]
-    refine (((intervalIntegral.integrableOn_Ioo_rpow_iff hρ).2 (by linarith : -1 < β - 1))).congr_fun
+    refine (((intervalIntegral.integrableOn_Ioo_rpow_iff hρ).2
+      (by linarith : -1 < β - 1))).congr_fun
       (fun y hy => ?_) measurableSet_Ioo
     rw [hdim, smul_eq_mul, ← Real.rpow_natCast, ← Real.rpow_add hy.1]
     congr 1; rw [Nat.cast_sub hd]; push_cast; ring
@@ -327,7 +329,8 @@ theorem counterexample_eq_of_lt_one {x : Rd 10} (hx : ‖x‖ < 1) :
 /-- **Subgoal** (Remark 5.4 not implied, N3.2: `F = 0` off `B_2`). -/
 theorem counterexample_eq_zero {x : Rd 10} (hx : 2 ≤ ‖x‖) : counterexample x = 0 := by
   unfold remark_5_4.not_implied.counterexample
-  rw [remark_5_4.not_implied.bump.zero_of_le_dist (by simpa [remark_5_4.not_implied.bump] using hx), zero_mul]
+  rw [remark_5_4.not_implied.bump.zero_of_le_dist
+    (by simpa [remark_5_4.not_implied.bump] using hx), zero_mul]
 
 /-- **Subgoal** (Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}`). -/
 theorem contDiffOn_counterexample :
@@ -464,7 +467,8 @@ theorem integral_fderiv_eq_zero {d : ℕ} {u : Rd d → ℝ} (hu : ContDiff ℝ 
       ((huc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i)) (by simp))
   have key := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
     (f := fun _ : Rd d => (1 : ℝ)) (g := u) (v := Rd.basisVec i)
-    (by simp) (by simpa using hdu) (by simpa using hu.continuous.integrable_of_hasCompactSupport huc)
+    (by simp) (by simpa using hdu)
+    (by simpa using hu.continuous.integrable_of_hasCompactSupport huc)
     (fun x _ => differentiableAt_const _) (fun x _ => (hu.differentiable one_ne_zero) x)
   simpa using key
 
@@ -1097,8 +1101,85 @@ theorem gagliardo_near_lt_top :
   have := @exponents
   sorry
 
+/-- **Subgoal** (Remark 5.4 not implied, N6.4a: for `c > 0`,
+`∫ |∇²F(z)|^p ∫_{|w - z| ≥ |z|/c} |w - z|^{-(d + sp)} dw dz < ∞`, by N1.4 with `σ = sp = 3/4`,
+N6.1 and `|z|^{-9 - 3/4}` integrable on `B_3` (N1.2)). -/
+theorem lintegral_hessian_mul_tail_lt_top {c : ℝ} (hc : 0 < c) :
+    (∫⁻ z, ‖fderiv ℝ (gradient counterexample) z‖ₑ ^ (3 / 2 : ℝ) *
+      ∫⁻ w in {w : Rd 10 | ‖z‖ / c ≤ ‖w - z‖}, ‖w - z‖ₑ ^ (-((1 / 2 : ℝ) * (3 / 2) + 10))) <
+        ⊤ := by
+  obtain ⟨C, hC⟩ := norm_hessian_counterexample_le
+  obtain ⟨K, hK⟩ := lintegral_kernel_tail (d := 10) (by norm_num) (σ := 3 / 4) (by norm_num)
+  set C' : ℝ := max C 0 with hC'
+  have hC'0 : 0 ≤ C' := le_max_right _ _
+  set M : ℝ := C' ^ (3 / 2 : ℝ) * K * c ^ (3 / 4 : ℝ) with hMdef
+  have hM0 : 0 ≤ M := by positivity
+  have hexp : -((1 / 2 : ℝ) * (3 / 2) + 10) = -(((10 : ℕ) : ℝ) + 3 / 4) := by norm_num
+  -- the inner kernel integral, by translation
+  have hin : ∀ z : Rd 10, z ≠ 0 →
+      ∫⁻ w in {w : Rd 10 | ‖z‖ / c ≤ ‖w - z‖}, ‖w - z‖ₑ ^ (-((1 / 2 : ℝ) * (3 / 2) + 10)) ≤
+        K * ENNReal.ofReal (‖z‖ / c) ^ (-(3 / 4 : ℝ)) := by
+    intro z hz
+    have hS : ∀ ρ : ℝ, MeasurableSet {h : Rd 10 | ρ ≤ ‖h‖} := fun ρ =>
+      measurableSet_le measurable_const measurable_norm
+    have hS' : MeasurableSet {w : Rd 10 | ‖z‖ / c ≤ ‖w - z‖} :=
+      measurableSet_le measurable_const (measurable_norm.comp (measurable_id.sub_const z))
+    set G : Rd 10 → ℝ≥0∞ := {h : Rd 10 | ‖z‖ / c ≤ ‖h‖}.indicator
+      (fun h => ‖h‖ₑ ^ (-(((10 : ℕ) : ℝ) + 3 / 4))) with hGdef
+    rw [hexp, ← lintegral_indicator hS']
+    have h1 : (fun w : Rd 10 => {w : Rd 10 | ‖z‖ / c ≤ ‖w - z‖}.indicator
+        (fun w => ‖w - z‖ₑ ^ (-(((10 : ℕ) : ℝ) + 3 / 4))) w) = fun w => G (w - z) := rfl
+    rw [h1, lintegral_sub_right_eq_self G z, hGdef, lintegral_indicator (hS _)]
+    exact hK _ (div_pos (norm_pos_iff.2 hz) hc)
+  have hint : IntegrableOn (fun z : Rd 10 => M * ‖z‖ ^ (-(39 / 4 : ℝ))) (Metric.ball 0 3) :=
+    (integrableOn_ball_rpow (d := 10) (a := 39 / 4) (by norm_num) 3).const_mul M
+  refine lt_of_le_of_lt ?_ hint.lintegral_lt_top
+  rw [← lintegral_indicator measurableSet_ball]
+  refine lintegral_mono_ae ?_
+  filter_upwards [Measure.ae_ne volume 0] with z hz
+  have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
+  by_cases h2 : 2 < ‖z‖
+  · have h0 : ‖fderiv ℝ (gradient counterexample) z‖ₑ = 0 := by
+      rw [(hC z).2 h2]
+      exact (enorm_eq_zero (E := Rd 10 →L[ℝ] Rd 10)).2 rfl
+    rw [h0, ENNReal.zero_rpow_of_pos (by norm_num), zero_mul]
+    exact bot_le
+  have hz3 : z ∈ Metric.ball (0 : Rd 10) 3 := by
+    rw [mem_ball_zero_iff]; linarith
+  rw [indicator_of_mem hz3]
+  have hA : ‖fderiv ℝ (gradient counterexample) z‖ ^ (3 / 2 : ℝ) ≤
+      C' ^ (3 / 2 : ℝ) * ‖z‖ ^ (-9 : ℝ) := by
+    calc ‖fderiv ℝ (gradient counterexample) z‖ ^ (3 / 2 : ℝ) ≤
+          (C' * ‖z‖ ^ (-6 : ℝ)) ^ (3 / 2 : ℝ) :=
+          Real.rpow_le_rpow (norm_nonneg _) ((hC z).1 hz |>.trans
+            (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))) (by norm_num)
+      _ = C' ^ (3 / 2 : ℝ) * ‖z‖ ^ (-9 : ℝ) := by
+          rw [Real.mul_rpow hC'0 (by positivity), ← Real.rpow_mul hz0.le]; norm_num
+  have hq : (‖z‖ / c) ^ (-(3 / 4 : ℝ)) = ‖z‖ ^ (-(3 / 4 : ℝ)) * c ^ (3 / 4 : ℝ) := by
+    rw [Real.div_rpow hz0.le hc.le, Real.rpow_neg hc.le, div_inv_eq_mul]
+  calc ‖fderiv ℝ (gradient counterexample) z‖ₑ ^ (3 / 2 : ℝ) *
+        ∫⁻ w in {w : Rd 10 | ‖z‖ / c ≤ ‖w - z‖}, ‖w - z‖ₑ ^ (-((1 / 2 : ℝ) * (3 / 2) + 10))
+      ≤ ‖fderiv ℝ (gradient counterexample) z‖ₑ ^ (3 / 2 : ℝ) *
+          (K * ENNReal.ofReal (‖z‖ / c) ^ (-(3 / 4 : ℝ))) := by
+        gcongr; exact hin z hz
+    _ = ENNReal.ofReal (‖fderiv ℝ (gradient counterexample) z‖ ^ (3 / 2 : ℝ) * K *
+          (‖z‖ / c) ^ (-(3 / 4 : ℝ))) := by
+        rw [← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
+          ENNReal.ofReal_rpow_of_pos (div_pos hz0 hc), ← ENNReal.ofReal_coe_nnreal,
+          ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), mul_assoc]
+    _ ≤ ENNReal.ofReal (M * ‖z‖ ^ (-(39 / 4 : ℝ))) := by
+        refine ENNReal.ofReal_le_ofReal ?_
+        calc ‖fderiv ℝ (gradient counterexample) z‖ ^ (3 / 2 : ℝ) * K * (‖z‖ / c) ^ (-(3 / 4 : ℝ))
+            ≤ C' ^ (3 / 2 : ℝ) * ‖z‖ ^ (-9 : ℝ) * K * (‖z‖ / c) ^ (-(3 / 4 : ℝ)) := by
+              gcongr
+          _ = M * ‖z‖ ^ (-(39 / 4 : ℝ)) := by
+              rw [hq, hMdef, show (-(39 / 4 : ℝ)) = -9 + -(3 / 4) by norm_num,
+                Real.rpow_add hz0]
+              ring
+
 /-- **Subgoal** (Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite
-(`|A - B|^p ≤ 2^p (|A|^p + |B|^p)`, N1.4 with `σ = sp = 3/4`, N6.1, `|x|^{-9 - 0.75}` integrable)). -/
+(`|A - B|^p ≤ 2^p (|A|^p + |B|^p)`, N1.4 with `σ = sp = 3/4`, N6.1, `|x|^{-9 - 0.75}`
+integrable)). -/
 theorem gagliardo_far_lt_top :
     (∫⁻ x, ∫⁻ y in {y : Rd 10 | ‖x‖ / 2 ≤ ‖y - x‖},
       ‖fderiv ℝ (gradient counterexample) x - fderiv ℝ (gradient counterexample) y‖ₑ ^
