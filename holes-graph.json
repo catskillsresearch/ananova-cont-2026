@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T13:18:22Z",
+ "updated": "2026-12-01T13:22:17Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 70,
+ "sorryCount": 69,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 46,
   "provisional": 15,
-  "done": 1070
+  "done": 1071
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 36,
   "provisional": 5,
-  "done": 992
+  "done": 993
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 33 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 32 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 33,
+     "deep": 32,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 34 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 33 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 34,
+     "deep": 33,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 36 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 35 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 36,
+     "deep": 35,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 38 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 37 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 38,
+     "deep": 37,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
     "hausdorff_null_of_two_p",
     "besselKernel_conv_eq_of_ne",
@@ -2925,7 +2925,6 @@
     "exists_equilibrium",
     "besselCapacity_one_two_le_two_one",
     "exists_isOpen_superset_of_isNull_two_one",
-    "exists_exhaustion",
     "IsNull.one_two_of_two_p"
    ],
    "declKinds": {
@@ -3004,7 +3003,6 @@
     "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
     "Bessel.BesselCapacity::besselCapacity.exists_cone_partition",
     "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
-    "Bessel.BesselCapacity::besselCapacity.exists_exhaustion",
     "Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one",
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
@@ -3013,7 +3011,7 @@
     "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
    ],
-   "detail": "13 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, exists_isOpen_superset_of_isNull_two_one, exists_exhaustion, IsNull.one_two_of_two_p"
+   "detail": "12 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, exists_isOpen_superset_of_isNull_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3087,7 +3085,6 @@
    ],
    "blockers": [
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
-    "Bessel.BesselCapacity::besselCapacity.exists_exhaustion",
     "Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.IsNull.one_two_of_two_one — subgoal of Lemma B.1 proof, [AM71] (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -3887,10 +3884,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.exists_exhaustion"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3899,34 +3894,17 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1)) ⊆ G}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_exhaustion — subgoal of Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 29.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "74 tokens; 5 binders; cites 0",
-    "features": {
-     "tokens": 74,
-     "binders": 5,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.exists_exhaustion — subgoal of Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.exists_fast_limit",
@@ -22731,12 +22709,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 40 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 39 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 40,
+     "deep": 39,
      "heavy": [
       "Itô integral"
      ],
@@ -24103,12 +24081,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 34 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 33 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 34,
+     "deep": 33,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -99435,7 +99413,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 4,
+   "T2": 3,
    "T3": 11,
    "T4": 16,
    "T5": 3

@@ -1805,7 +1805,56 @@ of bounded open sets whose closures lie inside it. Sketch:
 theorem exists_exhaustion {G : Set (Rd d)} (hG : IsOpen G) :
     ∃ K : ℕ → Set (Rd d), (∀ j, IsOpen (K j)) ∧ (∀ j, Bornology.IsBounded (K j)) ∧
       Monotone K ∧ (∀ j, closure (K j) ⊆ G) ∧ ⋃ j, K j = G := by
-  sorry
+  by_cases hGc : Gᶜ = ∅
+  · -- `G = ℝ^d`: the balls `B(0, j)`
+    have hGu : G = univ := compl_empty_iff.1 hGc
+    refine ⟨fun j => Metric.ball 0 j, fun j => Metric.isOpen_ball, fun j => Metric.isBounded_ball,
+      fun j k hjk => Metric.ball_subset_ball (by exact_mod_cast hjk), fun j => by simp [hGu], ?_⟩
+    rw [hGu]
+    refine eq_univ_of_forall fun x => mem_iUnion.2 ?_
+    obtain ⟨j, hj⟩ := exists_nat_gt ‖x‖
+    exact ⟨j, by simpa using hj⟩
+  -- otherwise `K_j = {|x| < j, dist(x, Gᶜ) > 1/(j+1)}`
+  have hne : (Gᶜ).Nonempty := nonempty_iff_ne_empty.2 hGc
+  set K : ℕ → Set (Rd d) := fun j =>
+    {x | ‖x‖ < j} ∩ {x | 1 / ((j : ℝ) + 1) < Metric.infDist x Gᶜ} with hK
+  have hcont : Continuous fun x : Rd d => Metric.infDist x Gᶜ := Metric.continuous_infDist_pt _
+  refine ⟨K, fun j => (isOpen_lt continuous_norm continuous_const).inter
+    (isOpen_lt continuous_const hcont), fun j => ?_, fun j k hjk => ?_, fun j => ?_, ?_⟩
+  · refine (Metric.isBounded_ball (x := (0 : Rd d)) (r := j)).subset fun x hx => ?_
+    simpa using hx.1
+  · rintro x ⟨h1, h2⟩
+    have hjk' : (j : ℝ) ≤ k := by exact_mod_cast hjk
+    refine ⟨lt_of_lt_of_le h1 hjk', ?_⟩
+    show 1 / ((k : ℝ) + 1) < Metric.infDist x Gᶜ
+    exact lt_of_le_of_lt (one_div_le_one_div_of_le (by positivity) (by linarith)) h2
+  · have hC : IsClosed {x : Rd d | 1 / ((j : ℝ) + 1) ≤ Metric.infDist x Gᶜ} :=
+      isClosed_le continuous_const hcont
+    have hsub : K j ⊆ {x : Rd d | 1 / ((j : ℝ) + 1) ≤ Metric.infDist x Gᶜ} :=
+      fun x hx => by have h2 := hx.2; simp only [mem_ofPred_eq] at h2 ⊢; exact h2.le
+    refine (closure_minimal hsub hC).trans fun x hx => ?_
+    by_contra hxG
+    have h0 : Metric.infDist x Gᶜ = 0 := Metric.infDist_zero_of_mem hxG
+    have : (0 : ℝ) < 1 / ((j : ℝ) + 1) := by positivity
+    simp only [mem_ofPred_eq] at hx
+    linarith
+  · refine Subset.antisymm (iUnion_subset fun j x hx => ?_) fun x hx => ?_
+    · by_contra hxG
+      have h0 : Metric.infDist x Gᶜ = 0 := Metric.infDist_zero_of_mem hxG
+      have : (0 : ℝ) < 1 / ((j : ℝ) + 1) := by positivity
+      have := hx.2
+      simp only [mem_ofPred_eq] at this
+      linarith
+    · have hpos : 0 < Metric.infDist x Gᶜ :=
+        (hG.isClosed_compl.notMem_iff_infDist_pos hne).1 (fun h => h hx)
+      obtain ⟨j, hj⟩ := exists_nat_gt (max ‖x‖ (1 / Metric.infDist x Gᶜ))
+      refine mem_iUnion.2 ⟨j, (lt_of_le_of_lt (le_max_left _ _) hj), ?_⟩
+      have h1 : 1 / Metric.infDist x Gᶜ < (j : ℝ) + 1 := by
+        linarith [lt_of_le_of_lt (le_max_right _ _) hj]
+      show 1 / ((j : ℝ) + 1) < Metric.infDist x Gᶜ
+      rw [div_lt_iff₀ (by positivity)]
+      rw [div_lt_iff₀ hpos] at h1
+      linarith
 
 /-- **Subgoal** (Lemma B.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
 in Lemma B.1:
