@@ -4338,6 +4338,92 @@ theorem eLpNorm_rieszTransform_le_of_two_le {d : ℕ} (hd : 0 < d) (j : Fin d) {
         mul_le_mul_of_nonneg_left (hC g) bot_le
     _ = _ := by ring
 
+/-- **Subgoal** (Theorem 2.6, T2.9a, our own argument; the paper cites [Ste70]): adjointness
+of the truncations on `L¹`: `∫ (T_r f) g = -∫ f (T_r g)` for integrable `f, g` (Fubini, `K_j`
+bounded on `{|z| ≥ r}` by T2.1, translation, and oddness of `K_j 1_{|z| ≥ r}`). -/
+theorem integral_rieszTruncation_mul {d : ℕ} (hd : 0 < d) (j : Fin d) {r : ℝ} (hr : 0 < r)
+    {f g : Rd d → ℝ} (hf : Integrable f) (hg : Integrable g) :
+    ∫ x, (∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)) * g x =
+      -∫ x, f x * ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  set S := {y : Rd d | r ≤ ‖y‖} with hSdef
+  have hS : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  have hKm : Measurable K := measurable_rieszKernel j
+  set SK : Rd d → ℝ := S.indicator K with hSK
+  have hSKm : Measurable SK := hKm.indicator hS
+  have hC0 : 0 ≤ C := by
+    have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    obtain ⟨y, hy⟩ : ∃ y : Rd d, y ≠ 0 := exists_ne 0
+    have h := (hC y hy).1
+    have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy) _
+    nlinarith [abs_nonneg (K y)]
+  set B := C * r ^ (-(d : ℝ)) with hB
+  have hSKb : ∀ z, ‖SK z‖ ≤ B := by
+    intro z
+    by_cases hz : z ∈ S
+    · rw [hSK, indicator_of_mem hz]
+      have hz' : r ≤ ‖z‖ := hz
+      have hz0 : z ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le hr hz')
+      rw [Real.norm_eq_abs]
+      refine (hC z hz0).1.trans ?_
+      exact mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_nonpos hr hz' (neg_nonpos.2 (Nat.cast_nonneg d))) hC0
+    · rw [hSK, indicator_of_notMem hz, norm_zero]; positivity
+  have hSKodd : ∀ z, SK (-z) = -SK z := by
+    intro z
+    have hmem : (-z ∈ S) ↔ (z ∈ S) := by simp only [hSdef, mem_ofPred_eq, norm_neg]
+    by_cases hz : z ∈ S
+    · rw [hSK, indicator_of_mem hz, indicator_of_mem (hmem.2 hz)]; exact rieszKernel_neg j z
+    · rw [hSK, indicator_of_notMem hz, indicator_of_notMem (fun h => hz (hmem.1 h)), neg_zero]
+  -- product integrability
+  have hprod : ∀ {u v : Rd d → ℝ}, Integrable u → Integrable v →
+      Integrable (fun p : Rd d × Rd d => v p.1 * (SK p.2 * u (p.1 - p.2)))
+        (volume.prod volume) := by
+    intro u v hu hv
+    have h1 : Integrable (fun p : Rd d × Rd d => v p.1 * u (0 - p.2)) (volume.prod volume) :=
+      hv.mul_prod (hu.comp_sub_left 0)
+    have h2 : Integrable (fun p : Rd d × Rd d => v p.1 * u (p.1 - p.2)) (volume.prod volume) := by
+      have := (measurePreserving_prod_sub volume volume).integrable_comp_of_integrable h1
+      refine this.congr (ae_of_all _ fun p => ?_)
+      simp only [Function.comp_apply, zero_sub, neg_sub]
+    refine Integrable.mono' (h2.norm.const_mul B) ?_ (ae_of_all _ fun p => ?_)
+    · exact (hv.aestronglyMeasurable.comp_fst).mul
+        ((hSKm.comp measurable_snd).aestronglyMeasurable.mul
+          (hu.aestronglyMeasurable.comp_quasiMeasurePreserving
+            (quasiMeasurePreserving_sub volume volume)))
+    · rw [norm_mul, norm_mul, norm_mul]
+      calc ‖v p.1‖ * (‖SK p.2‖ * ‖u (p.1 - p.2)‖) ≤ ‖v p.1‖ * (B * ‖u (p.1 - p.2)‖) := by
+            gcongr; exact hSKb _
+        _ = B * (‖v p.1‖ * ‖u (p.1 - p.2)‖) := by ring
+  have hT : ∀ (u : Rd d → ℝ) x, ∫ z in S, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * u (x - z) =
+      ∫ z, SK z * u (x - z) := by
+    intro u x
+    rw [← integral_indicator hS]
+    congr 1 with z
+    simp only [hSK, indicator_mul_left]; rfl
+  have hI : ∀ {u v : Rd d → ℝ}, Integrable u → Integrable v →
+      ∫ x, (∫ z, SK z * u (x - z)) * v x = ∫ z, SK z * ∫ x, v x * u (x - z) := by
+    intro u v hu hv
+    calc ∫ x, (∫ z, SK z * u (x - z)) * v x = ∫ x, ∫ z, v x * (SK z * u (x - z)) := by
+          congr 1 with x; rw [mul_comm, ← integral_const_mul]
+      _ = ∫ z, ∫ x, v x * (SK z * u (x - z)) := integral_integral_swap (hprod hu hv)
+      _ = ∫ z, SK z * ∫ x, v x * u (x - z) := by
+          congr 1 with z; rw [← integral_const_mul]; congr 1 with x; ring
+  have htr : ∀ z, ∫ x, g x * f (x - z) = ∫ x, f x * g (x - -z) := by
+    intro z
+    rw [← integral_add_right_eq_self (fun x => g x * f (x - z)) z]
+    congr 1 with x
+    simp only [add_sub_cancel_right, sub_neg_eq_add]; ring
+  simp only [hT f, hT g]
+  rw [hI hf hg, show (∫ x, f x * ∫ z, SK z * g (x - z)) = ∫ x, (∫ z, SK z * g (x - z)) * f x by
+    congr 1 with x; ring, hI hg hf]
+  simp only [htr]
+  rw [← integral_neg_eq_self (fun z => SK z * ∫ x, f x * g (x - -z)) volume, ← integral_neg]
+  congr 1 with z
+  rw [hSKodd, neg_neg]; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
@@ -5166,9 +5252,9 @@ theorem fourier_fderiv_basisVec {d : ℕ} (j : Fin d) (f : SchwartzMap (Rd d) �
   have ht : (fun x : Rd d => inner ℝ x (Rd.basisVec j)).HasTemperateGrowth :=
     ((innerSL ℝ).flip (Rd.basisVec j)).hasTemperateGrowth
   rw [hD, ← SchwartzMap.fourier_coe, SchwartzMap.fourier_lineDerivOp_eq, ← hfc,
-    ← SchwartzMap.fourier_coe, SchwartzMap.smul_apply, SchwartzMap.smulLeftCLM_apply_apply ht]
+    ← SchwartzMap.fourier_coe, smul_apply, SchwartzMap.smulLeftCLM_apply_apply ht]
   simp only [Rd.coord, smul_eq_mul, Complex.real_smul]
-  push_cast; ring
+  ring
 
 
 /-- **Subgoal** (Theorem 2.6, T4.1k, our own argument; the paper cites [Ste70]): for `α > 0` and
