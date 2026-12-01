@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:52:12Z",
+ "updated": "2026-12-01T12:53:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 79,
+ "sorryCount": 78,
  "counts": {
-  "open": 41,
+  "open": 40,
   "blocked": 48,
   "provisional": 15,
-  "done": 1061
+  "done": 1062
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 78
  },
  "subgoalCounts": {
-  "open": 41,
+  "open": 40,
   "blocked": 38,
   "provisional": 5,
-  "done": 983
+  "done": 984
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 42 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 41 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 42,
+     "deep": 41,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 43 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 42 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 43,
+     "deep": 42,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 45 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 44 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 45,
+     "deep": 44,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 47 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 46 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 47,
+     "deep": 46,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 22,
+   "sorryCount": 21,
    "holes": [
     "hausdorff_null_of_two_p",
     "besselKernel_conv_eq_of_ne",
@@ -2931,7 +2931,6 @@
     "exists_equilibrium",
     "besselCapacity_one_two_le_two_one",
     "exists_test_functions_cauchy",
-    "one_le_potential_of_not_mem_exceptional",
     "besselCapacity_one_two_iUnion_of_monotone",
     "exists_isOpen_superset_of_isNull_two_one",
     "exists_exhaustion",
@@ -3028,10 +3027,9 @@
     "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
     "Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one",
-    "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
-    "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
+    "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
    ],
-   "detail": "22 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, besselKernel_le_of_norm_le, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, exists_tendsto_probabilityMeasure_of_isCompact, energy_le_liminf, exists_probabilityMeasure_energy_lt_top, energy_le_lintegral_of_isMin, le_lintegral_ae_of_isMin, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, exists_test_functions_cauchy, one_le_potential_of_not_mem_exceptional, besselCapacity_one_two_iUnion_of_monotone, exists_isOpen_superset_of_isNull_two_one, exists_exhaustion, IsNull.one_two_of_two_p"
+   "detail": "21 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, besselKernel_le_of_norm_le, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, exists_tendsto_probabilityMeasure_of_isCompact, energy_le_liminf, exists_probabilityMeasure_energy_lt_top, energy_le_lintegral_of_isMin, le_lintegral_ae_of_isMin, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, exists_test_functions_cauchy, besselCapacity_one_two_iUnion_of_monotone, exists_isOpen_superset_of_isNull_two_one, exists_exhaustion, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3271,8 +3269,7 @@
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy",
-    "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
+    "Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy"
    ],
    "detail": "sorry: besselCapacity.besselCapacity_one_two_iUnion_of_monotone — subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -5155,10 +5152,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.one_le_potential_of_not_mem_exceptional"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -5167,34 +5162,18 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5): if `h_k` tests `G_{φ k}` and `f ≥ 0`, then `g_1 ⋆ f ≥ 1` at every `x ∈ ⋃_j G_j` outside `⋃_{k ≥ K} {g_1 ⋆ |h_k - f| ≥ 2^{-k}}`. Sketch: `x ∈ G_{φ k}` for all large `k`, and `1 ≤ g_1 ⋆ h_k(x) ≤ g_1 ⋆ f(x) + g_1 ⋆ |h_k - f|(x) < g_1 ⋆ f(x) + 2^{-k}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.one_le_potential_of_not_mem_exceptional — subgoal of Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 45.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "158 tokens; 6 binders; cites 0",
-    "features": {
-     "tokens": 158,
-     "binders": 6,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.one_le_potential_of_not_mem_exceptional — subgoal of Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low",
@@ -22927,12 +22906,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 49 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 48 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 49,
+     "deep": 48,
      "heavy": [
       "Itô integral"
      ],
@@ -24299,12 +24278,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 43 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 42 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 43,
+     "deep": 42,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -48835,6 +48814,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
    "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional",
    "kind": "uses"
   },
   {
@@ -88610,6 +88594,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
+   "to": "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull"
   },
@@ -88848,10 +88836,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -89880,10 +89864,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -99614,7 +99594,7 @@
   "open": {
    "T1": 0,
    "T2": 7,
-   "T3": 14,
+   "T3": 13,
    "T4": 17,
    "T5": 3
   },

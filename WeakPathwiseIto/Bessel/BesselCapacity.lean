@@ -1285,7 +1285,37 @@ theorem one_le_potential_of_not_mem_exceptional {G : ℕ → Set (Rd d)} (hmono 
     (hxE : x ∉ ⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
         BesselSpace.nonnegPotential d 1 (fun y => |h k y - f y|) x}) :
     1 ≤ BesselSpace.nonnegPotential d 1 f x := by
-  sorry
+  obtain ⟨n, hn⟩ := mem_iUnion.1 hx
+  simp only [mem_iUnion, mem_ofPred_eq, not_exists, not_le] at hxE
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 1 z) :=
+    (lowerSemicontinuous_besselKernel (d := d) one_pos).measurable
+  refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+  obtain ⟨k0, hk0⟩ := ENNReal.exists_inv_two_pow_lt (ne_of_gt (ENNReal.coe_pos.2 hε))
+  set k := max (max K n) k0 with hkdef
+  have hKk : K ≤ k := (le_max_left K n).trans (le_max_left _ _)
+  have hnk : n ≤ φ k := ((le_max_right K n).trans (le_max_left _ _)).trans (hφ.id_le k)
+  have h1 := hG k x (hmono hnk hn)
+  have hsplit : BesselSpace.nonnegPotential d 1 (h k) x ≤ BesselSpace.nonnegPotential d 1 f x +
+      BesselSpace.nonnegPotential d 1 (fun y => |h k y - f y|) x := by
+    simp only [BesselSpace.nonnegPotential, one_ne_zero, ↓reduceIte]
+    have hmeas : Measurable fun y =>
+        ENNReal.ofReal (besselKernel d 1 (x - y)) * ENNReal.ofReal (f y) :=
+      (hGm.comp (measurable_const.sub measurable_id)).mul hf.ennreal_ofReal
+    rw [← lintegral_add_left hmeas]
+    refine lintegral_mono fun y => ?_
+    rw [← mul_add]
+    gcongr
+    calc ENNReal.ofReal (h k y) ≤ ENNReal.ofReal (f y + |h k y - f y|) :=
+          ENNReal.ofReal_le_ofReal (by linarith [le_abs_self (h k y - f y)])
+      _ ≤ _ := ENNReal.ofReal_add_le
+  have hsmall : (2⁻¹ : ℝ≥0∞) ^ k ≤ ε := by
+    refine le_trans ?_ hk0.le
+    exact pow_le_pow_of_le_one (by norm_num) (ENNReal.inv_le_one.2 one_le_two)
+      (le_max_right (max K n) k0)
+  calc (1 : ℝ≥0∞) ≤ _ := h1
+    _ ≤ _ := hsplit
+    _ ≤ BesselSpace.nonnegPotential d 1 f x + ε := by
+        gcongr; exact (hxE k hKk).le.trans hsmall
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives
 `C_{k,p}(A_i) ↑ C_{k,p}(A)`, behind AM Props. 1.4 and 1.10) at `k = g_1`, `p = 2`:
