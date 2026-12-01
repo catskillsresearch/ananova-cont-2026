@@ -62,7 +62,10 @@ theorem exists_measurable_dominating_hitProb (hT : 0 ≤ T) {S : Set (Rd d)}
 `S` during `[s, T]` is impossible. -/
 theorem hitAfter_eq_empty_of_lt {s : ℝ} (hTs : T < s) (S : Set (Rd d)) :
     {ω : CanonicalWienerSpace d T | ∃ t : Icc (0 : ℝ) T, s ≤ t ∧ ω t ∈ S} = ∅ := by
-  sorry
+  ext ω
+  simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists, not_and]
+  intro t hst _
+  exact absurd (hst.trans t.2.2) (not_le.2 hTs)
 
 /-- **Subgoal** (Thm 4.2.1 route, B2; Markov property at time `s`): if a Borel `S` is a.e. not
 hit during `[0, T]`, then for `0 < s ≤ T` and every start `x`, `S` is a.s. not visited during

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T21:01:26Z",
+ "updated": "2026-12-01T21:02:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 32,
+ "sorryCount": 31,
  "counts": {
-  "open": 18,
+  "open": 17,
   "blocked": 19,
   "provisional": 11,
-  "done": 1240
+  "done": 1241
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 86
  },
  "subgoalCounts": {
-  "open": 18,
+  "open": 17,
   "blocked": 14,
   "provisional": 4,
-  "done": 1154
+  "done": 1155
  },
  "untagged": [],
  "legend": {
@@ -1599,12 +1599,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 9 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 8 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 9,
+     "deep": 8,
      "heavy": [
       "AM71"
      ],
@@ -1900,15 +1900,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 86.7,
+    "score": 85.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 10 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 9 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 10,
+     "deep": 9,
      "heavy": [
       "estimate (3"
      ],
@@ -1968,12 +1968,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 12 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 11 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 12,
+     "deep": 11,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2260,12 +2260,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 14 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 13 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 14,
+     "deep": 13,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -11567,10 +11567,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.8",
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "exists_measurable_dominating_hitProb",
-    "hitAfter_eq_empty_of_lt",
     "measure_hitAfter_eq_zero",
     "ae_hitting_eq_zero_of_isNull",
     "of_ae_hitting_eq_zero",
@@ -11621,14 +11620,13 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
-   "detail": "10 sorry: exists_measurable_dominating_hitProb, hitAfter_eq_empty_of_lt, measure_hitAfter_eq_zero, ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
+   "detail": "9 sorry: exists_measurable_dominating_hitProb, measure_hitAfter_eq_zero, ae_hitting_eq_zero_of_isNull, of_ae_hitting_eq_zero, exists_isCompact_besselCapacity_ne_zero, exists_measure_energy_lt_top, exists_hitting_pos_of_energy, isNull_of_isBrownianPolar_of_measurableSet, iff_isNull"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
@@ -12034,10 +12032,8 @@
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
-   "sorryCount": 1,
-   "holes": [
-    "IsBrownianPolar.hitAfter_eq_empty_of_lt"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -12046,34 +12042,17 @@
    "doc": "**Subgoal** (Thm 4.2.1 route, B1): no time in `[0, T]` is `≥ s` when `s > T`, so visiting `S` during `[s, T]` is impossible.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
-   "detail": "sorry: IsBrownianPolar.hitAfter_eq_empty_of_lt — subgoal of Thm 4.2.1 route, B1 (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "52 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 52,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: IsBrownianPolar.hitAfter_eq_empty_of_lt — subgoal of Thm 4.2.1 route, B1 (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
@@ -12185,15 +12164,15 @@
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 50.8,
+    "score": 49.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 7 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 6 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 7,
+     "deep": 6,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -12460,7 +12439,6 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
    ],
    "blockers": [
-    "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
     "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
    ],
    "detail": "sorry: IsBrownianPolar.of_ae_hitting_eq_zero — subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -26449,12 +26427,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 16 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 15 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 16,
+     "deep": 15,
      "heavy": [
       "Itô integral"
      ],
@@ -27818,15 +27796,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 81.3,
+    "score": 79.8,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 10 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 9 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 10,
+     "deep": 9,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -109844,7 +109822,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 7,
    "T4": 9,
    "T5": 0
