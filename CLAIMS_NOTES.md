@@ -6,14 +6,16 @@ closed and verified.
 
 ## Definition 2.8 (Brownian-polar) vs [Fuk93]
 
-* The paper's Definition 2.8 is formalized verbatim (`IsBrownianPolar`, outer probability of the
-  hitting event, no Borel hypothesis).
-* `IsBrownianPolar.exists_borel_hull_isBrownianPolar`: every polar set lies in a Borel polar set,
-  so Definition 2.8 and Fukushima's notion (subset of a Borel set hit with probability zero)
-  coincide. Planned claims line: "definitions coincide (Borel-hull lemma); Fukushima's result
-  applies".
-* PENDING: [Fuk93] (Fukushima, LNM 1563, 1993, pp. 21–53; the paper cites p. 25) is not yet in
-  `sources/`; the wording of Fukushima's definition is unchecked against the source.
+Approved claims line (source checked: `sources/fukushima1993.pdf`, pp. 24–25):
+
+* Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
+  equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
+  contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
+  probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
+  proof of the equivalence for arbitrary $E\subset\mathbb R^d$
+  (`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
+  equilibrium-measure finite-energy step, and a second-moment hitting bound adapted from
+  Mörters–Peres Thm 8.23.
 
 ## P2 (finite-energy measure on a compact set of positive capacity)
 

@@ -2,7 +2,7 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:28:17Z  
+**Updated:** 2026-12-01T23:28:32Z  
 **`sorry` occurrences:** 20 · 13 open · 10 blocked · 1337 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 3, 'provisional': 3, 'done': 95} · subgoals {'open': 13, 'blocked': 7, 'provisional': 1, 'done': 1242} · 3 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).

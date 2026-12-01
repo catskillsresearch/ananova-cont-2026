@@ -12,6 +12,15 @@ arXiv:2608.07365v2. Every definition of the paper is a Lean `def` or `structure`
 own file; every numbered result is a Lean `theorem` whose proof is currently `sorry`. The
 live proof-hole board is `holes.html` (`python3 scripts/build_holes.py`).
 
+Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
+equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
+contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
+probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
+proof of the equivalence for arbitrary $E\subset\mathbb R^d$
+(`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
+equilibrium-measure finite-energy step, and a second-moment hitting bound adapted from
+Mörters–Peres Thm 8.23.
+
 # The paper in one paragraph
 
 For a continuous path $\omega$ with finite quadratic variation along a sequence of
@@ -208,10 +217,21 @@ own text.
   interval), while Assumption 1 uses $\max_i$; we use $\max_i$ throughout (the Section 3 mesh
   is only used in the remark that $|\pi_n|\to 0$ implies (6)).
 
+* Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
+  equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
+  contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
+  probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
+  proof of the equivalence for arbitrary $E\subset\mathbb R^d$
+  (`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
+  equilibrium-measure finite-energy step, and a second-moment hitting bound adapted from
+  Mörters–Peres Thm 8.23.
+
 # Main statements (Lean)
 
 # Literature
 
+* [Fuk93]: M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms* (Varenna, 1992), Lecture Notes in Math. 1563, Springer, 1993, pp. 21–53 (`sources/fukushima1993.pdf`). Cited by the paper for Definition 2.8 and "polar iff (1,2)-polar"; it defines only $(r,p)$-polar sets $C_{r,p}(N)=0$ (p. 24).
+* [MP]: P. Mörters and Y. Peres, *Brownian Motion*, draft of 25 May 2008 (`sources/bmbook.pdf`), Theorem 8.23; its second-moment argument is adapted (fixed horizon, every $d$, Bessel capacity $B_{1,2}$) in `Bessel/SecondMoment.lean`.
 * [BH93]: B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf>. Source of Theorem 2.1 / Lemma 2.2 (its Lemma 3) / Theorem 2.3 (its Theorem 3) and of the
   precise representative (its (1), (4)); followed for the proofs. Not redistributed here.
 * [Carleson]: F. van Doorn et al., *Formalization of a generalized Carleson's theorem* (Lean 4),
