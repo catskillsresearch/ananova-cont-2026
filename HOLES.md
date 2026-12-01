@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T13:32:29Z  
-**`sorry` occurrences:** 65 · 31 open · 44 blocked · 1075 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 31, 'blocked': 34, 'provisional': 5, 'done': 997} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T13:42:44Z  
+**`sorry` occurrences:** 64 · 30 open · 44 blocked · 1076 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 30, 'blocked': 34, 'provisional': 5, 'done': 998} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -140,7 +140,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel` | subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential` | subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one` | subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one` | subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.mono` | subgoal of Definition 2.7, L4.1: the capacity is monotone in the set | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae` | subgoal of Definition 2.7, countable subadditivity, step 1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder` | subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x | 0 |
@@ -1140,7 +1140,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 8 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne`, `Bessel.BesselCapacity::besselCapacity.exists_equilibrium`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support`, `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 7 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne`, `Bessel.BesselCapacity::besselCapacity.exists_equilibrium`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

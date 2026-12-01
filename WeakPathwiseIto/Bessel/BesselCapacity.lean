@@ -896,7 +896,57 @@ theorem mass_le_mul_besselCapacity_two_one {ν : Measure (Rd d)} [IsFiniteMeasur
     {L : Set (Rd d)} (hL : ν Lᶜ = 0) {M : ℝ≥0∞} (hM : M ≠ ⊤)
     (hgM : ∀ᵐ y, ∫⁻ x, ENNReal.ofReal (besselKernel d 2 (x - y)) ∂ν ≤ M) :
     ν univ ≤ M * besselCapacity d 2 1 L := by
-  sorry
+  have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d 2 z) :=
+    (lowerSemicontinuous_besselKernel (d := d) two_pos).measurable
+  -- the per-test-function bound
+  have key : ∀ h : Rd d → ℝ, Measurable h → 0 ≤ h →
+      (∀ x ∈ L, 1 ≤ BesselSpace.nonnegPotential d 2 h x) → ν univ ≤ M * eLpNorm h 1 volume := by
+    intro h hm h0 ht
+    have hL' : ∀ᵐ x ∂ν, x ∈ L := measure_eq_zero_iff_ae_notMem.1 hL |>.mono fun x hx => by
+      simpa using hx
+    have h1 : ν univ ≤ ∫⁻ x, BesselSpace.nonnegPotential d 2 h x ∂ν := by
+      rw [← setLIntegral_one, Measure.restrict_univ]
+      exact lintegral_mono_ae (hL'.mono fun x hx => ht x hx)
+    have hP : (fun x => BesselSpace.nonnegPotential d 2 h x) = fun x =>
+        ∫⁻ y, ENNReal.ofReal (besselKernel d 2 (x - y)) * ENNReal.ofReal (h y) := by
+      funext x; simp [BesselSpace.nonnegPotential]
+    rw [hP] at h1
+    have hmeas : Measurable (Function.uncurry fun (x y : Rd d) =>
+        ENNReal.ofReal (besselKernel d 2 (x - y)) * ENNReal.ofReal (h y)) :=
+      (hGm.comp (measurable_fst.sub measurable_snd)).mul
+        (ENNReal.measurable_ofReal.comp (hm.comp measurable_snd))
+    rw [lintegral_lintegral_swap hmeas.aemeasurable] at h1
+    refine h1.trans ?_
+    rw [eLpNorm_one_eq_lintegral_enorm, ← lintegral_const_mul' _ _ hM]
+    refine lintegral_mono_ae (hgM.mono fun y hy => ?_)
+    rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, Real.enorm_of_nonneg (h0 y)]
+    gcongr
+    exact hm.aestronglyMeasurable
+  by_cases hM0 : M = 0
+  · -- the constant test function `1`, using `∫ g_2 = ĝ_2(0) = 1`
+    have hint : ∫ x, besselKernel d 2 x = 1 := by
+      have h := besselKernel.fourier_eq (d := d) two_pos 0
+      simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, neg_zero, zero_mul,
+        Complex.exp_zero, one_mul, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        zero_pow, add_zero, Real.one_rpow, Complex.ofReal_one] at h
+      rw [integral_complex_ofReal] at h
+      exact_mod_cast h
+    have ht : ∀ x ∈ L, 1 ≤ BesselSpace.nonnegPotential d 2 (fun _ => (1 : ℝ)) x := by
+      intro x _
+      simp only [BesselSpace.nonnegPotential, two_ne_zero, ite_false, ENNReal.ofReal_one,
+        mul_one]
+      rw [lintegral_sub_left_eq_self (fun z => ENNReal.ofReal (besselKernel d 2 z)) x,
+        ← ofReal_integral_eq_lintegral_ofReal (besselKernel.integrable two_pos)
+          (Eventually.of_forall fun x => besselKernel.nonneg two_pos x),
+        hint, ENNReal.ofReal_one]
+    have := key _ measurable_const (fun _ => zero_le_one) ht
+    rw [hM0, zero_mul] at this
+    exact this.trans zero_le
+  rw [mul_comm, ← ENNReal.div_le_iff_le_mul (Or.inl hM0) (Or.inl hM)]
+  unfold besselCapacity
+  refine le_iInf fun h => le_iInf fun hm => le_iInf fun h0 => le_iInf fun ht => ?_
+  refine ENNReal.div_le_of_le_mul ?_
+  simpa [mul_comm] using key h hm h0 ht
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing,
 `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w) ≤ g_α(z)`. Sketch: every slice
