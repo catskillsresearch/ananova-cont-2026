@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T10:24:54Z  
-**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1012 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 934} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T10:26:30Z  
+**`sorry` occurrences:** 69 · 29 open · 50 blocked · 1013 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 40, 'provisional': 6, 'done': 935} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -384,6 +384,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ` | subgoal of Theorem 2.6, T3.3a: `(m+1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le` | subgoal of Theorem 2.6, T2.2b: a Schwartz function is Lipschitz with constant its `(0, 1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half` | subgoal of Theorem 2.6, T2.2e: cancellation: by oddness (T2.2a | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable` | subgoal of Theorem 2.6, T4.1b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq` | subgoal of Theorem 2.6, T3.3: binomial series `√(1 - t | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq` | subgoal of Theorem 2.6, T3.5a: `√(1 - (1 + 4π²|ξ|² | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.steinCoeff` | subgoal of Theorem 2.6, T3.0: Stein's coefficients `A_m` of `√(1 - t | 0 |

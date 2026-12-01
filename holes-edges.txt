@@ -1266,6 +1266,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
@@ -2133,6 +2134,7 @@ Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd_of_lipschitz
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd
 Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero -hard-> Bessel.Theorem26Steps
@@ -2227,6 +2229,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_two_rieszKernel_truncation
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_rieszOdd_le
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_compl_ball_rieszKernel_inner
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd
@@ -2234,6 +2237,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -hard-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_eq_mul -uses-> Bessel.Theorem26Steps::theorem_2_6.hasFDerivAt_rieszKernel
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two
@@ -2264,6 +2268,7 @@ Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half -uses-> Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation
+Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.hasSum_steinCoeff
 Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq -hard-> Bessel.Theorem26Steps
@@ -6825,6 +6830,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
@@ -7618,6 +7624,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff
@@ -8125,6 +8132,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.rieszTran
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.steinCoeff

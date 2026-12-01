@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T10:24:54Z",
+ "updated": "2026-12-01T10:26:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 69,
  "counts": {
   "open": 29,
   "blocked": 50,
   "provisional": 16,
-  "done": 1012
+  "done": 1013
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 40,
   "provisional": 6,
-  "done": 934
+  "done": 935
  },
  "untagged": [],
  "legend": {
@@ -8535,7 +8535,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 187
+    "theorem": 188
    },
    "paperGoal": false,
    "verified": false,
@@ -8704,6 +8704,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+    "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
     "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_inv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.steinCoeff",
@@ -14532,6 +14533,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.setIntegral_rieszTruncation_eq_half — subgoal of Theorem 2.6, T2.2e: cancellation: by oddness (T2.2a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "label": "setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.1b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.1b, our own argument; the paper cites [Ste70]): T2.2e for integrable `f`: the truncated integral equals the truncated integral of the odd part.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable — subgoal of Theorem 2.6, T4.1b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -47914,6 +47951,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -52249,6 +52291,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd",
    "kind": "uses"
   },
@@ -52719,6 +52766,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub",
    "kind": "uses"
   },
@@ -52750,6 +52802,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
    "kind": "uses"
   },
   {
@@ -52901,6 +52958,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
@@ -75709,6 +75771,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -79674,6 +79741,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",
    "kind": "hard"
   },
@@ -82205,6 +82277,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
    "kind": "hard"
   },
   {
@@ -86479,6 +86556,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_ball_one_riesz_odd"
   },
   {
@@ -86691,6 +86772,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_bounds",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_ball_rieszKernel_inner_sub"
   },
   {
@@ -86708,6 +86793,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
    "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
@@ -86764,6 +86853,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.sqrt_one_sub_eq",

@@ -4711,6 +4711,50 @@ theorem integrable_rieszOdd_of_lipschitz {d : ℕ} (hd : 0 < d) (j : Fin d)
   rwa [union_compl_self, integrableOn_univ] at this
 
 
+/-- **Subgoal** (Theorem 2.6, T4.1b, our own argument; the paper cites [Ste70]): T2.2e for
+integrable `f`: the truncated integral equals the truncated integral of the odd part. -/
+theorem setIntegral_rieszTruncation_eq_half_of_integrable {d : ℕ} (hd : 0 < d) (j : Fin d)
+    {f : Rd d → ℝ} (hfi : Integrable f)
+    (x : Rd d) {ε : ℝ} (hε : 0 < ε) :
+    ∫ y in {y : Rd d | ε ≤ ‖y‖}, Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * f (x - y) =
+      ∫ y in {y : Rd d | ε ≤ ‖y‖},
+        Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2) := by
+  obtain ⟨C, hC⟩ := rieszKernel_bounds hd j
+  set K := fun y : Rd d => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) with hK
+  set S := {y : Rd d | ε ≤ ‖y‖}
+  have hS : MeasurableSet S := measurableSet_le measurable_const measurable_norm
+  have hKb : ∀ᵐ y ∂(volume.restrict S), ‖K y‖ ≤ C * ε ^ (-(d : ℝ)) := by
+    refine (ae_restrict_mem hS).mono fun y hy => ?_
+    have hy' : ε ≤ ‖y‖ := hy
+    have hy0 : y ≠ 0 := norm_pos_iff.1 (lt_of_lt_of_le hε hy')
+    rw [Real.norm_eq_abs]
+    refine (hC y hy0).1.trans ?_
+    have hC0 : 0 ≤ C := by
+      have := (hC y hy0).1
+      have : 0 < ‖y‖ ^ (-(d : ℝ)) := Real.rpow_pos_of_pos (norm_pos_iff.2 hy0) _
+      nlinarith [abs_nonneg (K y)]
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_nonpos hε hy' (neg_nonpos.2 (Nat.cast_nonneg d))) hC0
+  have I1 : IntegrableOn (fun y => K y * f (x - y)) S :=
+    (hfi.comp_sub_left x).restrict.bdd_mul
+      (measurable_rieszKernel j).aestronglyMeasurable.restrict hKb
+  have I2 : IntegrableOn (fun y => K y * f (x + y)) S :=
+    (hfi.comp_add_left x).restrict.bdd_mul
+      (measurable_rieszKernel j).aestronglyMeasurable.restrict hKb
+  have hsym : ∫ y in S, K y * f (x + y) = -∫ y in S, K y * f (x - y) := by
+    rw [← integral_indicator hS, ← integral_indicator hS, ← integral_neg,
+      ← integral_neg_eq_self (fun y => S.indicator (fun y => K y * f (x + y)) y) volume]
+    congr 1 with y
+    have hmem : (-y ∈ S) ↔ (y ∈ S) := by simp only [S, mem_ofPred_eq, norm_neg]
+    by_cases hy : y ∈ S
+    · rw [indicator_of_mem hy, indicator_of_mem (hmem.2 hy)]
+      simp only [hK, rieszKernel_neg, ← sub_eq_add_neg]; ring
+    · rw [indicator_of_notMem hy, indicator_of_notMem (fun h => hy (hmem.1 h)), neg_zero]
+  have e : (fun y => K y * ((f (x - y) - f (x + y)) / 2)) =
+      fun y => (K y * f (x - y) - K y * f (x + y)) / 2 := by funext y; ring
+  rw [e, integral_div, integral_sub I1 I2, hsym]; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T4.1: for Schwartz `f`, `∂_j (g_1 ⋆ f) = -R_j (T f)` pointwise
 (Fourier: `2πiξ_j (1 + 4π²|ξ|²)^{-1/2} = -(-iξ_j/|ξ|) · 2π|ξ| (1 + 4π²|ξ|²)^{-1/2}`)). -/
 theorem fderiv_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
