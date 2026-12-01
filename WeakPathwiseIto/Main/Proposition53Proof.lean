@@ -658,14 +658,25 @@ theorem isL2ItoIntegral_itoRiemannSum (x : Rd d) (π : Partition T) {g : Rd d �
     (hg : Continuous g) (hgb : ∃ C, ∀ y, ‖g y‖ ≤ C) {t : ℝ} (ht : t ∈ Icc 0 T) :
     IsL2ItoIntegral x (fun u ω => g (CanonicalWienerSpace.path ω (π.eta u))) t
       (itoRiemannSum π g t) := by
-  have := @itoRiemannSum_eq_elementaryIntegral
-  have := @elementaryValue_eta_ae_eq
-  have := @isProgressive_comp_eta
-  have := @isL2ItoIntegral_congr_integrand
-  have := @itoL2.isL2ItoIntegral_elementary
-  have := @itoL2.memLp_two_of_bounded
-  have := @itoL2.measurable_B_naturalSigma
-  sorry
+  obtain ⟨C, hC⟩ := hgb
+  have h0 : ∀ j : Fin π.m, 0 ≤ π.t j.castSucc := fun j =>
+    π.t_zero ▸ π.strictMono.monotone (Fin.zero_le _)
+  have hξ : ∀ j : Fin π.m, Measurable[IsItoIntegral.naturalSigma d T (π.t j.castSucc)]
+      (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) :=
+    fun j => hg.measurable.comp (itoL2.measurable_path_naturalSigma (h0 j) le_rfl)
+  have hξ2 : ∀ j : Fin π.m, MemLp
+      (fun ω : CanonicalWienerSpace d T => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) 2
+      (CanonicalWienerSpace.P (T := T) x) := fun j =>
+    itoL2.memLp_two_of_bounded x ((hξ j).mono (itoL2.naturalSigma_le _) le_rfl) fun ω => hC _
+  have hI := itoL2.isL2ItoIntegral_elementary x ht π.strictMono.monotone π.t_zero
+    (π.t_last.symm ▸ ht.2) π.t_last.le hξ hξ2
+  have he : itoRiemannSum π g t = IsItoIntegral.elementaryIntegral (fun j => min (π.t j) t)
+      (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) :=
+    funext (itoRiemannSum_eq_elementaryIntegral π g t)
+  rw [he]
+  exact isL2ItoIntegral_congr_integrand x hI (isProgressive_comp_eta π hg) fun ω =>
+    ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
+      (elementaryValue_eta_ae_eq π g ω)
 
 /-- **Subgoal** (P53.D, helper): `E |B(t) - B(s)|² = d (t - s)` for `0 ≤ s ≤ t ≤ T`
 (`∫⁻` form; the second moment of a Brownian increment). -/
