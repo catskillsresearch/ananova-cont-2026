@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:19:18Z  
-**`sorry` occurrences:** 111 · 35 open · 87 blocked · 921 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 843} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:20:00Z  
+**`sorry` occurrences:** 111 · 35 open · 87 blocked · 922 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 35, 'blocked': 76, 'provisional': 8, 'done': 844} · 11 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -716,6 +716,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport` | subgoal of Remark 5.4 sufficient, S5.3b: the mollification of a compactly supported locally integrable `u` is smooth and compactly supported | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases` | subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient` | subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x | 0 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow` | subgoal of Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3 | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone` | subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step` | subgoal of Remark 5.4 sufficient, S4.2a: pointwise step of DNPV Lemma 6.2: for `y ≤ x`, `y^γ ≤ λ^γ x^γ + λ^{-θ} y x^{-θ}` (`γ = 1 - θ`; split on `y < λx` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top` | subgoal of Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail | 0 |

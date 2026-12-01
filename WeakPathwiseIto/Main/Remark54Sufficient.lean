@@ -544,6 +544,27 @@ theorem lintegral_rpow_le_tsum_level {d : ℕ} {q : ℝ} (hq : 0 < q) (f : Rd d 
         exact tsum_congr fun k => by rw [lintegral_indicator_const (hA k)]
 
 
+/-- **Subgoal** (Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3): for
+`0 < γ ≤ 1`, `(∑ a_i)^γ ≤ ∑ a_i^γ`. -/
+theorem rpow_tsum_le_tsum_rpow {ι : Type*} (a : ι → ℝ≥0∞) {γ : ℝ} (h0 : 0 < γ) (h1 : γ ≤ 1) :
+    (∑' i, a i) ^ γ ≤ ∑' i, a i ^ γ := by
+  have hfin : ∀ s : Finset ι, (∑ i ∈ s, a i) ^ γ ≤ ∑ i ∈ s, a i ^ γ := by
+    classical
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simp [ENNReal.zero_rpow_of_pos h0]
+    | insert i s hi ih =>
+      rw [Finset.sum_insert hi, Finset.sum_insert hi]
+      exact (ENNReal.rpow_add_le_add_rpow _ _ h0.le h1).trans (add_le_add le_rfl ih)
+  have hγ : γ * γ⁻¹ = 1 := mul_inv_cancel₀ h0.ne'
+  rw [← ENNReal.rpow_le_rpow_iff (inv_pos.2 h0), ← ENNReal.rpow_mul, hγ, ENNReal.rpow_one,
+    ENNReal.tsum_eq_iSup_sum]
+  refine iSup_le fun s => ?_
+  rw [← ENNReal.rpow_le_rpow_iff h0, ← ENNReal.rpow_mul, inv_mul_cancel₀ h0.ne',
+    ENNReal.rpow_one]
+  exact (hfin s).trans (ENNReal.sum_le_tsum s)
+
+
 /-- **Subgoal** (Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported
 `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x) - f(y)|^p / |x - y|^{d+sp}`, `p* = dp/(d - sp)`). -/
 theorem eLpNorm_rpow_le_gagliardo_of_bounded {d : ℕ} (hd : 0 < d) {s p : ℝ}

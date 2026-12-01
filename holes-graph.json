@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T07:19:18Z",
+ "updated": "2026-12-01T07:20:00Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 111,
  "counts": {
   "open": 35,
   "blocked": 87,
   "provisional": 17,
-  "done": 921
+  "done": 922
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 35,
   "blocked": 76,
   "provisional": 8,
-  "done": 843
+  "done": 844
  },
  "untagged": [],
  "legend": {
@@ -27515,7 +27515,7 @@
     "exists_grad_memLp_two_loc"
    ],
    "declKinds": {
-    "theorem": 51
+    "theorem": 52
    },
    "paperGoal": false,
    "verified": false,
@@ -27570,6 +27570,7 @@
     "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport",
     "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases",
     "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+    "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step",
     "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top",
@@ -29583,6 +29584,44 @@
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.sufficient.norm_fderiv_eq_norm_gradient — subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "label": "rpow_tsum_le_tsum_rpow",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3",
+   "parentGoal": "Main.Remark54Sufficient",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Remark54Sufficient.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3): for `0 < γ ≤ 1`, `(∑ a_i)^γ ≤ ∑ a_i^γ`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Main.Remark54DimOne",
+    "Main.Theorem52Mollify",
+    "Occupation.PathwiseSobolevSpace",
+    "Sobolev.IsWeakGradient",
+    "Sobolev.MemW",
+    "Sobolev.MemW2PlusS",
+    "Sobolev.MemWLoc",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: remark_5_4.sufficient.rpow_tsum_le_tsum_rpow — subgoal of Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3 (in Main.Remark54Sufficient) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
@@ -60072,6 +60111,11 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "kind": "hard"
   },
@@ -61936,6 +61980,11 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "to": "Main.Remark54Sufficient",
+   "kind": "subgoal"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "to": "Main.Remark54Sufficient",
    "kind": "subgoal"
@@ -63213,6 +63262,11 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
    "kind": "hard"
   },
   {
@@ -67672,6 +67726,11 @@
   },
   {
    "from": "Occupation.PathwiseSobolevSpace",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.PathwiseSobolevSpace",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "kind": "hard"
   },
@@ -71987,6 +72046,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "kind": "hard"
   },
@@ -74637,6 +74701,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "kind": "hard"
   },
@@ -75623,6 +75692,11 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
    "kind": "hard"
   },
   {
@@ -76633,6 +76707,11 @@
   {
    "from": "Sobolev.MemWLoc",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemWLoc",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
    "kind": "hard"
   },
   {
@@ -78263,6 +78342,11 @@
   {
    "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
    "kind": "hard"
   },
   {
@@ -80828,6 +80912,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
    "kind": "hard"
   },
   {
@@ -87029,6 +87118,10 @@
   },
   {
    "from": "Main.Remark54DimOne",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow"
+  },
+  {
+   "from": "Main.Remark54DimOne",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone"
   },
   {
@@ -87800,6 +87893,10 @@
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient"
   },
   {
+   "from": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow",
+   "to": "Main.Remark54Sufficient"
+  },
+  {
    "from": "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded"
   },
@@ -88174,6 +88271,10 @@
   {
    "from": "Main.Theorem52Mollify",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
+  },
+  {
+   "from": "Main.Theorem52Mollify",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow"
   },
   {
    "from": "Main.Theorem52Mollify",
@@ -90722,6 +90823,10 @@
   {
    "from": "Sobolev.MemW2PlusS",
    "to": "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient"
+  },
+  {
+   "from": "Sobolev.MemW2PlusS",
+   "to": "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow"
   },
   {
    "from": "Sobolev.MemW2PlusS",
