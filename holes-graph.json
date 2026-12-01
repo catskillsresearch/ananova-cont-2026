@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:32:05Z",
+ "updated": "2026-12-01T14:46:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 62,
  "counts": {
   "open": 28,
   "blocked": 44,
   "provisional": 15,
-  "done": 1083
+  "done": 1084
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 34,
   "provisional": 5,
-  "done": 1005
+  "done": 1006
  },
  "untagged": [],
  "legend": {
@@ -9324,7 +9324,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 227
+    "theorem": 228
    },
    "paperGoal": false,
    "verified": false,
@@ -9478,6 +9478,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel",
     "Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszKernel_truncation",
     "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
@@ -14506,6 +14507,41 @@
    "detail": "proved: theorem_2_6.memLp_dim_zero — subgoal of Theorem 2.6, T7.1d: every function on `ℝ⁰` is in `L^p` (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "label": "memLp_potential",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T6.5a: `g_α ⋆` maps `L^p` into `L^p`, `p ≥ 1` (Young, T1.2",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T6.5a: `g_α ⋆` maps `L^p` into `L^p`, `p ≥ 1` (Young, T1.2)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.memLp_potential — subgoal of Theorem 2.6, T6.5a: `g_α ⋆` maps `L^p` into `L^p`, `p ≥ 1` (Young, T1.2 (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "label": "memLp_potential_two_mul",
    "kind": "subgoal",
@@ -14989,6 +15025,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
     "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel",
     "Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff",
     "Sobolev.MemW",
@@ -15001,11 +15038,11 @@
     "score": 48.3,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "92 tokens; 2 binders; cites 6",
+    "reason": "92 tokens; 2 binders; cites 7",
     "features": {
      "tokens": 92,
      "binders": 2,
-     "uses": 6,
+     "uses": 7,
      "deep": 0,
      "heavy": [],
      "cite": false,
@@ -50313,6 +50350,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "kind": "hard"
   },
@@ -50779,6 +50821,11 @@
   {
    "from": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
    "kind": "uses"
   },
   {
@@ -54103,6 +54150,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "kind": "uses"
   },
@@ -55410,6 +55462,16 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ",
+   "kind": "uses"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
@@ -78998,6 +79060,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "kind": "hard"
   },
@@ -83163,6 +83230,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",
    "kind": "hard"
   },
@@ -85894,6 +85966,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
    "kind": "hard"
   },
   {
@@ -90240,6 +90317,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul"
   },
   {
@@ -90869,6 +90950,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero",
    "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul",

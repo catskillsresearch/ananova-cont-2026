@@ -8043,6 +8043,13 @@ theorem bessel_succ_iff {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p
     rw [hcongr hG] at hF
     exact hF.trans (potential_potential one_pos hk0 hp1 hf)
 
+/-- **Subgoal** (Theorem 2.6, T6.5a: `g_α ⋆` maps `L^p` into `L^p`, `p ≥ 1` (Young, T1.2)). -/
+theorem memLp_potential {d : ℕ} {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
+    (hf : MemLp f p) : MemLp (BesselSpace.potential d α f) p := by
+  have hle := BesselSpace.eLpNorm_potential_le hα hp hf
+  rw [eLpNorm_besselKernel hα, one_mul] at hle
+  exact memLp_iff.2 (hle.trans_lt hf.eLpNorm_lt_top)
+
 /-- **Subgoal** (Theorem 2.6, T6.5: inductive step for membership: `𝓛^p_k = W^{k,p}` implies
 `𝓛^p_{k+1} = W^{k+1,p}` (T6.1, T6.2, T6.4, T4.4, T5.3)). -/
 theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
@@ -8055,6 +8062,7 @@ theorem mem_iff_succ {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
   have := @isWeakDerivative_potential_one
   have := @memW_one_of_bessel
   have := @bessel_of_memW_one
+  have := @memLp_potential
   sorry
 
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,
