@@ -266,10 +266,25 @@ theorem cauchySeq_admissible {A : ℕ → Set (Rd d)} (hA : Monotone A) {L : ℝ
     (hle : ∀ n, eLpNorm (h n) 2 volume ^ (2 : ℝ) ≤
       besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹) :
     ∃ hL2 : ∀ n, MemLp (h n) 2 volume, CauchySeq fun n => (hL2 n).toLp (h n) := by
-  have := @integral_sq_half_sub_le
-  have := @dist_toLp_sq
-  have := @cauchySeq_of_sq_dist_le (Lp ℝ 2 (volume : Measure (Rd d)))
-  sorry
+  have hfin : ∀ n, besselCapacity d 1 2 (A n) ≠ ⊤ := fun n => ne_top_of_le_ne_top hL (hAL n)
+  have hL2 : ∀ n, MemLp (h n) 2 volume := by
+    intro n
+    rw [memLp_iff, lt_top_iff_ne_top]
+    intro htop
+    have hne : besselCapacity d 1 2 (A n) + ((n : ℝ≥0∞) + 1)⁻¹ ≠ ⊤ :=
+      ENNReal.add_ne_top.2 ⟨hfin n, ENNReal.inv_ne_top.2 (by positivity)⟩
+    have := hle n
+    rw [htop, ENNReal.top_rpow_of_pos (by norm_num)] at this
+    exact hne (top_le_iff.1 this)
+  refine ⟨hL2, cauchySeq_of_sq_dist_le (b := fun n => (besselCapacity d 1 2 (A n)).toReal)
+    (fun n m hnm => ENNReal.toReal_mono (hfin m) (mono (hA hnm)))
+    ⟨L.toReal, ?_⟩ fun n m hnm => ?_⟩
+  · rintro _ ⟨n, rfl⟩
+    exact ENNReal.toReal_mono hL (hAL n)
+  · rw [dist_toLp_sq]
+    have := integral_sq_half_sub_le hA hm h0 ha hL2 hfin hle hnm
+    have h4 : 4 / ((n : ℝ) + 1) = 4 * (1 / ((n : ℝ) + 1)) := by ring
+    linarith
 
 /-- **Subgoal** (P1.2f; completeness of `L²` with a nonnegative Borel limit): an `L²`-Cauchy
 sequence of nonnegative functions converges in `L²` to a measurable `h ≥ 0` (`Lp` is complete;
