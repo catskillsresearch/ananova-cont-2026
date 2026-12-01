@@ -299,8 +299,45 @@ theorem lintegral_indicator_increment_le (x₀ : Rd d) (R : ℕ) {h : Rd d → �
       ∫⁻ x in Metric.ball (0 : Rd d) R, ∫⁻ y in Metric.ball (0 : Rd d) R,
         ‖h x - h y‖ₑ * ENNReal.ofReal (heatKernel d s (x - x₀)) *
           ENNReal.ofReal (heatKernel d (t - s) (y - x)) := by
-  have := @lintegral_pair_eq
-  sorry
+  set K := Metric.ball (0 : Rd d) R
+  set F : Rd d × Rd d → ℝ≥0∞ := fun p =>
+    K.indicator (1 : Rd d → ℝ≥0∞) p.1 * K.indicator (1 : Rd d → ℝ≥0∞) p.2 * ‖h p.1 - h p.2‖ₑ
+    with hFdef
+  have hF : Measurable F :=
+    (((measurable_one.indicator measurableSet_ball).comp measurable_fst).mul
+      ((measurable_one.indicator measurableSet_ball).comp measurable_snd)).mul
+      ((hh.comp measurable_fst).sub (hh.comp measurable_snd)).enorm
+  have hsI : s ∈ Icc 0 T := ⟨hs.le, hst.le.trans ht⟩
+  have htI : t ∈ Icc 0 T := ⟨hs.le.trans hst.le, ht⟩
+  calc _ ≤ ∫⁻ ω, F (CanonicalWienerSpace.path ω s, CanonicalWienerSpace.path ω t)
+        ∂CanonicalWienerSpace.P (T := T) x₀ := by
+        refine lintegral_mono fun ω => ?_
+        by_cases hω : ∀ u ∈ Icc 0 T, CanonicalWienerSpace.path ω u ∈ K
+        · rw [indicator_of_mem (show ω ∈ {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+              CanonicalWienerSpace.path ω u ∈ K} from hω)]
+          simp [hFdef, indicator_of_mem (hω s hsI), indicator_of_mem (hω t htI)]
+        · rw [indicator_of_notMem (show ω ∉ {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+              CanonicalWienerSpace.path ω u ∈ K} from hω)]
+          exact bot_le
+    _ = ∫⁻ x, ENNReal.ofReal (heatKernel d s (x - x₀)) *
+          ∫⁻ y, ENNReal.ofReal (heatKernel d (t - s) (y - x)) * F (x, y) :=
+        lintegral_pair_eq x₀ hs hst ht hF
+    _ = _ := by
+        rw [← lintegral_indicator measurableSet_ball]
+        refine lintegral_congr fun x => ?_
+        by_cases hx : x ∈ K
+        · rw [indicator_of_mem hx, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            ← lintegral_indicator measurableSet_ball]
+          refine lintegral_congr fun y => ?_
+          by_cases hy : y ∈ K
+          · simp only [hFdef, indicator_of_mem hx, indicator_of_mem hy, Pi.one_apply, one_mul,
+              indicator_of_mem (show y ∈ Metric.ball (0 : Rd d) R from hy)]
+            ring
+          · simp [hFdef, indicator_of_notMem hy,
+              indicator_of_notMem (show y ∉ Metric.ball (0 : Rd d) R from hy)]
+        · simp [hFdef, indicator_of_notMem hx,
+            indicator_of_notMem (show x ∉ Metric.ball (0 : Rd d) R from hx)]
+
 
 /-- **Subgoal** (Lemma B.2, estimate (35) under Assumption 1): the left Riemann sums of
 `∫_0^T p_t(x - x₀) dt` over the intervals not starting at `0` are bounded by `C ν(|x - x₀|)`,

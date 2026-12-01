@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:23:17Z",
+ "updated": "2026-12-01T23:23:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 19,
+ "sorryCount": 18,
  "counts": {
   "open": 12,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 4,
-  "done": 1334
+  "done": 1335
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 12,
-  "blocked": 7,
+  "blocked": 6,
   "provisional": 1,
-  "done": 1239
+  "done": 1240
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,10 +1659,9 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
     "exists_polar_lintegral_path_lt_top",
-    "lintegral_indicator_increment_le",
     "tsum_lintegral_An_le",
     "exists_polar_tendsto_riemannSum",
     "proof"
@@ -1706,11 +1705,10 @@
    "blockers": [
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
-   "detail": "5 sorry: exists_polar_lintegral_path_lt_top, lintegral_indicator_increment_le, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
+   "detail": "4 sorry: exists_polar_lintegral_path_lt_top, tsum_lintegral_An_le, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1923,15 +1921,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 57.2,
+    "score": 55.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 1 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2056,10 +2054,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.lintegral_indicator_increment_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2068,41 +2064,20 @@
    "doc": "**Subgoal** (Lemma B.2, Markov property and the joint density of `(B(s), B(t))`): for `0 < s < t ≤ T`, on `Ω_R = {B([0, T]) ⊂ K_R}`, `E_{x₀}[1_{Ω_R} |h(B(s)) - h(B(t))|] ≤ ∫_{K_R} ∫_{K_R} |h(x) - h(y)| p_s(x - x₀) p_{t-s}(y - x) dy dx`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
     "Bessel.IsBrownianPolar",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.lintegral_indicator_increment_le — subgoal of Lemma B.2, Markov property and the joint density of `(B(s (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 67.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "113 tokens; 3 binders; cites 1; heavy: Markov property, joint density",
-    "features": {
-     "tokens": 113,
-     "binders": 3,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [
-      "Markov property",
-      "joint density"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.lintegral_indicator_increment_le — subgoal of Lemma B.2, Markov property and the joint density of `(B(s (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
@@ -2337,15 +2312,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 88.0,
+    "score": 86.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 2 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 1 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 2,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2523,7 +2498,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2535,9 +2510,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.tsum_lintegral_An_le — subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 65.5,
@@ -51659,11 +51632,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le",
-   "kind": "uses"
-  },
-  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -100766,6 +100734,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq"
   },
   {
@@ -100962,7 +100934,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le"
+   "to": "Appendix.LemmaB2Steps"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel",
@@ -111410,6 +111382,10 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq"
   },
   {
@@ -114857,7 +114833,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 4,
+   "T4": 3,
    "T5": 3
   }
  }
