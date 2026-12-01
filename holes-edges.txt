@@ -1006,6 +1006,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
@@ -1013,6 +1014,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential
 Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one

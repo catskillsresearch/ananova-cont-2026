@@ -1301,7 +1301,235 @@ theorem lintegral_le_of_mem_support_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set 
     (hfin : ∫⁻ z, measurePotential d β μ z ^ 2 < ⊤) :
     ∀ x ∈ μ.support, ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) *
       measurePotential d β μ z ≤ ∫⁻ z, measurePotential d β μ z ^ 2 := by
-  sorry
+  have hgm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d β z) :=
+    (lowerSemicontinuous_besselKernel hβ).measurable
+  have hpm : ∀ (ρ : Measure (Rd d)) [SFinite ρ], Measurable (measurePotential d β ρ) :=
+    fun ρ _ => (hgm.comp (measurable_fst.sub measurable_snd)).lintegral_prod_right'
+  have hsym : ∀ z : Rd d, besselKernel d β (-z) = besselKernel d β z := fun z => by
+    simp only [besselKernel, norm_neg]
+  set u := measurePotential d β μ with hu
+  have hum : Measurable u := hpm μ
+  set W := ∫⁻ z, u z ^ 2 with hW
+  set P : Rd d → ℝ≥0∞ := fun x => ∫⁻ z, ENNReal.ofReal (besselKernel d β (x - z)) * u z with hP
+  have hPm : Measurable P := ((hgm.comp (measurable_fst.sub measurable_snd)).mul
+      (hum.comp measurable_snd)).lintegral_prod_right'
+  -- step 1: Tonelli and symmetry, `∫ u · (g_β ⋆ ρ) = ∫ P dρ`
+  have hT : ∀ (ρ : Measure (Rd d)) [SFinite ρ],
+      ∫⁻ z, u z * measurePotential d β ρ z = ∫⁻ x, P x ∂ρ := by
+    intro ρ _
+    calc ∫⁻ z, u z * measurePotential d β ρ z
+        = ∫⁻ z, ∫⁻ x, ENNReal.ofReal (besselKernel d β (x - z)) * u z ∂ρ := by
+          refine lintegral_congr fun z => ?_
+          have hm : Measurable fun y => ENNReal.ofReal (besselKernel d β (z - y)) :=
+            hgm.comp (measurable_const.sub measurable_id)
+          rw [measurePotential, mul_comm (u z), ← lintegral_mul_const (u z) hm]
+          refine lintegral_congr fun x => ?_
+          rw [← neg_sub, hsym]
+      _ = ∫⁻ x, P x ∂ρ :=
+          lintegral_lintegral_swap (f := fun z x => ENNReal.ofReal (besselKernel d β (x - z)) * u z)
+            ((hgm.comp (measurable_snd.sub measurable_fst)).mul
+            (hum.comp measurable_fst)).aemeasurable
+  have hWP : ∫⁻ x, P x ∂μ = W := by
+    rw [← hT μ]; exact lintegral_congr fun z => (pow_two _).symm
+  -- step 2: `P` is lower semicontinuous (`u < ∞` a.e., Definition 2.7 LSC)
+  have hufin : ∀ᵐ z, u z ≠ ⊤ := by
+    filter_upwards [ae_lt_top (hum.pow_const 2) hfin.ne] with z hz
+    intro h; rw [h] at hz; simp at hz
+  have hPeq : P = BesselSpace.nonnegPotential d β (fun z => (u z).toReal) := by
+    funext x
+    simp only [hP, BesselSpace.nonnegPotential, hβ.ne', ite_false]
+    refine lintegral_congr_ae ?_
+    filter_upwards [hufin] with z hz
+    rw [ENNReal.ofReal_toReal hz]
+  have hPlsc : LowerSemicontinuous P := hPeq ▸
+    lowerSemicontinuous_nonnegPotential hβ hum.ennreal_toReal (fun z => ENNReal.toReal_nonneg)
+  -- step 3: the sets `B = {P > W'}` (open, `μ B > 0`) and `A = {P ≤ W}` (`μ A > 0`)
+  intro x0 hx0
+  by_contra hlt
+  rw [not_le] at hlt
+  have hWfin : W ≠ ⊤ := hfin.ne
+  obtain ⟨W', hW'1, hW'2⟩ := exists_between hlt
+  have hW'fin : W' ≠ ⊤ := ne_top_of_lt hW'2
+  set B := {x | W' < P x} with hB
+  have hBo : IsOpen B := hPlsc.isOpen_preimage W'
+  have hBm : MeasurableSet B := hBo.measurableSet
+  have hBpos : 0 < μ B := (Measure.mem_support_iff_forall x0).1 hx0 B (hBo.mem_nhds hW'2)
+  set A := {x | P x ≤ W} with hA
+  have hAm : MeasurableSet A := measurableSet_le hPm measurable_const
+  have hAB : A ⊆ Bᶜ := fun x hxA hxB => by
+    have h1 : P x ≤ W := hxA
+    have h2 : W' < P x := hxB
+    exact lt_irrefl _ ((h1.trans_lt hW'1).trans h2)
+  have hApos : 0 < μ A := by
+    rw [pos_iff_ne_zero]; intro hA0
+    have hgt : ∀ᵐ x ∂μ, W < P x := by
+      filter_upwards [compl_mem_ae_iff.2 hA0] with x hx
+      have hx' : ¬ P x ≤ W := hx
+      exact not_le.1 hx'
+    have := lintegral_strict_mono (μ := μ) (f := fun _ => W) (g := P)
+      (IsProbabilityMeasure.ne_zero μ) hPm.aemeasurable (by simp [hWfin]) hgt
+    simp only [lintegral_const, measure_univ, mul_one, hWP] at this
+    exact lt_irrefl _ this
+  -- step 4: the potentials of `μ|_B`, `μ|_{Bᶜ}`, `μ|_A`; `u = a + b`, `e ≤ b`
+  have hBfin : μ B ≠ ⊤ := measure_ne_top μ B
+  have hAfin : μ A ≠ ⊤ := measure_ne_top μ A
+  set c : ℝ≥0∞ := μ B / μ A with hc
+  have hcA : c * μ A = μ B := ENNReal.div_mul_cancel hApos.ne' hAfin
+  have hcfin : c ≠ ⊤ := ENNReal.div_ne_top hBfin hApos.ne'
+  set a := measurePotential d β (μ.restrict B) with ha
+  set b := measurePotential d β (μ.restrict Bᶜ) with hb
+  set e := measurePotential d β (μ.restrict A) with he
+  have ham : Measurable a := hpm _
+  have hbm : Measurable b := hpm _
+  have hem : Measurable e := hpm _
+  have hab : ∀ z, u z = a z + b z := fun z => by
+    simp only [hu, ha, hb, measurePotential]
+    rw [← lintegral_add_measure, Measure.restrict_add_restrict_compl hBm]
+  have heb : ∀ z, e z ≤ b z := fun z => lintegral_mono_set hAB
+  have hau : ∀ z, a z ≤ u z := fun z => by rw [hab]; exact le_self_add
+  have hbu : ∀ z, b z ≤ u z := fun z => by rw [hab]; exact le_add_self
+  have heu : ∀ z, e z ≤ u z := fun z => (heb z).trans (hbu z)
+  -- step 5: the six cross energies, all finite
+  have hfin2 : ∀ f g : Rd d → ℝ≥0∞, (∀ z, f z ≤ u z) → (∀ z, g z ≤ u z) →
+      ∫⁻ z, f z * g z ≠ ⊤ := fun f g hf hg =>
+    ne_top_of_le_ne_top hWfin (lintegral_mono fun z => by
+      rw [pow_two]; exact mul_le_mul' (hf z) (hg z))
+  obtain ⟨xaa, haa⟩ : ∃ x : ℝ≥0, ∫⁻ z, a z * a z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 a a hau hau)).symm⟩
+  obtain ⟨xbb, hbb⟩ : ∃ x : ℝ≥0, ∫⁻ z, b z * b z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 b b hbu hbu)).symm⟩
+  obtain ⟨xee, hee⟩ : ∃ x : ℝ≥0, ∫⁻ z, e z * e z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 e e heu heu)).symm⟩
+  obtain ⟨xab, habI⟩ : ∃ x : ℝ≥0, ∫⁻ z, a z * b z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 a b hau hbu)).symm⟩
+  obtain ⟨xae, haeI⟩ : ∃ x : ℝ≥0, ∫⁻ z, a z * e z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 a e hau heu)).symm⟩
+  obtain ⟨xbe, hbeI⟩ : ∃ x : ℝ≥0, ∫⁻ z, b z * e z = x :=
+    ⟨_, (ENNReal.coe_toNNReal (hfin2 b e hbu heu)).symm⟩
+  obtain ⟨w, hw⟩ : ∃ x : ℝ≥0, W = x := ⟨_, (ENNReal.coe_toNNReal hWfin).symm⟩
+  obtain ⟨w', hw'⟩ : ∃ x : ℝ≥0, W' = x := ⟨_, (ENNReal.coe_toNNReal hW'fin).symm⟩
+  obtain ⟨pb, hpb⟩ : ∃ x : ℝ≥0, μ B = x := ⟨_, (ENNReal.coe_toNNReal hBfin).symm⟩
+  obtain ⟨pa, hpa⟩ : ∃ x : ℝ≥0, μ A = x := ⟨_, (ENNReal.coe_toNNReal hAfin).symm⟩
+  obtain ⟨cc, hcc⟩ : ∃ x : ℝ≥0, c = x := ⟨_, (ENNReal.coe_toNNReal hcfin).symm⟩
+  -- step 6: `W = ∫ (a + b)²`, `∫ u a = ∫_B P dμ ≥ W' μ(B)`, `∫ u e = ∫_A P dμ ≤ W μ(A)`
+  have hWexp : W = (∫⁻ z, a z * a z) + (∫⁻ z, b z * b z) + 2 * (∫⁻ z, a z * b z) := by
+    rw [hW]
+    calc ∫⁻ z, u z ^ 2 = ∫⁻ z, (a z * a z + b z * b z + 2 * (a z * b z)) :=
+          lintegral_congr fun z => by rw [hab]; ring
+      _ = _ := by
+          rw [lintegral_add_left ?_, lintegral_add_left ?_, lintegral_const_mul _ ?_]
+          all_goals fun_prop
+  have hBI : W' * μ B ≤ (∫⁻ z, a z * a z) + (∫⁻ z, a z * b z) := by
+    rw [← lintegral_add_left (by fun_prop : Measurable fun z => a z * a z)]
+    have h1 : ∫⁻ z, (a z * a z + a z * b z) = ∫⁻ x in B, P x ∂μ := by
+      rw [← hT (μ.restrict B)]; exact lintegral_congr fun z => by rw [hab]; ring
+    rw [h1, ← setLIntegral_const]
+    exact setLIntegral_mono hPm fun x hx => (show W' < P x from hx).le
+  have hAI : (∫⁻ z, a z * e z) + (∫⁻ z, b z * e z) ≤ W * μ A := by
+    rw [← lintegral_add_left (by fun_prop : Measurable fun z => a z * e z)]
+    have h1 : ∫⁻ z, (a z * e z + b z * e z) = ∫⁻ x in A, P x ∂μ := by
+      rw [← hT (μ.restrict A)]; exact lintegral_congr fun z => by rw [hab]; ring
+    rw [h1, ← setLIntegral_const]
+    exact setLIntegral_mono measurable_const fun x hx => (show P x ≤ W from hx)
+  -- step 7: the competitor `ν_t = (1 - t) μ|_B + μ|_{Bᶜ} + t c μ|_A`
+  have hmix : ∀ t : ℝ≥0, t ≤ 1 → W ≤ ((1 - t : ℝ≥0) : ℝ≥0∞) ^ 2 * (∫⁻ z, a z * a z) +
+      (∫⁻ z, b z * b z) + ((t : ℝ≥0∞) * c) ^ 2 * (∫⁻ z, e z * e z) +
+      2 * ((1 - t : ℝ≥0) : ℝ≥0∞) * (∫⁻ z, a z * b z) +
+      2 * ((1 - t : ℝ≥0) : ℝ≥0∞) * ((t : ℝ≥0∞) * c) * (∫⁻ z, a z * e z) +
+      2 * ((t : ℝ≥0∞) * c) * (∫⁻ z, b z * e z) := by
+    intro t ht
+    set k : ℝ≥0∞ := ((1 - t : ℝ≥0) : ℝ≥0∞)
+    set m : ℝ≥0∞ := (t : ℝ≥0∞) * c
+    set ν : Measure (Rd d) := k • μ.restrict B + μ.restrict Bᶜ + m • μ.restrict A
+    have hν : IsProbabilityMeasure ν := ⟨by
+      simp only [ν, Measure.add_apply, Measure.smul_apply, Measure.restrict_apply
+        MeasurableSet.univ, univ_inter, smul_eq_mul, m, k]
+      rw [mul_assoc, hcA, add_right_comm, ← add_mul, ← ENNReal.coe_add,
+        tsub_add_cancel_of_le ht, ENNReal.coe_one, one_mul, measure_add_measure_compl hBm,
+        measure_univ]⟩
+    have hz : ∀ S, μ.restrict S Lᶜ = 0 := fun S =>
+      le_antisymm ((Measure.restrict_apply_le S Lᶜ).trans_eq hμL) zero_le
+    have hνL : ν Lᶜ = 0 := by simp [ν, hz]
+    have hpot : ∀ z, measurePotential d β ν z = k * a z + b z + m * e z := fun z => by
+      simp only [measurePotential, ν, lintegral_add_measure, lintegral_smul_measure,
+        smul_eq_mul, ha, hb, he]
+    have h := hmin ν hν hνL
+    simp only [hpot] at h
+    refine h.trans (le_of_eq ?_)
+    have hexp : ∀ z, (k * a z + b z + m * e z) ^ 2 = k ^ 2 * (a z * a z) + b z * b z +
+        m ^ 2 * (e z * e z) + 2 * k * (a z * b z) + 2 * k * m * (a z * e z) +
+        2 * m * (b z * e z) := fun z => by ring
+    simp only [hexp]
+    rw [lintegral_add_left ?_, lintegral_add_left ?_, lintegral_add_left ?_,
+      lintegral_add_left ?_, lintegral_add_left ?_, lintegral_const_mul _ ?_,
+      lintegral_const_mul _ ?_, lintegral_const_mul _ ?_, lintegral_const_mul _ ?_,
+      lintegral_const_mul _ ?_]
+    all_goals fun_prop
+  -- step 8: first variation in `t`: `0 ≤ E(t) - W ≤ -2t μ(B)(W' - W) + t² K`, impossible
+  rw [hw] at hWexp hW'1 hAI
+  rw [hw'] at hBI hW'1
+  rw [haa, hbb, habI] at hWexp
+  rw [haa, habI, hpb] at hBI
+  rw [haeI, hbeI, hpa] at hAI
+  rw [hcc, hpa, hpb] at hcA
+  have hW1 : (w : ℝ) = xaa + xbb + 2 * xab := by
+    have : w = xaa + xbb + 2 * xab := by exact_mod_cast hWexp
+    exact_mod_cast congrArg (fun x : ℝ≥0 => (x : ℝ)) this
+  have hB1 : (w' : ℝ) * pb ≤ xaa + xab := by
+    have : w' * pb ≤ xaa + xab := by exact_mod_cast hBI
+    exact_mod_cast this
+  have hA1 : (xae : ℝ) + xbe ≤ w * pa := by
+    have : xae + xbe ≤ w * pa := by exact_mod_cast hAI
+    exact_mod_cast this
+  have hc1 : (cc : ℝ) * pa = pb := by
+    have : cc * pa = pb := by exact_mod_cast hcA
+    exact_mod_cast congrArg (fun x : ℝ≥0 => (x : ℝ)) this
+  have hww' : (w : ℝ) < w' := by
+    have : w < w' := by exact_mod_cast hW'1
+    exact_mod_cast this
+  have hpb0 : (0 : ℝ) < pb := by
+    rw [hpb] at hBpos
+    exact_mod_cast hBpos
+  have hreal : ∀ t : ℝ≥0, t ≤ 1 → (w : ℝ) ≤ (1 - (t : ℝ)) ^ 2 * xaa + xbb +
+      ((t : ℝ) * cc) ^ 2 * xee + 2 * (1 - (t : ℝ)) * xab +
+      2 * (1 - (t : ℝ)) * ((t : ℝ) * cc) * xae + 2 * ((t : ℝ) * cc) * xbe := by
+    intro t ht1
+    have h := hmix t ht1
+    rw [hw, haa, hbb, hee, habI, haeI, hbeI, hcc] at h
+    have h' : (w : ℝ≥0∞) ≤ (((1 - t) ^ 2 * xaa + xbb + (t * cc) ^ 2 * xee + 2 * (1 - t) * xab +
+        2 * (1 - t) * (t * cc) * xae + 2 * (t * cc) * xbe : ℝ≥0) : ℝ≥0∞) := by
+      push_cast; exact h
+    rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe] at h'
+    simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_ofNat,
+      NNReal.coe_sub ht1, NNReal.coe_one] at h'
+    exact h'
+  set δ : ℝ := (pb : ℝ) * (w' - w) with hδ
+  have hδ0 : 0 < δ := mul_pos hpb0 (by linarith)
+  set K : ℝ := (xaa : ℝ) + (cc : ℝ) ^ 2 * xee with hK
+  have hK0 : 0 ≤ K := by positivity
+  set t : ℝ := min 1 (δ / (K + 1)) with htdef
+  have ht0 : 0 < t := lt_min one_pos (div_pos hδ0 (by linarith))
+  have ht1 : t ≤ 1 := min_le_left _ _
+  have htK : t * (K + 1) ≤ δ := (le_div_iff₀ (by linarith)).1 (min_le_right _ _)
+  have h := hreal ⟨t, ht0.le⟩ (by exact_mod_cast ht1)
+  change (w : ℝ) ≤ (1 - t) ^ 2 * xaa + xbb + (t * cc) ^ 2 * xee + 2 * (1 - t) * xab +
+      2 * (1 - t) * (t * cc) * xae + 2 * (t * cc) * xbe at h
+  have hx : ∀ x : ℝ≥0, (0 : ℝ) ≤ x := fun x => x.2
+  have hcc0 := hx cc
+  have hae0 := hx xae
+  have hbe0 := hx xbe
+  -- first-order coefficient
+  have h1 : t * (xaa + xab) ≥ t * (w' * pb) := mul_le_mul_of_nonneg_left hB1 ht0.le
+  have h2 : t * cc * (xae + xbe) ≤ t * cc * (w * pa) :=
+    mul_le_mul_of_nonneg_left hA1 (mul_nonneg ht0.le hcc0)
+  have h3 : 0 ≤ t ^ 2 * cc * xae := by positivity
+  have hkey : 2 * t * δ ≤ t ^ 2 * K := by
+    have e1 : t * cc * (w * pa) = t * w * pb := by rw [← hc1]; ring
+    nlinarith
+  have hkey2 : 2 * δ ≤ t * K := by
+    have : t * (2 * δ) ≤ t * (t * K) := by nlinarith
+    exact le_of_mul_le_mul_left this ht0
+  nlinarith
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the
 `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8), and its properties,
