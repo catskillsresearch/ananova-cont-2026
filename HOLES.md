@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T17:15:13Z  
-**`sorry` occurrences:** 56 · 27 open · 38 blocked · 1116 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 27, 'blocked': 29, 'provisional': 4, 'done': 1036} · 9 file(s) with `sorry`.
+**Updated:** 2026-12-01T17:17:40Z  
+**`sorry` occurrences:** 55 · 26 open · 38 blocked · 1117 done + 13 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 9, 'provisional': 9, 'done': 80} · subgoals {'open': 26, 'blocked': 29, 'provisional': 4, 'done': 1037} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -419,7 +419,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top` | subgoal of Theorem 2.6, T6.6b: `F ∈ W^{k,p}` has finite Sobolev norm: each term is at most `‖g‖_p < ∞` for an `L^p` weak derivative `g` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le` | subgoal of Theorem 2.6, T5.1c: triangle inequality for the `W^{k,p}` (semi | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv` | subgoal of Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}` | 0 |
-| open | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le` | subgoal of Theorem 2.6, T6.6f: `‖F‖_{W^{k+1,p}} ≲ ‖F‖_{𝓛^p_{k+1}}`. With `F = g_{k+1} ⋆ f`, `∂_j F = g_k ⋆ (-R_j T f | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le` | subgoal of Theorem 2.6, T6.6f: `‖F‖_{W^{k+1,p}} ≲ ‖F‖_{𝓛^p_{k+1}}`. With `F = g_{k+1} ⋆ f`, `∂_j F = g_k ⋆ (-R_j T f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel` | subgoal of Theorem 2.6, T4.5: `𝓛^p_1 ⊂ W^{1,p}` with `‖F‖_{W^{1,p}} ≤ C ‖F‖_{𝓛^p_1}` | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff` | subgoal of Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}` | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.mem_iff` | subgoal of Theorem 2.6, T7.2: membership `𝓛^p_k = W^{k,p}`, `k ≥ 1`, by induction from `k = 1` (T4.5, T5.3, T6.5 | 1 |
@@ -1178,7 +1178,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
 | provisional | `Bessel.Theorem26` | Theorem 2.6 | 0 | `Bessel.Theorem26Steps`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv` |
-| blocked | `Bessel.Theorem26Steps` |  | 5 | `Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` |
+| blocked | `Bessel.Theorem26Steps` |  | 4 | `Bessel.Theorem26Steps::theorem_2_6.bessel_norm_succ_le`, `Bessel.Theorem26Steps::theorem_2_6.mem_iff`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv`, `Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ` |
 | provisional | `Bessel.Theorem29` | Theorem 2.9 | 0 | `Bessel.BesselCapacity`, `Bessel.Theorem29Steps`, `Bessel.Theorem29Steps::theorem_2_9.proof` |
 | blocked | `Bessel.Theorem29Steps` |  | 4 | `Bessel.BesselCapacity`, `Bessel.Theorem26`, `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le`, `Bessel.Theorem29Steps::theorem_2_9.exists_potential_rep`, `Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable`, `Bessel.Theorem29Steps::theorem_2_9.proof`, `Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero` |
 | done | `Bessel.WienerLawExists` | Section 2.2 ℙ_x exists (subgoals) | 0 |  |

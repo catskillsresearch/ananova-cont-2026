@@ -1503,6 +1503,7 @@ Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Ste
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_potential
 Bessel.BesselSpace::BesselSpace.enorm_potential_le -hard-> Bessel.BesselSpace
 Bessel.CanonicalWienerSpace -hard-> Appendix.LemmaA1
@@ -2198,6 +2199,7 @@ Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul
+Bessel.Theorem26Steps::theorem_2_6.eLpNorm_besselKernel -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_globalMaximalFunction_le -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le
 Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_liminf_ennreal -hard-> Bessel.Theorem26Steps
@@ -2266,6 +2268,7 @@ Bessel.Theorem26Steps::theorem_2_6.exists_eLpNorm_two_rieszTruncation_le_memLp -
 Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_eq_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv
 Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.exists_rep_of_norm_lt_top -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.exists_schwartz_potential_eq -uses-> Bessel.Theorem26Steps::theorem_2_6.potential_injective
@@ -2411,6 +2414,7 @@ Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -hard-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_congr_ae_left -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify -hard-> Bessel.Theorem26Steps
@@ -2424,9 +2428,11 @@ Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single -uses-> Bessel
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz -hard-> Bessel.Theorem26Steps
@@ -2471,6 +2477,7 @@ Bessel.Theorem26Steps::theorem_2_6.measurable_rieszKernel -uses-> Bessel.Theorem
 Bessel.Theorem26Steps::theorem_2_6.measurable_sign_real -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_dim_zero -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.memLp_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Bessel.Theorem26Steps::theorem_2_6.memLp_potential_two_mul -hard-> Bessel.Theorem26Steps
@@ -2500,6 +2507,7 @@ Bessel.Theorem26Steps::theorem_2_6.memW_norm_lt_top -uses-> Bessel.Theorem26Step
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_sub_le -uses-> Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_equiv -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
@@ -2510,6 +2518,7 @@ Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26St
 Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.memW_succ_iff -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.mem_iff -uses-> Bessel.Theorem26
 Bessel.Theorem26Steps::theorem_2_6.mem_iff -hard-> Bessel.Theorem26Steps
@@ -2537,6 +2546,7 @@ Bessel.Theorem26Steps::theorem_2_6.norm_equiv -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.norm_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.norm_potential_sub_le -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
@@ -2572,6 +2582,7 @@ Bessel.Theorem26Steps::theorem_2_6.potential_injective -hard-> Bessel.Theorem26S
 Bessel.Theorem26Steps::theorem_2_6.potential_injective -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_potential
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.bessel_succ_iff
+Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.potential_potential -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Bessel.Theorem26Steps::theorem_2_6.potential_sub_ae -hard-> Bessel.Theorem26Steps
@@ -2604,6 +2615,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half
 Bessel.Theorem26Steps::theorem_2_6.rieszKernel_neg -uses-> Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half_of_integrable
 Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.rieszStein_bound -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const
@@ -2623,6 +2635,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform_of_two_le
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
@@ -2685,6 +2698,7 @@ Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_steinOperator
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz
+Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.mem_iff_succ
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.norm_steinOperator_sub_le
 Bessel.Theorem26Steps::theorem_2_6.steinOperator -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_steinOperator_eq
@@ -8871,6 +8885,7 @@ Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.eLpNorm_le_memW_norm
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.memW_norm_succ_le
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_steinOperator_potential
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a

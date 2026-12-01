@@ -8370,7 +8370,58 @@ theorem memW_norm_succ_le {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 <
     ∃ C : ℝ≥0, 0 < C ∧ ∀ F : Rd d → ℝ, MemW (k + 1) (ENNReal.ofReal p) F →
       MemW.norm (k + 1) (ENNReal.ofReal p) F ≤
         C * BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F := by
-  sorry
+  obtain ⟨C₁, C₂, -, -, hih⟩ := ih
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hcast : ((k + 1 : ℕ) : ℝ) = k + 1 := by push_cast; ring
+  obtain ⟨C3, hC3, h63⟩ := memW_norm_succ_equiv (d := d) k hp1
+  obtain ⟨CR, hCR⟩ := rieszStein_bound (d := d) hp
+  have hCpos : 0 < C3 * (1 + d * (C₂ * CR)) := mul_pos hC3 (lt_of_lt_of_le one_pos le_self_add)
+  refine ⟨C3 * (1 + d * (C₂ * CR)), hCpos, fun F hF => ?_⟩
+  rcases eq_or_ne (BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F) ⊤ with htop | hfin
+  · rw [htop, ENNReal.mul_top (ENNReal.coe_ne_zero.2 hCpos.ne')]
+    exact le_top
+  -- `F = g_{k+1} ⋆ f` and `‖F‖_{𝓛^p_{k+1}} = ‖f‖_p` (T1.7)
+  obtain ⟨f, hf, hFf⟩ := exists_rep_of_norm_lt_top (lt_top_iff_ne_top.2 hfin)
+  rw [norm_potential (by positivity) hp hf hFf]
+  rw [hcast] at hFf
+  obtain ⟨hF1, hder⟩ := (memW_succ_iff hp1).1 hF
+  choose D hD hDk using hder
+  -- `∂_j F = g_k ⋆ (-R_j T f)` (T4.4, T6.1, uniqueness of weak derivatives)
+  have h1f := memLp_potential one_pos hp1 hf
+  have hDe : ∀ j, D j =ᵐ[volume]
+      BesselSpace.potential d k (fun x => -rieszTransform d j (steinOperator d f) x) := by
+    intro j
+    have hW := isWeakDerivative_potential hk0 hp h1f (hCR j f hf).1.neg
+      (isWeakDerivative_potential_one (Fin.pos j) j hp hf)
+    exact IsWeakDerivative.ae_unique (hD j) (isWeakDerivative_congr_ae_left hW
+      (hFf.trans (potential_potential hk0 one_pos hp1 hf).symm))
+  -- the induction hypothesis and the `L^p` bound for `R_j T`
+  have hDn : ∀ j, MemW.norm k (ENNReal.ofReal p) (D j) ≤
+      C₂ * (CR * eLpNorm f (ENNReal.ofReal p) volume) := by
+    intro j
+    refine (hih _ (hDk j)).2.trans ?_
+    gcongr
+    refine iInf_le_of_le _ (iInf_le_of_le (hCR j f hf).1.neg (iInf_le_of_le (hDe j) ?_))
+    exact (eLpNorm_neg (rieszTransform d j (steinOperator d f)) _ _).le.trans (hCR j f hf).2
+  -- Young: `‖F‖_p ≤ ‖f‖_p`
+  have hFn : eLpNorm F (ENNReal.ofReal p) volume ≤ eLpNorm f (ENNReal.ofReal p) volume := by
+    rw [eLpNorm_congr_ae hFf]
+    have := BesselSpace.eLpNorm_potential_le (by positivity : (0 : ℝ) < k + 1) hp1 hf
+    rwa [eLpNorm_besselKernel (by positivity), one_mul] at this
+  -- T6.3
+  calc MemW.norm (k + 1) (ENNReal.ofReal p) F
+      ≤ C3 * (eLpNorm F (ENNReal.ofReal p) volume + ∑ j, MemW.norm k (ENNReal.ofReal p) (D j)) :=
+        (h63 F D hD).1
+    _ ≤ C3 * (eLpNorm f (ENNReal.ofReal p) volume +
+          ∑ _j : Fin d, C₂ * (CR * eLpNorm f (ENNReal.ofReal p) volume)) := by
+        gcongr with j
+        exact hDn j
+    _ = ↑(C3 * (1 + d * (C₂ * CR))) * eLpNorm f (ENNReal.ofReal p) volume := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        push_cast
+        ring
 
 /-- **Subgoal** (Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7,
 T4.5, T5.3)). -/
