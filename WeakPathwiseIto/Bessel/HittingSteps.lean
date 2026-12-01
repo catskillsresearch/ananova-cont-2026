@@ -589,10 +589,29 @@ theorem capOneOpen_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 
 of arbitrarily small `1`-capacity. -/
 theorem exists_open_capOneOpen_lt {S : Set (Rd d)} (h : besselCapacity.IsNull d 1 2 S)
     {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ U, IsOpen U ∧ S ⊆ U ∧ capOneOpen U < ε := by
-  have := @besselCapacity.exists_feasible_lt
-  have := @isOpen_superlevel_nonnegPotential
-  have := @capOneOpen_superlevel_le
-  sorry
+  -- Step 1: capacity zero gives an admissible `h ≥ 0` with `g_1 ⋆ h ≥ 1` on `S` and
+  -- `‖h‖²_2 < ε / 4`.
+  have hpos : besselCapacity d 1 2 S < ε / 4 := by
+    rw [h]; exact ENNReal.div_pos hε.ne' ENNReal.ofNat_ne_top
+  obtain ⟨g, hgm, hg0, hgS, hglt⟩ := besselCapacity.exists_feasible_lt hpos
+  have hglt' : eLpNorm g 2 volume ^ 2 < ε / 4 := by
+    have : ((2 : ℝ≥0∞).toReal) = ((2 : ℕ) : ℝ) := by norm_num
+    rwa [this, ENNReal.rpow_natCast] at hglt
+  have hg2 : MemLp g 2 volume := by
+    have : eLpNorm g 2 volume ^ 2 < ⊤ := hglt'.trans_le le_top
+    exact lt_top_iff_ne_top.2 fun ht => by rw [ht] at this; simp at this
+  -- Step 2: the open superlevel set `{g_1 ⋆ g > 1/2}` (C1) contains `S` and has
+  -- `Cap_1 ≤ 4 ‖g‖²_2 < ε` (C4 with `δ = 1/2`).
+  refine ⟨{x | ENNReal.ofReal (1 - 1 / 2) < BesselSpace.nonnegPotential d 1 g x},
+    isOpen_superlevel_nonnegPotential hgm hg0 _, fun x hx => ?_, ?_⟩
+  · refine lt_of_lt_of_le ?_ (hgS x hx)
+    rw [← ENNReal.ofReal_one]
+    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by norm_num)).2 (by norm_num)
+  · refine (capOneOpen_superlevel_le hgm hg0 hg2 (by norm_num) (by norm_num)).trans_lt ?_
+    have h4 : ENNReal.ofReal (((1 - 1 / 2 : ℝ)⁻¹) ^ 2) = 4 := by
+      rw [show (((1 - 1 / 2 : ℝ)⁻¹) ^ 2) = (4 : ℝ) by norm_num]; norm_num
+    rw [h4, mul_comm]
+    exact (ENNReal.lt_div_iff_mul_lt (Or.inl (by norm_num)) (Or.inl ENNReal.ofNat_ne_top)).1 hglt'
 
 /-! ### M: Markov property of the canonical process -/
 
