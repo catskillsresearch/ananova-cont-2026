@@ -471,7 +471,20 @@ countable subadditivity `iUnion_le` on the sequence `S \ E, E, ∅, ∅, …`, a
 theorem le_add_of_admissible_off {S E : Set (Rd d)} {g : Rd d → ℝ} (hg : Measurable g)
     (g0 : 0 ≤ g) (ha : ∀ x ∈ S, x ∉ E → 1 ≤ BesselSpace.nonnegPotential d 1 g x) :
     besselCapacity d 1 2 S ≤ eLpNorm g 2 volume ^ (2 : ℝ) + besselCapacity d 1 2 E := by
-  sorry
+  set F : ℕ → Set (Rd d) := fun n => if n = 0 then S \ E else if n = 1 then E else ∅
+  have hsub : S ⊆ ⋃ n, F n := fun x hx => by
+    by_cases hxE : x ∈ E
+    · exact mem_iUnion.2 ⟨1, by simp [F, hxE]⟩
+    · exact mem_iUnion.2 ⟨0, by simp [F, hx, hxE]⟩
+  refine (mono hsub).trans ((iUnion_le 1 2 F).trans ?_)
+  rw [tsum_eq_sum (s := {0, 1}) (fun n hn => by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
+    simp only [F, hn.1, hn.2, ite_false]; exact isNull_empty_two 1)]
+  simp only [Finset.sum_insert (by decide : (0 : ℕ) ∉ ({1} : Finset ℕ)), Finset.sum_singleton]
+  simp only [F, ite_true, one_ne_zero, ite_false]
+  gcongr
+  exact le_of_admissible hg g0 fun x hx => ha x hx.1 hx.2
+
 
 /-- **Subgoal** (P1.2n; near-optimal admissible sequence): if every `B(A_n)` is finite, there are
 admissible `h_n` with `‖h_n‖₂² ≤ B(A_n) + 1/(n+1)` (P1.2a for each `n`, then `choose`). -/
