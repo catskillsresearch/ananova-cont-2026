@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T23:07:45Z  
-**`sorry` occurrences:** 22 · 14 open · 13 blocked · 1321 done + 8 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 4, 'provisional': 6, 'done': 90} · subgoals {'open': 13, 'blocked': 9, 'provisional': 2, 'done': 1231} · 4 file(s) with `sorry`.
+**Updated:** 2026-12-01T23:10:03Z  
+**`sorry` occurrences:** 21 · 15 open · 11 blocked · 1323 done + 7 provisional (goals + subgoals) · goals {'open': 2, 'blocked': 3, 'provisional': 6, 'done': 90} · subgoals {'open': 13, 'blocked': 8, 'provisional': 1, 'done': 1233} · 3 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -25,6 +25,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 | Module | Paper | `sorry` | Holes |
 |---|---|---|---|
+| `Appendix.LemmaB1Steps` |  | 0 | (review → VERIFIED) |
 | `Main.Theorem52Steps` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
@@ -72,7 +73,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul` | subgoal of Lemma B.1, homogeneity of the potential | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel` | subgoal of Lemma B.1, `ν(|z| | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le` | subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
-| open | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 1 |
+| done | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 0 |
 | provisional | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum` | subgoal of Lemma B.2, Assumption 1 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path` | subgoal of Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`" | 0 |
@@ -809,7 +810,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Proof::proposition_5_3.exists_glued` | subgoal of P53.C, gluing | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz` | subgoal of P53.D, existence of `J_m` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral` | subgoal of P53.C, the local Itô integral `J` | 0 |
-| blocked | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
+| open | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary` | subgoal of P53.Cb, stopping an elementary integrand at `τ_R` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball` | subgoal of P53.C, deterministic subsequence | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.exitTime_mono` | subgoal of P53.C, `τ_R` is monotone in `R` | 0 |
@@ -1057,7 +1058,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Theorem52PathSteps::theorem_5_2.discreteSeminorm_enorm_rpow` | subgoal of Appendix C, `‖g‖_{n,p,B} = ‖g^p‖^{1/p}_{n,1,B}` for `g ≥ 0` | 0 |
 | done | `Main.Theorem52PathSteps::theorem_5_2.exists_index_memLp_gagliardo` | subgoal of Theorem 5.2, step 1: since `‖A_n‖_p → 0` and the Gagliardo seminorms of `u_n = |A_n|` tend to `0`, from some index `N` on every `u_n` is in `L^p` with finite Gagliardo seminorm; the sequence is then re-indexed from `N` | 0 |
 | done | `Main.Theorem52PathSteps::theorem_5_2.exists_mollifier` | subgoal of Appendix C, standard mollifier `η_m(x | 0 |
-| provisional | `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top` | subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x | 0 |
+| done | `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top` | subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x | 0 |
 | done | `Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub` | subgoal of Appendix C, `u_m ∈ L^1` for Lemma B.1 | 0 |
 | done | `Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union` | subgoal of Theorem 5.2, step 3: the union of two polar sets is polar, since the event of hitting `A ∪ B` at some `t ∈ (0, T]` is the union of the two null hitting events | 0 |
 | done | `Main.Theorem52PathSteps::theorem_5_2.le_limsup_discreteSeminorm_first` | subgoal of Appendix C, (11 | 0 |
@@ -1407,9 +1408,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
-| provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Main.Theorem52PathSteps`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
+| provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2`, `Main.Theorem52PathSteps`, `Main.Theorem52Steps` |
 | done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
-| provisional | `Main.Theorem52PathSteps` |  | 0 | `Appendix.LemmaB1`, `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top`, `Main.Theorem52Steps` |
+| provisional | `Main.Theorem52PathSteps` |  | 0 | `Appendix.LemmaB1`, `Main.Theorem52Steps` |
 | open | `Main.Theorem52Steps` |  | 0 |  |
 | done | `Main.WeakCovariation` | Eq. (15) | 0 |  |
 | done | `Main.WeakPathwiseIntegral` | Eq. (16) | 0 |  |
@@ -1421,8 +1422,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.GaussianMoment` | Lemma A.1 c_{q,d} | 0 |  |
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
-| provisional | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps`, `Appendix.LemmaB1Steps::lemma_B_1.proof` |
-| blocked | `Appendix.LemmaB1Steps` |  | 1 | `Appendix.LemmaB1Steps::lemma_B_1.proof` |
+| provisional | `Appendix.LemmaB1` | Lemma B.1 | 0 | `Appendix.LemmaB1Steps` |
+| open | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
 | blocked | `Appendix.LemmaB2Steps` |  | 7 | `Appendix.LemmaB1`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential`, `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |

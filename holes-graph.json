@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T23:07:45Z",
+ "updated": "2026-12-01T23:10:03Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 22,
+ "sorryCount": 21,
  "counts": {
-  "open": 14,
-  "blocked": 13,
-  "provisional": 8,
-  "done": 1321
+  "open": 15,
+  "blocked": 11,
+  "provisional": 7,
+  "done": 1323
  },
  "goalCounts": {
-  "open": 1,
-  "blocked": 4,
+  "open": 2,
+  "blocked": 3,
   "provisional": 6,
   "done": 90
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 9,
-  "provisional": 2,
-  "done": 1231
+  "blocked": 8,
+  "provisional": 1,
+  "done": 1233
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1130,8 +1130,7 @@
     "Bessel.IsBrownianPolar"
    ],
    "blockers": [
-    "Appendix.LemmaB1Steps",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof"
+    "Appendix.LemmaB1Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -1142,17 +1141,15 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proof"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 12
    },
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
     "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm",
@@ -1174,10 +1171,8 @@
     "Bessel.IsBrownianPolar",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Appendix.LemmaB1Steps::lemma_B_1.proof"
-   ],
-   "detail": "1 sorry: proof"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible",
@@ -1561,10 +1556,8 @@
    "parentGoal": "Appendix.LemmaB1Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB1Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_1.proof"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1573,18 +1566,16 @@
    "doc": "**Subgoal** (Lemma B.1, assembly; same statement as `lemma_B_1`): `E := {g_2 ⋆ |h| = ∞}` is `(2,1)`-null, hence `(1,2)`-null [AM71], hence polar [Fuk93]; off `E` the integral bound is finite.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos",
     "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential",
     "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one",
     "Appendix.PotentialProfile",
-    "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselKernel",
     "Bessel.IsBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -1592,25 +1583,7 @@
     "Bessel.Theorem29Steps::theorem_2_9.proof"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 95.3,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; heavy: AM71; cites literature/standard; assembly step",
-    "features": {
-     "tokens": 65,
-     "binders": 3,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": true,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2",
@@ -1889,7 +1862,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -1953,7 +1925,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -2242,7 +2213,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
    ],
@@ -28550,12 +28520,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "Itô integral"
      ],
@@ -29891,7 +29861,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -29913,7 +29883,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
     "Main.ItoL2Theory",
     "Main.Theorem52PathSteps"
    ],
@@ -38660,7 +38629,6 @@
    "blockers": [
     "Appendix.LemmaB2",
     "Main.Theorem52PathSteps",
-    "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
     "Main.Theorem52Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
@@ -39529,7 +39497,6 @@
    ],
    "blockers": [
     "Appendix.LemmaB1",
-    "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
     "Main.Theorem52Steps"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
@@ -39899,11 +39866,10 @@
    "doc": "**Subgoal** (Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x)| G(|x - x₀|) dx < ∞`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1",
     "Appendix.LemmaB1Steps::lemma_B_1.proof",
@@ -39921,12 +39887,8 @@
     "Sobolev.MemW",
     "Sobolev.Theorem21Second"
    ],
-   "blockers": [
-    "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Main.Theorem52Steps"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: theorem_5_2.exists_polar_forall_potential_lt_top — subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x (in Main.Theorem52PathSteps) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: theorem_5_2.exists_polar_forall_potential_lt_top — subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x (in Main.Theorem52PathSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub",
@@ -55016,11 +54978,6 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
-   "to": "Appendix.LemmaB1Steps::lemma_B_1.proof",
    "kind": "uses"
   },
   {
@@ -114558,14 +114515,14 @@
    "T1": 0,
    "T2": 1,
    "T3": 4,
-   "T4": 7,
-   "T5": 1
+   "T4": 8,
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 6,
+   "T4": 5,
    "T5": 3
   }
  }

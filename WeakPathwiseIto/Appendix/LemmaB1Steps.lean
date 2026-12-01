@@ -312,7 +312,8 @@ theorem isNull_potential_eq_top {h : Rd d → ℝ} (hh : Integrable h) :
   have := @besselCapacity_le_of_feasible
   set g : Rd d → ℝ := fun y => |hh.1.mk h y| with hg
   have hgm : Measurable g := hh.1.stronglyMeasurable_mk.measurable.abs
-  have hpot : BesselSpace.nonnegPotential d 2 (fun y => |h y|) = BesselSpace.nonnegPotential d 2 g :=
+  have hpot : BesselSpace.nonnegPotential d 2 (fun y => |h y|) =
+      BesselSpace.nonnegPotential d 2 g :=
     nonnegPotential_congr_ae two_ne_zero (hh.1.ae_eq_mk.mono fun y hy => by simp [hg, hy])
   have hgi : eLpNorm g 1 volume ≠ ⊤ := by
     have : Integrable g := (hh.congr hh.1.ae_eq_mk).abs
@@ -342,13 +343,18 @@ finite. -/
 theorem proof (T : ℝ) {h : Rd d → ℝ} (hh : Integrable h) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤ := by
-  have := @isBrownianPolar_of_nonpos
-  have := @lintegral_lt_top_of_le_one
-  have := @lintegral_le_norm_add_potential
-  have := @isNull_potential_eq_top
-  have := @besselCapacity.IsNull.one_two_of_two_one
-  have := @IsBrownianPolar.iff_isNull
-  sorry
+  rcases le_or_gt T 0 with hT | hT
+  · exact ⟨univ, isBrownianPolar_of_nonpos hT _, fun x₀ hx => absurd (mem_univ x₀) hx⟩
+  set E := {x | BesselSpace.nonnegPotential d 2 (fun y => |h y|) x = ⊤} with hE
+  refine ⟨E, (IsBrownianPolar.iff_isNull hT E).2 (isNull_potential_eq_top hh).one_two_of_two_one,
+    fun x₀ hx₀ => ?_⟩
+  rcases le_or_gt d 1 with hd | hd
+  · exact lintegral_lt_top_of_le_one hd hh x₀
+  obtain ⟨C, hC⟩ := lintegral_le_norm_add_potential (d := d) hd
+  refine (hC h x₀).trans_lt (ENNReal.add_lt_top.2 ⟨?_, ?_⟩)
+  · exact ENNReal.mul_lt_top ENNReal.coe_lt_top hh.2
+  · exact ENNReal.mul_lt_top ENNReal.coe_lt_top (lt_top_iff_ne_top.2 hx₀)
+
 
 end lemma_B_1
 
