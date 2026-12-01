@@ -1014,7 +1014,8 @@ theorem monotone_iSup_dyadic (f : ℝ → ℝ) :
 
 /-- **Subgoal** (L2.BDG, `(max_j a_j)² = max_j a_j²`). -/
 theorem iSup_sq_eq {N : ℕ} (a : Fin (N + 1) → ℝ≥0∞) : (⨆ j, a j) ^ 2 = ⨆ j, a j ^ 2 := by
-  sorry
+  exact Monotone.map_iSup_of_continuousAt (f := fun y : ℝ≥0∞ => y ^ 2)
+    (ENNReal.continuous_pow 2).continuousAt (fun _ _ h => pow_le_pow_left' h 2) (by simp)
 
 /-- **Subgoal** (L2.BDG, `p = 2`): for an `L²` integral process with continuous paths on
 `[0, T]`, `E sup_{t ≤ T} |I(t)|² ≤ 4 E ∫_0^T |H(s)|² ds` (finite dyadic time sets increase to a
