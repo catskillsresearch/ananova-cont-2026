@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:01:33Z",
+ "updated": "2026-12-01T22:02:42Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 65,
+ "sorryCount": 64,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 35,
   "provisional": 12,
-  "done": 1265
+  "done": 1266
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 86
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 27,
   "provisional": 5,
-  "done": 1179
+  "done": 1180
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -6257,9 +6257,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
-    "le_of_admissible",
     "le_add_of_admissible_off",
     "exists_admissible_seq",
     "tendsto_tsum_quarter_pow",
@@ -6323,10 +6322,9 @@
     "Bessel.Capacitability::besselCapacity.isClosed_of_mem_countableInfClosure",
     "Bessel.Capacitability::besselCapacity.isPavingAnalytic_ball",
     "Bessel.Capacitability::besselCapacity.le_add_of_admissible_off",
-    "Bessel.Capacitability::besselCapacity.le_of_admissible",
     "Bessel.Capacitability::besselCapacity.tendsto_tsum_quarter_pow"
    ],
-   "detail": "11 sorry: le_of_admissible, le_add_of_admissible_off, exists_admissible_seq, tendsto_tsum_quarter_pow, iUnion_monotone, ballCapacity, isPavingAnalytic_ball, isClosed_of_mem_countableInfClosure, exists_isCompact_of_ball, exists_ball_ne_zero"
+   "detail": "10 sorry: le_add_of_admissible_off, exists_admissible_seq, tendsto_tsum_quarter_pow, iUnion_monotone, ballCapacity, isPavingAnalytic_ball, isClosed_of_mem_countableInfClosure, exists_isCompact_of_ball, exists_ball_ne_zero"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
@@ -7299,10 +7297,8 @@
    "parentGoal": "Bessel.Capacitability",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.le_of_admissible"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -7311,11 +7307,10 @@
    "doc": "**Subgoal** (P1.2l; an admissible function bounds the capacity): if `h ≥ 0` is measurable with `g_1 ⋆ h ≥ 1` on `S`, then `B_{1,2}(S) ≤ ‖h‖₂²` (the infimum in Definition 2.7).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps",
@@ -7323,23 +7318,7 @@
     "Bessel.Theorem29Steps"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.le_of_admissible — subgoal of P1.2l; an admissible function bounds the capacity (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 21.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "58 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 58,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.le_of_admissible — subgoal of P1.2l; an admissible function bounds the capacity (in Bessel.Capacitability) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.nonnegPotential_add",
@@ -115084,7 +115063,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 12,
-   "T2": 13,
+   "T2": 12,
    "T3": 5,
    "T4": 7,
    "T5": 0

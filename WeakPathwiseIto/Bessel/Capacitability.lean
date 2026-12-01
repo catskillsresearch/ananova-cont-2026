@@ -459,7 +459,11 @@ with `g_1 ⋆ h ≥ 1` on `S`, then `B_{1,2}(S) ≤ ‖h‖₂²` (the infimum i
 theorem le_of_admissible {S : Set (Rd d)} {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
     (ha : ∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x) :
     besselCapacity d 1 2 S ≤ eLpNorm h 2 volume ^ (2 : ℝ) := by
-  sorry
+  have := iInf₂_le_of_le (f := fun (h : Rd d → ℝ) (_ : Measurable h) => ⨅ (_ : 0 ≤ h)
+    (_ : ∀ x ∈ S, 1 ≤ BesselSpace.nonnegPotential d 1 h x),
+    eLpNorm h (2 : ℝ≥0∞) volume ^ (2 : ℝ≥0∞).toReal) h hm (iInf₂_le h0 ha)
+  simpa [besselCapacity] using this
+
 
 /-- **Subgoal** (P1.2m; admissible off an exceptional set): if `g ≥ 0` is measurable with
 `g_1 ⋆ g ≥ 1` on `S \ E`, then `B_{1,2}(S) ≤ ‖g‖₂² + B_{1,2}(E)`. Sketch: `S ⊆ (S \ E) ∪ E`,
