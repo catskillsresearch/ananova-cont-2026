@@ -1237,8 +1237,41 @@ theorem besselCapacity_exceptional_le {u : ℕ → Rd d → ℝ} (hm : ∀ k, Me
     (hu : ∀ k, eLpNorm (u k) 2 volume ≤ 4⁻¹ ^ k) (K : ℕ) :
     besselCapacity d 1 2 (⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
         BesselSpace.nonnegPotential d 1 (fun y => |u k y|) x}) ≤ ∑' k, 4⁻¹ ^ (k + K) := by
-  have := @besselCapacity_one_two_superlevel_le
-  sorry
+  set E : ℕ → Set (Rd d) := fun k => {x | 2⁻¹ ^ k ≤
+    BesselSpace.nonnegPotential d 1 (fun y => |u k y|) x} with hEdef
+  have hE : ∀ k, besselCapacity d 1 2 (E k) ≤ 4⁻¹ ^ k := by
+    intro k
+    have hc := besselCapacity_one_two_superlevel_le (d := d) (h := fun y => |u k y|)
+      (hm k).abs (fun y => abs_nonneg _) (a := 2⁻¹ ^ k) (by simp) (by simp)
+    have hn : eLpNorm (fun y => |u k y|) 2 volume = eLpNorm (u k) 2 volume := by
+      have : (fun y => |u k y|) = fun y => ‖u k y‖ := by funext y; simp [Real.norm_eq_abs]
+      rw [this, eLpNorm_norm]
+      exact (hm k).aestronglyMeasurable
+    refine hc.trans ?_
+    rw [hn]
+    calc ((2 : ℝ≥0∞)⁻¹ ^ k)⁻¹ ^ (2 : ℝ) * eLpNorm (u k) 2 volume ^ (2 : ℝ)
+        ≤ ((2 : ℝ≥0∞)⁻¹ ^ k)⁻¹ ^ (2 : ℝ) * ((4 : ℝ≥0∞)⁻¹ ^ k) ^ (2 : ℝ) := by
+          gcongr; exact hu k
+      _ = (2 ^ k) ^ 2 * ((4 : ℝ≥0∞)⁻¹ ^ k) ^ 2 := by
+          rw [ENNReal.rpow_two, ENNReal.rpow_two,
+            show ((2 : ℝ≥0∞)⁻¹ ^ k)⁻¹ = 2 ^ k by rw [ENNReal.inv_pow, inv_inv]]
+      _ = 4 ^ k * 4⁻¹ ^ k * 4⁻¹ ^ k := by
+          rw [← pow_mul, mul_comm k 2, pow_mul, sq ((4 : ℝ≥0∞)⁻¹ ^ k)]
+          norm_num
+          ring
+      _ = 4⁻¹ ^ k := by
+          rw [← mul_pow, ENNReal.mul_inv_cancel (by norm_num) (by norm_num), one_pow, one_mul]
+  have hU : (⋃ k ≥ K, E k) = ⋃ i, E (i + K) := by
+    ext x
+    simp only [mem_iUnion]
+    constructor
+    · rintro ⟨k, hk, hx⟩
+      exact ⟨k - K, by rwa [Nat.sub_add_cancel hk]⟩
+    · rintro ⟨i, hx⟩
+      exact ⟨i + K, Nat.le_add_left K i, hx⟩
+  rw [show (⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
+      BesselSpace.nonnegPotential d 1 (fun y => |u k y|) x}) = ⋃ k ≥ K, E k from rfl, hU]
+  exact (iUnion_le _ _ _).trans (ENNReal.tsum_le_tsum fun i => hE (i + K))
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional
 set (Meyers 1970 Thm. 6, p. 262, via Thm. 5): if `h_k` tests `G_{φ k}` and `f ≥ 0`, then
