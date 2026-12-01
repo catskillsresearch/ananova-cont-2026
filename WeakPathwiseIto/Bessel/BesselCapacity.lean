@@ -2124,7 +2124,240 @@ compare radii `s` and `s + 1/2`, `s ≥ 1/2`. Substituting `δ = 2πs t`,
 bound from the subordination formula)). -/
 theorem besselKernel_le_mul_of_one_le_norm {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ, 0 < Q ∧
     ∀ y w : Rd d, 1 ≤ ‖w‖ → ‖w - y‖ ≤ 1 / 2 → besselKernel d α y ≤ Q * besselKernel d α w := by
-  sorry
+  set β : ℝ := (α - d) / 2 with hβ
+  set c : ℝ := ((4 * Real.pi) ^ (α / 2) * Real.Gamma (α / 2))⁻¹ with hc
+  have hc0 : 0 < c := inv_pos.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by linarith)))
+  have hpi := Real.pi_pos
+  set k : ℝ → ℝ → ℝ := fun r δ => Real.exp (-Real.pi * r ^ 2 / δ) *
+    Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ with hk
+  set J : ℝ → ℝ≥0∞ := fun r => ∫⁻ δ in Ioi 0, ENNReal.ofReal (k r δ) with hJ
+  have hknn : ∀ r δ, 0 < δ → 0 ≤ k r δ := fun r δ hδ =>
+    div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+      (Real.rpow_nonneg hδ.le _)) hδ.le
+  -- step 1: subordination, `g_α(x) = c J(|x|)` for `x ≠ 0`
+  have hrep : ∀ x : Rd d, x ≠ 0 → ENNReal.ofReal (besselKernel d α x) =
+      ENNReal.ofReal c * J ‖x‖ := by
+    intro x hx
+    rw [besselKernel, ENNReal.ofReal_mul hc0.le, ofReal_integral_eq_lintegral_ofReal
+      (integrableOn_besselKernel_slice hα hx)
+      ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun δ hδ => hknn _ δ hδ))]
+  -- step 2: `J` is nonincreasing
+  have hJmono : ∀ r r' : ℝ, 0 ≤ r → r ≤ r' → J r' ≤ J r := by
+    intro r r' hr hrr
+    refine lintegral_mono_ae ((ae_restrict_mem measurableSet_Ioi).mono fun δ hδ => ?_)
+    have hδ0 : (0 : ℝ) < δ := hδ
+    refine ENNReal.ofReal_le_ofReal ?_
+    have he : Real.exp (-Real.pi * r' ^ 2 / δ) ≤ Real.exp (-Real.pi * r ^ 2 / δ) :=
+      Real.exp_le_exp.2 (div_le_div_of_nonneg_right
+        (by have := pow_le_pow_left₀ hr hrr 2; nlinarith) hδ0.le)
+    simp only [hk]
+    gcongr
+  -- step 3: constants: the tail sup `C₂`, the window minimum `m`
+  set n : ℕ := ⌈1 - β⌉₊ with hn
+  have hnβ : 0 ≤ (n : ℝ) + (β - 1) := by have := Nat.le_ceil (1 - β); linarith
+  set C₂ : ℝ := n.factorial * (8 / Real.pi) ^ n * (Real.pi / 2) ^ ((n : ℝ) + (β - 1)) with hC₂
+  have hC₂0 : 0 < C₂ := by positivity
+  have hsup : ∀ v : ℝ, 0 < v → v ≤ Real.pi / 2 →
+      Real.exp (-(Real.pi / (8 * v))) * v ^ (β - 1) ≤ C₂ := by
+    intro v hv hv2
+    have hx : 0 < Real.pi / (8 * v) := by positivity
+    have he : Real.exp (-(Real.pi / (8 * v))) ≤ n.factorial * (8 / Real.pi) ^ n * v ^ n := by
+      rw [Real.exp_neg]
+      have h1 := Real.pow_div_factorial_le_exp (Real.pi / (8 * v)) hx.le n
+      have h2 : 0 < (Real.pi / (8 * v)) ^ n / n.factorial := by positivity
+      calc (Real.exp (Real.pi / (8 * v)))⁻¹ ≤ ((Real.pi / (8 * v)) ^ n / n.factorial)⁻¹ :=
+            inv_anti₀ h2 h1
+        _ = _ := by
+          rw [inv_div, div_pow, div_pow, mul_pow]
+          field_simp
+    calc Real.exp (-(Real.pi / (8 * v))) * v ^ (β - 1)
+        ≤ n.factorial * (8 / Real.pi) ^ n * v ^ n * v ^ (β - 1) := by gcongr
+      _ = n.factorial * (8 / Real.pi) ^ n * v ^ ((n : ℝ) + (β - 1)) := by
+          rw [Real.rpow_add hv, Real.rpow_natCast]; ring
+      _ ≤ C₂ := by
+          rw [hC₂]; gcongr
+  set m : ℝ := min (2 ^ (β - 1)) (3 ^ (β - 1)) with hm
+  have hm0 : 0 < m := lt_min (by positivity) (by positivity)
+  set C₃ : ℝ := C₂ / (2 * Real.pi ^ (β - 1) * m) with hC₃
+  have hC₃0 : 0 < C₃ := by positivity
+  -- step 4: `J(s) ≤ e³ (1 + C₃) J(s + 1/2)` for `s ≥ 1/2`
+  have hratio : ∀ s : ℝ, 1 / 2 ≤ s →
+      J s ≤ ENNReal.ofReal (Real.exp 3 * (1 + C₃)) * J (s + 1 / 2) := by
+    intro s hs
+    have hs0 : 0 < s := by linarith
+    set a := Real.pi * s / 2 with ha
+    have ha0 : 0 < a := by positivity
+    -- (i) on `δ > a`, `k(s, δ) ≤ e³ k(s + 1/2, δ)`
+    have hfar : ∀ δ, a < δ → k s δ ≤ Real.exp 3 * k (s + 1 / 2) δ := by
+      intro δ hδ
+      have hδ0 : 0 < δ := ha0.trans hδ
+      have h1 : Real.exp (-Real.pi * s ^ 2 / δ) ≤
+          Real.exp 3 * Real.exp (-Real.pi * (s + 1 / 2) ^ 2 / δ) := by
+        rw [← Real.exp_add]
+        refine Real.exp_le_exp.2 ?_
+        have h2 : Real.pi * (s + 1 / 4) / δ ≤ 3 := by
+          rw [div_le_iff₀ hδ0]
+          have : Real.pi * s / 2 < δ := hδ
+          nlinarith
+        have h3 : -Real.pi * s ^ 2 / δ = -Real.pi * (s + 1 / 2) ^ 2 / δ +
+            Real.pi * (s + 1 / 4) / δ := by field_simp; ring
+        linarith
+      simp only [hk]
+      have h0 : 0 ≤ Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ := by positivity
+      calc Real.exp (-Real.pi * s ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ
+          = Real.exp (-Real.pi * s ^ 2 / δ) * (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) := by
+            ring
+        _ ≤ (Real.exp 3 * Real.exp (-Real.pi * (s + 1 / 2) ^ 2 / δ)) *
+            (Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ) := by gcongr
+        _ = _ := by ring
+    have hfarI : ∀ S : Set ℝ, S ⊆ Ioi a → MeasurableSet S →
+        ∫⁻ δ in S, ENNReal.ofReal (k s δ) ≤ ENNReal.ofReal (Real.exp 3) * J (s + 1 / 2) := by
+      intro S hS hSm
+      calc ∫⁻ δ in S, ENNReal.ofReal (k s δ)
+          ≤ ∫⁻ δ in S, ENNReal.ofReal (Real.exp 3) * ENNReal.ofReal (k (s + 1 / 2) δ) := by
+            refine lintegral_mono_ae ((ae_restrict_mem hSm).mono fun δ hδ => ?_)
+            rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+            exact ENNReal.ofReal_le_ofReal (hfar δ (hS hδ))
+        _ = ENNReal.ofReal (Real.exp 3) * ∫⁻ δ in S, ENNReal.ofReal (k (s + 1 / 2) δ) := by
+            rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        _ ≤ _ := mul_le_mul' le_rfl
+            (lintegral_mono_set fun δ hδ => mem_Ioi.2 (ha0.trans (hS hδ)))
+    -- (ii) the tail `δ ≤ a`: `k(s, δ) ≤ e^{-3s/2} s^{β-1} C₂`
+    have htail : ∀ δ ∈ Ioc 0 a, k s δ ≤ Real.exp (-(3 / 2 * s)) * s ^ (β - 1) * C₂ := by
+      intro δ hδ
+      obtain ⟨hδ0, hδa⟩ := hδ
+      set v := δ / s with hv
+      have hv0 : 0 < v := div_pos hδ0 hs0
+      have hv2 : v ≤ Real.pi / 2 := by rw [hv, div_le_iff₀ hs0]; linarith
+      have hδv : δ = s * v := by rw [hv]; field_simp
+      have he1 : Real.exp (-Real.pi * s ^ 2 / δ) ≤
+          Real.exp (-(3 / 2 * s)) * Real.exp (-(Real.pi / (8 * v))) := by
+        rw [← Real.exp_add]
+        refine Real.exp_le_exp.2 ?_
+        rw [hδv]
+        have hq : Real.pi * s / (s * v) = Real.pi / v := by field_simp
+        have h1 : 2 ≤ Real.pi / v := by rw [le_div_iff₀ hv0]; linarith
+        have h2 : Real.pi / (8 * v) ≤ s * (Real.pi / v) / 4 := by
+          rw [show Real.pi / (8 * v) = Real.pi / v / 8 by rw [div_div, mul_comm]]
+          have : 0 < Real.pi / v := by positivity
+          nlinarith
+        have h3 : -Real.pi * s ^ 2 / (s * v) = -(s * (Real.pi / v)) := by field_simp
+        rw [h3]; nlinarith
+      have hpow : δ ^ β / δ = s ^ (β - 1) * v ^ (β - 1) := by
+        rw [← Real.rpow_sub_one hδ0.ne', hδv, Real.mul_rpow hs0.le hv0.le]
+      have hexp : Real.exp (-δ / (4 * Real.pi)) ≤ 1 :=
+        Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
+      simp only [hk]
+      calc Real.exp (-Real.pi * s ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * δ ^ β / δ
+          = Real.exp (-Real.pi * s ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) * (δ ^ β / δ) := by
+            ring
+        _ ≤ (Real.exp (-(3 / 2 * s)) * Real.exp (-(Real.pi / (8 * v)))) * 1 *
+            (s ^ (β - 1) * v ^ (β - 1)) := by rw [hpow]; gcongr
+        _ = Real.exp (-(3 / 2 * s)) * s ^ (β - 1) *
+            (Real.exp (-(Real.pi / (8 * v))) * v ^ (β - 1)) := by ring
+        _ ≤ _ := by gcongr; exact hsup v hv0 hv2
+    -- (iii) the window `δ ∈ [2πs, 3πs]`: `k(s, δ) ≥ e^{-5s/4} (πs)^{β-1} m`
+    have hwin : ∀ δ ∈ Icc (2 * Real.pi * s) (3 * Real.pi * s),
+        Real.exp (-(5 / 4 * s)) * (Real.pi * s) ^ (β - 1) * m ≤ k s δ := by
+      intro δ hδ
+      obtain ⟨h1, h2⟩ := hδ
+      have hδ0 : 0 < δ := lt_of_lt_of_le (by positivity) h1
+      set t := δ / (Real.pi * s) with ht
+      have hps : 0 < Real.pi * s := by positivity
+      have ht2 : 2 ≤ t := by rw [ht, le_div_iff₀ hps]; linarith
+      have ht3 : t ≤ 3 := by rw [ht, div_le_iff₀ hps]; linarith
+      have hδt : δ = Real.pi * s * t := by rw [ht]; field_simp
+      have hmt : m ≤ t ^ (β - 1) := by
+        rcases le_or_gt 0 (β - 1) with hb | hb
+        · exact (min_le_left _ _).trans (Real.rpow_le_rpow (by norm_num) ht2 hb)
+        · exact (min_le_right _ _).trans (Real.rpow_le_rpow_of_nonpos (by linarith) ht3 hb.le)
+      have hpow : δ ^ β / δ = (Real.pi * s) ^ (β - 1) * t ^ (β - 1) := by
+        rw [← Real.rpow_sub_one hδ0.ne', hδt, Real.mul_rpow hps.le (by linarith)]
+      have he : Real.exp (-(5 / 4 * s)) ≤
+          Real.exp (-Real.pi * s ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi)) := by
+        rw [← Real.exp_add]
+        refine Real.exp_le_exp.2 ?_
+        have e1 : Real.pi * s ^ 2 / δ ≤ s / 2 := by
+          rw [div_le_iff₀ hδ0]; nlinarith
+        have e2 : δ / (4 * Real.pi) ≤ 3 / 4 * s := by
+          rw [div_le_iff₀ (by positivity)]; nlinarith
+        have e3 : -Real.pi * s ^ 2 / δ = -(Real.pi * s ^ 2 / δ) := by ring
+        have e4 : -δ / (4 * Real.pi) = -(δ / (4 * Real.pi)) := by ring
+        rw [e3, e4]; linarith
+      simp only [hk]
+      calc Real.exp (-(5 / 4 * s)) * (Real.pi * s) ^ (β - 1) * m
+          ≤ (Real.exp (-Real.pi * s ^ 2 / δ) * Real.exp (-δ / (4 * Real.pi))) *
+            ((Real.pi * s) ^ (β - 1) * t ^ (β - 1)) := by
+            rw [mul_assoc]; gcongr
+        _ = _ := by rw [← hpow]; ring
+    -- (iv) assemble: tail `≤ C₃ ·` window `≤ C₃ e³ J(s + 1/2)`
+    have hT : ∫⁻ δ in Ioc 0 a, ENNReal.ofReal (k s δ) ≤
+        ENNReal.ofReal C₃ * ∫⁻ δ in Icc (2 * Real.pi * s) (3 * Real.pi * s),
+          ENNReal.ofReal (k s δ) := by
+      calc ∫⁻ δ in Ioc 0 a, ENNReal.ofReal (k s δ)
+          ≤ ∫⁻ _δ in Ioc 0 a, ENNReal.ofReal (Real.exp (-(3 / 2 * s)) * s ^ (β - 1) * C₂) :=
+            lintegral_mono_ae ((ae_restrict_mem measurableSet_Ioc).mono fun δ hδ =>
+              ENNReal.ofReal_le_ofReal (htail δ hδ))
+        _ = ENNReal.ofReal (Real.exp (-(3 / 2 * s)) * s ^ (β - 1) * C₂ * a) := by
+            rw [setLIntegral_const, Real.volume_Ioc, sub_zero,
+              ← ENNReal.ofReal_mul (by positivity)]
+        _ ≤ ENNReal.ofReal (C₃ * (Real.exp (-(5 / 4 * s)) * (Real.pi * s) ^ (β - 1) * m *
+              (Real.pi * s))) := by
+            refine ENNReal.ofReal_le_ofReal ?_
+            have hee : Real.exp (-(3 / 2 * s)) ≤ Real.exp (-(5 / 4 * s)) :=
+              Real.exp_le_exp.2 (by linarith)
+            have hps : (Real.pi * s) ^ (β - 1) = Real.pi ^ (β - 1) * s ^ (β - 1) :=
+              Real.mul_rpow hpi.le hs0.le
+            rw [hps, hC₃, ha]
+            have hpb : 0 < Real.pi ^ (β - 1) := by positivity
+            have hsb : 0 < s ^ (β - 1) := by positivity
+            calc Real.exp (-(3 / 2 * s)) * s ^ (β - 1) * C₂ * (Real.pi * s / 2)
+                ≤ Real.exp (-(5 / 4 * s)) * s ^ (β - 1) * C₂ * (Real.pi * s / 2) := by gcongr
+              _ = _ := by field_simp
+        _ = ENNReal.ofReal C₃ * ∫⁻ _δ in Icc (2 * Real.pi * s) (3 * Real.pi * s),
+              ENNReal.ofReal (Real.exp (-(5 / 4 * s)) * (Real.pi * s) ^ (β - 1) * m) := by
+            rw [setLIntegral_const, Real.volume_Icc, ← ENNReal.ofReal_mul (by positivity),
+              ← ENNReal.ofReal_mul hC₃0.le]
+            congr 1; ring
+        _ ≤ _ := by
+            gcongr ENNReal.ofReal C₃ * ?_
+            exact lintegral_mono_ae ((ae_restrict_mem measurableSet_Icc).mono fun δ hδ =>
+              ENNReal.ofReal_le_ofReal (hwin δ hδ))
+    have hwinI := hfarI (Icc (2 * Real.pi * s) (3 * Real.pi * s))
+      (fun δ hδ => mem_Ioi.2 (lt_of_lt_of_le (by rw [ha]; nlinarith) hδ.1)) measurableSet_Icc
+    have hfarI' := hfarI (Ioi a) subset_rfl measurableSet_Ioi
+    calc J s ≤ (∫⁻ δ in Ioc 0 a, ENNReal.ofReal (k s δ)) +
+          ∫⁻ δ in Ioi a, ENNReal.ofReal (k s δ) := by
+          simp only [hJ]
+          rw [← Ioc_union_Ioi_eq_Ioi ha0.le]
+          exact lintegral_union_le _ _ _
+      _ ≤ ENNReal.ofReal C₃ * (ENNReal.ofReal (Real.exp 3) * J (s + 1 / 2)) +
+          ENNReal.ofReal (Real.exp 3) * J (s + 1 / 2) :=
+          add_le_add (hT.trans (mul_le_mul' le_rfl hwinI)) hfarI'
+      _ = _ := by
+          rw [show Real.exp 3 * (1 + C₃) = C₃ * Real.exp 3 + Real.exp 3 by ring,
+            ENNReal.ofReal_add (by positivity) (by positivity),
+            ENNReal.ofReal_mul hC₃0.le]
+          ring
+  -- step 5: compare `|y| ≥ |w| - 1/2` with `|w|`
+  set Q := Real.exp 3 * (1 + C₃) with hQ
+  refine ⟨Q, by positivity, fun y w hw hwy => ?_⟩
+  have hyn : ‖w‖ - 1 / 2 ≤ ‖y‖ := by
+    have := norm_sub_norm_le w y; linarith
+  have hy : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at hyn; linarith
+  have hw0 : w ≠ 0 := fun h0 => by rw [h0, norm_zero] at hw; linarith
+  have key : ENNReal.ofReal (besselKernel d α y) ≤
+      ENNReal.ofReal (Q * besselKernel d α w) := by
+    rw [hrep y hy, ENNReal.ofReal_mul (by positivity), hrep w hw0]
+    have h1 := hJmono (‖w‖ - 1 / 2) ‖y‖ (by linarith) hyn
+    have h2 := hratio (‖w‖ - 1 / 2) (by linarith)
+    rw [sub_add_cancel] at h2
+    calc ENNReal.ofReal c * J ‖y‖ ≤ ENNReal.ofReal c * (ENNReal.ofReal Q * J ‖w‖) :=
+          mul_le_mul' le_rfl (h1.trans h2)
+      _ = _ := by ring
+  exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by positivity)
+    (besselKernel.nonneg hα w))).1 key
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of
 [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1)` of positive measure (in

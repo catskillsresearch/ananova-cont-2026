@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T16:41:41Z",
+ "updated": "2026-12-01T16:46:17Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 56,
+ "sorryCount": 55,
  "counts": {
   "open": 27,
-  "blocked": 38,
-  "provisional": 16,
-  "done": 1102
+  "blocked": 37,
+  "provisional": 14,
+  "done": 1105
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 27,
-  "blocked": 29,
-  "provisional": 7,
-  "done": 1022
+  "blocked": 28,
+  "provisional": 5,
+  "done": 1025
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 24 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 23 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 24,
+     "deep": 23,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 25 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 24 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 25,
+     "deep": 24,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 27 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 26 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 27,
+     "deep": 26,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 29 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 28 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,10 +2912,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
     "hausdorff_null_of_two_p",
-    "besselKernel_le_mul_of_one_le_norm",
     "besselCapacity_one_two_le_two_one",
     "IsNull.one_two_of_two_p"
    ],
@@ -3006,12 +3005,9 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one",
     "Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
-    "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm",
-    "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le",
-    "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
+    "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p"
    ],
-   "detail": "4 sorry: hausdorff_null_of_two_p, besselKernel_le_mul_of_one_le_norm, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
+   "detail": "3 sorry: hausdorff_null_of_two_p, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3270,7 +3266,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
     "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
@@ -3281,20 +3277,18 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
-   ],
+   "blockers": [],
    "detail": "sorry: besselCapacity.besselCapacity_one_two_le_two_one — subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 80.5,
+    "score": 79.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "36 tokens; 2 binders; cites 5; 1 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+    "reason": "36 tokens; 2 binders; cites 5; heavy: AM71, equilibrium; cites literature/standard",
     "features": {
      "tokens": 36,
      "binders": 2,
      "uses": 5,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "AM71",
       "equilibrium"
@@ -3417,10 +3411,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.besselKernel_le_mul_of_one_le_norm"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3429,36 +3421,19 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x) ~ |x|^{(α-n-1)/2} e^{-|x|}` as `|x| → ∞`, in the ratio form needed for dominated convergence in Prop. 2.1 away from the vertex: there is `Q` with `g_α(y) ≤ Q g_α(w)` whenever `|w| ≥ 1` and `|w - y| ≤ 1/2`. Sketch: by S2a it suffices to compare radii `s` and `s + 1/2`, `s ≥ 1/2`. Substituting `δ = 2πs t`, `g_α(s) = c (2πs)^β H(s)`, `β = (α-d)/2`, `H(s) = ∫_0^∞ e^{-s c(t)} t^{β-1} dt`, `c(t) = (t + 1/t)/2 ≥ 1`. On `{c ≤ 2}`, `e^{-c/2} ≥ e^{-1}`; on `{c > 2}`, `e^{-s c} ≤ e^{-2s} e^{-(c-2)/2}` while `∫_{c ≤ 3/2} e^{-s c} t^{β-1} ≥ m e^{-3s/2}`; so `H(s) ≤ Q' H(s + 1/2)` and `((s+1/2)/s)^{|β|} ≤ 2^{|β|}` (our own derivation of the ratio bound from the subordination formula)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.besselKernel_le_mul_of_one_le_norm — subgoal of Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 62.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "54 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 54,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.besselKernel_le_mul_of_one_le_norm — subgoal of Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
@@ -4874,11 +4849,10 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1)` of positive measure (in particular a truncated right circular cone with vertex `0`): `∫_{εΓ} g_α(w + h) dh ≤ Q |εΓ| g_α(w)` for `0 < ε ≤ 1/4`, `w ≠ 0`. Sketch: AM's three ranges. `|w| ≤ 2ε`: `w + εΓ ⊆ B(0, 3ε)`, S3b and `g_α(3ε) ≤ g_α(w)` (S2a), with `|εΓ| = ε^d |Γ|`. `2ε < |w| ≤ 1`: `|w + h| ≥ |w|/2`, S3c. `|w| > 1`: `|h| ≤ 1/2`, S3d (AM only treat `|w| < r₀`; the decay range is our completion of their dominated convergence step)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm",
@@ -4889,10 +4863,8 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.lintegral_smul_besselKernel_le — subgoal of Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: besselCapacity.lintegral_smul_besselKernel_le — subgoal of Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
@@ -5178,11 +5150,10 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`. Sketch (AM's proof): at `x₀ ∈ U` with `g_α ⋆ f(x₀) < ∞` take the truncated right circular cone `Γ = {h : |h| < 1, |h| < 2⟪h, v⟫}` and `Γ_ε = εΓ`, so `x₀ + Γ_ε ⊆ U` for small `ε`; with `ψ_ε = |Γ_ε|⁻¹ 1_{Γ_ε}`, `1 ≤ ψ_ε ⋆ (g_α ⋆ f)(x₀) = ∫ (ψ_ε ⋆ g_α)(x₀ - z) f(z) dz` (Tonelli). `ψ_ε ⋆ g_α → g_α` off `0` (S3f) and `ψ_ε ⋆ g_α ≤ Q g_α` (S3e, from the asymptotics S3b–S3d of `g_α` near `0` and at `∞`), so dominated convergence gives `g_α ⋆ f(x₀) ≥ 1`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel",
@@ -5191,10 +5162,8 @@
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.one_le_lintegral_besselKernel_of_ae — subgoal of Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0` (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: besselCapacity.one_le_lintegral_besselKernel_of_ae — subgoal of Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0` (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero",
@@ -23163,12 +23132,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 31 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 30 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 31,
+     "deep": 30,
      "heavy": [
       "Itô integral"
      ],
@@ -24535,12 +24504,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 25 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 24 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 25,
+     "deep": 24,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -48931,6 +48900,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "to": "Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel",
    "kind": "uses"
   },
@@ -49697,6 +49671,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.nonneg",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm",
    "kind": "uses"
   },
   {
@@ -89476,6 +89455,10 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice",
    "to": "Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel"
   },
   {
@@ -89729,10 +89712,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -90745,10 +90724,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -100616,15 +100591,15 @@
    "T1": 0,
    "T2": 2,
    "T3": 10,
-   "T4": 15,
-   "T5": 0
+   "T4": 14,
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 7,
    "T4": 10,
-   "T5": 11
+   "T5": 10
   }
  }
 }

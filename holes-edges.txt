@@ -995,6 +995,7 @@ Bessel.BesselCapacity::besselCapacity.iUnion_le -uses-> Bessel.BesselCapacity::b
 Bessel.BesselCapacity::besselCapacity.iUnion_le -uses-> Bessel.Theorem29Steps::theorem_2_9.isNull_limsup_of_summable
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne
+Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel
 Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le
 Bessel.BesselCapacity::besselCapacity.isNull_empty_two -hard-> Bessel.BesselCapacity
@@ -1149,6 +1150,7 @@ Bessel.BesselKernel::besselKernel.mul_eq_integral -uses-> Bessel.BesselKernel::b
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul
+Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.energy_le_liminf
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low
 Bessel.BesselKernel::besselKernel.nonneg -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
