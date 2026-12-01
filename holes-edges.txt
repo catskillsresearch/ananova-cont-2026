@@ -1228,6 +1228,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_l
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -2125,6 +2126,7 @@ Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq -hard-> Bessel.Th
 Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution -uses-> Bessel.Theorem26Steps::theorem_2_6.fourier_potential
+Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single
 Bessel.Theorem26Steps::theorem_2_6.order_add_single -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single
@@ -2166,6 +2168,7 @@ Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps:
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_rieszTransform_mul
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform
+Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd
 Bessel.Theorem26Steps::theorem_2_6.rieszTransform -uses-> Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform
@@ -6692,6 +6695,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_pow_le_of_s
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -7457,6 +7461,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_mul_p
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution
@@ -7936,6 +7941,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.norm_sub_
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.order_add_single
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution

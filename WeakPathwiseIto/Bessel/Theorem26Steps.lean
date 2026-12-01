@@ -2736,6 +2736,84 @@ theorem integral_ball_rieszOdd_eq_fourier {d : ℕ} (hd : 0 < d) (j : Fin d)
   exact integral_integral_swap hGi
 
 
+/-- **Subgoal** (Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites
+[Ste70]): `R_j f(x) = ∫ e^{2πi⟨ξ,x⟩} (-i ξ_j / |ξ|) f̂(ξ) dξ` for Schwartz `f` (T2.3a, T2.5c,
+then `M → ∞` on both sides: T2.4c with dominated convergence via T2.5a). -/
+theorem ofReal_rieszTransform_eq_integral_fourier {d : ℕ} (hd : 0 < d) (j : Fin d)
+    (f : SchwartzMap (Rd d) ℝ) (x : Rd d) :
+    (rieszTransform d j f x : ℂ) =
+      ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ))) * 𝓕 (fun z => (f z : ℂ)) ξ := by
+  set c : ℝ := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  have hc0 : 0 ≤ c := div_nonneg (Real.Gamma_nonneg_of_nonneg (by positivity)) (by positivity)
+  set g : Rd d → ℝ := fun y => Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * ((f (x - y) - f (x + y)) / 2)
+    with hgdef
+  have hg : Integrable g := integrable_rieszOdd hd j f x
+  set Fh : Rd d → ℂ := 𝓕 (fun z => (f z : ℂ)) with hFh
+  set fc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+  have hfc : (fc : Rd d → ℂ) = fun z => (f z : ℂ) := rfl
+  have hFS : Fh = ⇑(𝓕 fc : SchwartzMap (Rd d) ℂ) := by rw [hFh, ← hfc, SchwartzMap.fourier_coe]
+  have hFi : Integrable Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).integrable
+  have hFc : Continuous Fh := by rw [hFS]; exact (𝓕 fc : SchwartzMap (Rd d) ℂ).continuous
+  -- the ball integrals converge to the full integral
+  have h1 : Tendsto (fun M : ℝ => ∫ y in Metric.ball (0 : Rd d) M, g y) atTop (𝓝 (∫ y, g y)) := by
+    have := tendsto_integral_filter_of_dominated_convergence (μ := volume) (l := atTop)
+      (F := fun M => (Metric.ball (0 : Rd d) M).indicator g) (f := g) (fun y => ‖g y‖)
+      (Eventually.of_forall fun M => (hg.aestronglyMeasurable.indicator measurableSet_ball))
+      (Eventually.of_forall fun M => ae_of_all _ fun y => by
+        rw [norm_indicator_eq_indicator_norm]
+        exact indicator_le_self' (fun _ _ => norm_nonneg _) y)
+      hg.norm
+      (ae_of_all _ fun y => tendsto_const_nhds.congr' (by
+        filter_upwards [eventually_gt_atTop ‖y‖] with M hM
+        rw [indicator_of_mem (by simpa using hM)]))
+    simpa only [integral_indicator measurableSet_ball] using this
+  have hL : Tendsto (fun M : ℝ => ((c * ∫ y in Metric.ball (0 : Rd d) M, g y : ℝ) : ℂ)) atTop
+      (𝓝 (rieszTransform d j f x : ℂ)) := by
+    rw [rieszTransform_eq_odd hd j f x]
+    exact Complex.continuous_ofReal.continuousAt.tendsto.comp (h1.const_mul c)
+  -- the Fourier side converges by dominated convergence
+  obtain ⟨B, hB⟩ := exists_bound_integral_ball_rieszKernel_sin hd j
+  have hR : Tendsto (fun M : ℝ => ∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((c * ∫ y in Metric.ball (0 : Rd d) M,
+          Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫) : ℝ) : ℂ))) *
+        Fh ξ) atTop
+      (𝓝 (∫ ξ, Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I) *
+        (-(Complex.I * ((Rd.coord j ξ / ‖ξ‖ : ℝ) : ℂ))) * Fh ξ)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun ξ => c * B * ‖Fh ξ‖)
+      (Eventually.of_forall fun M => ?_) (Eventually.of_forall fun M =>
+        ae_of_all _ fun ξ => ?_) (hFi.norm.const_mul _) ?_
+    · refine ((by fun_prop : Continuous fun ξ : Rd d =>
+        Complex.exp ((2 * Real.pi * ⟪ξ, x⟫ : ℝ) * Complex.I)).aestronglyMeasurable.mul
+          ?_).mul hFc.aestronglyMeasurable
+      refine (Complex.continuous_ofReal.comp_aestronglyMeasurable ?_).const_mul _ |>.neg
+      refine (AEStronglyMeasurable.const_mul ?_ c)
+      refine StronglyMeasurable.aestronglyMeasurable ?_
+      refine StronglyMeasurable.integral_prod_right (f := fun ξ y : Rd d =>
+        Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫)) ?_
+      refine Measurable.stronglyMeasurable ?_
+      exact ((measurable_rieszKernel j).comp measurable_snd).mul (by fun_prop)
+    · rw [norm_mul, norm_mul, norm_neg, norm_mul, Complex.norm_I, Complex.norm_exp_ofReal_mul_I,
+        Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_of_nonneg hc0]
+      have := hB M ξ
+      calc 1 * (1 * (c * |∫ y in Metric.ball (0 : Rd d) M,
+            Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) * Real.sin (2 * Real.pi * ⟪y, ξ⟫)|)) * ‖Fh ξ‖
+          ≤ 1 * (1 * (c * B)) * ‖Fh ξ‖ := by gcongr
+        _ = c * B * ‖Fh ξ‖ := by ring
+    · have hne : ∀ᵐ ξ : Rd d, ξ ≠ 0 := by
+        have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+        have : volume ({0} : Set (Rd d)) = 0 := measure_singleton 0
+        exact measure_eq_zero_iff_ae_notMem.1 this
+      filter_upwards [hne] with ξ hξ
+      have h := tendsto_rieszKernel_sin hd j ξ hξ
+      refine (tendsto_const_nhds.mul ((Complex.continuous_ofReal.continuousAt.tendsto.comp
+        h).const_mul Complex.I).neg).mul tendsto_const_nhds
+  refine tendsto_nhds_unique hL (hR.congr fun M => ?_)
+  rw [Complex.ofReal_mul, integral_ball_rieszOdd_eq_fourier hd j f x M, ← integral_const_mul]
+  congr 1 with ξ
+  push_cast; ring
+
+
 /-- **Subgoal** (Theorem 2.6, T2.5: `L²` bound `‖R_j f‖_2 ≤ ‖f‖_2` (Plancherel, `|ξ_j|/|ξ| ≤ 1`)).
 -/
 theorem eLpNorm_two_rieszTransform_le {d : ℕ} (hd : 0 < d) (j : Fin d)

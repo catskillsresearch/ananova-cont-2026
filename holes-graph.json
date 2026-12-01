@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:54:46Z",
+ "updated": "2026-12-01T08:57:09Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 73,
  "counts": {
   "open": 29,
   "blocked": 54,
   "provisional": 16,
-  "done": 980
+  "done": 981
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 44,
   "provisional": 6,
-  "done": 902
+  "done": 903
  },
  "untagged": [],
  "legend": {
@@ -8539,7 +8539,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 159
+    "theorem": 160
    },
    "paperGoal": false,
    "verified": false,
@@ -8670,6 +8670,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_besselKernel_conv_eq",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_odd_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+    "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
     "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.potential_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.potential_eq_convolution",
@@ -13254,6 +13255,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.ofReal_potential_eq_convolution — subgoal of Theorem 2.6, T1.5b: the complexified potential `g_α ⋆ f` is the complex convolution `g_α ⋆[mul] f` (T1.4a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "label": "ofReal_rieszTransform_eq_integral_fourier",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites [Ste70]): `R_j f(x) = ∫ e^{2πi⟨ξ,x⟩} (-i ξ_j / |ξ|) f̂(ξ) dξ` for Schwartz `f` (T2.3a, T2.5c, then `M → ∞` on both sides: T2.4c with dominated convergence via T2.5a).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.ofReal_rieszTransform_eq_integral_fourier — subgoal of Theorem 2.6, T2.5d, our own argument following [Ste70]; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
@@ -46840,6 +46875,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -51324,6 +51364,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -51526,6 +51571,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "uses"
   },
   {
@@ -74160,6 +74210,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -77985,6 +78040,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "kind": "hard"
   },
@@ -80376,6 +80436,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_convolution",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
    "kind": "hard"
   },
   {
@@ -84691,6 +84756,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.order_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_add_single"
   },
@@ -84765,6 +84834,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.ofReal_rieszTransform_eq_integral_fourier"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
