@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:08:46Z",
+ "updated": "2026-12-01T14:09:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 29,
   "blocked": 44,
   "provisional": 15,
-  "done": 1080
+  "done": 1081
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 34,
   "provisional": 5,
-  "done": 1002
+  "done": 1003
  },
  "untagged": [],
  "legend": {
@@ -2923,7 +2923,7 @@
    ],
    "declKinds": {
     "def": 4,
-    "theorem": 56
+    "theorem": 57
    },
    "paperGoal": false,
    "verified": false,
@@ -2971,6 +2971,7 @@
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
     "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
     "Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",
@@ -3361,6 +3362,7 @@
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half",
     "Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
@@ -3368,14 +3370,14 @@
    "blockers": [],
    "detail": "sorry: besselCapacity.besselKernel_conv_eq_of_ne — subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 70.7,
+    "score": 74.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "43 tokens; 1 binders; cites 3; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+    "reason": "43 tokens; 1 binders; cites 4; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
     "features": {
      "tokens": 43,
      "binders": 1,
-     "uses": 3,
+     "uses": 4,
      "deep": 0,
      "heavy": [
       "AM71",
@@ -4480,6 +4482,39 @@
    ],
    "blockers": [],
    "detail": "proved: besselCapacity.lintegral_besselKernel_two_rpow_lt_top — subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "label": "lintegral_exp_mul_exp_sub",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b",
+   "parentGoal": "Bessel.BesselCapacity",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b))^{d/2} e^{-π|x|²/(a+b)}`, by completing the square and `∫ e^{-π|y|²/δ} dy = δ^{d/2}`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselKernel::besselKernel.integral_exp_slice",
+    "Bessel.BesselSpace",
+    "Bessel.NonnegPotential",
+    "Bessel.NonnegPotentialBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: besselCapacity.lintegral_exp_mul_exp_sub — subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
@@ -48595,6 +48630,16 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "to": "Bessel.BesselCapacity",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -49111,6 +49156,11 @@
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integral_exp_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integral_exp_slice",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
    "kind": "uses"
   },
@@ -49437,6 +49487,11 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
    "kind": "hard"
   },
   {
@@ -52801,6 +52856,11 @@
   },
   {
    "from": "Bessel.NonnegPotential",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotential",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
    "kind": "hard"
   },
@@ -53162,6 +53222,11 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
    "kind": "hard"
   },
   {
@@ -88552,6 +88617,10 @@
    "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
    "to": "Bessel.BesselCapacity"
   },
@@ -88786,6 +88855,10 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top"
+  },
+  {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -89790,6 +89863,10 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top"
+  },
+  {
+   "from": "Bessel.NonnegPotentialBasic",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",

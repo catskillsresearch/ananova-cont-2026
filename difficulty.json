@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:08:46Z",
+ "updated": "2026-12-01T14:09:53Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -463,27 +463,6 @@
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
   },
   {
-   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
-   "score": 70.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "43 tokens; 1 binders; cites 3; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
-   "features": {
-    "tokens": 43,
-    "binders": 1,
-    "uses": 3,
-    "deep": 0,
-    "heavy": [
-     "AM71",
-     "Tonelli and the Gaussian"
-    ],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x"
-  },
-  {
    "id": "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
    "score": 72.8,
    "tier": "T4",
@@ -542,6 +521,27 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, M4"
+  },
+  {
+   "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
+   "score": 74.7,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "43 tokens; 1 binders; cites 4; heavy: AM71, Tonelli and the Gaussian; cites literature/standard",
+   "features": {
+    "tokens": 43,
+    "binders": 1,
+    "uses": 4,
+    "deep": 0,
+    "heavy": [
+     "AM71",
+     "Tonelli and the Gaussian"
+    ],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support",

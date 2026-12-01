@@ -1032,6 +1032,44 @@ theorem lintegral_Ioi_rpow_neg_half_mul_comp_add {F : ℝ → ℝ≥0∞} (hF : 
   simp only [step4]
   rw [lintegral_indicator measurableSet_Ioi, lintegral_const_mul _ (hF)]
 
+/-- **Subgoal** (Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for
+`a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b))^{d/2} e^{-π|x|²/(a+b)}`, by
+completing the square and `∫ e^{-π|y|²/δ} dy = δ^{d/2}`). -/
+theorem lintegral_exp_mul_exp_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : Rd d) :
+    ∫⁻ y, ENNReal.ofReal (Real.exp (-Real.pi * ‖x - y‖ ^ 2 / a)) *
+        ENNReal.ofReal (Real.exp (-Real.pi * ‖y‖ ^ 2 / b)) =
+      ENNReal.ofReal ((a * b / (a + b)) ^ ((d : ℝ) / 2) *
+        Real.exp (-Real.pi * ‖x‖ ^ 2 / (a + b))) := by
+  set c : ℝ := b / (a + b) with hc
+  set δ : ℝ := a * b / (a + b) with hδ
+  have hδ0 : 0 < δ := by positivity
+  have hsq : ∀ y : Rd d, Real.exp (-Real.pi * ‖x - y‖ ^ 2 / a) *
+      Real.exp (-Real.pi * ‖y‖ ^ 2 / b) = Real.exp (-Real.pi * ‖x‖ ^ 2 / (a + b)) *
+        Real.exp (-Real.pi * ‖y - c • x‖ ^ 2 / δ) := by
+    intro y
+    rw [← Real.exp_add, ← Real.exp_add]
+    congr 1
+    rw [norm_sub_sq_real, norm_sub_sq_real, norm_smul, inner_smul_right, Real.norm_eq_abs,
+      abs_of_pos (show 0 < c by positivity), real_inner_comm, hc, hδ]
+    field_simp
+    ring
+  have hint : ∫ y : Rd d, Real.exp (-Real.pi * ‖x - y‖ ^ 2 / a) *
+      Real.exp (-Real.pi * ‖y‖ ^ 2 / b) =
+      δ ^ ((d : ℝ) / 2) * Real.exp (-Real.pi * ‖x‖ ^ 2 / (a + b)) := by
+    simp only [hsq]
+    rw [integral_const_mul,
+      integral_sub_right_eq_self (fun y : Rd d => Real.exp (-Real.pi * ‖y‖ ^ 2 / δ)) (c • x),
+      besselKernel.integral_exp_slice hδ0, mul_comm]
+  have hpos : 0 < δ ^ ((d : ℝ) / 2) * Real.exp (-Real.pi * ‖x‖ ^ 2 / (a + b)) :=
+    mul_pos (Real.rpow_pos_of_pos hδ0 _) (Real.exp_pos _)
+  have hfi : Integrable fun y : Rd d => Real.exp (-Real.pi * ‖x - y‖ ^ 2 / a) *
+      Real.exp (-Real.pi * ‖y‖ ^ 2 / b) := by
+    refine Integrable.of_integral_ne_zero ?_
+    rw [hint]; exact hpos.ne'
+  simp only [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+  rw [← ofReal_integral_eq_lintegral_ofReal hfi
+    (Eventually.of_forall fun y => (mul_pos (Real.exp_pos _) (Real.exp_pos _)).le), hint]
+
 /-- **Subgoal** (Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
@@ -1042,6 +1080,7 @@ theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
   have := @lintegral_Ioo_beta_half
   have := @lintegral_Ioo_rpow_neg_half_mul_sub
   have := @lintegral_Ioi_rpow_neg_half_mul_comp_add
+  have := @lintegral_exp_mul_exp_sub
   sorry
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by

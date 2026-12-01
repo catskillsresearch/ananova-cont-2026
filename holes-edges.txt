@@ -1004,6 +1004,8 @@ Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le -hard-> 
 Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
 Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low
+Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub -hard-> Bessel.BesselCapacity
+Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub -uses-> Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne
 Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
@@ -1107,6 +1109,7 @@ Bessel.BesselKernel::besselKernel.integrable_uncurry -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.fourier_fubini
 Bessel.BesselKernel::besselKernel.integrable_uncurry -uses-> Bessel.BesselKernel::besselKernel.integrable
 Bessel.BesselKernel::besselKernel.integral_comp_div -hard-> Bessel.BesselKernel
+Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub
 Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow
 Bessel.BesselKernel::besselKernel.integral_exp_slice -hard-> Bessel.BesselKernel
 Bessel.BesselKernel::besselKernel.integral_exp_slice -uses-> Bessel.BesselKernel::besselKernel.integrable_uncurry
@@ -1173,6 +1176,7 @@ Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_b
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top
+Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.BesselSpace -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
@@ -1845,6 +1849,7 @@ Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_I
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top
+Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.NonnegPotential -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
@@ -1918,6 +1923,7 @@ Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.linteg
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top
+Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin
 Bessel.NonnegPotentialBasic -hard-> Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support
