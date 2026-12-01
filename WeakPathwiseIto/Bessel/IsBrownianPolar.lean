@@ -166,6 +166,32 @@ theorem measure_shiftPath_preimage_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT 
   refine lintegral_congr fun ω => ?_
   by_cases h : brownianHitting.shiftPath s hs.le ω ∈ A <;> simp [h]
 
+/-- **Subgoal** (P0d; positivity of the heat kernel): if `(P_s g)(x₀) = 0` for one `x₀` then
+`g = 0` a.e. (as `p_s > 0`), hence `(P_s g)(x) = 0` for every `x`. -/
+theorem heatSemigroup_eq_zero_of_eq_zero {s : ℝ} (hs : 0 < s) {g : Rd d → ℝ≥0∞}
+    (hg : Measurable g) {x₀ : Rd d} (h0 : brownianHitting.heatSemigroup d s g x₀ = 0) (x : Rd d) :
+    brownianHitting.heatSemigroup d s g x = 0 := by
+  have hpos : ∀ z : Rd d, 0 < heatKernel d s z := fun z => by
+    unfold heatKernel
+    exact mul_pos (Real.rpow_pos_of_pos (by positivity) _) (Real.exp_pos _)
+  have hk : ∀ y, Measurable fun z : Rd d =>
+      ENNReal.ofReal (heatKernel d s (z - y)) := fun y => by
+    unfold heatKernel; fun_prop
+  unfold brownianHitting.heatSemigroup at h0 ⊢
+  have h0' := (lintegral_eq_zero_iff (f := fun z => ENNReal.ofReal (heatKernel d s (z - x₀)) * g z)
+    ((hk x₀).mul hg)).1 h0
+  -- Step 1: the kernel is positive, so `g = 0` a.e.
+  have hg0 : ∀ᵐ z, g z = 0 := h0'.mono fun z hz => by
+    simp only [ Pi.zero_apply, mul_eq_zero] at hz
+    rcases hz with h | h
+    · exact absurd h (ENNReal.ofReal_pos.2 (hpos _)).ne'
+    · exact h
+  -- Step 2: hence `P_s g = 0` everywhere.
+  rw [lintegral_congr_ae (hg0.mono fun z hz => by
+    show ENNReal.ofReal (heatKernel d s (z - x)) * g z = 0
+    rw [hz, mul_zero])]
+  exact lintegral_zero
+
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no

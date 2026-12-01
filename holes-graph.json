@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:24:20Z",
+ "updated": "2026-12-01T19:25:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 40,
  "counts": {
   "open": 21,
   "blocked": 26,
   "provisional": 11,
-  "done": 1169
+  "done": 1170
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 21,
   "blocked": 19,
   "provisional": 3,
-  "done": 1086
+  "done": 1087
  },
  "untagged": [],
  "legend": {
@@ -9846,7 +9846,7 @@
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 13
+    "theorem": 14
    },
    "paperGoal": false,
    "verified": false,
@@ -9862,6 +9862,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -10168,6 +10169,38 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "label": "heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P0d; positivity of the heat kernel",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P0d; positivity of the heat kernel): if `(P_s g)(x₀) = 0` for one `x₀` then `g = 0` a.e. (as `p_s > 0`), hence `(P_s g)(x) = 0` for every `x`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps"
+   ],
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero — subgoal of P0d; positivity of the heat kernel (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
@@ -49791,6 +49824,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "kind": "hard"
   },
@@ -53526,6 +53564,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
    "kind": "hard"
   },
@@ -53787,6 +53830,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
    "kind": "hard"
   },
   {
@@ -55063,6 +55111,11 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
@@ -93344,6 +93397,10 @@
   },
   {
    "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero"
+  },
+  {
+   "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
   },
   {
@@ -93873,6 +93930,10 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "to": "Bessel.IsBrownianPolar"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",

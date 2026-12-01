@@ -938,6 +938,7 @@ Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hit
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
+Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
@@ -1685,6 +1686,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exis
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
+Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
@@ -1738,6 +1740,7 @@ Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitti
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top
+Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
@@ -1993,6 +1996,7 @@ Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero 
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
+Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.iUnion -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Bessel.IsBrownianPolar::IsBrownianPolar.iUnion -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Bessel.IsBrownianPolar::IsBrownianPolar.iUnion -uses-> Appendix.LemmaB2Steps::lemma_B_2.proof
