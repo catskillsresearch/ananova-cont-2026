@@ -1051,13 +1051,24 @@ theorem lintegral_sq_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpac
     (hI : IsL2ItoIntegral x H t I) :
     ∫⁻ ω, ‖I ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @lintegral_elementaryIntegral_sq
-  have := @tendsto_lintegral_sq_of_eLpNorm.{0}
-  have := @tendsto_lintegral_energy.{0}
-  have := @aemeasurable_uncurry_of_isProgressive
-  have := @isProgressive_elementaryValue
-  have := @memLp_elementaryIntegral
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  obtain ⟨hH, hI2, hfin, k, s, ξ, hs, hξ, hξ2, hE, hL⟩ := hI
+  have hsT : ∀ n, s n (Fin.last (k n)) ≤ T := fun n => by rw [(hs n).2.2]; exact ht.2
+  have hX : ∀ n, AEStronglyMeasurable (IsItoIntegral.elementaryIntegral (s n) (ξ n))
+      (CanonicalWienerSpace.P (T := T) x) := fun n =>
+    (memLp_elementaryIntegral x (hs n).1 (hs n).2.1 (hsT n) (hξ n) (hξ2 n)).aestronglyMeasurable
+  have hA := tendsto_lintegral_sq_of_eLpNorm hX hI2 hL
+  have hB := tendsto_lintegral_energy (CanonicalWienerSpace.P (T := T) x)
+    (volume.restrict (Ioc 0 t))
+    (fun n => aemeasurable_uncurry_of_isProgressive x t (isProgressive_elementaryValue (hξ n)))
+    (aemeasurable_uncurry_of_isProgressive x t hH) hfin hE
+  have heq : ∀ n, ∫⁻ ω, ‖IsItoIntegral.elementaryIntegral (s n) (ξ n) ω‖ₑ ^ 2
+      ∂CanonicalWienerSpace.P (T := T) x = ∫⁻ ω, (∫⁻ u in Ioc 0 t,
+        ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x := fun n => by
+    rw [lintegral_elementaryIntegral_sq x (hs n).1 (hs n).2.1 (hsT n) (hξ n) (hξ2 n),
+      (hs n).2.2]
+  exact tendsto_nhds_unique hA (hB.congr fun n => (heq n).symm)
 
 /-- **Subgoal** (L2.M, martingale property): for `0 ≤ t' ≤ t ≤ T`, `E[I(t) | 𝓕_{t'}] = I(t')`. -/
 theorem condExp_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
