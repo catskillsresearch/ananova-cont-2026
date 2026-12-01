@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T19:52:09Z  
-**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1185 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1102} · 7 file(s) with `sorry`.
+**Updated:** 2026-12-01T19:56:35Z  
+**`sorry` occurrences:** 34 · 18 open · 23 blocked · 1187 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 7, 'provisional': 8, 'done': 83} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1104} · 7 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -218,6 +218,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc` | subgoal of Thm 4.2.1 route, E3 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp` | subgoal of O2.4a, bookkeeping | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2` | subgoal of [Fuk93, Thm 4.2.1] route, O2.4; our own argument | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative` | subgoal of [Fuk93, Thm 4.2.1] route, O2.5; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq` | subgoal of Thm 4.2.1 route, O3.2b; completing the square | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_add` | subgoal of Thm 4.2.1 route, O3.2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian` | subgoal of Thm 4.2.1 route, O3.5; supermedian functions decay along the semigroup | 0 |
@@ -233,6 +234,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.indepFun_shift_past` | subgoal of [Fuk93, Thm 4.2.1] route, M4.2; weak Markov property of one coordinate | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier` | subgoal of O2.4b, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2` | subgoal of O2.4c, our own argument | 0 |
+| done | `Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative` | subgoal of O2.5a, our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative` | subgoal of [Fuk93, Thm 4.2.1] route, O2.2; our own argument | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs` | subgoal of Thm 4.2.1 route, P4.2b | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential` | subgoal of Thm 4.2.1 route, C1 | 0 |

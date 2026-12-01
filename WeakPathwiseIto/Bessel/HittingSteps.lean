@@ -2162,6 +2162,120 @@ theorem fourier_ae_eq_L2 {h : Rd d → ℂ} (hh : Integrable h) (hh2 : MemLp h 2
   simp only [Complex.real_smul]
   rw [e1, e2]
 
+/-- **Subgoal** (O2.5a, our own argument): O2.2 for complex Schwartz test functions,
+`∫ u conj(∂_j ψ) = -∫ g conj(ψ)` (apply O2.2 to `Re ψ` and `Im ψ`). -/
+theorem integral_mul_conj_fderiv_of_isWeakDerivative {j : Fin d} {u g : Rd d → ℝ}
+    (h : IsWeakDerivative (Pi.single j 1) u g) (hu : MemLp u 2 volume) (hg : MemLp g 2 volume)
+    (ψ : SchwartzMap (Rd d) ℂ) :
+    ∫ x, (u x : ℂ) * (starRingEnd ℂ) (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) =
+      -∫ x, (g x : ℂ) * (starRingEnd ℂ) (ψ x) := by
+  have hD : ∀ (L : ℂ →L[ℝ] ℝ) x, fderiv ℝ (fun y => L (ψ y)) x (Rd.basisVec j) =
+      L (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) := by
+    intro L x
+    have hc : HasFDerivAt (fun y => L (ψ y)) (L.comp (fderiv ℝ (ψ : Rd d → ℂ) x)) x :=
+      L.hasFDerivAt.comp x ψ.differentiableAt.hasFDerivAt
+    rw [hc.fderiv]
+    rfl
+  have hDψ : MemLp (fun x => fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) 2 volume := by
+    have : (fun x => fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) =
+        ⇑(LineDeriv.lineDerivOp (Rd.basisVec j) ψ) :=
+      funext fun x => (SchwartzMap.lineDerivOp_apply_eq_fderiv ..).symm
+    rw [this]
+    exact (LineDeriv.lineDerivOp (Rd.basisVec j) ψ).memLp 2
+  have key : ∀ (L : ℂ →L[ℝ] ℝ), ∫ x, u x * L (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) =
+      -∫ x, g x * L (ψ x) := by
+    intro L
+    have := integral_mul_fderiv_of_isWeakDerivative h hu hg (ψ := fun y => L (ψ y))
+      (L.contDiff.comp ψ.smooth') (L.comp_memLp' (ψ.memLp 2))
+      (by simp_rw [hD]; exact L.comp_memLp' hDψ)
+    simpa only [hD] using this
+  have hu' := hu.ofReal (K := ℂ)
+  have hg' := hg.ofReal (K := ℂ)
+  have i1 : Integrable (fun x => (u x : ℂ) *
+      (starRingEnd ℂ) (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j))) :=
+    hu'.integrable_mul (q := 2) (by exact hDψ.star)
+  have i2 : Integrable (fun x => (g x : ℂ) * (starRingEnd ℂ) (ψ x)) :=
+    hg'.integrable_mul (q := 2) (by exact (ψ.memLp 2).star)
+  apply Complex.ext
+  · have e1 := (Complex.reCLM.integral_comp_comm i1).symm
+    have e2 := (Complex.reCLM.integral_comp_comm i2).symm
+    simp only [Complex.reCLM_apply] at e1 e2
+    rw [Complex.neg_re, e1, e2]
+    simpa [Complex.mul_re] using key Complex.reCLM
+  · have e1 := (Complex.imCLM.integral_comp_comm i1).symm
+    have e2 := (Complex.imCLM.integral_comp_comm i2).symm
+    simp only [Complex.imCLM_apply] at e1 e2
+    rw [Complex.neg_im, e1, e2]
+    have := key Complex.imCLM
+    simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_im,
+      Complex.conj_re, zero_mul, add_zero, mul_neg, integral_neg, neg_neg]
+    simp only [Complex.imCLM_apply] at this
+    linarith
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.5; our own argument): for `u, g ∈ L²` with
+`g = ∂_j u` weakly, the `L²` Fourier transforms satisfy `ĝ(ξ) = 2πi ξ_j û(ξ)` a.e.
+
+Sketch: test against real smooth compactly supported `θ`; with `ψ = 𝓕⁻ θ` (Schwartz) and
+`𝓕⁻(2πi ξ_j θ) = ∂_j ψ`, Plancherel (O2.4c) turns both sides into `-∫ u conj(∂_j ψ)`
+(O2.5a), and smooth tests separate locally integrable functions. -/
+theorem fourier_isWeakDerivative {j : Fin d} {u g : Rd d → ℝ}
+    (h : IsWeakDerivative (Pi.single j 1) u g) (hu : MemLp u 2 volume) (hg : MemLp g 2 volume) :
+    ((𝓕 ((hg.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) : Rd d → ℂ)
+      =ᵐ[volume] fun ξ => 2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) *
+        (𝓕 ((hu.ofReal (K := ℂ)).toLp _) : Lp ℂ 2 (volume : Measure (Rd d))) ξ := by
+  set U : Lp ℂ 2 (volume : Measure (Rd d)) := 𝓕 ((hu.ofReal (K := ℂ)).toLp _)
+  set G : Lp ℂ 2 (volume : Measure (Rd d)) := 𝓕 ((hg.ofReal (K := ℂ)).toLp _)
+  have hcont : Continuous fun ξ : Rd d => 2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) := by
+    unfold Rd.coord; fun_prop
+  refine ae_eq_of_integral_contDiff_smul_eq ((Lp.memLp G).locallyIntegrable (by norm_num))
+    (((Lp.memLp U).locallyIntegrable (by norm_num)).continuous_mul hcont)
+    fun θ hθ hθs => ?_
+  let θc : SchwartzMap (Rd d) ℂ :=
+    (hθs.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp hθ)
+  have hθc : ∀ x, θc x = (θ x : ℂ) := fun x => rfl
+  have ht : (fun x : Rd d => inner ℝ x (Rd.basisVec j)).HasTemperateGrowth :=
+    ((innerSL ℝ).flip (Rd.basisVec j)).hasTemperateGrowth
+  set η : SchwartzMap (Rd d) ℂ := (2 * Real.pi * Complex.I) •
+    SchwartzMap.smulLeftCLM ℂ (fun x : Rd d => inner ℝ x (Rd.basisVec j)) θc with hηdef
+  have hη : ∀ ξ, η ξ = 2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * θ ξ := by
+    intro ξ
+    rw [hηdef, smul_apply, SchwartzMap.smulLeftCLM_apply_apply ht, hθc]
+    simp only [Rd.coord, smul_eq_mul, Complex.real_smul]
+    ring
+  set ψ : SchwartzMap (Rd d) ℂ := 𝓕⁻ θc
+  have hψ : 𝓕⁻ η = LineDeriv.lineDerivOp (Rd.basisVec j) ψ :=
+    (SchwartzMap.lineDerivOp_fourierInv_eq θc (Rd.basisVec j)).symm
+  have key := integral_mul_conj_fderiv_of_isWeakDerivative h hu hg ψ
+  -- left side
+  have eL : ∫ ξ, θ ξ • G ξ = -∫ x, (u x : ℂ) * (starRingEnd ℂ)
+      (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) := by
+    have := integral_conj_mul_fourier_L2 (hg.ofReal (K := ℂ)) θc
+    rw [key, neg_neg]
+    calc ∫ ξ, θ ξ • G ξ = ∫ x, (starRingEnd ℂ) (θc x) * G x := by
+          congr 1 with x; rw [hθc, Complex.conj_ofReal, Complex.real_smul]
+      _ = ∫ ξ, (starRingEnd ℂ) (𝓕⁻ (θc : Rd d → ℂ) ξ) * (g ξ : ℂ) := this
+      _ = _ := by
+          congr 1 with x
+          rw [mul_comm, ← SchwartzMap.fourierInv_coe]
+  -- right side
+  have eR : ∫ ξ, θ ξ • (2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * U ξ) =
+      -∫ x, (u x : ℂ) * (starRingEnd ℂ) (fderiv ℝ (ψ : Rd d → ℂ) x (Rd.basisVec j)) := by
+    have := integral_conj_mul_fourier_L2 (hu.ofReal (K := ℂ)) η
+    calc ∫ ξ, θ ξ • (2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * U ξ)
+        = -∫ x, (starRingEnd ℂ) (η x) * U x := by
+          rw [← integral_neg]
+          congr 1 with x
+          rw [hη, Complex.real_smul]
+          simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
+          ring
+      _ = -∫ ξ, (starRingEnd ℂ) (𝓕⁻ (η : Rd d → ℂ) ξ) * (u ξ : ℂ) := congrArg Neg.neg this
+      _ = _ := by
+          congr 1; congr 1 with x
+          rw [mul_comm, ← SchwartzMap.fourierInv_coe, hψ,
+            SchwartzMap.lineDerivOp_apply_eq_fderiv]
+  rw [eL, eR]
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}

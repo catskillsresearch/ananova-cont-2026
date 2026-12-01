@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:52:09Z",
+ "updated": "2026-12-01T19:56:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 34,
  "counts": {
   "open": 18,
   "blocked": 23,
   "provisional": 12,
-  "done": 1185
+  "done": 1187
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 18,
   "blocked": 16,
   "provisional": 4,
-  "done": 1102
+  "done": 1104
  },
  "untagged": [],
  "legend": {
@@ -6262,7 +6262,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 98
+    "theorem": 100
    },
    "paperGoal": false,
    "verified": false,
@@ -6299,6 +6299,7 @@
     "Bessel.HittingSteps::brownianHitting.firstHit_mem_Icc",
     "Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp",
     "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2",
+    "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
     "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_add",
     "Bessel.HittingSteps::brownianHitting.heatSemigroup_antitone_of_supermedian",
@@ -6314,6 +6315,7 @@
     "Bessel.HittingSteps::brownianHitting.indepFun_shift_past",
     "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier",
     "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+    "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
     "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
     "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
     "Bessel.HittingSteps::brownianHitting.isOpen_superlevel_nonnegPotential",
@@ -7442,6 +7444,42 @@
    "detail": "proved: brownianHitting.fourier_ae_eq_L2 — subgoal of [Fuk93, Thm 4.2.1] route, O2.4; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "label": "fourier_isWeakDerivative",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.5; our own argument",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, O2.5; our own argument): for `u, g ∈ L²` with `g = ∂_j u` weakly, the `L²` Fourier transforms satisfy `ĝ(ξ) = 2πi ξ_j û(ξ)` a.e. Sketch: test against real smooth compactly supported `θ`; with `ψ = 𝓕⁻ θ` (Schwartz) and `𝓕⁻(2πi ξ_j θ) = ∂_j ψ`, Plancherel (O2.4c) turns both sides into `-∫ u conj(∂_j ψ)` (O2.5a), and smooth tests separate locally integrable functions.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.fourier_isWeakDerivative — subgoal of [Fuk93, Thm 4.2.1] route, O2.5; our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "label": "heatKernel_mul_eq",
    "kind": "subgoal",
@@ -7989,6 +8027,43 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.integral_conj_mul_fourier_L2 — subgoal of O2.4c, our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
+   "label": "integral_mul_conj_fderiv_of_isWeakDerivative",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of O2.5a, our own argument",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (O2.5a, our own argument): O2.2 for complex Schwartz test functions, `∫ u conj(∂_j ψ) = -∫ g conj(ψ)` (apply O2.2 to `Re ψ` and `Im ψ`).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative — subgoal of O2.5a, our own argument (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
@@ -45671,6 +45746,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -45742,6 +45822,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -49766,6 +49851,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -49837,6 +49927,11 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -53571,6 +53666,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -53642,6 +53742,11 @@
   {
    "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -54525,6 +54630,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -54675,9 +54785,19 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
@@ -56911,6 +57031,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -56982,6 +57107,11 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -60931,6 +61061,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -61002,6 +61137,11 @@
   {
    "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -63586,6 +63726,11 @@
   },
   {
    "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -63657,6 +63802,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -80031,6 +80181,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "kind": "hard"
   },
@@ -80102,6 +80257,11 @@
   {
    "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.integral_conj_mul_fourier_L2",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "kind": "hard"
   },
   {
@@ -91756,6 +91916,10 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq"
   },
   {
@@ -92853,6 +93017,10 @@
   {
    "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative"
   },
   {
    "from": "Bessel.BesselCapacity",
@@ -94307,6 +94475,10 @@
    "to": "Bessel.HittingSteps"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative",
+   "to": "Bessel.HittingSteps"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq",
    "to": "Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel"
   },
@@ -94375,8 +94547,12 @@
    "to": "Bessel.HittingSteps::brownianHitting.fourier_ae_eq_L2"
   },
   {
-   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative",
    "to": "Bessel.HittingSteps"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.integral_mul_fderiv_of_isWeakDerivative",
+   "to": "Bessel.HittingSteps::brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.isCompact_boundedSeqs",
@@ -95037,6 +95213,10 @@
   {
    "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative"
   },
   {
    "from": "Bessel.Theorem26Steps",
@@ -96904,6 +97084,10 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.heatKernel_mul_eq"
   },
   {
@@ -97517,6 +97701,10 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.fourierInv_eq_integral_exp"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.fourier_isWeakDerivative"
   },
   {
    "from": "Main.IsItoIntegral",
