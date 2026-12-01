@@ -1645,14 +1645,39 @@ theorem exists_elementary_approx_of_continuous (x : Rd d) {t : ℝ} (ht : t ∈ 
       Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t,
           ‖IsItoIntegral.elementaryValue (s n) (ξ n) u ω - H u ω‖ₑ ^ 2)
           ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
-  have := @dyadicGrid_props
-  have := @measurable_sample
-  have := @memLp_two_of_bounded
-  have := @tendsto_elementaryValue_dyadic
-  have := @tendsto_lintegral_of_bounded
-  have := @isProgressive_elementaryValue
-  have := @naturalSigma_le
-  sorry
+  have ht0 : 0 ≤ t := ht.1
+  have hC0 : 0 ≤ C := by
+    obtain ⟨ω⟩ := (inferInstance : Nonempty (CanonicalWienerSpace d T))
+    exact (norm_nonneg _).trans (hC 0 ω)
+  have hg0 : ∀ n (i : Fin (2 ^ n + 1)), 0 ≤ dyadicGrid t n i := fun n i => by
+    unfold dyadicGrid; positivity
+  have hξm : ∀ n (j : Fin (2 ^ n)),
+      Measurable[IsItoIntegral.naturalSigma d T (dyadicGrid t n j.castSucc)]
+        (H (dyadicGrid t n j.castSucc)) := fun n j => measurable_sample hH (hg0 n _)
+  -- the elementary integrands are bounded by `C`
+  have hbd : ∀ n u ω, ‖IsItoIntegral.elementaryValue (dyadicGrid t n)
+      (fun j ω' => H (dyadicGrid t n j.castSucc) ω') u ω‖ ≤ C := by
+    intro n u ω
+    have hs := (dyadicGrid_props ht0 n).1
+    unfold IsItoIntegral.elementaryValue
+    by_cases h : ∃ j : Fin (2 ^ n), u ∈ Ioc (dyadicGrid t n j.castSucc) (dyadicGrid t n j.succ)
+    · obtain ⟨j, hj⟩ := h
+      have hoff : ∀ l : Fin (2 ^ n), l ≠ j →
+          u ∉ Ioc (dyadicGrid t n l.castSucc) (dyadicGrid t n l.succ) := fun l hl hu =>
+        Set.disjoint_left.1 (disjoint_Ioc_grid hs hl) hu hj
+      rw [Finset.sum_eq_single j (fun l _ hl => indicator_of_notMem (hoff l hl) _)
+        (by simp), indicator_of_mem hj]
+      exact hC _ _
+    · push Not at h
+      simp [indicator_of_notMem (h _), hC0]
+  refine ⟨fun n => 2 ^ n, fun n => dyadicGrid t n,
+    fun n j => H (dyadicGrid t n j.castSucc), fun n => dyadicGrid_props ht0 n, hξm,
+    fun n j => memLp_two_of_bounded x ((hξm n j).mono (naturalSigma_le _) le_rfl)
+      (hC _), ?_⟩
+  refine tendsto_lintegral_of_bounded x t
+    (fun n => isProgressive_elementaryValue (hξm n)) hH hbd hC (fun ω => ?_)
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu
+  exact tendsto_elementaryValue_dyadic ht0 ω (hcont ω) hu
 
 /-- **Subgoal** (L2.E, bounded progressive ⇒ continuous in time): a bounded progressive `H` is
 the `L²(dℙ ⊗ ds)` limit on `(0, t]` of the bounded progressive processes with continuous paths

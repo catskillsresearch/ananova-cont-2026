@@ -3082,6 +3082,7 @@ Main.ItoL2Theory::itoL2.continuous_movingAverage -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.continuous_movingAverage -uses-> Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded
 Main.ItoL2Theory::itoL2.dyadicGrid -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.dyadicGrid_props
+Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.ItoL2Theory::itoL2.dyadicGrid -uses-> Main.ItoL2Theory::itoL2.tendsto_elementaryValue_dyadic
 Main.ItoL2Theory::itoL2.dyadicGrid_props -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.dyadicGrid_props -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
@@ -3702,6 +3703,7 @@ Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53S
 Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord
 Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec -uses-> Main.Proposition53Steps::proposition_5_3.increment_moments
+Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
 Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid -uses-> Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue
 Main.Proposition53Steps::proposition_5_3.elementary_isometry -hard-> Main.Proposition53Steps

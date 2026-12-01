@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T06:56:03Z",
+ "updated": "2026-12-01T06:57:21Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 12,
-   "T4": 19,
+   "T3": 13,
+   "T4": 18,
    "T5": 8
   },
   "blocked": {
    "T1": 1,
    "T2": 7,
-   "T3": 15,
+   "T3": 14,
    "T4": 35,
    "T5": 22
   }
@@ -53,6 +53,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "score": 44.0,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "66 tokens; 2 binders; cites 6",
+   "features": {
+    "tokens": 66,
+    "binders": 2,
+    "uses": 6,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, density"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -574,24 +592,6 @@
    "paper": "subgoal of Theorem 2.9, capacitary weak-type estimate"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous",
-   "score": 73.5,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "183 tokens; 9 binders; cites 7",
-   "features": {
-    "tokens": 183,
-    "binders": 9,
-    "uses": 7,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, density for bounded integrands continuous in time"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.markov_property",
    "score": 74.0,
    "tier": "T4",
@@ -1010,34 +1010,16 @@
    "paper": "subgoal of Thm 4.2.1 route, C3"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
+   "id": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "score": 44.0,
    "tier": "T3",
    "tierName": "medium",
-   "reason": "66 tokens; 2 binders; cites 6",
-   "features": {
-    "tokens": 66,
-    "binders": 2,
-    "uses": 6,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, density"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "score": 45.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "66 tokens; 2 binders; cites 8; 1 more unfinished underneath",
+   "reason": "66 tokens; 2 binders; cites 8",
    "features": {
     "tokens": 66,
     "binders": 2,
     "uses": 8,
-    "deep": 1,
+    "deep": 0,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1252,12 +1234,12 @@
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 11 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 10 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 11,
+    "deep": 10,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -1841,12 +1823,12 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 22 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 21 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 22,
+    "deep": 21,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2016,6 +1998,27 @@
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
   },
   {
+   "id": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
+   "score": 76.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "53 tokens; 2 binders; cites 10; 3 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+   "features": {
+    "tokens": 53,
+    "binders": 2,
+    "uses": 10,
+    "deep": 3,
+    "heavy": [
+     "Doob",
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.E, continuous version"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo",
    "score": 76.5,
    "tier": "T5",
@@ -2035,27 +2038,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "score": 77.8,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "53 tokens; 2 binders; cites 10; 4 more unfinished underneath; heavy: Doob, Borel–Cantelli",
-   "features": {
-    "tokens": 53,
-    "binders": 2,
-    "uses": 10,
-    "deep": 4,
-    "heavy": [
-     "Doob",
-     "Borel–Cantelli"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.E, continuous version"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
@@ -2238,12 +2220,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 21 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 20 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 21,
+    "deep": 20,
     "heavy": [
      "Itô integral"
     ],
@@ -2296,12 +2278,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 77 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 76 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 77,
+    "deep": 76,
     "heavy": [
      "Itô integral"
     ],
