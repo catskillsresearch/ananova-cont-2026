@@ -11,6 +11,7 @@ public import WeakPathwiseIto.Sobolev.MemW2Plus
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Sobolev.Theorem21First
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
+public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 
 /-! # Remark 5.4, no automatic implication: subgoal decomposition
@@ -1122,8 +1123,7 @@ classical one a.e. (uniqueness of weak derivatives)). -/
 theorem ae_eq_of_isWeakDerivative {g : Rd 10 → ℝ} (i : Fin 10)
     (hg : IsWeakDerivative (Pi.single i 1) counterexample g) :
     g =ᵐ[volume] fun x => Rd.coord i (gradient counterexample x) := by
-  have := @isWeakGradient_counterexample
-  sorry
+  exact IsWeakDerivative.ae_unique hg (isWeakGradient_counterexample i)
 
 /-- **Subgoal** (Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on
 `B_1` (N3.5, N1.3 with `a = d = 10`)). -/

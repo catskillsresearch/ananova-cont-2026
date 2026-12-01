@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:08:45Z",
+ "updated": "2026-12-01T05:11:15Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 160,
+ "sorryCount": 159,
  "counts": {
   "open": 56,
-  "blocked": 117,
+  "blocked": 116,
   "provisional": 17,
-  "done": 842
+  "done": 843
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 56,
-  "blocked": 104,
+  "blocked": 103,
   "provisional": 8,
-  "done": 766
+  "done": 767
  },
  "untagged": [],
  "legend": {
@@ -25991,7 +25991,7 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "memW_two_one_counterexample",
     "memW_two_three_halves_counterexample",
@@ -25999,7 +25999,6 @@
     "gagliardo_far_lt_top",
     "memW2PlusS_counterexample",
     "memW2Plus_counterexample",
-    "ae_eq_of_isWeakDerivative",
     "not_memWLoc_counterexample"
    ],
    "declKinds": {
@@ -26056,10 +26055,10 @@
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First",
-    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single"
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
@@ -26068,7 +26067,7 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "8 sorry: memW_two_one_counterexample, memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, ae_eq_of_isWeakDerivative, not_memWLoc_counterexample"
+   "detail": "7 sorry: memW_two_one_counterexample, memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -26080,10 +26079,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.ae_eq_of_isWeakDerivative"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -26092,11 +26089,10 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
@@ -26106,26 +26102,12 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.ae_eq_of_isWeakDerivative — subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 26.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "43 tokens; 1 binders; cites 2",
-    "features": {
-     "tokens": 43,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.ae_eq_of_isWeakDerivative — subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.bump",
@@ -26158,7 +26140,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.bump — subgoal of Remark 5.4 not implied, N0.1: the cutoff `χ`, `χ = 1` on `B_1`, `χ = 0` off `B_2` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26194,7 +26177,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.contDiffAt_rpow_norm — subgoal of Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \\ {0}` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26232,7 +26216,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.contDiffOn_counterexample — subgoal of Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \\ {0}` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26269,7 +26254,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.counterexample — subgoal of Remark 5.4 not implied, N0.2: the counterexample `F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26307,7 +26293,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.counterexample_eq_of_lt_one — subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26345,7 +26332,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.counterexample_eq_zero — subgoal of Remark 5.4 not implied, N3.2: `F = 0` off `B_2` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26381,7 +26369,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.exists_shrinking_cutoff — subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26417,7 +26406,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.exponents — subgoal of Remark 5.4 not implied, N1.1: the exponents: `p(6 + s (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26461,7 +26451,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.gagliardo_far_lt_top — subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -26524,7 +26515,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.gagliardo_near_lt_top — subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -26579,7 +26571,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.gradient_rpow_norm — subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26615,7 +26608,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.integrableOn_ball_rpow — subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26651,7 +26645,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.integral_fderiv_eq_zero — subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26687,7 +26682,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.integral_mul_fderiv_of_vanish — subgoal of Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26725,7 +26721,8 @@
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
     "Sobolev.Theorem21First",
-    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single"
+    "Sobolev.Theorem21First::theorem_2_1_first.testDeriv_single",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero — subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26766,7 +26763,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.isWeakGradient_counterexample — subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26804,7 +26802,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.isWeakHessian_counterexample — subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26840,7 +26839,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.lintegral_kernel_near — subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26876,7 +26876,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.lintegral_kernel_tail — subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26916,7 +26917,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.memLp_counterexample — subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26956,7 +26958,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.memLp_gradient_counterexample — subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -26996,7 +26999,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.memLp_hessian_counterexample — subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27033,7 +27037,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.memLp_of_norm_le_rpow — subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27077,7 +27082,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
@@ -27138,7 +27144,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample"
@@ -27202,7 +27209,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.memW_two_one_counterexample — subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27264,7 +27272,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.memW_two_three_halves_counterexample — subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -27316,7 +27325,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.multiIndex_cases_two — subgoal of Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`, `e_i + e_j` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27355,7 +27365,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.norm_gradient_counterexample — subgoal of Remark 5.4 not implied, N3.5: `|∇F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27394,7 +27405,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.norm_hessian_counterexample_le — subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27432,7 +27444,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.norm_hessian_sub_le_near — subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27472,7 +27485,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le — subgoal of Remark 5.4 not implied, N3.4: `|D^k F(x (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27509,7 +27523,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le — subgoal of Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27545,7 +27560,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.not_integrableOn_ball_rpow — subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27584,7 +27600,8 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
    "detail": "proved: remark_5_4.not_implied.not_integrableOn_norm_gradient_sq — subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
@@ -27615,7 +27632,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
@@ -27626,11 +27643,10 @@
     "Sobolev.MemW",
     "Sobolev.MemW2Plus",
     "Sobolev.MemWLoc",
-    "Sobolev.Theorem21First"
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
    ],
-   "blockers": [
-    "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative"
-   ],
+   "blockers": [],
    "detail": "sorry: remark_5_4.not_implied.not_memWLoc_counterexample — subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 23.0,
@@ -79324,6 +79340,196 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.bump",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Remark54Sufficient",
    "kind": "hard"
   },
@@ -79595,6 +79801,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
    "kind": "uses"
   },
   {
@@ -90582,6 +90793,50 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.bump"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.exponents"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
    "to": "Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub"
   },
   {
@@ -90615,7 +90870,7 @@
   },
   "blocked": {
    "T1": 1,
-   "T2": 10,
+   "T2": 9,
    "T3": 30,
    "T4": 34,
    "T5": 29
