@@ -942,6 +942,7 @@ Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
+Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
 Bessel.BesselCapacity -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.BesselCapacity -hard-> Bessel.Theorem29
@@ -1688,6 +1689,7 @@ Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUni
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
+Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
 Bessel.CanonicalWienerSpace -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.CanonicalWienerSpace -hard-> Bessel.WienerLawExists
@@ -1740,6 +1742,7 @@ Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iUnion
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
+Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
 Bessel.HittingSteps -hard-> Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero
 Bessel.HittingSteps::brownianHitting.P_eq_map_add -hard-> Bessel.HittingSteps
@@ -1821,6 +1824,7 @@ Bessel.HittingSteps::brownianHitting.isWeakGradient_const_smul -hard-> Bessel.Hi
 Bessel.HittingSteps::brownianHitting.isWeakGradient_of_tendsto -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
+Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup -uses-> Main.Proposition53Proof
 Bessel.HittingSteps::brownianHitting.lintegral_Lp_two_sq -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.lintegral_ball_le_maximal -hard-> Bessel.HittingSteps
@@ -1850,6 +1854,7 @@ Bessel.HittingSteps::brownianHitting.map_restrictPath -hard-> Bessel.HittingStep
 Bessel.HittingSteps::brownianHitting.map_restrictPath -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.markov_property -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.markov_property -uses-> Bessel.HittingSteps::brownianHitting.measure_shift_preimage_eq_zero
+Bessel.HittingSteps::brownianHitting.markov_property -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le -uses-> Bessel.HittingSteps::brownianHitting.ae_eventually_small_maximal
 Bessel.HittingSteps::brownianHitting.measurableSet_hitEvent -hard-> Bessel.HittingSteps
@@ -1863,6 +1868,7 @@ Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingS
 Bessel.HittingSteps::brownianHitting.measurable_firstHit -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.HittingSteps::brownianHitting.measurable_eqPotT
+Bessel.HittingSteps::brownianHitting.measurable_lintegral_P -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -hard-> Bessel.HittingSteps
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono
 Bessel.HittingSteps::brownianHitting.measurable_of_eval -uses-> Bessel.HittingSteps::brownianHitting.map_restrictPath
@@ -1979,6 +1985,7 @@ Bessel.IsBrownianPolar -hard-> Main.Theorem52Steps::theorem_5_2.volume_coords_pr
 Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath -hard-> Bessel.IsBrownianPolar
+Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero -hard-> Bessel.IsBrownianPolar
@@ -1999,6 +2006,7 @@ Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar -hard-> Bessel
 Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
+Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.mono -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull
 Bessel.IsBrownianPolar::IsBrownianPolar.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet

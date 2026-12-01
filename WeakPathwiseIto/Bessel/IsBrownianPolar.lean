@@ -143,6 +143,29 @@ theorem continuous_shiftPath {s : ℝ} (hs : 0 ≤ s) :
       (⟨u + s, by linarith [u.2.1], by linarith [u.2.2]⟩ : Icc (0 : ℝ) T), by fun_prop⟩ :
       C(Icc (0 : ℝ) (T - s), Icc (0 : ℝ) T))
 
+/-- **Subgoal** (P0c; Markov property at time `s`): for a measurable set of paths `A`,
+`ℙ_x(θ_s⁻¹ A) = (P_s φ)(x)` with `φ(z) = ℙ_z(A)`. Sketch: `markov_property` with the whole space as
+the past event, `y ↦ ℙ_y(A)` measurable, and the law of `B(s)` under `ℙ_x` is `p_s(· - x)`. -/
+theorem measure_shiftPath_preimage_eq_heatSemigroup {s : ℝ} (hs : 0 < s) (hsT : s ≤ T)
+    {A : Set (CanonicalWienerSpace d (T - s))} (hA : MeasurableSet A) (x : Rd d) :
+    CanonicalWienerSpace.P (T := T) x (brownianHitting.shiftPath s hs.le ⁻¹' A) =
+      brownianHitting.heatSemigroup d s (fun z => CanonicalWienerSpace.P (T := T - s) z A) x := by
+  have hf : Measurable (A.indicator (1 : CanonicalWienerSpace d (T - s) → ℝ≥0∞)) :=
+    measurable_one.indicator hA
+  have hθ : Measurable (brownianHitting.shiftPath (d := d) (T := T) s hs.le) :=
+    (continuous_shiftPath hs.le).measurable
+  -- Step 1: `z ↦ ℙ_z(A)` is measurable.
+  have hg : Measurable fun z => CanonicalWienerSpace.P (T := T - s) z A := by
+    have := brownianHitting.measurable_lintegral_P (d := d) (T := T - s) hf
+    simpa only [lintegral_indicator_one hA] using this
+  -- Step 2: Markov property at time `s` (with `A = Ω`), then the law of `B(s)` is `p_s`.
+  rw [← brownianHitting.lintegral_B_eq_heatSemigroup hs hsT hg x]
+  have h1 := brownianHitting.markov_property hs.le hsT (A := Set.univ) MeasurableSet.univ hf x
+  simp only [Measure.restrict_univ, lintegral_indicator_one hA] at h1
+  rw [← h1, ← lintegral_indicator_one (hθ hA)]
+  refine lintegral_congr fun ω => ?_
+  by_cases h : brownianHitting.shiftPath s hs.le ω ∈ A <;> simp [h]
+
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no

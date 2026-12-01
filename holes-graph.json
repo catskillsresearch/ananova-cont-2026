@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T19:23:32Z",
+ "updated": "2026-12-01T19:24:20Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 40,
  "counts": {
   "open": 21,
   "blocked": 26,
   "provisional": 11,
-  "done": 1168
+  "done": 1169
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 21,
   "blocked": 19,
   "provisional": 3,
-  "done": 1085
+  "done": 1086
  },
  "untagged": [],
  "legend": {
@@ -9846,7 +9846,7 @@
    ],
    "declKinds": {
     "def": 1,
-    "theorem": 12
+    "theorem": 13
    },
    "paperGoal": false,
    "verified": false,
@@ -9866,6 +9866,7 @@
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
     "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
     "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero"
    ],
@@ -10380,6 +10381,42 @@
      "light": true
     }
    }
+  },
+  {
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "label": "measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P0c; Markov property at time `s`",
+   "parentGoal": "Bessel.IsBrownianPolar",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P0c; Markov property at time `s`): for a measurable set of paths `A`, `ℙ_x(θ_s⁻¹ A) = (P_s φ)(x)` with `φ(z) = ℙ_z(A)`. Sketch: `markov_property` with the whole space as the past event, `y ↦ ℙ_y(A)` measurable, and the law of `B(s)` under `ℙ_x` is `p_s(· - x)`.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps",
+    "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+    "Bessel.HittingSteps::brownianHitting.markov_property",
+    "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
+    "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+   ],
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup — subgoal of P0c; Markov property at time `s` (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
@@ -49774,6 +49811,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
    "kind": "hard"
   },
@@ -53504,6 +53546,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
    "kind": "hard"
   },
@@ -53760,6 +53807,11 @@
   {
    "from": "Bessel.HittingSteps",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.HittingSteps",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
    "kind": "hard"
   },
   {
@@ -54169,6 +54221,11 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
    "to": "Main.Proposition53Proof",
    "kind": "uses"
   },
@@ -54313,6 +54370,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.markov_property",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.meas_maximal_gt_le",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -54375,6 +54437,11 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
    "to": "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
    "kind": "uses"
   },
   {
@@ -54958,6 +55025,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
    "to": "Bessel.IsBrownianPolar",
    "kind": "subgoal"
@@ -55056,6 +55128,11 @@
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
@@ -93779,7 +93856,7 @@
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
-   "to": "Bessel.IsBrownianPolar"
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
@@ -93812,6 +93889,10 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "to": "Bessel.IsBrownianPolar"
   },
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
