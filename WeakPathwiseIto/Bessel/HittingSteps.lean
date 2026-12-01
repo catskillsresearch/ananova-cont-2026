@@ -2625,6 +2625,221 @@ theorem isWeakGradient_heatConv {s : ℝ} (hs : 0 < s) {φ : Rd d → ℝ}
   rw [hS]
   ring
 
+/-- **Subgoal** (O2.11a): for smooth compactly supported `φ` and `F ∈ L²`,
+`(1 + 2π²|ξ|²) conj(F) φ̂ ∈ L¹` (the weighted `φ̂` is Schwartz). -/
+theorem integrable_weight_conj_mul_fourier {φ : Rd d → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ)
+    (F : Lp ℂ 2 (volume : Measure (Rd d))) :
+    Integrable (fun ξ => ((1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) *
+      ((starRingEnd ℂ) (F ξ) * 𝓕 (fun x => (φ x : ℂ)) ξ)) := by
+  let φc : SchwartzMap (Rd d) ℂ :=
+    (hφc.comp_left (g := ((↑) : ℝ → ℂ)) Complex.ofReal_zero).toSchwartzMap
+      (Complex.ofRealCLM.contDiff.comp hφ)
+  have hcoe : (φc : Rd d → ℂ) = fun x => (φ x : ℂ) := rfl
+  have ht : (fun ξ : Rd d => (1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ)).HasTemperateGrowth := by
+    fun_prop
+  set ψ : SchwartzMap (Rd d) ℂ := SchwartzMap.smulLeftCLM ℂ
+    (fun ξ : Rd d => (1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ)) (𝓕 φc)
+  have hψ : ∀ ξ, ψ ξ = ((1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) * 𝓕 (fun x => (φ x : ℂ)) ξ := by
+    intro ξ
+    rw [SchwartzMap.smulLeftCLM_apply_apply ht, SchwartzMap.fourier_coe, hcoe,
+      Complex.real_smul]
+  refine (integrable_conj_mul_L2 F (ψ.toLp 2)).congr ?_
+  filter_upwards [ψ.coeFn_toLp 2 (volume : Measure (Rd d))] with ξ h
+  rw [h, hψ]
+  ring
+
+/-- **Subgoal** (O2.11b): `∫ w φ = ∫ conj(ŵ) φ̂` for `w ∈ L²` and continuous compactly supported
+`φ` (O2.8, O2.4). -/
+theorem integral_mul_eq_fourier_of_compact {w : Rd d → ℝ} (hw : MemLp w 2 volume)
+    {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
+    ((∫ x, w x * φ x : ℝ) : ℂ) = ∫ ξ, (starRingEnd ℂ) ((𝓕 ((hw.ofReal (K := ℂ)).toLp _) :
+      Lp ℂ 2 (volume : Measure (Rd d))) ξ) * 𝓕 (fun x => (φ x : ℂ)) ξ := by
+  have hi := hφ.integrable_of_hasCompactSupport (μ := volume) hφc
+  have h2 : MemLp φ 2 volume := hφ.memLp_of_hasCompactSupport hφc
+  rw [← integral_conj_fourier_mul_fourier hw h2]
+  refine integral_congr_ae ?_
+  filter_upwards [fourier_ae_eq_L2 hi.ofReal (h2.ofReal (K := ℂ))] with ξ h
+  rw [← h]
+  rfl
+
+/-- **Subgoal** (O2.11c): `∫ w P_s φ = ∫ e^{-2π² s|ξ|²} conj(ŵ) φ̂` (O2.8, O2.7). -/
+theorem integral_mul_heatConv_eq_fourier {w : Rd d → ℝ} (hw : MemLp w 2 volume) {s : ℝ}
+    (hs : 0 < s) {φ : Rd d → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
+    ((∫ x, w x * ∫ z, heatKernel d s (z - x) * φ z : ℝ) : ℂ) =
+      ∫ ξ, ((Real.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2)) : ℝ) : ℂ) *
+        ((starRingEnd ℂ) ((𝓕 ((hw.ofReal (K := ℂ)).toLp _) :
+          Lp ℂ 2 (volume : Measure (Rd d))) ξ) * 𝓕 (fun x => (φ x : ℂ)) ξ) := by
+  obtain ⟨hi, hm⟩ := heatConv_facts_of_compact hs hφ hφc
+  rw [← integral_conj_fourier_mul_fourier hw hm]
+  refine integral_congr_ae ?_
+  filter_upwards [fourier_L2_heatConv hs hi hm] with ξ h
+  rw [h, Complex.ofReal_exp]
+  push_cast
+  ring
+
+/-- **Subgoal** (O2.11d, calculus): `∫_0^t a e^{-s a} ds = 1 - e^{-t a}`. -/
+theorem integral_Ioc_mul_exp_neg {a t : ℝ} (ht : 0 ≤ t) :
+    ∫ s in Ioc 0 t, a * Real.exp (-(s * a)) = 1 - Real.exp (-(t * a)) := by
+  rw [← intervalIntegral.integral_of_le ht]
+  have hd : ∀ s ∈ uIcc 0 t, HasDerivAt (fun s => -Real.exp (-(s * a)))
+      (a * Real.exp (-(s * a))) s := by
+    intro s _
+    have h1 : HasDerivAt (fun s => -(s * a)) (-a) s := by
+      simpa using ((hasDerivAt_id' s).mul_const a).fun_neg
+    have h2 := h1.exp.neg
+    convert h2 using 1
+    ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    (by apply Continuous.intervalIntegrable; fun_prop)]
+  simp only [zero_mul, neg_zero, Real.exp_zero]
+  ring
+
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.11; our own argument): for the obstacle minimizer
+`w` and smooth compactly supported `φ ≥ 0`, `∫ w (φ - e^{-t} P_t φ) ≥ 0`.
+
+Sketch (with `a(ξ) = 1 + 2π²|ξ|²`, `B = conj(ŵ) φ̂`): for `s > 0`, O2.1 applied to
+`v = P_s φ ≥ 0` (weak gradient `P_s ∇φ`, O2.10) gives `E(s) = 𝓔_1(w, P_s φ) ≥ 0`, and
+`E(s) = ∫ a e^{-2π² s|ξ|²} B` (O2.9, O2.7). The left side is `∫ (1 - e^{-t a}) B`
+(O2.11b, O2.11c) `= ∫_ξ ∫_0^t a e^{-s a} B ds` (O2.11d) `= ∫_0^t e^{-s} E(s) ds ≥ 0` (Fubini,
+dominated by `a |B| ∈ L¹`, O2.11a). -/
+theorem minimizer_integral_sub_heatConv_nonneg {U : Set (Rd d)} {w : Rd d → ℝ}
+    {W : Rd d → Rd d} (hW : IsWeakGradient w W) (hw : ∀ᵐ x ∂volume.restrict U, 1 ≤ w x)
+    (hmin : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w W ≤ energyOne w' W') (hE : energyOne w W < ⊤) {t : ℝ} (ht : 0 < t)
+    {φ : Rd d → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ)
+    (hφ0 : ∀ x, 0 ≤ φ x) :
+    0 ≤ ∫ x, w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z) := by
+  obtain ⟨hw2, hW2⟩ := memLp_two_pair_of_energyOne hW hE
+  set wh : Lp ℂ 2 (volume : Measure (Rd d)) := 𝓕 ((hw2.ofReal (K := ℂ)).toLp _)
+  set a : Rd d → ℝ := fun ξ => 1 + 2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 with ha
+  set B : Rd d → ℂ := fun ξ => (starRingEnd ℂ) (wh ξ) * 𝓕 (fun x => (φ x : ℂ)) ξ with hB
+  have hBi : Integrable B := by
+    obtain ⟨hi, -⟩ := heatConv_facts_of_compact zero_lt_one hφ.continuous hφc
+    have h2 : MemLp φ 2 volume := hφ.continuous.memLp_of_hasCompactSupport hφc
+    refine (integrable_conj_mul_L2 wh (𝓕 ((h2.ofReal (K := ℂ)).toLp _))).congr ?_
+    filter_upwards [fourier_ae_eq_L2 hi.ofReal (h2.ofReal (K := ℂ))] with ξ h
+    rw [hB]
+    simp only
+    rw [← h]
+    rfl
+  have haBi : Integrable (fun ξ => ((a ξ : ℝ) : ℂ) * B ξ) :=
+    integrable_weight_conj_mul_fourier hφ hφc wh
+  have ha0 : ∀ ξ, 0 ≤ a ξ := fun ξ => by positivity
+  -- Step 1: for `s > 0`, `E(s) = 𝓔_1(w, P_s φ) ≥ 0` (O2.1, O2.10).
+  set G : ℝ → Rd d → Rd d := fun s y => ∑ i,
+    (∫ z, heatKernel d s (z - y) * fderiv ℝ φ z (Rd.basisVec i)) • Rd.basisVec i
+  set E : ℝ → ℝ := fun s => 2⁻¹ * (∫ x, ⟪W x, G s x⟫) +
+    ∫ x, w x * ∫ z, heatKernel d s (z - x) * φ z
+  have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by exact_mod_cast le_top)
+  have hG2 : ∀ s, 0 < s → MemLp (G s) 2 volume := by
+    intro s hs
+    refine memLp_finsetSum (Finset.univ) (f := fun i y =>
+      (∫ z, heatKernel d s (z - y) * fderiv ℝ φ z (Rd.basisVec i)) • Rd.basisVec i)
+      fun i _ => ?_
+    have hdc : Continuous fun z => fderiv ℝ φ z (Rd.basisVec i) :=
+      (hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const
+    have hdcs : HasCompactSupport fun z => fderiv ℝ φ z (Rd.basisVec i) :=
+      (hφc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : Rd d →L[ℝ] ℝ => L (Rd.basisVec i))
+        (by simp)
+    have hm : MemLp (fun y => ∫ z, heatKernel d s (z - y) * fderiv ℝ φ z (Rd.basisVec i)) 2
+        volume := (heatConv_facts_of_compact hs hdc hdcs).2
+    exact (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Rd.basisVec i)).comp_memLp' hm
+  have hE0 : ∀ s, 0 < s → 0 ≤ E s := by
+    intro s hs
+    refine minimizer_variational hW hw hmin hE (isWeakGradient_heatConv hs hφ hφc)
+      (heatConv_facts_of_compact hs hφ.continuous hφc).2 (hG2 s hs)
+      (Eventually.of_forall fun y => integral_nonneg fun z =>
+        mul_nonneg (heatKernel_nonneg s hs _) (hφ0 z))
+  -- Step 2: `E(s) = ∫ a e^{-2π² s |ξ|²} B` (O2.9, O2.7).
+  have hEf : ∀ s, 0 < s → ((E s : ℝ) : ℂ) =
+      ∫ ξ, ((a ξ * Real.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2)) : ℝ) : ℂ) * B ξ := by
+    intro s hs
+    obtain ⟨hi, hm⟩ := heatConv_facts_of_compact hs hφ.continuous hφc
+    rw [energy_pair_fourier hW (isWeakGradient_heatConv hs hφ hφc) hw2 hW2 hm (hG2 s hs)]
+    refine integral_congr_ae ?_
+    filter_upwards [fourier_L2_heatConv hs hi hm] with ξ h
+    rw [h]
+    simp only [hB, ha, Complex.ofReal_mul, Complex.ofReal_exp]
+    push_cast
+    ring
+  -- the identity `e^{-s} e^{-2π² s |ξ|²} = e^{-s a(ξ)}`
+  have hexp : ∀ s ξ, Real.exp (-(s * a ξ)) =
+      Real.exp (-s) * Real.exp (-(2 * Real.pi ^ 2 * s * ‖ξ‖ ^ 2)) := by
+    intro s ξ
+    rw [← Real.exp_add]
+    congr 1
+    simp only [ha]
+    ring
+  -- Step 3: the left side in Fourier variables, `∫ (1 - e^{-t a}) B`.
+  obtain ⟨-, hmt⟩ := heatConv_facts_of_compact ht hφ.continuous hφc
+  have h2 : MemLp φ 2 volume := hφ.continuous.memLp_of_hasCompactSupport hφc
+  have hLHS : ((∫ x, w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z) : ℝ) :
+      ℂ) = ∫ ξ, ((1 - Real.exp (-(t * a ξ)) : ℝ) : ℂ) * B ξ := by
+    have i1 : Integrable (fun x => w x * φ x) := hw2.integrable_mul h2
+    have i2 : Integrable (fun x => w x * ∫ z, heatKernel d t (z - x) * φ z) :=
+      hw2.integrable_mul hmt
+    have e : (fun x => w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z)) =
+        fun x => w x * φ x - Real.exp (-t) * (w x * ∫ z, heatKernel d t (z - x) * φ z) := by
+      funext x; ring
+    have i3 : Integrable (fun ξ => ((Real.exp (-(2 * Real.pi ^ 2 * t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) *
+        B ξ) := by
+      refine hBi.bdd_mul (c := 1) (by fun_prop) (Eventually.of_forall fun ξ => ?_)
+      rw [Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_le_one_iff]
+      have : 0 ≤ 2 * Real.pi ^ 2 * t * ‖ξ‖ ^ 2 := by positivity
+      linarith
+    rw [e, integral_sub i1 (i2.const_mul _), integral_const_mul]
+    push_cast
+    rw [integral_mul_eq_fourier_of_compact hw2 hφ.continuous hφc,
+      integral_mul_heatConv_eq_fourier hw2 ht hφ.continuous hφc, ← integral_const_mul,
+      ← integral_sub hBi (i3.const_mul _)]
+    congr 1 with ξ
+    have hc := congrArg (fun r : ℝ => (r : ℂ)) (hexp t ξ)
+    push_cast at hc ⊢
+    rw [hc]
+    ring
+  -- Step 4: Fubini in `(ξ, s) ∈ ℝ^d × (0, t]`.
+  set f : Rd d → ℝ → ℂ := fun ξ s => ((a ξ * Real.exp (-(s * a ξ)) : ℝ) : ℂ) * B ξ with hf
+  have hfi : Integrable (Function.uncurry f) (volume.prod (volume.restrict (Ioc 0 t))) := by
+    have hc : Integrable (fun _ : ℝ => (1 : ℝ)) (volume.restrict (Ioc 0 t)) :=
+      integrable_const _
+    refine Integrable.mono' (haBi.norm.mul_prod hc) ?_ ?_
+    · refine AEStronglyMeasurable.mul ?_ hBi.aestronglyMeasurable.comp_fst
+      refine Continuous.aestronglyMeasurable ?_
+      simp only [ha]
+      fun_prop
+    · filter_upwards [Measure.quasiMeasurePreserving_snd.ae
+        (ae_restrict_mem (μ := volume) measurableSet_Ioc)] with p hp
+      obtain ⟨ξ, s⟩ := p
+      simp only [Function.uncurry, hf, norm_mul, Complex.norm_real, mul_one]
+      gcongr
+      rw [Real.norm_of_nonneg (ha0 ξ), Real.norm_of_nonneg (Real.exp_pos _).le]
+      refine mul_le_of_le_one_right (ha0 ξ) ?_
+      rw [Real.exp_le_one_iff]
+      have : 0 ≤ s * a ξ := mul_nonneg hp.1.le (ha0 ξ)
+      linarith
+  have hin : ∀ ξ, ∫ s in Ioc 0 t, f ξ s = ((1 - Real.exp (-(t * a ξ)) : ℝ) : ℂ) * B ξ := by
+    intro ξ
+    simp only [hf]
+    rw [integral_mul_const, integral_complex_ofReal, integral_Ioc_mul_exp_neg ht.le]
+  have hout : ∀ s ∈ Ioc 0 t, ∫ ξ, f ξ s = ((Real.exp (-s) * E s : ℝ) : ℂ) := by
+    intro s hs
+    rw [Complex.ofReal_mul, hEf s hs.1, ← integral_const_mul]
+    congr 1 with ξ
+    simp only [hf]
+    rw [hexp s ξ]
+    push_cast
+    ring
+  have key : ((∫ x, w x * (φ x - Real.exp (-t) * ∫ z, heatKernel d t (z - x) * φ z) : ℝ) :
+      ℂ) = ((∫ s in Ioc 0 t, Real.exp (-s) * E s : ℝ) : ℂ) := by
+    rw [hLHS, ← integral_complex_ofReal,
+      integral_congr_ae (Eventually.of_forall fun ξ => (hin ξ).symm),
+      integral_integral_swap hfi]
+    exact setIntegral_congr_fun measurableSet_Ioc fun s hs => hout s hs
+  rw [Complex.ofReal_injective key]
+  exact setIntegral_nonneg measurableSet_Ioc fun s hs =>
+    mul_nonneg (Real.exp_pos _).le (hE0 s hs.1)
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
 theorem minimizer_supermedian {U : Set (Rd d)} {w : Rd d → ℝ} {W : Rd d → Rd d}
