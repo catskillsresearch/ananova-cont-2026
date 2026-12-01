@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T13:16:38Z  
-**`sorry` occurrences:** 71 · 35 open · 46 blocked · 1069 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 35, 'blocked': 36, 'provisional': 5, 'done': 991} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T13:18:22Z  
+**`sorry` occurrences:** 70 · 34 open · 46 blocked · 1070 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 34, 'blocked': 36, 'provisional': 5, 'done': 992} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -124,7 +124,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull` | subgoal of Definition 2.7, outer regularity of null sets | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one` | subgoal of Lemma B.1 proof, AM route, S7, the outer step: a `(2,1 | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top` | subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead | 0 |
-| open | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 1 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy` | subgoal of Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form | 0 |
 | open | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 1 |
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
@@ -1140,7 +1140,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 14 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne`, `Bessel.BesselCapacity::besselCapacity.exists_cone_partition`, `Bessel.BesselCapacity::besselCapacity.exists_equilibrium`, `Bessel.BesselCapacity::besselCapacity.exists_exhaustion`, `Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support`, `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` |
+| blocked | `Bessel.BesselCapacity` | Definition 2.7 | 13 | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one`, `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p`, `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one`, `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne`, `Bessel.BesselCapacity::besselCapacity.exists_cone_partition`, `Bessel.BesselCapacity::besselCapacity.exists_equilibrium`, `Bessel.BesselCapacity::besselCapacity.exists_exhaustion`, `Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one`, `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p`, `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le`, `Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin`, `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support`, `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one`, `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` |
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |

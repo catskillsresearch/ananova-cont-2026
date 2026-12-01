@@ -1003,7 +1003,22 @@ theorem exists_tendsto_probabilityMeasure_of_isCompact {L : Set (Rd d)} (hL : Is
     (ν : ℕ → ProbabilityMeasure (Rd d)) (hν : ∀ n, (ν n : Measure (Rd d)) Lᶜ = 0) :
     ∃ (μ : ProbabilityMeasure (Rd d)) (φ : ℕ → ℕ), (μ : Measure (Rd d)) Lᶜ = 0 ∧
       StrictMono φ ∧ Tendsto (fun n => ν (φ n)) atTop (𝓝 μ) := by
-  sorry
+  -- step 1: the sequence is tight (every `ν n` lives on `L`), so Prokhorov applies
+  have htight : IsTightMeasureSet
+      {((ρ : ProbabilityMeasure (Rd d)) : Measure (Rd d)) | ρ ∈ range ν} := by
+    rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]
+    intro ε _
+    refine ⟨L, hL, ?_⟩
+    rintro _ ⟨ρ, ⟨n, rfl⟩, rfl⟩
+    rw [hν n]; exact zero_le
+  have hcomp := isCompact_closure_of_isTightMeasureSet htight
+  -- step 2: sequential compactness (the weak topology is metrizable, Lévy–Prokhorov)
+  obtain ⟨μ, -, φ, hφ, hlim⟩ :=
+    hcomp.tendsto_subseq fun n => subset_closure (mem_range_self n)
+  -- step 3: the limit lives on `L`: `Lᶜ` is open, portmanteau
+  refine ⟨μ, φ, ?_, hφ, hlim⟩
+  have h := ProbabilityMeasure.le_liminf_measure_open_of_tendsto hlim hL.isClosed.isOpen_compl
+  simpa [Function.comp_def, hν] using h
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ)` is
 lower semicontinuous on `𝓜⁺ × 𝓜⁺`): the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for
