@@ -4944,6 +4944,54 @@ theorem eLpNorm_nontangentialSup_le_memLp {d : ℕ} (hd : 0 < d) (j : Fin d) {p 
     _ = _ := hlim.liminf_eq
 
 
+/-- **Subgoal** (Theorem 2.6, T2.9n, our own argument; the paper cites [Ste70]): weak-type bound
+for the maximal truncation `T_* f = ⨆_{R > 0} ‖T_R f‖ₑ` of real `f ∈ L^p`: `|{T_* f > t}| ≤
+(C ‖f‖_p / t)^p` (T2.9m with `r = 1/(n+1)`, continuity from below, Chebyshev). -/
+theorem volume_maximalTruncation_gt_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :
+    ∃ C : ℝ≥0, ∀ f : Rd d → ℝ, MemLp f (ENNReal.ofReal p) volume → ∀ t : ℝ≥0, t ≠ 0 →
+      volume {x : Rd d | (t : ℝ≥0∞) < ⨆ (R : ℝ) (_ : 0 < R),
+          ‖Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+            ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)‖ₑ} ≤
+        (t : ℝ≥0∞)⁻¹ ^ p * (C * eLpNorm f (ENNReal.ofReal p) volume) ^ p := by
+  obtain ⟨C, hC⟩ := eLpNorm_nontangentialSup_le_memLp hd j hp
+  refine ⟨C, fun f hf t ht => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set T : ℝ → Rd d → ℝ := fun R y => c *
+    ∫ z in {z : Rd d | R ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (y - z) with hT
+  set N : ℕ → Rd d → ℝ≥0∞ := fun n x =>
+    ⨆ (R : ℝ) (_ : 1 / ((n : ℝ) + 1) < R) (x' : Rd d) (_ : x' ∈ Metric.ball x R),
+      ‖T R x'‖ₑ with hN
+  set A : ℕ → Set (Rd d) := fun n => {x | (t : ℝ≥0∞) ≤ N n x} with hA
+  have hAm : Monotone A := by
+    intro n m hnm x (hx : (t : ℝ≥0∞) ≤ N n x)
+    show (t : ℝ≥0∞) ≤ N m x
+    refine le_trans hx ?_
+    refine iSup_le fun R => iSup_le fun hR => iSup_le fun x' => iSup_le fun hx' => ?_
+    have h1 : 1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.succ_le_succ hnm)
+    exact le_iSup_of_le R (le_iSup_of_le (h1.trans_lt hR) (le_iSup_of_le x'
+      (le_iSup_of_le hx' le_rfl)))
+  have hsub : {x : Rd d | (t : ℝ≥0∞) < ⨆ (R : ℝ) (_ : 0 < R), ‖T R x‖ₑ} ⊆ ⋃ n, A n := by
+    intro x (hx : (t : ℝ≥0∞) < ⨆ (R : ℝ) (_ : 0 < R), ‖T R x‖ₑ)
+    obtain ⟨R, hR⟩ := lt_iSup_iff.1 hx
+    obtain ⟨hR0, hRt⟩ := lt_iSup_iff.1 hR
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt hR0
+    refine mem_iUnion.2 ⟨n, ?_⟩
+    show (t : ℝ≥0∞) ≤ N n x
+    exact hRt.le.trans (le_iSup_of_le R (le_iSup_of_le hn (le_iSup_of_le x
+      (le_iSup_of_le (Metric.mem_ball_self (hR0)) le_rfl))))
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp; linarith
+  have hpt : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal (by linarith)
+  refine (measure_mono hsub).trans ?_
+  rw [hAm.measure_iUnion]
+  refine iSup_le fun n => ?_
+  have hb := meas_ge_le_mul_pow_eLpNorm_enorm volume hp0 ENNReal.ofReal_ne_top (f := N n)
+    (ε := (t : ℝ≥0∞)) (by simpa using ht) (fun h => absurd h ENNReal.coe_ne_top)
+  simp only [enorm_eq_self, hpt] at hb
+  refine hb.trans (mul_le_mul_of_nonneg_left ?_ bot_le)
+  exact ENNReal.rpow_le_rpow (hC (1 / ((n : ℝ) + 1)) (by positivity) f hf) (by linarith)
+
+
 /-- **Subgoal** (Theorem 2.6, T2.9: `R_j` on all of `L^p`, `1 < p < ∞`: the principal value
 exists a.e. (maximal truncated operator) and `‖R_j f‖_p ≤ C_p ‖f‖_p`). -/
 theorem memLp_rieszTransform {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p) :

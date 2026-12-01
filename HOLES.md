@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:22:45Z  
-**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1037 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 959} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:25:06Z  
+**`sorry` occurrences:** 68 · 28 open · 50 blocked · 1038 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 40, 'provisional': 6, 'done': 960} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -433,6 +433,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub` | subgoal of Theorem 2.6, T2.4d: interchange of `R → ∞` with the `y`-integral in T2.4a: the difference from `c_d ∫_{B_R} K_j(y | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single` | subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow` | subgoal of Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le` | subgoal of Theorem 2.6, T2.9n, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` | subgoal of Theorem 2.6, T2.6: weak type `(1,1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation` | subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1` | subgoal of Theorem 2.6, T2.7c, our own argument; the paper cites [Ste70] | 0 |

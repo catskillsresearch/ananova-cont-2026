@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:22:45Z",
+ "updated": "2026-12-01T11:25:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 68,
  "counts": {
   "open": 28,
   "blocked": 50,
   "provisional": 16,
-  "done": 1037
+  "done": 1038
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 40,
   "provisional": 6,
-  "done": 959
+  "done": 960
  },
  "untagged": [],
  "legend": {
@@ -8534,7 +8534,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 211
+    "theorem": 212
    },
    "paperGoal": false,
    "verified": false,
@@ -8753,6 +8753,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
     "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+    "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1",
@@ -16215,6 +16216,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.vol_eq_mul_dist_pow — subgoal of Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "label": "volume_maximalTruncation_gt_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.9n, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.9n, our own argument; the paper cites [Ste70]): weak-type bound for the maximal truncation `T_* f = ⨆_{R > 0} ‖T_R f‖ₑ` of real `f ∈ L^p`: `|{T_* f > t}| ≤ (C ‖f‖_p / t)^p` (T2.9m with `r = 1/(n+1)`, continuity from below, Chebyshev).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.volume_maximalTruncation_gt_le — subgoal of Theorem 2.6, T2.9n, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -48987,6 +49022,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -52126,6 +52166,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -54409,6 +54454,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -77172,6 +77222,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -81257,6 +81312,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -83908,6 +83968,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
    "kind": "hard"
   },
   {
@@ -87617,7 +87682,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_nontangentialSup_le_memLp",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
@@ -88666,6 +88731,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isTwoSidedKernel_riesz"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.volume_maximalTruncation_gt_le",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
