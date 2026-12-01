@@ -2174,17 +2174,92 @@ theorem exists_continuous_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWiene
     ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
       (∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (J t)) ∧
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ContinuousOn (fun t => J t ω) (Icc 0 T) := by
-  have := @exists_elementary_approx
-  have := @exists_elementary_sub
-  have := @isL2ItoIntegral_elementary
-  have := @continuousOn_elementaryIntegral_min
-  have := @lintegral_sup_elementary_le
-  have := @exists_tendstoUniformlyOn_of_fast.{0}
-  have := @ae_eq_of_tendsto_ae_of_eLpNorm.{0}
-  have := @isL2ItoIntegral_congr_ae
-  have := @exists_isL2ItoIntegral
-  have := @isL2ItoIntegral_unique
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x with hPdef
+  rcases lt_or_ge T 0 with hT | hT
+  · refine ⟨fun _ _ => 0, fun t ht => absurd (ht.1.trans ht.2) (not_le.2 hT), ?_⟩
+    exact Eventually.of_forall fun ω => continuousOn_const
+  obtain ⟨k, s, ξ, hs, hξ, hξ2, hL⟩ := exists_elementary_approx x ⟨hT, le_rfl⟩ hH hE
+  set V : ℕ → ℝ → CanonicalWienerSpace d T → Rd d := fun n =>
+    IsItoIntegral.elementaryValue (s n) (ξ n) with hVdef
+  set D : ℕ → ℝ≥0∞ := fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖V n u ω - H u ω‖ₑ ^ 2) ∂P with hDdef
+  -- a fast subsequence: `D (φ k) ≤ 8⁻¹ ^ k / 16`
+  have hc : ∀ m : ℕ, (0 : ℝ≥0∞) < 8⁻¹ ^ m / 16 := fun m =>
+    ENNReal.div_pos (pow_ne_zero _ (by simp)) (by simp)
+  obtain ⟨φ, hφ, hφD⟩ := Filter.extraction_forall_of_eventually
+    (P := fun m n => D n ≤ 8⁻¹ ^ m / 16) fun m =>
+      (hL.eventually (gt_mem_nhds (hc m))).mono fun n hn => hn.le
+  set X : ℕ → ℝ → CanonicalWienerSpace d T → ℝ := fun m t =>
+    IsItoIntegral.elementaryIntegral (fun j => min (s (φ m) j) t) (ξ (φ m)) with hXdef
+  have hXI : ∀ m, ∀ t ∈ Icc 0 T, IsL2ItoIntegral x (V (φ m)) t (X m t) := fun m t ht =>
+    isL2ItoIntegral_elementary x ht (hs _).1 (hs _).2.1 ((hs _).2.2 ▸ ht.2) (hs _).2.2.le
+      (hξ _) (hξ2 _)
+  -- Doob's inequality on consecutive differences
+  have hbd : ∀ m, ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖X (m + 1) t ω - X m t ω‖ₑ ^ 2) ∂P ≤ 8⁻¹ ^ m := by
+    intro m
+    refine (lintegral_sup_elementary_sub_le x (hs _).1 (hs _).2.1 (hs _).2.2 (hs _).1 (hs _).2.1
+      (hs _).2.2 (hξ _) (hξ _) (hξ2 _) (hξ2 _)).trans ?_
+    have hm := aemeasurable_lintegral_sub_of_isProgressive x T
+      (isProgressive_elementaryValue (hξ (φ (m + 1)))) hH
+    have h := lintegral_sub_sq_le_two_mul P (volume.restrict (Ioc 0 T))
+      (f := V (φ (m + 1))) (g := H) (h := V (φ m)) hm.1 hm.2
+    have e : ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω - V (φ m) u ω‖ₑ ^ 2) ∂P = D (φ m) := by
+      refine lintegral_congr fun ω => lintegral_congr fun u => ?_
+      rw [enorm_sub_rev]
+    rw [e] at h
+    have h1 : D (φ (m + 1)) ≤ 8⁻¹ ^ m / 16 := (hφD (m + 1)).trans
+      (ENNReal.div_le_div_right (pow_le_pow_right_of_le_one' (a := (8⁻¹ : ℝ≥0∞))
+        (ENNReal.inv_le_one.2 (by norm_num)) (Nat.le_succ m)) 16)
+    calc 4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖V (φ (m + 1)) u ω - V (φ m) u ω‖ₑ ^ 2) ∂P
+        ≤ 4 * (2 * D (φ (m + 1)) + 2 * D (φ m)) := by gcongr
+      _ ≤ 4 * (2 * (8⁻¹ ^ m / 16) + 2 * (8⁻¹ ^ m / 16)) := by gcongr; exact hφD m
+      _ = 8⁻¹ ^ m := by
+        rw [show (4 : ℝ≥0∞) * (2 * (8⁻¹ ^ m / 16) + 2 * (8⁻¹ ^ m / 16)) =
+          16 * (8⁻¹ ^ m / 16) by ring]
+        exact ENNReal.mul_div_cancel (by norm_num) (by norm_num)
+  -- measurability of the suprema (continuous paths: dyadic times suffice)
+  have hdy : ∀ (n : ℕ) (j : Fin (2 ^ n + 1)), ((j : ℕ) : ℝ) * T / 2 ^ n ∈ Icc 0 T := by
+    intro n j
+    refine ⟨by positivity, ?_⟩
+    rw [div_le_iff₀ (by positivity)]
+    have hj : ((j : ℕ) : ℝ) ≤ 2 ^ n := by exact_mod_cast Nat.lt_succ_iff.1 j.2
+    nlinarith
+  have hmeas : ∀ m, AEMeasurable (fun ω => ⨆ t ∈ Icc 0 T, ‖X (m + 1) t ω - X m t ω‖ₑ ^ 2) P := by
+    intro m
+    have he : (fun ω => ⨆ t ∈ Icc 0 T, ‖X (m + 1) t ω - X m t ω‖ₑ ^ 2) = fun ω =>
+        ⨆ n : ℕ, ⨆ j : Fin (2 ^ n + 1), ‖X (m + 1) (((j : ℕ) : ℝ) * T / 2 ^ n) ω -
+          X m (((j : ℕ) : ℝ) * T / 2 ^ n) ω‖ₑ ^ 2 := by
+      funext ω
+      exact iSup_Icc_eq_iSup_dyadic (f := fun t => X (m + 1) t ω - X m t ω) hT
+        ((continuousOn_elementaryIntegral_min ω).sub (continuousOn_elementaryIntegral_min ω))
+    rw [he]
+    refine AEMeasurable.iSup fun n => AEMeasurable.iSup fun j => ?_
+    exact ((((hXI (m + 1) _ (hdy n j)).2.1.sub (hXI m _ (hdy n j)).2.1).aestronglyMeasurable
+      ).aemeasurable.enorm).pow_const 2
+  obtain ⟨Y, hY⟩ := exists_tendstoUniformlyOn_of_fast hmeas hbd
+  refine ⟨Y, fun t ht => ?_, ?_⟩
+  · -- identify the limit at time `t` with the `L²` integral
+    have hEt : ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖H u ω‖ₑ ^ 2) ∂P < ∞ :=
+      lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono_set (Ioc_subset_Ioc_right ht.2)) hE
+    obtain ⟨I, hI⟩ := exists_isL2ItoIntegral x ht hH hEt
+    have hsq : ∀ m, eLpNorm (X m t - I) 2 P ^ 2 ≤ D (φ m) := by
+      intro m
+      rw [eLpNorm_two_sq P _ ((hXI m t ht).2.1.sub hI.2.1).aestronglyMeasurable,
+        lintegral_sq_isL2ItoIntegral x ht (isL2ItoIntegral_sub x (hXI m t ht) hI)]
+      exact lintegral_mono fun ω => lintegral_mono_set (Ioc_subset_Ioc_right ht.2)
+    have hD0 : Tendsto (fun m => D (φ m)) atTop (𝓝 0) := hL.comp hφ.tendsto_atTop
+    have h2 : Tendsto (fun m => eLpNorm (X m t - I) 2 P ^ 2) atTop (𝓝 0) :=
+      tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hD0 (fun m => bot_le) hsq
+    have h1 : Tendsto (fun m => eLpNorm (X m t - I) 2 P) atTop (𝓝 0) := by
+      have := ((ENNReal.continuous_rpow_const (y := ((2 : ℕ) : ℝ)⁻¹)).tendsto 0).comp h2
+      rw [ENNReal.zero_rpow_of_pos (by norm_num)] at this
+      exact this.congr fun m => ENNReal.pow_rpow_inv_natCast two_ne_zero _
+    have hae : ∀ᵐ ω ∂P, Tendsto (fun m => X m t ω) atTop (𝓝 (Y t ω)) := by
+      filter_upwards [hY] with ω hω
+      exact hω.tendsto_at ht
+    exact isL2ItoIntegral_congr_ae x hI (ae_eq_of_tendsto_ae_of_eLpNorm
+      (fun m => (hXI m t ht).2.1.aestronglyMeasurable) hI.2.1.aestronglyMeasurable hae h1)
+  · filter_upwards [hY] with ω hω
+    exact hω.continuousOn (Frequently.of_forall fun m => continuousOn_elementaryIntegral_min ω)
 
 end itoL2
 

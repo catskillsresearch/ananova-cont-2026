@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T07:38:46Z  
-**`sorry` occurrences:** 105 · 34 open · 82 blocked · 932 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 11, 'provisional': 9, 'done': 78} · subgoals {'open': 34, 'blocked': 71, 'provisional': 8, 'done': 854} · 11 file(s) with `sorry`.
+**Updated:** 2026-12-01T07:40:33Z  
+**`sorry` occurrences:** 104 · 33 open · 81 blocked · 933 done + 18 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 33, 'blocked': 71, 'provisional': 8, 'done': 855} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -433,7 +433,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.ennreal_add_sq_le` | subgoal of L2.M helper: `(x + y | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_bounded_approx` | subgoal of L2.E, truncation | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded` | subgoal of L2.E, bounded progressive ⇒ continuous in time | 0 |
-| open | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral` | subgoal of L2.E, continuous version | 1 |
+| done | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral` | subgoal of L2.E, continuous version | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy` | subgoal of L2.E, completeness of `L²` | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_elementary_approx` | subgoal of L2.E, density | 0 |
 | done | `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous` | subgoal of L2.E, density for bounded integrands continuous in time | 0 |
@@ -1100,7 +1100,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 1 | `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.Theorem52PathSteps` |
+| provisional | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 0 | `Main.Theorem52PathSteps` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |

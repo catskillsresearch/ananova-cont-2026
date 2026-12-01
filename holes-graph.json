@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T07:38:46Z",
+ "updated": "2026-12-01T07:40:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 105,
+ "sorryCount": 104,
  "counts": {
-  "open": 34,
-  "blocked": 82,
-  "provisional": 17,
-  "done": 932
+  "open": 33,
+  "blocked": 81,
+  "provisional": 18,
+  "done": 933
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 11,
-  "provisional": 9,
+  "blocked": 10,
+  "provisional": 10,
   "done": 78
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 71,
   "provisional": 8,
-  "done": 854
+  "done": 855
  },
  "untagged": [],
  "legend": {
@@ -16146,10 +16146,8 @@
    "sectionTitle": "§5 Main results",
    "paper": "L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3)",
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "exists_continuous_isL2ItoIntegral"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 68,
     "def": 3
@@ -16157,7 +16155,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "provisional",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -16236,10 +16234,9 @@
     "Main.Theorem52PathSteps"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Theorem52PathSteps"
    ],
-   "detail": "1 sorry: exists_continuous_isL2ItoIntegral"
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -16914,10 +16911,8 @@
    "parentGoal": "Main.ItoL2Theory",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/ItoL2Theory.lean",
-   "sorryCount": 1,
-   "holes": [
-    "itoL2.exists_continuous_isL2ItoIntegral"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -16926,50 +16921,18 @@
    "doc": "**Subgoal** (L2.E, continuous version): the `L²` integral process has a version with continuous paths on `[0, T]` (elementary integral processes are continuous; Doob's `L²` inequality and Borel–Cantelli along a fast subsequence give uniform convergence).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
-    "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
-    "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-    "Main.ItoL2Theory::itoL2.exists_elementary_sub",
-    "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-    "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
-    "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
-    "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "sorry: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 71.8,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "53 tokens; 2 binders; cites 10; heavy: Doob, Borel–Cantelli",
-    "features": {
-     "tokens": 53,
-     "binders": 2,
-     "uses": 10,
-     "deep": 0,
-     "heavy": [
-      "Doob",
-      "Borel–Cantelli"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [],
+   "detail": "proved: itoL2.exists_continuous_isL2ItoIntegral — subgoal of L2.E, continuous version (in Main.ItoL2Theory) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy",
@@ -19320,7 +19283,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
@@ -19577,12 +19539,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 68 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 67 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 68,
+     "deep": 67,
      "heavy": [
       "Itô integral"
      ],
@@ -20997,7 +20959,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path",
     "Main.Theorem52PathSteps"
    ],
@@ -21069,7 +21030,6 @@
    "blockers": [
     "Appendix.LemmaB1",
     "Main.ItoL2Theory",
-    "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
     "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand",
     "Main.Theorem52PathSteps"
@@ -56386,11 +56346,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
    "from": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
@@ -56489,11 +56444,6 @@
    "from": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min",
@@ -56637,11 +56587,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
    "to": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "kind": "uses"
   },
@@ -56662,11 +56607,6 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_elementary_sub",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.exists_elementary_sub",
    "to": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
    "kind": "uses"
   },
@@ -56674,11 +56614,6 @@
    "from": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
@@ -56714,11 +56649,6 @@
    "from": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
@@ -56766,19 +56696,9 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
@@ -56823,11 +56743,6 @@
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
    "to": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
    "kind": "uses"
   },
   {
@@ -56949,11 +56864,6 @@
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
    "to": "Main.ItoL2Theory",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
-   "kind": "uses"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le",
@@ -85150,6 +85060,10 @@
   },
   {
    "from": "Main.DoobL2",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+  },
+  {
+   "from": "Main.DoobL2",
    "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy"
   },
   {
@@ -85582,6 +85496,10 @@
   },
   {
    "from": "Main.IsL2ItoIntegral",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+  },
+  {
+   "from": "Main.IsL2ItoIntegral",
    "to": "Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy"
   },
   {
@@ -85918,7 +85836,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm",
@@ -86034,7 +85952,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
@@ -86050,7 +85968,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.exists_truncated_elementary",
@@ -86070,7 +85988,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary",
@@ -86142,7 +86060,7 @@
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
-   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
+   "to": "Main.ItoL2Theory"
   },
   {
    "from": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le",
@@ -87007,6 +86925,10 @@
   {
    "from": "Main.Proposition53Steps",
    "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
+  },
+  {
+   "from": "Main.Proposition53Steps",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
   },
   {
    "from": "Main.Proposition53Steps",
@@ -88739,6 +88661,10 @@
   {
    "from": "Main.Theorem52PathSteps",
    "to": "Main.ItoL2Theory::itoL2.ennreal_add_sq_le"
+  },
+  {
+   "from": "Main.Theorem52PathSteps",
+   "to": "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral"
   },
   {
    "from": "Main.Theorem52PathSteps",
@@ -92442,7 +92368,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 20,
+   "T4": 19,
    "T5": 2
   },
   "blocked": {

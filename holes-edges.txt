@@ -3060,7 +3060,6 @@ Main.ItoL2Theory -hard-> Main.Proposition53Proof::proposition_5_3.tendsto_iSup_o
 Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add -uses-> Main.ItoL2Theory::itoL2.condExp_inner_increment
 Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.aemeasurable_lintegral_sub_of_isProgressive -hard-> Main.ItoL2Theory
@@ -3081,7 +3080,6 @@ Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral -uses-> Main.ItoL2Theory::itoL2.
 Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral -uses-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.ItoL2Theory::itoL2.condExp_self_isL2ItoIntegral -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le
 Main.ItoL2Theory::itoL2.continuousOn_elementaryIntegral_min -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le
 Main.ItoL2Theory::itoL2.continuous_movingAverage -hard-> Main.ItoL2Theory
@@ -3110,15 +3108,12 @@ Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral -uses-> Main.Propositi
 Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral -uses-> Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral
 Main.ItoL2Theory::itoL2.exists_eLpNorm_tendsto_of_cauchy -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_elementary_approx -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.exists_elementary_approx -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_elementary_approx -uses-> Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
 Main.ItoL2Theory::itoL2.exists_elementary_sub -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.exists_elementary_sub -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_elementary_sub -uses-> Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq
 Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_martingale_sample -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_martingale_sample -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le
 Main.ItoL2Theory::itoL2.exists_merge_grid -hard-> Main.ItoL2Theory
@@ -3126,7 +3121,6 @@ Main.ItoL2Theory::itoL2.exists_merge_grid -uses-> Main.ItoL2Theory::itoL2.exists
 Main.ItoL2Theory::itoL2.exists_refine_elementary -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_refine_elementary -uses-> Main.ItoL2Theory::itoL2.exists_elementary_sub
 Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_truncated_elementary -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.exists_truncated_elementary -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.exists_truncated_elementary -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary
@@ -3136,9 +3130,7 @@ Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic -uses-> Main.ItoL2Theory::itoL2.
 Main.ItoL2Theory::itoL2.iSup_sq_eq -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.iSup_sq_eq -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_sq_le
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum
@@ -3148,7 +3140,6 @@ Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.ItoL2Theory::itoL2.lint
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_sub -uses-> Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral
-Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique -uses-> Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.isProgressive_elementaryValue -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
@@ -3173,7 +3164,6 @@ Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx
 Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul -uses-> Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique
 Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le -hard-> Main.ItoL2Theory
-Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le -uses-> Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral
 Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le -hard-> Main.ItoL2Theory
 Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le -uses-> Main.ItoL2Theory::itoL2.lintegral_sup_sq_le
