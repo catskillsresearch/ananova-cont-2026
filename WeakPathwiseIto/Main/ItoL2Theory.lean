@@ -1019,14 +1019,36 @@ theorem condExp_isL2ItoIntegral (x : Rd d) {H : ℝ → CanonicalWienerSpace d T
     (hI : IsL2ItoIntegral x H t I) (hI' : IsL2ItoIntegral x H t' I') :
     (CanonicalWienerSpace.P (T := T) x)[I | IsItoIntegral.naturalSigma d T t'] =ᵐ[
       CanonicalWienerSpace.P (T := T) x] I' := by
-  have := @condExp_elementaryIntegral
-  have := @exists_truncated_elementary
-  have := @tendsto_eLpNorm_condExp.{0}
-  have := @ae_eq_of_tendsto_eLpNorm.{0}
-  have := @isL2ItoIntegral_unique
-  have := @memLp_elementaryIntegral
-  have := @naturalSigma_le
-  sorry
+  have _inst := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  obtain ⟨hH, hI2, -, k, s, ξ, hs, hξ, hξ2, hE, hL⟩ := hI
+  have hfin' := hI'.2.2.1
+  choose ξ' hmono h0 hlast hmeas hmem hInt hV using fun n =>
+    exists_truncated_elementary x ht' htt (hs n).1 (hs n).2.1 (hs n).2.2 (hξ n) (hξ2 n)
+  have hX : ∀ n, MemLp (IsItoIntegral.elementaryIntegral (s n) (ξ n)) 2
+      (CanonicalWienerSpace.P (T := T) x) := fun n =>
+    memLp_elementaryIntegral x (hs n).1 (hs n).2.1 (by rw [(hs n).2.2]; exact ht) (hξ n)
+      (hξ2 n)
+  have hc := tendsto_eLpNorm_condExp (naturalSigma_le (d := d) (T := T) t') hX hI2 hL
+  have hEn : Tendsto (fun n => ∫⁻ ω, (∫⁻ u in Ioc 0 t',
+      ‖IsItoIntegral.elementaryValue (fun j => min (s n j) t') (ξ' n) u ω - H u ω‖ₑ ^ 2)
+      ∂CanonicalWienerSpace.P (T := T) x) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hE (fun n => zero_le)
+      fun n => lintegral_mono fun ω => ?_
+    rw [setLIntegral_congr_fun measurableSet_Ioc (fun u hu => by rw [hV n u ω, ite_eq_left_iff.2 (fun h => absurd hu.2 h)])]
+    exact lintegral_mono_set (Ioc_subset_Ioc_right htt)
+  have hLn : Tendsto (fun n => eLpNorm (IsItoIntegral.elementaryIntegral
+      (fun j => min (s n j) t') (ξ' n) - (CanonicalWienerSpace.P (T := T) x)[I |
+        IsItoIntegral.naturalSigma d T t']) 2 (CanonicalWienerSpace.P (T := T) x))
+      atTop (𝓝 0) := by
+    refine hc.congr fun n => eLpNorm_congr_ae (EventuallyEq.sub ?_ EventuallyEq.rfl)
+    rw [funext (hInt n)]
+    exact condExp_elementaryIntegral x (hs n).1 (hs n).2.1 (by rw [(hs n).2.2]; exact ht)
+      (hξ n) (hξ2 n) ht' (htt.trans ht)
+  have hC : IsL2ItoIntegral x H t' ((CanonicalWienerSpace.P (T := T) x)[I |
+      IsItoIntegral.naturalSigma d T t']) :=
+    ⟨hH, hI2.condExp (by norm_num), hfin', k, fun n j => min (s n j) t', ξ',
+      fun n => ⟨hmono n, h0 n, hlast n⟩, hmeas, hmem, hEn, hLn⟩
+  exact isL2ItoIntegral_unique x ⟨ht', htt.trans ht⟩ hC hI'
 
 /-- **Subgoal** (L2.BDG, the sampled process is a discrete martingale): along
 `0 ≤ r_0 ≤ ⋯ ≤ r_N ≤ T`, `M_j := E[I(r_N) | 𝓕_{r_{j ∧ N}}]` is a martingale for the
