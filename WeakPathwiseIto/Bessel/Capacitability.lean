@@ -427,15 +427,32 @@ theorem besselCapacity_iUnion_exceptional_le {u : ℕ → Rd d → ℝ} (hm : �
 in P1.2g, every `x ∈ ⋃ A_n` outside `⋃_{j ≥ J} E_j` has `g_1 ⋆ g(x) ≥ 1`
 (for large `j`, `g_1 ⋆ g(x) ≥ g_1 ⋆ h_{n_j}(x) - (1/2)^j ≥ 1 - (1/2)^j`, P1.2i). -/
 theorem one_le_nonnegPotential_off_exceptional {A : ℕ → Set (Rd d)} (hA : Monotone A)
-    {h : ℕ → Rd d → ℝ} (hm : ∀ n, Measurable (h n))
+    {h : ℕ → Rd d → ℝ}
     (ha : ∀ n, ∀ x ∈ A n, 1 ≤ BesselSpace.nonnegPotential d 1 (h n) x) {g : Rd d → ℝ}
     (hg : Measurable g) {n : ℕ → ℕ} (hn : StrictMono n) (J : ℕ) {x : Rd d}
     (hx : x ∈ ⋃ k, A k)
     (hxE : x ∉ ⋃ j, {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J)) <
       BesselSpace.nonnegPotential d 1 (fun y => |h (n (j + J)) y - g y|) x}) :
     1 ≤ BesselSpace.nonnegPotential d 1 g x := by
-  have := @nonnegPotential_le_add_abs_sub
-  sorry
+  obtain ⟨k, hk⟩ := mem_iUnion.1 hx
+  simp only [mem_iUnion, mem_ofPred_eq, not_exists, not_lt] at hxE
+  -- for `j ≥ k`: `1 ≤ g_1 ⋆ h_{n(j+J)}(x) ≤ g_1 ⋆ g(x) + (1/2)^(j+J)`
+  have hb : ∀ᶠ j in atTop, (1 : ℝ≥0∞) ≤
+      BesselSpace.nonnegPotential d 1 g x + ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J)) := by
+    filter_upwards [eventually_ge_atTop k] with j hj
+    have hkn : k ≤ n (j + J) := hj.trans ((Nat.le_add_right j J).trans (hn.id_le _))
+    calc (1 : ℝ≥0∞) ≤ BesselSpace.nonnegPotential d 1 (h (n (j + J))) x := ha _ x (hA hkn hk)
+      _ ≤ _ := nonnegPotential_le_add_abs_sub hg x
+      _ ≤ _ := by gcongr; exact hxE j
+  have hlim : Tendsto (fun j : ℕ => BesselSpace.nonnegPotential d 1 g x +
+      ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J))) atTop
+      (𝓝 (BesselSpace.nonnegPotential d 1 g x + 0)) := by
+    refine tendsto_const_nhds.add ?_
+    rw [← ENNReal.ofReal_zero]
+    exact ENNReal.tendsto_ofReal ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+      (by norm_num)).comp (tendsto_add_atTop_nat J))
+  rw [add_zero] at hlim
+  exact ge_of_tendsto hlim hb
 
 /-- **Subgoal** (P1.2): `B_{1,2}` is continuous along increasing sequences of arbitrary sets.
 Sketch: `≥` by monotonicity. If `L = sup B(A_n) < ∞`, pick near-optimal `h_n` (P1.2a), which
