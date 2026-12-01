@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T11:43:13Z  
-**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1043 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 965} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T11:45:22Z  
+**`sorry` occurrences:** 66 · 28 open · 48 blocked · 1044 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 38, 'provisional': 6, 'done': 966} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -345,6 +345,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto` | subgoal of Theorem 2.6, T4.3: weak derivatives pass to `L^p` limits | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential` | subgoal of Theorem 2.6, T6.1: weak derivatives commute with Bessel potentials: `∂_j (g_α ⋆ F | 0 |
 | open | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one` | subgoal of Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f | 1 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz` | subgoal of Theorem 2.6, T4.4b, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff` | subgoal of Theorem 2.6, T5.1e.5: the classical partial `∂_i u` of a `C¹` function is its weak derivative (integration by parts | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single` | subgoal of Theorem 2.6, T5.1d.2: Leibniz rule for weak derivatives times a smooth function: `∂_i (η f | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self` | subgoal of Theorem 2.6, T5.1e.4: `D^0 f = f` weakly for locally integrable `f` | 0 |

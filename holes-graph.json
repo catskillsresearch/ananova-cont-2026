@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:43:13Z",
+ "updated": "2026-12-01T11:45:22Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 66,
  "counts": {
   "open": 28,
   "blocked": 48,
   "provisional": 16,
-  "done": 1043
+  "done": 1044
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 38,
   "provisional": 6,
-  "done": 965
+  "done": 966
  },
  "untagged": [],
  "legend": {
@@ -8532,7 +8532,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 215
+    "theorem": 216
    },
    "paperGoal": false,
    "verified": false,
@@ -8663,6 +8663,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_tendsto",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
     "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_zero_self",
@@ -13012,6 +13013,44 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "label": "isWeakDerivative_potential_one_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.4b, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.4b, our own argument; the paper cites [Ste70]): for Schwartz `φ`, `∂_j (g_1 ⋆ φ) = -R_j (T φ)` weakly (T4.4a, T5.1e.5, T4.1).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+    "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.isWeakDerivative_potential_one_schwartz — subgoal of Theorem 2.6, T4.4b, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
@@ -48630,6 +48669,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "hard"
   },
@@ -52104,6 +52148,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52561,6 +52610,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
    "kind": "uses"
   },
   {
@@ -53294,6 +53348,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -53301,6 +53360,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
    "kind": "uses"
   },
   {
@@ -54095,6 +54159,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.memLp_rieszTransform",
    "kind": "uses"
   },
@@ -54331,6 +54400,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
    "kind": "uses"
   },
   {
@@ -76860,6 +76934,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "hard"
   },
@@ -80965,6 +81044,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "kind": "hard"
   },
@@ -83636,6 +83720,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
    "kind": "hard"
   },
   {
@@ -87753,7 +87842,7 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_potential_schwartz",
-   "to": "Bessel.Theorem26Steps"
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.contDiff_testDeriv",
@@ -87962,6 +88051,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_schwartz",
@@ -88288,8 +88381,16 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.memW_one_of_bessel"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_single_of_contDiff",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_potential_one_schwartz"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_smooth_mul_single",
