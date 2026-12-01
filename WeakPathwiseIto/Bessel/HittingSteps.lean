@@ -3902,7 +3902,10 @@ of the positive part, `∫ (w⁺)² ≤ 𝓔_1(w,w)` (`ofReal w ≤ ‖w‖ₑ`,
 `≥ 0`). -/
 theorem lintegral_ofReal_sq_le_energyOne (w : Rd d → ℝ) (W : Rd d → Rd d) :
     ∫⁻ x, ENNReal.ofReal (w x) ^ 2 ≤ energyOne w W := by
-  sorry
+  unfold energyOne
+  refine le_add_left (lintegral_mono fun x => ?_)
+  gcongr
+  exact ENNReal.ofReal_le_of_le_toReal (by simpa using le_abs_self (w x))
 
 /-- **Subgoal** (Thm 4.2.1 route, O5.3; a.e. versions have the same square integral): if
 `v = ofReal ∘ w` a.e. then `∫ v² = ∫ (w⁺)²` (`lintegral_congr_ae`). -/

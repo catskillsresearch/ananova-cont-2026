@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T20:51:15Z  
-**`sorry` occurrences:** 34 · 18 open · 22 blocked · 1233 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 85} · subgoals {'open': 18, 'blocked': 16, 'provisional': 4, 'done': 1148} · 6 file(s) with `sorry`.
+**Updated:** 2026-12-01T20:52:20Z  
+**`sorry` occurrences:** 33 · 17 open · 22 blocked · 1234 done + 11 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 6, 'provisional': 7, 'done': 85} · subgoals {'open': 17, 'blocked': 16, 'provisional': 4, 'done': 1149} · 6 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -279,7 +279,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_gaussian_sub` | subgoal of Thm 4.2.1 route, O3.2a | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_mul_heatKernel` | subgoal of Thm 4.2.1 route, O3.2c; Chapman–Kolmogorov | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_heatKernel_one` | subgoal of Thm 4.2.1 route, O3.3a | 0 |
-| open | `Bessel.HittingSteps::brownianHitting.lintegral_ofReal_sq_le_energyOne` | subgoal of Thm 4.2.1 route, O5.2 | 1 |
+| done | `Bessel.HittingSteps::brownianHitting.lintegral_ofReal_sq_le_energyOne` | subgoal of Thm 4.2.1 route, O5.2 | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_pi_prod_eq_prod` | subgoal of Thm 4.2.1 route, M2.3; Tonelli over a finite index type | 0 |
 | done | `Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz` | subgoal of Thm 4.2.1 route, C3.2a; Plancherel for Schwartz data | 0 |
 | open | `Bessel.HittingSteps::brownianHitting.lintegral_sq_eq_of_ae_eq` | subgoal of Thm 4.2.1 route, O5.3; a.e. versions have the same square integral | 1 |
@@ -1263,7 +1263,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.BesselKernel` | Definition 2.4 | 0 |  |
 | done | `Bessel.BesselSpace` | Definition 2.5 | 0 |  |
 | done | `Bessel.CanonicalWienerSpace` | Section 2.2 Wiener space | 0 |  |
-| blocked | `Bessel.HittingSteps` |  | 5 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.lintegral_ofReal_sq_le_energyOne`, `Bessel.HittingSteps::brownianHitting.lintegral_sq_eq_of_ae_eq` |
+| blocked | `Bessel.HittingSteps` |  | 4 | `Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant`, `Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt`, `Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le`, `Bessel.HittingSteps::brownianHitting.lintegral_sq_eq_of_ae_eq` |
 | blocked | `Bessel.IsBrownianPolar` | Definition 2.8 | 7 | `Bessel.HittingSteps`, `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero`, `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top`, `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar`, `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet`, `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` |
 | done | `Bessel.NonnegPotential` | Definition 2.7 g_α ⋆ h | 0 |  |
 | done | `Bessel.NonnegPotentialBasic` | Definition 2.7 g_α ⋆ h: homogeneity | 0 |  |
