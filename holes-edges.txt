@@ -1092,6 +1092,7 @@ Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOd
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
+Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Bessel.BesselSpace -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -1844,6 +1845,8 @@ Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian -hard-> Bessel.
 Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_sin_div_eq_Ioi
 Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian -hard-> Bessel.Theorem26Steps
+Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian
+Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian -hard-> Bessel.Theorem26Steps
 Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian -uses-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
 Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere -hard-> Bessel.Theorem26Steps
@@ -6273,6 +6276,7 @@ Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rieszOdd
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
+Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.MemW -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -6970,6 +6974,7 @@ Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integrable_rie
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
+Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.Theorem21First -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform
@@ -7377,6 +7382,7 @@ Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integrabl
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian
+Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere
 Sobolev.WeakDerivativeBasic -hard-> Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T04:11:35Z",
+ "updated": "2026-12-01T04:19:30Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 178,
  "counts": {
   "open": 59,
   "blocked": 132,
   "provisional": 17,
-  "done": 817
+  "done": 818
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 59,
   "blocked": 119,
   "provisional": 8,
-  "done": 741
+  "done": 742
  },
  "untagged": [],
  "legend": {
@@ -8031,7 +8031,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 143
+    "theorem": 144
    },
    "paperGoal": false,
    "verified": false,
@@ -8093,6 +8093,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_pow_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_Ioi_sin_mul_exp",
     "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszKernel_sin_eq_sphere",
     "Bessel.Theorem26Steps::theorem_2_6.integral_ball_rieszTransform",
@@ -10206,6 +10207,40 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.integral_abs_coord_gaussian — subgoal of Theorem 2.6, T2.4c8e: `∫_{ℝ^d} |x_1| e^{-π|x|²} dx = 1/π` (product structure, T2.4c8a (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "label": "integral_abs_inner_gaussian",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking `|ξ| e_1` to `ξ`, T2.4c8e",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking `|ξ| e_1` to `ξ`, T2.4c8e)).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.integral_abs_inner_gaussian — subgoal of Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking `|ξ| e_1` to `ξ`, T2.4c8e (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
@@ -46738,6 +46773,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
    "kind": "hard"
   },
@@ -50493,6 +50533,16 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -72643,6 +72693,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
    "kind": "hard"
   },
@@ -76128,6 +76183,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_mul_gaussian",
    "kind": "hard"
   },
@@ -78159,6 +78219,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
    "kind": "hard"
   },
   {
@@ -81901,6 +81966,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_coord_gaussian",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integral_abs_inner_gaussian",
    "to": "Bessel.Theorem26Steps"
   },
   {

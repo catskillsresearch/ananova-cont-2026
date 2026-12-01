@@ -1358,6 +1358,25 @@ theorem integral_abs_coord_gaussian {d : ℕ} (hd : 0 < d) :
           Real.sqrt_one]
         simp
 
+/-- **Subgoal** (Theorem 2.6, T2.4c8f: `∫_{ℝ^d} |⟨x,ξ⟩| e^{-π|x|²} dx = |ξ|/π` (reflection taking
+`|ξ| e_1` to `ξ`, T2.4c8e)). -/
+theorem integral_abs_inner_gaussian {d : ℕ} (hd : 0 < d) (ξ : Rd d) :
+    ∫ x : Rd d, |⟪x, ξ⟫| * Real.exp (-Real.pi * ‖x‖ ^ 2) = ‖ξ‖ / Real.pi := by
+  set e0 : Rd d := EuclideanSpace.single ⟨0, hd⟩ (1 : ℝ)
+  set w : Rd d := ‖ξ‖ • e0
+  have hw : ‖w‖ = ‖ξ‖ := by simp [w, e0, norm_smul]
+  set R := (ℝ ∙ (w - ξ))ᗮ.reflection
+  have hR : R w = ξ := Submodule.reflection_sub hw
+  have key : ∀ x : Rd d, ⟪R x, ξ⟫ = ‖ξ‖ * x ⟨0, hd⟩ := by
+    intro x
+    rw [← hR, LinearIsometryEquiv.inner_map_map, real_inner_smul_right,
+      EuclideanSpace.inner_single_right]
+    simp [hw]
+  rw [← (R.measurePreserving).integral_comp R.toHomeomorph.measurableEmbedding]
+  simp only [key, LinearIsometryEquiv.norm_map, abs_mul, abs_norm, mul_assoc]
+  rw [integral_const_mul, integral_abs_coord_gaussian hd]
+  ring
+
 /-- **Subgoal** (Theorem 2.6, T2.4c8: spherical identity
 `c_d ∫_{S^{d-1}} ω_j (π/2) sign⟨ω,ξ⟩ dσ(ω) = ξ_j / |ξ|` ([Ste70, Ch. II §4.2])). -/
 theorem integral_sphere_coord_sign {d : ℕ} (hd : 0 < d) (j : Fin d) (ξ : Rd d) (hξ : ξ ≠ 0) :
