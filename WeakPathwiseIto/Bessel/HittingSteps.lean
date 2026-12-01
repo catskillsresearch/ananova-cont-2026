@@ -1759,7 +1759,108 @@ theorem exists_energy_minimizer {U : Set (Rd d)} {u : Rd d → ℝ} {G : Rd d �
     ∃ w W, IsWeakGradient w W ∧ (∀ᵐ x ∂volume.restrict U, 1 ≤ w x) ∧
       ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
         energyOne w W ≤ energyOne w' W' := by
-  sorry
+  set c : ℝ := Real.sqrt 2 with hcdef
+  have hc0 : 0 < c := Real.sqrt_pos.2 (by norm_num)
+  have hcc : c ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  -- Step 1: the Hilbert space `L² × L²(ℝ^d)` with `‖(w, V)‖² = ‖w‖² + ‖V‖²`; the pair
+  -- `(w, V)` stands for `(w, √2 V)`, so the squared norm is the energy.
+  let H := WithLp 2 (Lp ℝ 2 (volume : Measure (Rd d)) × Lp (Rd d) 2 (volume : Measure (Rd d)))
+  let K : Set H := {p | IsWeakGradient (fun x => p.fst x) (fun x => c • p.snd x) ∧
+    ∀ᵐ x ∂volume.restrict U, 1 ≤ p.fst x}
+  have hEn : ∀ p : H, energyOne (fun x => p.fst x) (fun x => c • p.snd x) =
+      ENNReal.ofReal (‖p‖ ^ 2) := by
+    intro p
+    have e1 : ∫⁻ x, ‖c • p.snd x‖ₑ ^ 2 = 2 * ENNReal.ofReal (‖p.snd‖ ^ 2) := by
+      rw [← lintegral_Lp_two_sq p.snd, ← lintegral_const_mul' _ _ (by norm_num)]
+      congr 1 with x
+      rw [enorm_smul, mul_pow, Real.enorm_eq_ofReal hc0.le, ← ENNReal.ofReal_pow hc0.le, hcc]
+      norm_num
+    unfold energyOne
+    rw [e1, lintegral_Lp_two_sq p.fst, WithLp.prod_norm_sq_eq_of_L2, ← mul_assoc,
+      ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul,
+      ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _), add_comm]
+  -- Step 2: a feasible pair of finite energy gives a point of `K` with the same energy (O1.6).
+  have hemb : ∀ w' W', IsWeakGradient w' W' → (∀ᵐ x ∂volume.restrict U, 1 ≤ w' x) →
+      energyOne w' W' < ⊤ → ∃ q ∈ K, energyOne w' W' = ENNReal.ofReal (‖q‖ ^ 2) := by
+    intro w' W' hW' hw'U hE'
+    obtain ⟨hw2, hW2⟩ := memLp_two_pair_of_energyOne hW' hE'
+    refine ⟨WithLp.toLp 2 (hw2.toLp w', c⁻¹ • hW2.toLp W'), ?_, ?_⟩
+    · have h1 : (fun x => (hw2.toLp w' : Rd d → ℝ) x) =ᵐ[volume] w' := hw2.coeFn_toLp
+      have h2 : (fun x => c • ((c⁻¹ • hW2.toLp W' : Lp (Rd d) 2 volume) : Rd d → Rd d) x)
+          =ᵐ[volume] W' := by
+        filter_upwards [Lp.coeFn_smul c⁻¹ (hW2.toLp W'), hW2.coeFn_toLp] with x hx hx'
+        rw [hx, Pi.smul_apply, hx', smul_smul, mul_inv_cancel₀ hc0.ne', one_smul]
+      refine ⟨isWeakGradient_congr_ae hW' h1 h2, ?_⟩
+      filter_upwards [hw'U, ae_restrict_of_ae h1] with x hx hx'
+      simp only [WithLp.toLp_fst]
+      rw [hx']; exact hx
+    · rw [← hEn]
+      have h1 : (fun x => (hw2.toLp w' : Rd d → ℝ) x) =ᵐ[volume] w' := hw2.coeFn_toLp
+      have h2 : (fun x => c • ((c⁻¹ • hW2.toLp W' : Lp (Rd d) 2 volume) : Rd d → Rd d) x)
+          =ᵐ[volume] W' := by
+        filter_upwards [Lp.coeFn_smul c⁻¹ (hW2.toLp W'), hW2.coeFn_toLp] with x hx hx'
+        rw [hx, Pi.smul_apply, hx', smul_smul, mul_inv_cancel₀ hc0.ne', one_smul]
+      have e1 : ∫⁻ x, ‖W' x‖ₑ ^ 2 =
+          ∫⁻ x, ‖c • ((c⁻¹ • hW2.toLp W' : Lp (Rd d) 2 volume) : Rd d → Rd d) x‖ₑ ^ 2 :=
+        lintegral_congr_ae (h2.mono fun x hx => by beta_reduce; rw [← hx])
+      have e2 : ∫⁻ x, ‖w' x‖ₑ ^ 2 = ∫⁻ x, ‖(hw2.toLp w' : Rd d → ℝ) x‖ₑ ^ 2 :=
+        lintegral_congr_ae (h1.mono fun x hx => by beta_reduce; rw [← hx])
+      unfold energyOne
+      simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+      rw [e1, e2]
+  -- Step 3: `K` is nonempty, convex and closed (O1.1–O1.4).
+  obtain ⟨q0, hq0, -⟩ := hemb u G hG hu hE
+  have hconv : Convex ℝ K := by
+    intro p hp q hq a b ha hb hab
+    have hf : (fun x => (a • p + b • q).fst x) =ᵐ[volume] fun x => a * p.fst x + b * q.fst x := by
+      rw [show (a • p + b • q).fst = a • p.fst + b • q.fst from rfl]
+      filter_upwards [Lp.coeFn_add (a • p.fst) (b • q.fst), Lp.coeFn_smul a p.fst,
+        Lp.coeFn_smul b q.fst] with x h1 h2 h3
+      rw [h1, Pi.add_apply, h2, h3]; rfl
+    have hs : (fun x => c • (a • p + b • q).snd x) =ᵐ[volume]
+        fun x => a • (c • p.snd x) + b • (c • q.snd x) := by
+      rw [show (a • p + b • q).snd = a • p.snd + b • q.snd from rfl]
+      filter_upwards [Lp.coeFn_add (a • p.snd) (b • q.snd), Lp.coeFn_smul a p.snd,
+        Lp.coeFn_smul b q.snd] with x h1 h2 h3
+      rw [h1, Pi.add_apply, h2, h3, Pi.smul_apply, Pi.smul_apply, smul_add, smul_comm c a,
+        smul_comm c b]
+    refine ⟨isWeakGradient_congr_ae (isWeakGradient_add (isWeakGradient_const_smul hp.1 a)
+      (isWeakGradient_const_smul hq.1 b)) hf hs,
+      ?_⟩
+    filter_upwards [hp.2, hq.2, ae_restrict_of_ae hf] with x h1 h2 h3
+    rw [h3]
+    nlinarith
+  have hclosed : IsClosed K := by
+    refine IsSeqClosed.isClosed fun p r hp hpr => ?_
+    have h1 : Tendsto (fun n => (p n).fst) atTop (𝓝 r.fst) :=
+      ((WithLp.continuous_fst ..).tendsto r).comp hpr
+    have h2 : Tendsto (fun n => c • (p n).snd) atTop (𝓝 (c • r.snd)) :=
+      ((((WithLp.continuous_snd ..).tendsto r).comp hpr)).const_smul c
+    rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm'] at h1 h2
+    have h2' : Tendsto (fun n => eLpNorm ((fun x => c • (p n).snd x) - fun x => c • r.snd x) 2
+        volume) atTop (𝓝 0) := by
+      refine h2.congr fun n => eLpNorm_congr_ae ?_
+      filter_upwards [Lp.coeFn_smul c (p n).snd, Lp.coeFn_smul c r.snd] with x hx hx'
+      simp only [Pi.sub_apply, hx, hx', Pi.smul_apply]
+    exact ⟨isWeakGradient_of_tendsto (fun n => (hp n).1) (Lp.memLp r.fst)
+      ((Lp.memLp r.snd).const_smul c) h1 h2',
+      ae_restrict_one_le_of_tendsto (fun n => (hp n).2) h1⟩
+  -- Step 4: the Hilbert projection of `0` onto `K` minimizes the energy.
+  obtain ⟨v, hvK, hv⟩ := exists_norm_eq_iInf_of_complete_convex ⟨q0, hq0⟩
+    hclosed.isComplete hconv (0 : H)
+  have hmin : ∀ q ∈ K, ‖v‖ ≤ ‖q‖ := by
+    intro q hq
+    have hbdd : BddBelow (Set.range fun w : K => ‖(0 : H) - w‖) :=
+      ⟨0, by rintro _ ⟨w, rfl⟩; exact norm_nonneg _⟩
+    have := ciInf_le hbdd (⟨q, hq⟩ : K)
+    rw [← hv] at this
+    simpa using this
+  refine ⟨fun x => v.fst x, fun x => c • v.snd x, hvK.1, hvK.2, fun w' W' hW' hw'U => ?_⟩
+  by_cases hE' : energyOne w' W' = ⊤
+  · rw [hE']; exact le_top
+  obtain ⟨q, hqK, hq⟩ := hemb w' W' hW' hw'U (lt_top_iff_ne_top.2 hE')
+  rw [hEn, hq]
+  exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (norm_nonneg _) (hmin q hqK) 2)
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2; Markovian contraction): the obstacle minimizer is
 a.e. `1`-supermedian, `e^{-t} P_t w ≤ w` a.e. -/
