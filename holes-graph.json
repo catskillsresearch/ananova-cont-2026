@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T22:50:57Z",
+ "updated": "2026-12-01T22:51:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 33,
+ "sorryCount": 32,
  "counts": {
-  "open": 19,
+  "open": 18,
   "blocked": 20,
   "provisional": 13,
-  "done": 1303
+  "done": 1304
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 88
  },
  "subgoalCounts": {
-  "open": 19,
+  "open": 18,
   "blocked": 14,
   "provisional": 6,
-  "done": 1215
+  "done": 1216
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -13838,10 +13838,9 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 10,
+   "sorryCount": 9,
    "holes": [
     "exists_le_lintegral_occupation",
-    "measurable_B_uncurry",
     "lintegral_Ioo_heatKernel_sub_le",
     "lintegral_f_B_mul_f_B_le",
     "lintegral_occupation_sq_eq",
@@ -13897,10 +13896,9 @@
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le",
     "Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy",
-    "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos"
    ],
-   "detail": "10 sorry: exists_le_lintegral_occupation, measurable_B_uncurry, lintegral_Ioo_heatKernel_sub_le, lintegral_f_B_mul_f_B_le, lintegral_occupation_sq_eq, lintegral_occupation_sq_le, lintegral_mul_conv_eq_sq, lintegral_conv_mollified_sq_le, lintegral_occupation_sq_le_energy, measure_visit_pos"
+   "detail": "9 sorry: exists_le_lintegral_occupation, lintegral_Ioo_heatKernel_sub_le, lintegral_f_B_mul_f_B_le, lintegral_occupation_sq_eq, lintegral_occupation_sq_le, lintegral_mul_conv_eq_sq, lintegral_conv_mollified_sq_le, lintegral_occupation_sq_le_energy, measure_visit_pos"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
@@ -14707,10 +14705,8 @@
    "parentGoal": "Bessel.SecondMoment",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 1,
-   "holes": [
-    "brownianHitting.measurable_B_uncurry"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -14719,35 +14715,16 @@
    "doc": "**Subgoal** (P3.4b1; joint measurability of the coordinate process): `(t, ω) ↦ B_t(ω)` is measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
-   "detail": "sorry: brownianHitting.measurable_B_uncurry — subgoal of P3.4b1; joint measurability of the coordinate process (in Bessel.SecondMoment) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 45.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "23 tokens; 1 binders; cites 0; heavy: joint measurab",
-    "features": {
-     "tokens": 23,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "joint measurab"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: brownianHitting.measurable_B_uncurry — subgoal of P3.4b1; joint measurability of the coordinate process (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.measurable_mollified",
@@ -114727,7 +114704,7 @@
   "open": {
    "T1": 0,
    "T2": 6,
-   "T3": 6,
+   "T3": 5,
    "T4": 7,
    "T5": 0
   },

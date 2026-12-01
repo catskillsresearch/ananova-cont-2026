@@ -418,7 +418,19 @@ theorem measurable_mollified (ε : ℝ) (μ : Measure (Rd d)) [IsFiniteMeasure �
 measurable (continuous evaluation on `[0,T]` after `projIcc`, and `0` off `[0,T]`). -/
 theorem measurable_B_uncurry (hT : 0 ≤ T) :
     Measurable fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2 := by
-  sorry
+  have hev : Continuous fun q : C(Icc (0 : ℝ) T, Rd d) × Icc (0 : ℝ) T => q.1 q.2 :=
+    continuous_eval
+  have hc : Continuous fun p : ℝ × CanonicalWienerSpace d T => p.2 (projIcc 0 T hT p.1) :=
+    hev.comp (continuous_snd.prodMk ((continuous_projIcc (h := hT)).comp continuous_fst))
+  have : (fun p : ℝ × CanonicalWienerSpace d T => CanonicalWienerSpace.B p.1 p.2) =
+      fun p => if p.1 ∈ Icc 0 T then p.2 (projIcc 0 T hT p.1) else 0 := by
+    funext p
+    by_cases hp : p.1 ∈ Icc 0 T
+    · simp [CanonicalWienerSpace.B, hp, projIcc_of_mem hT hp]
+    · simp [CanonicalWienerSpace.B, hp]
+  rw [this]
+  exact Measurable.ite (measurableSet_Icc.preimage measurable_fst) hc.measurable measurable_const
+
 
 /-- **Subgoal** (P3.4b2; MP5; time shift): for `t ≥ 0`,
 `∫_t^T p_{u-t}(w) du ≤ ∫_0^T p_r(w) dr` (substitute `r = u - t`, and `T - t ≤ T`). -/
