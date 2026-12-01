@@ -1422,11 +1422,110 @@ subadditivity). -/
 theorem besselCapacity_one_two_iUnion_of_monotone {G : ℕ → Set (Rd d)}
     (hmono : Monotone G) :
     besselCapacity d 1 2 (⋃ j, G j) = ⨆ j, besselCapacity d 1 2 (G j) := by
-  have := @exists_test_functions_cauchy
-  have := @exists_fast_limit
-  have := @besselCapacity_exceptional_le
-  have := @one_le_potential_of_not_mem_exceptional
-  sorry
+  refine le_antisymm ?_ (iSup_le fun j => mono (subset_iUnion G j))
+  set L := ⨆ j, besselCapacity d 1 2 (G j) with hLdef
+  rcases eq_or_ne L ⊤ with hLt | hLt
+  · rw [hLt]; exact le_top
+  have hcL : ∀ j, besselCapacity d 1 2 (G j) ≤ L := le_iSup (fun j => besselCapacity d 1 2 (G j))
+  -- S6c: Cauchy minimizing test functions; S6d: their fast limit `f`
+  obtain ⟨h, hh, hcau⟩ := exists_test_functions_cauchy hmono hLt
+  have hδt : ∀ j : ℕ, ((j : ℝ≥0∞) + 1)⁻¹ ≠ ⊤ := fun j => ENNReal.inv_ne_top.2 (by simp)
+  have hmem : ∀ j, MemLp (h j) 2 volume := fun j => by
+    refine memLp_iff.2 ?_
+    have h2 : eLpNorm (h j) 2 volume ^ (2 : ℝ) < ⊤ := (hh j).2.2.2.trans_lt
+      (ENNReal.add_lt_top.2 ⟨(hcL j).trans_lt hLt.lt_top, (hδt j).lt_top⟩)
+    exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 h2
+  obtain ⟨f, φ, hfm, hf0, hφ, hrate⟩ :=
+    exists_fast_limit (fun j => (hh j).1) (fun j => (hh j).2.1) hmem hcau
+  -- `‖f‖_2² ≤ L`
+  have hfL : eLpNorm f 2 volume ^ (2 : ℝ) ≤ L := by
+    have hk : ∀ k : ℕ, eLpNorm f 2 volume ≤
+        (L + ((k : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ) + 4⁻¹ ^ k := by
+      intro k
+      have h1 : eLpNorm f 2 volume ≤
+          eLpNorm (h (φ k)) 2 volume + eLpNorm (h (φ k) - f) 2 volume := by
+        calc eLpNorm f 2 volume = eLpNorm (h (φ k) - (h (φ k) - f)) 2 volume := by
+              rw [sub_sub_cancel]
+          _ ≤ _ := eLpNorm_sub_le (by norm_num)
+      have h3 : eLpNorm (h (φ k)) 2 volume ^ (2 : ℝ) ≤ L + ((k : ℝ≥0∞) + 1)⁻¹ :=
+        (hh (φ k)).2.2.2.trans (add_le_add (hcL _)
+          (ENNReal.inv_le_inv.2 (by gcongr; exact_mod_cast hφ.id_le k)))
+      have h2 : eLpNorm (h (φ k)) 2 volume ≤ (L + ((k : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ) := by
+        calc eLpNorm (h (φ k)) 2 volume
+            = (eLpNorm (h (φ k)) 2 volume ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
+              rw [← ENNReal.rpow_mul]; norm_num
+          _ ≤ _ := ENNReal.rpow_le_rpow h3 (by norm_num)
+      exact h1.trans (add_le_add h2 (hrate k))
+    have hinv : Tendsto (fun k : ℕ => ((k : ℝ≥0∞) + 1)⁻¹) atTop (𝓝 0) :=
+      tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+        ENNReal.tendsto_inv_nat_nhds_zero (fun _ => zero_le) fun k =>
+          ENNReal.inv_le_inv.2 le_self_add
+    have hL' : Tendsto (fun k : ℕ => L + ((k : ℝ≥0∞) + 1)⁻¹) atTop (𝓝 L) := by
+      simpa using (tendsto_const_nhds (x := L)).add hinv
+    have ht : Tendsto (fun k : ℕ => (L + ((k : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ) + 4⁻¹ ^ k) atTop
+        (𝓝 (L ^ (1 / 2 : ℝ))) := by
+      have h4 : Tendsto (fun k : ℕ => (4⁻¹ : ℝ≥0∞) ^ k) atTop (𝓝 0) :=
+        ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+      simpa using (((ENNReal.continuous_rpow_const (y := 1 / 2)).tendsto L).comp hL').add h4
+    have hle : eLpNorm f 2 volume ≤ L ^ (1 / 2 : ℝ) := ge_of_tendsto' ht hk
+    calc eLpNorm f 2 volume ^ (2 : ℝ) ≤ (L ^ (1 / 2 : ℝ)) ^ (2 : ℝ) :=
+          ENNReal.rpow_le_rpow hle (by norm_num)
+      _ = L := by rw [← ENNReal.rpow_mul]; norm_num
+  -- the exceptional sets (S6e) have small capacity
+  have hS : ∑' k, (4⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
+    rw [ENNReal.tsum_geometric]
+    exact ENNReal.inv_ne_top.2 (tsub_pos_of_lt (by norm_num)).ne'
+  have htail : Tendsto (fun K : ℕ => ∑' k, (4⁻¹ : ℝ≥0∞) ^ (k + K)) atTop (𝓝 0) := by
+    have e : ∀ K : ℕ, ∑' k, (4⁻¹ : ℝ≥0∞) ^ (k + K) = (∑' k, (4⁻¹ : ℝ≥0∞) ^ k) * 4⁻¹ ^ K :=
+      fun K => by simp_rw [pow_add]; exact ENNReal.tsum_mul_right
+    simp_rw [e]
+    simpa using ENNReal.Tendsto.const_mul
+      (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (4⁻¹ : ℝ≥0∞) < 1))
+      (Or.inr hS)
+  -- binary subadditivity
+  have hU : ∀ A B : Set (Rd d), besselCapacity d 1 2 (A ∪ B) ≤
+      besselCapacity d 1 2 A + besselCapacity d 1 2 B := by
+    intro A B
+    set S : ℕ → Set (Rd d) := fun n => if n = 0 then A else if n = 1 then B else ∅ with hSdef
+    have hu : (⋃ n, S n) = A ∪ B := by
+      ext x
+      simp only [mem_iUnion, mem_union, hSdef]
+      constructor
+      · rintro ⟨n, hn⟩
+        rcases n with _ | _ | n <;> simp_all
+      · rintro (hx | hx)
+        · exact ⟨0, by simpa using hx⟩
+        · exact ⟨1, by simpa using hx⟩
+    have := iUnion_le 1 2 S
+    rw [hu, tsum_eq_sum (s := Finset.range 2) fun n hn => ?_] at this
+    · simpa [Finset.sum_range_succ, hSdef] using this
+    · have h2 : 2 ≤ n := by simp at hn; omega
+      simp only [hSdef, show n ≠ 0 by omega, show n ≠ 1 by omega, ite_false]
+      exact isNull_empty_two 1
+  refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+  obtain ⟨K, hK⟩ := ((tendsto_order.1 htail).2 ε (ENNReal.coe_pos.2 hε)).exists
+  set E := ⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
+    BesselSpace.nonnegPotential d 1 (fun y => |h (φ k) y - f y|) x} with hEdef
+  have hE : besselCapacity d 1 2 E ≤ ∑' k, 4⁻¹ ^ (k + K) :=
+    besselCapacity_exceptional_le (u := fun k => h (φ k) - f) (fun k => (hh _).1.sub hfm)
+      hrate K
+  -- S6f: `f` tests the union off `E`
+  have hA : besselCapacity d 1 2 ((⋃ j, G j) \ E) ≤ L := by
+    have hT : ∀ x ∈ (⋃ j, G j) \ E, 1 ≤ BesselSpace.nonnegPotential d 1 f x := fun x hx =>
+      one_le_potential_of_not_mem_exceptional hmono hφ (h := fun k => h (φ k))
+        (fun k => (hh _).1) (fun k => (hh (φ k)).2.2.1) hfm K hx.1 hx.2
+    have : besselCapacity d 1 2 ((⋃ j, G j) \ E) ≤
+        eLpNorm f 2 volume ^ (2 : ℝ≥0∞).toReal :=
+      iInf_le_of_le f (iInf_le_of_le hfm (iInf_le_of_le hf0 (iInf_le_of_le hT le_rfl)))
+    rw [ENNReal.toReal_ofNat] at this
+    exact this.trans hfL
+  calc besselCapacity d 1 2 (⋃ j, G j) ≤ besselCapacity d 1 2 (((⋃ j, G j) \ E) ∪ E) := by
+        refine mono fun x hx => ?_
+        by_cases hxE : x ∈ E
+        · exact Or.inr hxE
+        · exact Or.inl ⟨hx, hxE⟩
+    _ ≤ besselCapacity d 1 2 ((⋃ j, G j) \ E) + besselCapacity d 1 2 E := hU _ _
+    _ ≤ L + ε := add_le_add hA (hE.trans hK.le)
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S7, the outer step: a `(2,1)`-null set lies in open
 sets of arbitrarily small `(2,1)`-capacity. Sketch: take a test function `h` with

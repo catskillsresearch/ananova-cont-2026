@@ -921,7 +921,6 @@ Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p -uses-> Main.Theor
 Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le -uses-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
 Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one -hard-> Bessel.BesselCapacity
@@ -960,7 +959,6 @@ Bessel.BesselCapacity::besselCapacity.exists_equilibrium -uses-> Bessel.BesselCa
 Bessel.BesselCapacity::besselCapacity.exists_exhaustion -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.exists_exhaustion -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselCapacity::besselCapacity.exists_fast_limit -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.exists_fast_limit -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.exists_feasible_lt -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.exists_feasible_lt -uses-> Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low
 Bessel.BesselCapacity::besselCapacity.exists_feasible_lt -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
@@ -974,7 +972,6 @@ Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top -u
 Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact -uses-> Bessel.BesselCapacity::besselCapacity.exists_equilibrium
 Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
 Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum -hard-> Bessel.BesselCapacity
@@ -1014,6 +1011,7 @@ Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -hard->
 Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one
 Bessel.BesselCapacity::besselCapacity.mono -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
+Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -hard-> Bessel.BesselCapacity
@@ -1024,7 +1022,6 @@ Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae -uses-
 Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
 Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional -hard-> Bessel.BesselCapacity
-Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p
 Bessel.BesselCapacity::besselCapacity.supFn -hard-> Bessel.BesselCapacity
