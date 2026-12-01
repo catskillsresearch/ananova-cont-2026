@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T06:15:08Z",
+ "updated": "2026-12-01T06:16:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 137,
+ "sorryCount": 136,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 99,
   "provisional": 21,
-  "done": 884
+  "done": 885
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 77
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 87,
   "provisional": 12,
-  "done": 807
+  "done": 808
  },
  "untagged": [],
  "legend": {
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
     "hausdorff_null_of_two_one",
     "hausdorff_null_of_two_p",
@@ -2921,7 +2921,6 @@
     "exists_cover_of_hausdorff_null",
     "exists_cover_log_of_isNull_two_one",
     "besselCapacity_closedBall_le_log",
-    "lintegral_exp_slice_rpow",
     "lintegral_profile_rpow_lt_top",
     "nonnegPotential_two_le_holder",
     "eq_empty_of_isNull_two_p_low",
@@ -2992,14 +2991,13 @@
     "Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p",
     "Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff",
     "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top",
-    "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
     "Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top",
     "Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_dim_two",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_one_low",
     "Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low"
    ],
-   "detail": "13 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, lintegral_exp_slice_rpow, lintegral_profile_rpow_lt_top, nonnegPotential_two_le_holder, eq_empty_of_isNull_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
+   "detail": "12 sorry: hausdorff_null_of_two_one, hausdorff_null_of_two_p, besselKernel_one_ge_rpow, besselCapacity_closedBall_le, exists_cover_of_hausdorff_null, exists_cover_log_of_isNull_two_one, besselCapacity_closedBall_le_log, lintegral_profile_rpow_lt_top, nonnegPotential_two_le_holder, eq_empty_of_isNull_two_p_low, IsNull.one_two_of_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -4011,10 +4009,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.lintegral_exp_slice_rpow"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -4023,36 +4019,18 @@
    "doc": "**Subgoal** ([AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q)^{d/2}`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselKernel::besselKernel.integral_exp_slice",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.lintegral_exp_slice_rpow — subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 62.2,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "64 tokens; 1 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 64,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.lintegral_exp_slice_rpow — subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top",
@@ -46667,6 +46645,11 @@
    "from": "Bessel.BesselKernel::besselKernel.integral_comp_div",
    "to": "Bessel.BesselKernel",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.integral_exp_slice",
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow",
+   "kind": "uses"
   },
   {
    "from": "Bessel.BesselKernel::besselKernel.integral_exp_slice",
@@ -92272,7 +92255,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 30,
+   "T4": 29,
    "T5": 8
   },
   "blocked": {

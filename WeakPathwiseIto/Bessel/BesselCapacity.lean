@@ -578,7 +578,20 @@ theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1
 theorem lintegral_exp_slice_rpow {δ q : ℝ} (hδ : 0 < δ) (hq : 0 < q) :
     ∫⁻ x : Rd d, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) ^ q =
       ENNReal.ofReal ((δ / q) ^ ((d : ℝ) / 2)) := by
-  sorry
+  have hδq : 0 < δ / q := div_pos hδ hq
+  have h1 : ∀ x : Rd d, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) ^ q =
+      ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / (δ / q))) := by
+    intro x
+    rw [ENNReal.ofReal_rpow_of_nonneg (Real.exp_pos _).le hq.le, ← Real.exp_mul]
+    congr 2
+    field_simp
+  simp_rw [h1]
+  have hint : Integrable (fun x : Rd d => Real.exp (-Real.pi * ‖x‖ ^ 2 / (δ / q))) := by
+    refine Integrable.of_integral_ne_zero ?_
+    rw [besselKernel.integral_exp_slice hδq]
+    exact (Real.rpow_pos_of_pos hδq _).ne'
+  rw [← ofReal_integral_eq_lintegral_ofReal hint
+    (Eventually.of_forall fun x => (Real.exp_pos _).le), besselKernel.integral_exp_slice hδq]
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite,
 `∫_0^∞ e^{-δ/(4π)} δ^{(2-d)/2 - 1} (δ/q)^{d/(2q)} dδ < ∞` as `(2-d)/2 + d/(2q) > 0`). -/
