@@ -583,8 +583,11 @@ theorem isProgressive_comp_path_of_measurable {G : Rd d → Rd d} (hG : Measurab
 `1_{u ≤ τ_R} H(u)`, a piecewise function on the set of `measurableSet_le_exitTime_prod`. -/
 theorem isProgressive_stoppedIntegrand_of {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) (R : ℝ) : IsProgressive (stoppedIntegrand H R) := by
-  have := @measurableSet_le_exitTime_prod
-  sorry
+  intro r hr
+  let _ : MeasurableSpace (Icc (0 : ℝ) r × CanonicalWienerSpace d T) :=
+    MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)
+  unfold stoppedIntegrand
+  exact Measurable.ite (measurableSet_le_exitTime_prod R hr) (hH r hr) measurable_const
 
 /-- **Subgoal** (P53.C, the stopped integrand is progressive): for Borel `G`,
 `(u, ω) ↦ 1_{u ≤ τ_R} G(B(u))` is progressive. Needs the stopping time property of the first exit
