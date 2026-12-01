@@ -400,9 +400,28 @@ theorem besselCapacity_iUnion_exceptional_le {u : ℕ → Rd d → ℝ} (hm : �
     besselCapacity d 1 2 (⋃ j, {x | ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + J)) <
       BesselSpace.nonnegPotential d 1 (fun y => |u (j + J) y|) x}) ≤
       ∑' j, (1 / 4 : ℝ≥0∞) ^ (j + J) := by
-  have := @iUnion_le
-  have := @theorem_2_9.besselCapacity_superlevel_le
-  sorry
+  refine (iUnion_le 1 2 _).trans (ENNReal.tsum_le_tsum fun j => ?_)
+  set k := j + J
+  have hsl := theorem_2_9.besselCapacity_superlevel_le (d := d) one_ne_zero
+    (by norm_num : (1 : ℝ) < 2) (hm k).abs (fun y => abs_nonneg (u k y))
+    (by positivity : (0 : ℝ) < (1 / 2) ^ k)
+  rw [ENNReal.ofReal_ofNat] at hsl
+  refine hsl.trans ?_
+  have h4 : ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ (-(2 : ℝ))) = 4 ^ k := by
+    rw [Real.rpow_neg (by positivity), show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_natCast, ← pow_mul, ← inv_pow, show k * 2 = 2 * k by ring, pow_mul]
+    norm_num
+  have hab : eLpNorm (fun y => |u k y|) 2 volume = eLpNorm (u k) 2 volume := by
+    exact eLpNorm_congr_norm_ae (hm k).abs.aestronglyMeasurable (hm k).aestronglyMeasurable
+      (Eventually.of_forall fun y => by simp [Real.norm_eq_abs])
+  rw [h4, hab]
+  calc (4 : ℝ≥0∞) ^ k * eLpNorm (u k) 2 volume ^ (2 : ℝ)
+      ≤ 4 ^ k * ((1 / 4 : ℝ≥0∞) ^ k) ^ (2 : ℝ) := by gcongr; exact hu k
+    _ = (1 / 4 : ℝ≥0∞) ^ k := by
+      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, ENNReal.rpow_natCast, sq,
+        ← mul_assoc, ← mul_pow]
+      rw [show (4 : ℝ≥0∞) * (1 / 4) = 1 by
+        rw [one_div, ENNReal.mul_inv_cancel (by norm_num) (by norm_num)], one_pow, one_mul]
 
 /-- **Subgoal** (P1.2k; the limit is admissible off the exceptional set): with `h_{n_j} → g` as
 in P1.2g, every `x ∈ ⋃ A_n` outside `⋃_{j ≥ J} E_j` has `g_1 ⋆ g(x) ≥ 1`
