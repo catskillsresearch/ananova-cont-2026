@@ -1628,14 +1628,21 @@ theorem exists_grad_memLp_two_loc {d : ℕ} {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ
     {F : Rd d → ℝ} (hF : MemW2PlusS s p F) (hcond : (d : ℝ) * (1 / p - 1 / 2) < 1 + s) :
     ∃ G : Rd d → Rd d, IsWeakGradient F G ∧ ∀ i, ∀ K : Set (Rd d), IsCompact K →
       MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
-  have := @exists_weakGradient
-  have := @memW_one_of_memW_two
-  have := @memLp_restrict_of_memLp
-  have := @memLp_restrict_mono_exponent
-  have := @grad_memLp_two_loc_case_a
-  have := @grad_memLp_two_loc_case_b
-  have := @grad_memLp_two_loc_dim_one
-  sorry
+  obtain ⟨G, hG, hGp⟩ := exists_weakGradient (memW_one_of_memW_two hF.1)
+  refine ⟨G, hG, fun i => ?_⟩
+  rcases le_or_gt 2 p with hp2 | hp2
+  · -- `p ≥ 2`: Hölder on compact sets
+    intro K hK
+    refine memLp_restrict_mono_exponent ?_ hK (memLp_restrict_of_memLp (hGp i) K)
+    rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num]
+    exact ENNReal.ofReal_le_ofReal hp2
+  rcases Nat.lt_or_ge d 2 with hd | hd
+  · interval_cases d
+    · exact i.elim0
+    · exact grad_memLp_two_loc_dim_one hp hF hG i
+  rcases le_or_gt (1 / p - 1 / 2) (1 / (d : ℝ)) with hcase | hcase
+  · exact grad_memLp_two_loc_case_a hd hs hp hp2 hcase hF hG i
+  · exact grad_memLp_two_loc_case_b hd hs hp hcase hcond hF hG i
 
 /-! ### S8. `F ∈ L²_loc` -/
 

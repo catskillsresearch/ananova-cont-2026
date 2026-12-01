@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T15:16:21Z  
-**`sorry` occurrences:** 58 · 29 open · 39 blocked · 1091 done + 15 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 29, 'provisional': 5, 'done': 1013} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T15:16:45Z  
+**`sorry` occurrences:** 57 · 29 open · 38 blocked · 1092 done + 15 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 9, 'provisional': 10, 'done': 78} · subgoals {'open': 28, 'blocked': 29, 'provisional': 5, 'done': 1014} · 9 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,7 +23,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-_None._
+| Module | Paper | `sorry` | Holes |
+|---|---|---|---|
+| `Main.Remark54Sufficient` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -784,7 +786,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded` | subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx` | subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff` | subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set | 0 |
-| open | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` | subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 | 1 |
+| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` | subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx` | subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient` | subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components | 0 |
 | done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a` | subgoal of Remark 5.4 sufficient, S6.1: case (a | 0 |
@@ -1216,10 +1218,10 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | blocked | `Main.Proposition53Assembly` |  | 13 | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le`, `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit`, `Main.Proposition53Proof`, `Main.Theorem52` |
 | blocked | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 1 | `Appendix.LemmaB1`, `Main.ItoL2Theory`, `Main.Proposition53Proof::proposition_5_3.exists_polar_E1`, `Main.Theorem52PathSteps` |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
-| provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54Sufficient`, `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
+| provisional | `Main.Remark54` | Remark 5.4 | 0 | `Main.Remark54Sufficient` |
 | done | `Main.Remark54DimOne` |  | 0 |  |
 | done | `Main.Remark54NotImplied` |  | 0 |  |
-| blocked | `Main.Remark54Sufficient` |  | 1 | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` |
+| open | `Main.Remark54Sufficient` |  | 0 |  |
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
