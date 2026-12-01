@@ -8357,7 +8357,98 @@ theorem bessel_norm_succ_le {d : ℕ} {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1
     ∃ C : ℝ≥0, 0 < C ∧ ∀ F : Rd d → ℝ, MemW (k + 1) (ENNReal.ofReal p) F →
       BesselSpace.norm ((k + 1 : ℕ) : ℝ) (ENNReal.ofReal p) F ≤
         C * MemW.norm (k + 1) (ENNReal.ofReal p) F := by
-  sorry
+  obtain ⟨C₁, C₂, hC₁, -, hih⟩ := ih
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hcast : ((k + 1 : ℕ) : ℝ) = 1 + k := by push_cast; ring
+  have hcongr : ∀ {G G' : Rd d → ℝ}, G =ᵐ[volume] G' →
+      BesselSpace.potential d 1 G = BesselSpace.potential d 1 G' := fun {G G'} h => by
+    funext x
+    simp only [BesselSpace.potential, one_ne_zero, ite_false]
+    exact integral_congr_ae (h.mono fun y hy => by simp only [hy])
+  obtain ⟨C3, -, h63⟩ := memW_norm_succ_equiv (d := d) k hp1
+  obtain ⟨CR, hCR⟩ := rieszStein_bound (d := d) hp
+  refine ⟨C₁ + CR * C₁ * C3, lt_of_lt_of_le hC₁ le_self_add, fun F hF => ?_⟩
+  set N := MemW.norm (k + 1) (ENNReal.ofReal p) F with hN
+  obtain ⟨hF1, hder⟩ := (memW_succ_iff hp1).1 hF
+  choose D hD hDk using hder
+  have hFk : MemW k (ENNReal.ofReal p) F := ⟨hF1.1, fun α hα => hF.2 α (by omega)⟩
+  -- `F = g_k ⋆ f_0`, `∂_j F = g_k ⋆ h_j` (induction hypothesis, finite norms)
+  obtain ⟨f0, hf0, hF0⟩ := exists_rep_of_norm_lt_top ((hih F hFk).1.trans_lt
+    (ENNReal.mul_lt_top ENNReal.coe_lt_top (memW_norm_lt_top hFk)))
+  choose h hh hDh using fun j => exists_rep_of_norm_lt_top ((hih _ (hDk j)).1.trans_lt
+    (ENNReal.mul_lt_top ENNReal.coe_lt_top (memW_norm_lt_top (hDk j))))
+  have hD' : ∀ j, IsWeakDerivative (Pi.single j 1) F (BesselSpace.potential d k (h j)) :=
+    fun j => by
+      obtain ⟨hl, hgl, hI⟩ := hD j
+      refine ⟨hl, hgl.congr (hDh j), fun φ hφ hφc => ?_⟩
+      rw [hI φ hφ hφc]
+      congr 1
+      exact integral_congr_ae ((hDh j).mono fun y hy => by simp only [hy])
+  -- T5.3: `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T ∂_j F) = g_{k+1} ⋆ w`
+  have hFu := eq_potential_of_memW_one hp hF1 hD'
+  set w : Rd d → ℝ := fun x => BesselSpace.potential d 1 f0 x +
+    ∑ j, rieszTransform d j (steinOperator d (h j)) x with hwdef
+  have hw : MemLp w (ENNReal.ofReal p) :=
+    (memLp_potential one_pos hp1 hf0).add (memLp_finsetSum _ fun j _ => (hCR j _ (hh j)).1)
+  have hsum := potential_add_sum_ae hk0 hp1 (memLp_potential one_pos hp1 hf0)
+    (fun j => (hCR j _ (hh j)).1)
+  have hA : BesselSpace.potential d 1 F =ᵐ[volume]
+      BesselSpace.potential d k (BesselSpace.potential d 1 f0) := by
+    rw [hcongr hF0]
+    exact (potential_potential one_pos hk0 hp1 hf0).trans
+      (by rw [add_comm]; exact (potential_potential hk0 one_pos hp1 hf0).symm)
+  have hB : ∀ j, rieszTransform d j (steinOperator d (BesselSpace.potential d k (h j)))
+      =ᵐ[volume] BesselSpace.potential d k (rieszTransform d j (steinOperator d (h j))) :=
+    fun j => rieszTransform_steinOperator_potential (Fin.pos j) j hk0 hp (hh j)
+  have hu : (fun x => BesselSpace.potential d 1 F x + ∑ j, rieszTransform d j
+      (steinOperator d (BesselSpace.potential d k (h j))) x) =ᵐ[volume]
+        BesselSpace.potential d k w := by
+    filter_upwards [hsum, hA, ae_all_iff.2 hB] with x hx hAx hBx
+    rw [hx, hAx, Finset.sum_congr rfl fun j _ => hBx j]
+  have hrep : F =ᵐ[volume] BesselSpace.potential d ((k + 1 : ℕ) : ℝ) w := by
+    rw [hcast]
+    exact hFu.trans (by rw [hcongr hu]; exact potential_potential one_pos hk0 hp1 hw)
+  rw [norm_potential (by positivity) hp hw hrep]
+  -- `‖w‖_p ≤ ‖f_0‖_p + C ∑_j ‖h_j‖_p` (Young, T6.6d), then T1.7, the induction hypothesis, T6.3
+  have hf0n : eLpNorm (BesselSpace.potential d 1 f0) (ENNReal.ofReal p) volume ≤
+      eLpNorm f0 (ENNReal.ofReal p) volume := by
+    have := BesselSpace.eLpNorm_potential_le one_pos hp1 hf0
+    rwa [eLpNorm_besselKernel one_pos, one_mul] at this
+  have hsfun : (fun x => ∑ j, rieszTransform d j (steinOperator d (h j)) x) =
+      ∑ j, rieszTransform d j (steinOperator d (h j)) := by
+    funext x; simp [Finset.sum_apply]
+  have hSn : eLpNorm (fun x => ∑ j, rieszTransform d j (steinOperator d (h j)) x)
+      (ENNReal.ofReal p) volume ≤ ∑ j, CR * eLpNorm (h j) (ENNReal.ofReal p) volume := by
+    rw [hsfun]
+    refine (eLpNorm_sum_le hp1).trans ?_
+    exact Finset.sum_le_sum fun j _ => (hCR j _ (hh j)).2
+  have hf0B : eLpNorm f0 (ENNReal.ofReal p) volume ≤ C₁ * N := by
+    rw [← norm_potential hk0 hp hf0 hF0]
+    exact (hih F hFk).1.trans (by gcongr; exact memW_norm_le_succ k _ F)
+  have hhB : ∀ j, eLpNorm (h j) (ENNReal.ofReal p) volume ≤
+      C₁ * MemW.norm k (ENNReal.ofReal p) (D j) := fun j => by
+    rw [← norm_potential hk0 hp (hh j) (hDh j)]
+    exact (hih _ (hDk j)).1
+  calc eLpNorm w (ENNReal.ofReal p) volume
+      ≤ eLpNorm (BesselSpace.potential d 1 f0) (ENNReal.ofReal p) volume +
+          eLpNorm (fun x => ∑ j, rieszTransform d j (steinOperator d (h j)) x)
+            (ENNReal.ofReal p) volume :=
+        eLpNorm_add_le (f := BesselSpace.potential d 1 f0)
+          (g := fun x => ∑ j, rieszTransform d j (steinOperator d (h j)) x) hp1
+    _ ≤ C₁ * N + ∑ j, CR * (C₁ * MemW.norm k (ENNReal.ofReal p) (D j)) := by
+        refine add_le_add (hf0n.trans hf0B) (hSn.trans (Finset.sum_le_sum fun j _ => ?_))
+        gcongr
+        exact hhB j
+    _ = C₁ * N + CR * C₁ * ∑ j, MemW.norm k (ENNReal.ofReal p) (D j) := by
+        rw [Finset.mul_sum]
+        congr 1
+        exact Finset.sum_congr rfl fun j _ => by ring
+    _ ≤ C₁ * N + CR * C₁ * (C3 * N) := by
+        gcongr
+        exact le_add_self.trans (h63 F D hD).2
+    _ = ↑(C₁ + CR * C₁ * C3) * N := by push_cast; ring
 
 /-- **Subgoal** (Theorem 2.6, T6.6f: `‖F‖_{W^{k+1,p}} ≲ ‖F‖_{𝓛^p_{k+1}}`. With `F = g_{k+1} ⋆ f`,
 `∂_j F = g_k ⋆ (-R_j T f)` (T4.4, T6.1, uniqueness of weak derivatives), so by T6.3, Young and
