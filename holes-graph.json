@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:23:44Z",
+ "updated": "2026-12-01T05:24:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 146,
+ "sorryCount": 145,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 107,
   "provisional": 17,
-  "done": 857
+  "done": 858
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 94,
   "provisional": 8,
-  "done": 781
+  "done": 782
  },
  "untagged": [],
  "legend": {
@@ -23988,7 +23988,6 @@
    "blockers": [
     "Main.Remark54DimOne",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54NotImplied",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
     "Main.Remark54Sufficient",
@@ -24004,9 +24003,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
-    "memWLoc_of_ac",
     "integral_mul_eq_of_deriv_zero",
     "ae_eq_const_of_deriv_zero",
     "integral_sub_mul_deriv_eq_zero",
@@ -24077,10 +24075,9 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
     "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real",
     "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero",
-    "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac"
+    "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero"
    ],
-   "detail": "7 sorry: memWLoc_of_ac, integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
+   "detail": "6 sorry: integral_mul_eq_of_deriv_zero, ae_eq_const_of_deriv_zero, integral_sub_mul_deriv_eq_zero, exists_weakDeriv_real, exists_ac_of_memWLoc, exists_continuous_rep_of_isWeakDerivative"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const",
@@ -25464,10 +25461,8 @@
    "parentGoal": "Main.Remark54DimOne",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54DimOne.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.dim_one.memWLoc_of_ac"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -25476,16 +25471,15 @@
    "doc": "**Subgoal** (Remark 5.4 dim one, D3.10: (⇐) locally absolutely continuous with `G' ∈ L²_loc` gives `F ∈ W^{1,2}_loc`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac",
-    "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
     "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self",
+    "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc",
     "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq",
     "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
@@ -25493,23 +25487,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 47.0,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "66 tokens; 4 binders; cites 7",
-    "features": {
-     "tokens": 66,
-     "binders": 4,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.dim_one.memWLoc_of_ac — subgoal of Remark 5.4 dim one, D3.10: (⇐ (in Main.Remark54DimOne) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases",
@@ -59792,11 +59770,6 @@
    "kind": "uses"
   },
   {
-   "from": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae",
-   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
    "to": "Main.Remark54DimOne",
    "kind": "subgoal"
@@ -59859,6 +59832,11 @@
   {
    "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
    "to": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff",
+   "to": "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
    "kind": "uses"
   },
   {
@@ -90636,7 +90614,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 18,
+   "T3": 17,
    "T4": 27,
    "T5": 7
   },

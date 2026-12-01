@@ -395,14 +395,14 @@ theorem memWLoc_of_ac (F : Rd 1 → ℝ) (h : ∃ G : ℝ → ℝ, (∀ᵐ v, F 
       (∀ a b, AbsolutelyContinuousOnInterval G a b) ∧
       ∀ a b, MemLp (deriv G) 2 (volume.restrict (Icc a b))) :
     MemWLoc 1 2 F := by
-  have := @isWeakDerivative_deriv_of_ac
-  have := @multiIndex_cases
-  have := @isWeakDerivative_zero_self
-  have := @isWeakDerivative_congr_ae
-  have := @memLp_restrict_compact_of_Icc
-  have := @memLp_restrict_compact_of_ae_eq
-  have := @continuous_of_ac
-  sorry
+  obtain ⟨G, hFG, hG, hG'⟩ := h
+  have hFK := memLp_restrict_compact_of_ae_eq (continuous_of_ac hG) hFG
+  refine ⟨hFK, fun α hα => ?_⟩
+  rcases multiIndex_cases α hα with rfl | rfl
+  · refine ⟨F, isWeakDerivative_zero_self ?_, hFK⟩
+    exact (locallyIntegrable_comp_coord_zero_iff.2
+      (continuous_of_ac hG).locallyIntegrable).congr (hFG.mono fun v hv => hv.symm)
+  · exact ⟨_, isWeakDerivative_deriv_of_ac hFG hG hG', memLp_restrict_compact_of_Icc hG'⟩
 
 /-! ### D4. Zero weak derivative (du Bois-Reymond) -/
 
