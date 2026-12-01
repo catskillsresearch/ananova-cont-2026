@@ -1129,6 +1129,7 @@ Bessel.BesselCapacity::besselCapacity.mono -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff
+Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.BesselCapacity::besselCapacity.mono -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.mono
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae -uses-> Bessel.BesselCapacity::besselCapacity.iUnion_le
@@ -1996,6 +1997,7 @@ Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull -uses-> Bes
 Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar -hard-> Bessel.IsBrownianPolar
+Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -hard-> Bessel.IsBrownianPolar
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy -uses-> Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet
 Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero -hard-> Bessel.IsBrownianPolar

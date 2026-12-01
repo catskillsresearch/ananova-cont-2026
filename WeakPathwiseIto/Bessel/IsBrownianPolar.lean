@@ -275,14 +275,14 @@ theorem exists_borel_hull_isBrownianPolar {S : Set (Rd d)}
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no
-proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg.
-**Open divergence:** P4 covers Borel sets. Fukushima's polar sets are contained in (nearly)
-Borel polar sets, whereas Definition 2.8 as formalized uses the outer measure of the hitting
-event for an arbitrary `S`, and we have no proof that such an `S` lies in a Borel polar set. -/
+proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers
+Borel sets; P0 (`exists_borel_hull_isBrownianPolar`) puts any polar `S` inside a Borel polar
+`B`, so Definition 2.8 agrees with Fukushima's notion, and `S ⊆ B` with `B` null finishes. -/
 theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianPolar d T S) :
     besselCapacity.IsNull d 1 2 S := by
-  have := @isNull_of_isBrownianPolar_of_measurableSet
-  sorry
+  obtain ⟨B, hBm, hSB, hB⟩ := exists_borel_hull_isBrownianPolar h
+  have hBn := isNull_of_isBrownianPolar_of_measurableSet hT hBm hB
+  exact le_antisymm ((besselCapacity.mono hSB).trans hBn.le) bot_le
 
 /-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is
 `(1, 2)`-polar. -/
