@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T09:56:34Z  
-**`sorry` occurrences:** 71 · 29 open · 52 blocked · 1002 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 42, 'provisional': 6, 'done': 924} · 10 file(s) with `sorry`.
+**Updated:** 2026-12-01T09:58:52Z  
+**`sorry` occurrences:** 71 · 29 open · 52 blocked · 1003 done + 16 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 10, 'provisional': 10, 'done': 78} · subgoals {'open': 29, 'blocked': 42, 'provisional': 6, 'done': 925} · 10 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -404,6 +404,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow` | subgoal of Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform` | subgoal of Theorem 2.6, T2.6: weak type `(1,1 | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation` | subgoal of Theorem 2.6, T2.6k, our own argument; the paper cites [Ste70] | 0 |
+| done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_L1` | subgoal of Theorem 2.6, T2.7c, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTruncation_schwartz` | subgoal of Theorem 2.6, T2.6l, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.weak_bound_of_tendsto` | subgoal of Theorem 2.6, T2.6l0, our own argument; the paper cites [Ste70] | 0 |
 | open | `Bessel.Theorem29Steps::theorem_2_9.besselCapacity_maximal_superlevel_le` | subgoal of Theorem 2.9, capacitary weak-type estimate | 1 |

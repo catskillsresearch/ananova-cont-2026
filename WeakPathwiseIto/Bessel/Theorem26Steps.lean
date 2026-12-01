@@ -3890,6 +3890,77 @@ theorem aestronglyMeasurable_rieszTruncation {d : ℕ} (j : Fin d) (r : ℝ) {g 
   exact congrArg _ (heq x).symm
 
 
+/-- **Subgoal** (Theorem 2.6, T2.7c, our own argument; the paper cites [Ste70]): weak type
+`(1,1)` of the truncated Riesz operators on all of `L¹`, uniformly in `r > 0`: T2.6k on the
+cutoffs `g 1_{|g| ≤ N, |y| < N+1}`, dominated convergence (T2.7a) and T2.6l0. -/
+theorem weakType_one_rieszTruncation_L1 {d : ℕ} (hd : 0 < d) (j : Fin d) :
+    ∃ C : ℝ≥0, ∀ r : ℝ, 0 < r → ∀ g : Rd d → ℝ, MemLp g 1 volume → ∀ t : ℝ, 0 < t →
+      ENNReal.ofReal t * volume {x | t < |Real.Gamma (((d : ℝ) + 1) / 2) /
+        Real.pi ^ (((d : ℝ) + 1) / 2) *
+          ∫ z in {z : Rd d | r ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)|} ≤
+        C * eLpNorm g 1 volume := by
+  obtain ⟨C, hC⟩ := weakType_one_rieszTruncation hd j
+  refine ⟨C, fun r hr g hg t ht => ?_⟩
+  set c := Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) with hcdef
+  set K : Rd d → ℝ := fun z => Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) with hK
+  set S : Set (Rd d) := {z : Rd d | r ≤ ‖z‖} with hS
+  set g' := hg.aestronglyMeasurable.mk g with hg'
+  have hg'm : StronglyMeasurable g' := hg.aestronglyMeasurable.stronglyMeasurable_mk
+  have hgg' : g =ᵐ[volume] g' := hg.aestronglyMeasurable.ae_eq_mk
+  have hg'1 : MemLp g' 1 volume := hg.ae_eq hgg'
+  have heq : ∀ x, ∫ z in S, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z) =
+      ∫ z in S, K z * g' (x - z) := by
+    intro x
+    have hmp : MeasurePreserving (fun z : Rd d => x - z) volume volume :=
+      (volume : Measure (Rd d)).measurePreserving_sub_left x
+    have hae : (fun z => g (x - z)) =ᵐ[volume] fun z => g' (x - z) :=
+      hmp.quasiMeasurePreserving.ae_eq_comp hgg'
+    exact integral_congr_ae (ae_restrict_of_ae (hae.mono fun z hz => by simp only [hz, hK]))
+  have hnorm : eLpNorm g 1 volume = eLpNorm g' 1 volume := eLpNorm_congr_ae hgg'
+  simp_rw [heq, hnorm]
+  set B : ℕ → Set (Rd d) := fun N => {y | |g' y| ≤ N} ∩ Metric.ball (0 : Rd d) (N + 1) with hB
+  have hBm : ∀ N, MeasurableSet (B N) := fun N =>
+    (measurableSet_le hg'm.measurable.abs measurable_const).inter measurableSet_ball
+  set gN : ℕ → Rd d → ℝ := fun N => (B N).indicator g' with hgN
+  have hgb : ∀ N, BoundedFiniteSupport (gN N) volume := by
+    intro N
+    refine ⟨memLp_top_of_bound
+      (hg'm.aestronglyMeasurable.indicator (hBm N)) N (Eventually.of_forall fun y => ?_), ?_⟩
+    · by_cases hy : y ∈ B N
+      · rw [hgN]; simp only [indicator_of_mem hy, Real.norm_eq_abs]; exact hy.1
+      · rw [hgN]; simp only [indicator_of_notMem hy, norm_zero]; positivity
+    · exact lt_of_le_of_lt (measure_mono (Set.support_indicator_subset.trans inter_subset_right))
+        (measure_ball_lt_top (x := (0 : Rd d)) (r := N + 1))
+  have hgn : ∀ N, eLpNorm (gN N) 1 volume ≤ eLpNorm g' 1 volume := fun N =>
+    eLpNorm_indicator_le _ (hBm N).nullMeasurableSet
+  refine weak_bound_of_tendsto volume (F := fun N x => c * ∫ z in S, K z * gN N (x - z))
+    (fun x => ?_) (fun N => (hC r hr (gN N) (hgb N) t ht).trans (by gcongr; exact hgn N))
+  refine Tendsto.const_mul c ?_
+  have hint : IntegrableOn (fun z => K z * g' (x - z)) S volume :=
+    integrableOn_rieszTruncation hd j hr (Or.inl hg'1) x
+  refine tendsto_integral_of_dominated_convergence (fun z => ‖K z * g' (x - z)‖)
+    (fun N => ?_) hint.norm (fun N => Eventually.of_forall fun z => ?_)
+    (Eventually.of_forall fun z => ?_)
+  · refine ((measurable_rieszKernel j).aestronglyMeasurable.mul ?_)
+    exact ((hg'm.aestronglyMeasurable.indicator (hBm N)).comp_measurePreserving
+      ((volume : Measure (Rd d)).measurePreserving_sub_left x)).restrict
+  · simp only [hgN, norm_mul]
+    gcongr
+    by_cases hz : x - z ∈ B N
+    · rw [indicator_of_mem hz]
+    · rw [indicator_of_notMem hz, norm_zero]; exact norm_nonneg _
+  · refine tendsto_const_nhds.congr' ?_
+    obtain ⟨N, hN⟩ := exists_nat_gt (max ‖x - z‖ |g' (x - z)|)
+    filter_upwards [eventually_ge_atTop N] with n hn
+    have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
+    have : x - z ∈ B n := by
+      refine ⟨?_, ?_⟩
+      · show |g' (x - z)| ≤ n
+        linarith [le_max_right ‖x - z‖ |g' (x - z)|]
+      · rw [mem_ball_zero_iff]; linarith [le_max_left ‖x - z‖ |g' (x - z)|]
+    simp only [hgN, indicator_of_mem this]
+
+
 /-- **Subgoal** (Theorem 2.6, T2.7: Marcinkiewicz interpolation between T2.6 and T2.5:
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `1 < p ≤ 2` (cf. Carleson's `RealInterpolation`)). -/
 theorem eLpNorm_rieszTransform_le_of_le_two {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ}
