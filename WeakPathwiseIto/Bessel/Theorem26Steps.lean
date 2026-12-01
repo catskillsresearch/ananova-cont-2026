@@ -4050,9 +4050,34 @@ theorem eLpNorm_rieszTransform_le_of_le_two {d : ℕ} (hd : 0 < d) (j : Fin d) {
     ∃ C : ℝ≥0, ∀ f : SchwartzMap (Rd d) ℝ,
       eLpNorm (rieszTransform d j f) (ENNReal.ofReal p) volume ≤
         C * eLpNorm (f : Rd d → ℝ) (ENNReal.ofReal p) volume := by
-  have := @weakType_one_rieszTransform
-  have := @eLpNorm_two_rieszTransform_le
-  sorry
+  rcases hp2.lt_or_eq with hp2 | rfl
+  · obtain ⟨C, hC⟩ := eLpNorm_rieszTruncation_le_of_lt_two hd j hp hp2
+    refine ⟨C, fun f => ?_⟩
+    have hr : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
+    set F : ℕ → Rd d → ℝ := fun n x =>
+      Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | 1 / ((n : ℝ) + 1) ≤ ‖z‖},
+          Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z) with hF
+    have hFm : ∀ n, AEStronglyMeasurable (F n) volume := fun n =>
+      aestronglyMeasurable_rieszTruncation j _ f.continuous.aestronglyMeasurable
+    have hlim : ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (rieszTransform d j f x)) := by
+      intro x
+      obtain ⟨L, hL⟩ := tendsto_rieszTruncation hd j f x
+      have hR : rieszTransform d j f x = L := by
+        rw [rieszTransform]; exact hL.limUnder_eq
+      rw [hR]
+      have hseq : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝[>] 0) :=
+        tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+          tendsto_one_div_add_atTop_nhds_zero_nat (Eventually.of_forall fun n => hr n)
+      exact hL.comp hseq
+    have hRm : AEStronglyMeasurable (rieszTransform d j f) volume :=
+      aestronglyMeasurable_of_tendsto_ae atTop hFm (ae_of_all _ hlim)
+    refine (Lp.eLpNorm_lim_le_liminf_eLpNorm hFm _ hRm (ae_of_all _ hlim)).trans ?_
+    exact liminf_le_of_frequently_le' (Frequently.of_forall fun n =>
+      hC _ (hr n) f (f.memLp _ volume))
+  · refine ⟨1, fun f => ?_⟩
+    rw [ENNReal.ofReal_ofNat, ENNReal.coe_one, one_mul]
+    exact eLpNorm_two_rieszTransform_le hd j f
 
 /-- **Subgoal** (Theorem 2.6, T2.8: duality (T2.3, T2.7 at the conjugate exponent):
 `‖R_j f‖_p ≤ C_p ‖f‖_p` for `2 ≤ p < ∞`). -/
