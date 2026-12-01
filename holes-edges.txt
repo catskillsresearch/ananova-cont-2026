@@ -1302,6 +1302,7 @@ Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> B
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_eq_ofReal_of_lt_top
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.HittingSteps::brownianHitting.nonnegPotential_lt_top_ae
+Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel -uses-> Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -hard-> Bessel.BesselCapacity
 Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential -uses-> Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull
@@ -2880,6 +2881,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -hard-> Bessel.Sec
 Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy
 Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified -uses-> Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation
+Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified -uses-> Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le
 Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_eq -uses-> Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le
 Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le -hard-> Bessel.SecondMoment

@@ -667,7 +667,75 @@ theorem lintegral_conv_mollified_sq_le {ε : ℝ} (hε : 0 < ε) {μ : Measure (
     [IsFiniteMeasure μ] :
     ∫⁻ w, (∫⁻ z, ENNReal.ofReal (besselKernel d 1 (w - z)) * mollified ε μ z) ^ 2 ≤
       ∫⁻ w, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (w - y)) ∂μ) ^ 2 := by
-  sorry
+  set g : Rd d → ℝ≥0∞ := fun v => ENNReal.ofReal (besselKernel d 1 v) with hg
+  have hgm : Measurable g :=
+    (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable
+  set B := Metric.ball (0 : Rd d) ε
+  set c := volume B
+  have hc0 : c ≠ 0 := (Metric.measure_ball_pos volume 0 hε).ne'
+  have hct : c ≠ ⊤ := measure_ball_lt_top.ne
+  set U : Rd d → ℝ≥0∞ := fun x => ∫⁻ y, g (x - y) ∂μ with hU
+  have hUm : Measurable U :=
+    Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d => g (p.1 - p.2))
+      (hgm.comp (measurable_fst.sub measurable_snd))
+  -- the mollified potential is a ball average of translates of `U`
+  have havg : ∀ w, ∫⁻ z, g (w - z) * mollified ε μ z = c⁻¹ * ∫⁻ v in B, U (w - v) := by
+    intro w
+    rw [lintegral_mul_mollified (φ := fun z => g (w - z))
+      (hgm.comp (measurable_const.sub measurable_id))]
+    have htr : ∀ y, ∫⁻ z in Metric.ball y ε, g (w - z) = ∫⁻ v in B, g (w - v - y) := by
+      intro y
+      rw [← lintegral_indicator measurableSet_ball, ← lintegral_indicator measurableSet_ball,
+        ← lintegral_add_right_eq_self _ y]
+      refine lintegral_congr fun v => ?_
+      have : v + y ∈ Metric.ball y ε ↔ v ∈ B := by
+        simp [B, Metric.mem_ball, dist_eq_norm]
+      by_cases hv : v ∈ B
+      · rw [indicator_of_mem (this.2 hv), indicator_of_mem hv, sub_add_eq_sub_sub]
+      · rw [indicator_of_notMem (mt this.1 hv), indicator_of_notMem hv]
+    simp_rw [htr]
+    rw [lintegral_const_mul _ ?_, lintegral_lintegral_swap ?_]
+    · exact (hgm.comp ((measurable_const.sub measurable_snd).sub measurable_fst)).aemeasurable
+    · exact Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d => g (w - p.2 - p.1))
+        (hgm.comp ((measurable_const.sub measurable_snd).sub measurable_fst))
+  -- Jensen (Cauchy–Schwarz) on the ball
+  have hjen : ∀ w, (c⁻¹ * ∫⁻ v in B, U (w - v)) ^ 2 ≤ c⁻¹ * ∫⁻ v in B, U (w - v) ^ 2 := by
+    intro w
+    have hFm : Measurable fun v => U (w - v) := hUm.comp (measurable_const.sub measurable_id)
+    have hpq : (2 : ℝ).HolderConjugate 2 := Real.HolderConjugate.two_two
+    have hCS := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict B) hpq hFm.aemeasurable
+      (measurable_const (a := (1 : ℝ≥0∞))).aemeasurable
+    have hI : ∫⁻ _ in B, (1 : ℝ≥0∞) ^ (2 : ℝ) = c := by simp [c]
+    rw [hI] at hCS
+    have hPZ : (∫⁻ v in B, U (w - v)) ^ 2 ≤ (∫⁻ v in B, U (w - v) ^ 2) * c := by
+      calc (∫⁻ v in B, U (w - v)) ^ 2
+          ≤ ((∫⁻ v in B, U (w - v) ^ (2 : ℝ)) ^ (1 / 2 : ℝ) * c ^ (1 / 2 : ℝ)) ^ 2 := by
+            gcongr; simpa using hCS
+        _ = (∫⁻ v in B, U (w - v) ^ 2) * c := by
+            rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast (c ^ _),
+              ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
+            norm_num
+    calc (c⁻¹ * ∫⁻ v in B, U (w - v)) ^ 2 = c⁻¹ ^ 2 * (∫⁻ v in B, U (w - v)) ^ 2 := mul_pow _ _ _
+      _ ≤ c⁻¹ ^ 2 * ((∫⁻ v in B, U (w - v) ^ 2) * c) := by gcongr
+      _ = c⁻¹ * ∫⁻ v in B, U (w - v) ^ 2 := by
+        rw [sq, mul_comm (∫⁻ v in B, U (w - v) ^ 2) c, ← mul_assoc, mul_assoc c⁻¹ c⁻¹ c,
+          ENNReal.inv_mul_cancel hc0 hct, mul_one]
+  calc ∫⁻ w, (∫⁻ z, g (w - z) * mollified ε μ z) ^ 2
+      ≤ ∫⁻ w, c⁻¹ * ∫⁻ v in B, U (w - v) ^ 2 := lintegral_mono fun w => by
+        rw [havg]; exact hjen w
+    _ = c⁻¹ * ∫⁻ v in B, ∫⁻ w, U (w - v) ^ 2 := by
+        rw [lintegral_const_mul _ ?_, lintegral_lintegral_swap ?_]
+        · exact ((hUm.comp (measurable_fst.sub measurable_snd)).pow_const 2).aemeasurable
+        · exact Measurable.lintegral_prod_right' (f := fun p : Rd d × Rd d => U (p.1 - p.2) ^ 2)
+            ((hUm.comp (measurable_fst.sub measurable_snd)).pow_const 2)
+    _ = c⁻¹ * ∫⁻ v in B, ∫⁻ w, U w ^ 2 := by
+        congr 1; refine lintegral_congr fun v => ?_
+        exact lintegral_sub_right_eq_self (fun w => U w ^ 2) v
+    _ = ∫⁻ w, U w ^ 2 := by
+        rw [setLIntegral_const]
+        change c⁻¹ * (_ * c) = _
+        rw [mul_comm _ c, ← mul_assoc, ENNReal.inv_mul_cancel hc0 hct, one_mul]
+
 
 /-- **Subgoal** (P3.4; MP5; second moment): for `0 < s < T`, `𝔼_x Z_ε²` is bounded uniformly in
 `ε > 0` by a finite multiple of the energy. Sketch: P3.4b; the truncated Green kernel is
