@@ -102,6 +102,8 @@ VERIFIED: set[str] = {
     "Bessel.IsBrownianPolar",
     "Appendix.LemmaB1Steps",
     "Appendix.LemmaB1",
+    "Main.Theorem52Steps",
+    "Main.Theorem52PathSteps",
     "Bessel.Theorem26",
     "Bessel.BesselCapacity",
     "Sobolev.Lemma22",

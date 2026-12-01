@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01T23:10:28Z",
+ "updated": "2026-12-01T23:11:08Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 21,
  "counts": {
   "open": 14,
   "blocked": 11,
-  "provisional": 6,
-  "done": 1325
+  "provisional": 4,
+  "done": 1327
  },
  "goalCounts": {
   "open": 1,
   "blocked": 3,
-  "provisional": 5,
-  "done": 92
+  "provisional": 3,
+  "done": 94
  },
  "subgoalCounts": {
   "open": 13,
@@ -25129,7 +25129,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "provisional",
+   "status": "open",
    "deps": [
     "Main.DoobL2",
     "Main.IsL2ItoIntegral",
@@ -25207,10 +25207,8 @@
     "Main.Proposition53Steps",
     "Main.Theorem52PathSteps"
    ],
-   "blockers": [
-    "Main.Theorem52PathSteps"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add",
@@ -28991,8 +28989,7 @@
    ],
    "blockers": [
     "Main.ItoL2Theory",
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-    "Main.Theorem52PathSteps"
+    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1"
    ],
    "detail": "1 sorry: exists_polar_E1"
   },
@@ -29868,8 +29865,7 @@
     "Sobolev.MemWLoc"
    ],
    "blockers": [
-    "Main.ItoL2Theory",
-    "Main.Theorem52PathSteps"
+    "Main.ItoL2Theory"
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -38612,9 +38608,7 @@
     "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier"
    ],
    "blockers": [
-    "Appendix.LemmaB2",
-    "Main.Theorem52PathSteps",
-    "Main.Theorem52Steps"
+    "Appendix.LemmaB2"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -39434,9 +39428,9 @@
     "theorem": 25
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB1",
     "Appendix.PotentialProfile",
@@ -39480,10 +39474,8 @@
     "Sobolev.MemW",
     "Sobolev.Theorem21Second"
    ],
-   "blockers": [
-    "Main.Theorem52Steps"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem",
@@ -40585,9 +40577,9 @@
     "theorem": 29
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Basic.ContDiffBounded",
     "Basic.SmoothHessian",
@@ -40635,7 +40627,7 @@
     "Sobolev.Theorem21Second"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le",
