@@ -9,6 +9,7 @@ public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Sobolev.MemW
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Sobolev.Theorem21First
+public import Carleson.TwoSidedCarleson.WeakCalderonZygmund
 
 /-! # Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition
 
@@ -38,6 +39,11 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal RealInnerProductSpace FourierTransform SchwartzMap
+
+/- Importing Carleson's `WeakCalderonZygmund` (used for T2.6) brings the instance
+`InnerProductSpace.DoublingMeasure`, whose `MeasureSpace` projection would otherwise be picked for
+`volume` on `ℝ^d` (the two are definitionally equal); keep Mathlib's instance preferred. -/
+attribute [instance high] measureSpaceOfInnerProductSpace
 
 namespace WeakPathwiseIto
 
@@ -1979,7 +1985,7 @@ theorem lintegral_ball_compl_shell_le {d : ℕ} {R : ℝ} (w : Rd d) (hw : ‖w�
     · rw [indicator_of_notMem hyw]; exact bot_le
   refine (setLIntegral_mono' measurableSet_ball hpt).trans ?_
   rw [lintegral_indicator_const measurableSet_ball.compl, Measure.restrict_apply
-      measurableSet_ball.compl, inter_comm, ← sdiff_eq,
+      measurableSet_ball.compl, inter_comm, ← Set.sdiff_eq,
     measure_sdiff hsub measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne,
     hball _ hR, hball _ hρ, ← ENNReal.ofReal_sub _ (by positivity),
     ← ENNReal.ofReal_mul (by positivity)]
@@ -2279,7 +2285,7 @@ theorem lintegral_compl_ball_shell_le {d : ℕ} {R : ℝ} (hR : 0 < R) (w : Rd d
     · rw [indicator_of_notMem hyw]; exact bot_le
   refine (setLIntegral_mono' measurableSet_ball.compl hpt).trans ?_
   rw [lintegral_indicator_const measurableSet_ball, Measure.restrict_apply measurableSet_ball,
-    ← sdiff_eq, measure_sdiff hsub measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne,
+    ← Set.sdiff_eq, measure_sdiff hsub measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne,
     hball _ hRw, hball _ hR, ← ENNReal.ofReal_sub _ (by positivity),
     ← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
@@ -3382,6 +3388,28 @@ theorem abs_rieszKernel_sub_le {d : ℕ} (hd : 0 < d) (j : Fin d) :
   rw [← Real.norm_eq_abs]
   calc _ ≤ _ := this
     _ = _ := by ring
+
+
+/-- **Subgoal** (Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70]): the Carleson
+volume function on `ℝ^d` is `vol(x, y) = V |x - y|^d` with `V = |B(0, 1)| > 0` (Haar scaling of
+balls); used to match the Riesz kernel bounds with Carleson's `IsTwoSidedKernel` form. -/
+theorem vol_eq_mul_dist_pow {d : ℕ} (hd : 0 < d) :
+    ∃ V : ℝ, 0 < V ∧ ∀ x y : Rd d,
+      vol x y = ENNReal.ofReal (V * dist x y ^ d) ∧ Real.vol x y = V * dist x y ^ d := by
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  set V := volume.real (Metric.ball (0 : Rd d) 1) with hV
+  have hVpos : 0 < V := by
+    rw [hV, measureReal_def]
+    exact ENNReal.toReal_pos (Metric.measure_ball_pos _ _ one_pos).ne' measure_ball_lt_top.ne
+  refine ⟨V, hVpos, fun x y => ?_⟩
+  have h1 : vol x y = ENNReal.ofReal (V * dist x y ^ d) := by
+    have hf : ENNReal.ofReal (dist x y ^ Module.finrank ℝ (Rd d)) =
+        ENNReal.ofReal (dist x y ^ d) := by rw [finrank_euclideanSpace_fin]
+    rw [vol, Measure.addHaar_ball _ _ dist_nonneg, hf, hV, measureReal_def,
+      ENNReal.ofReal_mul' (by positivity), ENNReal.ofReal_toReal
+        measure_ball_lt_top.ne, mul_comm]
+  refine ⟨h1, ?_⟩
+  rw [Real.vol, measureReal_def, ← vol, h1, ENNReal.toReal_ofReal (by positivity)]
 
 
 /-- **Subgoal** (Theorem 2.6, T2.6: weak type `(1,1)` of `R_j` (Calderón–Zygmund decomposition,

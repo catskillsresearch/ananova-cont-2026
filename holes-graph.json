@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T09:22:23Z",
+ "updated": "2026-12-01T09:30:57Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 72,
  "counts": {
   "open": 29,
   "blocked": 53,
   "provisional": 16,
-  "done": 992
+  "done": 993
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 29,
   "blocked": 43,
   "provisional": 6,
-  "done": 914
+  "done": 915
  },
  "untagged": [],
  "legend": {
@@ -8538,7 +8538,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 170
+    "theorem": 171
    },
    "paperGoal": false,
    "verified": false,
@@ -8719,6 +8719,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_rieszTruncation",
     "Bessel.Theorem26Steps::theorem_2_6.tendsto_riesz_ball_sub",
     "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+    "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
     "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
     "Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le",
     "Sobolev.MemW",
@@ -14977,6 +14978,39 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.testDeriv_add_single — subgoal of Theorem 2.6, T6.2 helper, commuting test derivatives (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "label": "vol_eq_mul_dist_pow",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70]): the Carleson volume function on `ℝ^d` is `vol(x, y) = V |x - y|^d` with `V = |B(0, 1)| > 0` (Haar scaling of balls); used to match the Riesz kernel bounds with Carleson's `IsTwoSidedKernel` form.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.vol_eq_mul_dist_pow — subgoal of Theorem 2.6, T2.6h, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -47445,6 +47479,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -52372,6 +52411,11 @@
    "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -74910,6 +74954,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -78790,6 +78839,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "hard"
   },
@@ -81236,6 +81290,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
    "kind": "hard"
   },
   {
@@ -83980,6 +84039,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift"
   },
   {
+   "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow"
+  },
+  {
    "from": "Bessel.BesselSpace::BesselSpace.aestronglyMeasurable_potential",
    "to": "Bessel.BesselSpace::BesselSpace.eLpNorm_potential_le"
   },
@@ -85666,6 +85729,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.testDeriv_add_single",
    "to": "Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_of_add_single"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow",
+   "to": "Bessel.Theorem26Steps"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
@@ -92889,6 +92956,10 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.bump"
   },
   {
@@ -93534,6 +93605,10 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.tendsto_lintegral_compl_ball_shift"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.vol_eq_mul_dist_pow"
   },
   {
    "from": "Sobolev.WeakDerivativeBasic",
