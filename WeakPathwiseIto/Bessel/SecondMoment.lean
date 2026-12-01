@@ -437,7 +437,19 @@ theorem measurable_B_uncurry (hT : 0 ≤ T) :
 theorem lintegral_Ioo_heatKernel_sub_le {t : ℝ} (ht : 0 ≤ t) (w : Rd d) :
     ∫⁻ u in Ioo t T, ENNReal.ofReal (heatKernel d (u - t) w) ≤
       ∫⁻ r in Ioo (0 : ℝ) T, ENNReal.ofReal (heatKernel d r w) := by
-  sorry
+  set g : ℝ → ℝ≥0∞ := fun r => ENNReal.ofReal (heatKernel d r w)
+  have hg : Measurable g :=
+    ENNReal.measurable_ofReal.comp (by unfold heatKernel; fun_prop)
+  rw [← lintegral_indicator measurableSet_Ioo, ← lintegral_indicator measurableSet_Ioo]
+  calc ∫⁻ u, (Ioo t T).indicator (fun u => g (u - t)) u
+      ≤ ∫⁻ u, (Ioo (0 : ℝ) T).indicator g (u - t) := by
+        refine lintegral_mono fun u => ?_
+        by_cases hu : u ∈ Ioo t T
+        · have : u - t ∈ Ioo (0 : ℝ) T := ⟨by linarith [hu.1], by linarith [hu.2]⟩
+          simp [indicator, hu, this]
+        · simp [indicator, hu]
+    _ = _ := lintegral_sub_right_eq_self _ t
+
 
 /-- **Subgoal** (P3.4b3; MP4; P3.2b, M2, P3.1b): for `0 < s ≤ t < u ≤ T`,
 `𝔼_x[f(B_t) f(B_u)] ≤ (2πs)^{-d/2} ∫ f(z) ∫ f(z') p_{u-t}(z' - z) dz' dz`. -/
