@@ -4127,7 +4127,6 @@ Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl -ha
 Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded
 Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp -hard-> Main.Remark54Sufficient
-Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
@@ -4151,6 +4150,7 @@ Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent -use
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp -hard-> Main.Remark54Sufficient
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc
+Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le
 Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one -hard-> Main.Remark54Sufficient
@@ -7952,6 +7952,7 @@ Sobolev.WeakDerivativeBasic -hard-> Main.Theorem51Steps::theorem_5_1.tendsto_int
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.iInf_isWeakDerivative_zero
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Bessel.Theorem26Steps::theorem_2_6.isWeakDerivative_mollify
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative
+Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -uses-> Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique
 Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique -hard-> Sobolev.WeakDerivativeBasic

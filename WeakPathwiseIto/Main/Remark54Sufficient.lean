@@ -952,15 +952,24 @@ theorem grad_memLp_two_loc_case_a {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
     (hp : 1 < p) (hp2 : p < 2) (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) {F : Rd d → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
     ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
-  have := @exponents_case_a
-  have := @exists_weakGradient
-  have := @isWeakDerivative_gradient_coord
-  have := @memLp_hessian_coord
-  have := @memW_one_of_memW_two
-  have := @locallyIntegrable_of_memLp
-  have := @memLp_loc_of_weakGradient
-  have := @memLp_restrict_mono_exponent
-  sorry
+  obtain ⟨hW2, H, hH, -⟩ := hF
+  obtain ⟨hpd, h2⟩ := exponents_case_a hd hp hp2 hcase
+  obtain ⟨G', hG', hG'p⟩ := exists_weakGradient (memW_one_of_memW_two hW2)
+  have hfp : MemLp (fun x => Rd.coord i (G x)) (ENNReal.ofReal p) :=
+    (hG'p i).ae_eq (IsWeakDerivative.ae_unique (hG' i) (hG i))
+  set Gi : Rd d → Rd d := fun x => ∑ j, Rd.coord i (H x (Rd.basisVec j)) • Rd.basisVec j
+    with hGi
+  have hc : ∀ x j, Rd.coord j (Gi x) = Rd.coord i (H x (Rd.basisVec j)) := fun x j => by
+    simp [hGi, Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
+  have hGiw : IsWeakGradient (fun x => Rd.coord i (G x)) Gi := fun j => by
+    simp only [hc]; exact isWeakDerivative_gradient_coord hG hH i j
+  have h := memLp_loc_of_weakGradient hp.le hpd (fun K _ => memLp_restrict_of_memLp hfp K) hGiw
+    fun j K _ => by
+      simp only [hc]; exact memLp_restrict_of_memLp (memLp_hessian_coord hW2 hH i j) K
+  intro K hK
+  refine memLp_restrict_mono_exponent ?_ hK (h K hK)
+  rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num]
+  exact ENNReal.ofReal_le_ofReal h2
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.2: case (b), `d ≥ 2`: `∂_j ∂_i F ∈ W^{s,p} ⊂ L^r`
 (S4.8), `∂_i F ∈ L^r_loc`, then GNS (S5.7) gives `∂_i F ∈ L^{dr/(d-r)}_loc ⊂ L²_loc`). -/
