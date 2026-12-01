@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:46:35Z",
+ "updated": "2026-12-01T12:47:33Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 82,
+ "sorryCount": 81,
  "counts": {
   "open": 43,
-  "blocked": 49,
+  "blocked": 48,
   "provisional": 15,
-  "done": 1058
+  "done": 1059
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 43,
-  "blocked": 39,
+  "blocked": 38,
   "provisional": 5,
-  "done": 980
+  "done": 981
  },
  "untagged": [],
  "legend": {
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 45 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 44 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 45,
+     "deep": 44,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 46 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 45 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 46,
+     "deep": 45,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 48 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 47 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 48,
+     "deep": 47,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 50 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 49 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 50,
+     "deep": 49,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,7 +2912,7 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 25,
+   "sorryCount": 24,
    "holes": [
     "hausdorff_null_of_two_p",
     "besselKernel_conv_eq_of_ne",
@@ -2930,7 +2930,6 @@
     "lintegral_le_of_mem_support_of_isMin",
     "exists_equilibrium",
     "besselCapacity_one_two_le_two_one",
-    "eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq",
     "exists_test_functions_cauchy",
     "exists_fast_limit",
     "besselCapacity_exceptional_le",
@@ -3017,7 +3016,6 @@
     "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne",
     "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
-    "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq",
     "Bessel.BesselCapacity::besselCapacity.energy_le_liminf",
     "Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin",
     "Bessel.BesselCapacity::besselCapacity.exists_cone_partition",
@@ -3037,7 +3035,7 @@
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae",
     "Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional"
    ],
-   "detail": "25 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, besselKernel_le_of_norm_le, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, exists_tendsto_probabilityMeasure_of_isCompact, energy_le_liminf, exists_probabilityMeasure_energy_lt_top, energy_le_lintegral_of_isMin, le_lintegral_ae_of_isMin, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq, exists_test_functions_cauchy, exists_fast_limit, besselCapacity_exceptional_le, one_le_potential_of_not_mem_exceptional, besselCapacity_one_two_iUnion_of_monotone, exists_isOpen_superset_of_isNull_two_one, exists_exhaustion, IsNull.one_two_of_two_p"
+   "detail": "24 sorry: hausdorff_null_of_two_p, besselKernel_conv_eq_of_ne, mass_le_mul_besselCapacity_two_one, besselKernel_le_of_norm_le, lintegral_besselKernel_reflect_le, exists_cone_partition, lintegral_potential_le_of_le_on_support, one_le_lintegral_besselKernel_of_ae, exists_tendsto_probabilityMeasure_of_isCompact, energy_le_liminf, exists_probabilityMeasure_energy_lt_top, energy_le_lintegral_of_isMin, le_lintegral_ae_of_isMin, lintegral_le_of_mem_support_of_isMin, exists_equilibrium, besselCapacity_one_two_le_two_one, exists_test_functions_cauchy, exists_fast_limit, besselCapacity_exceptional_le, one_le_potential_of_not_mem_exceptional, besselCapacity_one_two_iUnion_of_monotone, exists_isOpen_superset_of_isNull_two_one, exists_exhaustion, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3304,15 +3302,15 @@
    ],
    "detail": "sorry: besselCapacity.besselCapacity_one_two_iUnion_of_monotone — subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 22.0,
+    "score": 20.5,
     "tier": "T2",
     "tierName": "easy",
-    "reason": "39 tokens; 2 binders; cites 4; 1 more unfinished underneath; looks like bookkeeping",
+    "reason": "39 tokens; 2 binders; cites 4; looks like bookkeeping",
     "features": {
      "tokens": 39,
      "binders": 2,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -3664,10 +3662,8 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3676,34 +3672,18 @@
    "doc": "**Subgoal** (Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264), in midpoint form: `‖u - v‖_2² + 4 ‖(u + v)/2‖_2² = 2 ‖u‖_2² + 2 ‖v‖_2²`. Sketch: integrate the pointwise identity `(a - b)² + 4((a + b)/2)² = 2a² + 2b²`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq — subgoal of Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 24.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "79 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 79,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq — subgoal of Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264 (in Bessel.BesselCapacity) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.energy_le_liminf",
@@ -4376,16 +4356,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [
-    "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq"
-   ],
+   "blockers": [],
    "detail": "sorry: besselCapacity.exists_test_functions_cauchy — subgoal of Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 48.7,
@@ -22996,12 +22974,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 52 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 51 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 52,
+     "deep": 51,
      "heavy": [
       "Itô integral"
      ],
@@ -24368,12 +24346,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 46 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 45 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 46,
+     "deep": 45,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -48585,6 +48563,11 @@
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq",
+   "kind": "uses"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
@@ -88536,6 +88519,10 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
+   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq",
    "to": "Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low"
   },
   {
@@ -88817,10 +88804,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -89849,10 +89832,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -99678,15 +99657,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 8,
-   "T3": 14,
+   "T2": 7,
+   "T3": 15,
    "T4": 18,
    "T5": 3
   },
   "blocked": {
    "T1": 0,
    "T2": 2,
-   "T3": 10,
+   "T3": 9,
    "T4": 13,
    "T5": 14
   }

@@ -1120,7 +1120,29 @@ theorem eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq {u v : Rd d → ℝ} (hu
     eLpNorm (u - v) 2 volume ^ (2 : ℝ) +
         4 * eLpNorm (fun x => (u x + v x) / 2) 2 volume ^ (2 : ℝ) =
       2 * eLpNorm u 2 volume ^ (2 : ℝ) + 2 * eLpNorm v 2 volume ^ (2 : ℝ) := by
-  sorry
+  have e : ∀ w : Rd d → ℝ, Measurable w →
+      eLpNorm w 2 volume ^ (2 : ℝ) = ∫⁻ y, ENNReal.ofReal (w y ^ 2) := by
+    intro w hw
+    have := eLpNorm_rpow_eq (p := 2) (by norm_num) hw
+    rw [ENNReal.toReal_ofNat] at this
+    rw [this]
+    refine lintegral_congr fun y => ?_
+    rw [Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num),
+      Real.rpow_two, sq_abs]
+  have hm : ∀ w : Rd d → ℝ, Measurable w → Measurable fun y => ENNReal.ofReal (w y ^ 2) :=
+    fun w hw => (hw.pow_const 2).ennreal_ofReal
+  rw [e _ (hu.sub hv), e (fun x => (u x + v x) / 2) ((hu.add hv).div_const 2), e _ hu, e _ hv,
+    ← lintegral_const_mul _ (hm (fun x => (u x + v x) / 2) ((hu.add hv).div_const 2)),
+    ← lintegral_const_mul _ (hm _ hu), ← lintegral_const_mul _ (hm _ hv),
+    ← lintegral_add_left (hm _ (hu.sub hv)), ← lintegral_add_left ((hm _ hu).const_mul _)]
+  refine lintegral_congr fun y => ?_
+  rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by simp, show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp,
+    ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_mul (by norm_num),
+    ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  congr 1
+  simp only [Pi.sub_apply]
+  ring
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970
 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form): along increasing
