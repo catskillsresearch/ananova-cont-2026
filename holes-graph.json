@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T16:31:35Z",
+ "updated": "2026-12-01T16:33:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 58,
+ "sorryCount": 57,
  "counts": {
-  "open": 29,
+  "open": 28,
   "blocked": 38,
-  "provisional": 16,
+  "provisional": 17,
   "done": 1100
  },
  "goalCounts": {
@@ -15,9 +15,9 @@
   "done": 80
  },
  "subgoalCounts": {
-  "open": 29,
+  "open": 28,
   "blocked": 29,
-  "provisional": 7,
+  "provisional": 8,
   "done": 1020
  },
  "untagged": [],
@@ -1600,12 +1600,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 6; 26 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 6; 25 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 6,
-     "deep": 26,
+     "deep": 25,
      "heavy": [
       "AM71"
      ],
@@ -1904,12 +1904,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 27 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 26 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 27,
+     "deep": 26,
      "heavy": [
       "estimate (3"
      ],
@@ -1969,12 +1969,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 29 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 28 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2261,12 +2261,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 6; 31 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 6; 30 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 6,
-     "deep": 31,
+     "deep": 30,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -2912,11 +2912,10 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": "Definition 2.7",
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 6,
+   "sorryCount": 5,
    "holes": [
     "hausdorff_null_of_two_p",
     "lintegral_ball_besselKernel_le",
-    "besselKernel_le_mul_of_norm_le_two_mul",
     "besselKernel_le_mul_of_one_le_norm",
     "besselCapacity_one_two_le_two_one",
     "IsNull.one_two_of_two_p"
@@ -3015,7 +3014,7 @@
     "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le",
     "Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae"
    ],
-   "detail": "6 sorry: hausdorff_null_of_two_p, lintegral_ball_besselKernel_le, besselKernel_le_mul_of_norm_le_two_mul, besselKernel_le_mul_of_one_le_norm, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
+   "detail": "5 sorry: hausdorff_null_of_two_p, lintegral_ball_besselKernel_le, besselKernel_le_mul_of_one_le_norm, besselCapacity_one_two_le_two_one, IsNull.one_two_of_two_p"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
@@ -3290,15 +3289,15 @@
    ],
    "detail": "sorry: besselCapacity.besselCapacity_one_two_le_two_one — subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 83.5,
+    "score": 82.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "36 tokens; 2 binders; cites 5; 3 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
+    "reason": "36 tokens; 2 binders; cites 5; 2 more unfinished underneath; heavy: AM71, equilibrium; cites literature/standard",
     "features": {
      "tokens": 36,
      "binders": 2,
      "uses": 5,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "AM71",
       "equilibrium"
@@ -3386,48 +3385,33 @@
    "parentGoal": "Bessel.BesselCapacity",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/BesselCapacity.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.besselKernel_le_mul_of_norm_le_two_mul"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is `Q` with `g_α(y) ≤ Q g_α(w)` whenever `y ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if `|y| ≥ |w|` use S2a; else `g_α(y) |B_{|w|/2}| ≤ ∫_{B_{|w|/2}} g_α ≤ ∫_{B_{|w|}} g_α` (S2a, radial monotonicity) and S3b, with `|B_{|w|/2}| = 2^{-d} |B_1| |w|^d`).",
+   "doc": "**Subgoal** (Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is `Q` with `g_α(y) ≤ Q g_α(w)` whenever `y, w ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if `|y| ≥ |w|` use S2a; else `g_α(y) |B_{|w|/2}| ≤ ∫_{B_{|w|/2}} g_α ≤ ∫_{B_{|w|}} g_α` (S2a, radial monotonicity) and S3b, with `|B_{|w|/2}| = 2^{-d} |B_1| |w|^d`).",
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "provisional",
    "deps": [
+    "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+    "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le",
+    "Bessel.BesselKernel::besselKernel.nonneg",
     "Bessel.BesselSpace",
     "Bessel.NonnegPotential",
     "Bessel.NonnegPotentialBasic"
    ],
-   "blockers": [],
-   "detail": "sorry: besselCapacity.besselKernel_le_mul_of_norm_le_two_mul — subgoal of Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 62.7,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "58 tokens; 2 binders; cites 0; heavy: AM71; cites literature/standard",
-    "features": {
-     "tokens": 58,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "AM71"
-     ],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "blockers": [
+    "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le"
+   ],
+   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: besselCapacity.besselKernel_le_mul_of_norm_le_two_mul — subgoal of Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r (in Bessel.BesselCapacity) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm",
@@ -23206,12 +23190,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 33 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 32 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 33,
+     "deep": 32,
      "heavy": [
       "Itô integral"
      ],
@@ -24578,12 +24562,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 27 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 26 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 27,
+     "deep": 26,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -48664,6 +48648,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
    "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
    "kind": "uses"
   },
@@ -49041,6 +49030,11 @@
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul",
+   "kind": "uses"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le",
@@ -49715,6 +49709,11 @@
   {
    "from": "Bessel.BesselKernel::besselKernel.nonneg",
    "to": "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselKernel::besselKernel.nonneg",
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul",
    "kind": "uses"
   },
   {
@@ -89350,11 +89349,11 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le"
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le"
+   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le",
@@ -89526,7 +89525,7 @@
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le",
-   "to": "Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le"
+   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul"
   },
   {
    "from": "Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le",
@@ -89743,10 +89742,6 @@
   {
    "from": "Bessel.BesselSpace",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le"
-  },
-  {
-   "from": "Bessel.BesselSpace",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul"
   },
   {
    "from": "Bessel.BesselSpace",
@@ -90767,10 +90762,6 @@
   {
    "from": "Bessel.NonnegPotentialBasic",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le"
-  },
-  {
-   "from": "Bessel.NonnegPotentialBasic",
-   "to": "Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul"
   },
   {
    "from": "Bessel.NonnegPotentialBasic",
@@ -100646,7 +100637,7 @@
    "T1": 0,
    "T2": 2,
    "T3": 10,
-   "T4": 17,
+   "T4": 16,
    "T5": 0
   },
   "blocked": {

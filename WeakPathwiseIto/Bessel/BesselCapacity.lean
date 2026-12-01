@@ -1805,13 +1805,70 @@ theorem lintegral_ball_besselKernel_le {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ�
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71]
 Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is
-`Q` with `g_α(y) ≤ Q g_α(w)` whenever `y ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if
+`Q` with `g_α(y) ≤ Q g_α(w)` whenever `y, w ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if
 `|y| ≥ |w|` use S2a; else `g_α(y) |B_{|w|/2}| ≤ ∫_{B_{|w|/2}} g_α ≤ ∫_{B_{|w|}} g_α` (S2a,
 radial monotonicity) and S3b, with `|B_{|w|/2}| = 2^{-d} |B_1| |w|^d`). -/
 theorem besselKernel_le_mul_of_norm_le_two_mul {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ, 0 < Q ∧
-    ∀ y w : Rd d, y ≠ 0 → ‖w‖ ≤ 1 → ‖w‖ ≤ 2 * ‖y‖ →
+    ∀ y w : Rd d, y ≠ 0 → w ≠ 0 → ‖w‖ ≤ 1 → ‖w‖ ≤ 2 * ‖y‖ →
       besselKernel d α y ≤ Q * besselKernel d α w := by
-  sorry
+  obtain ⟨Q₀, hQ₀, hb⟩ := lintegral_ball_besselKernel_le (d := d) hα
+  set B : ℝ≥0∞ := volume (Metric.ball (0 : Rd d) 1) with hB
+  set C : ℝ≥0∞ := Q₀ * ENNReal.ofReal (2 ^ d) * B⁻¹ with hC
+  refine ⟨C.toReal + 1, by positivity, fun y w hy hw hw1 hwy => ?_⟩
+  have hgn : ∀ z, 0 ≤ besselKernel d α z := besselKernel.nonneg hα
+  rcases le_or_gt ‖w‖ ‖y‖ with hle | hlt
+  · -- `|w| ≤ |y|`: radial monotonicity (S2a)
+    calc besselKernel d α y ≤ besselKernel d α w := besselKernel_le_of_norm_le hα hw hle
+      _ ≤ _ := le_mul_of_one_le_left (hgn w) (by linarith [ENNReal.toReal_nonneg (a := C)])
+  -- `|y| < |w| ≤ 2|y|`: average over `B(0, |w|/2)` and S3b
+  have : Nontrivial (Rd d) := ⟨⟨w, 0, hw⟩⟩
+  set R := ‖w‖ with hR
+  have hR0 : 0 < R := norm_pos_iff.2 hw
+  have hB0 : B ≠ 0 := (Metric.measure_ball_pos volume (0 : Rd d) one_pos).ne'
+  have hBt : B ≠ ⊤ := measure_ball_lt_top.ne
+  have hne : ∀ᵐ x : Rd d, x ≠ 0 := by
+    rw [ae_iff]; simp only [not_not, ofPred_eq_eq_singleton]; exact measure_singleton 0
+  have hlow : ENNReal.ofReal (besselKernel d α y) * volume (Metric.ball (0 : Rd d) (R / 2)) ≤
+      ∫⁻ x in Metric.ball 0 R, ENNReal.ofReal (besselKernel d α x) := by
+    calc ENNReal.ofReal (besselKernel d α y) * volume (Metric.ball (0 : Rd d) (R / 2))
+        = ∫⁻ _x in Metric.ball (0 : Rd d) (R / 2), ENNReal.ofReal (besselKernel d α y) := by
+          rw [setLIntegral_const]
+      _ ≤ ∫⁻ x in Metric.ball (0 : Rd d) (R / 2), ENNReal.ofReal (besselKernel d α x) := by
+          refine lintegral_mono_ae ?_
+          filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet,
+            ae_restrict_of_ae hne] with x hx hx0
+          refine ENNReal.ofReal_le_ofReal (besselKernel_le_of_norm_le hα hx0 ?_)
+          rw [Metric.mem_ball, dist_zero_right] at hx
+          linarith
+      _ ≤ _ := lintegral_mono_set (Metric.ball_subset_ball (by linarith))
+  have hvol : volume (Metric.ball (0 : Rd d) (R / 2)) = ENNReal.ofReal ((R / 2) ^ d) * B := by
+    rw [Measure.addHaar_ball_of_pos _ _ (by positivity), finrank_euclideanSpace,
+      Fintype.card_fin]
+  have hkey : ENNReal.ofReal (besselKernel d α y) ≤ C * ENNReal.ofReal (besselKernel d α w) := by
+    have h1 := hlow.trans (hb w hR0 hw1)
+    rw [hvol] at h1
+    have hRd : ENNReal.ofReal (R ^ d) = ENNReal.ofReal (2 ^ d) * ENNReal.ofReal ((R / 2) ^ d) := by
+      rw [← ENNReal.ofReal_mul (by positivity), ← mul_pow]; ring_nf
+    have hpos : ENNReal.ofReal ((R / 2) ^ d) * B ≠ 0 :=
+      mul_ne_zero (by simpa using pow_pos (half_pos hR0) d) hB0
+    have hfin : ENNReal.ofReal ((R / 2) ^ d) * B ≠ ⊤ :=
+      ENNReal.mul_ne_top ENNReal.ofReal_ne_top hBt
+    rw [← ENNReal.le_div_iff_mul_le (Or.inl hpos) (Or.inl hfin)] at h1
+    refine h1.trans (le_of_eq ?_)
+    have hr0 : ENNReal.ofReal ((R / 2) ^ d) ≠ 0 := by simpa using pow_pos (half_pos hR0) d
+    have hrt : ENNReal.ofReal ((R / 2) ^ d) ≠ ⊤ := ENNReal.ofReal_ne_top
+    rw [hRd, hC, ENNReal.div_eq_inv_mul, ENNReal.mul_inv (Or.inl hr0) (Or.inl hrt)]
+    calc (ENNReal.ofReal ((R / 2) ^ d))⁻¹ * B⁻¹ *
+          (Q₀ * (ENNReal.ofReal (2 ^ d) * ENNReal.ofReal ((R / 2) ^ d)) *
+            ENNReal.ofReal (besselKernel d α w))
+        = ((ENNReal.ofReal ((R / 2) ^ d))⁻¹ * ENNReal.ofReal ((R / 2) ^ d)) *
+          (Q₀ * ENNReal.ofReal (2 ^ d) * B⁻¹ * ENNReal.ofReal (besselKernel d α w)) := by ring
+      _ = _ := by rw [ENNReal.inv_mul_cancel hr0 hrt, one_mul]
+  have hCt : C ≠ ⊤ :=
+    ENNReal.mul_ne_top (ENNReal.mul_ne_top hQ₀ ENNReal.ofReal_ne_top) (ENNReal.inv_ne_top.2 hB0)
+  rw [← ENNReal.ofReal_toReal hCt, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg,
+    ENNReal.ofReal_le_ofReal_iff (mul_nonneg ENNReal.toReal_nonneg (hgn w))] at hkey
+  exact hkey.trans (mul_le_mul_of_nonneg_right (by linarith) (hgn w))
 
 /-- **Subgoal** (Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1,
 p. 878, `g_α(x) ~ |x|^{(α-n-1)/2} e^{-|x|}` as `|x| → ∞`, in the ratio form needed for
@@ -1919,7 +1976,7 @@ theorem lintegral_smul_besselKernel_le {α : ℝ} (hα : 0 < α) {Γ : Set (Rd d
       linarith
     have hy0 : w + h ≠ 0 := fun h0 => by rw [h0, norm_zero] at hy; linarith
     rw [hF, ← ENNReal.ofReal_mul hQc.le]
-    exact ENNReal.ofReal_le_ofReal (hc _ _ hy0 hC hy)
+    exact ENNReal.ofReal_le_ofReal (hc _ _ hy0 hw hC hy)
   · -- range `|w| > 1`: `|h| ≤ 1/2`, S3d
     refine (hpt (ENNReal.ofReal Qd) fun h hh => ?_).trans (by gcongr; exact le_add_self)
     have hh' := hball h hh
