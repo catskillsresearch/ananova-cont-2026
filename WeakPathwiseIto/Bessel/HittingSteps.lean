@@ -284,6 +284,97 @@ theorem lintegral_potential_one_sq_schwartz (ψ : SchwartzMap (Rd d) ℝ) :
           ofReal_norm, Lp.enorm_def]
         exact eLpNorm_congr_ae hh2.coeFn_toLp
 
+/-- **Subgoal** (Thm 4.2.1 route, C3.2b; the identity for Schwartz data): for Schwartz `φ`,
+`‖g_1 ⋆ φ‖²_2 + Σ_j ‖g_1 ⋆ ∂_j φ‖²_2 = ‖φ‖²_2`. Sketch: by C3.2a applied to `φ` and to
+`∂_j φ`, whose transform is `2πi ξ_j φ̂` (T4.1j), the left side is
+`∫ m(ξ)² (1 + 4π² Σ_j ξ_j²) |φ̂|² = ∫ |φ̂|²`, which is `‖φ‖²_2` by Plancherel. -/
+theorem plancherel_potential_one_schwartz (φ : SchwartzMap (Rd d) ℝ) :
+    (∫⁻ x, ‖BesselSpace.potential d 1 φ x‖ₑ ^ 2) +
+        ∑ j : Fin d, ∫⁻ x, ‖BesselSpace.potential d 1
+          (fun z => fderiv ℝ φ z (Rd.basisVec j)) x‖ₑ ^ 2 =
+      eLpNorm (φ : Rd d → ℝ) 2 volume ^ 2 := by
+  set φc : SchwartzMap (Rd d) ℂ := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM φ
+  have hφc : (φc : Rd d → ℂ) = fun z => (φ z : ℂ) := rfl
+  set F : Rd d → ℂ := 𝓕 (fun z => (φ z : ℂ)) with hF
+  set s : Rd d → ℝ := fun ξ => (1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ (-(1 / 2 : ℝ)) with hs
+  -- Step 1: (C3.2a) for `φ` and for `∂_j φ`, with `(∂_j φ)^ = 2πi ξ_j φ̂`.
+  have h0 := lintegral_potential_one_sq_schwartz φ
+  have hFc : Continuous F := by
+    rw [hF, ← hφc, ← SchwartzMap.fourier_coe]; exact (𝓕 φc).continuous
+  have hsc : Continuous s := by
+    simp only [hs]
+    exact Continuous.rpow_const (by fun_prop) fun ξ => Or.inl (by positivity)
+  have hj : ∀ j : Fin d, ∫⁻ x, ‖BesselSpace.potential d 1
+      (fun z => fderiv ℝ φ z (Rd.basisVec j)) x‖ₑ ^ 2 =
+      ∫⁻ ξ, ‖((s ξ : ℝ) : ℂ) * (2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * F ξ)‖ₑ ^ 2 := by
+    intro j
+    set ψ : SchwartzMap (Rd d) ℝ := LineDeriv.lineDerivOp (Rd.basisVec j) φ with hψdef
+    have hψ : (fun z => fderiv ℝ φ z (Rd.basisVec j)) = ⇑ψ := by
+      funext z; rw [hψdef, SchwartzMap.lineDerivOp_apply_eq_fderiv]
+    rw [hψ, lintegral_potential_one_sq_schwartz ψ]
+    congr 1
+    funext ξ
+    rw [← hψ, theorem_2_6.fourier_fderiv_basisVec j φ ξ]
+  rw [h0, Finset.sum_congr rfl fun j _ => hj j]
+  -- Step 2: pointwise `|m F|² + Σ_j |m 2πiξ_j F|² = |F|²` since `m² (1 + 4π²|ξ|²) = 1`.
+  have hpt : ∀ ξ, ‖((s ξ : ℝ) : ℂ) * F ξ‖ₑ ^ 2 + ∑ j : Fin d,
+      ‖((s ξ : ℝ) : ℂ) * (2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) * F ξ)‖ₑ ^ 2 =
+      ‖F ξ‖ₑ ^ 2 := by
+    intro ξ
+    have he : ∀ z : ℂ, ‖z‖ₑ ^ 2 = ENNReal.ofReal (‖z‖ ^ 2) := fun z => by
+      rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+    simp only [he]
+    rw [← ENNReal.ofReal_sum_of_nonneg fun j _ => by positivity,
+      ← ENNReal.ofReal_add (by positivity) (Finset.sum_nonneg fun j _ => by positivity)]
+    congr 1
+    set r : ℝ := 1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2 with hr
+    have hr0 : 0 < r := by positivity
+    have hs0 : 0 ≤ s ξ := Real.rpow_nonneg hr0.le _
+    have hsr : s ξ ^ 2 * r = 1 := by
+      simp only [hs]
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hr0.le]
+      norm_num
+      rw [Real.rpow_neg_one, inv_mul_cancel₀ hr0.ne']
+    have hc : ∑ j : Fin d, Rd.coord j ξ ^ 2 = ‖ξ‖ ^ 2 := by
+      rw [EuclideanSpace.norm_sq_eq]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
+    have hn : ∀ j : Fin d, ‖((s ξ : ℝ) : ℂ) * (2 * Real.pi * Complex.I * (Rd.coord j ξ : ℂ) *
+        F ξ)‖ ^ 2 = (s ξ ^ 2 * 4 * Real.pi ^ 2 * ‖F ξ‖ ^ 2) * Rd.coord j ξ ^ 2 := by
+      intro j
+      simp only [norm_mul, Complex.norm_real, Complex.norm_I, Real.norm_eq_abs,
+        abs_of_nonneg hs0, abs_of_pos Real.pi_pos, Complex.norm_ofNat, mul_one]
+      rw [mul_pow, mul_pow, mul_pow, mul_pow, sq_abs]
+      ring
+    rw [Finset.sum_congr rfl fun j _ => hn j, ← Finset.mul_sum, hc]
+    simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
+    rw [hr] at hsr
+    linear_combination (‖F ξ‖ ^ 2) * hsr
+  -- Step 3: integrate, then Plancherel for Schwartz functions.
+  have hmeas : AEMeasurable (fun ξ => ‖((s ξ : ℝ) : ℂ) * F ξ‖ₑ ^ 2) volume := by
+    exact (((Complex.continuous_ofReal.comp hsc).mul hFc).measurable.enorm.pow_const 2).aemeasurable
+  rw [← lintegral_finsetSum' _ fun j _ => ?_, ← lintegral_add_left' hmeas]
+  · simp_rw [hpt]
+    rw [← eLpNorm_two_sq hFc.aestronglyMeasurable]
+    congr 1
+    calc eLpNorm F 2 volume = eLpNorm (φc : Rd d → ℂ) 2 volume := by
+          rw [hF, ← hφc, ← SchwartzMap.fourier_coe,
+            ← eLpNorm_congr_ae ((𝓕 φc : SchwartzMap (Rd d) ℂ).coeFn_toLp 2 volume),
+            ← eLpNorm_congr_ae (φc.coeFn_toLp 2 volume), ← Lp.enorm_def, ← Lp.enorm_def,
+            ← ofReal_norm, ← ofReal_norm, SchwartzMap.norm_fourier_toL2_eq]
+      _ = eLpNorm (φ : Rd d → ℝ) 2 volume :=
+          eLpNorm_congr_norm_ae φc.continuous.aestronglyMeasurable
+            φ.continuous.aestronglyMeasurable
+            (Eventually.of_forall fun x => by rw [hφc, Complex.norm_real])
+  · have hFc : Continuous F := by
+      rw [hF, ← hφc, ← SchwartzMap.fourier_coe]; exact (𝓕 φc).continuous
+    have : Continuous s := by
+      simp only [hs]
+      exact Continuous.rpow_const (by fun_prop) fun ξ => Or.inl (by positivity)
+    have hcj : Continuous fun ξ : Rd d => Rd.coord j ξ := by unfold Rd.coord; fun_prop
+    exact (((Complex.continuous_ofReal.comp hsc).mul (((continuous_const.mul
+      (Complex.continuous_ofReal.comp hcj)).mul hFc))).measurable.enorm.pow_const 2).aemeasurable
+
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, C3.2; Plancherel with the multiplier
 `(1 + 4π²|ξ|²)^{-1/2}`): `‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`. -/
 theorem plancherel_potential_one {h : Rd d → ℝ} (hm : Measurable h) (h2 : MemLp h 2 volume)

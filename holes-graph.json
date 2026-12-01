@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:43:27Z",
+ "updated": "2026-12-01T18:44:21Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 42,
  "counts": {
   "open": 22,
   "blocked": 27,
   "provisional": 11,
-  "done": 1150
+  "done": 1151
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 22,
   "blocked": 20,
   "provisional": 3,
-  "done": 1067
+  "done": 1068
  },
  "untagged": [],
  "legend": {
@@ -6270,7 +6270,7 @@
    ],
    "declKinds": {
     "def": 11,
-    "theorem": 79
+    "theorem": 80
    },
    "paperGoal": false,
    "verified": false,
@@ -6350,6 +6350,7 @@
     "Bessel.HittingSteps::brownianHitting.optional_stopping_dyadicHit",
     "Bessel.HittingSteps::brownianHitting.pi_gaussianReal_eq_withDensity",
     "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+    "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
     "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
     "Bessel.HittingSteps::brownianHitting.setOf_lt_heatKernel_eq_ball",
     "Bessel.HittingSteps::brownianHitting.shiftPath_ofCoords",
@@ -6361,6 +6362,7 @@
     "Bessel.HittingSteps::brownianHitting.tendsto_heatSemigroup_of_continuous",
     "Bessel.Theorem26Steps",
     "Bessel.Theorem26Steps::theorem_2_6.fourierInv_ae_eq_L2",
+    "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
     "Bessel.Theorem26Steps::theorem_2_6.ofReal_potential_eq_integral_fourier",
     "Bessel.WienerLawExists",
     "Bessel.WienerLawExists::CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval",
@@ -9243,6 +9245,43 @@
      "light": false
     }
    }
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "label": "plancherel_potential_one_schwartz",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Thm 4.2.1 route, C3.2b; the identity for Schwartz data",
+   "parentGoal": "Bessel.HittingSteps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/HittingSteps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Thm 4.2.1 route, C3.2b; the identity for Schwartz data): for Schwartz `φ`, `‖g_1 ⋆ φ‖²_2 + Σ_j ‖g_1 ⋆ ∂_j φ‖²_2 = ‖φ‖²_2`. Sketch: by C3.2a applied to `φ` and to `∂_j φ`, whose transform is `2πi ξ_j φ̂` (T4.1j), the left side is `∫ m(ξ)² (1 + 4π² Σ_j ξ_j²) |φ̂|² = ∫ |φ̂|²`, which is `‖φ‖²_2` by Plancherel.",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Bessel.BesselCapacity",
+    "Bessel.CanonicalWienerSpace",
+    "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
+    "Bessel.Theorem26Steps",
+    "Bessel.WienerLawExists",
+    "Main.IsItoIntegral",
+    "Sobolev.IsWeakGradient"
+   ],
+   "blockers": [],
+   "detail": "proved: brownianHitting.plancherel_potential_one_schwartz — subgoal of Thm 4.2.1 route, C3.2b; the identity for Schwartz data (in Bessel.HittingSteps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
@@ -45017,6 +45056,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -49017,6 +49061,11 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -52667,6 +52716,11 @@
   },
   {
    "from": "Bessel.CanonicalWienerSpace",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.CanonicalWienerSpace",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -53431,6 +53485,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -53699,6 +53758,11 @@
    "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
    "kind": "uses"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "to": "Bessel.HittingSteps",
+   "kind": "subgoal"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
@@ -55562,6 +55626,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.Theorem26Steps",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -56318,6 +56387,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_eq_integral_exp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fourier_potential",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.fourier_fderiv_basisVec",
+   "to": "Bessel.HittingSteps",
    "kind": "uses"
   },
   {
@@ -59387,6 +59461,11 @@
   },
   {
    "from": "Bessel.WienerLawExists",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.WienerLawExists",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -61933,6 +62012,11 @@
   {
    "from": "Main.IsItoIntegral",
    "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.IsItoIntegral",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
    "kind": "hard"
   },
   {
@@ -78292,6 +78376,11 @@
   },
   {
    "from": "Sobolev.IsWeakGradient",
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsWeakGradient",
    "to": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
    "kind": "hard"
   },
@@ -92204,7 +92293,7 @@
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lintegral_potential_one_sq_schwartz",
-   "to": "Bessel.HittingSteps"
+   "to": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.lowerSemicontinuous_heatSemigroup",
@@ -92313,6 +92402,10 @@
   {
    "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one",
    "to": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le"
+  },
+  {
+   "from": "Bessel.HittingSteps::brownianHitting.plancherel_potential_one_schwartz",
+   "to": "Bessel.HittingSteps"
   },
   {
    "from": "Bessel.HittingSteps::brownianHitting.prod_gaussianPDF_eq_heatKernel",
