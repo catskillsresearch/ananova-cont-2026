@@ -8,6 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.NonnegPotential
 public import WeakPathwiseIto.Bessel.NonnegPotentialBasic
+public import Carleson.ToMathlib.RealInterpolation.Minkowski
 
 @[expose] public section
 
@@ -572,12 +573,90 @@ theorem one_two_of_two_one_low (hd : d ≤ 2) {S : Set (Rd d)} (h : IsNull d 2 1
   · obtain rfl : d = 2 := by omega
     exact one_two_of_two_one_dim_two h
 
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`,
+`∫ e^{-qπ|x|²/δ} dx = (δ/q)^{d/2}`). -/
+theorem lintegral_exp_slice_rpow {δ q : ℝ} (hδ : 0 < δ) (hq : 0 < q) :
+    ∫⁻ x : Rd d, ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) ^ q =
+      ENNReal.ofReal ((δ / q) ^ ((d : ℝ) / 2)) := by
+  sorry
+
+/-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite,
+`∫_0^∞ e^{-δ/(4π)} δ^{(2-d)/2 - 1} (δ/q)^{d/(2q)} dδ < ∞` as `(2-d)/2 + d/(2q) > 0`). -/
+theorem lintegral_profile_rpow_lt_top (hd : d ≤ 2) {q : ℝ} (hq : 1 ≤ q) :
+    ∫⁻ δ in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+      δ ^ ((2 - (d : ℝ)) / 2) / δ * (δ / q) ^ ((d : ℝ) / 2 / q)) < ⊤ := by
+  sorry
+
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every
-`1 ≤ q < ∞` (subordination: `‖e^{-π|·|²/δ}‖_q^q = (δ/q)^{d/2}`, and
-`∫_0^∞ δ^{(2-d)/2 + d/(2q) - 1} e^{-δ/(4π)} dδ < ∞` as `2 > d - d/q`)). -/
+`1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a
+and P1b). -/
 theorem lintegral_besselKernel_two_rpow_lt_top (hd : d ≤ 2) {q : ℝ} (hq : 1 ≤ q) :
     ∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ q < ⊤ := by
-  sorry
+  have hq0 : 0 < q := by linarith
+  set A : ℝ := ((4 * Real.pi) ^ ((2 : ℝ) / 2) * Real.Gamma ((2 : ℝ) / 2))⁻¹ with hA_def
+  have hA : 0 ≤ A := inv_nonneg.2 (mul_pos (Real.rpow_pos_of_pos (by positivity) _)
+    (Real.Gamma_pos_of_pos (by norm_num))).le
+  set w : ℝ → ℝ := fun δ => Real.exp (-δ / (4 * Real.pi)) * δ ^ ((2 - (d : ℝ)) / 2) / δ
+    with hw
+  have hw0 : ∀ δ ∈ Ioi (0 : ℝ), 0 ≤ w δ := fun δ hδ => by
+    have hδ' : (0 : ℝ) < δ := hδ
+    exact div_nonneg (mul_nonneg (Real.exp_pos _).le (Real.rpow_nonneg hδ'.le _)) hδ'.le
+  set Φ : Rd d → ℝ → ℝ≥0∞ := fun x δ =>
+    ENNReal.ofReal (Real.exp (-Real.pi * ‖x‖ ^ 2 / δ)) * ENNReal.ofReal (w δ) with hΦ
+  have key : ∀ f : ℝ → ℝ, (∀ δ ∈ Ioi (0 : ℝ), 0 ≤ f δ) →
+      ENNReal.ofReal (∫ δ in Ioi (0 : ℝ), f δ) ≤ ∫⁻ δ in Ioi (0 : ℝ), ENNReal.ofReal (f δ) := by
+    intro f hf
+    by_cases hi : IntegrableOn f (Ioi 0)
+    · rw [ofReal_integral_eq_lintegral_ofReal hi
+        ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall hf))]
+    · rw [integral_undef hi]; simp
+  have hpt : ∀ x : Rd d, ENNReal.ofReal (besselKernel d 2 x) ≤
+      ENNReal.ofReal A * ∫⁻ δ in Ioi (0 : ℝ), Φ x δ := by
+    intro x
+    unfold besselKernel
+    rw [ENNReal.ofReal_mul hA]
+    gcongr
+    refine (key _ fun δ hδ => ?_).trans (le_of_eq (setLIntegral_congr_fun measurableSet_Ioi
+      fun δ hδ => ?_))
+    · have hδ' : (0 : ℝ) < δ := hδ
+      exact div_nonneg (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
+        (Real.rpow_nonneg hδ'.le _)) hδ'.le
+    · simp only [hΦ, hw]
+      rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+      congr 1; ring
+  have hmeas : AEMeasurable (Function.uncurry Φ)
+      ((volume : Measure (Rd d)).prod (volume.restrict (Ioi (0 : ℝ)))) := by
+    refine Measurable.aemeasurable ?_
+    simp only [hΦ, hw, Function.uncurry_def]
+    fun_prop
+  have hinner : ∫⁻ δ in Ioi (0 : ℝ), (∫⁻ x, Φ x δ ^ q) ^ q⁻¹ =
+      ∫⁻ δ in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-δ / (4 * Real.pi)) *
+        δ ^ ((2 - (d : ℝ)) / 2) / δ * (δ / q) ^ ((d : ℝ) / 2 / q)) := by
+    refine setLIntegral_congr_fun measurableSet_Ioi fun δ hδ => ?_
+    have hδ' : (0 : ℝ) < δ := hδ
+    simp only [hΦ]
+    simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hq0.le]
+    rw [lintegral_mul_const' _ _ (ENNReal.rpow_ne_top_of_nonneg hq0.le ENNReal.ofReal_ne_top),
+      lintegral_exp_slice_rpow hδ' hq0, ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hq0.le),
+      ← ENNReal.rpow_mul, mul_inv_cancel₀ hq0.ne', ENNReal.rpow_one,
+      ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (div_pos hδ' hq0).le _)
+        (inv_nonneg.2 hq0.le), ← Real.rpow_mul (div_pos hδ' hq0).le, mul_comm,
+      ← ENNReal.ofReal_mul (hw0 δ hδ), div_eq_mul_inv ((d : ℝ) / 2) q]
+  calc ∫⁻ z, ENNReal.ofReal (besselKernel d 2 z) ^ q
+      ≤ ∫⁻ x, ENNReal.ofReal A ^ q * (∫⁻ δ in Ioi (0 : ℝ), Φ x δ) ^ q := by
+        refine lintegral_mono fun x => ?_
+        rw [← ENNReal.mul_rpow_of_nonneg _ _ hq0.le]
+        gcongr
+        exact hpt x
+    _ = ENNReal.ofReal A ^ q * ∫⁻ x, (∫⁻ δ in Ioi (0 : ℝ), Φ x δ) ^ q :=
+        lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hq0.le ENNReal.ofReal_ne_top)
+    _ ≤ ENNReal.ofReal A ^ q * (∫⁻ δ in Ioi (0 : ℝ), (∫⁻ x, Φ x δ ^ q) ^ q⁻¹) ^ q := by
+        gcongr
+        exact lintegral_lintegral_pow_swap_rpow hq hmeas
+    _ < ⊤ := by
+        rw [hinner]
+        exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hq0.le ENNReal.ofReal_ne_top)
+          (ENNReal.rpow_lt_top_of_nonneg hq0.le (lintegral_profile_rpow_lt_top hd hq).ne)
 
 /-- **Subgoal** ([AM71] in dimensions `d ≤ 2`, P2: Hölder,
 `g_2 ⋆ h (x) ≤ ‖g_2‖_{p'} ‖h‖_p` for `p > 1`). -/
