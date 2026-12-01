@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T11:46:31Z",
+ "updated": "2026-12-01T11:50:36Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 66,
  "counts": {
   "open": 28,
   "blocked": 48,
   "provisional": 16,
-  "done": 1044
+  "done": 1045
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 38,
   "provisional": 6,
-  "done": 966
+  "done": 967
  },
  "untagged": [],
  "legend": {
@@ -8532,7 +8532,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 216
+    "theorem": 217
    },
    "paperGoal": false,
    "verified": false,
@@ -8726,6 +8726,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd",
     "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
     "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
     "Bessel.Theorem26Steps::theorem_2_6.schwartz_norm_sub_le",
     "Bessel.Theorem26Steps::theorem_2_6.setIntegral_rieszTruncation_eq_half",
@@ -15305,6 +15306,42 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.rieszTransform_eq_odd_of_lipschitz — subgoal of Theorem 2.6, T4.1c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "label": "rieszTransform_sub_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T4.4c, our own argument; the paper cites [Ste70]",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T4.4c, our own argument; the paper cites [Ste70]): `R_j f - R_j g = R_j (f - g)` a.e. for `f, g ∈ L^p`, `1 < p` (T2.9p, T2.9k; as T2.10).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+    "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.rieszTransform_sub_ae — subgoal of Theorem 2.6, T4.4c, our own argument; the paper cites [Ste70] (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
@@ -48982,6 +49019,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -52051,6 +52093,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -52808,6 +52855,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "uses"
   },
   {
@@ -54202,6 +54254,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform",
    "kind": "uses"
   },
@@ -54232,6 +54289,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
   },
@@ -77237,6 +77299,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -81347,6 +81414,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.ring_choose_mul_succ",
    "kind": "hard"
   },
@@ -84023,6 +84095,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "kind": "hard"
   },
   {
@@ -87801,6 +87878,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.ae_exists_tendsto_rieszTruncation",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.aestronglyMeasurable_rieszTruncation",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two"
   },
@@ -88131,6 +88212,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
    "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.integrableOn_rieszTruncation_memLp",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.integrable_mul_of_hasCompactSupport",
@@ -88802,6 +88887,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.weakType_one_rieszTransform"
   },
   {
@@ -88818,6 +88907,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_eq_odd_of_lipschitz",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_sub_ae",
    "to": "Bessel.Theorem26Steps"
   },
   {

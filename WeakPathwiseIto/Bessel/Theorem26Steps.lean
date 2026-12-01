@@ -6276,6 +6276,34 @@ theorem isWeakDerivative_potential_one_schwartz {d : ℕ} (hd : 0 < d) (j : Fin 
   rwa [e] at h
 
 
+/-- **Subgoal** (Theorem 2.6, T4.4c, our own argument; the paper cites [Ste70]):
+`R_j f - R_j g = R_j (f - g)` a.e. for `f, g ∈ L^p`, `1 < p` (T2.9p, T2.9k; as T2.10). -/
+theorem rieszTransform_sub_ae {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
+    {f g : Rd d → ℝ} (hf : MemLp f (ENNReal.ofReal p)) (hg : MemLp g (ENNReal.ofReal p)) :
+    (fun x => rieszTransform d j f x - rieszTransform d j g x) =ᵐ[volume]
+      rieszTransform d j (fun x => f x - g x) := by
+  filter_upwards [ae_exists_tendsto_rieszTruncation hd j hp hf,
+    ae_exists_tendsto_rieszTruncation hd j hp hg] with x ⟨Lf, hLf⟩ ⟨Lg, hLg⟩
+  have hsub := hLf.sub hLg
+  have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      (Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * f (x - z)) -
+      (Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖}, Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * g (x - z)) =
+      Real.Gamma (((d : ℝ) + 1) / 2) / Real.pi ^ (((d : ℝ) + 1) / 2) *
+        ∫ z in {z : Rd d | ε ≤ ‖z‖},
+          Rd.coord j z / ‖z‖ ^ ((d : ℝ) + 1) * (fun y => f y - g y) (x - z) := by
+    filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+    obtain ⟨hi1, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε hf x
+    obtain ⟨hi2, -⟩ := integrableOn_rieszTruncation_memLp hd j hp hε hg x
+    rw [← mul_sub, ← integral_sub hi1 hi2]
+    congr 2 with z
+    ring
+  have h := hsub.congr' hev
+  unfold rieszTransform
+  rw [h.limUnder_eq, hLf.limUnder_eq, hLg.limUnder_eq]
+
+
 /-- **Subgoal** (Theorem 2.6, T4.4: for `f ∈ L^p`, `∂_j (g_1 ⋆ f) = -R_j (T f)` weakly (T4.1–
 T4.3, T2.9, T3.4)). -/
 theorem isWeakDerivative_potential_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp : 1 < p)
