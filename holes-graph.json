@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-01T21:13:47Z",
+ "updated": "2026-12-01T21:17:47Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 47,
+ "sorryCount": 57,
  "counts": {
-  "open": 26,
-  "blocked": 26,
+  "open": 32,
+  "blocked": 31,
   "provisional": 13,
   "done": 1247
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 6,
+  "blocked": 7,
   "provisional": 7,
   "done": 86
  },
  "subgoalCounts": {
-  "open": 26,
-  "blocked": 20,
+  "open": 32,
+  "blocked": 24,
   "provisional": 6,
   "done": 1161
  },
@@ -1601,15 +1601,15 @@
    ],
    "detail": "sorry: lemma_B_1.proof — subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` (in Appendix.LemmaB1Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 99.8,
+    "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 3 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 13 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 3,
+     "deep": 13,
      "heavy": [
       "AM71"
      ],
@@ -1905,15 +1905,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 77.7,
+    "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 4 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 14 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 4,
+     "deep": 14,
      "heavy": [
       "estimate (3"
      ],
@@ -1970,15 +1970,15 @@
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 64.7,
+    "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 6 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 16 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 6,
+     "deep": 16,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2263,15 +2263,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 97.0,
+    "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 8 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 18 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 8,
+     "deep": 18,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -7467,6 +7467,572 @@
    ],
    "blockers": [],
    "detail": "proved: is — subgoal of Bessel.Capacitability (in Bessel.Capacitability) [UNTAGGED: add **Subgoal** (…) to its docstring]"
+  },
+  {
+   "id": "Bessel.FiniteEnergy",
+   "label": "FiniteEnergy",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": null,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 10,
+   "holes": [
+    "besselCapacity_le_inv_of_ae",
+    "exists_probabilityMeasure_energy_le",
+    "nonempty_of_besselCapacity_ne_zero",
+    "volume_cthickening_pos",
+    "subset_interior_cthickening",
+    "iInter_cthickening_eq",
+    "exists_seq_energy_le",
+    "measure_compl_eq_zero_of_tendsto",
+    "exists_tendsto_of_cthickening",
+    "energy_le_of_tendsto"
+   ],
+   "declKinds": {
+    "theorem": 10
+   },
+   "paperGoal": false,
+   "verified": false,
+   "kind": "goal",
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+    "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+    "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
+   ],
+   "blockers": [
+    "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+    "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+    "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
+   ],
+   "detail": "10 sorry: besselCapacity_le_inv_of_ae, exists_probabilityMeasure_energy_le, nonempty_of_besselCapacity_ne_zero, volume_cthickening_pos, subset_interior_cthickening, iInter_cthickening_eq, exists_seq_energy_le, measure_compl_eq_zero_of_tendsto, exists_tendsto_of_cthickening, energy_le_of_tendsto"
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+   "label": "besselCapacity_le_inv_of_ae",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one`",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.besselCapacity_le_inv_of_ae"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one`): if a finite measure `μ` has energy `W ∈ (0, ∞)` and `g_1 ⋆ (g_1 ⋆ μ) ≥ W` a.e. on an open `G`, then `B_{1,2}(G) ≤ W⁻¹`. Sketch: `h = W⁻¹ (g_1 ⋆ μ)` is finite a.e. (finite energy); S3 upgrades `g_1 ⋆ h ≥ 1` from a.e. on `G` to everywhere on `G`, so `h` is admissible, and `‖h‖_2² = W⁻² W = W⁻¹`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.besselCapacity_le_inv_of_ae — subgoal of P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one` (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 32.2,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "106 tokens; 3 binders; cites 0",
+    "features": {
+     "tokens": 106,
+     "binders": 3,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "label": "energy_le_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.6; S4b",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.energy_le_of_tendsto"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.6; S4b): a weak limit of probability measures of energy `≤ C` has energy `≤ C`. Sketch: the energy is weakly lower semicontinuous (S4b), and `liminf ≤ C`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.energy_le_liminf"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.energy_le_of_tendsto — subgoal of P2.6; S4b (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 33.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "87 tokens; 3 binders; cites 1",
+    "features": {
+     "tokens": 87,
+     "binders": 3,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "label": "exists_probabilityMeasure_energy_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.1; S4 + P2.1a",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_probabilityMeasure_energy_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.1; S4 + P2.1a): a compact `L` of positive volume carries a probability measure whose energy is at most `B_{1,2}(int L)⁻¹`. Sketch: take the equilibrium `(μ, W)` of `L` (S4); `W ≤ g_1 ⋆ (g_1 ⋆ μ)` a.e. on `L ⊇ int L`, so P2.1a gives `B_{1,2}(int L) ≤ W⁻¹`, i.e. `W ≤ B_{1,2}(int L)⁻¹`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+    "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae"
+   ],
+   "blockers": [
+    "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae"
+   ],
+   "detail": "sorry: besselCapacity.exists_probabilityMeasure_energy_le — subgoal of P2.1; S4 + P2.1a (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 61.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "62 tokens; 2 binders; cites 2; heavy: equilibrium",
+    "features": {
+     "tokens": 62,
+     "binders": 2,
+     "uses": 2,
+     "deep": 0,
+     "heavy": [
+      "equilibrium"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "label": "exists_seq_energy_le",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.3; P2.1, P2.2a–c",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_seq_energy_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.3; P2.1, P2.2a–c): a compact `K` with `B_{1,2}(K) ≠ 0` carries, on each neighbourhood `K_n = cthickening (1/(n+1)) K`, a probability measure of energy at most `B_{1,2}(K)⁻¹`. Sketch: `K_n` is compact with positive volume (P2.2a, P2.2b); P2.1 gives `ν_n` with energy `≤ B_{1,2}(int K_n)⁻¹ ≤ B_{1,2}(K)⁻¹`, as `K ⊆ int K_n` (P2.2c, monotonicity).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+    "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
+   ],
+   "blockers": [
+    "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+    "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+    "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
+   ],
+   "detail": "sorry: besselCapacity.exists_seq_energy_le — subgoal of P2.3; P2.1, P2.2a–c (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 35.0,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "99 tokens; 4 binders; cites 4; 1 more unfinished underneath; looks like bookkeeping",
+    "features": {
+     "tokens": 99,
+     "binders": 4,
+     "uses": 4,
+     "deep": 1,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "label": "exists_tendsto_of_cthickening",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.5; S4a, P2.4, P2.2d",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.exists_tendsto_of_cthickening"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.5; S4a, P2.4, P2.2d): probability measures carried by the shrinking neighbourhoods `K_n` of a compact `K` have a weakly convergent subsequence whose limit is carried by `K`. Sketch: all `ν_n` live on the compact `K_0`, so S4a gives a convergent subsequence; for each `m` the tail is carried by the closed `K_m`, so the limit is (P2.4); and `⋂ K_m = K` (P2.2d).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Bessel.BesselCapacity",
+    "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
+    "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
+   ],
+   "blockers": [
+    "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+    "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
+   ],
+   "detail": "sorry: besselCapacity.exists_tendsto_of_cthickening — subgoal of P2.5; S4a, P2.4, P2.2d (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 30.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "115 tokens; 3 binders; cites 3; looks like bookkeeping",
+    "features": {
+     "tokens": 115,
+     "binders": 3,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+   "label": "iInter_cthickening_eq",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.2d",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.iInter_cthickening_eq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.2d): a closed set is the intersection of its closed `1/(n+1)`-neighbourhoods. Sketch: `x` in every neighbourhood has `infDist x K ≤ 1/(n+1)` for all `n`, so `infDist x K = 0` and `x ∈ closure K = K`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.iInter_cthickening_eq — subgoal of P2.2d (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 17.8,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "38 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 38,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+   "label": "measure_compl_eq_zero_of_tendsto",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.4; portmanteau",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.measure_compl_eq_zero_of_tendsto"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.4; portmanteau): a weak limit of probability measures eventually carried by a closed set `F` is carried by `F`. Sketch: `Fᶜ` is open, so `μ(Fᶜ) ≤ liminf ν_n(Fᶜ) = 0`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.measure_compl_eq_zero_of_tendsto — subgoal of P2.4; portmanteau (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 25.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "85 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 85,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+   "label": "nonempty_of_besselCapacity_ne_zero",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.2a",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.nonempty_of_besselCapacity_ne_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.2a): a set of nonzero `B_{1,2}`-capacity is nonempty. Sketch: `B_{1,2}(∅) = 0` (`besselCapacity_empty_two`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.nonempty_of_besselCapacity_ne_zero — subgoal of P2.2a (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 13.5,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "21 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 21,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+   "label": "subset_interior_cthickening",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.2c",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.subset_interior_cthickening"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.2c): `K` lies in the interior of its closed `δ`-neighbourhood. Sketch: `K ⊆ thickening δ K`, which is open and contained in `cthickening δ K`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.subset_interior_cthickening — subgoal of P2.2c (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 15.3,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "32 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 32,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos",
+   "label": "volume_cthickening_pos",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of P2.2b",
+   "parentGoal": "Bessel.FiniteEnergy",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/FiniteEnergy.lean",
+   "sorryCount": 1,
+   "holes": [
+    "besselCapacity.volume_cthickening_pos"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P2.2b): the closed `δ`-neighbourhood of a nonempty set has positive volume. Sketch: it contains an open ball `B(x, δ)`, which has positive Lebesgue measure.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Bessel.BesselCapacity"
+   ],
+   "blockers": [],
+   "detail": "sorry: besselCapacity.volume_cthickening_pos — subgoal of P2.2b (in Bessel.FiniteEnergy) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 16.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "36 tokens; 0 binders; cites 0",
+    "features": {
+     "tokens": 36,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Bessel.HittingSteps",
@@ -12808,6 +13374,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitAfter_eq_preimage_shift",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
@@ -12835,6 +13402,7 @@
    ],
    "blockers": [
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -12873,6 +13441,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_eq_zero_of_forall_le",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb"
@@ -12908,6 +13477,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -12941,6 +13511,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
    ],
@@ -12978,10 +13549,12 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [
-    "Bessel.Capacitability"
+    "Bessel.Capacitability",
+    "Bessel.FiniteEnergy"
    ],
    "detail": "sorry: IsBrownianPolar.exists_hitting_pos_of_energy — subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -13030,10 +13603,12 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [
-    "Bessel.Capacitability"
+    "Bessel.Capacitability",
+    "Bessel.FiniteEnergy"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
   },
@@ -13065,6 +13640,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
@@ -13099,6 +13675,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
     "Bessel.HittingSteps::brownianHitting.measurable_eqPotT",
@@ -13113,7 +13690,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]",
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean`",
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
@@ -13126,35 +13703,45 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]): a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy `∫ (g_1 ⋆ μ)² < ∞`. Sketch: the minimax theorem gives `B_{1,2}(K)^{1/2} = sup {μ(K) : supp μ ⊂ K, ‖g_1 ⋆ μ‖_2 ≤ 1}`.",
+   "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean`): a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy `∫ (g_1 ⋆ μ)² < ∞`. Sketch: P2.3 gives probability measures `ν_n` on the neighbourhoods `cthickening (1/(n+1)) K` with energy `≤ B_{1,2}(K)⁻¹`; P2.5 a weak limit `μ` carried by `K`; P2.6 bounds its energy by `B_{1,2}(K)⁻¹ < ∞`.",
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
+    "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
     "Bessel.HittingSteps"
    ],
    "blockers": [
-    "Bessel.Capacitability"
+    "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
+    "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+    "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+    "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening"
    ],
-   "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: IsBrownianPolar.exists_measure_energy_lt_top — subgoal of [Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see `Bessel/FiniteEnergy.lean` (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 36.3,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "71 tokens; 3 binders; cites 0; cites literature/standard",
+    "score": 88.8,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "71 tokens; 3 binders; cites 3; 7 more unfinished underneath; heavy: equilibrium; cites literature/standard",
     "features": {
      "tokens": 71,
      "binders": 3,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
+     "uses": 3,
+     "deep": 7,
+     "heavy": [
+      "equilibrium"
+     ],
      "cite": true,
      "assembly": false,
      "light": false
@@ -13189,6 +13776,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -13222,6 +13810,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -13255,6 +13844,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitEvent_mono",
     "Bessel.HittingSteps::brownianHitting.hitProb_le_eqPotT"
@@ -13291,6 +13881,7 @@
     "Bessel.BesselCapacity::besselCapacity.IsNull.iUnion",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -13327,6 +13918,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -13335,19 +13927,20 @@
    ],
    "blockers": [
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar"
    ],
    "detail": "sorry: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 44.8,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "26 tokens; 0 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
+    "score": 55.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "26 tokens; 0 binders; cites 4; 13 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 3,
+     "deep": 13,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13385,12 +13978,14 @@
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "blockers": [
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.isNull_of_isBrownianPolar — subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
@@ -13426,6 +14021,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
@@ -13434,21 +14030,22 @@
    ],
    "blockers": [
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
    ],
    "detail": "sorry: IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet — subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 26.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "35 tokens; 0 binders; cites 4; cites literature/standard; looks like bookkeeping",
+    "score": 41.8,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "35 tokens; 0 binders; cites 4; 10 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 0,
+     "deep": 10,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13484,6 +14081,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.ae_hitting_horizon_mono",
     "Bessel.HittingSteps::brownianHitting.analyticSet_hitEvent",
@@ -13521,6 +14119,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.lintegral_B_eq_heatSemigroup",
     "Bessel.HittingSteps::brownianHitting.markov_property",
@@ -13559,6 +14158,7 @@
     "Bessel.BesselCapacity::besselCapacity.mono",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [],
@@ -13592,6 +14192,7 @@
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
     "Bessel.Capacitability",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps",
     "Bessel.HittingSteps::brownianHitting.hitPos_eq_iUnion",
     "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
@@ -13626,12 +14227,14 @@
     "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
     "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
     "Bessel.Capacitability::besselCapacity.on",
+    "Bessel.FiniteEnergy",
     "Bessel.HittingSteps"
    ],
    "blockers": [
     "Bessel.Capacitability",
     "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball"
+    "Bessel.Capacitability::besselCapacity.exists_isCompact_of_ball",
+    "Bessel.FiniteEnergy"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.on — subgoal of Definition 2.8 (in Bessel.IsBrownianPolar) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
@@ -27601,12 +28204,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 20 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 10,
+     "deep": 20,
      "heavy": [
       "Itô integral"
      ],
@@ -28970,15 +29573,15 @@
    ],
    "detail": "sorry: proposition_5_3.exists_polar_E1 — subgoal of P53.C, the polar set `E_1` via Lemma B.1 (in Main.Proposition53Proof) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 72.3,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "152 tokens; 11 binders; cites 4; 4 more unfinished underneath",
+    "score": 81.3,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "152 tokens; 11 binders; cites 4; 14 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 4,
+     "deep": 14,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -52950,6 +53553,61 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps",
    "kind": "hard"
   },
@@ -54104,6 +54762,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.BesselCapacity::besselCapacity.energy_le_liminf",
+   "to": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "kind": "uses"
+  },
+  {
    "from": "Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin",
    "to": "Bessel.BesselCapacity",
    "kind": "subgoal"
@@ -54166,6 +54829,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
    "to": "Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
    "kind": "uses"
   },
   {
@@ -54251,6 +54919,11 @@
   {
    "from": "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
    "to": "Bessel.BesselCapacity::besselCapacity.exists_equilibrium",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
    "kind": "uses"
   },
   {
@@ -58342,6 +59015,211 @@
    "from": "Bessel.Capacitability::is",
    "to": "Bessel.Capacitability",
    "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_shiftPath_preimage_eq_heatSemigroup",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos",
+   "to": "Bessel.FiniteEnergy",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "kind": "uses"
   },
   {
    "from": "Bessel.HittingSteps",
@@ -98975,6 +99853,34 @@
   },
   {
    "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
+   "to": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos"
+  },
+  {
+   "from": "Bessel.BesselCapacity",
    "to": "Bessel.HittingSteps::brownianHitting.P_eq_map_add"
   },
   {
@@ -100520,6 +101426,94 @@
   {
    "from": "Bessel.Capacitability::is",
    "to": "Bessel.Capacitability"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.mono"
+  },
+  {
+   "from": "Bessel.FiniteEnergy",
+   "to": "Bessel.IsBrownianPolar::IsBrownianPolar.on"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.energy_le_of_tendsto",
+   "to": "Bessel.FiniteEnergy"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_probabilityMeasure_energy_le",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
+   "to": "Bessel.FiniteEnergy"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening",
+   "to": "Bessel.FiniteEnergy"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.iInter_cthickening_eq",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.measure_compl_eq_zero_of_tendsto",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_tendsto_of_cthickening"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le"
+  },
+  {
+   "from": "Bessel.FiniteEnergy::besselCapacity.volume_cthickening_pos",
+   "to": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le"
   },
   {
    "from": "Bessel.HittingSteps",
@@ -111920,18 +112914,18 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 4,
-   "T2": 8,
-   "T3": 7,
+   "T1": 8,
+   "T2": 11,
+   "T3": 6,
    "T4": 7,
    "T5": 0
   },
   "blocked": {
    "T1": 1,
    "T2": 3,
-   "T3": 4,
-   "T4": 6,
-   "T5": 6
+   "T3": 5,
+   "T4": 7,
+   "T5": 8
   }
  }
 }

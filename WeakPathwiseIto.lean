@@ -25,6 +25,7 @@ public import WeakPathwiseIto.Bessel.BesselKernel
 public import WeakPathwiseIto.Bessel.BesselSpace
 public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
 public import WeakPathwiseIto.Bessel.Capacitability
+public import WeakPathwiseIto.Bessel.FiniteEnergy
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Bessel.Theorem26

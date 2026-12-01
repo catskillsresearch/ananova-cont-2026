@@ -1,0 +1,141 @@
+/-
+Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+Released under Apache-2.0 license as described in file LICENSE.
+-/
+module
+
+public import Mathlib
+public import WeakPathwiseIto.Bessel.BesselCapacity
+
+/-!
+# Finite-energy measures on compact sets of positive capacity
+
+Step P2 of the polar-implies-null chain (`IsBrownianPolar.isNull_of_isBrownianPolar`): a compact
+set `K` with `B_{1,2}(K) > 0` carries a nonzero finite measure of finite energy
+`‖g_1 ⋆ μ‖_2² < ∞`.
+
+Route (divergence of *route* only, not of statement; the paper proves nothing here): Adams–Hedberg
+[AH96, Thm 2.2.7] derive this from the dual definition of capacity via the minimax theorem. We
+instead reuse the Meyers equilibrium measures already formalized in `BesselCapacity.lean`
+(`exists_equilibrium`, S4; `one_le_lintegral_besselKernel_of_ae`, S3; Prokhorov, S4a; lower
+semicontinuity of the energy, S4b), on the compact neighbourhoods `K_n = cthickening (1/(n+1)) K`
+of positive volume: the equilibrium measure `μ_n` of `K_n` has energy `W_n` with
+`B_{1,2}(K) ≤ B_{1,2}(int K_n) ≤ W_n⁻¹` (P2.1), so the energies are bounded by `B_{1,2}(K)⁻¹`;
+a weak limit lives on `⋂ K_n = K` and has energy `≤ B_{1,2}(K)⁻¹ < ∞`.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+namespace WeakPathwiseIto
+
+namespace besselCapacity
+
+variable {d : ℕ}
+
+/-- **Subgoal** (P2.1a; the test-function step of S5, `besselCapacity_one_two_le_two_one`): if a
+finite measure `μ` has energy `W ∈ (0, ∞)` and `g_1 ⋆ (g_1 ⋆ μ) ≥ W` a.e. on an open `G`, then
+`B_{1,2}(G) ≤ W⁻¹`. Sketch: `h = W⁻¹ (g_1 ⋆ μ)` is finite a.e. (finite energy); S3 upgrades
+`g_1 ⋆ h ≥ 1` from a.e. on `G` to everywhere on `G`, so `h` is admissible, and
+`‖h‖_2² = W⁻² W = W⁻¹`. -/
+theorem besselCapacity_le_inv_of_ae {G : Set (Rd d)} (hG : IsOpen G) {μ : Measure (Rd d)}
+    [IsFiniteMeasure μ] {W : ℝ≥0∞} (hW0 : 0 < W) (hWt : W < ⊤)
+    (hE : ∫⁻ z, measurePotential d 1 μ z ^ 2 = W)
+    (hge : ∀ᵐ x, x ∈ G →
+      W ≤ ∫⁻ z, ENNReal.ofReal (besselKernel d 1 (x - z)) * measurePotential d 1 μ z) :
+    besselCapacity d 1 2 G ≤ W⁻¹ := by
+  sorry
+
+/-- **Subgoal** (P2.1; S4 + P2.1a): a compact `L` of positive volume carries a probability
+measure whose energy is at most `B_{1,2}(int L)⁻¹`. Sketch: take the equilibrium `(μ, W)` of
+`L` (S4); `W ≤ g_1 ⋆ (g_1 ⋆ μ)` a.e. on `L ⊇ int L`, so P2.1a gives `B_{1,2}(int L) ≤ W⁻¹`, i.e.
+`W ≤ B_{1,2}(int L)⁻¹`. -/
+theorem exists_probabilityMeasure_energy_le {L : Set (Rd d)} (hL : IsCompact L)
+    (hvol : 0 < volume L) :
+    ∃ μ : Measure (Rd d), IsProbabilityMeasure μ ∧ μ Lᶜ = 0 ∧
+      ∫⁻ z, measurePotential d 1 μ z ^ 2 ≤ (besselCapacity d 1 2 (interior L))⁻¹ := by
+  have := @besselCapacity_le_inv_of_ae
+  have := @exists_equilibrium
+  sorry
+
+/-- **Subgoal** (P2.2a): a set of nonzero `B_{1,2}`-capacity is nonempty. Sketch:
+`B_{1,2}(∅) = 0` (`besselCapacity_empty_two`). -/
+theorem nonempty_of_besselCapacity_ne_zero {K : Set (Rd d)} (h : besselCapacity d 1 2 K ≠ 0) :
+    K.Nonempty := by
+  sorry
+
+/-- **Subgoal** (P2.2b): the closed `δ`-neighbourhood of a nonempty set has positive volume.
+Sketch: it contains an open ball `B(x, δ)`, which has positive Lebesgue measure. -/
+theorem volume_cthickening_pos {K : Set (Rd d)} (hK : K.Nonempty) {δ : ℝ} (hδ : 0 < δ) :
+    0 < volume (Metric.cthickening δ K) := by
+  sorry
+
+/-- **Subgoal** (P2.2c): `K` lies in the interior of its closed `δ`-neighbourhood. Sketch:
+`K ⊆ thickening δ K`, which is open and contained in `cthickening δ K`. -/
+theorem subset_interior_cthickening (K : Set (Rd d)) {δ : ℝ} (hδ : 0 < δ) :
+    K ⊆ interior (Metric.cthickening δ K) := by
+  sorry
+
+/-- **Subgoal** (P2.2d): a closed set is the intersection of its closed `1/(n+1)`-neighbourhoods.
+Sketch: `x` in every neighbourhood has `infDist x K ≤ 1/(n+1)` for all `n`, so
+`infDist x K = 0` and `x ∈ closure K = K`. -/
+theorem iInter_cthickening_eq {K : Set (Rd d)} (hK : IsClosed K) :
+    ⋂ n : ℕ, Metric.cthickening (1 / ((n : ℝ) + 1)) K = K := by
+  sorry
+
+/-- **Subgoal** (P2.3; P2.1, P2.2a–c): a compact `K` with `B_{1,2}(K) ≠ 0` carries, on each
+neighbourhood `K_n = cthickening (1/(n+1)) K`, a probability measure of energy at most
+`B_{1,2}(K)⁻¹`. Sketch: `K_n` is compact with positive volume (P2.2a, P2.2b); P2.1 gives `ν_n`
+with energy `≤ B_{1,2}(int K_n)⁻¹ ≤ B_{1,2}(K)⁻¹`, as `K ⊆ int K_n` (P2.2c, monotonicity). -/
+theorem exists_seq_energy_le {K : Set (Rd d)} (hK : IsCompact K)
+    (hpos : besselCapacity d 1 2 K ≠ 0) :
+    ∃ ν : ℕ → ProbabilityMeasure (Rd d),
+      (∀ n, (ν n : Measure (Rd d)) (Metric.cthickening (1 / ((n : ℝ) + 1)) K)ᶜ = 0) ∧
+      ∀ n, ∫⁻ z, measurePotential d 1 (ν n : Measure (Rd d)) z ^ 2 ≤
+        (besselCapacity d 1 2 K)⁻¹ := by
+  have := @exists_probabilityMeasure_energy_le
+  have := @nonempty_of_besselCapacity_ne_zero
+  have := @volume_cthickening_pos
+  have := @subset_interior_cthickening
+  sorry
+
+/-- **Subgoal** (P2.4; portmanteau): a weak limit of probability measures eventually carried by a
+closed set `F` is carried by `F`. Sketch: `Fᶜ` is open, so
+`μ(Fᶜ) ≤ liminf ν_n(Fᶜ) = 0`. -/
+theorem measure_compl_eq_zero_of_tendsto {F : Set (Rd d)} (hF : IsClosed F)
+    {ν : ℕ → ProbabilityMeasure (Rd d)} {μ : ProbabilityMeasure (Rd d)}
+    (h : Tendsto ν atTop (𝓝 μ)) (hν : ∀ᶠ n in atTop, (ν n : Measure (Rd d)) Fᶜ = 0) :
+    (μ : Measure (Rd d)) Fᶜ = 0 := by
+  sorry
+
+/-- **Subgoal** (P2.5; S4a, P2.4, P2.2d): probability measures carried by the shrinking
+neighbourhoods `K_n` of a compact `K` have a weakly convergent subsequence whose limit is
+carried by `K`. Sketch: all `ν_n` live on the compact `K_0`, so S4a gives a convergent
+subsequence; for each `m` the tail is carried by the closed `K_m`, so the limit is (P2.4); and
+`⋂ K_m = K` (P2.2d). -/
+theorem exists_tendsto_of_cthickening {K : Set (Rd d)} (hK : IsCompact K)
+    {ν : ℕ → ProbabilityMeasure (Rd d)}
+    (hν : ∀ n, (ν n : Measure (Rd d)) (Metric.cthickening (1 / ((n : ℝ) + 1)) K)ᶜ = 0) :
+    ∃ (μ : ProbabilityMeasure (Rd d)) (φ : ℕ → ℕ), (μ : Measure (Rd d)) Kᶜ = 0 ∧
+      StrictMono φ ∧ Tendsto (fun n => ν (φ n)) atTop (𝓝 μ) := by
+  have := @exists_tendsto_probabilityMeasure_of_isCompact
+  have := @measure_compl_eq_zero_of_tendsto
+  have := @iInter_cthickening_eq
+  sorry
+
+/-- **Subgoal** (P2.6; S4b): a weak limit of probability measures of energy `≤ C` has energy
+`≤ C`. Sketch: the energy is weakly lower semicontinuous (S4b), and `liminf ≤ C`. -/
+theorem energy_le_of_tendsto {ν : ℕ → ProbabilityMeasure (Rd d)} {μ : ProbabilityMeasure (Rd d)}
+    (h : Tendsto ν atTop (𝓝 μ)) {C : ℝ≥0∞}
+    (hC : ∀ n, ∫⁻ z, measurePotential d 1 (ν n : Measure (Rd d)) z ^ 2 ≤ C) :
+    ∫⁻ z, measurePotential d 1 (μ : Measure (Rd d)) z ^ 2 ≤ C := by
+  have := @energy_le_liminf
+  sorry
+
+end besselCapacity
+
+end WeakPathwiseIto

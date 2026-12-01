@@ -9,6 +9,7 @@ public import WeakPathwiseIto.Bessel.CanonicalWienerSpace
 public import WeakPathwiseIto.Bessel.BesselCapacity
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Bessel.Capacitability
+public import WeakPathwiseIto.Bessel.FiniteEnergy
 
 @[expose] public section
 
@@ -139,14 +140,19 @@ theorem exists_isCompact_besselCapacity_ne_zero {A : Set (Rd d)} (hA : Measurabl
   obtain ⟨R, hR⟩ := besselCapacity.exists_ball_ne_zero hpos
   exact besselCapacity.exists_isCompact_of_ball hA R hR
 
-/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P2; dual definition of capacity, [AH96, Thm 2.2.7]):
-a compact set of positive `(1,2)`-capacity carries a nonzero finite measure of finite energy
-`∫ (g_1 ⋆ μ)² < ∞`. Sketch: the minimax theorem gives
-`B_{1,2}(K)^{1/2} = sup {μ(K) : supp μ ⊂ K, ‖g_1 ⋆ μ‖_2 ≤ 1}`. -/
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P2; [AH96, Thm 2.2.7] proves it by the dual
+definition of capacity and minimax, we instead reuse Meyers' equilibrium measures, see
+`Bessel/FiniteEnergy.lean`): a compact set of positive `(1,2)`-capacity carries a nonzero finite
+measure of finite energy `∫ (g_1 ⋆ μ)² < ∞`. Sketch: P2.3 gives probability measures `ν_n` on
+the neighbourhoods `cthickening (1/(n+1)) K` with energy `≤ B_{1,2}(K)⁻¹`; P2.5 a weak limit `μ`
+carried by `K`; P2.6 bounds its energy by `B_{1,2}(K)⁻¹ < ∞`. -/
 theorem exists_measure_energy_lt_top {K : Set (Rd d)} (hK : IsCompact K)
     (hpos : besselCapacity d 1 2 K ≠ 0) :
     ∃ μ : Measure (Rd d), IsFiniteMeasure μ ∧ μ Kᶜ = 0 ∧ μ ≠ 0 ∧
       ∫⁻ x, (∫⁻ y, ENNReal.ofReal (besselKernel d 1 (x - y)) ∂μ) ^ 2 < ⊤ := by
+  have := @besselCapacity.exists_seq_energy_le
+  have := @besselCapacity.exists_tendsto_of_cthickening
+  have := @besselCapacity.energy_le_of_tendsto
   sorry
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method): if a compact `K` carries a
