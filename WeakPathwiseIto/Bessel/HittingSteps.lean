@@ -2940,8 +2940,10 @@ integrable (Cauchy–Schwarz with O2.13a translated by `y`). -/
 theorem integrable_heatKernel_mul_of_memLp {s : ℝ} (hs : 0 < s) {w : Rd d → ℝ}
     (hw : MemLp w 2 volume) (y : Rd d) :
     Integrable (fun z => heatKernel d s (z - y) * w z) := by
-  have := @memLp_two_heatKernel
-  sorry
+  have hk : MemLp (fun z : Rd d => heatKernel d s (z - y)) 2 volume :=
+    (memLp_two_heatKernel (d := d) hs).comp_measurePreserving
+      (measurePreserving_sub_right volume y)
+  exact hk.integrable_mul hw
 
 /-- **Subgoal** ([Fuk93, Thm 4.2.1] route, O2.13c): `P_s` maps `L²` into `L²` (Young's inequality
 `‖p_s ⋆ w‖₂ ≤ ‖p_s‖₁ ‖w‖₂`, `lintegral_rpow_conv_le` with `q = 2`, `∫ p_s = 1`). -/

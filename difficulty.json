@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-01T20:26:30Z",
+ "updated": "2026-12-01T20:27:50Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 1,
    "T2": 4,
-   "T3": 7,
+   "T3": 8,
    "T4": 9,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 4,
-   "T3": 5,
-   "T4": 10,
+   "T3": 4,
+   "T4": 9,
    "T5": 6
   }
  },
@@ -35,6 +35,24 @@
     "light": true
    },
    "paper": "subgoal of Theorem 2.9, T9.2, linearity"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
+   "score": 25.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 2 binders; cites 1; cites literature/standard; looks like bookkeeping",
+   "features": {
+    "tokens": 78,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -91,14 +109,14 @@
    "paper": "subgoal of Theorem 2.9, T9.5, Lebesgue points off the limsup"
   },
   {
-   "id": "Bessel.HittingSteps::brownianHitting.integrable_heatKernel_mul_of_memLp",
-   "score": 34.3,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "53 tokens; 1 binders; cites 1; cites literature/standard",
+   "id": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
+   "score": 35.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "51 tokens; 2 binders; cites 1; cites literature/standard",
    "features": {
-    "tokens": 53,
-    "binders": 1,
+    "tokens": 51,
+    "binders": 2,
     "uses": 1,
     "deep": 0,
     "heavy": [],
@@ -106,7 +124,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13b"
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13c"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
@@ -417,24 +435,6 @@
  ],
  "blocked": [
   {
-   "id": "Bessel.HittingSteps::brownianHitting.heatSemigroup_ofReal_eq",
-   "score": 25.0,
-   "tier": "T2",
-   "tierName": "easy",
-   "reason": "78 tokens; 2 binders; cites 1; cites literature/standard; looks like bookkeeping",
-   "features": {
-    "tokens": 78,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": true
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.15; bookkeeping"
-  },
-  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
    "score": 26.8,
    "tier": "T2",
@@ -471,6 +471,24 @@
    "paper": "subgoal of Theorem 2.9, T9.7, case `k ≥ 1`"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
+   "score": 34.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "36 tokens; 1 binders; cites 2; 6 more unfinished underneath",
+   "features": {
+    "tokens": 36,
+    "binders": 1,
+    "uses": 2,
+    "deep": 6,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, G1"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.integral_mul_heatConv_comm",
    "score": 34.8,
    "tier": "T2",
@@ -487,42 +505,6 @@
     "light": true
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13; symmetry of `P_s`"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.memLp_two_heatConv_of_memLp",
-   "score": 35.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "51 tokens; 2 binders; cites 1; cites literature/standard",
-   "features": {
-    "tokens": 51,
-    "binders": 2,
-    "uses": 1,
-    "deep": 0,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.13c"
-  },
-  {
-   "id": "Bessel.HittingSteps::brownianHitting.lintegral_eqPotT_sq_le",
-   "score": 36.0,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "36 tokens; 1 binders; cites 2; 7 more unfinished underneath",
-   "features": {
-    "tokens": 36,
-    "binders": 1,
-    "uses": 2,
-    "deep": 7,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Thm 4.2.1 route, G1"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.nonLebesgue_subset_limsup",
@@ -579,16 +561,34 @@
    "paper": "subgoal of Theorem 2.9, T9.4, summability"
   },
   {
+   "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
+   "score": 54.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "91 tokens; 4 binders; cites 4; 5 more unfinished underneath",
+   "features": {
+    "tokens": 91,
+    "binders": 4,
+    "uses": 4,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Thm 4.2.1 route, O5"
+  },
+  {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
    "score": 55.3,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "26 tokens; 0 binders; cites 4; 14 more unfinished underneath; cites literature/standard",
+   "reason": "26 tokens; 0 binders; cites 4; 13 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 26,
     "binders": 0,
     "uses": 4,
-    "deep": 14,
+    "deep": 13,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -597,22 +597,22 @@
    "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]"
   },
   {
-   "id": "Bessel.HittingSteps::brownianHitting.exists_isOneExcessive_majorant",
-   "score": 56.2,
+   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
+   "score": 58.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "91 tokens; 4 binders; cites 4; 6 more unfinished underneath",
+   "reason": "32 tokens; 1 binders; cites 5; 8 more unfinished underneath; cites literature/standard",
    "features": {
-    "tokens": 91,
-    "binders": 4,
-    "uses": 4,
-    "deep": 6,
+    "tokens": 32,
+    "binders": 1,
+    "uses": 5,
+    "deep": 8,
     "heavy": [],
-    "cite": false,
+    "cite": true,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Thm 4.2.1 route, O5"
+   "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
@@ -635,24 +635,6 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
-   "id": "Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull",
-   "score": 60.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "32 tokens; 1 binders; cites 5; 9 more unfinished underneath; cites literature/standard",
-   "features": {
-    "tokens": 32,
-    "binders": 1,
-    "uses": 5,
-    "deep": 9,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting"
-  },
-  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
    "score": 65.5,
    "tier": "T4",
@@ -669,6 +651,24 @@
     "light": false
    },
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
+  },
+  {
+   "id": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
+   "score": 66.8,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "131 tokens; 5 binders; cites 4; 1 more unfinished underneath; cites literature/standard",
+   "features": {
+    "tokens": 131,
+    "binders": 5,
+    "uses": 4,
+    "deep": 1,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -692,34 +692,16 @@
    "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
   },
   {
-   "id": "Bessel.HittingSteps::brownianHitting.minimizer_heatConv_le",
-   "score": 68.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "131 tokens; 5 binders; cites 4; 2 more unfinished underneath; cites literature/standard",
-   "features": {
-    "tokens": 131,
-    "binders": 5,
-    "uses": 4,
-    "deep": 2,
-    "heavy": [],
-    "cite": true,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, O2.14; real supermedian inequality"
-  },
-  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4; 19 more unfinished underneath",
+   "reason": "124 tokens; 6 binders; cites 4; 18 more unfinished underneath",
    "features": {
     "tokens": 124,
     "binders": 6,
     "uses": 4,
-    "deep": 19,
+    "deep": 18,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -729,15 +711,15 @@
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.minimizer_supermedian",
-   "score": 72.2,
+   "score": 70.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "136 tokens; 5 binders; cites 4; 4 more unfinished underneath; cites literature/standard",
+   "reason": "136 tokens; 5 binders; cites 4; 3 more unfinished underneath; cites literature/standard",
    "features": {
     "tokens": 136,
     "binders": 5,
     "uses": 4,
-    "deep": 4,
+    "deep": 3,
     "heavy": [],
     "cite": true,
     "assembly": false,
@@ -747,15 +729,15 @@
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
-   "score": 73.0,
+   "score": 71.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "60 tokens; 2 binders; cites 2; 8 more unfinished underneath; heavy: equilibrium",
+   "reason": "60 tokens; 2 binders; cites 2; 7 more unfinished underneath; heavy: equilibrium",
    "features": {
     "tokens": 60,
     "binders": 2,
     "uses": 2,
-    "deep": 8,
+    "deep": 7,
     "heavy": [
      "equilibrium"
     ],
@@ -770,12 +752,12 @@
    "score": 81.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "152 tokens; 11 binders; cites 4; 17 more unfinished underneath",
+   "reason": "152 tokens; 11 binders; cites 4; 16 more unfinished underneath",
    "features": {
     "tokens": 152,
     "binders": 11,
     "uses": 4,
-    "deep": 17,
+    "deep": 16,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -788,12 +770,12 @@
    "score": 86.7,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "58 tokens; 4 binders; cites 4; 17 more unfinished underneath; heavy: estimate (3",
+   "reason": "58 tokens; 4 binders; cites 4; 16 more unfinished underneath; heavy: estimate (3",
    "features": {
     "tokens": 58,
     "binders": 4,
     "uses": 4,
-    "deep": 17,
+    "deep": 16,
     "heavy": [
      "estimate (3"
     ],
@@ -808,12 +790,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "65 tokens; 3 binders; cites 6; 16 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+   "reason": "65 tokens; 3 binders; cites 6; 15 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
    "features": {
     "tokens": 65,
     "binders": 3,
     "uses": 6,
-    "deep": 16,
+    "deep": 15,
     "heavy": [
      "AM71"
     ],
@@ -828,12 +810,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 6; 21 more unfinished underneath; assembly step",
+   "reason": "206 tokens; 13 binders; cites 6; 20 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 6,
-    "deep": 21,
+    "deep": 20,
     "heavy": [],
     "cite": false,
     "assembly": true,
@@ -846,12 +828,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 23 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 22 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 23,
+    "deep": 22,
     "heavy": [
      "Itô integral"
     ],
