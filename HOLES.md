@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T05:17:20Z  
-**`sorry` occurrences:** 151 · 51 open · 113 blocked · 852 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 51, 'blocked': 100, 'provisional': 8, 'done': 776} · 13 file(s) with `sorry`.
+**Updated:** 2026-12-01T05:18:16Z  
+**`sorry` occurrences:** 150 · 51 open · 112 blocked · 853 done + 17 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 13, 'provisional': 9, 'done': 76} · subgoals {'open': 51, 'blocked': 99, 'provisional': 8, 'done': 777} · 13 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -430,12 +430,12 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.iSup_sq_eq` | subgoal of L2.BDG, `(max_j a_j | 0 |
 | done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_congr_ae` | subgoal of L2.E, `IsL2ItoIntegral` only depends on the a.e. class of the integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_elementary` | subgoal of L2.E, an adapted elementary integrand is `L²`-integrable at every time, with integral `∫_0^{s ∧ t} H dB` | 0 |
-| blocked | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique` | subgoal of L2.M, uniqueness | 1 |
+| open | `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique` | subgoal of L2.M, uniqueness | 1 |
 | done | `Main.ItoL2Theory::itoL2.isProgressive_elementaryValue` | subgoal of L2.M, elementary integrands are progressive | 0 |
 | done | `Main.ItoL2Theory::itoL2.isProgressive_movingAverage` | subgoal of L2.E, the moving average of a bounded progressive process is progressive | 0 |
 | done | `Main.ItoL2Theory::itoL2.isProgressive_truncate` | subgoal of L2.E, truncations of a progressive process are progressive | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sq` | subgoal of L2.M, the elementary isometry in `∫⁻` form on `(0, s_k]` | 0 |
-| open | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq` | subgoal of L2.M, the isometry for differences | 1 |
+| done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq` | subgoal of L2.M, the isometry for differences | 0 |
 | blocked | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 1 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul` | subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds | 0 |
 | blocked | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 1 |
@@ -1068,7 +1068,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
 | done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
 | done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 17 | `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_martingale_sample`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.ItoL2Theory::itoL2.tendsto_lintegral_energy`, `Main.ItoL2Theory::itoL2.tendsto_movingAverage`, `Main.Theorem52PathSteps` |
+| blocked | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 16 | `Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded`, `Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_elementary_approx`, `Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous`, `Main.ItoL2Theory::itoL2.exists_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.exists_martingale_sample`, `Main.ItoL2Theory::itoL2.exists_tendstoUniformlyOn_of_fast`, `Main.ItoL2Theory::itoL2.iSup_Icc_eq_iSup_dyadic`, `Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique`, `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral`, `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le`, `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le`, `Main.ItoL2Theory::itoL2.tendsto_lintegral_energy`, `Main.ItoL2Theory::itoL2.tendsto_movingAverage`, `Main.Theorem52PathSteps` |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Theorem52` |

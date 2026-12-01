@@ -809,9 +809,12 @@ theorem lintegral_elementaryIntegral_sub_sq (x : Rd d) {t : ℝ} (ht : t ∈ Icc
         ∂CanonicalWienerSpace.P (T := T) x =
       ∫⁻ ω, (∫⁻ u in Ioc 0 t, ‖IsItoIntegral.elementaryValue s ξ u ω -
         IsItoIntegral.elementaryValue s' ξ' u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
-  have := @exists_elementary_sub
-  have := @lintegral_elementaryIntegral_sq
-  sorry
+  obtain ⟨k'', s'', ξ'', hm, h0, hl, hmξ, hmξ2, hI, hV⟩ :=
+    exists_elementary_sub x hs hs0 hst hs' hs0' hst' hξ hξ' hξ2 hξ2'
+  have h := lintegral_elementaryIntegral_sq x hm h0 (by rw [hl]; exact ht.2) hmξ hmξ2
+  rw [hl] at h
+  simp_rw [hI, hV] at h
+  exact h
 
 /-- **Subgoal** (L2.M, second moments converge along `L²` limits). -/
 theorem tendsto_lintegral_sq_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

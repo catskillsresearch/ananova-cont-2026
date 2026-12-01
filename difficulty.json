@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:17:20Z",
+ "updated": "2026-12-01T05:18:16Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -12,9 +12,9 @@
   "blocked": {
    "T1": 1,
    "T2": 9,
-   "T3": 28,
-   "T4": 34,
-   "T5": 28
+   "T3": 27,
+   "T4": 35,
+   "T5": 27
   }
  },
  "open": [
@@ -53,6 +53,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
+   "score": 41.5,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "69 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 69,
+    "binders": 0,
+    "uses": 7,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, uniqueness"
   },
   {
    "id": "Bessel.Theorem29Steps::theorem_2_9.volume_nonLebesgue_eq_zero",
@@ -223,24 +241,6 @@
     "light": false
    },
    "paper": "subgoal of P53.C, Tonelli and the Gaussian law of `B(u"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq",
-   "score": 52.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "184 tokens; 3 binders; cites 2",
-   "features": {
-    "tokens": 184,
-    "binders": 3,
-    "uses": 2,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.M, the isometry for differences"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -1290,24 +1290,6 @@
    "paper": "subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d`"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.isL2ItoIntegral_unique",
-   "score": 41.5,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "69 tokens; 0 binders; cites 7",
-   "features": {
-    "tokens": 69,
-    "binders": 0,
-    "uses": 7,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.M, uniqueness"
-  },
-  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative",
    "score": 41.7,
    "tier": "T3",
@@ -1362,6 +1344,24 @@
    "paper": "subgoal of L2.M, the isometry for the `L²` integral"
   },
   {
+   "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
+   "score": 43.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "79 tokens; 0 binders; cites 7",
+   "features": {
+    "tokens": 79,
+    "binders": 0,
+    "uses": 7,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.M, martingale property"
+  },
+  {
    "id": "Bessel.HittingSteps::brownianHitting.energyOne_potential_le",
    "score": 43.3,
    "tier": "T3",
@@ -1396,24 +1396,6 @@
     "light": false
    },
    "paper": "subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc`"
-  },
-  {
-   "id": "Main.ItoL2Theory::itoL2.condExp_isL2ItoIntegral",
-   "score": 44.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "79 tokens; 0 binders; cites 7; 1 more unfinished underneath",
-   "features": {
-    "tokens": 79,
-    "binders": 0,
-    "uses": 7,
-    "deep": 1,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.M, martingale property"
   },
   {
    "id": "Main.ItoL2Theory::itoL2.exists_elementary_approx",
@@ -1506,6 +1488,24 @@
    "paper": "subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
+   "score": 49.8,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "95 tokens; 3 binders; cites 3; 5 more unfinished underneath",
+   "features": {
+    "tokens": 95,
+    "binders": 3,
+    "uses": 3,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
+  },
+  {
    "id": "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac",
    "score": 49.8,
    "tier": "T3",
@@ -1558,24 +1558,6 @@
     "light": false
    },
    "paper": "subgoal of Thm 4.2.1 route, O5"
-  },
-  {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub",
-   "score": 51.3,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "95 tokens; 3 binders; cites 3; 6 more unfinished underneath",
-   "features": {
-    "tokens": 95,
-    "binders": 3,
-    "uses": 3,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T`"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.mem_iff",
@@ -1748,12 +1730,12 @@
    "score": 56.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "78 tokens; 4 binders; cites 3; 19 more unfinished underneath",
+   "reason": "78 tokens; 4 binders; cites 3; 18 more unfinished underneath",
    "features": {
     "tokens": 78,
     "binders": 4,
     "uses": 3,
-    "deep": 19,
+    "deep": 18,
     "heavy": [],
     "cite": false,
     "assembly": false,
@@ -2068,6 +2050,24 @@
    "paper": "subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
+   "score": 66.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "129 tokens; 5 binders; cites 5; 5 more unfinished underneath",
+   "features": {
+    "tokens": 129,
+    "binders": 5,
+    "uses": 5,
+    "deep": 5,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, consistency of the stopped integrals"
+  },
+  {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b",
    "score": 66.5,
    "tier": "T4",
@@ -2150,24 +2150,6 @@
    "paper": "subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent",
-   "score": 68.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "129 tokens; 5 binders; cites 5; 6 more unfinished underneath",
-   "features": {
-    "tokens": 129,
-    "binders": 5,
-    "uses": 5,
-    "deep": 6,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.C, consistency of the stopped integrals"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.exists_continuous_approx_of_bounded",
    "score": 68.8,
    "tier": "T4",
@@ -2240,6 +2222,27 @@
    "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
   },
   {
+   "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
+   "score": 71.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "65 tokens; 4 binders; cites 1; 7 more unfinished underneath; heavy: BDG, Burkholder",
+   "features": {
+    "tokens": 65,
+    "binders": 4,
+    "uses": 1,
+    "deep": 7,
+    "heavy": [
+     "BDG",
+     "Burkholder"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2`"
+  },
+  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform_add",
    "score": 72.2,
    "tier": "T4",
@@ -2282,27 +2285,6 @@
    "paper": "subgoal of Theorem 2.6, T2.6: weak type `(1,1"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.bdg_two",
-   "score": 72.8,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "65 tokens; 4 binders; cites 1; 8 more unfinished underneath; heavy: BDG, Burkholder",
-   "features": {
-    "tokens": 65,
-    "binders": 4,
-    "uses": 1,
-    "deep": 8,
-    "heavy": [
-     "BDG",
-     "Burkholder"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2`"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.eLpNorm_rieszTransform_le_of_le_two",
    "score": 73.2,
    "tier": "T4",
@@ -2329,18 +2311,39 @@
    "score": 74.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "120 tokens; 6 binders; cites 5; 30 more unfinished underneath",
+   "reason": "120 tokens; 6 binders; cites 5; 29 more unfinished underneath",
    "features": {
     "tokens": 120,
     "binders": 6,
     "uses": 5,
-    "deep": 30,
+    "deep": 29,
     "heavy": [],
     "cite": false,
     "assembly": false,
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
+   "score": 74.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "112 tokens; 3 binders; cites 2; 2 more unfinished underneath; heavy: BDG, Doob",
+   "features": {
+    "tokens": 112,
+    "binders": 3,
+    "uses": 2,
+    "deep": 2,
+    "heavy": [
+     "BDG",
+     "Doob"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, finite time sets"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
@@ -2445,27 +2448,6 @@
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, E7"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le",
-   "score": 75.7,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "112 tokens; 3 binders; cites 2; 3 more unfinished underneath; heavy: BDG, Doob",
-   "features": {
-    "tokens": 112,
-    "binders": 3,
-    "uses": 2,
-    "deep": 3,
-    "heavy": [
-     "BDG",
-     "Doob"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.BDG, finite time sets"
-  },
-  {
    "id": "Bessel.HittingSteps::brownianHitting.supermartingale_of_isOneExcessive",
    "score": 75.8,
    "tier": "T5",
@@ -2484,6 +2466,26 @@
     "light": false
    },
    "paper": "subgoal of [Fuk93, Thm 4.2.1] route, E6"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
+   "score": 75.8,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "83 tokens; 2 binders; cites 4; 2 more unfinished underneath; heavy: local property",
+   "features": {
+    "tokens": 83,
+    "binders": 2,
+    "uses": 4,
+    "deep": 2,
+    "heavy": [
+     "local property"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.C, local property of the `L²` integral at `τ_R`"
   },
   {
    "id": "Bessel.HittingSteps::brownianHitting.exists_open_lintegral_eqPotT_lt",
@@ -2506,24 +2508,24 @@
    "paper": "subgoal of Thm 4.2.1 route, G2; capacity zero gives equilibrium potentials tending to `0`"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime",
-   "score": 77.3,
+   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
+   "score": 78.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "83 tokens; 2 binders; cites 4; 3 more unfinished underneath; heavy: local property",
+   "reason": "59 tokens; 2 binders; cites 6; 4 more unfinished underneath; heavy: BDG",
    "features": {
-    "tokens": 83,
+    "tokens": 59,
     "binders": 2,
-    "uses": 4,
-    "deep": 3,
+    "uses": 6,
+    "deep": 4,
     "heavy": [
-     "local property"
+     "BDG"
     ],
     "cite": false,
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P53.C, local property of the `L²` integral at `τ_R`"
+   "paper": "subgoal of L2.BDG, `p = 2`"
   },
   {
    "id": "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded",
@@ -2567,26 +2569,6 @@
    "paper": "subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.lintegral_sup_sq_le",
-   "score": 80.3,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "59 tokens; 2 binders; cites 6; 5 more unfinished underneath; heavy: BDG",
-   "features": {
-    "tokens": 59,
-    "binders": 2,
-    "uses": 6,
-    "deep": 5,
-    "heavy": [
-     "BDG"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.BDG, `p = 2`"
-  },
-  {
    "id": "Bessel.Theorem26Steps::theorem_2_6.norm_equiv_succ",
    "score": 81.0,
    "tier": "T5",
@@ -2603,6 +2585,26 @@
     "light": false
    },
    "paper": "subgoal of Theorem 2.6, T6.6: inductive step for the norm equivalence (T6.3, T1.7, T4.5, T5.3"
+  },
+  {
+   "id": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
+   "score": 81.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "125 tokens; 2 binders; cites 4; 1 more unfinished underneath; heavy: BDG",
+   "features": {
+    "tokens": 125,
+    "binders": 2,
+    "uses": 4,
+    "deep": 1,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of L2.BDG, the sampled process is a discrete martingale"
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
@@ -2623,36 +2625,16 @@
    "paper": "subgoal of P53.C, the polar set `E_1` via Lemma B.1"
   },
   {
-   "id": "Main.ItoL2Theory::itoL2.exists_martingale_sample",
-   "score": 82.8,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "125 tokens; 2 binders; cites 4; 2 more unfinished underneath; heavy: BDG",
-   "features": {
-    "tokens": 125,
-    "binders": 2,
-    "uses": 4,
-    "deep": 2,
-    "heavy": [
-     "BDG"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of L2.BDG, the sampled process is a discrete martingale"
-  },
-  {
    "id": "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le",
-   "score": 83.3,
+   "score": 81.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "98 tokens; 2 binders; cites 3; 8 more unfinished underneath; heavy: Doob",
+   "reason": "98 tokens; 2 binders; cites 3; 7 more unfinished underneath; heavy: Doob",
    "features": {
     "tokens": 98,
     "binders": 2,
     "uses": 3,
-    "deep": 8,
+    "deep": 7,
     "heavy": [
      "Doob"
     ],
@@ -2727,12 +2709,12 @@
    "score": 86.8,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "53 tokens; 2 binders; cites 10; 11 more unfinished underneath; heavy: Doob, Borel–Cantelli",
+   "reason": "53 tokens; 2 binders; cites 10; 10 more unfinished underneath; heavy: Doob, Borel–Cantelli",
    "features": {
     "tokens": 53,
     "binders": 2,
     "uses": 10,
-    "deep": 11,
+    "deep": 10,
     "heavy": [
      "Doob",
      "Borel–Cantelli"
@@ -2768,12 +2750,12 @@
    "score": 93.2,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "73 tokens; 4 binders; cites 5; 29 more unfinished underneath; heavy: Itô integral",
+   "reason": "73 tokens; 4 binders; cites 5; 28 more unfinished underneath; heavy: Itô integral",
    "features": {
     "tokens": 73,
     "binders": 4,
     "uses": 5,
-    "deep": 29,
+    "deep": 28,
     "heavy": [
      "Itô integral"
     ],
@@ -2785,15 +2767,15 @@
   },
   {
    "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped",
-   "score": 94.8,
+   "score": 93.3,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "107 tokens; 5 binders; cites 4; 9 more unfinished underneath; heavy: BDG",
+   "reason": "107 tokens; 5 binders; cites 4; 8 more unfinished underneath; heavy: BDG",
    "features": {
     "tokens": 107,
     "binders": 5,
     "uses": 4,
-    "deep": 9,
+    "deep": 8,
     "heavy": [
      "BDG"
     ],
@@ -2804,36 +2786,16 @@
    "paper": "subgoal of P53.D, `D_m^R → 0`"
   },
   {
-   "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-   "score": 96.3,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "101 tokens; 3 binders; cites 7; 12 more unfinished underneath; heavy: BDG",
-   "features": {
-    "tokens": 101,
-    "binders": 3,
-    "uses": 7,
-    "deep": 12,
-    "heavy": [
-     "BDG"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.D, Tonelli for `S_n^m`"
-  },
-  {
    "id": "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le",
-   "score": 97.5,
+   "score": 96.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "90 tokens; 6 binders; cites 5; 9 more unfinished underneath; heavy: BDG",
+   "reason": "90 tokens; 6 binders; cites 5; 8 more unfinished underneath; heavy: BDG",
    "features": {
     "tokens": 90,
     "binders": 6,
     "uses": 5,
-    "deep": 9,
+    "deep": 8,
     "heavy": [
      "BDG"
     ],
@@ -2842,6 +2804,26 @@
     "light": false
    },
    "paper": "subgoal of P53.D, BDG bound for `S_n^m - J_m`"
+  },
+  {
+   "id": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
+   "score": 96.3,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "101 tokens; 3 binders; cites 7; 11 more unfinished underneath; heavy: BDG",
+   "features": {
+    "tokens": 101,
+    "binders": 3,
+    "uses": 7,
+    "deep": 11,
+    "heavy": [
+     "BDG"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.D, Tonelli for `S_n^m`"
   },
   {
    "id": "Appendix.LemmaB1Steps::lemma_B_1.proof",
@@ -2886,12 +2868,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 87 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 86 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 87,
+    "deep": 86,
     "heavy": [
      "Itô integral"
     ],
