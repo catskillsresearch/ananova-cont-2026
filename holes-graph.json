@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T05:11:39Z",
+ "updated": "2026-12-01T05:12:04Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 159,
+ "sorryCount": 158,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 116,
   "provisional": 17,
-  "done": 844
+  "done": 845
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 76
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 103,
   "provisional": 8,
-  "done": 768
+  "done": 769
  },
  "untagged": [],
  "legend": {
@@ -24140,7 +24140,6 @@
     "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac",
     "Main.Remark54NotImplied",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample",
     "Main.Remark54Sufficient",
     "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc",
@@ -25991,9 +25990,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
-    "memW_two_one_counterexample",
     "memW_two_three_halves_counterexample",
     "gagliardo_near_lt_top",
     "gagliardo_far_lt_top",
@@ -26064,11 +26062,10 @@
     "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample"
    ],
-   "detail": "7 sorry: memW_two_one_counterexample, memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, not_memWLoc_counterexample"
+   "detail": "6 sorry: memW_two_three_halves_counterexample, gagliardo_near_lt_top, gagliardo_far_lt_top, memW2PlusS_counterexample, memW2Plus_counterexample, not_memWLoc_counterexample"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
@@ -27222,10 +27219,8 @@
    "parentGoal": "Main.Remark54NotImplied",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Remark54NotImplied.lean",
-   "sorryCount": 1,
-   "holes": [
-    "remark_5_4.not_implied.memW_two_one_counterexample"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -27234,19 +27229,16 @@
    "doc": "**Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample",
     "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample",
-    "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
+    "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
     "Occupation.PathwiseSobolevSpace",
     "Sobolev.IsWeakGradient",
     "Sobolev.IsWeakHessian",
@@ -27257,23 +27249,7 @@
     "Sobolev.WeakDerivativeBasic"
    ],
    "blockers": [],
-   "detail": "sorry: remark_5_4.not_implied.memW_two_one_counterexample — subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 30.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "5 tokens; 0 binders; cites 7",
-    "features": {
-     "tokens": 5,
-     "binders": 0,
-     "uses": 7,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: remark_5_4.not_implied.memW_two_one_counterexample — subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} (in Main.Remark54NotImplied) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
@@ -60749,11 +60725,6 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample",
    "kind": "uses"
   },
@@ -60770,11 +60741,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "uses"
   },
   {
@@ -60913,6 +60879,11 @@
    "kind": "subgoal"
   },
   {
+   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "to": "Main.Remark54",
    "kind": "uses"
@@ -60940,11 +60911,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
    "kind": "uses"
   },
   {
@@ -86296,19 +86262,11 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample",
@@ -86364,7 +86322,7 @@
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp",
-   "to": "Main.Remark54NotImplied"
+   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample",
@@ -86377,10 +86335,6 @@
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp"
-  },
-  {
-   "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
-   "to": "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample"
   },
   {
    "from": "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two",
@@ -90998,7 +90952,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 21,
    "T4": 26,
    "T5": 6

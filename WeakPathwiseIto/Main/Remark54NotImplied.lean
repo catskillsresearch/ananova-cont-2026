@@ -973,13 +973,8 @@ theorem memW_two_of_memLp {p : ℝ≥0∞} (h0 : MemLp counterexample p)
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10})`). -/
 theorem memW_two_one_counterexample : MemW 2 1 counterexample := by
-  have := @multiIndex_cases_two
-  have := @isWeakGradient_counterexample
-  have := @isWeakHessian_counterexample
-  have := @memLp_counterexample
-  have := @memLp_gradient_counterexample
-  have := @memLp_hessian_counterexample
-  sorry
+  exact memW_two_of_memLp memLp_counterexample.1 (fun i => (memLp_gradient_counterexample i).1)
+    fun i j => (memLp_hessian_counterexample i j).1
 
 /-- **Subgoal** (Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10})`). -/
 theorem memW_two_three_halves_counterexample :
