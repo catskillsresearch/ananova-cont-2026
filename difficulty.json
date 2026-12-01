@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:40:50Z",
+ "updated": "2026-12-01T21:41:48Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -34,7 +34,7 @@
     "assembly": false,
     "light": true
    },
-   "paper": "subgoal of P3.1a"
+   "paper": "subgoal of P3.1a; MP2"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.nonempty_of_besselCapacity_ne_zero",
@@ -70,7 +70,7 @@
     "assembly": false,
     "light": true
    },
-   "paper": "subgoal of P3.2b; P3.2a extended from indicators"
+   "paper": "subgoal of P3.2b; MP4; P3.2a extended from indicators"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.subset_interior_cthickening",
@@ -178,7 +178,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.1b"
+   "paper": "subgoal of P3.1b; MP4"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.iInter_near_subset",
@@ -196,7 +196,7 @@
     "assembly": false,
     "light": true
    },
-   "paper": "subgoal of P3.7b; compactness"
+   "paper": "subgoal of P3.7b; MP7; compactness"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel",
@@ -214,7 +214,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.1c; subordination"
+   "paper": "subgoal of P3.1c; MP5; subordination"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero",
@@ -232,7 +232,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.6a"
+   "paper": "subgoal of P3.6a; MP7"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.isOpen_near",
@@ -250,7 +250,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.7a"
+   "paper": "subgoal of P3.7a; MP7"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero",
@@ -268,7 +268,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.5; Paley–Zygmund"
+   "paper": "subgoal of P3.5; MP6; Paley–Zygmund"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul",
@@ -286,7 +286,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.4a; symmetrization"
+   "paper": "subgoal of P3.4a; MP3; symmetrization"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -340,7 +340,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.3a; Tonelli"
+   "paper": "subgoal of P3.3a; MP2; Tonelli"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le",
@@ -358,7 +358,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.4d; Jensen"
+   "paper": "subgoal of P3.4d; MP5; Jensen"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.exists_isOpen_lt_of_isCompact",
@@ -394,7 +394,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.4c; Tonelli and `g_1(-v"
+   "paper": "subgoal of P3.4c; MP5; Tonelli and `g_1(-v"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.besselCapacity_le_inv_of_ae",
@@ -806,7 +806,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.1d; truncated Green kernel"
+   "paper": "subgoal of P3.1d; MP5; truncated Green kernel"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero",
@@ -824,7 +824,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.6b; P3.6a"
+   "paper": "subgoal of P3.6b; MP7; P3.6a"
   },
   {
    "id": "Bessel.FiniteEnergy::besselCapacity.exists_seq_energy_le",
@@ -860,7 +860,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.4b; Tonelli, P3.2b, P3.1b"
+   "paper": "subgoal of P3.4b; MP4; Tonelli, P3.2b, P3.1b"
   },
   {
    "id": "Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation",
@@ -878,7 +878,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.3; first moment"
+   "paper": "subgoal of P3.3; MP2; first moment"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet",
@@ -914,7 +914,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.4; second moment"
+   "paper": "subgoal of P3.4; MP5; second moment"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
@@ -950,7 +950,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method"
+   "paper": "subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean`"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
@@ -1008,7 +1008,7 @@
     "assembly": false,
     "light": false
    },
-   "paper": "subgoal of P3.7; P3.3–P3.6, P3.7a–b"
+   "paper": "subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",

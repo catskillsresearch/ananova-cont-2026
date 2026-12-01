@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-01T21:40:50Z  
-**`sorry` occurrences:** 66 · 37 open · 36 blocked · 1255 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 37, 'blocked': 28, 'provisional': 5, 'done': 1169} · 8 file(s) with `sorry`.
+**Updated:** 2026-12-01T21:41:48Z  
+**`sorry` occurrences:** 66 · 37 open · 36 blocked · 1256 done + 12 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 8, 'provisional': 7, 'done': 86} · subgoals {'open': 37, 'blocked': 28, 'provisional': 5, 'done': 1170} · 8 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -361,7 +361,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.ae_hitting_eq_zero_of_isNull` | subgoal of [Fuk93, Thm 4.2.1], capacity zero gives a.e. non-hitting | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.continuous_shiftPath` | subgoal of P0b | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_borel_hull_isBrownianPolar` | subgoal of P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide | 0 |
-| blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy` | subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method | 1 |
+| blocked | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy` | subgoal of [Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23], adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean` | 1 |
 | provisional | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero` | subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt` | subgoal of P0a; measurable hull + tightness of `ℙ_x` on the Polish space `C([0,T], ℝ^d | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb` | subgoal of Thm 4.2.1 route, A2 | 0 |
@@ -378,25 +378,26 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.mono` | subgoal of Definition 2.8, monotonicity | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.of_ae_hitting_eq_zero` | subgoal of Markov property at a small time `s` and absolute continuity of the law of `B(s | 0 |
 | done | `Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul` | subgoal of Definition 2.7, homogeneity of `g_α ⋆ h` | 0 |
-| open | `Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel` | subgoal of P3.1c; subordination | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation` | subgoal of P3.3; first moment | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero` | subgoal of P3.6a | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero` | subgoal of P3.6b; P3.6a | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.heatKernel_ge` | subgoal of P3.1a | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.heatKernel_le` | subgoal of P3.1b | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.iInter_near_subset` | subgoal of P3.7b; compactness | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.isOpen_near` | subgoal of P3.7a | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq` | subgoal of P3.2b; P3.2a extended from indicators | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le` | subgoal of P3.4d; Jensen | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv` | subgoal of P3.1d; truncated Green kernel | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq` | subgoal of P3.4c; Tonelli and `g_1(-v | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified` | subgoal of P3.3a; Tonelli | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le` | subgoal of P3.4b; Tonelli, P3.2b, P3.1b | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy` | subgoal of P3.4; second moment | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul` | subgoal of P3.4a; symmetrization | 1 |
-| open | `Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero` | subgoal of P3.5; Paley–Zygmund | 1 |
-| blocked | `Bessel.SecondMoment::brownianHitting.measure_visit_pos` | subgoal of P3.7; P3.3–P3.6, P3.7a–b | 1 |
-| done | `Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup` | subgoal of P3.2a; M4 + M2 | 0 |
+| open | `Bessel.SecondMoment::brownianHitting.besselKernel_two_eq_lintegral_heatKernel` | subgoal of P3.1c; MP5; subordination | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.exists_le_lintegral_occupation` | subgoal of P3.3; MP2; first moment | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.exists_mem_dist_lt_of_mollified_ne_zero` | subgoal of P3.6a; MP7 | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.exists_near_of_occupation_ne_zero` | subgoal of P3.6b; MP7; P3.6a | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.heatKernel_ge` | subgoal of P3.1a; MP2 | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.heatKernel_le` | subgoal of P3.1b; MP4 | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.iInter_near_subset` | subgoal of P3.7b; MP7; compactness | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.isOpen_near` | subgoal of P3.7a; MP7 | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq` | subgoal of P3.2b; MP4; P3.2a extended from indicators | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_conv_mollified_sq_le` | subgoal of P3.4d; MP5; Jensen | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_heatKernel_le_conv` | subgoal of P3.1d; MP5; truncated Green kernel | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_mul_conv_eq_sq` | subgoal of P3.4c; MP5; Tonelli and `g_1(-v | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_mul_mollified` | subgoal of P3.3a; MP2; Tonelli | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le` | subgoal of P3.4b; MP4; Tonelli, P3.2b, P3.1b | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy` | subgoal of P3.4; MP5; second moment | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul` | subgoal of P3.4a; MP3; symmetrization | 1 |
+| open | `Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero` | subgoal of P3.5; MP6; Paley–Zygmund | 1 |
+| blocked | `Bessel.SecondMoment::brownianHitting.measure_visit_pos` | subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b | 1 |
+| done | `Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup` | subgoal of P3.2a; MP4; M4 + M2 | 0 |
+| done | `Bessel.SecondMoment::does` | subgoal of Bessel.SecondMoment (untagged) | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le` | subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const` | subgoal of Theorem 2.6, T2.8a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp` | subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p` | 0 |

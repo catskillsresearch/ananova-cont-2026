@@ -156,10 +156,11 @@ theorem exists_measure_energy_lt_top {K : Set (Rd d)} (hK : IsCompact K)
   have := @besselCapacity.energy_le_of_tendsto
   sorry
 
-/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method): if a compact `K` carries a
-nonzero finite measure of finite energy, Brownian motion hits `K` at positive times with
+/-- **Subgoal** ([Fuk93, Thm 4.2.1] route, P3; second-moment method after [MP, Thm 8.23],
+adapted to a fixed horizon and `B_{1,2}`, see `Bessel/SecondMoment.lean`): if a compact `K`
+carries a nonzero finite measure of finite energy, Brownian motion hits `K` at positive times with
 positive probability from some starting point. Sketch: put
-`Z = ∫_0^T ∫ 1_{|B_t - y| < ε} dμ(y) dt / vol(B_ε)`. Then `𝔼_x Z` is bounded below and `𝔼_x Z²`
+`Z = ∫_{T/2}^T ∫ 1_{|B_t - y| < ε} dμ(y) dt / vol(B_ε)`. Then `𝔼_x Z` is bounded below and `𝔼_x Z²`
 is bounded above by the energy, since the `T`-truncated Green kernel is dominated by a multiple
 of `g_1 ⋆ g_1`. Paley–Zygmund then bounds `ℙ_x(Z > 0)` below uniformly in `ε`, and `ε → 0`
 gives `ℙ_x(hit K) > 0`. -/
