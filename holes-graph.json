@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T22:12:25Z",
+ "updated": "2026-12-01T22:13:19Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 55,
+ "sorryCount": 54,
  "counts": {
   "open": 32,
-  "blocked": 31,
-  "provisional": 12,
-  "done": 1275
+  "blocked": 30,
+  "provisional": 11,
+  "done": 1277
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 8,
+  "open": 1,
+  "blocked": 7,
   "provisional": 7,
   "done": 86
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 23,
-  "provisional": 5,
-  "done": 1189
+  "provisional": 4,
+  "done": 1191
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1602,12 +1602,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "65 tokens; 3 binders; cites 7; 32 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
+    "reason": "65 tokens; 3 binders; cites 7; 31 more unfinished underneath; heavy: AM71; cites literature/standard; assembly step",
     "features": {
      "tokens": 65,
      "binders": 3,
      "uses": 7,
-     "deep": 32,
+     "deep": 31,
      "heavy": [
       "AM71"
      ],
@@ -1906,12 +1906,12 @@
     "score": 86.7,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 4; 33 more unfinished underneath; heavy: estimate (3",
+    "reason": "58 tokens; 4 binders; cites 4; 32 more unfinished underneath; heavy: estimate (3",
     "features": {
      "tokens": 58,
      "binders": 4,
      "uses": 4,
-     "deep": 33,
+     "deep": 32,
      "heavy": [
       "estimate (3"
      ],
@@ -1971,12 +1971,12 @@
     "score": 70.7,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4; 35 more unfinished underneath",
+    "reason": "124 tokens; 6 binders; cites 4; 34 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
      "uses": 4,
-     "deep": 35,
+     "deep": 34,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2264,12 +2264,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 37 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 36 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 37,
+     "deep": 36,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -6257,10 +6257,8 @@
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
    "paper": null,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 1,
-   "holes": [
-    "exists_ball_ne_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 28,
     "def": 1
@@ -6268,7 +6266,7 @@
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential",
@@ -6306,10 +6304,8 @@
     "Bessel.NonnegPotentialBasic::BesselSpace.nonnegPotential_const_mul",
     "Bessel.Theorem29Steps"
    ],
-   "blockers": [
-    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero"
-   ],
-   "detail": "1 sorry: exists_ball_ne_zero"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.ballCapacity",
@@ -6632,10 +6628,8 @@
    "parentGoal": "Bessel.Capacitability",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/Capacitability.lean",
-   "sorryCount": 1,
-   "holes": [
-    "besselCapacity.exists_ball_ne_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -6644,11 +6638,10 @@
    "doc": "**Subgoal** (P1.6; reduction to a ball): positive capacity of `A` is already seen on some `A ∩ closedBall 0 R` (P1.2 with `A_R = A ∩ closedBall 0 R`, whose union is `A`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.Capacitability::besselCapacity.iUnion_monotone",
@@ -6657,23 +6650,7 @@
     "Bessel.Theorem29Steps"
    ],
    "blockers": [],
-   "detail": "sorry: besselCapacity.exists_ball_ne_zero — subgoal of P1.6; reduction to a ball (in Bessel.Capacitability) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 21.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "34 tokens; 1 binders; cites 1",
-    "features": {
-     "tokens": 34,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: besselCapacity.exists_ball_ne_zero — subgoal of P1.6; reduction to a ball (in Bessel.Capacitability) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Capacitability::besselCapacity.exists_fast_subseq",
@@ -13259,7 +13236,6 @@
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull",
     "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -13456,11 +13432,10 @@
    "doc": "**Subgoal** ([Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem): a Borel set of positive `(1,2)`-capacity contains a compact set of positive capacity. Sketch: `B_{1,2}` is a Choquet capacity (monotone, continuous along increasing sequences of sets and along decreasing sequences of compact sets), and Choquet's capacitability theorem makes every Borel set inner regular.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Bessel.BesselCapacity",
     "Bessel.CanonicalWienerSpace",
@@ -13471,13 +13446,8 @@
     "Bessel.HittingSteps",
     "Bessel.SecondMoment"
    ],
-   "blockers": [
-    "Bessel.Capacitability",
-    "Bessel.Capacitability::besselCapacity.exists_ball_ne_zero",
-    "Bessel.FiniteEnergy",
-    "Bessel.SecondMoment"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · proved: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, sorryAx, Classical.choice, Quot.sound"
+   "blockers": [],
+   "detail": "proved: IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero — subgoal of [Fuk93, Thm 4.2.1] route, P1; capacitability of `B_{1,2}`, [AH96, Thm 2.3.11] via Choquet's theorem (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_disjoint_compl_lt",
@@ -13812,12 +13782,12 @@
     "score": 55.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "26 tokens; 0 binders; cites 4; 32 more unfinished underneath; cites literature/standard",
+    "reason": "26 tokens; 0 binders; cites 4; 31 more unfinished underneath; cites literature/standard",
     "features": {
      "tokens": 26,
      "binders": 0,
      "uses": 4,
-     "deep": 32,
+     "deep": 31,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -13912,7 +13882,6 @@
     "Bessel.Capacitability",
     "Bessel.FiniteEnergy",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_hitting_pos_of_energy",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.exists_isCompact_besselCapacity_ne_zero",
     "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measure_energy_lt_top",
     "Bessel.SecondMoment"
    ],
@@ -13921,12 +13890,12 @@
     "score": 41.8,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "35 tokens; 0 binders; cites 4; 29 more unfinished underneath; cites literature/standard; looks like bookkeeping",
+    "reason": "35 tokens; 0 binders; cites 4; 28 more unfinished underneath; cites literature/standard; looks like bookkeeping",
     "features": {
      "tokens": 35,
      "binders": 0,
      "uses": 4,
-     "deep": 29,
+     "deep": 28,
      "heavy": [],
      "cite": true,
      "assembly": false,
@@ -29136,12 +29105,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 39 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 38 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 39,
+     "deep": 38,
      "heavy": [
       "Itô integral"
      ],
@@ -30508,12 +30477,12 @@
     "score": 81.3,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "152 tokens; 11 binders; cites 4; 33 more unfinished underneath",
+    "reason": "152 tokens; 11 binders; cites 4; 32 more unfinished underneath",
     "features": {
      "tokens": 152,
      "binders": 11,
      "uses": 4,
-     "deep": 33,
+     "deep": 32,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -114933,7 +114902,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 9,
-   "T2": 12,
+   "T2": 11,
    "T3": 4,
    "T4": 7,
    "T5": 0

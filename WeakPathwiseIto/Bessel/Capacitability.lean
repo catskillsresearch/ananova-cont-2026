@@ -622,8 +622,15 @@ theorem exists_isCompact_of_ball {A : Set (Rd d)} (hA : MeasurableSet A) (R : �
 `A ∩ closedBall 0 R` (P1.2 with `A_R = A ∩ closedBall 0 R`, whose union is `A`). -/
 theorem exists_ball_ne_zero {A : Set (Rd d)} (hpos : besselCapacity d 1 2 A ≠ 0) :
     ∃ R : ℕ, besselCapacity d 1 2 (A ∩ Metric.closedBall 0 R) ≠ 0 := by
-  have := @iUnion_monotone
-  sorry
+  by_contra! h0
+  have hU : (⋃ R : ℕ, A ∩ Metric.closedBall 0 R) = A := by
+    rw [← inter_iUnion, Metric.iUnion_closedBall_nat, inter_univ]
+  have hmono : Monotone fun R : ℕ => A ∩ Metric.closedBall (0 : Rd d) R := fun m n hmn =>
+    inter_subset_inter_right _ (Metric.closedBall_subset_closedBall (by exact_mod_cast hmn))
+  apply hpos
+  rw [← hU, iUnion_monotone hmono]
+  simp [h0]
+
 
 end besselCapacity
 
