@@ -1975,7 +1975,72 @@ theorem exists_tendstoUniformlyOn_of_fast {Ω : Type*} [MeasurableSpace Ω] {μ 
     (h : ∀ k, ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2) ∂μ ≤ 8⁻¹ ^ k) :
     ∃ Y : ℝ → Ω → ℝ, ∀ᵐ ω ∂μ,
       TendstoUniformlyOn (fun k t => X k t ω) (fun t => Y t ω) atTop (Icc 0 T) := by
-  sorry
+  set Z : ℕ → Ω → ℝ≥0∞ := fun k ω => ⨆ t ∈ Icc 0 T, ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2 with hZ
+  set S : ℕ → Set Ω := fun k => {ω | (4 : ℝ≥0∞)⁻¹ ^ k ≤ Z k ω} with hS
+  have h84 : (8 : ℝ≥0∞)⁻¹ * 4 = 2⁻¹ := by
+    rw [show (8 : ℝ≥0∞) = 2 * 4 by norm_num, ENNReal.mul_inv (by simp) (by simp), mul_assoc,
+      ENNReal.inv_mul_cancel (by norm_num) (by simp), mul_one]
+  -- Chebyshev
+  have hSle : ∀ k, μ (S k) ≤ 2⁻¹ ^ k := by
+    intro k
+    calc μ (S k) ≤ (∫⁻ ω, Z k ω ∂μ) / (4 : ℝ≥0∞)⁻¹ ^ k :=
+          meas_ge_le_lintegral_div (hm k) (by simp) (by simp)
+      _ ≤ 8⁻¹ ^ k / (4 : ℝ≥0∞)⁻¹ ^ k := by gcongr; exact h k
+      _ = 2⁻¹ ^ k := by
+          rw [div_eq_mul_inv]
+          simp only [← ENNReal.inv_pow, inv_inv]
+          rw [ENNReal.inv_pow, ENNReal.inv_pow, ← mul_pow, h84]
+  have hsum : ∑' k, μ (S k) ≠ ⊤ := by
+    refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hSle)
+    rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
+    exact ENNReal.ofNat_ne_top
+  -- the pathwise bound on the increments
+  have hinc : ∀ ω k, ω ∉ S k → ∀ t ∈ Icc 0 T,
+      |X (k + 1) t ω - X k t ω| ≤ (1 / 2 : ℝ) ^ k := by
+    intro ω k hω t ht
+    have hlt : ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2 < (4 : ℝ≥0∞)⁻¹ ^ k :=
+      lt_of_le_of_lt (le_iSup₂ (f := fun t (_ : t ∈ Icc 0 T) =>
+        ‖X (k + 1) t ω - X k t ω‖ₑ ^ 2) t ht) (not_le.1 hω)
+    have h4 : (4 : ℝ≥0∞)⁻¹ ^ k = ENNReal.ofReal (((1 / 2 : ℝ) ^ k) ^ 2) := by
+      rw [← pow_mul, mul_comm, pow_mul, ENNReal.ofReal_pow (by norm_num)]
+      congr 1
+      rw [show ((1 / 2 : ℝ) ^ 2) = (4 : ℝ)⁻¹ by norm_num, ENNReal.ofReal_inv_of_pos (by norm_num)]
+      simp
+    rw [h4, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+      ENNReal.ofReal_lt_ofReal_iff (by positivity)] at hlt
+    by_contra hc
+    exact absurd hlt (not_lt.2 (pow_le_pow_left₀ (by positivity) (not_le.1 hc).le 2))
+  refine ⟨fun t ω => limUnder atTop fun k => X k t ω, ?_⟩
+  filter_upwards [ae_eventually_notMem hsum] with ω hω
+  obtain ⟨K, hK⟩ := eventually_atTop.1 hω
+  have hu : ∀ t ∈ Icc 0 T, ∀ n, dist (X (n + K) t ω) (X (n + 1 + K) t ω) ≤ 2 / 2 / 2 ^ n := by
+    intro t ht n
+    rw [Real.dist_eq, abs_sub_comm, show n + 1 + K = n + K + 1 by omega]
+    refine (hinc ω (n + K) (hK _ (by omega)) t ht).trans ?_
+    rw [show (2 : ℝ) / 2 / 2 ^ n = (1 / 2) ^ n by rw [div_self two_ne_zero, one_div_pow]]
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+  have hlim : ∀ t ∈ Icc 0 T, Tendsto (fun n => X (n + K) t ω) atTop
+      (𝓝 (limUnder atTop fun k => X k t ω)) := by
+    intro t ht
+    obtain ⟨a, ha⟩ := cauchySeq_tendsto_of_complete (cauchySeq_of_le_geometric_two (hu t ht))
+    have ha' : Tendsto (fun k => X k t ω) atTop (𝓝 a) := (tendsto_add_atTop_iff_nat K).1 ha
+    rw [ha'.limUnder_eq]
+    exact ha
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 2)
+    (by norm_num : (1 / 2 : ℝ) < 1)
+  refine eventually_atTop.2 ⟨m + K, fun n hn t ht => ?_⟩
+  obtain ⟨j, rfl⟩ : ∃ j, n = j + K := ⟨n - K, by omega⟩
+  have h1 := dist_le_of_le_geometric_two_of_tendsto (hu t ht) (hlim t ht) j
+  rw [dist_comm] at h1
+  calc dist (limUnder atTop fun k => X k t ω) (X (j + K) t ω) ≤ 2 / 2 ^ j := h1
+    _ = 2 * (1 / 2) ^ j := by rw [one_div_pow, mul_one_div]
+    _ ≤ 2 * (1 / 2) ^ m :=
+        mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))
+          (by norm_num)
+    _ < 2 * (ε / 2) := by gcongr
+    _ = ε := by ring
 
 /-- **Subgoal** (L2.E, almost sure and `L²` limits agree (a subsequence converges a.s.)). -/
 theorem ae_eq_of_tendsto_ae_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
