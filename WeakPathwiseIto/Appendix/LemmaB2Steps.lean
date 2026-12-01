@@ -984,10 +984,53 @@ theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balan
           ∂CanonicalWienerSpace.P (T := T) x₀ ≤
         C * ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
           ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) := by
-  have := @lintegral_An_le_kernel
-  have := @tsum_lintegral_le_lintegral_tsum.{0}
-  have := @tsum_kernel_le
-  sorry
+  obtain ⟨C, hC⟩ := tsum_kernel_le (d := d) hT h1 h2
+  refine ⟨C, fun h hh _ => ?_⟩
+  set K := Metric.ball (0 : Rd d) (R : ℝ)
+  set S : ℕ → Rd d → Rd d → ℝ≥0∞ := fun n x y =>
+    ∑ i ∈ Finset.univ.filter (fun i : Fin (π (n + 1)).m => 1 ≤ (i : ℕ)),
+      ENNReal.ofReal (heatKernel d ((π (n + 1)).left i) (x - x₀)) *
+        ∫⁻ t in Ioc ((π (n + 1)).left i) ((π (n + 1)).right i),
+          ENNReal.ofReal (heatKernel d (t - (π (n + 1)).left i) (y - x)) with hS
+  have hae : ∀ᵐ x ∂(volume : Measure (Rd d)).restrict K, ∀ y, y ≠ x → x ≠ x₀ := by
+    rcases Nat.eq_zero_or_pos d with hd | hd
+    · subst hd
+      exact Eventually.of_forall fun x y hyx => absurd (Subsingleton.elim y x) hyx
+    · have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+      have h0 : ∀ᵐ x : Rd d, x ∉ ({x₀} : Set (Rd d)) :=
+        measure_eq_zero_iff_ae_notMem.1 (measure_singleton x₀)
+      filter_upwards [ae_restrict_of_ae h0] with x hx y _ using hx
+  have hpt : ∀ x, (∀ y, y ≠ x → x ≠ x₀) → ∀ y, ‖h x - h y‖ₑ * ∑' n, S n x y ≤
+      ‖h x - h y‖ₑ / edist x y ^ (d : ℝ) *
+        ((C : ℝ≥0∞) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) := by
+    intro x hx y
+    by_cases hyx : y = x
+    · subst hyx; simp
+    · calc ‖h x - h y‖ₑ * ∑' n, S n x y
+          ≤ ‖h x - h y‖ₑ * ((C : ℝ≥0∞) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) /
+              edist x y ^ (d : ℝ)) := by
+            gcongr
+            exact hC x₀ x y (hx y hyx) hyx
+        _ = _ := by rw [div_eq_mul_inv, div_eq_mul_inv]; ring
+  have hCν : ∀ x : Rd d, (C : ℝ≥0∞) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) ≠ ⊤ :=
+    fun x => ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top
+  calc _ ≤ ∑' n, ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ * S n x y :=
+        ENNReal.tsum_le_tsum fun n => lintegral_An_le_kernel (π (n + 1)) x₀ R hh
+    _ ≤ ∫⁻ x in K, ∑' n, ∫⁻ y in K, ‖h x - h y‖ₑ * S n x y := tsum_lintegral_le_lintegral_tsum _ _
+    _ ≤ ∫⁻ x in K, ∫⁻ y in K, ∑' n, ‖h x - h y‖ₑ * S n x y :=
+        lintegral_mono fun x => tsum_lintegral_le_lintegral_tsum _ _
+    _ = ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ * ∑' n, S n x y := by
+        simp only [ENNReal.tsum_mul_left]
+    _ ≤ ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ) *
+          ((C : ℝ≥0∞) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) := by
+        refine lintegral_mono_ae (hae.mono fun x hx => ?_)
+        exact lintegral_mono fun y => hpt x hx y
+    _ = ∫⁻ x in K, (C : ℝ≥0∞) * ((∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) *
+          ENNReal.ofReal (potentialProfile d ‖x - x₀‖)) := by
+        refine lintegral_congr fun x => ?_
+        rw [lintegral_mul_const' _ _ (hCν x)]
+        ring
+    _ = _ := lintegral_const_mul' _ _ ENNReal.coe_ne_top
 
 /-- **Subgoal** (Lemma B.2, convergence of the Riemann sums): for measurable finite `h ≥ 0` with
 `∫_K ∫_K |h(x) - h(y)| / |x - y|^d < ∞` on compacts, outside a polar set
