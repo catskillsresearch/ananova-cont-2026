@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:24:58Z",
+ "updated": "2026-12-01T12:26:19Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 63,
  "counts": {
   "open": 28,
   "blocked": 45,
   "provisional": 16,
-  "done": 1057
+  "done": 1058
  },
  "goalCounts": {
   "open": 0,
@@ -18,7 +18,7 @@
   "open": 28,
   "blocked": 35,
   "provisional": 6,
-  "done": 979
+  "done": 980
  },
  "untagged": [],
  "legend": {
@@ -8528,7 +8528,7 @@
    ],
    "declKinds": {
     "def": 3,
-    "theorem": 226
+    "theorem": 227
    },
    "paperGoal": false,
    "verified": false,
@@ -8583,6 +8583,7 @@
     "Bessel.Theorem26Steps::theorem_2_6.enorm_mollify_rpow_le",
     "Bessel.Theorem26Steps::theorem_2_6.eq_of_isWeakDerivative_dim_zero",
     "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+    "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
     "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
     "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_sin_div",
     "Bessel.Theorem26Steps::theorem_2_6.exists_compactSupport_tendsto_memW",
@@ -10327,6 +10328,41 @@
    ],
    "blockers": [],
    "detail": "proved: theorem_2_6.eq_potential_of_smooth — subgoal of Theorem 2.6, T5.2: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T (∂_j F (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "label": "eq_potential_of_smooth_any_dim",
+   "kind": "subgoal",
+   "section": "Bessel",
+   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
+   "paper": "subgoal of Theorem 2.6, T5.2 in every dimension: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T(∂_j F",
+   "parentGoal": "Bessel.Theorem26Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Bessel/Theorem26Steps.lean",
+   "sorryCount": 0,
+   "holes": [],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Theorem 2.6, T5.2 in every dimension: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T(∂_j F))` a.e.; for `d = 0` the sum is empty and the identity is `F = g_2 ⋆ F` (T5.2c), for `d > 0` it is T5.2).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "done",
+   "deps": [
+    "Bessel.BesselSpace",
+    "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+    "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+    "Sobolev.MemW",
+    "Sobolev.Theorem21First",
+    "Sobolev.WeakDerivativeBasic"
+   ],
+   "blockers": [],
+   "detail": "proved: theorem_2_6.eq_potential_of_smooth_any_dim — subgoal of Theorem 2.6, T5.2 in every dimension: for smooth compactly supported `F`, `F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T(∂_j F (in Bessel.Theorem26Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
@@ -48575,6 +48611,11 @@
   },
   {
    "from": "Bessel.BesselSpace",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.BesselSpace",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "kind": "hard"
   },
@@ -52854,6 +52895,11 @@
    "kind": "uses"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "to": "Bessel.Theorem26Steps",
+   "kind": "subgoal"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "to": "Bessel.Theorem26Steps",
    "kind": "subgoal"
@@ -54550,6 +54596,11 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz",
    "kind": "uses"
   },
@@ -54846,6 +54897,11 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "kind": "uses"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
    "kind": "uses"
   },
   {
@@ -77025,6 +77081,11 @@
   },
   {
    "from": "Sobolev.MemW",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.MemW",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "kind": "hard"
   },
@@ -81185,6 +81246,11 @@
   },
   {
    "from": "Sobolev.Theorem21First",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.Theorem21First",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "kind": "hard"
   },
@@ -83911,6 +83977,11 @@
   {
    "from": "Sobolev.WeakDerivativeBasic",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
    "kind": "hard"
   },
   {
@@ -88674,6 +88745,10 @@
    "to": "Bessel.Theorem26Steps::theorem_2_6.bessel_of_memW_one"
   },
   {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim",
+   "to": "Bessel.Theorem26Steps"
+  },
+  {
    "from": "Bessel.Theorem26Steps::theorem_2_6.exists_bound_integral_ball_rieszKernel_sin",
    "to": "Bessel.Theorem26Steps"
   },
@@ -89491,6 +89566,10 @@
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.rieszTransform",
    "to": "Bessel.Theorem26Steps::theorem_2_6.fderiv_potential_one_schwartz"
   },
   {
@@ -89616,6 +89695,10 @@
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
    "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth"
+  },
+  {
+   "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",
+   "to": "Bessel.Theorem26Steps::theorem_2_6.eq_potential_of_smooth_any_dim"
   },
   {
    "from": "Bessel.Theorem26Steps::theorem_2_6.steinOperator",

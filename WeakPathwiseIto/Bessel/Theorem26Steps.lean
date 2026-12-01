@@ -7370,6 +7370,31 @@ theorem eLpNorm_potential_one_sub_le {d : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {
   rwa [eLpNorm_besselKernel one_pos, one_mul] at hle
 
 
+/-- **Subgoal** (Theorem 2.6, T5.2 in every dimension: for smooth compactly supported `F`,
+`F = g_1 ⋆ (g_1 ⋆ F + ∑_j R_j T(∂_j F))` a.e.; for `d = 0` the sum is empty and the identity
+is `F = g_2 ⋆ F` (T5.2c), for `d > 0` it is T5.2). -/
+theorem eq_potential_of_smooth_any_dim {d : ℕ} {F : Rd d → ℝ}
+    (hF : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) F) (hFc : HasCompactSupport F) :
+    F =ᵐ[volume] BesselSpace.potential d 1 (fun x => BesselSpace.potential d 1 F x +
+      ∑ j : Fin d, rieszTransform d j
+        (steinOperator d (fun y => fderiv ℝ F y (Rd.basisVec j))) x) := by
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · set φ : SchwartzMap (Rd 0) ℝ := hFc.toSchwartzMap hF with hφdef
+    have hpp := potential_potential (d := 0) one_pos one_pos (p := 1) le_rfl (φ.memLp 1)
+    rw [show (1 : ℝ) + 1 = 2 by norm_num] at hpp
+    have e : (fun x => BesselSpace.potential 0 1 F x + ∑ j : Fin 0, rieszTransform 0 j
+        (steinOperator 0 (fun y => fderiv ℝ F y (Rd.basisVec j))) x) =
+        BesselSpace.potential 0 1 F := by
+      funext x; simp
+    rw [e]
+    filter_upwards [hpp] with x hx
+    show φ x = BesselSpace.potential 0 1 (BesselSpace.potential 0 1 φ) x
+    rw [hx]
+    have := potential_two_sub_laplacian_schwartz φ x
+    simpa using this.symm
+  · exact eq_potential_of_smooth hd hF hFc
+
+
 /-- **Subgoal** (Theorem 2.6, T5.3: `W^{1,p} ⊂ 𝓛^p_1` with `‖F‖_{𝓛^p_1} ≤ C ‖F‖_{W^{1,p}}`
 (T5.1, T5.2, T2.9, T3.4, Young)). -/
 theorem bessel_of_memW_one {d : ℕ} {p : ℝ} (hp : 1 < p) :
