@@ -1103,7 +1103,7 @@ theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balan
 /-- **Subgoal** (Lemma B.2, R.1; Assumption 2): `|π_n| → 0`. -/
 theorem tendsto_mesh_zero {π : ℕ → Partition T} (hT : 0 < T) (h2 : GeometricMeshDecay π) :
     Tendsto (fun n => (π n).mesh) atTop (𝓝 0) := by
-  sorry
+  exact (tendsto_add_atTop_iff_nat 1).1 (h2.summable_mesh hT).tendsto_atTop_zero
 
 /-- **Subgoal** (Lemma B.2, R.4; pathwise, additivity of the integral over the partition):
 `∑_i g(t_i) Δ_i - ∫_0^T g = ∑_i ∫_{t_i}^{t_{i+1}} (g(t_i) - g(t)) dt` for `g ∈ L¹(0, T]`. -/
