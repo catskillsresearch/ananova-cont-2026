@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-02T00:24:52Z",
+ "updated": "2026-12-02T00:25:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 13,
  "counts": {
-  "open": 1,
-  "blocked": 14,
+  "open": 9,
+  "blocked": 5,
   "provisional": 1,
-  "done": 1374
+  "done": 1375
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 1,
   "provisional": 1,
-  "done": 98
+  "done": 99
  },
  "subgoalCounts": {
-  "open": 0,
-  "blocked": 13,
+  "open": 9,
+  "blocked": 4,
   "provisional": 0,
   "done": 1276
  },
@@ -28895,8 +28895,7 @@
    ],
    "blockers": [
     "Main.Proposition53Assembly",
-    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -28966,8 +28965,7 @@
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
    "detail": "13 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
@@ -28997,7 +28995,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29007,9 +29005,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.abs_sum_cells_sub_le — subgoal of P53.E, quadratic variation, deterministic step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 52.7,
@@ -29069,8 +29065,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -29135,8 +29130,7 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat"
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -29185,7 +29179,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof",
@@ -29200,9 +29194,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 59.0,
@@ -29247,7 +29239,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29257,9 +29249,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 61.2,
@@ -29306,7 +29296,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -29317,9 +29307,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.lintegral_stopped_sq_lt_top — subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 25.5,
@@ -29437,8 +29425,7 @@
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -29486,7 +29473,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29496,9 +29483,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.tendsto_forall_of_rat — subgoal of P53.E, quadratic variation, from rational times to all times (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 69.5,
@@ -29545,7 +29530,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29555,9 +29540,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.tendsto_gradient_mollify_L2loc — subgoal of P53.E, mollified gradients converge in `L²_loc` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 65.0,
@@ -29602,7 +29585,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29612,9 +29595,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.theorem52_subseq — subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\" (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 38.5,
@@ -29675,8 +29656,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
-    "Main.Theorem52"
+    "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc"
    ],
    "detail": "sorry: proposition_5_3.theorem_5_2_deterministic_grad — subgoal of P53.E, Theorem 5.2's construction with gradient convergence (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -29724,7 +29704,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
@@ -29735,9 +29715,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 52.2,
@@ -29782,7 +29760,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29792,9 +29770,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Theorem52"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.weakPathwiseIntegral_eq_limit — subgoal of P53.E, Theorem 5.1 identifies the limit (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 39.0,
@@ -39657,9 +39633,9 @@
     "theorem": 2
    },
    "paperGoal": true,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.LemmaA1",
     "Appendix.LemmaB2",
@@ -39693,7 +39669,7 @@
     "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Theorem52Mollify",
@@ -117489,16 +117465,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
-   "T4": 0,
+   "T2": 1,
+   "T3": 4,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 6,
+   "T2": 0,
+   "T3": 0,
+   "T4": 2,
    "T5": 2
   }
  }
