@@ -47,7 +47,14 @@ theorem memLp_indicator_coord_of_memWLoc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2
     (hG : IsWeakGradient F G)
     (i : Fin d) (r : ℝ) :
     MemLp ((Metric.closedBall (0 : Rd d) r).indicator fun z => Rd.coord i (G z)) 2 volume := by
-  sorry
+  have hord : IsWeakDerivative.order (Pi.single i 1 : Fin d → ℕ) ≤ 1 := by
+    simp [IsWeakDerivative.order]
+  obtain ⟨g, hg, hgK⟩ := hFloc.2 _ hord
+  have hae : (fun z => Rd.coord i (G z)) =ᵐ[volume] g := IsWeakDerivative.ae_unique (hG i) hg
+  have hK := hgK _ (isCompact_closedBall (0 : Rd d) r)
+  rw [memLp_indicator_iff_restrict Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
+  exact hK.ae_eq (hae.filter_mono ae_restrict_le).symm
+
 
 /-- **Subgoal** (P53.E, G.2): if `supp ψ ⊆ B(0, 1)` and `|y| < R`, then
 `∫ f(z) ψ(y - z) dz` only sees `f` on `B̄(0, R + 1)`. -/

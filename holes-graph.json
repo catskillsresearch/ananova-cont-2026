@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:45:09Z",
+ "updated": "2026-12-02T00:45:43Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 15,
+ "sorryCount": 14,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 4,
   "provisional": 1,
-  "done": 1386
+  "done": 1387
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 3,
   "provisional": 0,
-  "done": 1287
+  "done": 1288
  },
  "untagged": [],
  "legend": {
@@ -28906,9 +28906,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 15,
+   "sorryCount": 14,
    "holes": [
-    "memLp_indicator_coord_of_memWLoc",
     "mollify_eq_indicator_of_mem_ball",
     "setLIntegral_ball_sq_le_eLpNorm",
     "enorm_sq_eq_sum_coord",
@@ -28975,7 +28974,6 @@
     "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
     "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
     "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm",
@@ -28985,7 +28983,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "15 sorry: memLp_indicator_coord_of_memWLoc, mollify_eq_indicator_of_mem_ball, setLIntegral_ball_sq_le_eLpNorm, enorm_sq_eq_sum_coord, eLpNorm_mollify_sub_lt_top, continuous_mollify, tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "14 sorry: mollify_eq_indicator_of_mem_ball, setLIntegral_ball_sq_le_eLpNorm, enorm_sq_eq_sum_coord, eLpNorm_mollify_sub_lt_top, continuous_mollify, tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29638,10 +29636,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.memLp_indicator_coord_of_memWLoc"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29650,11 +29646,10 @@
    "doc": "**Subgoal** (P53.E, G.1): for `F ∈ W^{1,2}_loc` with weak gradient `G`, each `1_{B̄_r} ∂_i F` is in `L²` (uniqueness of weak derivatives).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29662,26 +29657,11 @@
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
     "Sobolev.IsLebesguePoint",
-    "Sobolev.PreciseRepresentative"
+    "Sobolev.PreciseRepresentative",
+    "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.memLp_indicator_coord_of_memWLoc — subgoal of P53.E, G.1 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 8.0,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "69 tokens; 1 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 69,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: proposition_5_3.memLp_indicator_coord_of_memWLoc — subgoal of P53.E, G.1 (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball",
@@ -29843,12 +29823,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "Itô integral"
      ],
@@ -30067,7 +30047,6 @@
     "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
     "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord",
-    "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
     "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball",
     "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm"
    ],
@@ -30193,12 +30172,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "260 tokens; 12 binders; cites 5; 6 more unfinished underneath; heavy: Theorem 5.2's construction",
+    "reason": "260 tokens; 12 binders; cites 5; 5 more unfinished underneath; heavy: Theorem 5.2's construction",
     "features": {
      "tokens": 260,
      "binders": 12,
      "uses": 5,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "Theorem 5.2's construction"
      ],
@@ -103607,6 +103586,11 @@
   },
   {
    "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
+   "to": "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique",
    "to": "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative",
    "kind": "uses"
   },
@@ -118737,7 +118721,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 4,
+   "T1": 3,
    "T2": 3,
    "T3": 3,
    "T4": 2,
