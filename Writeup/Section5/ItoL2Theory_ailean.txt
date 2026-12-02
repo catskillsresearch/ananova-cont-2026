@@ -1,0 +1,179 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# The standard `L²` Itô integral used in the proof of Proposition 5.3 The paper invokes the standard `L²` stochastic integral (for the stopped integrals `J^R`, for `J_m`, and for `D_m^R`) and the Burkholder–Davis–Gundy inequality. Neither is in Mathlib or the vendored code for the `d`-dimensional canonical process, so they are built here. * **L2.M** (martingale structure): increments are orthogonal to the past; conditional expectation of an elementary integral; common refinement of two elementary integrands; the isometry in `∫⁻` form; uniqueness of the `L²` integral; `E[I(t) | 𝓕_{t'}] = I(t')`. * **L2.BDG** (`p = 2`): Doob's `L²` inequality along finite time sets, then the supremum over `[0, T]` by path continuity; this proves `proposition_5_3.bdg_two` with `C = 4`. * **L2.E** (existence): density of elementary integrands in `L²(dℙ ⊗ ds)` for progressive integrands (bounded continuous adapted; bounded progressive; truncation), existence at a fixed time, and a version with continuous paths on `[0, T]`.
+
+**Theorem** (`setIntegral_inner_increment_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`naturalSigma_mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`naturalSigma_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_B_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_condExp_of_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`condExp_inner_increment`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`condExp_elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_merge_grid`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_succ_sub_castSucc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_indicator_Ioc_telescope`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`clamp_eq_or`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`notMem_between_refinement`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_refine_elementary`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`elementary_sub_same_grid`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_elementary_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_elementaryIntegral_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_two_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_of_tendsto_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ennreal_add_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sub_sq_le_two_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_elementaryValue`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`aemeasurable_lintegral_sub_of_isProgressive`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`aemeasurable_uncurry_of_isProgressive`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_path_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_elementaryIntegral_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_elementaryIntegral_sub_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_sq_of_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_energy`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_truncated_elementary`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_eLpNorm_condExp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`condExp_self_isL2ItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_unique`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sq_isL2ItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`condExp_isL2ItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_martingale_sample`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_sq_finite_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iSup_Icc_eq_iSup_dyadic`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`monotone_iSup_dyadic`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iSup_sq_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`dyadicGrid`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`dyadicGrid_props`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_sample`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_of_bounded`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_elementaryValue_dyadic`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_of_bounded`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`movingAverage`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_movingAverage`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_movingAverage_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuous_movingAverage`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_movingAverage`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`truncate`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_truncate`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_truncate_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_truncate`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_eLpNorm_tendsto_of_cauchy`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_elementary_approx_of_continuous`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_continuous_approx_of_bounded`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_bounded_approx`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_elementary_approx`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isL2ItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuousOn_elementaryIntegral_min`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_elementary`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_elementary_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_tendstoUniformlyOn_of_fast`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_of_tendsto_ae_of_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Class** (`of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_congr_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_sub`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`obtain`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_elementary_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_continuous_isL2ItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`rcases`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.

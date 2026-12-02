@@ -1,0 +1,36 @@
+digraph Section4 {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Occupation/IncrementBall" [label="Increment balls $Q_i^n$", URL="Section4/IncrementBall.md", tooltip="WeakPathwiseIto/Occupation/IncrementBall.lean"];
+  "Occupation/OccupationConstant" [label="The dimensional constant\n$c_d$ (eq. (7))", URL="Section4/OccupationConstant.md", tooltip="WeakPathwiseIto/Occupation/OccupationConstant.lean"];
+  "Occupation/DiscreteOccupationDensity" [label="Discrete occupation\ndensities (eq. (7))", URL="Section4/DiscreteOccupationDensity.md", tooltip="WeakPathwiseIto/Occupation/DiscreteOccupationDensity.lean"];
+  "Occupation/DiscreteSeminorm" [label="The discrete seminorm\n$\\|h\\|_{n,p,\\omega}$", URL="Section4/DiscreteSeminorm.md", tooltip="WeakPathwiseIto/Occupation/DiscreteSeminorm.lean"];
+  "Occupation/NormalizedQuadraticDensity" [label="The density\n$\\rho_{n,\\omega}$ (eq. (28))", URL="Section4/NormalizedQuadraticDensity.md", tooltip="WeakPathwiseIto/Occupation/NormalizedQuadraticDensity.lean"];
+  "Occupation/OccupationSeminorm" [label="The occupation seminorm,\n(10) and (11)", URL="Section4/OccupationSeminorm.md", tooltip="WeakPathwiseIto/Occupation/OccupationSeminorm.lean"];
+  "Occupation/ApproximatingSequence" [label="Approximating sequences (eq.\n(8))", URL="Section4/ApproximatingSequence.md", tooltip="WeakPathwiseIto/Occupation/ApproximatingSequence.lean"];
+  "Occupation/DiscreteLocalTime" [label="Discrete local times of\n[DOS18]", URL="Section4/DiscreteLocalTime.md", tooltip="WeakPathwiseIto/Occupation/DiscreteLocalTime.lean"];
+  "Occupation/WeightedOccupationMeasure" [label="The weighted occupation\nmeasure", URL="Section4/WeightedOccupationMeasure.md", tooltip="WeakPathwiseIto/Occupation/WeightedOccupationMeasure.lean"];
+  "Occupation/Lemma42" [label="Lemma 4.2", URL="Section4/Lemma42.md", tooltip="WeakPathwiseIto/Occupation/Lemma42.lean"];
+  "Occupation/PathwiseSobolevSpace" [label="The path-dependent space\n(Definition 4.3)", URL="Section4/PathwiseSobolevSpace.md", tooltip="WeakPathwiseIto/Occupation/PathwiseSobolevSpace.lean"];
+  "Occupation/Remark44" [label="Remark 4.4", URL="Section4/Remark44.md", tooltip="WeakPathwiseIto/Occupation/Remark44.lean"];
+  "Occupation/Remark45" [label="Remark 4.5", URL="Section4/Remark45.md", tooltip="WeakPathwiseIto/Occupation/Remark45.lean"];
+
+  "Occupation/IncrementBall" -> "Occupation/DiscreteOccupationDensity";
+  "Occupation/OccupationConstant" -> "Occupation/DiscreteOccupationDensity";
+  "Occupation/DiscreteOccupationDensity" -> "Occupation/OccupationSeminorm";
+  "Occupation/DiscreteSeminorm" -> "Occupation/OccupationSeminorm";
+  "Occupation/NormalizedQuadraticDensity" -> "Occupation/OccupationSeminorm";
+  "Occupation/OccupationSeminorm" -> "Occupation/ApproximatingSequence";
+  "Occupation/DiscreteOccupationDensity" -> "Occupation/Lemma42";
+  "Occupation/WeightedOccupationMeasure" -> "Occupation/Lemma42";
+  "Occupation/ApproximatingSequence" -> "Occupation/PathwiseSobolevSpace";
+  "Occupation/Lemma42" -> "Occupation/Remark44";
+  "Occupation/PathwiseSobolevSpace" -> "Occupation/Remark44";
+  "Occupation/DiscreteLocalTime" -> "Occupation/Remark45";
+  "Occupation/Remark44" -> "Occupation/Remark45";
+}

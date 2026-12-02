@@ -1,0 +1,5 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+The exit time `τ_R := inf{t ≥ 0 : |B(t)| ≥ R}` of the canonical process from the ball `B_R` (proof of Proposition 5.3), with values in `[0, ∞]` and `inf ∅ = ∞`. Since `Ω = C([0, T], ℝ^d)` (Section 2.2), `B(t)` is a coordinate of `ω` only for `t ∈ [0, T]`; for `R > 0` the times `t > T` (where `B(t) = 0`) never enter the set, so `τ_R = ∞` exactly when the path stays in `B_R` on `[0, T]` (the paper's "`τ_R > T`").
+
+**Definition** (`exitTime`). Stated and proved in Lean; see the source listing below.

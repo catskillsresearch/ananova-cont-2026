@@ -1,0 +1,55 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Proof of Theorem 2.9 ([BH93, Cor. 4]), step by step `k = 0`: `(0, p)`-null sets are the Lebesgue-null sets, and non-Lebesgue points of an `L^p` function form a null set (Lebesgue differentiation). `k ≥ 1`: by Theorem 2.6, `F = g_k ⋆ f` a.e. with `f ∈ L^p`; approximate `f` by continuous compactly supported `f_j` with `‖f - f_j‖_p ≤ 4^{-j}`; `M_1(g_k ⋆ |u|) ≤ g_k ⋆ M_1|u|` and the Hardy–Littlewood bound give the capacitary weak-type estimate `B_{k,p}({M_1(g_k ⋆ |u|) > λ}) ≤ C λ^{-p} ‖u‖_p^p`; the sets `S_j = {M_1(g_k ⋆ |f - f_j|) > 2^{-j}}` have summable capacities, so `limsup S_j` is null; off it, `M_1|F - F_j|(x) → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a Lebesgue point.
+
+**Theorem** (`volume_nonLebesgue_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isNull_zero_of_volume_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isLebesguePoint_congr_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_potential_rep`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_continuous_approx`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuous_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`localMaximal_potential_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_superlevel_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_maximal_superlevel_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isNull_limsup_of_summable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isLebesguePoint_of_tendsto_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`proof_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_sub_approx_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_superlevel_approx_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tsum_besselCapacity_superlevel_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isLebesguePoint_of_not_mem_limsup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonLebesgue_subset_limsup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`proof_pos`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`proof`). Stated and proved in Lean; see the source listing below.

@@ -1,0 +1,60 @@
+digraph Section22 {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Bessel/BesselKernel" [label="The Bessel kernel\n(Definition 2.4)", URL="Section22/BesselKernel.md", tooltip="WeakPathwiseIto/Bessel/BesselKernel.lean"];
+  "Bessel/Young" [label="Young's inequality for\nBessel potentials", URL="Section22/Young.md", tooltip="WeakPathwiseIto/Bessel/Young.lean"];
+  "Bessel/BesselSpace" [label="Bessel potential spaces\n(Definition 2.5)", URL="Section22/BesselSpace.md", tooltip="WeakPathwiseIto/Bessel/BesselSpace.lean"];
+  "Bessel/NonnegPotential" [label="The potential $g_\\alpha\\star\nh$ (Definition 2.7)", URL="Section22/NonnegPotential.md", tooltip="WeakPathwiseIto/Bessel/NonnegPotential.lean"];
+  "Bessel/NonnegPotentialBasic" [label="Basic facts about\nnonnegative potentials", URL="Section22/NonnegPotentialBasic.md", tooltip="WeakPathwiseIto/Bessel/NonnegPotentialBasic.lean"];
+  "Bessel/BesselCapacity" [label="Bessel capacity (Definition\n2.7)", URL="Section22/BesselCapacity.md", tooltip="WeakPathwiseIto/Bessel/BesselCapacity.lean"];
+  "Bessel/CanonicalWienerSpace" [label="Canonical Wiener space", URL="Section22/CanonicalWienerSpace.md", tooltip="WeakPathwiseIto/Bessel/CanonicalWienerSpace.lean"];
+  "Bessel/Theorem26Steps" [label="Theorem 2.6: proof steps", URL="Section22/Theorem26Steps.md", tooltip="WeakPathwiseIto/Bessel/Theorem26Steps.lean"];
+  "Bessel/WienerLawExists" [label="Existence of the Wiener law\n$\\mathbb P_x$", URL="Section22/WienerLawExists.md", tooltip="WeakPathwiseIto/Bessel/WienerLawExists.lean"];
+  "Bessel/HittingSteps" [label="Hitting probabilities and\nexcessive functions", URL="Section22/HittingSteps.md", tooltip="WeakPathwiseIto/Bessel/HittingSteps.lean"];
+  "Bessel/Theorem26" [label="Theorem 2.6", URL="Section22/Theorem26.md", tooltip="WeakPathwiseIto/Bessel/Theorem26.lean"];
+  "Bessel/Theorem29Steps" [label="Theorem 2.9: proof steps", URL="Section22/Theorem29Steps.md", tooltip="WeakPathwiseIto/Bessel/Theorem29Steps.lean"];
+  "Bessel/Capacitability" [label="Choquet capacitability of\n$B_{1,2}$", URL="Section22/Capacitability.md", tooltip="WeakPathwiseIto/Bessel/Capacitability.lean"];
+  "Bessel/FiniteEnergy" [label="Finite-energy measures on\ncompact sets", URL="Section22/FiniteEnergy.md", tooltip="WeakPathwiseIto/Bessel/FiniteEnergy.lean"];
+  "Bessel/SecondMoment" [label="Second-moment hitting bound", URL="Section22/SecondMoment.md", tooltip="WeakPathwiseIto/Bessel/SecondMoment.lean"];
+  "Bessel/IsBrownianPolar" [label="Polar sets (Definition 2.8)", URL="Section22/IsBrownianPolar.md", tooltip="WeakPathwiseIto/Bessel/IsBrownianPolar.lean"];
+  "Bessel/Theorem29" [label="Theorem 2.9", URL="Section22/Theorem29.md", tooltip="WeakPathwiseIto/Bessel/Theorem29.lean"];
+
+  "Bessel/BesselKernel" -> "Bessel/BesselSpace";
+  "Bessel/Young" -> "Bessel/BesselSpace";
+  "Bessel/BesselKernel" -> "Bessel/NonnegPotential";
+  "Bessel/NonnegPotential" -> "Bessel/NonnegPotentialBasic";
+  "Bessel/BesselSpace" -> "Bessel/BesselCapacity";
+  "Bessel/NonnegPotential" -> "Bessel/BesselCapacity";
+  "Bessel/NonnegPotentialBasic" -> "Bessel/BesselCapacity";
+  "Bessel/BesselSpace" -> "Bessel/Theorem26Steps";
+  "Bessel/CanonicalWienerSpace" -> "Bessel/WienerLawExists";
+  "Bessel/BesselCapacity" -> "Bessel/HittingSteps";
+  "Bessel/CanonicalWienerSpace" -> "Bessel/HittingSteps";
+  "Bessel/Theorem26Steps" -> "Bessel/HittingSteps";
+  "Bessel/WienerLawExists" -> "Bessel/HittingSteps";
+  "Bessel/BesselSpace" -> "Bessel/Theorem26";
+  "Bessel/Theorem26Steps" -> "Bessel/Theorem26";
+  "Bessel/BesselCapacity" -> "Bessel/Theorem29Steps";
+  "Bessel/NonnegPotentialBasic" -> "Bessel/Theorem29Steps";
+  "Bessel/Theorem26" -> "Bessel/Theorem29Steps";
+  "Bessel/BesselCapacity" -> "Bessel/Capacitability";
+  "Bessel/HittingSteps" -> "Bessel/Capacitability";
+  "Bessel/NonnegPotentialBasic" -> "Bessel/Capacitability";
+  "Bessel/Theorem29Steps" -> "Bessel/Capacitability";
+  "Bessel/BesselCapacity" -> "Bessel/FiniteEnergy";
+  "Bessel/BesselCapacity" -> "Bessel/SecondMoment";
+  "Bessel/HittingSteps" -> "Bessel/SecondMoment";
+  "Bessel/BesselCapacity" -> "Bessel/IsBrownianPolar";
+  "Bessel/CanonicalWienerSpace" -> "Bessel/IsBrownianPolar";
+  "Bessel/Capacitability" -> "Bessel/IsBrownianPolar";
+  "Bessel/FiniteEnergy" -> "Bessel/IsBrownianPolar";
+  "Bessel/HittingSteps" -> "Bessel/IsBrownianPolar";
+  "Bessel/SecondMoment" -> "Bessel/IsBrownianPolar";
+  "Bessel/BesselCapacity" -> "Bessel/Theorem29";
+  "Bessel/Theorem29Steps" -> "Bessel/Theorem29";
+}

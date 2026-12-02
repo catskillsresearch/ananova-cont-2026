@@ -1,0 +1,9 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+**Theorem 5.2** (equivalent form, as constructed in the paper's proof): there are a weak Hessian `H` and a single deterministic sequence `F_m ∈ C^2_b ∩ W^{2,1}`, chosen before the starting point, and a polar set `E` such that for every `x₀ ∉ E` the sequence `F_m` works `ℙ_{x₀}`-almost surely.
+
+**Alignment notes.** Adds the hypothesis that $F$ equals its precise representative at Lebesgue points. Without a convention on the representative, pointwise evaluation along the path admits a counterexample (modify $F$ at the origin). This is the paper's implicit convention and is satisfied by any precise representative.
+
+**Theorem** (`theorem_5_2_deterministic`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`theorem_5_2`). Stated and proved in Lean; see the source listing below.

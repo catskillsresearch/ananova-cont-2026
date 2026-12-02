@@ -1,0 +1,361 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Breakdown of [Fuk93, Thm 4.2.1] for Brownian motion The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar [Fuk93, p. 25]". The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is `IsBrownianPolar.ae_hitting_eq_zero_of_isNull`; the passage to every starting point is `IsBrownianPolar.of_ae_hitting_eq_zero`. This file follows the Dirichlet-form proof for Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = 𝓔 + (·,·)_{L²}`): * **C** capacity side: `B_{1,2}(S) = 0` gives open `U ⊇ S` of arbitrarily small `1`-capacity `Cap_1(U)` (`‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`, superlevel sets of the lower-semicontinuous potential are open); * **M** Markov property of the canonical process and the Gaussian law of `B(s)`; * **E** the (finite-horizon) `1`-equilibrium potential `e_U(y) = 𝔼_y[e^{-σ_U}; σ_U ≤ T]` is dominated by every `1`-excessive `v ≥ 1` on `U` (supermartingale `e^{-t} v(B_t)`, optional stopping at dyadic first-entrance times, Fatou); * **O** the obstacle problem: every `u ∈ H¹` with `u ≥ 1` a.e. on `U` has a `1`-excessive majorant `v ≥ 1` on `U` with `‖v‖²_{L²} ≤ 𝓔_1(u,u)`; * **G** assembly: `∫ e_U² ≤ Cap_1(U)`, so capacity zero makes the equilibrium potentials tend to `0` in `L²`, and `ℙ_y(hit S) ≤ e^T e_U(y)`; * **P** passage from Lebesgue-a.e. starting points to every starting point.
+
+**Definition** (`hitEvent`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`firstHit`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`eqPotT`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`heatSemigroup`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`IsOneExcessive`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`energyOne`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`capOneOpen`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`shiftPath`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`restrictPath`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`dyadicHitEvent`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`dyadicHit`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isOpen_superlevel_nonnegPotential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonnegPotential_lt_top_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonnegPotential_eq_ofReal_of_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonnegPotential_eq_ofReal_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_weakGradient_potential_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_two_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_potential_one_sq_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`plancherel_potential_one_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`plancherel_potential_one_rieszStein`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_weakGradient_sq_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`plancherel_potential_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energyOne_potential_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_const_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energyOne_const_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`capOneOpen_superlevel_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_open_capOneOpen_lt`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_B_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`map_W_eval_eq_pi`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_fin_prod_eq_prod`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_pi_prod_eq_prod`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`pi_gaussianReal_eq_withDensity`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`prod_gaussianPDF_eq_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_B_eq_heatSemigroup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_of_eval`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`map_restrictPath`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`indepFun_pi_of_iIndepFun`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`indepFun_shift_past`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iIndepFun_continuousMap`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`P_eq_map_shift`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`shiftPath_ofCoords`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`P_eq_map_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_lintegral_P`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`markov_property`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurableSet_hitEvent`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_firstHit`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`firstHit_mem_Icc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hitProb_le_eqPotT`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_eqPotT`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`supermartingale_of_isOneExcessive`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`optional_stopping_dyadicHit`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_dyadicHit`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`one_le_v_dyadicHit`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`dyadicStopped_eq_sum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eqPotT_le_of_isOneExcessive`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_congr_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_of_tendsto`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_restrict_one_le_of_tendsto`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_Lp_two_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_pair_of_energyOne`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_energy_minimizer`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_enorm_sq_eq_ofReal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energyOne_eq_ofReal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`minimizer_variational`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_fderiv_of_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_nonneg_of_integral_mul_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourierInv_eq_integral_exp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_conj_mul_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_conj_mul_fourier_L2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_ae_eq_L2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_conj_fderiv_of_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_of_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatKernel_eq_cexp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatKernel_sub_comm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_heatKernel_complex`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_heatConv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatKernel_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_heatConv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_heatConv_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_heatConv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_L2_heatConv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_conj_fourier_mul_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_conj_mul_L2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energy_pair_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatConv_facts_of_compact`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`coord_sum_smul_basisVec`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_heatConv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_weight_conj_mul_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_eq_fourier_of_compact`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_heatConv_eq_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_Ioc_mul_exp_neg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`minimizer_integral_sub_heatConv_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_toLp_heatConv_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_integral_mul_le_norm_toLp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`minimizer_ae_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_heatKernel_mul_of_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_heatConv_of_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_prod_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_heatConv_comm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`minimizer_heatConv_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_ofReal_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`minimizer_supermedian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lowerSemicontinuous_heatSemigroup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_gaussian_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatKernel_mul_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_heatKernel_mul_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_heatKernel_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_eq_lintegral_scaled`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_heatSemigroup_indicator`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_heatSemigroup_of_continuous`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setOf_lt_heatKernel_eq_ball`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ball_le_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_le_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`meas_maximal_gt_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_heatSemigroup_of_approx`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eventually_small_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_heatSemigroup_ae`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_antitone_of_supermedian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isOneExcessive_version`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_of_energyOne_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isOneExcessive_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ofReal_sq_le_energyOne`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sq_eq_of_ae_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isOneExcessive_majorant`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_eqPotT_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_open_lintegral_eqPotT_lt`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_zero_of_forall_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hitEvent_mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hitPos_eq_iUnion`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hitAfter_eq_preimage_shift`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`analyticSet_hitEvent`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measure_image_eq_iSup_bounded`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isCompact_boundedSeqs`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nullMeasurableSet_of_forall_compact`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iInter_closure_image_subset`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_bounds_measure_image_ge`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_compact_subset_measure_ge`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nullMeasurableSet_of_analyticSet`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nullMeasurableSet_hitEvent`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_hitting_horizon_mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measure_shift_preimage_eq_zero`). Stated and proved in Lean; see the source listing below.

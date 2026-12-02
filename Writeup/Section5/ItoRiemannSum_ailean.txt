@@ -1,0 +1,5 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+The non-anticipative Riemann sum of the proof of Proposition 5.3 along a partition `π = {t_0 < ⋯ < t_m}` of `[0, T]`, for a vector field `g` (the paper takes `g = ∇F_m`): `S(t) := ∑_{i=0}^{m-1} g(B(t_i)) · (B(t_{i+1} ∧ t) - B(t_i ∧ t))` (the paper's `S_n^m(t)` for `π = π_n`, `g = ∇F_m`).
+
+**Definition** (`itoRiemannSum`). Stated and proved in Lean; see the source listing below.

@@ -1,0 +1,20 @@
+digraph Preliminaries {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Basic/ContDiffBounded" [label="Bounded $C^k$ functions", URL="Preliminaries/ContDiffBounded.md", tooltip="WeakPathwiseIto/Basic/ContDiffBounded.lean"];
+  "Basic/FunctionOscillation" [label="The oscillation modulus", URL="Preliminaries/FunctionOscillation.md", tooltip="WeakPathwiseIto/Basic/FunctionOscillation.lean"];
+  "Basic/Rd" [label="Euclidean space $\\mathbb\nR^d$", URL="Preliminaries/Rd.md", tooltip="WeakPathwiseIto/Basic/Rd.lean"];
+  "Basic/IsCubeOrBall" [label="Cubes and balls", URL="Preliminaries/IsCubeOrBall.md", tooltip="WeakPathwiseIto/Basic/IsCubeOrBall.lean"];
+  "Basic/Partition" [label="Partitions of $[0,T]$", URL="Preliminaries/Partition.md", tooltip="WeakPathwiseIto/Basic/Partition.lean"];
+  "Basic/SmoothHessian" [label="The classical Hessian", URL="Preliminaries/SmoothHessian.md", tooltip="WeakPathwiseIto/Basic/SmoothHessian.lean"];
+  "Basic/WeakLpTendsto" [label="Weak and weak-$*$ $L^r$\nconvergence", URL="Preliminaries/WeakLpTendsto.md", tooltip="WeakPathwiseIto/Basic/WeakLpTendsto.lean"];
+
+  "Basic/Rd" -> "Basic/IsCubeOrBall";
+  "Basic/Rd" -> "Basic/SmoothHessian";
+  "Basic/Rd" -> "Basic/WeakLpTendsto";
+}

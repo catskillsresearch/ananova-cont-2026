@@ -1,0 +1,265 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+The Bessel `(α, p)`-capacity (Definition 2.7): `B_{α,p}(E) := inf {‖h‖_p^p : g_α ⋆ h ≥ 1_E, h ≥ 0}`, over measurable `h ≥ 0` (elements of `L^p`), with `g_α ⋆ h ∈ [0, ∞]` the extended-real potential `BesselSpace.nonnegPotential`.
+
+**Alignment notes.** The paper cites “[AM71]” for comparisons that would include $p=1$. Adams–Meyers–Ziemer (1973) treat only $p>1$. The comparison $B_{1,2}(A)\le Q\cdot B_{2,1}(A)$ is proved from [AM73] at $p=2$ together with Meyers (1970) and Fubini duality. Statement unchanged; reference changed.
+
+**Definition** (`besselCapacity`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`IsNull`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonnegPotential_mono_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rpow_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`one_le_of_toReal_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iSup_rpow_le_tsum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_feasible_lt`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`supFn`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`supFn_props`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iUnion_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`IsNull.iUnion`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_slice_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lowerSemicontinuous_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lowerSemicontinuous_nonnegPotential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isG`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_one_ge_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_closedBall_le`). Stated and proved in Lean; see the source listing below.
+
+**Instance** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_cover_of_hausdorff_null`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isNull_one_two_of_hausdorff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_two_le_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_empty_of_isNull_two_one_low`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isNull_empty_two`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_exp_slice_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_profile_rpow_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_besselKernel_two_rpow_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`nonnegPotential_two_le_holder`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_empty_of_isNull_two_p_low`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`one_two_of_two_p_low`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`measurePotential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_Ioo_beta_half`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_Ioo_rpow_neg_half_mul_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_Ioi_rpow_neg_half_mul_comp_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_exp_mul_exp_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrableOn_besselKernel_slice`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_conv_eq_of_ne`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mass_le_mul_besselCapacity_two_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_le_of_norm_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`hiw`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_besselKernel_reflect_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_cone_partition`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurePotential_reflect_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_potential_le_of_nearer`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_sub_le_max_of_mem_closure`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_potential_le_of_le_on_support`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`obtain`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuousAt_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ball_besselKernel_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_le_mul_of_norm_le_two_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_le_mul_of_one_le_norm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_smul_besselKernel_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_smul_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`one_le_lintegral_besselKernel_of_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`keep`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_tendsto_probabilityMeasure_of_isCompact`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energy_le_liminf`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_probabilityMeasure_energy_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`energy_le_lintegral_of_isMin`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`le_lintegral_ae_of_isMin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_le_of_mem_support_of_isMin`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_equilibrium`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_measure_singleton_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`volume_univ_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_empty_two`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_besselKernel_two_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_one_two_le_two_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_one_two_superlevel_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_test_functions_cauchy`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_fast_limit`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_exceptional_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`one_le_potential_of_not_mem_exceptional`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselCapacity_one_two_iUnion_of_monotone`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`rcases`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isOpen_superset_of_isNull_two_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_exhaustion`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`IsNull.one_two_of_two_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_two_le_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_far_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_closedBall_le_holder`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_potential_two_le_of_balls`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_disjoint_cover`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hausdorffMeasure_eq_zero_of_covers`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hausdorff_null_of_two_p`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`IsNull.one_two_of_two_p`). Stated and proved in Lean; see the source listing below.

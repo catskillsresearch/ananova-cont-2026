@@ -1,0 +1,34 @@
+digraph Section3 {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Smooth/FollmerIntegral" [label="The Föllmer integral", URL="Section3/FollmerIntegral.md", tooltip="WeakPathwiseIto/Smooth/FollmerIntegral.lean"];
+  "Smooth/DiscreteQuadraticVariation" [label="Discrete quadratic variation\n(eq. (5))", URL="Section3/DiscreteQuadraticVariation.md", tooltip="WeakPathwiseIto/Smooth/DiscreteQuadraticVariation.lean"];
+  "Smooth/HasScalarQuadraticVariation" [label="Scalar quadratic variation\nalong $\\pi$", URL="Section3/HasScalarQuadraticVariation.md", tooltip="WeakPathwiseIto/Smooth/HasScalarQuadraticVariation.lean"];
+  "Smooth/HasQuadraticVariation" [label="Matrix quadratic variation", URL="Section3/HasQuadraticVariation.md", tooltip="WeakPathwiseIto/Smooth/HasQuadraticVariation.lean"];
+  "Smooth/PathOscillation" [label="Vanishing path oscillation\n(eq. (6))", URL="Section3/PathOscillation.md", tooltip="WeakPathwiseIto/Smooth/PathOscillation.lean"];
+  "Smooth/PathwiseCovariation" [label="Pathwise covariation", URL="Section3/PathwiseCovariation.md", tooltip="WeakPathwiseIto/Smooth/PathwiseCovariation.lean"];
+  "Smooth/Proposition31" [label="Proposition 3.1", URL="Section3/Proposition31.md", tooltip="WeakPathwiseIto/Smooth/Proposition31.lean"];
+  "Smooth/FollmerItoFormula" [label="Föllmer's $C^2$ Itô formula", URL="Section3/FollmerItoFormula.md", tooltip="WeakPathwiseIto/Smooth/FollmerItoFormula.lean"];
+  "Smooth/Corollary32" [label="Corollary 3.2", URL="Section3/Corollary32.md", tooltip="WeakPathwiseIto/Smooth/Corollary32.lean"];
+
+  "Smooth/DiscreteQuadraticVariation" -> "Smooth/HasScalarQuadraticVariation";
+  "Smooth/HasScalarQuadraticVariation" -> "Smooth/HasQuadraticVariation";
+  "Smooth/HasQuadraticVariation" -> "Smooth/Proposition31";
+  "Smooth/PathOscillation" -> "Smooth/Proposition31";
+  "Smooth/PathwiseCovariation" -> "Smooth/Proposition31";
+  "Smooth/FollmerIntegral" -> "Smooth/FollmerItoFormula";
+  "Smooth/HasQuadraticVariation" -> "Smooth/FollmerItoFormula";
+  "Smooth/PathOscillation" -> "Smooth/FollmerItoFormula";
+  "Smooth/Proposition31" -> "Smooth/FollmerItoFormula";
+  "Smooth/FollmerIntegral" -> "Smooth/Corollary32";
+  "Smooth/FollmerItoFormula" -> "Smooth/Corollary32";
+  "Smooth/HasQuadraticVariation" -> "Smooth/Corollary32";
+  "Smooth/PathOscillation" -> "Smooth/Corollary32";
+  "Smooth/PathwiseCovariation" -> "Smooth/Corollary32";
+  "Smooth/Proposition31" -> "Smooth/Corollary32";
+}

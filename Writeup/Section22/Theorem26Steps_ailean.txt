@@ -1,0 +1,719 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition `𝓛^p_k(ℝ^d) = W^{k,p}(ℝ^d)` for integers `k ≥ 1`, `1 < p < ∞`, with equivalent norms. Stein's route (Ch. V §3.2–3.3, using Ch. II §§2–4 and Ch. III §1): * T1 kernel facts: `‖g_α‖_1 = 1`, `g_α ⋆ g_β = g_{α+β}`, injectivity of `f ↦ g_α ⋆ f` on `L^p`, so `‖g_α ⋆ f‖_{𝓛^p_α} = ‖f‖_p`. * T2 Riesz transforms `R_j f = c_d p.v. ∫ y_j / |y|^{d+1} f(x - y) dy`: Fourier multiplier `-i ξ_j / |ξ|` (our convention `f̂(ξ) = ∫ e^{-2πi⟨x,ξ⟩} f`), `L²` bound, kernel regularity, weak type `(1,1)` (Calderón–Zygmund decomposition), Marcinkiewicz interpolation, duality, `L^p` boundedness for `1 < p < ∞` (Ch. II §4, Theorem 3 of Ch. II §3). * T3 Stein's lemma (Ch. V §3.2): `(4π²|ξ|²/(1 + 4π²|ξ|²))^{1/2} = 1 - ∑_{m ≥ 1} A_m (1 + 4π²|ξ|²)^{-m}` with `A_m ≥ 0`, `∑ A_m = 1` (binomial series of `√(1 - t)`), so `T f := f - ∑ A_m g_{2m} ⋆ f` is bounded on `L^p` with that multiplier. * T4 `𝓛^p_1 ⊂ W^{1,p}`: `∂_j (g_1 ⋆ f) = -R_j (T f)`. * T5 `W^{1,p} ⊂ 𝓛^p_1`: `F = g_1 ⋆ f`, `f = g_1 ⋆ F + ∑_j R_j T (∂_j F)`. * T6 induction on `k` through `g_{k+1} = g_1 ⋆ g_k` and `∂_j (g_1 ⋆ F) = g_1 ⋆ ∂_j F`. * T7 the dimension `d = 0` (trivial: `g_α = δ`, `W^{k,p} = L^p`) and assembly. This route does not need the Mikhlin–Hörmander multiplier result. All steps T1–T7 are proved (no `sorry`; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`).
+
+**Instance** (`preferred.`). Stated and proved in Lean; see the source listing below.
+
+**Instance** (`high`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`rieszTransform`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`steinCoeff`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`steinOperator`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_zero_of_fourier_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_ofReal_besselKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_besselKernel_conv_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`besselKernel_conv`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_eq_convolution`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_convolutionExistsAt_of_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_eq_integral_exp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_potential_eq_convolution`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_schwartz_tendsto`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_sub_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_potential_mul_holder`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_potential_mul_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_schwartz_potential_eq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_injective`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszKernel_eq_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasFDerivAt_rieszKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszKernel_bounds`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszKernel_neg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`schwartz_norm_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_rieszKernel`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_rieszOdd`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setIntegral_rieszTruncation_eq_half`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_eq_odd`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_rieszOdd_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_prod_rieszOdd`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_odd_translate`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_rieszTransform_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_prod_ball_rieszOdd`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_ball_rieszTransform`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_integral_ball_odd`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_ball_rieszKernel_sin_eq_sphere`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sin_mul_exp_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_Ioi_sin_mul_exp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sin_div_eq_Ioi`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_integral_Ioi_sin_exp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_integral_sin_div`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuous_integral_sin_div`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sin_mul_div_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sin_div_neg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_bound_integral_sin_div`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_integral_sin_mul_div`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_abs_mul_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_Ioi_pow_mul_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_sign_real`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mul_sign_real`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_abs_coord_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_abs_inner_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_inner_sign_gaussian_eq_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_norm_mul_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_coord_sign_gaussian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_homogeneous_polar`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sphere_coord_sign`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_rieszKernel_sin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_rieszKernel_mul_inner`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrableOn_rieszKernel_sin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`on`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_sub_mul_pow_le_of_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_compl_ball_inv_pow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_ball_odd_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_ball_one_riesz_odd`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ball_compl_shell_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_ball_shift_far`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_ball_rieszKernel_inner_sub`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_compl_ball_shell_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_compl_ball_shift`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_compl_ball_rieszKernel_inner`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sub_setIntegral_split`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_riesz_ball_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_rieszTransform`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_bound_integral_ball_rieszKernel_sin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_odd_eq_integral_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_ball_rieszOdd_eq_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_rieszTransform_eq_integral_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_conj_mul_fourierInv`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_conj_mul_fourierInv_L2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourierInv_ae_eq_L2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_two_rieszTransform_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_rieszTruncation_eq_integral_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_two_le_of_fourier_multiplier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_eLpNorm_two_rieszTruncation_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_two_rieszKernel_truncation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_mul_sub_and_enorm_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_eLpNorm_two_rieszTruncation_le_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`on`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_rieszKernel_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`vol_eq_mul_dist_pow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isTwoSidedKernel_riesz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`czOperator_riesz_ofReal`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasBoundedStrongType_czOperator_riesz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakType_one_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weak_bound_of_tendsto`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakType_one_rieszTruncation_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakType_one_rieszTransform`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrableOn_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`aestronglyMeasurable_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakType_one_rieszTruncation_L1`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTruncation_le_of_lt_two`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTransform_le_of_le_two`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_rieszTransform_le_const`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_rieszTransform_of_two_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_integral_mul_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_le_of_dual`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_integral_mul_le_of_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTransform_le_of_two_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_rieszTruncation_mul`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_rieszTruncation_of_two_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTruncation_le_of_two_lt`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTruncation_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_globalMaximalFunction_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`cotlar_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`cotlar_rieszTruncation_ball`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_nontangentialSup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_nontangentialSup_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_rieszKernel_truncation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrableOn_rieszTruncation_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_le_liminf_ennreal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_nontangentialSup_le_memLp`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`volume_maximalTruncation_gt_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_tendsto_of_approx`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_exists_tendsto_rieszTruncation`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_rieszTransform`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`steinCoeff_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ring_choose_mul_succ`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`choose_half_mul_neg_one_pow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasSum_steinCoeff_mul_pow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sqrt_one_sub_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasSum_steinCoeff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_potential_two_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_tsum_stein`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_steinOperator_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sqrt_one_sub_inv_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_steinOperator`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_rieszOdd_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setIntegral_rieszTruncation_eq_half_of_integrable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_eq_odd_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_odd_eq_integral_fourier_of_integrable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_ball_rieszOdd_eq_fourier_of_integrable`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_rieszTransform_eq_integral_fourier_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_potential_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_steinOperator_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_rieszTransform_steinOperator_eq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fourier_fderiv_basisVec`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fderiv_potential_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_potential_eq_integral_fourier`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fderiv_potential_one_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_integral_mul_of_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_of_tendsto`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_single_of_contDiff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`contDiff_potential_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_potential_one_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_sub_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_summable_stein`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`steinOperator_sub_ae`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_potential_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_congr_ae_left`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_one_of_bessel`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_mul_testDeriv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_norm_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_neg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mollify_eq_convolution`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`contDiff_mollify`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasCompactSupport_mollify`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_zero_self`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`fderiv_mollify_single`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_mollify`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mollify_eq_swap`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_eLpNorm_mollify_of_continuous`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_mul_shift`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_mollify_rpow_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_lintegral_mul_shift`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_mollify_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_eLpNorm_mollify`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_mul_of_hasCompactSupport`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_smooth_mul_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_cutoff_seq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_eLpNorm_mul_sub_self`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_eLpNorm_mul_of_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_compactSupport_tendsto_memW`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_smooth_tendsto_memW_of_hasCompactSupport`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_smooth_tendsto_memW`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_steinOperator_fderiv_eq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_sub_sum_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_two_sub_laplacian_schwartz`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_potential_of_smooth`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`change`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_le_memW_norm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_rieszTransform_steinOperator_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_potential_one_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_potential_of_smooth_any_dim`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`bessel_of_memW_one`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_potential_mul`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iteratedFDeriv_cons_congr`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iteratedFDeriv_cons_cons_swap`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iteratedFDeriv_cast`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`list_get_cons`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iteratedFDeriv_list_perm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`directions_add_single_perm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`order_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`contDiff_testDeriv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasCompactSupport_testDeriv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`testDeriv_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_of_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_succ_iff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mem_multiIndices_iff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iInf_isWeakDerivative_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`iInf_isWeakDerivative_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_eq_add_single`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_norm_succ_equiv`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`bessel_succ_iff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszTransform_steinOperator_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_potential_of_memW_one`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_add_sum_ae`). Stated and proved in Lean; see the source listing below.
+
+**Inductive type** (`step`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mem_iff_succ`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_norm_le_succ`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_norm_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_rep_of_norm_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rieszStein_bound`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`bessel_norm_succ_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_norm_succ_le`). Stated and proved in Lean; see the source listing below.
+
+**Inductive type** (`step`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_equiv_succ`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProbabilityMeasure_volume_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_besselKernel_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`potential_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_of_isWeakDerivative_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`multiIndices_dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`dim_zero`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mem_iff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_equiv`). Stated and proved in Lean; see the source listing below.

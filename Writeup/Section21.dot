@@ -1,0 +1,60 @@
+digraph Section21 {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Sobolev/LocalMaximalFunction" [label="The truncated maximal\nfunction $M_R$", URL="Section21/LocalMaximalFunction.md", tooltip="WeakPathwiseIto/Sobolev/LocalMaximalFunction.lean"];
+  "Sobolev/HardyLittlewood" [label="The Hardy–Littlewood bound\nfor $M_1$", URL="Section21/HardyLittlewood.md", tooltip="WeakPathwiseIto/Sobolev/HardyLittlewood.lean"];
+  "Sobolev/IsLebesguePoint" [label="Lebesgue points", URL="Section21/IsLebesguePoint.md", tooltip="WeakPathwiseIto/Sobolev/IsLebesguePoint.lean"];
+  "Sobolev/IsWeakDerivative" [label="Weak derivatives", URL="Section21/IsWeakDerivative.md", tooltip="WeakPathwiseIto/Sobolev/IsWeakDerivative.lean"];
+  "Sobolev/IsWeakGradient" [label="The weak gradient", URL="Section21/IsWeakGradient.md", tooltip="WeakPathwiseIto/Sobolev/IsWeakGradient.lean"];
+  "Sobolev/IsWeakHessian" [label="The weak Hessian", URL="Section21/IsWeakHessian.md", tooltip="WeakPathwiseIto/Sobolev/IsWeakHessian.lean"];
+  "Sobolev/Lemma22" [label="Lemma 2.2", URL="Section21/Lemma22.md", tooltip="WeakPathwiseIto/Sobolev/Lemma22.lean"];
+  "Sobolev/MemW" [label="The Sobolev space $W^{k,p}$", URL="Section21/MemW.md", tooltip="WeakPathwiseIto/Sobolev/MemW.lean"];
+  "Sobolev/MemW2PlusS" [label="The space $W^{2+s,p}$", URL="Section21/MemW2PlusS.md", tooltip="WeakPathwiseIto/Sobolev/MemW2PlusS.lean"];
+  "Sobolev/MemW2Plus" [label="The space $W^{2+,p}$", URL="Section21/MemW2Plus.md", tooltip="WeakPathwiseIto/Sobolev/MemW2Plus.lean"];
+  "Sobolev/MemWLoc" [label="The local Sobolev space\n$W^{k,p}_{\\mathrm{loc}}$", URL="Section21/MemWLoc.md", tooltip="WeakPathwiseIto/Sobolev/MemWLoc.lean"];
+  "Sobolev/PreciseRepresentative" [label="The precise representative\n(eq. (3))", URL="Section21/PreciseRepresentative.md", tooltip="WeakPathwiseIto/Sobolev/PreciseRepresentative.lean"];
+  "Sobolev/Theorem21First" [label="Theorem 2.1, first estimate:\nproof steps", URL="Section21/Theorem21First.md", tooltip="WeakPathwiseIto/Sobolev/Theorem21First.lean"];
+  "Sobolev/Theorem21Second" [label="Theorem 2.1, second\nestimate: proof steps", URL="Section21/Theorem21Second.md", tooltip="WeakPathwiseIto/Sobolev/Theorem21Second.lean"];
+  "Sobolev/Theorem21" [label="Theorem 2.1", URL="Section21/Theorem21.md", tooltip="WeakPathwiseIto/Sobolev/Theorem21.lean"];
+  "Sobolev/Theorem23Steps" [label="Theorem 2.3: proof steps", URL="Section21/Theorem23Steps.md", tooltip="WeakPathwiseIto/Sobolev/Theorem23Steps.lean"];
+  "Sobolev/Theorem23" [label="Theorem 2.3", URL="Section21/Theorem23.md", tooltip="WeakPathwiseIto/Sobolev/Theorem23.lean"];
+  "Sobolev/WeakDerivativeBasic" [label="Basic facts about weak\nderivatives", URL="Section21/WeakDerivativeBasic.md", tooltip="WeakPathwiseIto/Sobolev/WeakDerivativeBasic.lean"];
+
+  "Sobolev/LocalMaximalFunction" -> "Sobolev/HardyLittlewood";
+  "Sobolev/IsWeakDerivative" -> "Sobolev/IsWeakGradient";
+  "Sobolev/IsWeakDerivative" -> "Sobolev/IsWeakHessian";
+  "Sobolev/LocalMaximalFunction" -> "Sobolev/Lemma22";
+  "Sobolev/IsWeakDerivative" -> "Sobolev/MemW";
+  "Sobolev/IsWeakHessian" -> "Sobolev/MemW2PlusS";
+  "Sobolev/MemW" -> "Sobolev/MemW2PlusS";
+  "Sobolev/MemW2PlusS" -> "Sobolev/MemW2Plus";
+  "Sobolev/IsWeakDerivative" -> "Sobolev/MemWLoc";
+  "Sobolev/IsLebesguePoint" -> "Sobolev/Theorem21First";
+  "Sobolev/IsWeakGradient" -> "Sobolev/Theorem21First";
+  "Sobolev/Lemma22" -> "Sobolev/Theorem21First";
+  "Sobolev/MemW" -> "Sobolev/Theorem21First";
+  "Sobolev/PreciseRepresentative" -> "Sobolev/Theorem21First";
+  "Sobolev/IsWeakHessian" -> "Sobolev/Theorem21Second";
+  "Sobolev/Theorem21First" -> "Sobolev/Theorem21Second";
+  "Sobolev/IsLebesguePoint" -> "Sobolev/Theorem21";
+  "Sobolev/IsWeakGradient" -> "Sobolev/Theorem21";
+  "Sobolev/IsWeakHessian" -> "Sobolev/Theorem21";
+  "Sobolev/MemW" -> "Sobolev/Theorem21";
+  "Sobolev/PreciseRepresentative" -> "Sobolev/Theorem21";
+  "Sobolev/Theorem21First" -> "Sobolev/Theorem21";
+  "Sobolev/Theorem21Second" -> "Sobolev/Theorem21";
+  "Sobolev/Lemma22" -> "Sobolev/Theorem23Steps";
+  "Sobolev/Theorem21" -> "Sobolev/Theorem23Steps";
+  "Sobolev/IsWeakGradient" -> "Sobolev/Theorem23";
+  "Sobolev/IsWeakHessian" -> "Sobolev/Theorem23";
+  "Sobolev/LocalMaximalFunction" -> "Sobolev/Theorem23";
+  "Sobolev/MemW" -> "Sobolev/Theorem23";
+  "Sobolev/PreciseRepresentative" -> "Sobolev/Theorem23";
+  "Sobolev/Theorem23Steps" -> "Sobolev/Theorem23";
+  "Sobolev/IsWeakDerivative" -> "Sobolev/WeakDerivativeBasic";
+}

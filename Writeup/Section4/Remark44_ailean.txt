@@ -1,0 +1,25 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+**Remark 4.4** (density of the occupation measure). Let `ω ∈ C([0,T]; ℝ^d) ∩ Q_π` with (6) and `𝓛^{π_n}_ω ⇀ ℓ^{ω,π}_T` in `L^r(ℝ^d)`, `r ∈ (1, ∞]` (weak-* for `r = ∞`), `ℓ ≥ 0`. Then `ℓ` is the density of the quadratic-variation occupation measure: `∫ φ ℓ dx = ∫_0^T φ(ω(t)) d tr[ω]_π(t)` for `φ ∈ C_c(ℝ^d)`.
+
+**Alignment notes.** Formalized for $r\in(1,\infty]$, with weak-$*$ convergence at $r=\infty$. The last paragraph of the remark (that the occupation density does not in general characterise all of $\mathcal W^2_{\omega,\pi}$) is an informal comment and is not formalized.
+
+**Theorem** (`remark_4_4_density`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.integrable_mul_conj`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.lintegral_ofReal_mul_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4_seminorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.tendsto_mollify_of_continuousAt`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.lintegral_le_eLpNorm_mul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.conjExponent_facts`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.aestronglyMeasurable_mollify_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4.tendsto_seminorm_mollify_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`remark_4_4`). Stated and proved in Lean; see the source listing below.

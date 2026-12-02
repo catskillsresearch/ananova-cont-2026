@@ -1,0 +1,65 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Proposition 5.3, assembly (P53.E) Steps of the paper's proof of Proposition 5.3 that combine Theorem 5.2's smooth sequence, the `L²_loc` convergence of the gradients, the stopped integrals and Theorem 5.1: * the gradients of the mollifications converge in `L²_loc` (`F ∈ W^{1,2}_loc`); * Theorem 5.2's construction, keeping track of `∇F_m → ∇F` in `L²_loc`; * subsequences keep Theorem 5.2's two conclusions; * `∇F_m` is Lipschitz (`F_m ∈ C²_b`); * the stopped energies are finite and summable (via `H_R`, `G_R` and the potential bound); * Brownian paths have quadratic variation along `π` almost surely; * `sup_t |J_m - J| → 0` almost surely; * the weak pathwise integral is the limit of the Föllmer integrals; * the final assembly.
+
+**Theorem** (`memLp_indicator_coord_of_memWLoc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mollify_eq_indicator_of_mem_ball`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setLIntegral_ball_sq_le_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_sq_eq_sum_coord`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eLpNorm_mollify_sub_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuous_mollify`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_gradient_mollify_L2loc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`theorem_5_2_deterministic_grad`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`theorem52_subseq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lipschitz_gradient_of_contDiffBounded`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_stopped_sq_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tsum_lintegral_stopped_sub_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_pow_four_gaussianReal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sq_sub_sq_gaussianReal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hasLaw_inner_increment`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_sq_gap_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_discreteQV_sub_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_telescope`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_sum_cells_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_forall_of_rat`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`monotone_discreteQV`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_discreteQV_inner_at`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_discreteQV_inner`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_hasQuadraticVariation_path`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_sup_J`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakPathwiseIntegral_eq_limit`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`proposition_5_3_proof`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`choose`). Stated and proved in Lean; see the source listing below.

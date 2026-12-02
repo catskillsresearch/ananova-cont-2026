@@ -1,0 +1,165 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Proof of Proposition 5.3, following the paper step by step * **P53.C** (subsequence and polar set): the deterministic subsequence with `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`, `E_R^2` from Lemma B.1; `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`. * **P53.D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`); `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (Assumption 2); Tonelli; `sup|D_m^R| → 0` a.s. via `H_R`; `τ_R > T` for some `R`. * **P53.E**: assembly (`proposition_5_3`). Further stubs of C and D are added as their statements are fixed.
+
+**Theorem** (`exists_subseq_summable_L2_ball`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`summable_mesh`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`bdg_two`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_zero_of_tsum_lintegral_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_exitTime_eq_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_HR_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_GR_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_toReal_of_lintegral_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_mul_eq_toReal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_polar_of_lintegral_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isBrownianPolar_empty`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isBrownianPolar_union`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_polar_family`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_polar_E1`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`le_exitTime_iff`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_stopped_le_closedBall`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_path_eq_heatKernel`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_closedBall_eq_ball`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_stopped_le_potential`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exitTime_mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`le_exitTime_iff_rat`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurableSet_le_exitTime`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurableSet_le_exitTime_of_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_min_exitTime`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurableSet_le_exitTime_prod`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`path_eq_ite`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_projIcc_eval_prod`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_path_prod`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_path_of_measurable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_stoppedIntegrand_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_stoppedIntegrand`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`stoppedIntegrand_stoppedIntegrand`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`cell_le_of_sub_dyadicGrid`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_stopped_elementary`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_lintegral_exitTime_window`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_fine_elementary`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_eq_zero_of_eq_zero_before_exitTime`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_forall_of_continuousOn`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_stopped_consistent`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_glued`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isLocalItoIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`elementaryValue_eta_ae_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_eta`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`itoRiemannSum_eq_elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_congr_integrand`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_B_zero_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_comp_path_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_increment_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_eta_sub_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_sq_sub_proj`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_path_eta_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_path`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_comp_path_sq_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isL2ItoIntegral_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_itoRiemannSum_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuousOn_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_lipschitz_comp_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_itoRiemannSum_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_iSup_of_tendsto_iSup_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`aemeasurable_iSup_Icc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_sup_itoRiemannSum_sub`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`obtain`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`riemannSum_path_eq_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_follmerIntegral_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_sup_stopped`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`obtain`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_stopped_eq_sub`). Stated and proved in Lean; see the source listing below.

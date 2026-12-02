@@ -1,0 +1,41 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+The seminorm `‖f‖_{W^0_{ω,π}} := limsup_n ∫ |f(x)| 𝓛^{π_n}_ω(x) dx` (Section 4.2).
+
+**Alignment notes.** The helpers `add_le` and the estimates (10), (11) carry standing assumptions the paper leaves implicit: a.e.-strong measurability of the integrands (without it Lean's $\int^-$ is merely superadditive) and continuity of $\omega$ on $[0,T]$ (as in Section 4.1; otherwise (10) can fail). These additions were approved.
+
+**Definition** (`occupationSeminorm`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`add_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_closedBall_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`volume_ball_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_kernel_le_of_le_two`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_shell_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_kernel_le_of_three_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_piece_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_increment_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_le_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_le_holder`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_rpow_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_rpow_le_eLpNorm`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`le_limsup_discreteSeminorm`). Stated and proved in Lean; see the source listing below.

@@ -1,0 +1,26 @@
+digraph Appendix {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Appendix/GaussianMoment" [label="The Gaussian moment\n$c_{q,d}$", URL="Appendix/GaussianMoment.md", tooltip="WeakPathwiseIto/Appendix/GaussianMoment.lean"];
+  "Appendix/PotentialProfile" [label="The profile $\\nu$ (eq. (33))", URL="Appendix/PotentialProfile.md", tooltip="WeakPathwiseIto/Appendix/PotentialProfile.lean"];
+  "Appendix/HeatKernel" [label="The heat kernel and\nestimates (32), (34), (35)", URL="Appendix/HeatKernel.md", tooltip="WeakPathwiseIto/Appendix/HeatKernel.lean"];
+  "Appendix/LemmaA1" [label="Lemma A.1", URL="Appendix/LemmaA1.md", tooltip="WeakPathwiseIto/Appendix/LemmaA1.lean"];
+  "Appendix/LemmaB1Steps" [label="Lemma B.1: proof steps", URL="Appendix/LemmaB1Steps.md", tooltip="WeakPathwiseIto/Appendix/LemmaB1Steps.lean"];
+  "Appendix/LemmaB1" [label="Lemma B.1", URL="Appendix/LemmaB1.md", tooltip="WeakPathwiseIto/Appendix/LemmaB1.lean"];
+  "Appendix/LemmaB2Steps" [label="Lemma B.2: proof steps", URL="Appendix/LemmaB2Steps.md", tooltip="WeakPathwiseIto/Appendix/LemmaB2Steps.lean"];
+  "Appendix/LemmaB2" [label="Lemma B.2", URL="Appendix/LemmaB2.md", tooltip="WeakPathwiseIto/Appendix/LemmaB2.lean"];
+
+  "Appendix/PotentialProfile" -> "Appendix/HeatKernel";
+  "Appendix/GaussianMoment" -> "Appendix/LemmaA1";
+  "Appendix/PotentialProfile" -> "Appendix/LemmaB1Steps";
+  "Appendix/LemmaB1Steps" -> "Appendix/LemmaB1";
+  "Appendix/PotentialProfile" -> "Appendix/LemmaB1";
+  "Appendix/HeatKernel" -> "Appendix/LemmaB2Steps";
+  "Appendix/LemmaB1" -> "Appendix/LemmaB2Steps";
+  "Appendix/LemmaB2Steps" -> "Appendix/LemmaB2";
+}

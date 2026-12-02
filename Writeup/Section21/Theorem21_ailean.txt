@@ -1,0 +1,15 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+**Theorem 2.1** (first estimate, [BH93, Thm. 1]). For `f ∈ W^{1,1}(ℝ^d)` with precise representatives and `x, y` in a cube or ball `Q` at which `f̃` is finite and which are Lebesgue points of `f` (as in [BH93], "outside a null set"; see WeakPathwiseIto.md), `|f̃(y) - f̃(x)| ≤ C_d (∫_Q |∇f(z)| / |x - z|^{d-1} dz + ∫_Q |∇f(z)| / |y - z|^{d-1} dz)`.
+
+**Alignment notes.** The first estimate carries Lebesgue-point hypotheses on $x,y$ that the paper leaves implicit when it specialises [BH93, Thm. 1] to closed cubes and balls (including $x\in\partial Q$, the case used in Theorem 5.1). The second estimate is not formalized as printed: that inequality is false for $d\ge 2$ even for smooth $f$. We use [BH93, Thm. 2] with $m=2$, which has the extra term $\operatorname{diam} Q\cdot I^1_Q(|\nabla^2 f|)(x)$.
+
+**Theorem** (`theorem_2_1_first`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`theorem_2_1_second`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.

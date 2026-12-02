@@ -1,0 +1,26 @@
+digraph WeakPathwiseIto {
+  graph [rankdir=TD, bgcolor="white", pad="0.2", nodesep="0.35",
+         ranksep="0.45", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#dbeafe",
+        color="#1e40af", fontname="Helvetica", fontsize=11,
+        fontcolor="#0f172a", margin="0.14,0.10"];
+  edge [color="#64748b", arrowsize=0.7];
+
+  "Preliminaries" [label="Preliminaries", URL="Preliminaries.md"];
+  "Section21" [label="§2.1 Sobolev", URL="Section21.md"];
+  "Section22" [label="§2.2 Bessel / polar", URL="Section22.md"];
+  "Section3" [label="§3 Smooth change of\nvariable", URL="Section3.md"];
+  "Section4" [label="§4 Occupation / pathwise\nSobolev", URL="Section4.md"];
+  "Section5" [label="§5 Main results", URL="Section5.md"];
+  "Appendix" [label="Appendices A–B", URL="Appendix.md"];
+
+  "Appendix" -> "Section5";
+  "Preliminaries" -> "Section21";
+  "Preliminaries" -> "Section3";
+  "Section21" -> "Section22";
+  "Section21" -> "Section4";
+  "Section22" -> "Appendix";
+  "Section3" -> "Section4";
+  "Section4" -> "Appendix";
+  "Section4" -> "Section5";
+}

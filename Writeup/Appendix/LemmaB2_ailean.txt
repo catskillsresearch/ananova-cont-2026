@@ -1,0 +1,9 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+**Lemma B.2.** Let `π` satisfy Assumptions 1 and 2 and `(h_m)_{m ≥ 1} ⊂ L^1(ℝ^d)` be nonnegative finite-valued Borel functions with `‖h_m‖_{L^1} → 0` and, for every compact `K`, `∫_K ∫_K |h_m(x) - h_m(y)| / |x - y|^d dx dy < ∞`. Then there are a polar set `E` and a subsequence `(h_{m_k})_{k ≥ 1}` with `lim_k limsup_n ‖h_{m_k}‖_{n,1,B} = 0`, `ℙ_{x₀}`-a.s. for every `x₀ ∉ E`. Here `‖h‖_{n,1,B} = ∑_i (|h(B(t_i))| + |h(B(t_{i+1}))|)(t_{i+1} - t_i)` is the `p = 1` case of the seminorm `‖h‖_{n,p,ω}` of Section 4.2; the paper prints an extra `∫_0^T` in front of this sum, which we read as a typo — see `lemma_B_2_literal`, which shows the literal reading follows (and for `T > 0` the two readings are equivalent).
+
+**Alignment notes.** The paper prints an integral whose integrand does not depend on the integration variable (literal reading: $T$ times a Riemann sum). We state `lemma_B_2` with the Riemann sum (the $p=1$ case of the Section 4.2 seminorm) and prove `lemma_B_2_literal` from it; for $T>0$ the conclusions are equivalent. The proof never uses the hypothesis $h_m\in L^1$; we keep it because it is in the paper's statement.
+
+**Theorem** (`lemma_B_2`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lemma_B_2_literal`). Stated and proved in Lean; see the source listing below.

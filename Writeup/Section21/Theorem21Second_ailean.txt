@@ -1,0 +1,65 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Steps of the proof of Theorem 2.1, second estimate ([BH93, Thm 2], `m = 2`) Following [BH93, §2]: with the averaged Taylor polynomial `T_Q f (w) = ⨍_{z ∈ Q} (f z + ⟪∇f z, w - z⟫)`, the bound [BH93, (5)] for `m = 2` (`|f x - T_Q f x| ≤ C ∫_Q |∇²f| / |x - z|^{d-2}`) is proved for `C²` functions by Taylor's formula along segments and a homothety change of variables, extended a.e. to `W^{2,1}` by mollification, and passed to Lebesgue points by averaging over `Q ∩ B(x,r)` ([BH93, Lemma 2]). The splitting [BH93, (8)] then reduces the estimate to this bound at `x` and `y` plus the first estimate applied to the coordinates `∂_i f`.
+
+**Alignment notes.** Departure from the paper's printed second estimate of Theorem 2.1, which is false; we follow [BH93, Thm. 2] with $m=2$. See the Introduction and the notes under Theorem 2.1. Equation (18), the only later use of this estimate, is proved directly in `Main/Eq18.lean`.
+
+**Theorem** (`lintegral_comp_homothety_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_taylor_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`poincare2_of_contDiff`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakGradient_coord`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`coord_hessian_integrable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_coord`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`hessian_convolution`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integrable_hessian`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_le_sum_entries`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_potential2_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`poincare2_ae`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ball_kernel2_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_sub_taylorAverage_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
