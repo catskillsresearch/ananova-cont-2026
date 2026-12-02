@@ -1430,6 +1430,42 @@ theorem discreteSeminorm_le_riemannSum {π : ℕ → Partition T} (h1 : Balanced
         add_le_add le_rfl hR
     _ = 1 * L + ENNReal.ofReal M₁ * L + ENNReal.ofReal (π n).mesh * f (ω T) := by ring
 
+/-- **Subgoal** (Lemma B.2, S.1, `h̃ ∈ L^1`): along a subsequence with `∑_k ‖h_{m_k}‖_1 < ∞`,
+`h̃ := ∑_k h_{m_k}` has `∫ h̃ < ∞` (Tonelli; `‖h‖_1 = ∫ h` for `h ≥ 0`). -/
+theorem lintegral_tsum_subseq_lt_top {h : ℕ → Rd d → ℝ} {φ : ℕ → ℕ} (hφ1 : ∀ k, 1 ≤ φ k)
+    (hmeas : ∀ m, 1 ≤ m → Measurable (h m)) (hnonneg : ∀ m, 1 ≤ m → 0 ≤ h m)
+    (hsum : ∑' k, eLpNorm (h (φ k)) 1 volume < ∞) :
+    ∫⁻ x, ∑' k, ENNReal.ofReal (h (φ k) x) < ∞ := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, S.2, Tonelli along the path):
+`∫_0^T ∑_k g_k(B(t)) dt = ∑_k ∫_0^T g_k(B(t)) dt` for measurable `g_k ≥ 0`. -/
+theorem lintegral_path_tsum_eq (hT : 0 ≤ T) {g : ℕ → Rd d → ℝ≥0∞} (hg : ∀ k, Measurable (g k))
+    (ω : CanonicalWienerSpace d T) :
+    ∫⁻ t in Ioc 0 T, ∑' k, g k (CanonicalWienerSpace.path ω t) =
+      ∑' k, ∫⁻ t in Ioc 0 T, g k (CanonicalWienerSpace.path ω t) := by
+  have := @brownianHitting.measurable_B_uncurry
+  sorry
+
+/-- **Subgoal** (Lemma B.2, S.3, `limsup_n ‖h‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h(B)`): from
+`‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + |π_n| h(B(T))`, `L_n(h) → ∫_0^T h(B)` and `|π_n| → 0`. -/
+theorem exists_limsup_discreteSeminorm_le {π : ℕ → Partition T} (hT : 0 < T)
+    (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) :
+    ∃ M : ℝ≥0, ∀ (f : Rd d → ℝ≥0∞) (ω : ℝ → Rd d) (I : ℝ≥0∞), f (ω T) ≠ ⊤ →
+      Tendsto (fun n => ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
+        ENNReal.ofReal ((π n).right i - (π n).left i)) atTop (𝓝 I) →
+      limsup (fun n => discreteSeminorm (π n) 1 f ω) atTop ≤ (1 + M) * I := by
+  have := @discreteSeminorm_le_riemannSum
+  have := @tendsto_mesh_zero
+  sorry
+
+/-- **Subgoal** (Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar). -/
+theorem isBrownianPolar_union_iUnion {E₀ : Set (Rd d)} {E : ℕ → Set (Rd d)}
+    (h₀ : IsBrownianPolar d T E₀) (h : ∀ k, IsBrownianPolar d T (E k)) :
+    IsBrownianPolar d T (E₀ ∪ ⋃ k, E k) := by
+  have := @IsBrownianPolar.iUnion
+  sorry
+
 /-- **Subgoal** (Lemma B.2, assembly; same statement as `lemma_B_2`): `E := E⁰ ∪ ⋃_k E_{h_{m_k}}`;
 `limsup_n ‖h_{m_k}‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h_{m_k}(B)`, and `∑_k ∫_0^T h_{m_k}(B) =
 ∫_0^T h̃(B) < ∞` forces `∫_0^T h_{m_k}(B) → 0`. -/
@@ -1448,7 +1484,10 @@ theorem proof {π : ℕ → Partition T}
   have := @exists_polar_lintegral_path_lt_top
   have := @exists_polar_tendsto_riemannSum
   have := @discreteSeminorm_le_riemannSum
-  have := @IsBrownianPolar.iUnion
+  have := @lintegral_tsum_subseq_lt_top
+  have := @lintegral_path_tsum_eq
+  have := @exists_limsup_discreteSeminorm_le
+  have := @isBrownianPolar_union_iUnion
   sorry
 
 end lemma_B_2

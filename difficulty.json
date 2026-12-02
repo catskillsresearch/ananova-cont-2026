@@ -1,40 +1,94 @@
 {
- "updated": "2026-12-02T00:17:03Z",
+ "updated": "2026-12-02T00:19:18Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 3,
+   "T3": 1,
    "T4": 0,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 4,
    "T4": 6,
-   "T5": 2
+   "T5": 3
   }
  },
  "open": [
   {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 85.0,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; assembly step",
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top",
+   "score": 20.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "97 tokens; 6 binders; cites 0; looks like bookkeeping",
    "features": {
-    "tokens": 206,
-    "binders": 13,
-    "uses": 7,
+    "tokens": 97,
+    "binders": 6,
+    "uses": 0,
     "deep": 0,
     "heavy": [],
     "cite": false,
-    "assembly": true,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, S.1, `h̃ ∈ L^1`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion",
+   "score": 27.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "61 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 61,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
     "light": false
    },
-   "paper": "subgoal of Lemma B.2, assembly; same statement as `lemma_B_2`"
+   "paper": "subgoal of Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq",
+   "score": 34.3,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "77 tokens; 5 binders; cites 1",
+   "features": {
+    "tokens": 77,
+    "binders": 5,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, S.2, Tonelli along the path"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le",
+   "score": 50.2,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "148 tokens; 5 binders; cites 2",
+   "features": {
+    "tokens": 148,
+    "binders": 5,
+    "uses": 2,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, S.3, `limsup_n ‖h‖_{n,1,B} ≤ (1 + M_1"
   }
  ],
  "blocked": [
@@ -246,6 +300,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
+   "score": 85.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "206 tokens; 13 binders; cites 10; assembly step",
+   "features": {
+    "tokens": 206,
+    "binders": 13,
+    "uses": 10,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": true,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, assembly; same statement as `lemma_B_2`"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
