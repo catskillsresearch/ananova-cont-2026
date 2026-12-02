@@ -201,7 +201,17 @@ theorem lintegral_path_eq_indicator_ball (ω : CanonicalWienerSpace d T) (R : �
 theorem lintegral_path_lt_top_of_dim_zero (hd : d = 0) {f : Rd d → ℝ≥0∞} (hfi : ∫⁻ x, f x < ∞)
     (ω : CanonicalWienerSpace d T) :
     ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
-  sorry
+  subst hd
+  have hconst : ∀ x : Rd 0, f x = f 0 := fun x => congrArg f (Subsingleton.elim x 0)
+  have hpos : (volume : Measure (Rd 0)) univ ≠ 0 :=
+    Measure.measure_univ_ne_zero.2 (NeZero.ne _)
+  have h0 : f 0 ≠ ∞ := by
+    intro htop
+    have : ∫⁻ x, f x = ∞ := by
+      rw [lintegral_congr fun x => hconst x, lintegral_const, htop, ENNReal.top_mul hpos]
+    exact hfi.ne this
+  rw [lintegral_congr fun t => hconst _, lintegral_const]
+  exact ENNReal.mul_lt_top h0.lt_top (by simp)
 
 /-- **Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's
 `h̃`), `∫_0^T f(B(t)) dt < ∞` almost surely for every starting point outside a polar set

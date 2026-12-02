@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T23:59:24Z",
+ "updated": "2026-12-02T00:00:05Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 17,
+ "sorryCount": 16,
  "counts": {
   "open": 11,
-  "blocked": 8,
+  "blocked": 7,
   "provisional": 4,
-  "done": 1357
+  "done": 1358
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 11,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 1,
-  "done": 1261
+  "done": 1262
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,9 +1659,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
-    "lintegral_path_lt_top_of_dim_zero",
     "exists_polar_lintegral_path_lt_top",
     "exists_polar_tendsto_riemannSum",
     "proof"
@@ -1722,10 +1721,9 @@
    "blockers": [
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero",
     "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "4 sorry: lintegral_path_lt_top_of_dim_zero, exists_polar_lintegral_path_lt_top, exists_polar_tendsto_riemannSum, proof"
+   "detail": "3 sorry: exists_polar_lintegral_path_lt_top, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
@@ -1932,7 +1930,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -1946,9 +1944,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 75.7,
@@ -2504,10 +2500,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.lintegral_path_lt_top_of_dim_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2516,11 +2510,10 @@
    "doc": "**Subgoal** (Lemma B.2, P0.d; `d = 0`): `ℝ^0` is a point, so `∫ f < ∞` forces `f(0) < ∞` and `∫_0^T f(B(t)) dt = T f(0) < ∞` for every path.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2530,23 +2523,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.lintegral_path_lt_top_of_dim_zero — subgoal of Lemma B.2, P0.d; `d = 0` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 21.8,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "53 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 53,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.lintegral_path_lt_top_of_dim_zero — subgoal of Lemma B.2, P0.d; `d = 0` (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
@@ -2810,15 +2787,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 86.5,
+    "score": 85.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 1 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 1,
+     "deep": 0,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -116692,17 +116669,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 4,
    "T4": 5,
-   "T5": 0
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 2,
-   "T5": 4
+   "T5": 3
   }
  }
 }
