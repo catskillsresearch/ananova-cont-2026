@@ -143,13 +143,78 @@ theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F
       ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2 < ∞) ∧
     ∀ R : ℕ, Tendsto (fun n => ∫⁻ y in Metric.ball (0 : Rd d) R,
       ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2) atTop (𝓝 0) := by
-  have := @memLp_indicator_coord_of_memWLoc
-  have := @mollify_eq_indicator_of_mem_ball
-  have := @setLIntegral_ball_sq_le_eLpNorm
-  have := @enorm_sq_eq_sum_coord
-  have := @eLpNorm_mollify_sub_lt_top
-  have := @continuous_mollify
-  sorry
+  have hψs1 : ∀ n, Function.support (ψ n) ⊆ Metric.ball 0 1 := fun n =>
+    (hψs n).trans (Metric.ball_subset_ball (by
+      rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]))
+  set Gi : Fin d → Rd d → ℝ := fun i z => Rd.coord i (G z)
+  have hGl : ∀ i, LocallyIntegrable (Gi i) := fun i => (hG i).2.1
+  set f : ℕ → Fin d → Rd d → ℝ := fun R i =>
+    (Metric.closedBall (0 : Rd d) ((R : ℝ) + 1)).indicator (Gi i)
+  have hf2 : ∀ R i, MemLp (f R i) 2 volume := fun R i =>
+    memLp_indicator_coord_of_memWLoc hFloc hG i _
+  set D : ℕ → ℕ → Fin d → Rd d → ℝ := fun n R i x =>
+    (∫ y, ψ n (x - y) • f R i y) - f R i x
+  -- on the ball, the coordinates of `∇(ψ_n ⋆ F) - G` are `D`
+  have hcoord : ∀ n (R : ℕ) i, ∀ y ∈ Metric.ball (0 : Rd d) R,
+      Rd.coord i (gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y) = D n R i y := by
+    intro n R i y hy
+    rw [(theorem_2_1_first.contDiff_convolution hG (hψ n) (hψc n)).2 y]
+    have hyR : y ∈ Metric.closedBall (0 : Rd d) ((R : ℝ) + 1) := by
+      rw [Metric.mem_ball, dist_zero_right] at hy
+      rw [Metric.mem_closedBall, dist_zero_right]; linarith
+    simp only [D, f, Set.indicator_of_mem hyR]
+    rw [Rd.coord, inner_sub_left, ← Rd.coord, ← Rd.coord, proposition_5_3.coord_sum_smul_basisVec,
+      mollify_eq_indicator_of_mem_ball (hψs1 n) hy]
+    congr 1
+    refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+    simp only [smul_eq_mul, mul_comm]
+    rfl
+  have hmeasG : ∀ n i, AEMeasurable (fun y =>
+      ‖Rd.coord i (gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y)‖ₑ ^ 2) volume := by
+    intro n i
+    have hc : Continuous fun y => ∫ z, Gi i z * ψ n (y - z) :=
+      continuous_mollify (hGl i) (hψ n).continuous (hψc n)
+    have heq : (fun y => Rd.coord i (gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y)) =
+        fun y => (∫ z, Gi i z * ψ n (y - z)) - Gi i y := by
+      funext y
+      rw [(theorem_2_1_first.contDiff_convolution hG (hψ n) (hψc n)).2 y, Rd.coord,
+        inner_sub_left, ← Rd.coord, ← Rd.coord, proposition_5_3.coord_sum_smul_basisVec]
+    refine (AEMeasurable.enorm ?_).pow_const 2
+    rw [heq]
+    exact (hc.aestronglyMeasurable.sub (hGl i).aestronglyMeasurable).aemeasurable
+  have hsplit : ∀ n (R : ℕ), ∫⁻ y in Metric.ball (0 : Rd d) R,
+      ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2 ≤
+        ∑ i, eLpNorm (D n R i) 2 volume ^ 2 := by
+    intro n R
+    simp_rw [enorm_sq_eq_sum_coord]
+    rw [lintegral_finsetSum' _ fun i _ => (hmeasG n i).restrict]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [setLIntegral_congr_fun measurableSet_ball fun y hy => by rw [hcoord n R i y hy]]
+    have hc : Continuous fun x => ∫ y, ψ n (x - y) • f R i y := by
+      have := continuous_mollify ((hf2 R i).locallyIntegrable one_le_two) (hψ n).continuous (hψc n)
+      refine this.congr fun x => ?_
+      refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+      simp only [smul_eq_mul, mul_comm]
+    have hDm : AEStronglyMeasurable (D n R i) volume :=
+      hc.aestronglyMeasurable.sub (hf2 R i).aestronglyMeasurable
+    exact setLIntegral_ball_sq_le_eLpNorm hDm R
+  have hD2 : ∀ (R : ℕ) i, MemLp (f R i) (ENNReal.ofReal 2) volume := fun R i => by
+    simpa using hf2 R i
+  refine ⟨fun n R => (hsplit n R).trans_lt ?_, fun R => ?_⟩
+  · refine ENNReal.sum_lt_top.2 fun i _ => ENNReal.pow_lt_top ?_
+    exact eLpNorm_mollify_sub_lt_top (hf2 R i) (hψ n).continuous (hψ0 n) (hψ1 n) (hψs n)
+  · have hlim : Tendsto (fun n => ∑ i, eLpNorm (D n R i) 2 volume ^ 2) atTop (𝓝 0) := by
+      have : ∀ i, Tendsto (fun n => eLpNorm (D n R i) 2 volume ^ 2) atTop (𝓝 0) := fun i => by
+        have h := theorem_5_2.tendsto_eLpNorm_mollify_sub (by norm_num : (1 : ℝ) ≤ 2) (hD2 R i)
+          (fun n => (hψ n).continuous) hψ0 hψ1 hψs
+        rw [show ENNReal.ofReal 2 = 2 by simp] at h
+        have := (ENNReal.continuous_pow 2).continuousAt.tendsto.comp h
+        simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at this
+        exact this
+      simpa using tendsto_finsetSum Finset.univ fun i _ => this i
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+      (fun n => zero_le) fun n => hsplit n R
+
 
 /-- **Subgoal** (P53.E, Theorem 5.2's construction with gradient convergence): the deterministic
 sequence `F_m = ψ_{φ(m)+N} ⋆ F` of Theorem 5.2's proof satisfies Theorem 5.2's conclusions and,

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:47:33Z",
+ "updated": "2026-12-02T00:48:06Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 9,
+ "sorryCount": 8,
  "counts": {
   "open": 7,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 1,
-  "done": 1392
+  "done": 1393
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 7,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 0,
-  "done": 1293
+  "done": 1294
  },
  "untagged": [],
  "legend": {
@@ -28906,9 +28906,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 9,
+   "sorryCount": 8,
    "holes": [
-    "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
@@ -28967,13 +28966,12 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "9 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "8 sorry: theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29739,12 +29737,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 1 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "Itô integral"
      ],
@@ -29908,10 +29906,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.tendsto_gradient_mollify_L2loc"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29920,11 +29916,10 @@
    "doc": "**Subgoal** (P53.E, mollified gradients converge in `L²_loc`): for `F ∈ W^{1,2}_loc` with weak gradient `G` and a standard mollifier `ψ_n` (support in `B(0, 1/(n+1))`), `∇(ψ_n ⋆ F) = ψ_n ⋆ G` is finite in `L²(B_R)` and converges to `G` in `L²(B_R)` for every `R` (\"Since `F_m` are standard mollifications of `F ∈ W^{1,2}_loc`, `∇F_m → ∇F` in `L²_loc`\").",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
     "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top",
@@ -29933,31 +29928,18 @@
     "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball",
     "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm",
     "Main.Proposition53Proof",
+    "Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec",
     "Main.Theorem51",
     "Main.Theorem52",
+    "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub",
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
     "Sobolev.IsLebesguePoint",
-    "Sobolev.PreciseRepresentative"
+    "Sobolev.PreciseRepresentative",
+    "Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.tendsto_gradient_mollify_L2loc — subgoal of P53.E, mollified gradients converge in `L²_loc` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 85.0,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "245 tokens; 15 binders; cites 6; cites literature/standard",
-    "features": {
-     "tokens": 245,
-     "binders": 15,
-     "uses": 6,
-     "deep": 0,
-     "heavy": [],
-     "cite": true,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.tendsto_gradient_mollify_L2loc — subgoal of P53.E, mollified gradients converge in `L²_loc` (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -30040,7 +30022,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Proof",
@@ -30055,9 +30037,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.theorem_5_2_deterministic_grad — subgoal of P53.E, Theorem 5.2's construction with gradient convergence (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 100.0,
@@ -79297,6 +79277,11 @@
   },
   {
    "from": "Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec",
+   "to": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec",
    "to": "Main.Proposition53Steps",
    "kind": "subgoal"
   },
@@ -83673,6 +83658,11 @@
   {
    "from": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport",
    "to": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub",
+   "to": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
    "kind": "uses"
   },
   {
@@ -100513,6 +100503,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.ball_subset_subset",
    "to": "Sobolev.Theorem21First::theorem_2_1_first.volume_inter_ball_ge",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution",
+   "to": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
    "kind": "uses"
   },
   {
@@ -118633,7 +118628,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 2
+   "T5": 1
   }
  }
 }

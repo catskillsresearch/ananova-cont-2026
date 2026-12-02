@@ -5714,6 +5714,7 @@ Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53A
 Main.Proposition53Steps::proposition_5_3.coord_apply -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53Steps::proposition_5_3.inner_eq_sum_coord
 Main.Proposition53Steps::proposition_5_3.coord_apply -uses-> Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord
+Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec -uses-> Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc
 Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec -hard-> Main.Proposition53Steps
 Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec -uses-> Main.Proposition53Steps::proposition_5_3.increment_moments
 Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid -uses-> Main.ItoL2Theory::itoL2.exists_elementary_approx_of_continuous
@@ -6590,6 +6591,7 @@ Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub -hard-> Main.The
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub -uses-> Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport -hard-> Main.Theorem52Mollify
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport -uses-> Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub
+Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -hard-> Main.Theorem52Mollify
 Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub -uses-> Main.Theorem52Steps::theorem_5_2.tendsto_lintegral_shift_mollify_sub
@@ -9958,6 +9960,7 @@ Sobolev.Theorem21First::theorem_2_1_first.abs_sub_le_lintegral_segment -hard-> S
 Sobolev.Theorem21First::theorem_2_1_first.ball_subset_subset -hard-> Sobolev.Theorem21First
 Sobolev.Theorem21First::theorem_2_1_first.ball_subset_subset -uses-> Sobolev.Theorem21First::theorem_2_1_first.isCubeOrBall_props
 Sobolev.Theorem21First::theorem_2_1_first.ball_subset_subset -uses-> Sobolev.Theorem21First::theorem_2_1_first.volume_inter_ball_ge
+Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution -uses-> Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc
 Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution -uses-> Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq
 Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution -hard-> Sobolev.Theorem21First
 Sobolev.Theorem21First::theorem_2_1_first.contDiff_convolution -uses-> Sobolev.Theorem21First::theorem_2_1_first.tendsto_lintegral_gradient
