@@ -1,16 +1,19 @@
 ---
-title: "WeakPathwiseIto: a Lean 4 blueprint of a pathwise Itô formula for weakly differentiable functions"
+title: "WeakPathwiseIto: a Lean 4 formalization of a pathwise Itô formula for weakly differentiable functions"
 author: "Lars Warren Ericson"
 date: "2026"
 ---
 
 # Abstract
 
-This report accompanies a Lean 4 / Mathlib formalization, at blueprint stage, of
+This report accompanies a complete Lean 4 / Mathlib formalization of
 A. Ananova and R. Cont, *A pathwise Ito formula for weakly differentiable functions*,
 arXiv:2608.07365v2. Every definition of the paper is a Lean `def` or `structure`, each in its
-own file; every numbered result is a Lean `theorem` whose proof is currently `sorry`. The
-live proof-hole board is `holes.html` (`python3 scripts/build_holes.py`).
+own file; every numbered result is a Lean `theorem`, and all of them, including the main
+results Theorem 5.1, Theorem 5.2 and Proposition 5.3, are fully proved: the project contains no
+`sorry` and no added axioms (`#print axioms` reports only `propext`, `Classical.choice` and
+`Quot.sound`). The proof-hole board `holes.html` (`python3 scripts/build_holes.py`) shows every
+node done.
 
 Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
 equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
