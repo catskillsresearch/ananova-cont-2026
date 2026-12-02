@@ -123,7 +123,12 @@ theorem eLpNorm_mollify_sub_lt_top {f : Rd d → ℝ} (hf : MemLp f 2 volume) {�
 theorem continuous_mollify {h : Rd d → ℝ} (hh : LocallyIntegrable h) {ψ : Rd d → ℝ}
     (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) : Continuous fun x => ∫ z, h z * ψ (x - z) := by
-  sorry
+  have := hψc.continuous_convolution_right (ContinuousLinearMap.mul ℝ ℝ) hh hψ
+  convert this using 1
+  funext x
+  rw [convolution_def]
+  rfl
+
 
 /-- **Subgoal** (P53.E, mollified gradients converge in `L²_loc`): for `F ∈ W^{1,2}_loc` with weak
 gradient `G` and a standard mollifier `ψ_n` (support in `B(0, 1/(n+1))`), `∇(ψ_n ⋆ F) = ψ_n ⋆ G`
