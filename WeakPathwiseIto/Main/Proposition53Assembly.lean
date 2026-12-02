@@ -245,8 +245,16 @@ theorem hasLaw_inner_increment (x a : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s 
 theorem sum_sq_gap_le (π : Partition T) (t : ℝ) :
     ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) ^ 2 ≤
       π.mesh * T := by
-  have := @Partition.sum_gap
-  sorry
+  calc ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) ^ 2
+      ≤ ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), π.mesh * (π.right i - π.left i) :=
+        Finset.sum_le_sum fun i _ => by
+          rw [sq]; exact mul_le_mul_of_nonneg_right (π.gap_le_mesh i)
+            (sub_pos.2 (π.left_lt_right i)).le
+    _ ≤ ∑ i, π.mesh * (π.right i - π.left i) :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun i _ _ =>
+          mul_nonneg π.mesh_nonneg (sub_pos.2 (π.left_lt_right i)).le
+    _ = π.mesh * T := by rw [← Finset.mul_sum, π.sum_gap]
+
 
 /-- **Subgoal** (P53.E, quadratic variation of Brownian paths, variance step): for a fixed
 direction `a` and `t ∈ [0, T]`,

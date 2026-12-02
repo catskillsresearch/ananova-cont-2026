@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:34:29Z",
+ "updated": "2026-12-02T00:34:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 13,
+ "sorryCount": 12,
  "counts": {
   "open": 8,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 1,
-  "done": 1380
+  "done": 1381
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 8,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 0,
-  "done": 1281
+  "done": 1282
  },
  "untagged": [],
  "legend": {
@@ -28906,14 +28906,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "sum_sq_gap_le",
     "lintegral_discreteQV_sub_sq_le",
     "tendsto_forall_of_rat",
     "ae_tendsto_discreteQV_inner",
@@ -28964,7 +28963,6 @@
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -28972,7 +28970,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "13 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "12 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29054,15 +29052,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.0,
+    "score": 58.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 3 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; 2 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "quadratic variation"
      ],
@@ -29118,15 +29116,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 68.8,
+    "score": 67.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "50 tokens; 2 binders; cites 4; 1 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
+    "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli",
     "features": {
      "tokens": 50,
      "binders": 2,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "quadratic variation",
       "Borel–Cantelli"
@@ -29333,7 +29331,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
     "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
@@ -29347,9 +29345,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 77.2,
@@ -29532,12 +29528,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 4 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "Itô integral"
      ],
@@ -29557,10 +29553,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.sum_sq_gap_le"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29569,13 +29563,11 @@
    "doc": "**Subgoal** (P53.E, QV.4): `∑_{t_{i+1} ≤ t} Δt_i² ≤ |π| T`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Basic.Partition::Partition.sum_gap",
     "Main.Proposition53Proof",
     "Main.Theorem51",
     "Main.Theorem52",
@@ -29585,23 +29577,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.sum_sq_gap_le — subgoal of P53.E, QV.4 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 25.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "49 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 49,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.sum_sq_gap_le — subgoal of P53.E, QV.4 (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
@@ -54616,11 +54592,6 @@
    "from": "Basic.Partition::Partition.sum_gap",
    "to": "Basic.Partition",
    "kind": "subgoal"
-  },
-  {
-   "from": "Basic.Partition::Partition.sum_gap",
-   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
-   "kind": "uses"
   },
   {
    "from": "Basic.Partition::Partition.t_mem",
@@ -117941,17 +117912,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 3,
    "T4": 3,
-   "T5": 0
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 2,
-   "T5": 3
+   "T5": 2
   }
  }
 }
