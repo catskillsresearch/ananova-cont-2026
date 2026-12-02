@@ -221,12 +221,19 @@ theorem exists_polar_lintegral_path_lt_top {f : Rd d → ℝ≥0∞} (hf : Measu
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
         ∫⁻ t in Ioc 0 T, f (CanonicalWienerSpace.path ω t) < ∞ := by
-  have := @exists_polar_lintegral_potential_lt_top
-  have := @ae_lintegral_path_ball_lt_top
-  have := @lintegral_path_eq_indicator_ball
-  have := @lintegral_path_lt_top_of_dim_zero
-  have := @exists_ball_path
-  sorry
+  rcases Nat.eq_zero_or_pos d with hd | hd
+  · exact ⟨∅, fun x => by simp, fun x₀ _ =>
+      Eventually.of_forall (lintegral_path_lt_top_of_dim_zero hd hfi)⟩
+  obtain ⟨E, hE, hb⟩ := exists_polar_lintegral_potential_lt_top (T := T) hf hfi
+  refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
+  have hR : ∀ R : ℕ, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
+      ∫⁻ t in Ioc 0 T, (Metric.ball (0 : Rd d) R).indicator f
+        (CanonicalWienerSpace.path ω t) < ∞ := fun R =>
+    ae_lintegral_path_ball_lt_top hd x₀ R hf ((setLIntegral_le_lintegral _ _).trans_lt (hb x₀ hx₀))
+  filter_upwards [ae_all_iff.2 hR] with ω hω
+  obtain ⟨R, _, hRω⟩ := exists_ball_path ω
+  rw [lintegral_path_eq_indicator_ball ω R f hRω]
+  exact hω R
 
 /-- **Subgoal** (Lemma B.2, B2.Ma; P3.2b and M2 on rectangles): for `0 < s < t ≤ T`,
 `P_{x₀}(B(s) ∈ A, B(t) ∈ A') = ∫_A p_s(x - x₀) ∫_{A'} p_{t-s}(y - x) dy dx`. -/

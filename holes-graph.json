@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:00:05Z",
+ "updated": "2026-12-02T00:00:56Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 16,
+ "sorryCount": 15,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 7,
   "provisional": 4,
-  "done": 1358
+  "done": 1359
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 96
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 5,
   "provisional": 1,
-  "done": 1262
+  "done": 1263
  },
  "untagged": [
   "Bessel.SecondMoment::does"
@@ -1659,9 +1659,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
-    "exists_polar_lintegral_path_lt_top",
     "exists_polar_tendsto_riemannSum",
     "proof"
    ],
@@ -1719,11 +1718,10 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "3 sorry: exists_polar_lintegral_path_lt_top, exists_polar_tendsto_riemannSum, proof"
+   "detail": "2 sorry: exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
@@ -1914,10 +1912,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.exists_polar_lintegral_path_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -1926,11 +1922,10 @@
    "doc": "**Subgoal** (Lemma B.2, first claim): for measurable `f ≥ 0` with `∫ f < ∞` (the paper's `h̃`), `∫_0^T f(B(t)) dt < ∞` almost surely for every starting point outside a polar set `E⁰ = ⋃_R E⁰_R` (Lemma B.1 for `f 1_{K_R}` and estimate (36)).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -1945,25 +1940,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 75.7,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "58 tokens; 4 binders; cites 5; heavy: estimate (3",
-    "features": {
-     "tokens": 58,
-     "binders": 4,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "estimate (3"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.exists_polar_lintegral_path_lt_top — subgoal of Lemma B.2, first claim (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
@@ -2782,7 +2759,6 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -116672,7 +116648,7 @@
    "T2": 1,
    "T3": 4,
    "T4": 5,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
