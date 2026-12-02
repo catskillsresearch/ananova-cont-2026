@@ -493,7 +493,6 @@ Appendix.LemmaB2::lemma_B_2_literal -hard-> Appendix.LemmaB2
 Appendix.LemmaB2Steps -hard-> Appendix.LemmaB2
 Appendix.LemmaB2Steps -hard-> Appendix.LemmaB2::lemma_B_2_literal
 Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top
 Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero -hard-> Appendix.LemmaB2Steps
@@ -550,16 +549,13 @@ Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg -hard-> Appendix.LemmaB
 Appendix.LemmaB2Steps::lemma_B_2.proof -uses-> Appendix.LemmaB2
 Appendix.LemmaB2Steps::lemma_B_2.proof -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential -uses-> Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le
 Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum -uses-> Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum
 Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero -hard-> Appendix.LemmaB2Steps
-Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero -uses-> Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum
 Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le -hard-> Appendix.LemmaB2Steps
 Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le -uses-> Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le
 Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le -hard-> Appendix.LemmaB2Steps
@@ -3031,6 +3027,7 @@ Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le -uses-> Bessel.S
 Bessel.SecondMoment::brownianHitting.lintegral_occupation_sq_le_energy -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_eq_two_mul -hard-> Bessel.SecondMoment
 Bessel.SecondMoment::brownianHitting.lintegral_sq_le_mul_measure_ne_zero -hard-> Bessel.SecondMoment
+Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq
 Bessel.SecondMoment::brownianHitting.measurable_B_uncurry -uses-> Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel

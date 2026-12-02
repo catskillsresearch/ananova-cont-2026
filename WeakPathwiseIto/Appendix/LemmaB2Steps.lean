@@ -1308,13 +1308,47 @@ theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
             ENNReal.ofReal (h (CanonicalWienerSpace.path ω ((π n).left i))) *
               ENNReal.ofReal ((π n).right i - (π n).left i)) atTop
           (𝓝 (∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)))) := by
-  have := @tendsto_mesh_zero
-  have := @riemannSum_sub_integral_eq
-  have := @tendsto_primitive_zero
-  have := @abs_first_interval_le
-  have := @exists_polar_lintegral_G_lt_top
-  have := @ae_tendsto_An_zero
-  sorry
+  obtain ⟨E, hE, hfin⟩ := exists_polar_lintegral_G_lt_top (T := T) hm hreg
+  refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
+  filter_upwards [ae_tendsto_An_zero hT h1 h2 hm h0 x₀ (hfin x₀ hx₀)] with ω hA hI
+  set g : ℝ → ℝ := fun t => h (CanonicalWienerSpace.path ω t) with hgdef
+  have hg0 : ∀ t, 0 ≤ g t := fun t => h0 _
+  have hgm : Measurable g := hm.comp
+    ((brownianHitting.measurable_B_uncurry (d := d) hT.le).comp
+      (measurable_id.prodMk measurable_const))
+  have hgi : IntegrableOn g (Ioc 0 T) :=
+    ⟨hgm.aestronglyMeasurable, (hasFiniteIntegral_iff_ofReal (ae_of_all _ hg0)).2 hI⟩
+  have hIeq : ∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)) =
+      ENNReal.ofReal (∫ t in Ioc 0 T, g t) :=
+    (ofReal_integral_eq_lintegral_ofReal hgi (ae_of_all _ hg0)).symm
+  have hLeq : ∀ n, ∑ i : Fin (π n).m,
+      ENNReal.ofReal (h (CanonicalWienerSpace.path ω ((π n).left i))) *
+        ENNReal.ofReal ((π n).right i - (π n).left i) =
+      ENNReal.ofReal (∑ i : Fin (π n).m, g ((π n).left i) * ((π n).right i - (π n).left i)) := by
+    intro n
+    rw [ENNReal.ofReal_sum_of_nonneg fun i _ =>
+      mul_nonneg (hg0 _) (sub_pos.2 ((π n).left_lt_right i)).le]
+    exact Finset.sum_congr rfl fun i _ => (ENNReal.ofReal_mul (hg0 _)).symm
+  rw [hIeq]
+  refine (ENNReal.tendsto_ofReal ?_).congr fun n => (hLeq n).symm
+  set G := (Ioc 0 T).indicator g
+  have hGi : Integrable G := (integrable_indicator_iff measurableSet_Ioc).2 hgi
+  have hmesh := tendsto_mesh_zero hT h2
+  have hfirst : Tendsto (fun n => ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => ¬ 1 ≤ (i : ℕ)),
+      ∫ t in (π n).left i..(π n).right i, (g ((π n).left i) - g t)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun n => ?_) (a := fun n => g 0 * (π n).mesh +
+      ∫ t in (0 : ℝ)..(π n).mesh, G t) ?_
+    · rw [Real.norm_eq_abs]; exact abs_first_interval_le (π n) hg0 hgi
+    · simpa using (tendsto_const_nhds.mul hmesh).add (tendsto_primitive_zero hGi hmesh)
+  have hAr : Tendsto (fun n => ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
+      ∫ t in (π n).left i..(π n).right i, (g ((π n).left i) - g t)) atTop (𝓝 0) :=
+    tendsto_zero_iff_enorm_tendsto_zero.2 hA
+  refine tendsto_sub_nhds_zero_iff.1 ?_
+  have hsum := hAr.add hfirst
+  rw [add_zero] at hsum
+  refine Tendsto.congr (fun n => ?_) hsum
+  rw [riemannSum_sub_integral_eq (π n) hgi, ← Finset.sum_filter_add_sum_filter_not Finset.univ
+    (fun i : Fin (π n).m => 1 ≤ (i : ℕ))]
 
 /-- **Subgoal** (Lemma B.2, Assumption 1, right endpoints): if `|π| / |π|_ ≤ M_1` then
 `∑ h(ω(t_{i+1})) Δ_i ≤ M_1 ∑ h(ω(t_i)) Δ_i + |π| h(ω(T))` (shift the index;
