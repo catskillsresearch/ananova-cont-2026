@@ -1271,10 +1271,26 @@ theorem ae_tendsto_An_zero {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balance
       ‖∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
         ∫ t in (π n).left i..(π n).right i, (h (CanonicalWienerSpace.path ω ((π n).left i)) -
           h (CanonicalWienerSpace.path ω t))‖ₑ) atTop (𝓝 0) := by
-  have := @tsum_lintegral_An_le
-  have := @measurable_indicator_An
-  have := @exists_ball_path
-  sorry
+  have hR : ∀ R : ℕ, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, Tendsto (fun n =>
+      {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+        CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+        (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin (π (n + 1)).m => 1 ≤ (i : ℕ)),
+          ∫ t in (π (n + 1)).left i..(π (n + 1)).right i,
+            (h (CanonicalWienerSpace.path ω ((π (n + 1)).left i)) -
+              h (CanonicalWienerSpace.path ω t))‖ₑ) ω) atTop (𝓝 0) := by
+    intro R
+    obtain ⟨C, hC⟩ := tsum_lintegral_An_le hT h1 h2 x₀ R
+    have hsum := (hC h hm h0).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top (hfin R))
+    have hmeas := fun n => measurable_indicator_An hT.le (π (n + 1)) R hm
+    rw [← lintegral_tsum fun n => (hmeas n).aemeasurable] at hsum
+    filter_upwards [ae_lt_top (Measurable.tsum hmeas) hsum.ne] with ω hω
+    exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
+  filter_upwards [ae_all_iff.2 hR] with ω hω
+  obtain ⟨R, _, hRω⟩ := exists_ball_path ω
+  have := hω R
+  simp only [indicator_of_mem (show ω ∈ {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+    CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R} from hRω)] at this
+  exact (tendsto_add_atTop_iff_nat 1).1 this
 
 /-- **Subgoal** (Lemma B.2, convergence of the Riemann sums): for measurable finite `h ≥ 0` with
 `∫_K ∫_K |h(x) - h(y)| / |x - y|^d < ∞` on compacts, outside a polar set
