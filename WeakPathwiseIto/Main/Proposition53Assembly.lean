@@ -181,7 +181,18 @@ theorem lintegral_discreteQV_sub_sq_le (x a : Rd d) (π : Partition T) {t : ℝ}
 `∑_i (φ(t_{i+1}) - φ(t_i)) = φ(T) - φ(0)`. -/
 theorem sum_telescope (π : Partition T) (φ : ℝ → ℝ) :
     ∑ i : Fin π.m, (φ (π.right i) - φ (π.left i)) = φ T - φ 0 := by
-  sorry
+  set g : ℕ → ℝ := fun k => if h : k ≤ π.m then φ (π.t ⟨k, by omega⟩) else φ T with hg
+  have h1 : ∑ i : Fin π.m, (φ (π.right i) - φ (π.left i)) = ∑ i : Fin π.m, (g (i + 1) - g i) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have h1 : (i : ℕ) + 1 ≤ π.m := i.isLt
+    have h2 : (i : ℕ) ≤ π.m := i.isLt.le
+    simp only [hg, dite_eq_left h1, dite_eq_left h2, Partition.right, Partition.left]
+    rfl
+  rw [h1, Fin.sum_univ_eq_sum_range (fun k => g (k + 1) - g k), Finset.sum_range_sub]
+  simp only [hg, dite_eq_left le_rfl, dite_eq_left (Nat.zero_le _)]
+  rw [show (⟨π.m, by omega⟩ : Fin (π.m + 1)) = Fin.last π.m from rfl, π.t_last,
+    show (⟨0, by omega⟩ : Fin (π.m + 1)) = 0 from rfl, π.t_zero]
+
 
 /-- **Subgoal** (P53.E, quadratic variation, deterministic step): the cells of `π` ending by `t`
 cover `[0, t]` up to one cell, `|∑_{t_{i+1} ≤ t} Δt - t| ≤ |π|`. -/
