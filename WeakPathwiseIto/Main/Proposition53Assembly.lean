@@ -480,10 +480,44 @@ theorem ae_tendsto_discreteQV_inner_at {π : ℕ → Partition T}
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       Tendsto (fun n => discreteQuadraticVariation (π n)
         (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t) atTop (𝓝 (‖a‖ ^ 2 * t)) := by
-  have := @lintegral_discreteQV_sub_sq_le
-  have := @abs_sum_cells_sub_le
-  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
-  sorry
+  set C : ℕ → ℝ := fun n =>
+    ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t), ((π n).right i - (π n).left i)
+  have hC : Tendsto C atTop (𝓝 t) := by
+    have hm := hπ.tendsto_atTop_zero
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun n => norm_nonneg _)
+      (fun n => ?_) hm)
+    rw [Real.norm_eq_abs]; exact abs_sum_cells_sub_le (π n) ht
+  set X : ℕ → CanonicalWienerSpace d T → ℝ := fun n ω =>
+    discreteQuadraticVariation (π n) (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t -
+      ‖a‖ ^ 2 * C n
+  have hXm : ∀ n, Measurable (X n) := fun n => by
+    simp only [X, discreteQuadraticVariation]
+    refine Measurable.sub (Finset.measurable_sum _ fun i _ => ?_) measurable_const
+    exact (((measurable_B _).inner measurable_const).sub
+      ((measurable_B _).inner measurable_const)).pow_const 2
+  have hsum : ∑' n, ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x < ∞ := by
+    calc ∑' n, ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x
+        ≤ ∑' n, ENNReal.ofReal (2 * ‖a‖ ^ 4 * T * (π n).mesh) :=
+          ENNReal.tsum_le_tsum fun n => lintegral_discreteQV_sub_sq_le x a (π n) ht
+      _ = ENNReal.ofReal (∑' n, 2 * ‖a‖ ^ 4 * T * (π n).mesh) :=
+          (ENNReal.ofReal_tsum_of_nonneg (fun n => mul_nonneg (by
+            have := ht.1.trans ht.2; positivity) (π n).mesh_nonneg) (hπ.mul_left _)).symm
+      _ < ∞ := ENNReal.ofReal_lt_top
+  filter_upwards [ae_tendsto_zero_of_tsum_lintegral_lt_top
+    (fun n => ((hXm n).enorm.pow_const 2).aemeasurable) hsum] with ω hω
+  have h0 : Tendsto (fun n => X n ω) atTop (𝓝 0) := by
+    have : Tendsto (fun n => ‖X n ω‖ₑ) atTop (𝓝 0) := by
+      have h2 := ((ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).tendsto 0).comp hω
+      simp only [ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at h2
+      refine h2.congr fun n => ?_
+      simp only [Function.comp_apply]
+      rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
+    exact tendsto_zero_iff_enorm_tendsto_zero.2 this
+  have := h0.add (hC.const_mul (‖a‖ ^ 2))
+  simp only [zero_add] at this
+  refine this.congr fun n => ?_
+  simp only [X]; ring
+
 
 /-- **Subgoal** (P53.E, quadratic variation in a fixed direction): with `∑_n |π_n| < ∞`, almost
 surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` for every `t ∈ [0, T]` (Borel–Cantelli via the

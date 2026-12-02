@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:39:29Z",
+ "updated": "2026-12-02T00:39:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 11,
+ "sorryCount": 10,
  "counts": {
   "open": 7,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 1,
-  "done": 1384
+  "done": 1385
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 7,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 0,
-  "done": 1285
+  "done": 1286
  },
  "untagged": [],
  "legend": {
@@ -28906,14 +28906,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "ae_tendsto_discreteQV_inner_at",
     "ae_tendsto_discreteQV_inner",
     "ae_hasQuadraticVariation_path",
     "ae_tendsto_sup_J",
@@ -28961,7 +28960,6 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
@@ -28971,7 +28969,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "11 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_discreteQV_inner_at, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "10 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29053,15 +29051,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 57.0,
+    "score": 55.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 1 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "quadratic variation"
      ],
@@ -29097,7 +29095,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
     "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
@@ -29110,9 +29108,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 63.3,
@@ -29144,10 +29140,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_tendsto_discreteQV_inner_at"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29156,16 +29150,16 @@
    "doc": "**Subgoal** (P53.E, QV.6, fixed time): for `∑_n |π_n| < ∞` and `t ∈ [0, T]`, almost surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` (Borel–Cantelli from the variance bound, and the cells ending by `t` sum to `t` up to `|π_n|`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
+    "Main.Proposition53Steps::proposition_5_3.measurable_B",
     "Main.Theorem51",
     "Main.Theorem52",
     "Main.WeakCovariation",
@@ -29174,25 +29168,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner_at — subgoal of P53.E, QV.6, fixed time (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 64.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "54 tokens; 2 binders; cites 3; heavy: Borel–Cantelli",
-    "features": {
-     "tokens": 54,
-     "binders": 2,
-     "uses": 3,
-     "deep": 0,
-     "heavy": [
-      "Borel–Cantelli"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.ae_tendsto_discreteQV_inner_at — subgoal of P53.E, QV.6, fixed time (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -29600,12 +29576,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 3 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 2 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "Itô integral"
      ],
@@ -79221,6 +79197,11 @@
   },
   {
    "from": "Main.Proposition53Steps::proposition_5_3.measurable_B",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Steps::proposition_5_3.measurable_B",
    "to": "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq",
    "kind": "uses"
   },
@@ -118077,7 +118058,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 2
   }
  }
