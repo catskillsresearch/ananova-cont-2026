@@ -465,7 +465,12 @@ theorem tendsto_forall_of_rat {f : ℕ → ℝ → ℝ} {g : ℝ → ℝ} (hf : 
 /-- **Subgoal** (P53.E, QV.7): `t ↦ ∑_{t_{i+1} ≤ t} (Δx_i)²` is monotone. -/
 theorem monotone_discreteQV (π : Partition T) (x : ℝ → ℝ) :
     Monotone (discreteQuadraticVariation π x) := by
-  sorry
+  intro s t hst
+  simp only [discreteQuadraticVariation]
+  refine Finset.sum_le_sum_of_subset_of_nonneg (fun i hi => ?_) fun i _ _ => sq_nonneg _
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+  exact hi.trans hst
+
 
 /-- **Subgoal** (P53.E, QV.6, fixed time): for `∑_n |π_n| < ∞` and `t ∈ [0, T]`, almost surely
 `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` (Borel–Cantelli from the variance bound, and the cells ending
