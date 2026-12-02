@@ -94,7 +94,12 @@ theorem setLIntegral_ball_sq_le_eLpNorm {f : Rd d → ℝ} (hf : AEStronglyMeasu
 
 /-- **Subgoal** (P53.E, G.4): `|v|² = ∑_i |v^i|²`. -/
 theorem enorm_sq_eq_sum_coord (v : Rd d) : ‖v‖ₑ ^ 2 = ∑ i, ‖Rd.coord i v‖ₑ ^ 2 := by
-  sorry
+  rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), EuclideanSpace.norm_sq_eq,
+    ENNReal.ofReal_sum_of_nonneg fun i _ => sq_nonneg _]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [proposition_5_3.coord_apply, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+    Real.norm_eq_abs, sq_abs]
+
 
 /-- **Subgoal** (P53.E, G.5): for `f ∈ L²` and a mollifier `ψ`, `‖ψ ⋆ f - f‖_2 < ∞`. -/
 theorem eLpNorm_mollify_sub_lt_top {f : Rd d → ℝ} (hf : MemLp f 2 volume) {ψ : Rd d → ℝ}
