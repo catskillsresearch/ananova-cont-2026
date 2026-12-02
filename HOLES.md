@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:14:00Z  
-**`sorry` occurrences:** 15 · 10 open · 7 blocked · 1365 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 10, 'blocked': 5, 'provisional': 1, 'done': 1269} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:15:53Z  
+**`sorry` occurrences:** 15 · 1 open · 16 blocked · 1365 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 1, 'blocked': 14, 'provisional': 1, 'done': 1269} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -800,20 +800,20 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta::Partition.eta_of_mem_Ico` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of P53.D, helper | 0 |
-| open | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le` | subgoal of P53.E, quadratic variation, deterministic step | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le` | subgoal of P53.E, quadratic variation, deterministic step | 1 |
 | blocked | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path` | subgoal of P53.E, Brownian paths have quadratic variation along `π` | 1 |
 | blocked | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner` | subgoal of P53.E, quadratic variation in a fixed direction | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J` | subgoal of P53.E, `J_m → J` uniformly | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le` | subgoal of P53.E, quadratic variation of Brownian paths, variance step | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J` | subgoal of P53.E, `J_m → J` uniformly | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le` | subgoal of P53.E, quadratic variation of Brownian paths, variance step | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 1 |
 | done | `Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded` | subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` | 0 |
 | blocked | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` | subgoal of P53.E, assembly of Proposition 5.3 | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat` | subgoal of P53.E, quadratic variation, from rational times to all times | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc` | subgoal of P53.E, mollified gradients converge in `L²_loc` | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq` | subgoal of P53.E, "Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2" | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat` | subgoal of P53.E, quadratic variation, from rational times to all times | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc` | subgoal of P53.E, mollified gradients converge in `L²_loc` | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq` | subgoal of P53.E, "Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2" | 1 |
 | blocked | `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad` | subgoal of P53.E, Theorem 5.2's construction with gradient convergence | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` | subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B | 1 |
-| open | `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` | subgoal of P53.E, Theorem 5.1 identifies the limit | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` | subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B | 1 |
+| blocked | `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` | subgoal of P53.E, Theorem 5.1 identifies the limit | 1 |
 | done | `Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq` | subgoal of P53.D, helper | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime` | subgoal of P53.C, local property of the `L²` integral at `τ_R` | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq` | subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` | 0 |

@@ -29,10 +29,11 @@ Status rules for subgoals, from the axiom check (`scripts/axioms_check.py`, run 
 `lake build`; it records `#print axioms` for every subgoal in `holes-axioms.json`):
   * done    = `sorryAx` is not among the subgoal's axioms (its proof uses no `sorry`, directly
               or through any lemma it cites);
-  * open    = `sorryAx` is among its axioms, its own body contains `sorry`, and every subgoal
-              it cites (a `uses` edge) is done: it can be worked on now;
-  * blocked = `sorryAx` is among its axioms only through lemmas it cites, or it cites a
-              subgoal that is not done yet.
+  * open    = `sorryAx` is among its axioms, its own body contains `sorry`, and every node
+              it depends on (cited subgoals and modules, transitively via module status) is
+              done: it can be worked on now;
+  * blocked = `sorryAx` is among its axioms only through lemmas it cites, or it depends on a
+              subgoal or module that is not done yet.
 `uses` edges: subgoal `A -> B` when the source of `B` (statement or proof) names `A`; a stub
 cites the stubs its proof will use with `have := @A` before its `sorry`.
 A subgoal missing from `holes-axioms.json` falls back to the goal rules above.
@@ -522,6 +523,13 @@ def build():
     for m in nodes:
         if status[m] == "?":
             status[m] = "open" if all(status[d] == "done" for d in deps[m]) else "blocked"
+    # A subgoal is only open if every node it depends on (subgoal or module, `uses` or drawn
+    # edge) is done; a module dep that is not done (e.g. one still waiting on a blocked import)
+    # makes it blocked. Only demotes open -> blocked, so one pass suffices.
+    for m, n in nodes.items():
+        if n["kind"] == "subgoal" and status[m] == "open" and any(
+                status.get(d) != "done" for d in deps[m] | sub_uses[m]):
+            status[m] = "blocked"
     for m, n in nodes.items():
         n["status"] = status[m]
         n["deps"] = sorted(deps[m])
