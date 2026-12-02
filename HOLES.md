@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:02:08Z  
-**`sorry` occurrences:** 15 · 10 open · 7 blocked · 1358 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 10, 'blocked': 5, 'provisional': 1, 'done': 1262} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:08:38Z  
+**`sorry` occurrences:** 22 · 15 open · 9 blocked · 1358 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 15, 'blocked': 7, 'provisional': 1, 'done': 1262} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -72,14 +72,17 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le` | subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 0 |
 | provisional | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le` | subgoal of Lemma B.2, R.6; the first interval | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top` | subgoal of Lemma B.2, P0.b; estimate (36 | 0 |
+| blocked | `Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero` | subgoal of Lemma B.2, R.3; `A_n(h | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum` | subgoal of Lemma B.2, Assumption 1 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le` | subgoal of Lemma B.2, An.1; pathwise | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path` | subgoal of Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`" | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh` | subgoal of Lemma B.2, B2.5a; Assumption 2 | 0 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top` | subgoal of Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ` | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top` | subgoal of Lemma B.2, first claim | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top` | subgoal of Lemma B.2, P0.a; Lemma B.1 for `[0, ∞]`-valued `f` | 0 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum` | subgoal of Lemma B.2, convergence of the Riemann sums | 1 |
+| blocked | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum` | subgoal of Lemma B.2, convergence of the Riemann sums | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable` | subgoal of Lemma B.2, the subsequence | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le` | subgoal of Lemma B.2, An.2; An.1, Tonelli and the increment bound | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel` | subgoal of Lemma B.2, N.1; An.2 with Tonelli | 0 |
@@ -96,13 +99,17 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top` | subgoal of Lemma B.2, B2.5c.2; estimate (45 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths` | subgoal of Lemma B.2, An.2a; `Ω_R` is an event | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry` | subgoal of Lemma B.2, An.2b; joint measurability for Tonelli | 0 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An` | subgoal of Lemma B.2, R.3a | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod` | subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq` | subgoal of Lemma B.2, An.4c | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg` | subgoal of Lemma B.2, An.4d | 0 |
 | blocked | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 1 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq` | subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg` | subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1` | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum` | subgoal of Lemma B.2, Assumption 1, right endpoints | 0 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero` | subgoal of Lemma B.2, R.1; Assumption 2 | 1 |
+| open | `Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero` | subgoal of Lemma B.2, R.5; continuity of the primitive | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le` | subgoal of Lemma B.2, geometric decay with estimates (45 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le` | subgoal of Lemma B.2, B2.5b; estimate (34 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le` | subgoal of Lemma B.2, An.4a; estimate (35 | 0 |
@@ -1445,6 +1452,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 2 | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
+| blocked | `Appendix.LemmaB2Steps` |  | 9 | `Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le`, `Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum`, `Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An`, `Appendix.LemmaB2Steps::lemma_B_2.proof`, `Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq`, `Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero`, `Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

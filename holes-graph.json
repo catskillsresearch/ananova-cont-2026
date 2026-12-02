@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T00:02:08Z",
+ "updated": "2026-12-02T00:08:38Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 15,
+ "sorryCount": 22,
  "counts": {
-  "open": 10,
-  "blocked": 7,
+  "open": 15,
+  "blocked": 9,
   "provisional": 4,
   "done": 1358
  },
@@ -15,8 +15,8 @@
   "done": 96
  },
  "subgoalCounts": {
-  "open": 10,
-  "blocked": 5,
+  "open": 15,
+  "blocked": 7,
   "provisional": 1,
   "done": 1262
  },
@@ -1657,13 +1657,20 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 2,
+   "sorryCount": 9,
    "holes": [
+    "tendsto_mesh_zero",
+    "riemannSum_sub_integral_eq",
+    "tendsto_primitive_zero",
+    "abs_first_interval_le",
+    "exists_polar_lintegral_G_lt_top",
+    "measurable_indicator_An",
+    "ae_tendsto_An_zero",
     "exists_polar_tendsto_riemannSum",
     "proof"
    ],
    "declKinds": {
-    "theorem": 36
+    "theorem": 43
    },
    "paperGoal": false,
    "verified": false,
@@ -1673,11 +1680,14 @@
     "Appendix.HeatKernel",
     "Appendix.HeatKernel::heatKernel.riemannSum_le_integral",
     "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
     "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+    "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
     "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
@@ -1697,13 +1707,17 @@
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths",
     "Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry",
+    "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
     "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
     "Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq",
     "Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg",
     "Appendix.LemmaB2Steps::lemma_B_2.proof",
+    "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg",
     "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le",
     "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le",
@@ -1716,10 +1730,71 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-    "Appendix.LemmaB2Steps::lemma_B_2.proof"
+    "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+    "Appendix.LemmaB2Steps::lemma_B_2.proof",
+    "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
    ],
-   "detail": "2 sorry: exists_polar_tendsto_riemannSum, proof"
+   "detail": "9 sorry: tendsto_mesh_zero, riemannSum_sub_integral_eq, tendsto_primitive_zero, abs_first_interval_le, exists_polar_lintegral_G_lt_top, measurable_indicator_An, ae_tendsto_An_zero, exists_polar_tendsto_riemannSum, proof"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "label": "abs_first_interval_le",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.6; the first interval",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.abs_first_interval_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.6; the first interval): for `g ≥ 0` in `L¹(0, T]`, `|∫_0^{t_1} (g(0) - g(t)) dt| ≤ g(0) |π| + ∫_0^{|π|} 1_{(0,T]} g`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.abs_first_interval_le — subgoal of Lemma B.2, R.6; the first interval (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 34.2,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "100 tokens; 5 binders; cites 0",
+    "features": {
+     "tokens": 100,
+     "binders": 5,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
@@ -1757,6 +1832,65 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.ae_lintegral_path_ball_lt_top — subgoal of Lemma B.2, P0.b; estimate (36 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "label": "ae_tendsto_An_zero",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.3; `A_n(h",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.ae_tendsto_An_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.3; `A_n(h) → 0` a.s.): if `∫_{K_R} G_{h,R} ν(|x - x₀|) < ∞` for every `R`, then `|A_n(h)| → 0` `P_{x₀}`-a.s. (`∑_n E[1_{Ω_R}|A_{n+1}|] < ∞`, Tonelli, and every path lies in some `Ω_R`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
+    "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An"
+   ],
+   "detail": "sorry: lemma_B_2.ae_tendsto_An_zero — subgoal of Lemma B.2, R.3; `A_n(h (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 49.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "130 tokens; 4 binders; cites 3",
+    "features": {
+     "tokens": 130,
+     "binders": 4,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -1901,6 +2035,61 @@
    "detail": "proved: lemma_B_2.exists_geom_mesh — subgoal of Lemma B.2, B2.5a; Assumption 2 (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "label": "exists_polar_lintegral_G_lt_top",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ`",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.exists_polar_lintegral_G_lt_top"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ`): under the regularity hypothesis there is a polar `E` with `∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx < ∞` for every `R` and `x₀ ∉ E` (`G_{h,R} ∈ L¹` by the hypothesis on the compact `B̄_R`; `E = ⋃_R E_{h,R}`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.exists_polar_lintegral_G_lt_top — subgoal of Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 50.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "148 tokens; 8 binders; cites 1",
+    "features": {
+     "tokens": 148,
+     "binders": 8,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "label": "exists_polar_lintegral_path_lt_top",
    "kind": "subgoal",
@@ -2002,31 +2191,40 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
-    "Appendix.LemmaB1Steps::lemma_B_1.proof",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
-    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+    "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
     "Bessel.IsBrownianPolar",
-    "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
     "Main.BalancedPartitions",
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [],
+   "blockers": [
+    "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+    "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+    "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
+   ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 55.7,
+    "score": 61.2,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "124 tokens; 6 binders; cites 4",
+    "reason": "124 tokens; 6 binders; cites 6; 1 more unfinished underneath",
     "features": {
      "tokens": 124,
      "binders": 6,
-     "uses": 4,
-     "deep": 0,
+     "uses": 6,
+     "deep": 1,
      "heavy": [],
      "cite": false,
      "assembly": false,
@@ -2607,6 +2805,61 @@
    "detail": "proved: lemma_B_2.measurable_increment_uncurry — subgoal of Lemma B.2, An.2b; joint measurability for Tonelli (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "label": "measurable_indicator_An",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.3a",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.measurable_indicator_An"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.3a): `ω ↦ 1_{Ω_R}(ω) |A(h)(ω)|` is measurable.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.measurable_indicator_An — subgoal of Lemma B.2, R.3a (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 28.2,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "121 tokens; 6 binders; cites 1; looks like bookkeeping",
+    "features": {
+     "tokens": 121,
+     "binders": 6,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "label": "measure_pair_mem_prod",
    "kind": "subgoal",
@@ -2761,18 +3014,72 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 85.0,
+    "score": 95.5,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 0,
+     "deep": 7,
      "heavy": [],
      "cite": false,
      "assembly": true,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "label": "riemannSum_sub_integral_eq",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.riemannSum_sub_integral_eq"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.4; pathwise, additivity of the integral over the partition): `∑_i g(t_i) Δ_i - ∫_0^T g = ∑_i ∫_{t_i}^{t_{i+1}} (g(t_i) - g(t)) dt` for `g ∈ L¹(0, T]`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.riemannSum_sub_integral_eq — subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 29.0,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "78 tokens; 4 binders; cites 0",
+    "features": {
+     "tokens": 78,
+     "binders": 4,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
      "light": false
     }
    }
@@ -2886,6 +3193,114 @@
    ],
    "blockers": [],
    "detail": "proved: lemma_B_2.sum_right_le_riemannSum — subgoal of Lemma B.2, Assumption 1, right endpoints (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "label": "tendsto_mesh_zero",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.1; Assumption 2",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.tendsto_mesh_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.1; Assumption 2): `|π_n| → 0`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.tendsto_mesh_zero — subgoal of Lemma B.2, R.1; Assumption 2 (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 18.2,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "40 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 40,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
+   "label": "tendsto_primitive_zero",
+   "kind": "subgoal",
+   "section": "Appendix",
+   "sectionTitle": "Appendices A–B",
+   "paper": "subgoal of Lemma B.2, R.5; continuity of the primitive",
+   "parentGoal": "Appendix.LemmaB2Steps",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
+   "sorryCount": 1,
+   "holes": [
+    "lemma_B_2.tendsto_primitive_zero"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (Lemma B.2, R.5; continuity of the primitive): for `G ∈ L¹(ℝ)` and `s_n → 0`, `∫_0^{s_n} G → 0`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.HeatKernel",
+    "Appendix.LemmaB1",
+    "Bessel.IsBrownianPolar",
+    "Main.BalancedPartitions",
+    "Main.GeometricMeshDecay",
+    "Occupation.DiscreteSeminorm"
+   ],
+   "blockers": [],
+   "detail": "sorry: lemma_B_2.tendsto_primitive_zero — subgoal of Lemma B.2, R.5; continuity of the primitive (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 22.7,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "58 tokens; 2 binders; cites 0",
+    "features": {
+     "tokens": 58,
+     "binders": 2,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -50074,7 +50489,17 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -50095,6 +50520,11 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -50194,6 +50624,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -50214,6 +50649,11 @@
   },
   {
    "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -50225,6 +50665,16 @@
   {
    "from": "Appendix.HeatKernel",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.HeatKernel",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -51579,7 +52029,17 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -51600,6 +52060,11 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -51699,6 +52164,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -51719,6 +52189,11 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -51730,6 +52205,16 @@
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -52354,11 +52839,6 @@
   },
   {
    "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-   "kind": "uses"
-  },
-  {
-   "from": "Appendix.LemmaB1Steps::lemma_B_1.proof",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof",
    "kind": "uses"
   },
@@ -52393,6 +52873,16 @@
    "kind": "hard"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -52400,6 +52890,16 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "kind": "uses"
   },
   {
@@ -52424,12 +52924,12 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "uses"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "kind": "uses"
   },
   {
@@ -52440,6 +52940,16 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "kind": "uses"
   },
   {
@@ -52456,6 +52966,11 @@
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "kind": "uses"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
@@ -52598,9 +53113,24 @@
    "kind": "subgoal"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "kind": "uses"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
@@ -52628,6 +53158,16 @@
    "kind": "subgoal"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "to": "Appendix.LemmaB2Steps",
    "kind": "subgoal"
@@ -52650,6 +53190,26 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
+   "to": "Appendix.LemmaB2Steps",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "kind": "uses"
   },
   {
@@ -52684,7 +53244,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "uses"
   },
   {
@@ -62984,7 +63544,17 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -63005,6 +63575,11 @@
   {
    "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -63104,6 +63679,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -63124,6 +63704,11 @@
   },
   {
    "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -63135,6 +63720,16 @@
   {
    "from": "Bessel.IsBrownianPolar",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Bessel.IsBrownianPolar",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -63420,11 +64015,6 @@
   {
    "from": "Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen",
    "to": "Bessel.IsBrownianPolar::IsBrownianPolar.exists_measurable_dominating_hitProb",
-   "kind": "uses"
-  },
-  {
-   "from": "Bessel.IsBrownianPolar::IsBrownianPolar.iUnion",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
    "kind": "uses"
   },
   {
@@ -71259,7 +71849,17 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -71280,6 +71880,11 @@
   {
    "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -71379,6 +71984,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -71399,6 +72009,11 @@
   },
   {
    "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -71410,6 +72025,16 @@
   {
    "from": "Main.BalancedPartitions",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.BalancedPartitions",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -72034,7 +72659,17 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -72055,6 +72690,11 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -72154,6 +72794,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -72174,6 +72819,11 @@
   },
   {
    "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -72185,6 +72835,16 @@
   {
    "from": "Main.GeometricMeshDecay",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.GeometricMeshDecay",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -84409,7 +85069,17 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
    "kind": "hard"
   },
   {
@@ -84430,6 +85100,11 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
    "kind": "hard"
   },
   {
@@ -84529,6 +85204,11 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
    "kind": "hard"
   },
@@ -84549,6 +85229,11 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "kind": "hard"
   },
@@ -84560,6 +85245,16 @@
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
    "kind": "hard"
   },
   {
@@ -102275,6 +102970,10 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
   },
   {
@@ -102359,11 +103058,23 @@
   },
   {
    "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq"
+  },
+  {
+   "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential"
   },
   {
    "from": "Appendix.LemmaB1",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero"
+  },
+  {
+   "from": "Appendix.LemmaB1",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
   },
   {
    "from": "Appendix.LemmaB1",
@@ -102502,8 +103213,16 @@
    "to": "Appendix.LemmaB2::lemma_B_2_literal"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum",
@@ -102515,19 +103234,27 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.proof"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top",
@@ -102595,11 +103322,15 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths",
-   "to": "Appendix.LemmaB2Steps"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry",
    "to": "Appendix.LemmaB2Steps"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod",
@@ -102618,6 +103349,10 @@
    "to": "Appendix.LemmaB2Steps"
   },
   {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+  },
+  {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le"
   },
@@ -102628,6 +103363,14 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -102643,7 +103386,7 @@
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
-   "to": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum"
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero"
   },
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum",
@@ -113075,6 +113818,10 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le"
   },
   {
@@ -113159,11 +113906,23 @@
   },
   {
    "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential"
   },
   {
    "from": "Occupation.DiscreteSeminorm",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero"
+  },
+  {
+   "from": "Occupation.DiscreteSeminorm",
+   "to": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
   },
   {
    "from": "Occupation.DiscreteSeminorm",
@@ -116592,17 +117351,17 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 5,
+   "T1": 1,
+   "T2": 5,
+   "T3": 5,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 2,
+   "T3": 1,
+   "T4": 3,
    "T5": 3
   }
  }

@@ -1,23 +1,59 @@
 {
- "updated": "2026-12-02T00:02:08Z",
+ "updated": "2026-12-02T00:08:38Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
-   "T3": 4,
-   "T4": 5,
+   "T1": 1,
+   "T2": 5,
+   "T3": 5,
+   "T4": 4,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 2,
+   "T3": 1,
+   "T4": 3,
    "T5": 3
   }
  },
  "open": [
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero",
+   "score": 18.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "40 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 40,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.1; Assumption 2"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero",
+   "score": 22.7,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "58 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.5; continuity of the primitive"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -35,6 +71,60 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
+   "score": 28.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "121 tokens; 6 binders; cites 1; looks like bookkeeping",
+   "features": {
+    "tokens": 121,
+    "binders": 6,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of Lemma B.2, R.3a"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq",
+   "score": 29.0,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "78 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 78,
+    "binders": 4,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
+   "score": 34.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "100 tokens; 5 binders; cites 0",
+   "features": {
+    "tokens": 100,
+    "binders": 5,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.6; the first interval"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -73,6 +163,24 @@
    "paper": "subgoal of P53.E, Theorem 5.1 identifies the limit"
   },
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
+   "score": 50.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "148 tokens; 8 binders; cites 1",
+   "features": {
+    "tokens": 148,
+    "binders": 8,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ`"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
    "score": 52.2,
    "tier": "T3",
@@ -109,24 +217,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, deterministic step"
-  },
-  {
-   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
-   "score": 55.7,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "124 tokens; 6 binders; cites 4",
-   "features": {
-    "tokens": 124,
-    "binders": 6,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -207,6 +297,24 @@
  ],
  "blocked": [
   {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
+   "score": 49.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "130 tokens; 4 binders; cites 3",
+   "features": {
+    "tokens": 130,
+    "binders": 4,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, R.3; `A_n(h"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
    "score": 60.0,
    "tier": "T4",
@@ -225,6 +333,24 @@
     "light": false
    },
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
+  },
+  {
+   "id": "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
+   "score": 61.2,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "124 tokens; 6 binders; cites 6; 1 more unfinished underneath",
+   "features": {
+    "tokens": 124,
+    "binders": 6,
+    "uses": 6,
+    "deep": 1,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of Lemma B.2, convergence of the Riemann sums"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -249,15 +375,15 @@
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.proof",
-   "score": 85.0,
+   "score": 95.5,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "206 tokens; 13 binders; cites 7; assembly step",
+   "reason": "206 tokens; 13 binders; cites 7; 7 more unfinished underneath; assembly step",
    "features": {
     "tokens": 206,
     "binders": 13,
     "uses": 7,
-    "deep": 0,
+    "deep": 7,
     "heavy": [],
     "cite": false,
     "assembly": true,

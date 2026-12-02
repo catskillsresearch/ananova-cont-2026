@@ -1100,6 +1100,74 @@ theorem tsum_lintegral_An_le {π : ℕ → Partition T} (hT : 0 < T) (h1 : Balan
         ring
     _ = _ := lintegral_const_mul' _ _ ENNReal.coe_ne_top
 
+/-- **Subgoal** (Lemma B.2, R.1; Assumption 2): `|π_n| → 0`. -/
+theorem tendsto_mesh_zero {π : ℕ → Partition T} (hT : 0 < T) (h2 : GeometricMeshDecay π) :
+    Tendsto (fun n => (π n).mesh) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.4; pathwise, additivity of the integral over the partition):
+`∑_i g(t_i) Δ_i - ∫_0^T g = ∑_i ∫_{t_i}^{t_{i+1}} (g(t_i) - g(t)) dt` for `g ∈ L¹(0, T]`. -/
+theorem riemannSum_sub_integral_eq (Q : Partition T) {g : ℝ → ℝ} (hg : IntegrableOn g (Ioc 0 T)) :
+    ∑ i : Fin Q.m, g (Q.left i) * (Q.right i - Q.left i) - ∫ t in Ioc 0 T, g t =
+      ∑ i : Fin Q.m, ∫ t in Q.left i..Q.right i, (g (Q.left i) - g t) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.5; continuity of the primitive): for `G ∈ L¹(ℝ)` and `s_n → 0`,
+`∫_0^{s_n} G → 0`. -/
+theorem tendsto_primitive_zero {G : ℝ → ℝ} (hG : Integrable G) {s : ℕ → ℝ}
+    (hs : Tendsto s atTop (𝓝 0)) :
+    Tendsto (fun n => ∫ t in (0 : ℝ)..s n, G t) atTop (𝓝 0) := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.6; the first interval): for `g ≥ 0` in `L¹(0, T]`,
+`|∫_0^{t_1} (g(0) - g(t)) dt| ≤ g(0) |π| + ∫_0^{|π|} 1_{(0,T]} g`. -/
+theorem abs_first_interval_le (Q : Partition T) {g : ℝ → ℝ} (hg0 : ∀ t, 0 ≤ g t)
+    (hg : IntegrableOn g (Ioc 0 T)) :
+    |∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ)),
+        ∫ t in Q.left i..Q.right i, (g (Q.left i) - g t)| ≤
+      g 0 * Q.mesh + ∫ t in (0 : ℝ)..Q.mesh, (Ioc 0 T).indicator g t := by
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ`): under the regularity
+hypothesis there is a polar `E` with `∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx < ∞` for every `R`
+and `x₀ ∉ E`
+(`G_{h,R} ∈ L¹` by the hypothesis on the compact `B̄_R`; `E = ⋃_R E_{h,R}`). -/
+theorem exists_polar_lintegral_G_lt_top {h : Rd d → ℝ} (hm : Measurable h)
+    (hreg : ∀ K : Set (Rd d), IsCompact K →
+      ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ) < ⊤) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E, ∀ R : ℕ,
+      ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
+        ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+  have := @exists_polar_lintegral_potential_lt_top
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.3a): `ω ↦ 1_{Ω_R}(ω) |A(h)(ω)|` is measurable. -/
+theorem measurable_indicator_An (hT : 0 ≤ T) (Q : Partition T) (R : ℕ) {h : Rd d → ℝ}
+    (hm : Measurable h) :
+    Measurable fun ω => {ω : CanonicalWienerSpace d T | ∀ u ∈ Icc 0 T,
+        CanonicalWienerSpace.path ω u ∈ Metric.ball (0 : Rd d) R}.indicator
+        (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
+          ∫ t in Q.left i..Q.right i, (h (CanonicalWienerSpace.path ω (Q.left i)) -
+            h (CanonicalWienerSpace.path ω t))‖ₑ) ω := by
+  have := @measurableSet_ballPaths
+  sorry
+
+/-- **Subgoal** (Lemma B.2, R.3; `A_n(h) → 0` a.s.): if `∫_{K_R} G_{h,R} ν(|x - x₀|) < ∞` for
+every `R`, then `|A_n(h)| → 0` `P_{x₀}`-a.s. (`∑_n E[1_{Ω_R}|A_{n+1}|] < ∞`, Tonelli, and every path
+lies in some `Ω_R`). -/
+theorem ae_tendsto_An_zero {π : ℕ → Partition T} (hT : 0 < T) (h1 : BalancedPartitions π)
+    (h2 : GeometricMeshDecay π) {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h) (x₀ : Rd d)
+    (hfin : ∀ R : ℕ, ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
+        ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, Tendsto (fun n =>
+      ‖∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
+        ∫ t in (π n).left i..(π n).right i, (h (CanonicalWienerSpace.path ω ((π n).left i)) -
+          h (CanonicalWienerSpace.path ω t))‖ₑ) atTop (𝓝 0) := by
+  have := @tsum_lintegral_An_le
+  have := @measurable_indicator_An
+  have := @exists_ball_path
+  sorry
+
 /-- **Subgoal** (Lemma B.2, convergence of the Riemann sums): for measurable finite `h ≥ 0` with
 `∫_K ∫_K |h(x) - h(y)| / |x - y|^d < ∞` on compacts, outside a polar set
 `E_h = ⋃_R E_{h,R}` (Lemma B.1 for `G_{h,R}`), almost surely, if `∫_0^T h(B) < ∞` then
@@ -1116,10 +1184,12 @@ theorem exists_polar_tendsto_riemannSum {π : ℕ → Partition T} (hT : 0 < T)
             ENNReal.ofReal (h (CanonicalWienerSpace.path ω ((π n).left i))) *
               ENNReal.ofReal ((π n).right i - (π n).left i)) atTop
           (𝓝 (∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (CanonicalWienerSpace.path ω t)))) := by
-  have := @tsum_lintegral_An_le
-  have := @exists_ball_path
-  have := @lemma_B_1.proof
-  have := @IsBrownianPolar.iUnion
+  have := @tendsto_mesh_zero
+  have := @riemannSum_sub_integral_eq
+  have := @tendsto_primitive_zero
+  have := @abs_first_interval_le
+  have := @exists_polar_lintegral_G_lt_top
+  have := @ae_tendsto_An_zero
   sorry
 
 /-- **Subgoal** (Lemma B.2, Assumption 1, right endpoints): if `|π| / |π|_ ≤ M_1` then
