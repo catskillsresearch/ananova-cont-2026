@@ -1155,7 +1155,48 @@ theorem abs_first_interval_le (Q : Partition T) {g : ℝ → ℝ} (hg0 : ∀ t, 
     |∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ)),
         ∫ t in Q.left i..Q.right i, (g (Q.left i) - g t)| ≤
       g 0 * Q.mesh + ∫ t in (0 : ℝ)..Q.mesh, (Ioc 0 T).indicator g t := by
-  sorry
+  set G := (Ioc 0 T).indicator g with hGdef
+  have hGi : Integrable G := (integrable_indicator_iff measurableSet_Ioc).2 hg
+  have hG0 : ∀ t, 0 ≤ G t := fun t => indicator_nonneg (fun t _ => hg0 t) t
+  set B := g 0 * Q.mesh + ∫ t in (0 : ℝ)..Q.mesh, G t
+  have hB : ∀ i ∈ Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ)),
+      |∫ t in Q.left i..Q.right i, (g (Q.left i) - g t)| ≤ B := by
+    intro i hi
+    have hi0 : (i : ℕ) = 0 := by simp at hi; omega
+    have hl : Q.left i = 0 := by
+      simp only [Partition.left]
+      rw [show i.castSucc = 0 from Fin.ext (by simp [hi0]), Q.t_zero]
+    have hr : Q.right i ≤ Q.mesh := by have := Q.gap_le_mesh i; rw [hl] at this; linarith
+    have hrT : Q.right i ≤ T := (Q.t_mem _).2
+    have hr0 : 0 ≤ Q.right i := hl ▸ (Q.left_lt_right i).le
+    rw [hl]
+    calc |∫ t in (0 : ℝ)..Q.right i, (g 0 - g t)|
+        ≤ ∫ t in (0 : ℝ)..Q.right i, (g 0 + G t) := by
+          rw [← Real.norm_eq_abs]
+          refine intervalIntegral.norm_integral_le_of_norm_le hr0 ?_
+            (intervalIntegrable_const.add hGi.intervalIntegrable)
+          refine Eventually.of_forall fun t ht => ?_
+          have hG : G t = g t :=
+            indicator_of_mem (show t ∈ Ioc 0 T from ⟨ht.1, ht.2.trans hrT⟩) g
+          rw [hG, Real.norm_eq_abs]
+          exact (abs_sub _ _).trans (by rw [abs_of_nonneg (hg0 0), abs_of_nonneg (hg0 t)])
+      _ = g 0 * Q.right i + ∫ t in (0 : ℝ)..Q.right i, G t := by
+          rw [intervalIntegral.integral_add intervalIntegrable_const hGi.intervalIntegrable,
+            intervalIntegral.integral_const, smul_eq_mul]
+          ring
+      _ ≤ B := add_le_add (mul_le_mul_of_nonneg_left hr (hg0 0))
+          (intervalIntegral.integral_mono_interval le_rfl hr0 hr
+            (Eventually.of_forall hG0) hGi.intervalIntegrable)
+  have hcard : (Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ))).card ≤ 1 :=
+    Finset.card_le_one.2 fun a ha b hb => Fin.ext (by simp at ha hb; omega)
+  have hBnn : 0 ≤ B := add_nonneg (mul_nonneg (hg0 0) Q.mesh_nonneg)
+    (intervalIntegral.integral_nonneg Q.mesh_nonneg fun t _ => hG0 t)
+  calc _ ≤ ∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ)),
+        |∫ t in Q.left i..Q.right i, (g (Q.left i) - g t)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ (Finset.univ.filter (fun i : Fin Q.m => ¬ 1 ≤ (i : ℕ))).card • B :=
+        Finset.sum_le_card_nsmul _ _ _ hB
+    _ ≤ 1 • B := nsmul_le_nsmul_left hBnn hcard
+    _ = B := one_nsmul B
 
 /-- **Subgoal** (Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ`): under the regularity
 hypothesis there is a polar `E` with `∫_{K_R} G_{h,R}(x) ν(|x - x₀|) dx < ∞` for every `R`
