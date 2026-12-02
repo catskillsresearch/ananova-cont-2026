@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:56:41Z  
-**`sorry` occurrences:** 0 · 1 open · 0 blocked · 1401 done + 1 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 0, 'provisional': 1, 'done': 99} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1302} · 0 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:57:13Z  
+**`sorry` occurrences:** 0 · 1 open · 0 blocked · 1402 done + 0 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 0, 'provisional': 0, 'done': 100} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1302} · 0 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -19,13 +19,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 |---|---|---|---|---|
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem52` | Theorem 5.2 | 0 |  |
-| provisional | `Main.Proposition53` | Proposition 5.3 | 0 |  |
+| open | `Main.Proposition53` | Proposition 5.3 | 0 |  |
 
 ## Open now
 
 | Module | Paper | `sorry` | Holes |
 |---|---|---|---|
-| `Main.Proposition53Assembly` |  | 0 | (review → VERIFIED) |
+| `Main.Proposition53` | Proposition 5.3 | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1443,8 +1443,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 0 |  |
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
-| provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly` |
-| open | `Main.Proposition53Assembly` |  | 0 |  |
+| open | `Main.Proposition53` | Proposition 5.3 | 0 |  |
+| done | `Main.Proposition53Assembly` |  | 0 |  |
 | done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |

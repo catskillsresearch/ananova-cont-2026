@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-02T00:56:41Z",
+ "updated": "2026-12-02T00:57:13Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 0,
  "counts": {
   "open": 1,
   "blocked": 0,
-  "provisional": 1,
-  "done": 1401
+  "provisional": 0,
+  "done": 1402
  },
  "goalCounts": {
   "open": 1,
   "blocked": 0,
-  "provisional": 1,
-  "done": 99
+  "provisional": 0,
+  "done": 100
  },
  "subgoalCounts": {
   "open": 0,
@@ -28880,7 +28880,7 @@
    "paperGoal": true,
    "verified": false,
    "kind": "goal",
-   "status": "provisional",
+   "status": "open",
    "deps": [
     "Main.IsLocalItoIntegral",
     "Main.Proposition53Assembly",
@@ -28893,10 +28893,8 @@
     "Sobolev.MemWLoc",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Proposition53Assembly",
@@ -28911,9 +28909,9 @@
     "theorem": 27
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -28962,7 +28960,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
