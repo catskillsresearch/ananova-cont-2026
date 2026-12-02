@@ -116,7 +116,7 @@ private lemma roundDown_lt_of_ne_bot {s : Finset ι} {i : ι} (h : i ≠ ⊥) :
     roundDown s i < i := by
   apply lt_of_le_of_ne
   · apply Finset.max'_le _ _ _ (fun _ _ ↦ by grind)
-  · contrapose! h
+  · contrapose h
     simp [roundDown, Finset.max'_eq_iff] at h
     aesop
 

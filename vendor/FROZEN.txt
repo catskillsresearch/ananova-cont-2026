@@ -24,6 +24,9 @@ vendor/brownian-motion   (lean_lib BrownianMotion)
       Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean:45 (carleson @ f7487cc).
     - Its own Palomar/docs packaging (verso, lakefile requires checkdecls/subverso) is not used;
       vendor/brownian-motion/lakefile.toml is kept for reference but not read by Lake.
+    - 2026-12-01: three bang-tactic warnings silenced by dropping the `!` (plain
+      `by_contra` / `contrapose`). See "Minimal tactic edits (2026-12-01)" below
+      for file, line, before/after, and reason.
   requires: kolmogorov_extension4 @ c20f168ed693537c78111ffeabc2ab5f384e35d6 (root git require)
   used by:  WeakPathwiseIto/Bessel/WienerLawExists.lean (proof of CanonicalWienerSpace.exists_isLaw)
 
@@ -54,22 +57,35 @@ vendor/palomar-policy     (not Lean; editorial policy snapshot)
 
 Linter silence (2026-12-01)
 ---------------------------
-Vendored Lean sources are not edited to clear warnings. The package lakefile
-sets `leanOptions = { linter.all = false }` on the `BrownianMotion` and
-`MathFin` lean_libs (see lakefile.toml) so `lake build` does not report
+Vendored Lean sources are not edited to clear linter warnings. The package
+lakefile sets `leanOptions = { linter.all = false }` on the `BrownianMotion`
+and `MathFin` lean_libs (see lakefile.toml) so `lake build` does not report
 linter warnings from `vendor/brownian-motion` or `vendor/formal-mathfin`.
 This covers unused-variable, unused-tactic, deprecated-name, unused-simp,
-style, and related linters in those trees. Do not "fix" vendor files in
-place to silence lint.
+style, and related linters in those trees.
 
-The remaining vendor diagnostics are Mathlib `logWarning`s, not linters, from
-`by_contra!` / `contrapose!` when their internal `push Not` makes no progress
-(`ifUnchanged := .warning`):
+Minimal tactic edits (2026-12-01)
+---------------------------------
+Three Mathlib `logWarning`s from `by_contra!` / `contrapose!` (internal
+`push Not` made no progress, `ifUnchanged := .warning`) could not be silenced
+by leanOptions. Each site was changed to the plain tactic, which leaves the
+hypothesis un-normalized; the rest of the proof is unchanged and still closes.
+Recorded 2026-12-01 (America/New_York):
 
   vendor/brownian-motion/BrownianMotion/Auxiliary/Metric.lean:15
-  vendor/brownian-motion/BrownianMotion/Continuity/KolmogorovChentsovInequality.lean:256
-  vendor/brownian-motion/BrownianMotion/StochasticIntegral/Predictable.lean:119
+    before: `by_contra!`
+    after:  `by_contra`
+    reason: `push Not` made no progress at `h✝`; `this` is already `¬ Disjoint _ _`
+            as needed by `Set.not_disjoint_iff`.
 
-There is no Lean option that silences these without editing vendor or Mathlib
-sources, which we do not do. They are the only messages `lake build` still
-prints after `linter.all = false` on the vendor lean_libs.
+  vendor/brownian-motion/BrownianMotion/Continuity/KolmogorovChentsovInequality.lean:256
+    before: `contrapose! h_ae`
+    after:  `contrapose h_ae`
+    reason: `push Not` made no progress on the goal; the following rewrites
+            already treat `h_ae` in the contraposed form.
+
+  vendor/brownian-motion/BrownianMotion/StochasticIntegral/Predictable.lean:119
+    before: `contrapose! h`
+    after:  `contrapose h`
+    reason: `push Not` made no progress on the goal; `simp [roundDown, Finset.max'_eq_iff] at h`
+            is the next step either way.

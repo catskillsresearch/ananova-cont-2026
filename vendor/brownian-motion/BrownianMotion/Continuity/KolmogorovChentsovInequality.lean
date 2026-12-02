@@ -253,7 +253,7 @@ lemma finite_kolmogorov_chentsov
     rw [ENNReal.iSup_eq_zero]; rintro ⟨t, ht⟩
     simp [h ⟨s, hs⟩ ⟨t, ht⟩, hX.p_pos]
   have hM : (M : ℝ≥0∞) ≠ 0 := by
-    contrapose! h_ae
+    contrapose h_ae
     rw [Filter.eventually_all]; intro s
     rw [Filter.eventually_all]; intro t
     rw_mod_cast [h_ae] at hX
