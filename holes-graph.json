@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:52:06Z",
+ "updated": "2026-12-02T00:52:28Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 4,
+ "sorryCount": 3,
  "counts": {
-  "open": 3,
+  "open": 2,
   "blocked": 2,
   "provisional": 1,
-  "done": 1397
+  "done": 1398
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 1,
   "provisional": 0,
-  "done": 1298
+  "done": 1299
  },
  "untagged": [],
  "legend": {
@@ -28906,10 +28906,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 4,
+   "sorryCount": 3,
    "holes": [
     "theorem_5_2_deterministic_grad",
-    "tsum_lintegral_stopped_sub_lt_top",
     "ae_tendsto_sup_J",
     "proposition_5_3_proof"
    ],
@@ -28960,10 +28959,9 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
-    "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top"
+    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
    ],
-   "detail": "4 sorry: theorem_5_2_deterministic_grad, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_sup_J, proposition_5_3_proof"
+   "detail": "3 sorry: theorem_5_2_deterministic_grad, ae_tendsto_sup_J, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29676,8 +29674,7 @@
    ],
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
-    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
-    "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top"
+    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
    ],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -29996,10 +29993,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.tsum_lintegral_stopped_sub_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -30008,12 +30003,12 @@
    "doc": "**Subgoal** (P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B) - ∇F(B)|² ds < ∞`): Tonelli and the potential bound with `H_R` and `x₀ ∉ E_R^1`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
+    "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential",
     "Main.Theorem51",
@@ -30024,23 +30019,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 52.2,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "157 tokens; 8 binders; cites 1",
-    "features": {
-     "tokens": 157,
-     "binders": 8,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.tsum_lintegral_stopped_sub_lt_top — subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
@@ -53527,6 +53506,11 @@
   {
    "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum",
    "to": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum",
+   "to": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
    "kind": "uses"
   },
   {
@@ -118523,7 +118507,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 1,
    "T5": 1
   },

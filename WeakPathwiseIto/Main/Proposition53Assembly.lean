@@ -305,8 +305,39 @@ theorem tsum_lintegral_stopped_sub_lt_top (x₀ : Rd d) (g : ℕ → Rd d → Rd
     ∑' m, ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖stoppedIntegrand (fun u ω =>
       g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x₀ < ∞ := by
-  have := @lintegral_stopped_le_potential
-  sorry
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · have h0 : ∀ v : Rd 0, ‖v‖ₑ = 0 := fun v => by rw [Subsingleton.elim v 0, enorm_zero]
+    simp [h0]
+  obtain ⟨C, hC⟩ := lintegral_stopped_le_potential (T := T) hd x₀ R
+  have hfm : Measurable fun y => ∑' m, ‖g m y - G y‖ₑ ^ 2 :=
+    Measurable.tsum fun m => ((hg m).sub hG).enorm.pow_const 2
+  have hpt : ∀ m u (ω : CanonicalWienerSpace d T), ‖stoppedIntegrand (fun u ω =>
+      g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2
+      = if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then ‖g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)‖ₑ ^ 2
+        else 0 := fun m u ω => by
+    simp only [stoppedIntegrand]; split_ifs <;> simp
+  simp_rw [hpt]
+  calc ∑' m, ∫⁻ ω, (∫⁻ u in Ioc 0 T, if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then ‖g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)‖ₑ ^ 2
+        else 0) ∂CanonicalWienerSpace.P (T := T) x₀
+      ≤ ∫⁻ ω, ∑' m, (∫⁻ u in Ioc 0 T, if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then ‖g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)‖ₑ ^ 2
+        else 0) ∂CanonicalWienerSpace.P (T := T) x₀ :=
+        lemma_B_2.tsum_lintegral_le_lintegral_tsum _ _
+    _ ≤ ∫⁻ ω, (∫⁻ u in Ioc 0 T, if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then ∑' m, ‖g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)‖ₑ ^ 2
+        else 0) ∂CanonicalWienerSpace.P (T := T) x₀ := by
+        refine lintegral_mono fun ω => ?_
+        refine (lemma_B_2.tsum_lintegral_le_lintegral_tsum _ _).trans (le_of_eq ?_)
+        refine lintegral_congr fun u => ?_
+        split_ifs <;> simp
+    _ < ∞ := by
+        refine (hC _ hfm).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top ?_)
+        rw [← lintegral_indicator measurableSet_ball]
+        refine lt_of_le_of_lt (le_of_eq (lintegral_congr fun x => ?_)) hpot
+        by_cases hx : x ∈ Metric.ball (0 : Rd d) R <;> simp [hx]
+
 
 open ProbabilityTheory in
 /-- **Subgoal** (P53.E, QV.1, fourth Gaussian moment): `∫ x⁴ dN(0, v) = 3 v²` (the fourth
