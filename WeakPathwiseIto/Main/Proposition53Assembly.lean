@@ -425,7 +425,42 @@ theorem tendsto_forall_of_rat {f : ℕ → ℝ → ℝ} {g : ℝ → ℝ} (hf : 
     (h : ∀ q : ℚ, (q : ℝ) ∈ Icc 0 T → Tendsto (fun n => f n q) atTop (𝓝 (g q)))
     (hT : Tendsto (fun n => f n T) atTop (𝓝 (g T))) :
     ∀ t ∈ Icc 0 T, Tendsto (fun n => f n t) atTop (𝓝 (g t)) := by
-  sorry
+  intro t ht
+  rcases eq_or_lt_of_le ht.2 with htT | htT
+  · rw [htT]; exact hT
+  have hgt := hg t ht
+  rw [tendsto_order]
+  constructor
+  · intro b hb
+    -- a rational `q ≤ t` in `[0, T]` with `b < g q`
+    obtain ⟨q, hq0, hqt, hbq⟩ : ∃ q : ℚ, (0 : ℝ) ≤ q ∧ (q : ℝ) ≤ t ∧ b < g q := by
+      rcases eq_or_lt_of_le ht.1 with h0 | h0
+      · exact ⟨0, by simp, by simp [← h0], by simpa [← h0] using hb⟩
+      have hev : ∀ᶠ y in 𝓝[Icc 0 T] t, b < g y := hgt (lt_mem_nhds hb)
+      obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hev
+      obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (max_lt h0 (sub_lt_self t hε) :
+        max 0 (t - ε) < t)
+      refine ⟨q, (le_max_left _ _).trans hq1.le, hq2.le, hball ⟨?_, ?_, ?_⟩⟩
+      · rw [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]
+        constructor <;> linarith [le_max_right 0 (t - ε)]
+      · exact (le_max_left _ _).trans hq1.le
+      · linarith
+    filter_upwards [(h q ⟨hq0, hqt.trans ht.2⟩).eventually (lt_mem_nhds hbq)] with n hn
+    exact hn.trans_le (hf n hqt)
+  · intro b hb
+    obtain ⟨q, hq0, hqt, hbq⟩ : ∃ q : ℚ, (q : ℝ) ≤ T ∧ t ≤ q ∧ g q < b := by
+      have hev : ∀ᶠ y in 𝓝[Icc 0 T] t, g y < b := hgt (gt_mem_nhds hb)
+      obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hev
+      obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (lt_min htT (lt_add_of_pos_right t hε) :
+        t < min T (t + ε))
+      refine ⟨q, hq2.le.trans (min_le_left _ _), hq1.le, hball ⟨?_, ?_, ?_⟩⟩
+      · rw [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]
+        constructor <;> linarith [min_le_right T (t + ε)]
+      · linarith [ht.1]
+      · exact hq2.le.trans (min_le_left _ _)
+    filter_upwards [(h q ⟨ht.1.trans hqt, hq0⟩).eventually (gt_mem_nhds hbq)] with n hn
+    exact (hf n hqt).trans_lt hn
+
 
 /-- **Subgoal** (P53.E, quadratic variation in a fixed direction): with `∑_n |π_n| < ∞`, almost
 surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` for every `t ∈ [0, T]` (Borel–Cantelli via the

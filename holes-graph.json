@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:36:33Z",
+ "updated": "2026-12-02T00:37:25Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 11,
+ "sorryCount": 10,
  "counts": {
   "open": 7,
-  "blocked": 5,
+  "blocked": 4,
   "provisional": 1,
-  "done": 1382
+  "done": 1383
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 7,
-  "blocked": 4,
+  "blocked": 3,
   "provisional": 0,
-  "done": 1283
+  "done": 1284
  },
  "untagged": [],
  "legend": {
@@ -28906,14 +28906,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 11,
+   "sorryCount": 10,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "tendsto_forall_of_rat",
     "ae_tendsto_discreteQV_inner",
     "ae_hasQuadraticVariation_path",
     "ae_tendsto_sup_J",
@@ -28962,14 +28961,13 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "11 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "10 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29051,15 +29049,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 57.0,
+    "score": 55.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 1 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "quadratic variation"
      ],
@@ -29095,7 +29093,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
@@ -29109,9 +29107,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 67.3,
@@ -29503,12 +29499,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 3 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 2 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "Itô integral"
      ],
@@ -29600,10 +29596,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.tendsto_forall_of_rat"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29612,11 +29606,10 @@
    "doc": "**Subgoal** (P53.E, quadratic variation, from rational times to all times): monotone functions converging at the rationals of `[0, T]` and at `T` to a continuous limit converge at every `t ∈ [0, T]`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29627,25 +29620,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.tendsto_forall_of_rat — subgoal of P53.E, quadratic variation, from rational times to all times (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 69.5,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "123 tokens; 6 binders; cites 0; heavy: quadratic variation",
-    "features": {
-     "tokens": 123,
-     "binders": 6,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [
-      "quadratic variation"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.tendsto_forall_of_rat — subgoal of P53.E, quadratic variation, from rational times to all times (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
@@ -117891,7 +117866,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 2,
+   "T4": 1,
    "T5": 2
   }
  }
