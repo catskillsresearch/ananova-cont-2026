@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:33:37Z  
-**`sorry` occurrences:** 15 · 10 open · 6 blocked · 1378 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 10, 'blocked': 5, 'provisional': 0, 'done': 1279} · 1 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:34:07Z  
+**`sorry` occurrences:** 14 · 9 open · 6 blocked · 1379 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 9, 'blocked': 5, 'provisional': 0, 'done': 1280} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -810,7 +810,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | open | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J` | subgoal of P53.E, `J_m → J` uniformly | 1 |
 | open | `Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment` | subgoal of P53.E, QV.3, law of `⟨B(t | 1 |
 | done | `Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal` | subgoal of P53.E, QV.1, fourth Gaussian moment | 0 |
-| open | `Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal` | subgoal of P53.E, QV.2, variance of a squared centred Gaussian | 1 |
+| done | `Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal` | subgoal of P53.E, QV.2, variance of a squared centred Gaussian | 0 |
 | blocked | `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le` | subgoal of P53.E, quadratic variation of Brownian paths, variance step | 1 |
 | open | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 1 |
 | done | `Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded` | subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` | 0 |
@@ -1434,7 +1434,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` |
-| blocked | `Main.Proposition53Assembly` |  | 15 | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment`, `Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` |
+| blocked | `Main.Proposition53Assembly` |  | 14 | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment`, `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le`, `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat`, `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` |
 | done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |

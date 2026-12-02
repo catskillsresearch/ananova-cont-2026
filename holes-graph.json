@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:33:37Z",
+ "updated": "2026-12-02T00:34:07Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 15,
+ "sorryCount": 14,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 6,
   "provisional": 1,
-  "done": 1378
+  "done": 1379
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 5,
   "provisional": 0,
-  "done": 1279
+  "done": 1280
  },
  "untagged": [],
  "legend": {
@@ -28906,14 +28906,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 15,
+   "sorryCount": 14,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "integral_sq_sub_sq_gaussianReal",
     "hasLaw_inner_increment",
     "sum_sq_gap_le",
     "lintegral_discreteQV_sub_sq_le",
@@ -28964,7 +28963,6 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
-    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
@@ -28976,7 +28974,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "15 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, integral_sq_sub_sq_gaussianReal, hasLaw_inner_increment, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "14 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, hasLaw_inner_increment, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29058,15 +29056,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 63.0,
+    "score": 61.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 5 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; 4 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "quadratic variation"
      ],
@@ -29122,15 +29120,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 71.8,
+    "score": 70.3,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "50 tokens; 2 binders; cites 4; 3 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
+    "reason": "50 tokens; 2 binders; cites 4; 2 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
     "features": {
      "tokens": 50,
      "binders": 2,
      "uses": 4,
-     "deep": 3,
+     "deep": 2,
      "heavy": [
       "quadratic variation",
       "Borel–Cantelli"
@@ -29303,10 +29301,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.integral_sq_sub_sq_gaussianReal"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29315,11 +29311,10 @@
    "doc": "**Subgoal** (P53.E, QV.2, variance of a squared centred Gaussian): `∫ (x² - v)² dN(0, v) = 2 v²` (from `E x² = v`, `E x⁴ = 3 v²`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
     "Main.Proposition53Proof",
@@ -29331,23 +29326,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.integral_sq_sub_sq_gaussianReal — subgoal of P53.E, QV.2, variance of a squared centred Gaussian (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.5,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "30 tokens; 1 binders; cites 1",
-    "features": {
-     "tokens": 30,
-     "binders": 1,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.integral_sq_sub_sq_gaussianReal — subgoal of P53.E, QV.2, variance of a squared centred Gaussian (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
@@ -29391,7 +29370,6 @@
    ],
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
-    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
    ],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -29576,12 +29554,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 6 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 7,
+     "deep": 6,
      "heavy": [
       "Itô integral"
      ],
@@ -117985,7 +117963,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 4,
    "T4": 3,
    "T5": 0

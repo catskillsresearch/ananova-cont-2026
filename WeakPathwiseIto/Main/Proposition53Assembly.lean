@@ -189,8 +189,21 @@ open ProbabilityTheory in
 `∫ (x² - v)² dN(0, v) = 2 v²` (from `E x² = v`, `E x⁴ = 3 v²`). -/
 theorem integral_sq_sub_sq_gaussianReal (v : ℝ≥0) :
     ∫ x, (x ^ 2 - v) ^ 2 ∂ProbabilityTheory.gaussianReal 0 v = 2 * (v : ℝ) ^ 2 := by
-  have := @integral_pow_four_gaussianReal
-  sorry
+  have h4 := integral_pow_four_gaussianReal v
+  have hm : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) (gaussianReal 0 v) := fun n =>
+    (memLp_id_gaussianReal (μ := 0) (v := v) n).integrable_norm_pow' |>.mono'
+      (by fun_prop) (Eventually.of_forall fun x => by simp [norm_pow])
+  have h2 : ∫ x, x ^ 2 ∂gaussianReal 0 v = v := by
+    have := variance_fun_id_gaussianReal (μ := 0) (v := v)
+    rw [variance_eq_integral (by fun_prop)] at this
+    simpa [integral_id_gaussianReal] using this
+  have hexp : (fun x : ℝ => (x ^ 2 - v) ^ 2) =
+      fun x => x ^ 4 - 2 * (v : ℝ) * x ^ 2 + (v : ℝ) ^ 2 := by funext x; ring
+  rw [hexp, integral_add (f := fun x : ℝ => x ^ 4 - 2 * (v : ℝ) * x ^ 2)
+      ((hm 4).sub ((hm 2).const_mul _)) (integrable_const _),
+    integral_sub (hm 4) ((hm 2).const_mul _), integral_const_mul, h4, h2]
+  simp; ring
+
 
 open ProbabilityTheory in
 /-- **Subgoal** (P53.E, QV.3, law of `⟨B(t) - B(s), a⟩`): under `ℙ_x`, for `0 ≤ s < t ≤ T`,
