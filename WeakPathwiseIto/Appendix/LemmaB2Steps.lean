@@ -1246,8 +1246,19 @@ theorem measurable_indicator_An (hT : 0 ≤ T) (Q : Partition T) (R : ℕ) {h : 
         (fun ω => ‖∑ i ∈ Finset.univ.filter (fun i : Fin Q.m => 1 ≤ (i : ℕ)),
           ∫ t in Q.left i..Q.right i, (h (CanonicalWienerSpace.path ω (Q.left i)) -
             h (CanonicalWienerSpace.path ω t))‖ₑ) ω := by
-  have := @measurableSet_ballPaths
-  sorry
+  have hB := brownianHitting.measurable_B_uncurry (d := d) hT
+  refine Measurable.indicator ?_ (measurableSet_ballPaths (R : ℝ))
+  refine Measurable.enorm (Finset.measurable_sum _ fun i _ => ?_)
+  have hf : Measurable fun p : ℝ × CanonicalWienerSpace d T =>
+      h (CanonicalWienerSpace.B (Q.left i) p.2) - h (CanonicalWienerSpace.B p.1 p.2) :=
+    (hm.comp (hB.comp (measurable_const.prodMk measurable_snd))).sub (hm.comp hB)
+  have := (StronglyMeasurable.integral_prod_left
+    (μ := (volume : Measure ℝ).restrict (Ioc (Q.left i) (Q.right i)))
+    (f := fun t ω => h (CanonicalWienerSpace.B (Q.left i) ω) - h (CanonicalWienerSpace.B t ω))
+    hf.stronglyMeasurable).measurable
+  convert this using 2 with ω
+  rw [intervalIntegral.integral_of_le (Q.left_lt_right i).le]
+  rfl
 
 /-- **Subgoal** (Lemma B.2, R.3; `A_n(h) → 0` a.s.): if `∫_{K_R} G_{h,R} ν(|x - x₀|) < ∞` for
 every `R`, then `|A_n(h)| → 0` `P_{x₀}`-a.s. (`∑_n E[1_{Ω_R}|A_{n+1}|] < ∞`, Tonelli, and every path
