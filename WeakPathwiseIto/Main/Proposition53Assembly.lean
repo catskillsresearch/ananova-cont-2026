@@ -214,8 +214,32 @@ theorem hasLaw_inner_increment (x a : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s 
         ⟪CanonicalWienerSpace.path ω t - CanonicalWienerSpace.path ω s, a⟫)
       (ProbabilityTheory.gaussianReal 0 (‖a‖ ^ 2 * (t - s)).toNNReal)
       (CanonicalWienerSpace.P (T := T) x) := by
-  have := @lemma_A_1.hasLaw_increment
-  sorry
+  have hZ := lemma_A_1.hasLaw_increment (T := T) x hs hst ht
+  set c : ℝ := (t - s) ^ (1 / 2 : ℝ) with hc
+  have hc0 : 0 < c := Real.rpow_pos_of_pos (sub_pos.2 hst) _
+  set L : StrongDual ℝ (Rd d) := innerSL ℝ a
+  have hY : HasLaw (fun z : Rd d => c * L z)
+      (gaussianReal 0 (‖a‖ ^ 2 * (t - s)).toNNReal) (stdGaussian (Rd d)) := by
+    refine ⟨by fun_prop, ?_⟩
+    have hmap : (stdGaussian (Rd d)).map (fun z => c * L z) =
+        ((stdGaussian (Rd d)).map L).map (c * ·) := by
+      rw [Measure.map_map (by fun_prop) (by fun_prop)]; rfl
+    rw [hmap, IsGaussian.map_eq_gaussianReal, integral_strongDual_stdGaussian,
+      variance_dual_stdGaussian, gaussianReal_map_const_mul, mul_zero]
+    congr 1
+    ext
+    simp only [NNReal.coe_mul, NNReal.coe_mk, Real.coe_toNNReal', L, innerSL_apply_norm]
+    rw [max_eq_left (by positivity), max_eq_left (by have := sub_pos.2 hst; positivity), hc,
+      ← Real.rpow_natCast, ← Real.rpow_mul (sub_pos.2 hst).le]
+    norm_num; ring
+  have := hY.comp hZ
+  convert this using 1
+  funext ω
+  simp only [Function.comp_apply, L, innerSL_apply_apply, inner_smul_right]
+  rw [real_inner_comm, ← mul_assoc, hc, ← Real.rpow_add (sub_pos.2 hst)]
+  norm_num
+  rfl
+
 
 /-- **Subgoal** (P53.E, QV.4): `∑_{t_{i+1} ≤ t} Δt_i² ≤ |π| T`. -/
 theorem sum_sq_gap_le (π : Partition T) (t : ℝ) :
