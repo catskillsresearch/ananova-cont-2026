@@ -26,7 +26,7 @@ references) from other formalizations was copied.
 | Path | Source | Commit |
 |------|--------|--------|
 | `vendor/brownian-motion/` | `catskillsresearch/xodarev2026` `vendor/brownian-motion` (pruned RemyDegenne/brownian-motion `497e5e2`), with one documented rename patch (below) | xodarev2026 `0e1f1f3b0739fdf472511da2207599ab11085660` |
-| `vendor/palomar-policy/`, `vendor/PALOMAR_POLICY_PIN` | `catskillsresearch/xodarev2026` `vendor/` (PalomarRegistry/PalomarPolicy `5bd35cddcfc940532bb5f55e399d68b49b0986a5`) | xodarev2026 `0e1f1f3b0739fdf472511da2207599ab11085660` |
+| `vendor/palomar-policy/`, `vendor/PALOMAR_POLICY_PIN` | PalomarRegistry/PalomarPolicy `4edd8c6c26840049501177ee876baa45d4cb998b` (originally copied from `catskillsresearch/xodarev2026` `vendor/` at `0e1f1f3b`; pin synced 2026-12-01) | PalomarPolicy `4edd8c6c26840049501177ee876baa45d4cb998b` |
 
 Details: `vendor/SOURCES`.
 

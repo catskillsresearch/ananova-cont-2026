@@ -30,6 +30,117 @@ classification:
   - '60J65'
   - '46E35'
   - '68V20'
+sources:
+  - title: A pathwise Ito formula for weakly differentiable functions
+    authors:
+      - Anna Ananova
+      - Rama Cont
+    type: paper
+    year: 2026
+    arxiv: '2608.07365'
+    version: v2
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Primary source. Anna Ananova and Rama Cont did not participate in, review
+      or endorse this formalization. They have not been contacted about it.
+  - title: Pointwise inequalities for Sobolev functions and some applications
+    authors:
+      - Bogdan Bojarski
+      - Piotr Hajłasz
+    type: paper
+    venue: Studia Mathematica
+    year: 1993
+    volume: '106'
+    pages: 77–92
+    id: https://doi.org/10.4064/sm-106-1-77-92
+    relationship: background
+    note: >-
+      Followed for Theorems 2.1 and 2.3, Lemma 2.2 and the precise representative
+      (cited by the paper as [BH93]). Local copy at sources/BojarskiHajlasz1993.pdf.
+  - title: Bessel potentials. Inclusion relations among classes of exceptional sets
+    authors:
+      - David R. Adams
+      - Norman G. Meyers
+      - William P. Ziemer
+    type: paper
+    venue: Indiana University Mathematics Journal
+    year: 1973
+    volume: '22'
+    pages: 873–905
+    relationship: background
+    note: >-
+      Cited in connection with Bessel capacities. Local copy at
+      sources/ADAMS-BesselPotentialsInclusion-1973.pdf.
+  - title: On the existence of capacitary strong type estimates in R^n
+    authors:
+      - David R. Adams
+    type: paper
+    venue: Pacific Journal of Mathematics
+    year: 1974
+    volume: '52'
+    pages: 1–5
+    relationship: background
+    note: Cited in connection with Bessel capacities. Local copy at sources/adams1974.pdf.
+  - title: A theory of capacities for potentials of functions in Lebesgue classes
+    authors:
+      - Norman G. Meyers
+    type: paper
+    venue: Mathematica Scandinavica
+    year: 1970
+    volume: '26'
+    pages: 255–292
+    relationship: background
+    note: >-
+      Used for the equilibrium measure and the B_{1,2}–B_{2,1} comparison.
+      Local copy at sources/meyers1970.pdf.
+  - title: >-
+      Two topics related to Dirichlet forms: quasi everywhere convergences and
+      additive functionals
+    authors:
+      - Masatoshi Fukushima
+    type: paper
+    venue: Dirichlet Forms, Lecture Notes in Mathematics
+    year: 1993
+    volume: '1563'
+    pages: 21–53
+    relationship: background
+    note: >-
+      Cited by the paper for Definition 2.8 and “polar iff (1,2)-polar”; checked
+      against the printed text (the reference does not contain that equivalence).
+      Local copy at sources/fukushima1993.pdf.
+  - title: Brownian Motion
+    authors:
+      - Peter Mörters
+      - Yuval Peres
+    type: book
+    year: 2008
+    relationship: background
+    note: >-
+      Draft of 25 May 2008. Theorem 8.23 is adapted in Bessel/SecondMoment.lean.
+      Local copy at sources/bmbook.pdf.
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Grok Bot
+      framework: Cursor
+      role: >-
+        Agent for Lean 4 / Mathlib formalization and lake build repair; wrote the
+        WeakPathwiseIto writeup (paraphrased paper boxes and mathematical-English
+        module summaries) and the md -> tex -> pdf pipeline.
+    - method: manual
+      models: []
+      role: >-
+        Lars Warren Ericson chose the formalization route and reviewed the Lean
+        development. The human author takes responsibility for the report's
+        mathematical claims.
+  notes: >-
+    Challenge / Solution / comparator.json / formalization.yaml packaging.
+    Model-card registry: scripts/ai_model_cards.py. No other human collaborators.
+    Source authors had no involvement.
+
 status:
   scope: >-
     Complete. Every numbered result of the paper is proved in Lean 4 / Mathlib:
@@ -122,6 +233,16 @@ status:
     - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
+review:
+  status: self-assessed
+  reviewers:
+    - Lars Warren Ericson
+  notes: >-
+    Lars Warren Ericson directed and reviewed the Lean development. This is not
+    recorded as an independent external review. All listed theorems are checked
+    by the Lean kernel; the comparator theorems in comparator.json are checked
+    against the Challenge statements.
+
 references:
 - arxiv: '2608.07365'
   version: v2
