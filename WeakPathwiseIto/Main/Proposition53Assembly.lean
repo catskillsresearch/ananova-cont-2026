@@ -41,6 +41,46 @@ namespace proposition_5_3
 
 variable {d : ℕ} {T : ℝ}
 
+/-- **Subgoal** (P53.E, G.1): for `F ∈ W^{1,2}_loc` with weak gradient `G`, each
+`1_{B̄_r} ∂_i F` is in `L²` (uniqueness of weak derivatives). -/
+theorem memLp_indicator_coord_of_memWLoc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F) {G : Rd d → Rd d}
+    (hG : IsWeakGradient F G)
+    (i : Fin d) (r : ℝ) :
+    MemLp ((Metric.closedBall (0 : Rd d) r).indicator fun z => Rd.coord i (G z)) 2 volume := by
+  sorry
+
+/-- **Subgoal** (P53.E, G.2): if `supp ψ ⊆ B(0, 1)` and `|y| < R`, then
+`∫ f(z) ψ(y - z) dz` only sees `f` on `B̄(0, R + 1)`. -/
+theorem mollify_eq_indicator_of_mem_ball {f ψ : Rd d → ℝ}
+    (hψs : Function.support ψ ⊆ Metric.ball 0 1) {R : ℝ} {y : Rd d}
+    (hy : y ∈ Metric.ball (0 : Rd d) R) :
+    ∫ z, f z * ψ (y - z) =
+      ∫ z, (Metric.closedBall (0 : Rd d) (R + 1)).indicator f z * ψ (y - z) := by
+  sorry
+
+/-- **Subgoal** (P53.E, G.3): `∫_{B_R} |f|² ≤ ‖f‖_2²`. -/
+theorem setLIntegral_ball_sq_le_eLpNorm {f : Rd d → ℝ} (hf : AEStronglyMeasurable f volume)
+    (R : ℝ) :
+    ∫⁻ y in Metric.ball (0 : Rd d) R, ‖f y‖ₑ ^ 2 ≤ eLpNorm f 2 volume ^ 2 := by
+  sorry
+
+/-- **Subgoal** (P53.E, G.4): `|v|² = ∑_i |v^i|²`. -/
+theorem enorm_sq_eq_sum_coord (v : Rd d) : ‖v‖ₑ ^ 2 = ∑ i, ‖Rd.coord i v‖ₑ ^ 2 := by
+  sorry
+
+/-- **Subgoal** (P53.E, G.5): for `f ∈ L²` and a mollifier `ψ`, `‖ψ ⋆ f - f‖_2 < ∞`. -/
+theorem eLpNorm_mollify_sub_lt_top {f : Rd d → ℝ} (hf : MemLp f 2 volume) {ψ : Rd d → ℝ}
+    (hψc : Continuous ψ) (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∫ x, ψ x = 1) {r : ℝ}
+    (hψs : Function.support ψ ⊆ Metric.ball 0 r) :
+    eLpNorm (fun x => (∫ y, ψ (x - y) • f y) - f x) 2 volume < ∞ := by
+  sorry
+
+/-- **Subgoal** (P53.E, G.6): `x ↦ ∫ h(z) ψ(x - z) dz` is continuous for `h ∈ L¹_loc`, `ψ ∈ C_c`. -/
+theorem continuous_mollify {h : Rd d → ℝ} (hh : LocallyIntegrable h) {ψ : Rd d → ℝ}
+    (hψ : Continuous ψ)
+    (hψc : HasCompactSupport ψ) : Continuous fun x => ∫ z, h z * ψ (x - z) := by
+  sorry
+
 /-- **Subgoal** (P53.E, mollified gradients converge in `L²_loc`): for `F ∈ W^{1,2}_loc` with weak
 gradient `G` and a standard mollifier `ψ_n` (support in `B(0, 1/(n+1))`), `∇(ψ_n ⋆ F) = ψ_n ⋆ G`
 is finite in `L²(B_R)` and converges to `G` in `L²(B_R)` for every `R` ("Since `F_m` are
@@ -54,6 +94,12 @@ theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F
       ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2 < ∞) ∧
     ∀ R : ℕ, Tendsto (fun n => ∫⁻ y in Metric.ball (0 : Rd d) R,
       ‖gradient (fun x => ∫ z, F z * ψ n (x - z)) y - G y‖ₑ ^ 2) atTop (𝓝 0) := by
+  have := @memLp_indicator_coord_of_memWLoc
+  have := @mollify_eq_indicator_of_mem_ball
+  have := @setLIntegral_ball_sq_le_eLpNorm
+  have := @enorm_sq_eq_sum_coord
+  have := @eLpNorm_mollify_sub_lt_top
+  have := @continuous_mollify
   sorry
 
 /-- **Subgoal** (P53.E, Theorem 5.2's construction with gradient convergence): the deterministic

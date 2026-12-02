@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:40:12Z",
+ "updated": "2026-12-02T00:45:09Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 4,
+   "T2": 3,
    "T3": 3,
-   "T4": 3,
+   "T4": 2,
    "T5": 0
   },
   "blocked": {
@@ -14,10 +14,100 @@
    "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 2
+   "T5": 3
   }
  },
  "open": [
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord",
+   "score": 0.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "25 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 25,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, G.4"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
+   "score": 8.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "69 tokens; 1 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 69,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, G.1"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball",
+   "score": 12.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "85 tokens; 2 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 85,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, G.2"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm",
+   "score": 19.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "46 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 46,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, G.3"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
+   "score": 22.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "57 tokens; 2 binders; cites 0",
+   "features": {
+    "tokens": 57,
+    "binders": 2,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, G.6"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -35,6 +125,24 @@
     "light": true
    },
    "paper": "subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top",
+   "score": 32.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "99 tokens; 4 binders; cites 0",
+   "features": {
+    "tokens": 99,
+    "binders": 4,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, G.5"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -127,17 +235,19 @@
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
-  },
+  }
+ ],
+ "blocked": [
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
-   "score": 65.0,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "245 tokens; 15 binders; cites 0; cites literature/standard",
+   "score": 85.0,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "245 tokens; 15 binders; cites 6; cites literature/standard",
    "features": {
     "tokens": 245,
     "binders": 15,
-    "uses": 0,
+    "uses": 6,
     "deep": 0,
     "heavy": [],
     "cite": true,
@@ -145,20 +255,18 @@
     "light": false
    },
    "paper": "subgoal of P53.E, mollified gradients converge in `L²_loc`"
-  }
- ],
- "blocked": [
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 1 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 1,
+    "deep": 7,
     "heavy": [
      "Itô integral"
     ],
@@ -173,12 +281,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "260 tokens; 12 binders; cites 5; heavy: Theorem 5.2's construction",
+   "reason": "260 tokens; 12 binders; cites 5; 6 more unfinished underneath; heavy: Theorem 5.2's construction",
    "features": {
     "tokens": 260,
     "binders": 12,
     "uses": 5,
-    "deep": 0,
+    "deep": 6,
     "heavy": [
      "Theorem 5.2's construction"
     ],
