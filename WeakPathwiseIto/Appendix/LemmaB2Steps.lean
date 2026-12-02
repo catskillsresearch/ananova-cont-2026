@@ -1464,9 +1464,25 @@ theorem exists_limsup_discreteSeminorm_le {π : ℕ → Partition T} (hT : 0 < T
       Tendsto (fun n => ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
         ENNReal.ofReal ((π n).right i - (π n).left i)) atTop (𝓝 I) →
       limsup (fun n => discreteSeminorm (π n) 1 f ω) atTop ≤ (1 + M) * I := by
-  have := @discreteSeminorm_le_riemannSum
-  have := @tendsto_mesh_zero
-  sorry
+  obtain ⟨M, hM⟩ := discreteSeminorm_le_riemannSum (d := d) h1
+  refine ⟨M, fun f ω I hf hL => ?_⟩
+  have hmesh : Tendsto (fun n => ENNReal.ofReal (π n).mesh * f (ω T)) atTop (𝓝 0) := by
+    have := ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal (tendsto_mesh_zero hT h2))
+      (Or.inr hf)
+    simpa using this
+  have hR : Tendsto (fun n => (1 + (M : ℝ≥0∞)) * ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
+      ENNReal.ofReal ((π n).right i - (π n).left i) +
+        ENNReal.ofReal (π n).mesh * f (ω T)) atTop (𝓝 ((1 + M) * I)) := by
+    have := (ENNReal.Tendsto.const_mul (a := 1 + (M : ℝ≥0∞)) hL
+      (Or.inr (by simp [ENNReal.add_eq_top]))).add hmesh
+    simpa using this
+  calc limsup (fun n => discreteSeminorm (π n) 1 f ω) atTop
+      ≤ limsup (fun n => (1 + (M : ℝ≥0∞)) * ∑ i : Fin (π n).m, f (ω ((π n).left i)) *
+          ENNReal.ofReal ((π n).right i - (π n).left i) +
+            ENNReal.ofReal (π n).mesh * f (ω T)) atTop :=
+        limsup_le_limsup ((eventually_ge_atTop 1).mono fun n hn => hM n hn f ω)
+    _ = (1 + M) * I := hR.limsup_eq
+
 
 /-- **Subgoal** (Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar). -/
 theorem isBrownianPolar_union_iUnion {E₀ : Set (Rd d)} {E : ℕ → Set (Rd d)}
