@@ -256,6 +256,7 @@ theorem sum_sq_gap_le (π : Partition T) (t : ℝ) :
     _ = π.mesh * T := by rw [← Finset.mul_sum, π.sum_gap]
 
 
+open ProbabilityTheory in
 /-- **Subgoal** (P53.E, quadratic variation of Brownian paths, variance step): for a fixed
 direction `a` and `t ∈ [0, T]`,
 `E |∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² - |a|² ∑_{t_{i+1} ≤ t} Δt|² = 2|a|⁴ ∑ Δt² ≤ 2|a|⁴ T |π|`. -/
@@ -264,11 +265,80 @@ theorem lintegral_discreteQV_sub_sq_le (x a : Rd d) (π : Partition T) {t : ℝ}
     ∫⁻ ω, ‖discreteQuadraticVariation π (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t -
         ‖a‖ ^ 2 * ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i)‖ₑ ^ 2
       ∂CanonicalWienerSpace.P (T := T) x ≤ ENNReal.ofReal (2 * ‖a‖ ^ 4 * T * π.mesh) := by
-  have := @integral_sq_sub_sq_gaussianReal
-  have := @hasLaw_inner_increment
-  have := @sum_sq_gap_le
-  have := @lemma_A_1.iIndepFun_increments
-  sorry
+  set P := CanonicalWienerSpace.P (T := T) x
+  have hPprob := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  set S := Finset.univ.filter (fun i : Fin π.m => π.right i ≤ t)
+  set D : Fin π.m → CanonicalWienerSpace d T → Rd d := fun i ω =>
+    CanonicalWienerSpace.path ω (π.right i) - CanonicalWienerSpace.path ω (π.left i) with hD
+  set σ : Fin π.m → ℝ≥0 := fun i => (‖a‖ ^ 2 * (π.right i - π.left i)).toNNReal with hσ
+  have hσv : ∀ i, (σ i : ℝ) = ‖a‖ ^ 2 * (π.right i - π.left i) := fun i =>
+    Real.coe_toNNReal _ (mul_nonneg (sq_nonneg _) (sub_pos.2 (π.left_lt_right i)).le)
+  set g : Fin π.m → Rd d → ℝ := fun i z => ⟪z, a⟫ ^ 2 - σ i with hg
+  set Y : Fin π.m → CanonicalWienerSpace d T → ℝ := fun i => g i ∘ D i with hY
+  have hX : ∀ i, HasLaw (fun ω => ⟪D i ω, a⟫) (gaussianReal 0 (σ i)) P := fun i =>
+    hasLaw_inner_increment x a (π.t_mem _).1 (π.left_lt_right i) (π.t_mem _).2
+  have hm : ∀ (v : ℝ≥0) (n : ℕ), Integrable (fun y : ℝ => y ^ n) (gaussianReal 0 v) :=
+    fun v n => (memLp_id_gaussianReal (μ := 0) (v := v) n).integrable_norm_pow' |>.mono'
+      (by fun_prop) (Eventually.of_forall fun y => by simp [norm_pow])
+  have hsec : ∀ v : ℝ≥0, ∫ y, y ^ 2 ∂gaussianReal 0 v = v := fun v => by
+    have := variance_fun_id_gaussianReal (μ := 0) (v := v)
+    rw [variance_eq_integral (by fun_prop)] at this
+    simpa [integral_id_gaussianReal] using this
+  set q : Fin π.m → ℝ → ℝ := fun i y => y ^ 2 - σ i with hqdef
+  have hYq : ∀ i, Y i = q i ∘ (fun ω => ⟪D i ω, a⟫) := fun i => rfl
+  have hq2 : ∀ i, MemLp (q i) 2 (gaussianReal 0 (σ i)) := fun i => by
+    refine (memLp_two_iff_integrable_sq (by fun_prop)).2 ?_
+    have : (fun y : ℝ => q i y ^ 2) =
+        fun y => y ^ 4 - 2 * (σ i : ℝ) * y ^ 2 + (σ i : ℝ) ^ 2 := by
+      funext y; simp only [hqdef]; ring
+    rw [this]
+    exact ((hm _ 4).sub ((hm _ 2).const_mul _)).add (integrable_const _)
+  have hYm : ∀ i, MemLp (Y i) 2 P := fun i => by rw [hYq]; exact (hX i).memLp_comp (hq2 i)
+  have hY0 : ∀ i, ∫ ω, Y i ω ∂P = 0 := fun i => by
+    rw [hYq, (hX i).integral_comp (by fun_prop)]
+    simp only [hqdef]
+    rw [integral_sub (hm _ 2) (integrable_const _), hsec]
+    simp
+  have hYsq : ∀ i, ∫ ω, Y i ω ^ 2 ∂P = 2 * (σ i : ℝ) ^ 2 := fun i => by
+    have := (hX i).integral_comp (f := fun y => q i y ^ 2) (by fun_prop)
+    rw [← integral_sq_sub_sq_gaussianReal]
+    exact this
+  have hind : iIndepFun Y P := by
+    have := (lemma_A_1.iIndepFun_increments (T := T) x π).comp g fun i => by
+      simp only [hg]; fun_prop
+    exact this
+  have hvar : variance (∑ i ∈ S, Y i) P = ∑ i ∈ S, 2 * (σ i : ℝ) ^ 2 := by
+    rw [IndepFun.variance_sum (fun i _ => hYm i) fun i _ j _ hij => hind.indepFun hij]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [variance_eq_integral (hYm i).aestronglyMeasurable.aemeasurable, hY0 i]
+    simpa using hYsq i
+  have hsumm : MemLp (∑ i ∈ S, Y i) 2 P := memLp_finsetSum' S fun i _ => hYm i
+  have hmean : ∫ ω, (∑ i ∈ S, Y i) ω ∂P = 0 := by
+    rw [Finset.sum_fn, integral_finsetSum _ fun i _ => (hYm i).integrable one_le_two]
+    simp [hY0]
+  have hint2 : ∫ ω, ((∑ i ∈ S, Y i) ω) ^ 2 ∂P = ∑ i ∈ S, 2 * (σ i : ℝ) ^ 2 := by
+    rw [← hvar, variance_eq_integral hsumm.aestronglyMeasurable.aemeasurable, hmean]
+    simp
+  have hpt : ∀ ω, discreteQuadraticVariation π (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t -
+      ‖a‖ ^ 2 * ∑ i ∈ S, (π.right i - π.left i) = (∑ i ∈ S, Y i) ω := fun ω => by
+    simp only [discreteQuadraticVariation, Finset.sum_apply, hY, hg, hD, Function.comp_apply,
+      Finset.mul_sum, hσv, inner_sub_left]
+    rw [← Finset.sum_sub_distrib]
+  simp_rw [hpt]
+  have hsq : ∀ ω, ‖(∑ i ∈ S, Y i) ω‖ₑ ^ 2 = ENNReal.ofReal (((∑ i ∈ S, Y i) ω) ^ 2) :=
+    fun ω => by
+      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
+  simp_rw [hsq]
+  rw [← ofReal_integral_eq_lintegral_ofReal
+    ((memLp_two_iff_integrable_sq hsumm.aestronglyMeasurable).1 hsumm)
+    (Eventually.of_forall fun ω => sq_nonneg _), hint2]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hS := sum_sq_gap_le π t
+  calc ∑ i ∈ S, 2 * (σ i : ℝ) ^ 2 = 2 * ‖a‖ ^ 4 * ∑ i ∈ S, (π.right i - π.left i) ^ 2 := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; rw [hσv]; ring
+    _ ≤ 2 * ‖a‖ ^ 4 * (π.mesh * T) := by gcongr
+    _ = 2 * ‖a‖ ^ 4 * T * π.mesh := by ring
+
 
 /-- **Subgoal** (P53.E, QV.5, telescoping over a partition):
 `∑_i (φ(t_{i+1}) - φ(t_i)) = φ(T) - φ(0)`. -/

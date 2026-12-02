@@ -314,7 +314,7 @@ Appendix.LemmaA1::lemma_A_1.hasLaw_increment -uses-> Appendix.LemmaA1::lemma_A_1
 Appendix.LemmaA1::lemma_A_1.hasLaw_increment -uses-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Appendix.LemmaA1::lemma_A_1.hasLaw_sum_smul_basisVec -hard-> Appendix.LemmaA1
 Appendix.LemmaA1::lemma_A_1.iIndepFun_increments -hard-> Appendix.LemmaA1
-Appendix.LemmaA1::lemma_A_1.iIndepFun_increments -uses-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
+Appendix.LemmaA1::lemma_A_1.iIndepFun_increments -uses-> Main.Proposition53Assembly
 Appendix.LemmaA1::lemma_A_1.iIndepFun_map_of_comp -hard-> Appendix.LemmaA1
 Appendix.LemmaA1::lemma_A_1.integral_eq -hard-> Appendix.LemmaA1
 Appendix.LemmaA1::lemma_A_1.integral_rpow_eq_sum -hard-> Appendix.LemmaA1
@@ -4261,6 +4261,7 @@ Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.memLp_two_of_bounded
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.setIntegral_inner_increment_eq_zero
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.ItoL2Theory::itoL2.tendsto_lintegral_of_bounded
+Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top
 Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P -uses-> Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le
@@ -5362,7 +5363,6 @@ Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment -uses-> Main.
 Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal -uses-> Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal
 Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal -hard-> Main.Proposition53Assembly
-Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal -uses-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
 Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top -hard-> Main.Proposition53Assembly
@@ -5372,7 +5372,6 @@ Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounde
 Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof -uses-> Main.Proposition53
 Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le -hard-> Main.Proposition53Assembly
-Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le -uses-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.Proposition53Assembly::proposition_5_3.sum_telescope -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.sum_telescope -uses-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat -hard-> Main.Proposition53Assembly

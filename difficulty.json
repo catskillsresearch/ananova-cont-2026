@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T00:34:50Z",
+ "updated": "2026-12-02T00:36:33Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
@@ -7,7 +7,7 @@
    "T2": 1,
    "T3": 3,
    "T4": 3,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,
@@ -145,40 +145,20 @@
     "light": false
    },
    "paper": "subgoal of P53.E, quadratic variation, from rational times to all times"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
-   "score": 77.2,
-   "tier": "T5",
-   "tierName": "major theorem",
-   "reason": "91 tokens; 4 binders; cites 4; heavy: quadratic variation",
-   "features": {
-    "tokens": 91,
-    "binders": 4,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [
-     "quadratic variation"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
   }
  ],
  "blocked": [
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "score": 58.5,
+   "score": 57.0,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "36 tokens; 1 binders; cites 2; 2 more unfinished underneath; heavy: quadratic variation",
+   "reason": "36 tokens; 1 binders; cites 2; 1 more unfinished underneath; heavy: quadratic variation",
    "features": {
     "tokens": 36,
     "binders": 1,
     "uses": 2,
-    "deep": 2,
+    "deep": 1,
     "heavy": [
      "quadratic variation"
     ],
@@ -214,12 +194,12 @@
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 4 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 3 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 4,
+    "deep": 3,
     "heavy": [
      "Itô integral"
     ],
