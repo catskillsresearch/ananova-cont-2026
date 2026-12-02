@@ -1208,8 +1208,35 @@ theorem exists_polar_lintegral_G_lt_top {h : Rd d → ℝ} (hm : Measurable h)
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E, ∀ R : ℕ,
       ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
         ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
-  have := @exists_polar_lintegral_potential_lt_top
-  sorry
+  have hk : Measurable fun p : Rd d × Rd d => ‖h p.1 - h p.2‖ₑ / edist p.1 p.2 ^ (d : ℝ) :=
+    ((hm.comp measurable_fst).sub (hm.comp measurable_snd)).enorm.div
+      (measurable_edist.pow_const _)
+  have hper : ∀ R : ℕ, ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+      ∫⁻ x in Metric.ball (0 : Rd d) R, (∫⁻ y in Metric.ball (0 : Rd d) R,
+        ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)) * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
+    intro R
+    set K := Metric.ball (0 : Rd d) (R : ℝ)
+    set F : Rd d → ℝ≥0∞ := K.indicator fun x => ∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)
+      with hF
+    have hFm : Measurable F := (hk.lintegral_prod_right').indicator measurableSet_ball
+    have hFi : ∫⁻ x, F x < ∞ := by
+      rw [hF, lintegral_indicator measurableSet_ball]
+      refine lt_of_le_of_lt ?_ (hreg _ (isCompact_closedBall (0 : Rd d) R))
+      calc ∫⁻ x in K, ∫⁻ y in K, ‖h x - h y‖ₑ / edist x y ^ (d : ℝ)
+          ≤ ∫⁻ x in K, ∫⁻ y in Metric.closedBall (0 : Rd d) R,
+              ‖h x - h y‖ₑ / edist x y ^ (d : ℝ) :=
+            lintegral_mono fun x => lintegral_mono_set Metric.ball_subset_closedBall
+        _ ≤ _ := lintegral_mono_set Metric.ball_subset_closedBall
+    obtain ⟨E, hE, hb⟩ := exists_polar_lintegral_potential_lt_top (T := T) hFm hFi
+    refine ⟨E, hE, fun x₀ hx₀ => lt_of_eq_of_lt ?_ (hb x₀ hx₀)⟩
+    rw [← lintegral_indicator measurableSet_ball]
+    refine lintegral_congr fun x => ?_
+    by_cases hx : x ∈ K
+    · rw [indicator_of_mem hx, hF, indicator_of_mem hx]
+    · rw [indicator_of_notMem hx, hF, indicator_of_notMem hx, zero_mul]
+  choose E hE hb using hper
+  exact ⟨⋃ R, E R, IsBrownianPolar.iUnion hE,
+    fun x₀ hx₀ R => hb R x₀ fun h => hx₀ (mem_iUnion.2 ⟨R, h⟩)⟩
 
 /-- **Subgoal** (Lemma B.2, R.3a): `ω ↦ 1_{Ω_R}(ω) |A(h)(ω)|` is measurable. -/
 theorem measurable_indicator_An (hT : 0 ≤ T) (Q : Partition T) (R : ℕ) {h : Rd d → ℝ}
