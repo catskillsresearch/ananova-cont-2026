@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-02T00:55:00Z",
+ "updated": "2026-12-02T00:56:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 1,
+ "sorryCount": 0,
  "counts": {
   "open": 1,
-  "blocked": 1,
+  "blocked": 0,
   "provisional": 1,
-  "done": 1400
+  "done": 1401
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 1,
+  "open": 1,
+  "blocked": 0,
   "provisional": 1,
   "done": 99
  },
  "subgoalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 0,
   "provisional": 0,
-  "done": 1301
+  "done": 1302
  },
  "untagged": [],
  "legend": {
@@ -28894,8 +28894,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly",
-    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+    "Main.Proposition53Assembly"
    ],
    "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
   },
@@ -28906,17 +28905,15 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3_proof"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 27
    },
    "paperGoal": false,
    "verified": false,
    "kind": "goal",
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -28947,17 +28944,25 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
     "Main.Proposition53Proof",
+    "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
+    "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
+    "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
+    "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
+    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
+    "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
+    "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
     "Main.Theorem51",
     "Main.Theorem52",
+    "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
+    "Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union",
+    "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
-   ],
-   "detail": "1 sorry: proposition_5_3_proof"
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29604,10 +29609,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.proposition_5_3_proof"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29616,59 +29619,23 @@
    "doc": "**Subgoal** (P53.E, assembly of Proposition 5.3): `E = E_0 ∪ E_1`; for `x₀ ∉ E`, `J` is the local Itô integral of `∇F(B)`, `J_m → J` uniformly, the Föllmer integrals of `∇F_m` are `J_m`, so Theorem 5.1 gives `∫ ∇F(B) d^π B = J` and the Itô formula. Same statement as `proposition_5_3`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
-    "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
-    "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
-    "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
-    "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-    "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
-    "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
-    "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
     "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
-    "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
     "Main.Theorem51",
     "Main.Theorem52",
-    "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
-    "Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union",
-    "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 100.0,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; heavy: Itô integral; assembly step",
-    "features": {
-     "tokens": 215,
-     "binders": 9,
-     "uses": 19,
-     "deep": 0,
-     "heavy": [
-      "Itô integral"
-     ],
-     "cite": false,
-     "assembly": true,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm",
@@ -77334,11 +77301,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
@@ -77362,11 +77324,6 @@
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
@@ -77439,19 +77396,9 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
@@ -77544,11 +77491,6 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
@@ -77564,19 +77506,9 @@
    "kind": "subgoal"
   },
   {
-   "from": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
-  },
-  {
    "from": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Proof",
@@ -77750,7 +77682,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -77795,7 +77727,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -77905,7 +77837,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -77915,7 +77847,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -77925,7 +77857,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.exists_polar_E1",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -78165,7 +78097,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -78175,7 +78107,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -84325,7 +84257,7 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -84435,7 +84367,7 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -84600,7 +84532,7 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "to": "Main.Proposition53Assembly",
    "kind": "uses"
   },
   {
@@ -112115,7 +112047,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -112127,7 +112059,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
@@ -112159,11 +112091,11 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc",
@@ -112203,7 +112135,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
@@ -112211,11 +112143,11 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+   "to": "Main.Proposition53Assembly"
   },
   {
    "from": "Main.Proposition53Proof",
@@ -118564,7 +118496,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 0,

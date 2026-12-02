@@ -910,27 +910,75 @@ theorem proposition_5_3_proof {π : ℕ → Partition T} (hT : 0 < T)
               ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t ω ∧
                 F (CanonicalWienerSpace.path ω t) - F (CanonicalWienerSpace.path ω 0) =
                   J t ω + 1 / 2 * weakCovariation A t := by
-  have := @theorem_5_2_deterministic_grad
-  have := @exists_subseq_summable_L2_ball
-  have := @theorem52_subseq
-  have := @lipschitz_gradient_of_contDiffBounded
-  have := @lintegral_HR_lt_top
-  have := @lintegral_GR_lt_top
-  have := @exists_polar_E1
-  have := @lintegral_stopped_sq_lt_top
-  have := @tsum_lintegral_stopped_sub_lt_top
-  have := @exists_isLocalItoIntegral
-  have := @exists_isL2ItoIntegral_of_lipschitz
-  have := @ae_tendsto_sup_itoRiemannSum_sub
-  have := @ae_follmerIntegral_eq
-  have := @ae_tendsto_sup_J
-  have := @ae_hasQuadraticVariation_path
-  have := @weakPathwiseIntegral_eq_limit
-  have := @theorem_5_2.continuousOn_path
-  have := @theorem_5_2.vanishes_path
-  have := @theorem_5_2.isBrownianPolar_union
-  have := @theorem_5_1
-  sorry
+  -- Theorem 5.2's deterministic sequence `F_m`, with `∇F_m → ∇F` in `L²_loc`
+  obtain ⟨H, hH, F0, hF0, hfin, hL2, E0, hE0, hdet⟩ :=
+    theorem_5_2_deterministic_grad hT h1 h2 hp hF hF1 hFloc hG hFrep
+  -- a subsequence with `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞`, indexed from `φ(1)` so all `F_m ∈ C²_b`
+  obtain ⟨φ0, hφ0, hsum0⟩ := exists_subseq_summable_L2_ball (fun m => gradient (F0 m)) G hfin hL2
+  set φ : ℕ → ℕ := fun m => φ0 (m + 1) with hφdef
+  have hφ : StrictMono φ := fun a b hab => hφ0 (Nat.succ_lt_succ hab)
+  set Fm : ℕ → Rd d → ℝ := fun m => F0 (φ m) with hFmdef
+  have hFm : ∀ m, ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m) := fun m =>
+    hF0 _ (le_trans (Nat.succ_le_succ (Nat.zero_le m)) (hφ0.id_le (m + 1)))
+  set g : ℕ → Rd d → Rd d := fun m => gradient (Fm m) with hgdef
+  choose K hK using fun m => lipschitz_gradient_of_contDiffBounded (hFm m).1
+  have hg : ∀ m, Measurable (g m) := fun m => (hK m).continuous.measurable
+  have hsum : ∀ R : ℕ, 1 ≤ R →
+      ∑' m, ∫⁻ y in Metric.ball (0 : Rd d) R, ‖g m y - G y‖ₑ ^ 2 < ∞ := fun R hR =>
+    lt_of_le_of_lt (ENNReal.tsum_comp_le_tsum_of_injective Nat.succ_injective
+      (fun m => ∫⁻ y in Metric.ball (0 : Rd d) R, ‖gradient (F0 (φ0 m)) y - G y‖ₑ ^ 2))
+      (hsum0 R hR)
+  -- `H_R`, `G_R` and the polar set `E_1` (Lemma B.1)
+  have hHRm : ∀ R : ℕ, Measurable ((Metric.ball (0 : Rd d) R).indicator
+      (fun y => ∑' m, ‖g m y - G y‖ₑ ^ 2)) := fun R =>
+    (Measurable.tsum fun m => ((hg m).sub hGm).enorm.pow_const 2).indicator measurableSet_ball
+  have hGRm : ∀ R : ℕ, Measurable ((Metric.ball (0 : Rd d) R).indicator
+      (fun y => ‖G y‖ₑ ^ 2)) := fun R => (hGm.enorm.pow_const 2).indicator measurableSet_ball
+  obtain ⟨E1, hE1, hpot⟩ := exists_polar_E1 (T := T)
+    (fun R => (Metric.ball (0 : Rd d) R).indicator (fun y => ∑' m, ‖g m y - G y‖ₑ ^ 2))
+    (fun R => (Metric.ball (0 : Rd d) R).indicator (fun y => ‖G y‖ₑ ^ 2)) hHRm hGRm
+    (fun R hR => by
+      rw [lintegral_indicator measurableSet_ball]
+      exact lintegral_HR_lt_top g G hg hGm R (hsum R hR))
+    (fun R _ => by
+      rw [lintegral_indicator measurableSet_ball]
+      exact lintegral_GR_lt_top hFloc hG R)
+  refine ⟨H, hH, Fm, fun m _ => hFm m, E0 ∪ E1, theorem_5_2.isBrownianPolar_union hE0 hE1,
+    fun x₀ hx₀ => ?_⟩
+  have hx0 : x₀ ∉ E0 := fun h => hx₀ (Or.inl h)
+  have hx1 : x₀ ∉ E1 := fun h => hx₀ (Or.inr h)
+  -- the local Itô integral `J` of `∇F(B)` and the `L²` integrals `J_m` of `∇F_m(B)`
+  obtain ⟨J, hJ⟩ := exists_isLocalItoIntegral (T := T) x₀ hGm fun R hR =>
+    lintegral_stopped_sq_lt_top x₀ hGm R (hpot x₀ hx1 R hR).2
+  have hsumS : ∀ R : ℕ, 1 ≤ R → ∑' m, ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖stoppedIntegrand (fun u ω =>
+      g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
+        ∂CanonicalWienerSpace.P (T := T) x₀ < ∞ := fun R hR =>
+    tsum_lintegral_stopped_sub_lt_top x₀ g G hg hGm R (hpot x₀ hx1 R hR).1
+  choose Jm hJm hJmc using fun m => exists_isL2ItoIntegral_of_lipschitz (T := T) x₀ (hK m)
+  refine ⟨J, hJ, ?_⟩
+  filter_upwards [ae_tendsto_sup_J x₀ g G hg hGm Jm J hJm hJmc hJ hsumS,
+    ae_follmerIntegral_eq (π := π) x₀ g Jm fun m =>
+      ae_tendsto_sup_itoRiemannSum_sub hT h2 x₀ (hK m) (Jm m) (hJm m) (hJmc m),
+    hdet x₀ hx0, ae_hasQuadraticVariation_path hT h2 x₀] with ω hJJ hfol hd hQV
+  obtain ⟨-, hp1, hp2⟩ := theorem52_subseq hφ hd.1 hd.2
+  let A : ApproximatingSequence π (CanonicalWienerSpace.path ω) F H :=
+    ⟨Fm, fun m _ => (hFm m).1, fun m _ => (hFm m).2, hp1, hp2⟩
+  have hlim : ∀ t ∈ Icc 0 T, Tendsto (fun m => follmerIntegral π (gradient (A.seq m))
+      (CanonicalWienerSpace.path ω) t) atTop (𝓝 (J t ω)) := by
+    intro t ht
+    refine Tendsto.congr (fun m => (hfol m t ht).symm) ?_
+    rw [tendsto_iff_edist_tendsto_0]
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hJJ (fun _ => zero_le)
+      fun m => ?_
+    rw [edist_eq_enorm_sub]
+    exact le_iSup₂ (f := fun t (_ : t ∈ Icc 0 T) => ‖Jm m t ω - J t ω‖ₑ) t ht
+  have hQV' := hQV.some
+  have hw := weakPathwiseIntegral_eq_limit (theorem_5_2.continuousOn_path ω) hQV'
+    (theorem_5_2.vanishes_path hT h2 ω) hF1 hH A hlim
+  refine ⟨A, rfl, fun t ht => ⟨hw t ht, ?_⟩⟩
+  rw [theorem_5_1 (theorem_5_2.continuousOn_path ω) hQV' (theorem_5_2.vanishes_path hT h2 ω)
+    hF1 hH A t ht, hw t ht]
+
 
 end proposition_5_3
 
