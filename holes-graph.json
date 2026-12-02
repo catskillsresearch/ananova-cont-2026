@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:46:05Z",
+ "updated": "2026-12-02T00:46:27Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 13,
+ "sorryCount": 12,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 4,
   "provisional": 1,
-  "done": 1388
+  "done": 1389
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 3,
   "provisional": 0,
-  "done": 1289
+  "done": 1290
  },
  "untagged": [],
  "legend": {
@@ -28906,9 +28906,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 13,
+   "sorryCount": 12,
    "holes": [
-    "setLIntegral_ball_sq_le_eLpNorm",
     "enorm_sq_eq_sum_coord",
     "eLpNorm_mollify_sub_lt_top",
     "continuous_mollify",
@@ -28974,14 +28973,13 @@
     "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "13 sorry: setLIntegral_ball_sq_le_eLpNorm, enorm_sq_eq_sum_coord, eLpNorm_mollify_sub_lt_top, continuous_mollify, tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "12 sorry: enorm_sq_eq_sum_coord, eLpNorm_mollify_sub_lt_top, continuous_mollify, tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29802,12 +29800,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 4 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 5,
+     "deep": 4,
      "heavy": [
       "Itô integral"
      ],
@@ -29827,10 +29825,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.setLIntegral_ball_sq_le_eLpNorm"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29839,11 +29835,10 @@
    "doc": "**Subgoal** (P53.E, G.3): `∫_{B_R} |f|² ≤ ‖f‖_2²`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29854,23 +29849,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.setLIntegral_ball_sq_le_eLpNorm — subgoal of P53.E, G.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 19.2,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "46 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 46,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.setLIntegral_ball_sq_le_eLpNorm — subgoal of P53.E, G.3 (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
@@ -30025,8 +30004,7 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
     "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord",
-    "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm"
+    "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord"
    ],
    "detail": "sorry: proposition_5_3.tendsto_gradient_mollify_L2loc — subgoal of P53.E, mollified gradients converge in `L²_loc` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -30150,12 +30128,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "260 tokens; 12 binders; cites 5; 4 more unfinished underneath; heavy: Theorem 5.2's construction",
+    "reason": "260 tokens; 12 binders; cites 5; 3 more unfinished underneath; heavy: Theorem 5.2's construction",
     "features": {
      "tokens": 260,
      "binders": 12,
      "uses": 5,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "Theorem 5.2's construction"
      ],
@@ -118699,7 +118677,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 3,
    "T3": 3,
    "T4": 2,

@@ -81,7 +81,16 @@ theorem mollify_eq_indicator_of_mem_ball {f ψ : Rd d → ℝ}
 theorem setLIntegral_ball_sq_le_eLpNorm {f : Rd d → ℝ} (hf : AEStronglyMeasurable f volume)
     (R : ℝ) :
     ∫⁻ y in Metric.ball (0 : Rd d) R, ‖f y‖ₑ ^ 2 ≤ eLpNorm f 2 volume ^ 2 := by
-  sorry
+  calc ∫⁻ y in Metric.ball (0 : Rd d) R, ‖f y‖ₑ ^ 2 ≤ ∫⁻ y, ‖f y‖ₑ ^ 2 :=
+        setLIntegral_le_lintegral _ _
+    _ = eLpNorm f 2 volume ^ 2 := by
+        have := hf
+        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+        simp only [ENNReal.toReal_ofNat, one_div]
+        rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+        norm_num
+        all_goals exact hf
+
 
 /-- **Subgoal** (P53.E, G.4): `|v|² = ∑_i |v^i|²`. -/
 theorem enorm_sq_eq_sum_coord (v : Rd d) : ‖v‖ₑ ^ 2 = ∑ i, ‖Rd.coord i v‖ₑ ^ 2 := by
