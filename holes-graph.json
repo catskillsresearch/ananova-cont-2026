@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:29:59Z",
+ "updated": "2026-12-02T00:33:37Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 16,
+ "sorryCount": 15,
  "counts": {
   "open": 10,
-  "blocked": 7,
+  "blocked": 6,
   "provisional": 1,
-  "done": 1377
+  "done": 1378
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 6,
+  "blocked": 5,
   "provisional": 0,
-  "done": 1278
+  "done": 1279
  },
  "untagged": [],
  "legend": {
@@ -28906,14 +28906,13 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 16,
+   "sorryCount": 15,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "integral_pow_four_gaussianReal",
     "integral_sq_sub_sq_gaussianReal",
     "hasLaw_inner_increment",
     "sum_sq_gap_le",
@@ -28965,7 +28964,6 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
-    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -28978,7 +28976,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "16 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, integral_pow_four_gaussianReal, integral_sq_sub_sq_gaussianReal, hasLaw_inner_increment, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "15 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, integral_sq_sub_sq_gaussianReal, hasLaw_inner_increment, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29060,15 +29058,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 64.5,
+    "score": 63.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 6 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; 5 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 6,
+     "deep": 5,
      "heavy": [
       "quadratic variation"
      ],
@@ -29124,15 +29122,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 73.3,
+    "score": 71.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "50 tokens; 2 binders; cites 4; 4 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
+    "reason": "50 tokens; 2 binders; cites 4; 3 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
     "features": {
      "tokens": 50,
      "binders": 2,
      "uses": 4,
-     "deep": 4,
+     "deep": 3,
      "heavy": [
       "quadratic variation",
       "Borel–Cantelli"
@@ -29269,10 +29267,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.integral_pow_four_gaussianReal"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29281,11 +29277,10 @@
    "doc": "**Subgoal** (P53.E, QV.1, fourth Gaussian moment): `∫ x⁴ dN(0, v) = 3 v²` (the fourth derivative at `0` of the moment generating function `exp(v t² / 2)`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29296,23 +29291,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.integral_pow_four_gaussianReal — subgoal of P53.E, QV.1, fourth Gaussian moment (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 15.7,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "25 tokens; 1 binders; cites 0",
-    "features": {
-     "tokens": 25,
-     "binders": 1,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.integral_pow_four_gaussianReal — subgoal of P53.E, QV.1, fourth Gaussian moment (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
@@ -29340,7 +29319,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
     "Main.Proposition53Proof",
@@ -29351,9 +29330,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.integral_sq_sub_sq_gaussianReal — subgoal of P53.E, QV.2, variance of a squared centred Gaussian (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 20.5,
@@ -29419,15 +29396,15 @@
    ],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 78.7,
+    "score": 77.2,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "91 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: quadratic variation",
+    "reason": "91 tokens; 4 binders; cites 4; heavy: quadratic variation",
     "features": {
      "tokens": 91,
      "binders": 4,
      "uses": 4,
-     "deep": 1,
+     "deep": 0,
      "heavy": [
       "quadratic variation"
      ],
@@ -29599,12 +29576,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 8 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 7 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 8,
+     "deep": 7,
      "heavy": [
       "Itô integral"
      ],
@@ -118007,15 +117984,15 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
-   "T2": 2,
+   "T1": 0,
+   "T2": 3,
    "T3": 4,
    "T4": 3,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 2,
    "T5": 3

@@ -132,12 +132,59 @@ theorem tsum_lintegral_stopped_sub_lt_top (x₀ : Rd d) (g : ℕ → Rd d → Rd
   have := @lintegral_stopped_le_potential
   sorry
 
+open ProbabilityTheory in
 /-- **Subgoal** (P53.E, QV.1, fourth Gaussian moment): `∫ x⁴ dN(0, v) = 3 v²` (the fourth
 derivative at `0` of the moment generating function `exp(v t² / 2)`). -/
 theorem integral_pow_four_gaussianReal (v : ℝ≥0) :
     ∫ x, x ^ 4 ∂ProbabilityTheory.gaussianReal 0 v = 3 * (v : ℝ) ^ 2 := by
-  sorry
+  set w : ℝ := (v : ℝ) with hw
+  set f : ℝ → ℝ := fun t => Real.exp (w * t ^ 2 / 2) with hf
+  have hmgf : mgf id (gaussianReal 0 v) = f := by
+    rw [mgf_id_gaussianReal]; funext t; simp [hf, w]
+  have hd : ∀ (p : ℝ → ℝ) (p' : ℝ → ℝ), (∀ t, HasDerivAt p (p' t) t) →
+      deriv (fun t => p t * f t) = fun t => (p' t + p t * (w * t)) * f t := by
+    intro p p' hp
+    funext t
+    have hft : HasDerivAt f (f t * (w * t)) t := by
+      have h1 : HasDerivAt (fun t : ℝ => w * t ^ 2 / 2) (w * t) t := by
+        have := ((hasDerivAt_pow 2 t).const_mul w).div_const 2
+        convert this using 1; push_cast; ring
+      exact h1.exp
+    rw [((hp t).fun_mul hft).deriv]; ring
+  have h0 : deriv f = fun t => (w * t) * f t := by
+    have := hd (fun _ => 1) (fun _ => 0) (fun t => hasDerivAt_const t 1)
+    simp only [one_mul] at this
+    rw [show f = fun t => f t from rfl, this]; funext t; ring
+  have h1 : deriv (fun t => (w * t) * f t) = fun t => (w + w ^ 2 * t ^ 2) * f t := by
+    rw [hd (fun t => w * t) (fun _ => w) (fun t => by simpa using (hasDerivAt_id t).const_mul w)]
+    funext t; ring
+  have h2 : deriv (fun t => (w + w ^ 2 * t ^ 2) * f t) =
+      fun t => (3 * w ^ 2 * t + w ^ 3 * t ^ 3) * f t := by
+    rw [hd (fun t => w + w ^ 2 * t ^ 2) (fun t => w ^ 2 * (2 * t)) (fun t => by
+      simpa using ((hasDerivAt_pow 2 t).const_mul (w ^ 2)).const_add w)]
+    funext t; ring
+  have h3 : deriv (fun t => (3 * w ^ 2 * t + w ^ 3 * t ^ 3) * f t) =
+      fun t => (3 * w ^ 2 + 3 * w ^ 3 * t ^ 2 + (3 * w ^ 2 * t + w ^ 3 * t ^ 3) * (w * t)) *
+        f t := by
+    rw [hd (fun t => 3 * w ^ 2 * t + w ^ 3 * t ^ 3) (fun t => 3 * w ^ 2 + w ^ 3 * (3 * t ^ 2))
+      (fun t => by
+        have := ((hasDerivAt_id t).const_mul (3 * w ^ 2)).fun_add
+          ((hasDerivAt_pow 3 t).const_mul (w ^ 3))
+        simp only [id] at this
+        exact this.congr_deriv (by push_cast; ring))]
+    funext t; ring
+  have hit : iteratedDeriv 4 f 0 = 3 * w ^ 2 := by
+    rw [iteratedDeriv_eq_iterate]
+    simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id]
+    rw [h0, h1, h2, h3]; simp [hf]
+  have := iteratedDeriv_mgf_zero (X := id) (μ := gaussianReal 0 v)
+    (by simp [integrableExpSet_id_gaussianReal]) 4
+  rw [hmgf, hit] at this
+  rw [← this.symm.trans rfl]
+  simp [Pi.pow_apply]
 
+
+open ProbabilityTheory in
 /-- **Subgoal** (P53.E, QV.2, variance of a squared centred Gaussian):
 `∫ (x² - v)² dN(0, v) = 2 v²` (from `E x² = v`, `E x⁴ = 3 v²`). -/
 theorem integral_sq_sub_sq_gaussianReal (v : ℝ≥0) :
@@ -145,6 +192,7 @@ theorem integral_sq_sub_sq_gaussianReal (v : ℝ≥0) :
   have := @integral_pow_four_gaussianReal
   sorry
 
+open ProbabilityTheory in
 /-- **Subgoal** (P53.E, QV.3, law of `⟨B(t) - B(s), a⟩`): under `ℙ_x`, for `0 ≤ s < t ≤ T`,
 `⟨B(t) - B(s), a⟩ ∼ N(0, |a|² (t - s))` (Lemma A.1's `(t - s)^{-1/2}(B(t) - B(s)) ∼ N(0, I_d)` and
 the image of the standard Gaussian under `⟨·, a⟩`). -/
