@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:24:16Z  
-**`sorry` occurrences:** 13 · 1 open · 14 blocked · 1372 done + 3 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 1, 'provisional': 3, 'done': 96} · subgoals {'open': 0, 'blocked': 13, 'provisional': 0, 'done': 1276} · 1 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:24:52Z  
+**`sorry` occurrences:** 13 · 1 open · 14 blocked · 1374 done + 1 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 1, 'provisional': 1, 'done': 98} · subgoals {'open': 0, 'blocked': 13, 'provisional': 0, 'done': 1276} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -18,14 +18,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 | Status | Module | Paper | `sorry` | Holes |
 |---|---|---|---|---|
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
-| provisional | `Main.Theorem52` | Theorem 5.2 | 0 |  |
+| open | `Main.Theorem52` | Theorem 5.2 | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 |  |
 
 ## Open now
 
 | Module | Paper | `sorry` | Holes |
 |---|---|---|---|
-| `Appendix.LemmaB2Steps` |  | 0 | (review → VERIFIED) |
+| `Main.Theorem52` | Theorem 5.2 | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -1441,7 +1441,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.SmoothItoAt` |  | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
-| provisional | `Main.Theorem52` | Theorem 5.2 | 0 | `Appendix.LemmaB2` |
+| open | `Main.Theorem52` | Theorem 5.2 | 0 |  |
 | done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
 | done | `Main.Theorem52PathSteps` |  | 0 |  |
 | done | `Main.Theorem52Steps` |  | 0 |  |
@@ -1457,7 +1457,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
-| provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2Steps` |
-| open | `Appendix.LemmaB2Steps` |  | 0 |  |
+| done | `Appendix.LemmaB2` | Lemma B.2 | 0 |  |
+| done | `Appendix.LemmaB2Steps` |  | 0 |  |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 

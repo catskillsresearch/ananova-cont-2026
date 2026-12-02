@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-02T00:24:16Z",
+ "updated": "2026-12-02T00:24:52Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 13,
  "counts": {
   "open": 1,
   "blocked": 14,
-  "provisional": 3,
-  "done": 1372
+  "provisional": 1,
+  "done": 1374
  },
  "goalCounts": {
   "open": 1,
   "blocked": 1,
-  "provisional": 3,
-  "done": 96
+  "provisional": 1,
+  "done": 98
  },
  "subgoalCounts": {
   "open": 0,
@@ -1594,9 +1594,9 @@
     "theorem": 2
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "provisional",
+   "status": "done",
    "deps": [
     "Appendix.LemmaB2::lemma_B_2_literal",
     "Appendix.LemmaB2Steps",
@@ -1606,10 +1606,8 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Appendix.LemmaB2::lemma_B_2_literal",
@@ -1658,9 +1656,9 @@
     "theorem": 47
    },
    "paperGoal": false,
-   "verified": false,
+   "verified": true,
    "kind": "goal",
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.HeatKernel::heatKernel.riemannSum_le_integral",
@@ -1720,7 +1718,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
+   "detail": "Verified (builds, no sorry)."
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
@@ -39661,7 +39659,7 @@
    "paperGoal": true,
    "verified": false,
    "kind": "goal",
-   "status": "provisional",
+   "status": "open",
    "deps": [
     "Appendix.LemmaA1",
     "Appendix.LemmaB2",
@@ -39694,10 +39692,8 @@
     "Sobolev.MemW2Plus",
     "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier"
    ],
-   "blockers": [
-    "Appendix.LemmaB2"
-   ],
-   "detail": "PROVISIONAL (no sorry of its own; waiting on dependencies) · No sorry; not yet in VERIFIED (build + review, then add)."
+   "blockers": [],
+   "detail": "No sorry; not yet in VERIFIED (build + review, then add)."
   },
   {
    "id": "Main.Theorem52Mollify",
