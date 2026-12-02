@@ -255,7 +255,9 @@ theorem theorem52_subseq {π : ℕ → Partition T} {F : Rd d → ℝ}
     (∀ t ∈ Icc 0 T, Tendsto (fun m => Fm (φ m) (ω t)) atTop (𝓝 (F (ω t)))) ∧
     Tendsto (fun m => occupationSeminorm π ω (fun x => smoothHessian (Fm (φ m)) x - H x))
       atTop (𝓝 0) := by
-  sorry
+  exact ⟨fun m hm => hm.trans (hφ.id_le m), fun t ht => (h1 t ht).comp hφ.tendsto_atTop,
+    h2.comp hφ.tendsto_atTop⟩
+
 
 /-- **Subgoal** (P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for
 `F_m ∈ C²_b`). -/

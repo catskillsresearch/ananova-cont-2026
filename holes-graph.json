@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:49:31Z",
+ "updated": "2026-12-02T00:49:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 7,
+ "sorryCount": 6,
  "counts": {
-  "open": 6,
+  "open": 5,
   "blocked": 2,
   "provisional": 1,
-  "done": 1394
+  "done": 1395
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 1,
   "provisional": 0,
-  "done": 1295
+  "done": 1296
  },
  "untagged": [],
  "legend": {
@@ -28906,10 +28906,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
     "theorem_5_2_deterministic_grad",
-    "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
     "ae_tendsto_sup_J",
@@ -28964,12 +28963,11 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "7 sorry: theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "6 sorry: theorem_5_2_deterministic_grad, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29702,7 +29700,6 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-    "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
@@ -29926,10 +29923,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.theorem52_subseq"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29938,11 +29933,10 @@
    "doc": "**Subgoal** (P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\"): along a strictly increasing `φ`, `F_{φ(m)}` still converges along the path and in the occupation seminorm, and `φ(m) ≥ 1` for `m ≥ 1`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Proof",
     "Main.Theorem51",
@@ -29953,23 +29947,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.theorem52_subseq — subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\" (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 38.5,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "216 tokens; 9 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 216,
-     "binders": 9,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: proposition_5_3.theorem52_subseq — subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\" (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
@@ -118589,7 +118567,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 3,
+   "T3": 2,
    "T4": 1,
    "T5": 1
   },
