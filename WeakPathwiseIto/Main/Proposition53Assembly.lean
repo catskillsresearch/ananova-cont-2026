@@ -132,6 +132,37 @@ theorem tsum_lintegral_stopped_sub_lt_top (x₀ : Rd d) (g : ℕ → Rd d → Rd
   have := @lintegral_stopped_le_potential
   sorry
 
+/-- **Subgoal** (P53.E, QV.1, fourth Gaussian moment): `∫ x⁴ dN(0, v) = 3 v²` (the fourth
+derivative at `0` of the moment generating function `exp(v t² / 2)`). -/
+theorem integral_pow_four_gaussianReal (v : ℝ≥0) :
+    ∫ x, x ^ 4 ∂ProbabilityTheory.gaussianReal 0 v = 3 * (v : ℝ) ^ 2 := by
+  sorry
+
+/-- **Subgoal** (P53.E, QV.2, variance of a squared centred Gaussian):
+`∫ (x² - v)² dN(0, v) = 2 v²` (from `E x² = v`, `E x⁴ = 3 v²`). -/
+theorem integral_sq_sub_sq_gaussianReal (v : ℝ≥0) :
+    ∫ x, (x ^ 2 - v) ^ 2 ∂ProbabilityTheory.gaussianReal 0 v = 2 * (v : ℝ) ^ 2 := by
+  have := @integral_pow_four_gaussianReal
+  sorry
+
+/-- **Subgoal** (P53.E, QV.3, law of `⟨B(t) - B(s), a⟩`): under `ℙ_x`, for `0 ≤ s < t ≤ T`,
+`⟨B(t) - B(s), a⟩ ∼ N(0, |a|² (t - s))` (Lemma A.1's `(t - s)^{-1/2}(B(t) - B(s)) ∼ N(0, I_d)` and
+the image of the standard Gaussian under `⟨·, a⟩`). -/
+theorem hasLaw_inner_increment (x a : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) :
+    ProbabilityTheory.HasLaw (fun ω : CanonicalWienerSpace d T =>
+        ⟪CanonicalWienerSpace.path ω t - CanonicalWienerSpace.path ω s, a⟫)
+      (ProbabilityTheory.gaussianReal 0 (‖a‖ ^ 2 * (t - s)).toNNReal)
+      (CanonicalWienerSpace.P (T := T) x) := by
+  have := @lemma_A_1.hasLaw_increment
+  sorry
+
+/-- **Subgoal** (P53.E, QV.4): `∑_{t_{i+1} ≤ t} Δt_i² ≤ |π| T`. -/
+theorem sum_sq_gap_le (π : Partition T) (t : ℝ) :
+    ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) ^ 2 ≤
+      π.mesh * T := by
+  have := @Partition.sum_gap
+  sorry
+
 /-- **Subgoal** (P53.E, quadratic variation of Brownian paths, variance step): for a fixed
 direction `a` and `t ∈ [0, T]`,
 `E |∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² - |a|² ∑_{t_{i+1} ≤ t} Δt|² = 2|a|⁴ ∑ Δt² ≤ 2|a|⁴ T |π|`. -/
@@ -140,12 +171,23 @@ theorem lintegral_discreteQV_sub_sq_le (x a : Rd d) (π : Partition T) {t : ℝ}
     ∫⁻ ω, ‖discreteQuadraticVariation π (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t -
         ‖a‖ ^ 2 * ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i)‖ₑ ^ 2
       ∂CanonicalWienerSpace.P (T := T) x ≤ ENNReal.ofReal (2 * ‖a‖ ^ 4 * T * π.mesh) := by
+  have := @integral_sq_sub_sq_gaussianReal
+  have := @hasLaw_inner_increment
+  have := @sum_sq_gap_le
+  have := @lemma_A_1.iIndepFun_increments
+  sorry
+
+/-- **Subgoal** (P53.E, QV.5, telescoping over a partition):
+`∑_i (φ(t_{i+1}) - φ(t_i)) = φ(T) - φ(0)`. -/
+theorem sum_telescope (π : Partition T) (φ : ℝ → ℝ) :
+    ∑ i : Fin π.m, (φ (π.right i) - φ (π.left i)) = φ T - φ 0 := by
   sorry
 
 /-- **Subgoal** (P53.E, quadratic variation, deterministic step): the cells of `π` ending by `t`
 cover `[0, t]` up to one cell, `|∑_{t_{i+1} ≤ t} Δt - t| ≤ |π|`. -/
 theorem abs_sum_cells_sub_le (π : Partition T) {t : ℝ} (ht : t ∈ Icc 0 T) :
     |∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) - t| ≤ π.mesh := by
+  have := @sum_telescope
   sorry
 
 /-- **Subgoal** (P53.E, quadratic variation, from rational times to all times): monotone

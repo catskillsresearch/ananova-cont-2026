@@ -1,23 +1,77 @@
 {
- "updated": "2026-12-02T00:25:27Z",
+ "updated": "2026-12-02T00:29:10Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 2,
+   "T2": 2,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
-   "T4": 2,
-   "T5": 2
+   "T4": 3,
+   "T5": 3
   }
  },
  "open": [
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "score": 15.7,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "25 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 25,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.1, fourth Gaussian moment"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
+   "score": 19.2,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "46 tokens; 1 binders; cites 0",
+   "features": {
+    "tokens": 46,
+    "binders": 1,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.5, telescoping over a partition"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "score": 25.2,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "49 tokens; 2 binders; cites 1",
+   "features": {
+    "tokens": 49,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.4"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -53,6 +107,24 @@
     "light": true
    },
    "paper": "subgoal of P53.E, \"Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2\""
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "score": 38.7,
+   "tier": "T3",
+   "tierName": "medium",
+   "reason": "79 tokens; 1 binders; cites 1; cites literature/standard",
+   "features": {
+    "tokens": 79,
+    "binders": 1,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": true,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.3, law of `⟨B(t"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit",
@@ -91,26 +163,6 @@
    "paper": "subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B"
   },
   {
-   "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
-   "score": 52.7,
-   "tier": "T3",
-   "tierName": "medium",
-   "reason": "58 tokens; 2 binders; cites 0; heavy: quadratic variation",
-   "features": {
-    "tokens": 58,
-    "binders": 2,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "quadratic variation"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, quadratic variation, deterministic step"
-  },
-  {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "score": 59.0,
    "tier": "T4",
@@ -127,26 +179,6 @@
     "light": false
    },
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
-   "score": 61.2,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "91 tokens; 4 binders; cites 0; heavy: quadratic variation",
-   "features": {
-    "tokens": 91,
-    "binders": 4,
-    "uses": 0,
-    "deep": 0,
-    "heavy": [
-     "quadratic variation"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
@@ -189,16 +221,54 @@
  ],
  "blocked": [
   {
-   "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "score": 60.0,
+   "id": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "score": 20.5,
+   "tier": "T2",
+   "tierName": "easy",
+   "reason": "30 tokens; 1 binders; cites 1",
+   "features": {
+    "tokens": 30,
+    "binders": 1,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.2, variance of a squared centred Gaussian"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
+   "score": 56.7,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "36 tokens; 1 binders; cites 2; 3 more unfinished underneath; heavy: quadratic variation",
+   "reason": "58 tokens; 2 binders; cites 1; heavy: quadratic variation",
+   "features": {
+    "tokens": 58,
+    "binders": 2,
+    "uses": 1,
+    "deep": 0,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, quadratic variation, deterministic step"
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
+   "score": 67.5,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "36 tokens; 1 binders; cites 2; 8 more unfinished underneath; heavy: quadratic variation",
    "features": {
     "tokens": 36,
     "binders": 1,
     "uses": 2,
-    "deep": 3,
+    "deep": 8,
     "heavy": [
      "quadratic variation"
     ],
@@ -210,15 +280,15 @@
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-   "score": 67.3,
+   "score": 74.8,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli",
+   "reason": "50 tokens; 2 binders; cites 4; 5 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
    "features": {
     "tokens": 50,
     "binders": 2,
     "uses": 4,
-    "deep": 0,
+    "deep": 5,
     "heavy": [
      "quadratic variation",
      "Borel–Cantelli"
@@ -230,16 +300,36 @@
    "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "score": 78.7,
+   "tier": "T5",
+   "tierName": "major theorem",
+   "reason": "91 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: quadratic variation",
+   "features": {
+    "tokens": 91,
+    "binders": 4,
+    "uses": 4,
+    "deep": 1,
+    "heavy": [
+     "quadratic variation"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, quadratic variation of Brownian paths, variance step"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 5,
+    "deep": 10,
     "heavy": [
      "Itô integral"
     ],

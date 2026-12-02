@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T00:25:27Z",
+ "updated": "2026-12-02T00:29:10Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 13,
+ "sorryCount": 18,
  "counts": {
-  "open": 9,
-  "blocked": 5,
+  "open": 11,
+  "blocked": 8,
   "provisional": 1,
   "done": 1375
  },
@@ -15,8 +15,8 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 9,
-  "blocked": 4,
+  "open": 11,
+  "blocked": 7,
   "provisional": 0,
   "done": 1276
  },
@@ -28906,14 +28906,19 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 13,
+   "sorryCount": 18,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
+    "integral_pow_four_gaussianReal",
+    "integral_sq_sub_sq_gaussianReal",
+    "hasLaw_inner_increment",
+    "sum_sq_gap_le",
     "lintegral_discreteQV_sub_sq_le",
+    "sum_telescope",
     "abs_sum_cells_sub_le",
     "tendsto_forall_of_rat",
     "ae_tendsto_discreteQV_inner",
@@ -28923,7 +28928,7 @@
     "proposition_5_3_proof"
    ],
    "declKinds": {
-    "theorem": 14
+    "theorem": 19
    },
    "paperGoal": false,
    "verified": false,
@@ -28934,10 +28939,15 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
+    "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+    "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -28957,9 +28967,14 @@
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
+    "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+    "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -28967,7 +28982,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "13 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, lintegral_discreteQV_sub_sq_le, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "18 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, integral_pow_four_gaussianReal, integral_sq_sub_sq_gaussianReal, hasLaw_inner_increment, sum_sq_gap_le, lintegral_discreteQV_sub_sq_le, sum_telescope, abs_sum_cells_sub_le, tendsto_forall_of_rat, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -28995,8 +29010,9 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
+    "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
     "Main.Proposition53Proof",
     "Main.Theorem51",
     "Main.Theorem52",
@@ -29005,17 +29021,19 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Proposition53Assembly::proposition_5_3.sum_telescope"
+   ],
    "detail": "sorry: proposition_5_3.abs_sum_cells_sub_le — subgoal of P53.E, quadratic variation, deterministic step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 52.7,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "58 tokens; 2 binders; cites 0; heavy: quadratic variation",
+    "score": 56.7,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "58 tokens; 2 binders; cites 1; heavy: quadratic variation",
     "features": {
      "tokens": 58,
      "binders": 2,
-     "uses": 0,
+     "uses": 1,
      "deep": 0,
      "heavy": [
       "quadratic variation"
@@ -29069,15 +29087,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 60.0,
+    "score": 67.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; 3 more unfinished underneath; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; 8 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 3,
+     "deep": 8,
      "heavy": [
       "quadratic variation"
      ],
@@ -29134,15 +29152,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.3,
+    "score": 74.8,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli",
+    "reason": "50 tokens; 2 binders; cites 4; 5 more unfinished underneath; heavy: quadratic variation, Borel–Cantelli",
     "features": {
      "tokens": 50,
      "binders": 2,
      "uses": 4,
-     "deep": 0,
+     "deep": 5,
      "heavy": [
       "quadratic variation",
       "Borel–Cantelli"
@@ -29214,6 +29232,175 @@
    }
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "label": "hasLaw_inner_increment",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.3, law of `⟨B(t",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.hasLaw_inner_increment"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.3, law of `⟨B(t) - B(s), a⟩`): under `ℙ_x`, for `0 ≤ s < t ≤ T`, `⟨B(t) - B(s), a⟩ ∼ N(0, |a|² (t - s))` (Lemma A.1's `(t - s)^{-1/2}(B(t) - B(s)) ∼ N(0, I_d)` and the image of the standard Gaussian under `⟨·, a⟩`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Appendix.LemmaA1::lemma_A_1.hasLaw_increment",
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [],
+   "detail": "sorry: proposition_5_3.hasLaw_inner_increment — subgoal of P53.E, QV.3, law of `⟨B(t (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 38.7,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "79 tokens; 1 binders; cites 1; cites literature/standard",
+    "features": {
+     "tokens": 79,
+     "binders": 1,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": true,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "label": "integral_pow_four_gaussianReal",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.1, fourth Gaussian moment",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.integral_pow_four_gaussianReal"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.1, fourth Gaussian moment): `∫ x⁴ dN(0, v) = 3 v²` (the fourth derivative at `0` of the moment generating function `exp(v t² / 2)`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [],
+   "detail": "sorry: proposition_5_3.integral_pow_four_gaussianReal — subgoal of P53.E, QV.1, fourth Gaussian moment (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 15.7,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "25 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 25,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "label": "integral_sq_sub_sq_gaussianReal",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.2, variance of a squared centred Gaussian",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.integral_sq_sub_sq_gaussianReal"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.2, variance of a squared centred Gaussian): `∫ (x² - v)² dN(0, v) = 2 v²` (from `E x² = v`, `E x⁴ = 3 v²`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "blocked",
+   "deps": [
+    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [
+    "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal"
+   ],
+   "detail": "sorry: proposition_5_3.integral_sq_sub_sq_gaussianReal — subgoal of P53.E, QV.2, variance of a squared centred Gaussian (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 20.5,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "30 tokens; 1 binders; cites 1",
+    "features": {
+     "tokens": 30,
+     "binders": 1,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "label": "lintegral_discreteQV_sub_sq_le",
    "kind": "subgoal",
@@ -29239,8 +29426,12 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "blocked",
    "deps": [
+    "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
+    "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
     "Main.Proposition53Proof",
     "Main.Theorem51",
     "Main.Theorem52",
@@ -29249,18 +29440,22 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [],
+   "blockers": [
+    "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+    "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+    "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
+   ],
    "detail": "sorry: proposition_5_3.lintegral_discreteQV_sub_sq_le — subgoal of P53.E, quadratic variation of Brownian paths, variance step (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 61.2,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "91 tokens; 4 binders; cites 0; heavy: quadratic variation",
+    "score": 78.7,
+    "tier": "T5",
+    "tierName": "major theorem",
+    "reason": "91 tokens; 4 binders; cites 4; 1 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 91,
      "binders": 4,
-     "uses": 0,
-     "deep": 0,
+     "uses": 4,
+     "deep": 1,
      "heavy": [
       "quadratic variation"
      ],
@@ -29432,17 +29627,128 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 5 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 10 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 5,
+     "deep": 10,
      "heavy": [
       "Itô integral"
      ],
      "cite": false,
      "assembly": true,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "label": "sum_sq_gap_le",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.4",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.sum_sq_gap_le"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.4): `∑_{t_{i+1} ≤ t} Δt_i² ≤ |π| T`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Basic.Partition::Partition.sum_gap",
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [],
+   "detail": "sorry: proposition_5_3.sum_sq_gap_le — subgoal of P53.E, QV.4 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 25.2,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "49 tokens; 2 binders; cites 1",
+    "features": {
+     "tokens": 49,
+     "binders": 2,
+     "uses": 1,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
+   "label": "sum_telescope",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.5, telescoping over a partition",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.sum_telescope"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.5, telescoping over a partition): `∑_i (φ(t_{i+1}) - φ(t_i)) = φ(T) - φ(0)`.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [],
+   "detail": "sorry: proposition_5_3.sum_telescope — subgoal of P53.E, QV.5, telescoping over a partition (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 19.2,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "46 tokens; 1 binders; cites 0",
+    "features": {
+     "tokens": 46,
+     "binders": 1,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
      "light": false
     }
    }
@@ -51881,6 +52187,11 @@
    "kind": "uses"
   },
   {
+   "from": "Appendix.LemmaA1::lemma_A_1.hasLaw_increment",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "uses"
+  },
+  {
    "from": "Appendix.LemmaA1::lemma_A_1.hasLaw_sum_smul_basisVec",
    "to": "Appendix.LemmaA1",
    "kind": "subgoal"
@@ -51889,6 +52200,11 @@
    "from": "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
    "to": "Appendix.LemmaA1",
    "kind": "subgoal"
+  },
+  {
+   "from": "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "kind": "uses"
   },
   {
    "from": "Appendix.LemmaA1::lemma_A_1.iIndepFun_map_of_comp",
@@ -54414,6 +54730,11 @@
    "from": "Basic.Partition::Partition.sum_gap",
    "to": "Basic.Partition",
    "kind": "subgoal"
+  },
+  {
+   "from": "Basic.Partition::Partition.sum_gap",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "uses"
   },
   {
    "from": "Basic.Partition::Partition.t_mem",
@@ -77101,6 +77422,36 @@
    "kind": "uses"
   },
   {
+   "from": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "kind": "uses"
+  },
+  {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
@@ -77139,6 +77490,26 @@
    "from": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "to": "Main.Proposition53Assembly",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
+   "to": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
+   "kind": "uses"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
@@ -77227,6 +77598,21 @@
   },
   {
    "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -77243,6 +77629,16 @@
   {
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -81287,6 +81683,21 @@
   },
   {
    "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -81303,6 +81714,16 @@
   {
    "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -82182,6 +82603,21 @@
   },
   {
    "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -82198,6 +82634,16 @@
   {
    "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -84477,6 +84923,21 @@
   },
   {
    "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -84493,6 +84954,16 @@
   {
    "from": "Main.WeakCovariation",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -84637,6 +85108,21 @@
   },
   {
    "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -84653,6 +85139,16 @@
   {
    "from": "Main.WeakPathwiseIntegral",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -90152,6 +90648,21 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -90168,6 +90679,16 @@
   {
    "from": "Sobolev.IsLebesguePoint",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -97312,6 +97833,21 @@
   },
   {
    "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
    "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "kind": "hard"
   },
@@ -97328,6 +97864,16 @@
   {
    "from": "Sobolev.PreciseRepresentative",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
    "kind": "hard"
   },
   {
@@ -111178,6 +111724,18 @@
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
   },
   {
+   "from": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+  },
+  {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
   },
@@ -111192,6 +111750,14 @@
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "to": "Main.Proposition53Assembly"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
+   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
+   "to": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
@@ -111219,15 +111785,15 @@
   },
   {
    "from": "Main.Proposition53Proof",
-   "to": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le"
-  },
-  {
-   "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J"
   },
   {
    "from": "Main.Proposition53Proof",
-   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal"
   },
   {
    "from": "Main.Proposition53Proof",
@@ -111236,6 +111802,14 @@
   {
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope"
   },
   {
    "from": "Main.Proposition53Proof",
@@ -112775,15 +113349,15 @@
   },
   {
    "from": "Main.Theorem51",
-   "to": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le"
-  },
-  {
-   "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J"
   },
   {
    "from": "Main.Theorem51",
-   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal"
   },
   {
    "from": "Main.Theorem51",
@@ -112792,6 +113366,14 @@
   {
    "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope"
   },
   {
    "from": "Main.Theorem51",
@@ -112947,15 +113529,15 @@
   },
   {
    "from": "Main.Theorem52",
-   "to": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le"
-  },
-  {
-   "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J"
   },
   {
    "from": "Main.Theorem52",
-   "to": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le"
+   "to": "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal"
   },
   {
    "from": "Main.Theorem52",
@@ -112964,6 +113546,14 @@
   {
    "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.sum_telescope"
   },
   {
    "from": "Main.Theorem52",
@@ -117464,18 +118054,18 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
-   "T2": 1,
+   "T1": 2,
+   "T2": 2,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 0
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 0,
-   "T4": 2,
-   "T5": 2
+   "T4": 3,
+   "T5": 3
   }
  }
 }
