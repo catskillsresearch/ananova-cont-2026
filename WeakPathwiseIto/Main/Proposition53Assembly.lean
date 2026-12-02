@@ -106,7 +106,18 @@ theorem eLpNorm_mollify_sub_lt_top {f : Rd d → ℝ} (hf : MemLp f 2 volume) {�
     (hψc : Continuous ψ) (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∫ x, ψ x = 1) {r : ℝ}
     (hψs : Function.support ψ ⊆ Metric.ball 0 r) :
     eLpNorm (fun x => (∫ y, ψ (x - y) • f y) - f x) 2 volume < ∞ := by
-  sorry
+  have hf' : MemLp f (ENNReal.ofReal 2) volume := by simpa using hf
+  have := theorem_5_2.eLpNorm_mollify_sub_le (by norm_num : (1 : ℝ) ≤ 2) hf' hψc hψ0 hψ1 hψs
+  rw [show (ENNReal.ofReal 2) = 2 by simp] at this
+  refine this.trans_lt ?_
+  refine lt_of_le_of_lt (iSup₂_le fun z _ => ?_ : _ ≤ eLpNorm f 2 volume + eLpNorm f 2 volume)
+    (ENNReal.add_lt_top.2 ⟨hf.eLpNorm_lt_top, hf.eLpNorm_lt_top⟩)
+  refine (eLpNorm_sub_le (f := fun x => f (x - z)) (g := f) (p := 2) (μ := volume)
+    (by norm_num)).trans_eq ?_
+  have := eLpNorm_comp_measurePreserving (p := 2) hf.aestronglyMeasurable
+    (measurePreserving_sub_right volume z)
+  rw [← this]; rfl
+
 
 /-- **Subgoal** (P53.E, G.6): `x ↦ ∫ h(z) ψ(x - z) dz` is continuous for `h ∈ L¹_loc`, `ψ ∈ C_c`. -/
 theorem continuous_mollify {h : Rd d → ℝ} (hh : LocallyIntegrable h) {ψ : Rd d → ℝ}
