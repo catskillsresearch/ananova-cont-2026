@@ -46,7 +46,11 @@ vendor/formal-mathfin   (lean_lib MathFin, srcDir = "vendor/formal-mathfin", glo
   checked:  #print axioms MathFin.ito_formula_unrestricted and
             MathFin.ItoFormulaAdapted.tendstoInMeasure_riemannStieltjes_itoIntegral:
             [propext, Classical.choice, Quot.sound].
-  used by:  nothing yet (Proposition 5.3 plan pending approval).
+  used by:  nothing. Inspected as a candidate Itô integral for Proposition 5.3;
+            not imported by WeakPathwiseIto/ or any compared theorem. The proved
+            proposition uses the project-local d-dimensional L²_loc integral in
+            Main/IsLocalItoIntegral.lean and the related Main/IsItoIntegral.lean,
+            Main/IsL2ItoIntegral.lean, Main/ItoL2Theory.lean, Main/ItoRiemannSum.lean.
 
 vendor/palomar-policy     (not Lean; editorial policy snapshot)
   origin:   https://github.com/PalomarRegistry/PalomarPolicy

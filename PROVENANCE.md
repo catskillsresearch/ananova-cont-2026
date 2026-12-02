@@ -52,7 +52,13 @@ Apache-2.0, F. van Doorn et al. and contributors) is a Lake git dependency, not 
 formal-mathfin (an earlier xodarev2026 copy at `c47908e` was never imported and was removed on
 2026-11-27) is vendored again, unchanged, as `vendor/formal-mathfin/` at upstream `9f1c0ab`
 (import closure of `MathFin/Probability/Brownian/Ito`, 94 modules, Apache-2.0; see
-`vendor/FROZEN.txt`), as the base for the Itô integral needed by Proposition 5.3.
+`vendor/FROZEN.txt`), for inspection only. It is not imported by `WeakPathwiseIto/`, by
+`WeakPathwiseItoComparator/`, or by any compared theorem. Its integral is scalar (one real
+Brownian motion) and does not match the paper's d-dimensional L²_loc integral of ∇F(B).
+Proposition 5.3 therefore uses a completed project-local implementation: elementary and L²
+integrals in `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean` and `Main/ItoL2Theory.lean`,
+localized by exit times τ_R as in the paper, in `Main/IsLocalItoIntegral.lean` (with supporting
+Riemann sums in `Main/ItoRiemannSum.lean`).
 
 ### Where vendored and upstream code is used
 
@@ -61,7 +67,8 @@ formal-mathfin (an earlier xodarev2026 copy at `c47908e` was never imported and 
 | Brownian motion predicate in `CanonicalWienerSpace.IsLaw` | Mathlib `ProbabilityTheory.IsBrownianReal` (upstreamed from RemyDegenne/brownian-motion) | imported from Mathlib |
 | Proof of `CanonicalWienerSpace.exists_isLaw` (`Bessel/WienerLawExists.lean`) | `vendor/brownian-motion`: `ProbabilityTheory.brownian`, `gaussianLimit`, `isBrownianReal_brownian`, `continuous_brownian`, `measurable_brownian` | imported unchanged by the library (`Solution.lean`); the Mathlib-only Challenge does not need it |
 | Hardy–Littlewood maximal theorem (`Sobolev/HardyLittlewood.lean`) | Carleson project `Carleson/ToMathlib/HardyLittlewood.lean` @ `f7487cc` | imported unchanged (Lake dependency); our file only bridges the paper's `M_1` to `globalMaximalFunction` |
-| Itô integral (planned, Proposition 5.3) | `vendor/formal-mathfin` @ `9f1c0ab`: one-dimensional L² Itô integral (`ItoIntegralCLM`), isometry, continuous modification, Itô formula | vendored unchanged (lean_lib `MathFin`); not yet imported. It is scalar (one Brownian motion); Proposition 5.3 needs a d-dimensional integral of an `L²_loc` integrand, to be built on it in the main body |
+| Itô integral used by Proposition 5.3 (complete) | project-local `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean`, `Main/ItoL2Theory.lean`, `Main/IsLocalItoIntegral.lean`, `Main/ItoRiemannSum.lean` | written for this formalization: a d-dimensional L²_loc integral, localized by exit times τ_R as in the paper. No import of `MathFin`. |
+| Vendored formal-mathfin Itô integral | `vendor/formal-mathfin` @ `9f1c0ab`: one-dimensional L² Itô integral (`ItoIntegralCLM`), isometry, continuous modification, Itô formula | vendored unchanged (lean_lib `MathFin`); still a default `lake` target, but not imported anywhere in `WeakPathwiseIto/` or the Challenge/Solution. Inspected and unused, because it is scalar and does not match the paper. |
 
 ## Borrowed unchanged tooling (kept at the path the tooling requires)
 

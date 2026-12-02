@@ -23,5 +23,7 @@
   the strict closure check `scripts/compare_challenge_solution_strict.sh`),
   `python3 scripts/check_module_name_clash.py`, and the full toolkit
   `bash scripts/palomar_preflight.sh --mechanical-only`.
-* Blueprint stage: the library proofs are `sorry`, so Palomar mechanical verification
-  (no `sorry` in Solution's closure) is expected to fail until the holes are closed.
+* The `WeakPathwiseIto/` library is complete and sorry-free. The only `sorry`s in the
+  repository are the intended statement stubs in the Challenge. Palomar mechanical
+  verification (no `sorry`/`admit` in the Solution closure; standard axioms only) has
+  already accepted Challenge vs Solution.

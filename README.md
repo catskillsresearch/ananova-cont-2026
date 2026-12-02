@@ -59,7 +59,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Writeup
 
-[`Writeup/`](Writeup/) is compiled to [`WeakPathwiseIto.pdf`](WeakPathwiseIto.pdf) by
+The informal proof account is the writeup [`WeakPathwiseIto.pdf`](WeakPathwiseIto.pdf),
+built from the Markdown sources in [`Writeup/`](Writeup/) by
 
 ```bash
 bash scripts/build_pdf.sh

@@ -36,9 +36,10 @@ srcDir = "vendor/brownian-motion"
 # rather than editing upstream files.
 leanOptions = { linter.all = false }
 
-# formal-mathfin (Itô integral for Brownian motion, Apache-2.0): verbatim copy of the import
-# closure of MathFin/Probability/Brownian/Ito at formal-applied-math/formal-mathfin 9f1c0ab
+# formal-mathfin (Apache-2.0): verbatim copy of the import closure of
+# MathFin/Probability/Brownian/Ito at formal-applied-math/formal-mathfin 9f1c0ab
 # (see vendor/FROZEN.txt). Built on the same brownian-motion revision we vendor (497e5e2).
+# Vendored for inspection only; not imported by WeakPathwiseIto or the compared theorems.
 [[lean_lib]]
 name = "MathFin"
 srcDir = "vendor/formal-mathfin"
