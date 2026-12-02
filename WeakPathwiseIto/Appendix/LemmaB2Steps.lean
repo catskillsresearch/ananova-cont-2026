@@ -1142,7 +1142,11 @@ theorem riemannSum_sub_integral_eq (Q : Partition T) {g : ℝ → ℝ} (hg : Int
 theorem tendsto_primitive_zero {G : ℝ → ℝ} (hG : Integrable G) {s : ℕ → ℝ}
     (hs : Tendsto s atTop (𝓝 0)) :
     Tendsto (fun n => ∫ t in (0 : ℝ)..s n, G t) atTop (𝓝 0) := by
-  sorry
+  have hc := intervalIntegral.continuous_primitive (μ := volume) (f := G)
+    (fun a b => hG.intervalIntegrable) 0
+  have := (hc.tendsto 0).comp hs
+  simp only [intervalIntegral.integral_same] at this
+  exact this
 
 /-- **Subgoal** (Lemma B.2, R.6; the first interval): for `g ≥ 0` in `L¹(0, T]`,
 `|∫_0^{t_1} (g(0) - g(t)) dt| ≤ g(0) |π| + ∫_0^{|π|} 1_{(0,T]} g`. -/

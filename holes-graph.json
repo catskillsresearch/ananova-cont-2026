@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:10:00Z",
+ "updated": "2026-12-02T00:10:41Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 20,
+ "sorryCount": 19,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 9,
   "provisional": 4,
-  "done": 1360
+  "done": 1361
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 96
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 7,
   "provisional": 1,
-  "done": 1264
+  "done": 1265
  },
  "untagged": [],
  "legend": {
@@ -1657,9 +1657,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 7,
+   "sorryCount": 6,
    "holes": [
-    "tendsto_primitive_zero",
     "abs_first_interval_le",
     "exists_polar_lintegral_G_lt_top",
     "measurable_indicator_An",
@@ -1733,10 +1732,9 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum",
     "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An",
-    "Appendix.LemmaB2Steps::lemma_B_2.proof",
-    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
+    "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "7 sorry: tendsto_primitive_zero, abs_first_interval_le, exists_polar_lintegral_G_lt_top, measurable_indicator_An, ae_tendsto_An_zero, exists_polar_tendsto_riemannSum, proof"
+   "detail": "6 sorry: abs_first_interval_le, exists_polar_lintegral_G_lt_top, measurable_indicator_An, ae_tendsto_An_zero, exists_polar_tendsto_riemannSum, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
@@ -2205,8 +2203,7 @@
    "blockers": [
     "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
     "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero",
-    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top",
-    "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero"
+    "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top"
    ],
    "detail": "sorry: lemma_B_2.exists_polar_tendsto_riemannSum — subgoal of Lemma B.2, convergence of the Riemann sums (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -3008,15 +3005,15 @@
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 92.5,
+    "score": 91.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "206 tokens; 13 binders; cites 7; 5 more unfinished underneath; assembly step",
+    "reason": "206 tokens; 13 binders; cites 7; 4 more unfinished underneath; assembly step",
     "features": {
      "tokens": 206,
      "binders": 13,
      "uses": 7,
-     "deep": 5,
+     "deep": 4,
      "heavy": [],
      "cite": false,
      "assembly": true,
@@ -3214,10 +3211,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.tendsto_primitive_zero"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -3226,11 +3221,10 @@
    "doc": "**Subgoal** (Lemma B.2, R.5; continuity of the primitive): for `G ∈ L¹(ℝ)` and `s_n → 0`, `∫_0^{s_n} G → 0`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -3240,23 +3234,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.tendsto_primitive_zero — subgoal of Lemma B.2, R.5; continuity of the primitive (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 22.7,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "58 tokens; 2 binders; cites 0",
-    "features": {
-     "tokens": 58,
-     "binders": 2,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.tendsto_primitive_zero — subgoal of Lemma B.2, R.5; continuity of the primitive (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le",
@@ -117308,7 +117286,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 4,
+   "T2": 3,
    "T3": 5,
    "T4": 4,
    "T5": 0
