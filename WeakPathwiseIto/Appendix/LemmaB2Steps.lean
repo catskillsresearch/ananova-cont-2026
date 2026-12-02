@@ -1450,8 +1450,11 @@ theorem lintegral_path_tsum_eq (hT : 0 ≤ T) {g : ℕ → Rd d → ℝ≥0∞} 
     (ω : CanonicalWienerSpace d T) :
     ∫⁻ t in Ioc 0 T, ∑' k, g k (CanonicalWienerSpace.path ω t) =
       ∑' k, ∫⁻ t in Ioc 0 T, g k (CanonicalWienerSpace.path ω t) := by
-  have := @brownianHitting.measurable_B_uncurry
-  sorry
+  have hp : Measurable fun t : ℝ => CanonicalWienerSpace.path ω t :=
+    (brownianHitting.measurable_B_uncurry (d := d) hT).comp
+      (measurable_id.prodMk measurable_const)
+  exact lintegral_tsum fun k => ((hg k).comp hp).aemeasurable
+
 
 /-- **Subgoal** (Lemma B.2, S.3, `limsup_n ‖h‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h(B)`): from
 `‖h‖_{n,1,B} ≤ (1 + M_1) L_n(h) + |π_n| h(B(T))`, `L_n(h) → ∫_0^T h(B)` and `|π_n| → 0`. -/
