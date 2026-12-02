@@ -198,8 +198,61 @@ theorem sum_telescope (π : Partition T) (φ : ℝ → ℝ) :
 cover `[0, t]` up to one cell, `|∑_{t_{i+1} ≤ t} Δt - t| ≤ |π|`. -/
 theorem abs_sum_cells_sub_le (π : Partition T) {t : ℝ} (ht : t ∈ Icc 0 T) :
     |∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i) - t| ≤ π.mesh := by
-  have := @sum_telescope
-  sorry
+  have htel := sum_telescope π (fun s => min s t)
+  simp only [min_eq_right ht.2, min_eq_left ht.1] at htel
+  rw [sub_zero, ← Finset.sum_filter_add_sum_filter_not Finset.univ
+    (fun i => π.right i ≤ t)] at htel
+  have hin : ∀ i ∈ Finset.univ.filter (fun i => π.right i ≤ t),
+      min (π.right i) t - min (π.left i) t = π.right i - π.left i := fun i hi => by
+    have hr := (Finset.mem_filter.1 hi).2
+    rw [min_eq_left hr, min_eq_left ((π.left_lt_right i).le.trans hr)]
+  rw [Finset.sum_congr rfl hin] at htel
+  set S := ∑ i ∈ Finset.univ.filter (fun i => π.right i ≤ t), (π.right i - π.left i)
+  set c : Fin π.m → ℝ := fun i => min (π.right i) t - min (π.left i) t with hc
+  have hc0 : ∀ i, 0 ≤ c i := fun i => sub_nonneg.2 (min_le_min_right _ (π.left_lt_right i).le)
+  have hcle : ∀ i, c i ≤ π.mesh := fun i => by
+    refine le_trans ?_ (π.gap_le_mesh i)
+    simp only [hc]
+    rcases le_total (π.right i) t with h | h
+    · rw [min_eq_left h, min_eq_left ((π.left_lt_right i).le.trans h)]
+    · rw [min_eq_right h]
+      rcases le_total (π.left i) t with h' | h'
+      · rw [min_eq_left h']; linarith
+      · rw [min_eq_right h']; linarith [π.left_lt_right i]
+  -- at most one cell with `right > t` has `c > 0`
+  have huniq : ∀ i ∈ Finset.univ.filter (fun i => ¬ π.right i ≤ t),
+      ∀ j ∈ Finset.univ.filter (fun i => ¬ π.right i ≤ t), 0 < c i → 0 < c j → i = j := by
+    intro i hi j hj hci hcj
+    have hri := not_le.1 (Finset.mem_filter.1 hi).2
+    have hrj := not_le.1 (Finset.mem_filter.1 hj).2
+    have hli : π.left i < t := by
+      by_contra hh; rw [not_lt] at hh
+      simp only [hc, min_eq_right hri.le, min_eq_right hh, sub_self] at hci; exact lt_irrefl _ hci
+    have hlj : π.left j < t := by
+      by_contra hh; rw [not_lt] at hh
+      simp only [hc, min_eq_right hrj.le, min_eq_right hh, sub_self] at hcj; exact lt_irrefl _ hcj
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · have : π.right i ≤ π.left j := π.strictMono.monotone (by
+        rw [Fin.le_def]; simp; omega)
+      linarith
+    · have : π.right j ≤ π.left i := π.strictMono.monotone (by
+        rw [Fin.le_def]; simp; omega)
+      linarith
+  set R := ∑ i ∈ Finset.univ.filter (fun i => ¬ π.right i ≤ t), c i
+  have hR0 : 0 ≤ R := Finset.sum_nonneg fun i _ => hc0 i
+  have hRle : R ≤ π.mesh := by
+    by_cases hex : ∃ i ∈ Finset.univ.filter (fun i => ¬ π.right i ≤ t), 0 < c i
+    · obtain ⟨i, hi, hci⟩ := hex
+      rw [show R = c i from Finset.sum_eq_single_of_mem i hi fun j hj hji => by
+        by_contra hne
+        exact hji (huniq j hj i hi (lt_of_le_of_ne (hc0 j) (Ne.symm hne)) hci)]
+      exact hcle i
+    · simp only [not_exists, not_and, not_lt] at hex
+      rw [show R = 0 from Finset.sum_eq_zero fun i hi => le_antisymm (hex i hi) (hc0 i)]
+      exact π.mesh_nonneg
+  rw [abs_le]; constructor <;> linarith
+
 
 /-- **Subgoal** (P53.E, quadratic variation, from rational times to all times): monotone
 functions converging at the rationals of `[0, T]` and at `T` to a continuous limit converge at every
