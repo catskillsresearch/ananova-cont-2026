@@ -679,6 +679,167 @@ def cleanup_abstract_latex(latex: str) -> str:
     return latex
 
 
+
+# Unicode that survives pandoc in the narrative (docstrings, paraphrases).
+# Listings are in separate files and go through leanbox literate; this map is
+# for the article body only.
+_COMBINING_MACRO = {"\u0302": r"\hat", "\u0303": r"\tilde", "\u0304": r"\bar"}
+
+_UNICODE_TEX: dict[str, str] = {
+    "‖": r"\Vert ",
+    "ₑ": r"\textsubscript{e}",
+    "²": r"\textsuperscript{2}",
+    "³": r"\textsuperscript{3}",
+    "⁴": r"\textsuperscript{4}",
+    "ρ": r"\rho ",
+    "η": r"\eta ",
+    "υ": r"\upsilon ",
+    "Ι": r"\mathrm{I}",
+    "•": r"\textbullet{}",
+    "⋆": r"\star ",
+    "⟪": r"\langle\!\langle ",
+    "⟫": r"\rangle\!\rangle ",
+    "∇": r"\nabla ",
+    "ᵐ": r"\textsuperscript{m}",
+    "ᶜ": r"\textsuperscript{c}",
+    "ᶠ": r"\textsuperscript{f}",
+    "ℓ": r"\ell ",
+    "ℙ": r"\mathbb{P}",
+    "⋃": r"\bigcup ",
+    "ô": r"\^{o}",
+    "⨍": r"\fint ",
+    "⁰": r"\textsuperscript{0}",
+    "½": r"1/2",
+    "⋯": r"\cdots ",
+    "ł": r"\l{}",
+    "Ł": r"\L{}",
+    "ₗ": r"\textsubscript{l}",
+    "ó": r"\'{o}",
+    "Ξ": r"\Xi ",
+    "“": "``",
+    "”": "''",
+    "’": "'",
+    "⇀": r"\rightharpoonup ",
+    "≲": r"\lesssim ",
+    "Λ": r"\Lambda ",
+    "⌈": r"\lceil ",
+    "⌉": r"\rceil ",
+    "⌊": r"\lfloor ",
+    "⌋": r"\rfloor ",
+    "é": r"\'{e}",
+    "ï": r"\"{\i}",
+    "ĝ": r"\^{g}",
+    "≡": r"\equiv ",
+    "ℚ": r"\mathbb{Q}",
+    "±": r"\pm ",
+    "ŵ": r"\^{w}",
+    "ĥ": r"\^{h}",
+    "∙": r"\bullet ",
+    "ᗮ": r"\ensuremath{^{\perp}}",
+    "û": r"\^{u}",
+    "ŷ": r"\^{y}",
+    "₄": r"\textsubscript{4}",
+    "₅": r"\textsubscript{5}",
+    "₆": r"\textsubscript{6}",
+    "₇": r"\textsubscript{7}",
+    "₈": r"\textsubscript{8}",
+    "₉": r"\textsubscript{9}",
+    "∖": r"\setminus ",
+    "Π": r"\Pi ",
+    "⊂": r"\subset ",
+    "⊃": r"\supset ",
+    "⊄": r"\not\subset ",
+    "⊈": r"\not\subseteq ",
+    "⊅": r"\not\supset ",
+    "⊉": r"\not\supseteq ",
+    "∌": r"\not\ni ",
+    "⦃": r"\{",
+    "⦄": r"\}",
+    "ℵ": r"\aleph ",
+    "∆": r"\Delta ",
+    "⊞": r"\boxplus ",
+    "⬝": r"\cdot ",
+    "†": r"\dagger ",
+    "⌞": r"\llcorner ",
+    "⌟": r"\lrcorner ",
+    "⌜": r"\ulcorner ",
+    "⌝": r"\urcorner ",
+    "⨁": r"\bigoplus ",
+    "⊙": r"\odot ",
+    "⊖": r"\ominus ",
+    "⊛": r"\circledast ",
+    "ℳ": r"\mathcal{M}",
+    "ℛ": r"\mathcal{R}",
+    "ℱ": r"\mathcal{F}",
+    "𝒟": r"\mathcal{D}",
+    "𝔐": r"\mathfrak{M}",
+    "𝔻": r"\mathbb{D}",
+    "°": r"\textdegree{}",
+    "ﬁ": "fi",
+    "‹": "<",
+    "›": ">",
+    "≻": r"\succ ",
+    "≼": r"\preccurlyeq ",
+    "∣": r"\mid ",
+    "⇐": r"\Leftarrow ",
+    "𝓝": r"\mathcal{N}",
+    "𝓛": r"\mathcal{L}",
+    "𝓔": r"\mathcal{E}",
+    "𝔼": r"\mathbb{E}",
+    "𝓦": r"\mathcal{W}",
+    "𝓑": r"\mathcal{B}",
+    "𝓗": r"\mathcal{H}",
+    "𝓢": r"\mathcal{S}",
+    "𝔅": r"\mathfrak{B}",
+    "𝓜": r"\mathcal{M}",
+    "𝒢": r"\mathcal{G}",
+    "𝒵": r"\mathcal{Z}",
+    "𝕜": r"\mathbb{k}",
+}
+
+# Script / fraktur / blackboard capitals by code point fallbacks already listed.
+
+
+def replace_body_unicode(text: str) -> str:
+    """Replace residual Unicode in pandoc LaTeX with pdfLaTeX macros."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    textish = (
+        "\\text",
+        "\\l{",
+        "\\L{",
+        "\\l{}",
+        "\\L{}",
+        "\\'",
+        '\\"',
+        "\\^{",
+    )
+    while i < n:
+        ch = text[i]
+        if i + 1 < n and text[i + 1] in _COMBINING_MACRO and ord(ch) > 32:
+            macro = _COMBINING_MACRO[text[i + 1]]
+            base = _UNICODE_TEX.get(ch, ch if ord(ch) < 128 else ch)
+            if base.startswith("\\"):
+                out.append("\\ensuremath{" + macro + "{" + base.strip() + "}}")
+            else:
+                out.append("\\ensuremath{" + macro + "{" + base + "}}")
+            i += 2
+            continue
+        if ord(ch) < 128:
+            out.append(ch)
+        elif ch in _UNICODE_TEX:
+            rep = _UNICODE_TEX[ch]
+            if rep.startswith("\\") and not rep.startswith(textish):
+                out.append("\\ensuremath{" + rep.strip() + "}")
+            else:
+                out.append(rep)
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 def build_title_page(abstract_latex: str) -> str:
     palomar_latex = f"\\url{{{PALOMAR_URL}}}" if PALOMAR_URL else "TBD"
     return textwrap.dedent(
@@ -752,6 +913,7 @@ def main() -> int:
     latex_body = pandoc_to_latex(body, shift=True)
     latex_body = inject_placeholders(latex_body, placeholders)
     latex_body = cleanup_pandoc_latex(latex_body)
+    latex_body = replace_body_unicode(latex_body)
     latex_body = insert_appendix_command(latex_body)
     # compile_md_tree emits the References heading; append a real BibTeX
     # bibliography there (natbib's bibsection is empty to avoid a second title).
@@ -762,6 +924,7 @@ def main() -> int:
 
     abstract_latex = pandoc_to_latex(github_math_to_tex(abstract_md), shift=False) if abstract_md else ""
     abstract_latex = cleanup_abstract_latex(abstract_latex)
+    abstract_latex = replace_body_unicode(abstract_latex)
 
     preamble = embed_lstlean(PREAMBLE.read_text(encoding="utf-8"))
     # Article chapters are top-level sections. Flush floats before every one,

@@ -188,6 +188,11 @@ def pretty_title(mod: str) -> str:
     return re.sub(r"(?<!^)(?=[A-Z])", " ", mod.split("/")[-1]).strip()
 
 
+def undouble_tex(s: str) -> str:
+    """Paper-box raw strings doubled TeX backslashes; Markdown math wants one."""
+    return s.replace('\\\\', '\\')
+
+
 def format_math(boxes: list[dict]) -> str:
     parts = []
     for b in boxes:
@@ -201,7 +206,7 @@ def format_math(boxes: list[dict]) -> str:
             loc = ref or "paper"
         parts.append(
             f"{GREEN_DIV}\n\n**{SOURCE_LABEL}, {loc} (AI paraphrase)**\n\n"
-            f"{b['text'].strip()}\n\n</div>\n"
+            f"{undouble_tex(b['text']).strip()}\n\n</div>\n"
         )
     return "\n".join(parts)
 
@@ -354,7 +359,7 @@ def write_barrel(sec: str, mods: list[str], titles: dict[str, str]) -> None:
     lines = [f"# {title}", ""]
     blurb = SECTION_BLURBS.get(sec, "")
     if blurb:
-        lines += [blurb.strip(), ""]
+        lines += [undouble_tex(blurb).strip(), ""]
     cap = f"Module dependencies within {title}"
     lines += [
         f'@import "{sec}.svg" {{code_block=false, caption="{cap}"}}',
