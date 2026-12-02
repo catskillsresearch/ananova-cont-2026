@@ -26,7 +26,7 @@ Motion*, draft of May 25 2008, `sources/bmbook.pdf`, pp. 228–230), step by ste
 * MP6: Paley–Zygmund, `P(Z_ε > 0) ≥ (E Z_ε)² / E Z_ε²`;
 * MP7: compactness: a path visiting every `ε`-neighbourhood of `A` hits `A`.
 
-Divergence (of route; MP's theorem does not cover our setting): MP's "transient Brownian motion"
+Divergence (of route; MP's result does not cover our setting): MP's "transient Brownian motion"
 is (1) `d ≥ 3`, `T = ∞`, (2) exponential killing, or (3) exit from a bounded domain, and MP
 explicitly exclude a fixed horizon; their capacity is the Martin capacity. Our setting is a fixed
 horizon `T`, any `d`, and the Bessel capacity `B_{1,2}`. So we keep MP's skeleton and change:

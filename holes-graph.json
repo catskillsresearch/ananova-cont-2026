@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:00:56Z",
+ "updated": "2026-12-02T00:02:08Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
  "sorryCount": 15,
  "counts": {
   "open": 10,
   "blocked": 7,
   "provisional": 4,
-  "done": 1359
+  "done": 1358
  },
  "goalCounts": {
   "open": 0,
@@ -18,11 +18,9 @@
   "open": 10,
   "blocked": 5,
   "provisional": 1,
-  "done": 1263
+  "done": 1262
  },
- "untagged": [
-  "Bessel.SecondMoment::does"
- ],
+ "untagged": [],
  "legend": {
   "open": "All imported modules done — prove / verify next",
   "blocked": "Waiting on unfinished imported modules (subgoals: cites a subgoal that is not done yet)",
@@ -14399,8 +14397,7 @@
     "Bessel.SecondMoment::brownianHitting.measurable_B_uncurry",
     "Bessel.SecondMoment::brownianHitting.measurable_mollified",
     "Bessel.SecondMoment::brownianHitting.measure_visit_pos",
-    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
-    "Bessel.SecondMoment::does"
+    "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
    ],
    "blockers": [],
    "detail": "Verified (builds, no sorry)."
@@ -15213,32 +15210,6 @@
    ],
    "blockers": [],
    "detail": "proved: brownianHitting.setLIntegral_B_eq_heatSemigroup — subgoal of P3.2a; MP4; M4 + M2 (in Bessel.SecondMoment) · axioms: propext, Classical.choice, Quot.sound"
-  },
-  {
-   "id": "Bessel.SecondMoment::does",
-   "label": "does",
-   "kind": "subgoal",
-   "section": "Bessel",
-   "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Bessel.SecondMoment",
-   "parentGoal": "Bessel.SecondMoment",
-   "tagged": false,
-   "file": "WeakPathwiseIto/Bessel/SecondMoment.lean",
-   "sorryCount": 0,
-   "holes": [],
-   "declKinds": {
-    "theorem": 1
-   },
-   "paperGoal": false,
-   "verified": true,
-   "doc": "",
-   "status": "done",
-   "deps": [
-    "Bessel.BesselCapacity",
-    "Bessel.HittingSteps"
-   ],
-   "blockers": [],
-   "detail": "proved: does — subgoal of Bessel.SecondMoment (in Bessel.SecondMoment) [UNTAGGED: add **Subgoal** (…) to its docstring]"
   },
   {
    "id": "Bessel.Theorem26",
@@ -56023,11 +55994,6 @@
   },
   {
    "from": "Bessel.BesselCapacity",
-   "to": "Bessel.SecondMoment::does",
-   "kind": "hard"
-  },
-  {
-   "from": "Bessel.BesselCapacity",
    "to": "Bessel.Theorem29",
    "kind": "hard"
   },
@@ -61332,11 +61298,6 @@
    "kind": "hard"
   },
   {
-   "from": "Bessel.HittingSteps",
-   "to": "Bessel.SecondMoment::does",
-   "kind": "hard"
-  },
-  {
    "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
    "to": "Bessel.HittingSteps",
    "kind": "subgoal"
@@ -65095,11 +65056,6 @@
    "from": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq",
    "kind": "uses"
-  },
-  {
-   "from": "Bessel.SecondMoment::does",
-   "to": "Bessel.SecondMoment",
-   "kind": "subgoal"
   },
   {
    "from": "Bessel.Theorem26",
@@ -105002,10 +104958,6 @@
    "to": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup"
   },
   {
-   "from": "Bessel.HittingSteps",
-   "to": "Bessel.SecondMoment::does"
-  },
-  {
    "from": "Bessel.HittingSteps::brownianHitting.P_eq_map_add",
    "to": "Bessel.HittingSteps::brownianHitting.measurable_lintegral_P"
   },
@@ -106156,10 +106108,6 @@
   {
    "from": "Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup",
    "to": "Bessel.SecondMoment::brownianHitting.lintegral_B_mul_B_eq"
-  },
-  {
-   "from": "Bessel.SecondMoment::does",
-   "to": "Bessel.SecondMoment"
   },
   {
    "from": "Bessel.Theorem26",

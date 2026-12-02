@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:00:56Z  
-**`sorry` occurrences:** 15 · 10 open · 7 blocked · 1359 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 10, 'blocked': 5, 'provisional': 1, 'done': 1263} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:02:08Z  
+**`sorry` occurrences:** 15 · 10 open · 7 blocked · 1358 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 10, 'blocked': 5, 'provisional': 1, 'done': 1262} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -432,7 +432,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.SecondMoment::brownianHitting.measurable_mollified` | subgoal of P3.4b0; measurability | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.measure_visit_pos` | subgoal of P3.7; MP7; P3.3–P3.6, P3.7a–b | 0 |
 | done | `Bessel.SecondMoment::brownianHitting.setLIntegral_B_eq_heatSemigroup` | subgoal of P3.2a; MP4; M4 + M2 | 0 |
-| done | `Bessel.SecondMoment::does` | subgoal of Bessel.SecondMoment (untagged) | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszKernel_sub_le` | subgoal of Theorem 2.6, T2.6g, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.abs_rieszTransform_le_const` | subgoal of Theorem 2.6, T2.8a, our own argument; the paper cites [Ste70] | 0 |
 | done | `Bessel.Theorem26Steps::theorem_2_6.ae_convolutionExistsAt_of_memLp` | subgoal of Theorem 2.6, T1.4b: `K ⋆ F` exists a.e. for `K ∈ L¹`, `F ∈ L^p`, `p ≥ 1`, by Young's inequality `‖ |K| ⋆ |F| ‖_p ≤ ‖K‖_1 ‖F‖_p` | 0 |
