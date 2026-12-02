@@ -279,8 +279,22 @@ theorem lintegral_stopped_sq_lt_top (x₀ : Rd d) {G : Rd d → Rd d} (hGm : Mea
     ∫⁻ ω, (∫⁻ u in Ioc 0 T,
       ‖stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
         ∂CanonicalWienerSpace.P (T := T) x₀ < ∞ := by
-  have := @lintegral_stopped_le_potential
-  sorry
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · have h0 : ∀ v : Rd 0, ‖v‖ₑ = 0 := fun v => by rw [Subsingleton.elim v 0, enorm_zero]
+    simp [h0]
+  obtain ⟨C, hC⟩ := lintegral_stopped_le_potential (T := T) hd x₀ R
+  have hfm : Measurable fun y => ‖G y‖ₑ ^ 2 := hGm.enorm.pow_const 2
+  have hpt : ∀ u (ω : CanonicalWienerSpace d T),
+      ‖stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2
+      = if ENNReal.ofReal u ≤ CanonicalWienerSpace.exitTime R ω
+        then ‖G (CanonicalWienerSpace.path ω u)‖ₑ ^ 2 else 0 := fun u ω => by
+    simp only [stoppedIntegrand]; split_ifs <;> simp
+  simp_rw [hpt]
+  refine (hC _ hfm).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top ?_)
+  rw [← lintegral_indicator measurableSet_ball]
+  refine lt_of_le_of_lt (le_of_eq (lintegral_congr fun x => ?_)) hpot
+  by_cases hx : x ∈ Metric.ball (0 : Rd d) R <;> simp [hx]
+
 
 /-- **Subgoal** (P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B) - ∇F(B)|² ds < ∞`): Tonelli and the potential
 bound with `H_R` and `x₀ ∉ E_R^1`. -/

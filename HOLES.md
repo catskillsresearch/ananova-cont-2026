@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:50:15Z  
-**`sorry` occurrences:** 5 · 4 open · 2 blocked · 1396 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 4, 'blocked': 1, 'provisional': 0, 'done': 1297} · 1 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:52:06Z  
+**`sorry` occurrences:** 4 · 3 open · 2 blocked · 1397 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 3, 'blocked': 1, 'provisional': 0, 'done': 1298} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -816,7 +816,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal` | subgoal of P53.E, QV.1, fourth Gaussian moment | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal` | subgoal of P53.E, QV.2, variance of a squared centred Gaussian | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le` | subgoal of P53.E, quadratic variation of Brownian paths, variance step | 0 |
-| open | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 1 |
+| done | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded` | subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc` | subgoal of P53.E, G.1 | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball` | subgoal of P53.E, G.2 | 0 |
@@ -1442,7 +1442,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` |
-| blocked | `Main.Proposition53Assembly` |  | 5 | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` |
+| blocked | `Main.Proposition53Assembly` |  | 4 | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` |
 | done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |
