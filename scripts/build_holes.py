@@ -107,6 +107,7 @@ VERIFIED: set[str] = {
     "Appendix.LemmaB2Steps",
     "Main.Theorem52",
     "Main.Proposition53Assembly",
+    "Main.Proposition53",
     "Appendix.LemmaB1",
     "Main.Theorem52Steps",
     "Main.Theorem52PathSteps",
