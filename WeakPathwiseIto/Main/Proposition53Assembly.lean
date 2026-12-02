@@ -789,12 +789,41 @@ theorem ae_tendsto_sup_J (x₀ : Rd d) (g : ℕ → Rd d → Rd d) (G : Rd d →
         ∂CanonicalWienerSpace.P (T := T) x₀ < ∞) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀,
       Tendsto (fun m => ⨆ t ∈ Icc 0 T, ‖Jm m t ω - J t ω‖ₑ) atTop (𝓝 0) := by
-  have := @isProgressive_stoppedIntegrand
-  have := @itoL2.exists_continuous_isL2ItoIntegral
-  have := @ae_tendsto_sup_stopped
-  have := @ae_stopped_eq_sub
-  have := @exists_exitTime_eq_top
-  sorry
+  -- the stopped differences `D_m^R(t) = ∫_0^{t ∧ τ_R} (g_m(B) - G(B)) dB`, continuous versions
+  have hex : ∀ R m : ℕ, ∃ D : ℝ → CanonicalWienerSpace d T → ℝ, 1 ≤ R →
+      (∀ t ∈ Icc 0 T, IsL2ItoIntegral x₀ (stoppedIntegrand (fun u ω =>
+        g m (CanonicalWienerSpace.path ω u) - G (CanonicalWienerSpace.path ω u)) R) t (D t)) ∧
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ContinuousOn (fun t => D t ω) (Icc 0 T) := by
+    intro R m
+    by_cases hR : 1 ≤ R
+    · obtain ⟨D, h1, h2⟩ := itoL2.exists_continuous_isL2ItoIntegral x₀
+        (isProgressive_stoppedIntegrand ((hg m).sub hG) R)
+        (lt_of_le_of_lt (ENNReal.le_tsum (f := fun m => ∫⁻ ω, (∫⁻ u in Ioc 0 T,
+          ‖stoppedIntegrand (fun u ω => g m (CanonicalWienerSpace.path ω u) -
+            G (CanonicalWienerSpace.path ω u)) R u ω‖ₑ ^ 2)
+              ∂CanonicalWienerSpace.P (T := T) x₀) m) (hsum R hR))
+      exact ⟨D, fun _ => ⟨h1, h2⟩⟩
+    · exact ⟨fun _ _ => 0, fun h => absurd h hR⟩
+  choose D hD using hex
+  have h1 : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ R : ℕ, 1 ≤ R →
+      Tendsto (fun m => ⨆ t ∈ Icc 0 T, ‖D R m t ω‖ₑ) atTop (𝓝 0) := by
+    refine ae_all_iff.2 fun R => ?_
+    by_cases hR : 1 ≤ R
+    · exact (ae_tendsto_sup_stopped x₀ R g G (D R) (fun m => (hD R m hR).1)
+        (fun m => (hD R m hR).2) (hsum R hR)).mono fun ω h _ => h
+    · exact Eventually.of_forall fun ω h => absurd h hR
+  have h2 : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x₀, ∀ R m : ℕ, 1 ≤ R →
+      CanonicalWienerSpace.exitTime R ω = ⊤ → ∀ t ∈ Icc 0 T, D R m t ω = Jm m t ω - J t ω := by
+    refine ae_all_iff.2 fun R => ae_all_iff.2 fun m => ?_
+    by_cases hR : 1 ≤ R
+    · exact (ae_stopped_eq_sub x₀ hR (g m) G (D R m) (Jm m) J (hD R m hR).1 (hD R m hR).2
+        (hJm m) (hJmc m) hJ).mono fun ω h _ => h
+    · exact Eventually.of_forall fun ω h => absurd h hR
+  filter_upwards [h1, h2] with ω h1 h2
+  obtain ⟨R, hR, hτ⟩ := exists_exitTime_eq_top ω
+  refine (h1 R hR).congr fun m => ?_
+  exact iSup_congr fun t => iSup_congr fun ht => by rw [h2 R m hR hτ t ht]
+
 
 /-- **Subgoal** (P53.E, Theorem 5.1 identifies the limit): if the Föllmer integrals of `∇F_m`
 converge to `J(t)`, the weak pathwise integral of Theorem 5.1 is `J(t)` (uniqueness of limits in

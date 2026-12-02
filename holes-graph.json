@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:52:28Z",
+ "updated": "2026-12-02T00:53:35Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 3,
+ "sorryCount": 2,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 2,
   "provisional": 1,
-  "done": 1398
+  "done": 1399
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 1,
   "provisional": 0,
-  "done": 1299
+  "done": 1300
  },
  "untagged": [],
  "legend": {
@@ -28906,10 +28906,9 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 3,
+   "sorryCount": 2,
    "holes": [
     "theorem_5_2_deterministic_grad",
-    "ae_tendsto_sup_J",
     "proposition_5_3_proof"
    ],
    "declKinds": {
@@ -28957,11 +28956,10 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
    ],
-   "detail": "3 sorry: theorem_5_2_deterministic_grad, ae_tendsto_sup_J, proposition_5_3_proof"
+   "detail": "2 sorry: theorem_5_2_deterministic_grad, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29126,10 +29124,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_tendsto_sup_J"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29138,11 +29134,10 @@
    "doc": "**Subgoal** (P53.E, `J_m → J` uniformly): with `D_m^R := ∫_0^{·∧τ_R} (g_m(B) - G(B)) dB` (existing by the `L²` theory), `sup_t |D_m^R| → 0` a.s. for each `R`, `D_m^R = J_m - J` when `τ_R = ∞`, and every path has `τ_R = ∞` for some `R`.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.ItoL2Theory::itoL2.exists_continuous_isL2ItoIntegral",
     "Main.Proposition53Proof",
@@ -29158,23 +29153,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 59.0,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "120 tokens; 6 binders; cites 5",
-    "features": {
-     "tokens": 120,
-     "binders": 6,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.ae_tendsto_sup_J — subgoal of P53.E, `J_m → J` uniformly (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.continuous_mollify",
@@ -29673,7 +29652,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
    ],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
@@ -118508,7 +118486,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 0,
    "T5": 1
   },
   "blocked": {
