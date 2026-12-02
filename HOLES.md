@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:53:35Z  
-**`sorry` occurrences:** 2 · 1 open · 2 blocked · 1399 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 1, 'blocked': 1, 'provisional': 0, 'done': 1300} · 1 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:55:00Z  
+**`sorry` occurrences:** 1 · 1 open · 1 blocked · 1400 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 1, 'blocked': 0, 'provisional': 0, 'done': 1301} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -821,14 +821,14 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc` | subgoal of P53.E, G.1 | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball` | subgoal of P53.E, G.2 | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV` | subgoal of P53.E, QV.7 | 0 |
-| blocked | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` | subgoal of P53.E, assembly of Proposition 5.3 | 1 |
+| open | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` | subgoal of P53.E, assembly of Proposition 5.3 | 1 |
 | done | `Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm` | subgoal of P53.E, G.3 | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le` | subgoal of P53.E, QV.4 | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.sum_telescope` | subgoal of P53.E, QV.5, telescoping over a partition | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat` | subgoal of P53.E, quadratic variation, from rational times to all times | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc` | subgoal of P53.E, mollified gradients converge in `L²_loc` | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq` | subgoal of P53.E, "Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2" | 0 |
-| open | `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad` | subgoal of P53.E, Theorem 5.2's construction with gradient convergence | 1 |
+| done | `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad` | subgoal of P53.E, Theorem 5.2's construction with gradient convergence | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` | subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` | subgoal of P53.E, Theorem 5.1 identifies the limit | 0 |
 | done | `Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq` | subgoal of P53.D, helper | 0 |
@@ -1442,7 +1442,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` |
-| blocked | `Main.Proposition53Assembly` |  | 2 | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad` |
+| blocked | `Main.Proposition53Assembly` |  | 1 | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` |
 | done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |

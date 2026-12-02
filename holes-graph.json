@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:53:35Z",
+ "updated": "2026-12-02T00:55:00Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 2,
+ "sorryCount": 1,
  "counts": {
   "open": 1,
-  "blocked": 2,
+  "blocked": 1,
   "provisional": 1,
-  "done": 1399
+  "done": 1400
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 1,
+  "blocked": 0,
   "provisional": 0,
-  "done": 1300
+  "done": 1301
  },
  "untagged": [],
  "legend": {
@@ -28906,9 +28906,8 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "theorem_5_2_deterministic_grad",
     "proposition_5_3_proof"
    ],
    "declKinds": {
@@ -28956,10 +28955,9 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
+    "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
    ],
-   "detail": "2 sorry: theorem_5_2_deterministic_grad, proposition_5_3_proof"
+   "detail": "1 sorry: proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29622,7 +29620,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -29651,9 +29649,7 @@
     "Sobolev.IsLebesguePoint",
     "Sobolev.PreciseRepresentative"
    ],
-   "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad"
-   ],
+   "blockers": [],
    "detail": "sorry: proposition_5_3.proposition_5_3_proof — subgoal of P53.E, assembly of Proposition 5.3 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 100.0,
@@ -29909,10 +29905,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.theorem_5_2_deterministic_grad"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29921,45 +29915,43 @@
    "doc": "**Subgoal** (P53.E, Theorem 5.2's construction with gradient convergence): the deterministic sequence `F_m = ψ_{φ(m)+N} ⋆ F` of Theorem 5.2's proof satisfies Theorem 5.2's conclusions and, when `F ∈ W^{1,2}_loc`, also `∇F_m → ∇F` in `L²_loc` (it is a subsequence of the mollifications).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Proof",
+    "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union",
     "Main.Theorem51",
     "Main.Theorem52",
+    "Main.Theorem52Mollify::theorem_5_2.exists_isWeakHessian",
     "Main.Theorem52Mollify::theorem_5_2.mollify_mem",
+    "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem",
+    "Main.Theorem52PathSteps::theorem_5_2.ae_path_zero",
+    "Main.Theorem52PathSteps::theorem_5_2.ae_tendsto_mollify_path",
+    "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
     "Main.Theorem52PathSteps::theorem_5_2.exists_index_memLp_gagliardo",
     "Main.Theorem52PathSteps::theorem_5_2.exists_mollifier",
+    "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
+    "Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub",
+    "Main.Theorem52PathSteps::theorem_5_2.lemma_B_2_hyps_maximal",
+    "Main.Theorem52PathSteps::theorem_5_2.occupationSeminorm_norm",
+    "Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_maximal_rpow",
+    "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel",
+    "Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal",
+    "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
+    "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top",
+    "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
     "Main.Theorem52Steps::theorem_5_2.tendsto_mollify_hessian",
     "Main.WeakCovariation",
     "Main.WeakPathwiseIntegral",
     "Sobolev.IsLebesguePoint",
-    "Sobolev.PreciseRepresentative"
+    "Sobolev.PreciseRepresentative",
+    "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.theorem_5_2_deterministic_grad — subgoal of P53.E, Theorem 5.2's construction with gradient convergence (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 100.0,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "260 tokens; 12 binders; cites 5; heavy: Theorem 5.2's construction",
-    "features": {
-     "tokens": 260,
-     "binders": 12,
-     "uses": 5,
-     "deep": 0,
-     "heavy": [
-      "Theorem 5.2's construction"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.theorem_5_2_deterministic_grad — subgoal of P53.E, Theorem 5.2's construction with gradient convergence (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
@@ -78013,6 +78005,11 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
   },
@@ -83363,6 +83360,11 @@
   },
   {
    "from": "Main.Theorem52Mollify::theorem_5_2.exists_isWeakHessian",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52Mollify::theorem_5_2.exists_isWeakHessian",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84263,6 +84265,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84278,6 +84285,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.ae_path_zero",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.ae_path_zero",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84289,6 +84301,11 @@
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.ae_path_zero",
    "to": "Main.Theorem52PathSteps::theorem_5_2.ae_tendsto_mollify_path",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.ae_tendsto_mollify_path",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -84309,6 +84326,11 @@
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -84383,6 +84405,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84390,6 +84417,11 @@
    "from": "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top",
    "to": "Main.Theorem52PathSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub",
@@ -84429,6 +84461,11 @@
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.le_limsup_discreteSeminorm_first",
    "to": "Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.lemma_B_2_hyps_maximal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -84473,6 +84510,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.occupationSeminorm_norm",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.occupationSeminorm_norm",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84489,6 +84531,11 @@
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.rpow_le_potentialProfile",
    "to": "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_maximal_rpow",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -84523,6 +84570,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84530,6 +84582,11 @@
    "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel",
    "to": "Main.Theorem52PathSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal",
@@ -84548,6 +84605,11 @@
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
    "to": "Main.Theorem52",
    "kind": "uses"
   },
@@ -84555,6 +84617,11 @@
    "from": "Main.Theorem52PathSteps::theorem_5_2.vanishes_path",
    "to": "Main.Theorem52PathSteps",
    "kind": "subgoal"
+  },
+  {
+   "from": "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
+   "kind": "uses"
   },
   {
    "from": "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top",
@@ -84834,6 +84901,11 @@
   {
    "from": "Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le_of_measurable",
    "to": "Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -100459,6 +100531,11 @@
   {
    "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
    "to": "Bessel.Theorem26Steps::theorem_2_6.exists_smooth_tendsto_memW_of_hasCompactSupport",
+   "kind": "uses"
+  },
+  {
+   "from": "Sobolev.Theorem21First::theorem_2_1_first.exists_mollifier",
+   "to": "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad",
    "kind": "uses"
   },
   {
@@ -118494,7 +118571,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 1
+   "T5": 0
   }
  }
 }
