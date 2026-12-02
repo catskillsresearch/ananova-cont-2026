@@ -63,7 +63,19 @@ theorem mollify_eq_indicator_of_mem_ball {f ψ : Rd d → ℝ}
     (hy : y ∈ Metric.ball (0 : Rd d) R) :
     ∫ z, f z * ψ (y - z) =
       ∫ z, (Metric.closedBall (0 : Rd d) (R + 1)).indicator f z * ψ (y - z) := by
-  sorry
+  refine integral_congr_ae (Eventually.of_forall fun z => ?_)
+  by_cases hz : ψ (y - z) = 0
+  · simp [hz]
+  have hm : y - z ∈ Metric.ball (0 : Rd d) 1 := hψs hz
+  have hzR : z ∈ Metric.closedBall (0 : Rd d) (R + 1) := by
+    rw [Metric.mem_ball, dist_zero_right] at hm hy
+    rw [Metric.mem_closedBall, dist_zero_right]
+    have : ‖z‖ ≤ ‖y‖ + ‖y - z‖ := by
+      calc ‖z‖ = ‖y - (y - z)‖ := by rw [sub_sub_cancel]
+        _ ≤ ‖y‖ + ‖y - z‖ := norm_sub_le _ _
+    linarith
+  simp [Set.indicator_of_mem hzR]
+
 
 /-- **Subgoal** (P53.E, G.3): `∫_{B_R} |f|² ≤ ‖f‖_2²`. -/
 theorem setLIntegral_ball_sq_le_eLpNorm {f : Rd d → ℝ} (hf : AEStronglyMeasurable f volume)
