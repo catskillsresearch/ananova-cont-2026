@@ -462,6 +462,24 @@ theorem tendsto_forall_of_rat {f : ℕ → ℝ → ℝ} {g : ℝ → ℝ} (hf : 
     exact (hf n hqt).trans_lt hn
 
 
+/-- **Subgoal** (P53.E, QV.7): `t ↦ ∑_{t_{i+1} ≤ t} (Δx_i)²` is monotone. -/
+theorem monotone_discreteQV (π : Partition T) (x : ℝ → ℝ) :
+    Monotone (discreteQuadraticVariation π x) := by
+  sorry
+
+/-- **Subgoal** (P53.E, QV.6, fixed time): for `∑_n |π_n| < ∞` and `t ∈ [0, T]`, almost surely
+`∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` (Borel–Cantelli from the variance bound, and the cells ending
+by `t` sum to `t` up to `|π_n|`). -/
+theorem ae_tendsto_discreteQV_inner_at {π : ℕ → Partition T}
+    (hπ : Summable fun n => (π n).mesh) (x a : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      Tendsto (fun n => discreteQuadraticVariation (π n)
+        (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t) atTop (𝓝 (‖a‖ ^ 2 * t)) := by
+  have := @lintegral_discreteQV_sub_sq_le
+  have := @abs_sum_cells_sub_le
+  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
+  sorry
+
 /-- **Subgoal** (P53.E, quadratic variation in a fixed direction): with `∑_n |π_n| < ∞`, almost
 surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` for every `t ∈ [0, T]` (Borel–Cantelli via the
 variance bound, then all `t` by monotonicity). -/
@@ -470,10 +488,9 @@ theorem ae_tendsto_discreteQV_inner (hT : 0 < T) {π : ℕ → Partition T}
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ t ∈ Icc 0 T,
       Tendsto (fun n => discreteQuadraticVariation (π n)
         (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t) atTop (𝓝 (‖a‖ ^ 2 * t)) := by
-  have := @lintegral_discreteQV_sub_sq_le
-  have := @abs_sum_cells_sub_le
+  have := @ae_tendsto_discreteQV_inner_at
+  have := @monotone_discreteQV
   have := @tendsto_forall_of_rat
-  have := @ae_tendsto_zero_of_tsum_lintegral_lt_top.{0}
   sorry
 
 /-- **Subgoal** (P53.E, Brownian paths have quadratic variation along `π`): under Assumption 2,

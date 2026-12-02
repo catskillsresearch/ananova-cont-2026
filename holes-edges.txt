@@ -5351,11 +5351,13 @@ Main.PartitionEta::Partition.exists_mem_Ico -hard-> Main.PartitionEta
 Main.PartitionEta::Partition.measurable_eta -hard-> Main.PartitionEta
 Main.Proposition53Assembly -hard-> Main.Proposition53
 Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le -hard-> Main.Proposition53Assembly
-Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path -uses-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner -uses-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
+Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at -hard-> Main.Proposition53Assembly
+Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
 Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J -uses-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment -hard-> Main.Proposition53Assembly
@@ -5364,11 +5366,13 @@ Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal -hard
 Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal -uses-> Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal
 Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le -hard-> Main.Proposition53Assembly
-Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top -uses-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded -uses-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
+Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV -hard-> Main.Proposition53Assembly
+Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
 Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof -uses-> Main.Proposition53
 Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof -hard-> Main.Proposition53Assembly
 Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le -hard-> Main.Proposition53Assembly
@@ -5390,6 +5394,7 @@ Main.Proposition53Proof -hard-> Main.Proposition53Assembly
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -5397,6 +5402,7 @@ Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.inte
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Main.Proposition53Proof -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -5425,7 +5431,7 @@ Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub -uses-
 Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped -hard-> Main.Proposition53Proof
-Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top -uses-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc -hard-> Main.Proposition53Proof
 Main.Proposition53Proof::proposition_5_3.bdg_two -hard-> Main.Proposition53Proof
@@ -6207,6 +6213,7 @@ Main.Theorem51 -hard-> Main.Proposition53Assembly
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -6214,6 +6221,7 @@ Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.integral_sq_s
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Main.Theorem51 -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -6391,6 +6399,7 @@ Main.Theorem52 -hard-> Main.Proposition53Assembly
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -6398,6 +6407,7 @@ Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.integral_sq_s
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Main.Theorem52 -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -6855,6 +6865,7 @@ Main.WeakCovariation -hard-> Main.Proposition53Assembly
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -6862,6 +6873,7 @@ Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.integra
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Main.WeakCovariation -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -6892,6 +6904,7 @@ Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -6899,6 +6912,7 @@ Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.in
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Main.WeakPathwiseIntegral -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -8000,6 +8014,7 @@ Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -8007,6 +8022,7 @@ Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.inte
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Sobolev.IsLebesguePoint -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope
@@ -9437,6 +9453,7 @@ Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner
+Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal
@@ -9444,6 +9461,7 @@ Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded
+Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le
 Sobolev.PreciseRepresentative -hard-> Main.Proposition53Assembly::proposition_5_3.sum_telescope

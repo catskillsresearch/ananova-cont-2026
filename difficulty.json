@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-02T00:37:25Z",
+ "updated": "2026-12-02T00:38:58Z",
  "formula": "Quick heuristic difficulty ranking of unfinished subgoals (no proving, no Lean runs).\n\nEach open or blocked subgoal gets a 0–100 score from cheap static features of its Lean statement\nand docstring, and a tier T1 (trivial) … T5 (major theorem):\n\n  score = 10 (base)\n        + length   min(30, tokens / 6)          statement size\n        + binders  min(15, 1.5 · #∀∃∑∫⨆⨅⋃fun)   quantifier / binder load\n        + uses     min(20, 4 · #cited subgoals)  how many other subgoals it assembles\n        + depth    min(15, 1.5 · #unfinished subgoals reachable only transitively through cited\n                   subgoals)  how much unfinished theory sits underneath it\n        + heavy    30 if it names a big theorem or theory (BDG, Fukushima, Riesz, Hausdorff,\n                   stopping times / first exit times, joint measurability, …),\n                   +10 more if the docstring cites a reference ([AM71], [Fuk93], …) or says\n                   \"standard\"; +10 for an assembly step (\"assembly\", \"proof\")\n        − light    15 if it looks like bookkeeping (coord, mono, congr, measurable, a.e.\n                   transfer, linearity, monotonicity, subsequence, trivial cases) and names no\n                   heavy theory\n  clamped to [0, 100].  Tiers: T1 < 20 ≤ T2 < 35 ≤ T3 < 55 ≤ T4 < 75 ≤ T5.",
  "counts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 1,
    "T3": 3,
    "T4": 3,
@@ -13,11 +13,29 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 2
   }
  },
  "open": [
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
+   "score": 0.0,
+   "tier": "T1",
+   "tierName": "trivial",
+   "reason": "22 tokens; 0 binders; cites 0; looks like bookkeeping",
+   "features": {
+    "tokens": 22,
+    "binders": 0,
+    "uses": 0,
+    "deep": 0,
+    "heavy": [],
+    "cite": false,
+    "assembly": false,
+    "light": true
+   },
+   "paper": "subgoal of P53.E, QV.7"
+  },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
    "score": 25.5,
@@ -109,6 +127,26 @@
    "paper": "subgoal of P53.E, `J_m → J` uniformly"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "score": 64.0,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "54 tokens; 2 binders; cites 3; heavy: Borel–Cantelli",
+   "features": {
+    "tokens": 54,
+    "binders": 2,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, QV.6, fixed time"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
    "score": 65.0,
    "tier": "T4",
@@ -125,41 +163,20 @@
     "light": false
    },
    "paper": "subgoal of P53.E, mollified gradients converge in `L²_loc`"
-  },
-  {
-   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-   "score": 67.3,
-   "tier": "T4",
-   "tierName": "hard",
-   "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli",
-   "features": {
-    "tokens": 50,
-    "binders": 2,
-    "uses": 4,
-    "deep": 0,
-    "heavy": [
-     "quadratic variation",
-     "Borel–Cantelli"
-    ],
-    "cite": false,
-    "assembly": false,
-    "light": false
-   },
-   "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
   }
  ],
  "blocked": [
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "score": 55.5,
+   "score": 58.5,
    "tier": "T4",
    "tierName": "hard",
-   "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
+   "reason": "36 tokens; 1 binders; cites 2; 2 more unfinished underneath; heavy: quadratic variation",
    "features": {
     "tokens": 36,
     "binders": 1,
     "uses": 2,
-    "deep": 0,
+    "deep": 2,
     "heavy": [
      "quadratic variation"
     ],
@@ -170,16 +187,37 @@
    "paper": "subgoal of P53.E, Brownian paths have quadratic variation along `π`"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+   "score": 63.3,
+   "tier": "T4",
+   "tierName": "hard",
+   "reason": "50 tokens; 2 binders; cites 3; heavy: quadratic variation, Borel–Cantelli",
+   "features": {
+    "tokens": 50,
+    "binders": 2,
+    "uses": 3,
+    "deep": 0,
+    "heavy": [
+     "quadratic variation",
+     "Borel–Cantelli"
+    ],
+    "cite": false,
+    "assembly": false,
+    "light": false
+   },
+   "paper": "subgoal of P53.E, quadratic variation in a fixed direction"
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "score": 100.0,
    "tier": "T5",
    "tierName": "major theorem",
-   "reason": "215 tokens; 9 binders; cites 19; 2 more unfinished underneath; heavy: Itô integral; assembly step",
+   "reason": "215 tokens; 9 binders; cites 19; 4 more unfinished underneath; heavy: Itô integral; assembly step",
    "features": {
     "tokens": 215,
     "binders": 9,
     "uses": 19,
-    "deep": 2,
+    "deep": 4,
     "heavy": [
      "Itô integral"
     ],

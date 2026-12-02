@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T00:37:25Z",
+ "updated": "2026-12-02T00:38:58Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 10,
+ "sorryCount": 12,
  "counts": {
-  "open": 7,
-  "blocked": 4,
+  "open": 8,
+  "blocked": 5,
   "provisional": 1,
   "done": 1383
  },
@@ -15,8 +15,8 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 3,
+  "open": 8,
+  "blocked": 4,
   "provisional": 0,
   "done": 1284
  },
@@ -28906,13 +28906,15 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 10,
+   "sorryCount": 12,
    "holes": [
     "tendsto_gradient_mollify_L2loc",
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
+    "monotone_discreteQV",
+    "ae_tendsto_discreteQV_inner_at",
     "ae_tendsto_discreteQV_inner",
     "ae_hasQuadraticVariation_path",
     "ae_tendsto_sup_J",
@@ -28920,7 +28922,7 @@
     "proposition_5_3_proof"
    ],
    "declKinds": {
-    "theorem": 19
+    "theorem": 21
    },
    "paperGoal": false,
    "verified": false,
@@ -28931,6 +28933,7 @@
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment",
     "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal",
@@ -28938,6 +28941,7 @@
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+    "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
     "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le",
     "Main.Proposition53Assembly::proposition_5_3.sum_telescope",
@@ -28958,8 +28962,10 @@
    "blockers": [
     "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
+    "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
     "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -28967,7 +28973,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "10 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "12 sorry: tendsto_gradient_mollify_L2loc, theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, monotone_discreteQV, ae_tendsto_discreteQV_inner_at, ae_tendsto_discreteQV_inner, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29049,15 +29055,15 @@
    ],
    "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 55.5,
+    "score": 58.5,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
+    "reason": "36 tokens; 1 binders; cites 2; 2 more unfinished underneath; heavy: quadratic variation",
     "features": {
      "tokens": 36,
      "binders": 1,
      "uses": 2,
-     "deep": 0,
+     "deep": 2,
      "heavy": [
       "quadratic variation"
      ],
@@ -29093,11 +29099,74 @@
     "Classical.choice",
     "Quot.sound"
    ],
+   "status": "blocked",
+   "deps": [
+    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+    "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
+    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [
+    "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+    "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV"
+   ],
+   "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 63.3,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "50 tokens; 2 binders; cites 3; heavy: quadratic variation, Borel–Cantelli",
+    "features": {
+     "tokens": 50,
+     "binders": 2,
+     "uses": 3,
+     "deep": 0,
+     "heavy": [
+      "quadratic variation",
+      "Borel–Cantelli"
+     ],
+     "cite": false,
+     "assembly": false,
+     "light": false
+    }
+   }
+  },
+  {
+   "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "label": "ae_tendsto_discreteQV_inner_at",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.6, fixed time",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.ae_tendsto_discreteQV_inner_at"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.6, fixed time): for `∑_n |π_n| < ∞` and `t ∈ [0, T]`, almost surely `∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩² → |a|² t` (Borel–Cantelli from the variance bound, and the cells ending by `t` sum to `t` up to `|π_n|`).",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "status": "open",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
-    "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat",
     "Main.Proposition53Proof",
     "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
     "Main.Theorem51",
@@ -29108,19 +29177,18 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner — subgoal of P53.E, quadratic variation in a fixed direction (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "detail": "sorry: proposition_5_3.ae_tendsto_discreteQV_inner_at — subgoal of P53.E, QV.6, fixed time (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
-    "score": 67.3,
+    "score": 64.0,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "50 tokens; 2 binders; cites 4; heavy: quadratic variation, Borel–Cantelli",
+    "reason": "54 tokens; 2 binders; cites 3; heavy: Borel–Cantelli",
     "features": {
-     "tokens": 50,
+     "tokens": 54,
      "binders": 2,
-     "uses": 4,
+     "uses": 3,
      "deep": 0,
      "heavy": [
-      "quadratic variation",
       "Borel–Cantelli"
      ],
      "cite": false,
@@ -29431,6 +29499,61 @@
    "detail": "proved: proposition_5_3.lipschitz_gradient_of_contDiffBounded — subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "id": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
+   "label": "monotone_discreteQV",
+   "kind": "subgoal",
+   "section": "Main",
+   "sectionTitle": "§5 Main results",
+   "paper": "subgoal of P53.E, QV.7",
+   "parentGoal": "Main.Proposition53Assembly",
+   "tagged": true,
+   "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
+   "sorryCount": 1,
+   "holes": [
+    "proposition_5_3.monotone_discreteQV"
+   ],
+   "declKinds": {
+    "theorem": 1
+   },
+   "paperGoal": false,
+   "verified": true,
+   "doc": "**Subgoal** (P53.E, QV.7): `t ↦ ∑_{t_{i+1} ≤ t} (Δx_i)²` is monotone.",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "open",
+   "deps": [
+    "Main.Proposition53Proof",
+    "Main.Theorem51",
+    "Main.Theorem52",
+    "Main.WeakCovariation",
+    "Main.WeakPathwiseIntegral",
+    "Sobolev.IsLebesguePoint",
+    "Sobolev.PreciseRepresentative"
+   ],
+   "blockers": [],
+   "detail": "sorry: proposition_5_3.monotone_discreteQV — subgoal of P53.E, QV.7 (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
+   "difficulty": {
+    "score": 0.0,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "22 tokens; 0 binders; cites 0; looks like bookkeeping",
+    "features": {
+     "tokens": 22,
+     "binders": 0,
+     "uses": 0,
+     "deep": 0,
+     "heavy": [],
+     "cite": false,
+     "assembly": false,
+     "light": true
+    }
+   }
+  },
+  {
    "id": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "label": "proposition_5_3_proof",
    "kind": "subgoal",
@@ -29499,12 +29622,12 @@
     "score": 100.0,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "215 tokens; 9 binders; cites 19; 2 more unfinished underneath; heavy: Itô integral; assembly step",
+    "reason": "215 tokens; 9 binders; cites 19; 4 more unfinished underneath; heavy: Itô integral; assembly step",
     "features": {
      "tokens": 215,
      "binders": 9,
      "uses": 19,
-     "deep": 2,
+     "deep": 4,
      "heavy": [
       "Itô integral"
      ],
@@ -77200,7 +77323,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
-   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
    "kind": "uses"
   },
   {
@@ -77221,6 +77344,16 @@
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
    "kind": "uses"
   },
   {
@@ -77265,27 +77398,37 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
+   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
+   "kind": "uses"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
+   "to": "Main.Proposition53Assembly",
+   "kind": "subgoal"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "to": "Main.Proposition53Assembly",
-   "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
-   "to": "Main.Proposition53Assembly",
-   "kind": "subgoal"
-  },
-  {
-   "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
-   "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
    "kind": "uses"
   },
   {
@@ -77395,6 +77538,11 @@
   },
   {
    "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -77426,6 +77574,11 @@
   {
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -77570,7 +77723,7 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top",
-   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
    "kind": "uses"
   },
   {
@@ -81480,6 +81633,11 @@
   },
   {
    "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -81511,6 +81669,11 @@
   {
    "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -82400,6 +82563,11 @@
   },
   {
    "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -82431,6 +82599,11 @@
   {
    "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -84720,6 +84893,11 @@
   },
   {
    "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -84751,6 +84929,11 @@
   {
    "from": "Main.WeakCovariation",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakCovariation",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -84905,6 +85088,11 @@
   },
   {
    "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -84936,6 +85124,11 @@
   {
    "from": "Main.WeakPathwiseIntegral",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Main.WeakPathwiseIntegral",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -90445,6 +90638,11 @@
   },
   {
    "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -90476,6 +90674,11 @@
   {
    "from": "Sobolev.IsLebesguePoint",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.IsLebesguePoint",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -97630,6 +97833,11 @@
   },
   {
    "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
    "kind": "hard"
   },
@@ -97661,6 +97869,11 @@
   {
    "from": "Sobolev.PreciseRepresentative",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
+   "kind": "hard"
+  },
+  {
+   "from": "Sobolev.PreciseRepresentative",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
    "kind": "hard"
   },
   {
@@ -111511,7 +111724,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
-   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
@@ -111520,6 +111733,10 @@
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
    "to": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
@@ -111539,7 +111756,7 @@
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le",
-   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
@@ -111548,6 +111765,10 @@
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded",
    "to": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof"
+  },
+  {
+   "from": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV",
+   "to": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner"
   },
   {
    "from": "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
@@ -111604,6 +111825,10 @@
   {
    "from": "Main.Proposition53Proof",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded"
+  },
+  {
+   "from": "Main.Proposition53Proof",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV"
   },
   {
    "from": "Main.Proposition53Proof",
@@ -113171,6 +113396,10 @@
   },
   {
    "from": "Main.Theorem51",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV"
+  },
+  {
+   "from": "Main.Theorem51",
    "to": "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le"
   },
   {
@@ -113348,6 +113577,10 @@
   {
    "from": "Main.Theorem52",
    "to": "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded"
+  },
+  {
+   "from": "Main.Theorem52",
+   "to": "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV"
   },
   {
    "from": "Main.Theorem52",
@@ -117856,7 +118089,7 @@
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 0,
+   "T1": 1,
    "T2": 1,
    "T3": 3,
    "T4": 3,
@@ -117866,7 +118099,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 2,
    "T5": 2
   }
  }
