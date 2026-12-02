@@ -762,7 +762,9 @@ theorem weakPathwiseIntegral_eq_limit {π : ℕ → Partition T} {ω : ℝ → R
     (hJ : ∀ t ∈ Icc 0 T,
       Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop (𝓝 (J t))) :
     ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t := by
-  sorry
+  intro t ht
+  exact tendsto_nhds_unique ((theorem_5_1_tendsto hω hQV hosc hF hH A t ht).1) (hJ t ht)
+
 
 /-- **Subgoal** (P53.E, assembly of Proposition 5.3): `E = E_0 ∪ E_1`; for `x₀ ∉ E`, `J` is the
 local Itô integral of `∇F(B)`, `J_m → J` uniformly, the Föllmer integrals of `∇F_m` are `J_m`,
