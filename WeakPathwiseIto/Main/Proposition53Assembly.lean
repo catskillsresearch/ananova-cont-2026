@@ -527,10 +527,19 @@ theorem ae_tendsto_discreteQV_inner (hT : 0 < T) {π : ℕ → Partition T}
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ t ∈ Icc 0 T,
       Tendsto (fun n => discreteQuadraticVariation (π n)
         (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) t) atTop (𝓝 (‖a‖ ^ 2 * t)) := by
-  have := @ae_tendsto_discreteQV_inner_at
-  have := @monotone_discreteQV
-  have := @tendsto_forall_of_rat
-  sorry
+  have hπ' : Summable fun n => (π n).mesh := (summable_nat_add_iff 1).1 hπ
+  have hq : ∀ q : ℚ, ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, (q : ℝ) ∈ Icc 0 T →
+      Tendsto (fun n => discreteQuadraticVariation (π n)
+        (fun s => ⟪CanonicalWienerSpace.path ω s, a⟫) q) atTop (𝓝 (‖a‖ ^ 2 * q)) := by
+    intro q
+    by_cases hqT : (q : ℝ) ∈ Icc 0 T
+    · filter_upwards [ae_tendsto_discreteQV_inner_at hπ' x a hqT] with ω hω _ using hω
+    · exact Eventually.of_forall fun ω h => absurd h hqT
+  filter_upwards [ae_all_iff.2 hq,
+    ae_tendsto_discreteQV_inner_at hπ' x a (right_mem_Icc.2 hT.le)] with ω hω hωT
+  exact tendsto_forall_of_rat (fun n => monotone_discreteQV (π n) _)
+    (continuous_const.mul continuous_id).continuousOn hω hωT
+
 
 /-- **Subgoal** (P53.E, Brownian paths have quadratic variation along `π`): under Assumption 2,
 almost every path has `[B^i]_π(t) = t` and `[B^i + B^j]_π(t) = |e_i + e_j|² t` (directions `e_i`
