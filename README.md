@@ -75,7 +75,7 @@ and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 
 | File | Role |
 |------|------|
-| [`WeakPathwiseItoComparator/Challenge.lean`](WeakPathwiseItoComparator/Challenge.lean) | statement of record: Mathlib only, compared theorems with `sorry` (`python3 scripts/gen_challenge.py`) |
+| [`WeakPathwiseItoComparator/Challenge.lean`](WeakPathwiseItoComparator/Challenge.lean) | statement of record: one self-contained Mathlib-only file (the definitions the statements reach, then the compared theorems with `sorry`; `python3 scripts/gen_challenge.py`) |
 | [`WeakPathwiseItoComparator/Solution.lean`](WeakPathwiseItoComparator/Solution.lean) | Imports the library |
 | [`comparator.json`](comparator.json) | Compared theorems (Theorem 5.1, Theorem 5.2, Proposition 5.3) |
 | [`formalization.yaml`](formalization.yaml) | Palomar project metadata |

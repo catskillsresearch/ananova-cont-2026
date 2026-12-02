@@ -1,111 +1,243 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
 # Released under Apache-2.0 license as described in file LICENSE.
-"""Generate WeakPathwiseItoComparator/Challenge.lean (statement of record: Mathlib plus vendored libraries).
+"""Generate WeakPathwiseItoComparator/Challenge.lean: ONE self-contained, Mathlib-only file.
 
-Flattens, in import order, the WeakPathwiseIto modules in the import closure of the compared
-theorems' modules (COMPARED_MODULES). Each module body is copied verbatim inside its own
-`section … end`, so `variable`s stay local.
+Palomar compiles the Challenge on its own (only Lean core, Mathlib and Mathlib's pinned
+dependencies on the search path), requires its whole import closure to be Mathlib, and caps it
+at 1000 lines / 100 KiB. So the Challenge cannot import project modules (earlier layout: the
+`Challenge/PartNN` modules, rejected by Palomar with "unknown module prefix").
 
-Layout as in catskillsresearch/scott_models: the Challenge states the compared theorems (listed
-in `comparator.json`) under the same fully-qualified names with `sorry` proofs; the real proofs
-come from `Solution.lean`, which imports the library (vendored code included). Everything the
-compared statements need (definitions and the lemmas those definitions use) is copied as
-written. Theorems/lemmas (and `**Subgoal**`-labelled helper defs) that neither are compared nor
-are referenced by anything kept are commented out completely, so they add no declarations.
+Method.  Walk the constants reachable from the compared theorems' types in the *Solution*
+(exactly the closure Comparator fingerprints, see scripts/StrictCompare.lean.in) and keep the
+project constants among them: the definitions and structures the statements need. Their source
+declarations are copied verbatim, in import order, each module inside its own `section`; every
+other declaration of those modules (lemmas, theorems, unused definitions) is dropped. The six
+compared theorems (scripts/challenge_statements.lean.in) are appended with `sorry` proofs.
+No supporting theorem is ever replaced by a `sorry` stub: it is either copied with its proof
+(only if a copied definition reaches it) or left out.
 
-Imports only Mathlib (Palomar's Challenge import allowlist). If a kept, uncommented module
-imports a vendored library (`vendor/`, VENDOR_PREFIXES), that library's import closure — including
-`KolmogorovExtension4`, a Lake pin of the vendored BrownianMotion package — is copied into this
-file under the original namespaces, so the Challenge never imports those packages.
-
-    python3 scripts/gen_challenge.py
+    python3 scripts/gen_challenge.py          # needs a built Solution (lake build)
 """
 from __future__ import annotations
 
-import json
 import re
+import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = "WeakPathwiseIto"
 OUT = ROOT / "WeakPathwiseItoComparator" / "Challenge.lean"
-PARTS_DIR = ROOT / "WeakPathwiseItoComparator" / "Challenge"
-PART_MODULE_PREFIX = "WeakPathwiseItoComparator.Challenge"
-# Palomar / preflight: Challenge.lean itself < 1000 lines and < 100 KiB;
-# every other committed .lean file ≤ 10000 physical lines.
-PART_LINE_LIMIT = 9800
+STATEMENTS = ROOT / "scripts" / "challenge_statements.lean.in"
+RANGES_TEMPLATE = ROOT / "scripts" / "ClosureRanges.lean.in"
 CHALLENGE_LINE_LIMIT = 1000
 CHALLENGE_BYTE_LIMIT = 100 * 1024
-COMPARED_MODULES = ["Main.Theorem51", "Main.Theorem52", "Main.Proposition53"]
-IMPORT_RE = re.compile(r"^\s*public import " + LIB + r"\.([A-Za-z0-9_.]+)\s*$", re.M)
-EXT_IMPORT_RE = re.compile(r"^\s*public import ([A-Za-z0-9_.]+)\s*$", re.M)
-# Top-level module prefixes of vendored libraries (vendor/, part of the submission) that the
-# Challenge may import when a copied module imports them.
-VENDOR_PREFIXES = ("BrownianMotion",)
-VENDOR_ROOTS = {
-    "BrownianMotion": ROOT / "vendor/brownian-motion",
-    "KolmogorovExtension4": ROOT / ".lake/packages/kolmogorov_extension4",
+# Modules whose compared theorems are stated in STATEMENTS instead of being copied.
+STATEMENT_MODULES = {"Main.Theorem51", "Main.Theorem52", "Main.Proposition53"}
+HEADER_OPENS = ["open MeasureTheory Filter Topology Set",
+                "open scoped ENNReal NNReal RealInnerProductSpace"]
+RESET = "run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}"
+DECL_WORDS = {
+    "theorem", "lemma", "def", "abbrev", "structure", "inductive", "class", "instance",
+    "example", "opaque", "axiom", "noncomputable", "private", "protected", "unsafe", "partial",
+    "irreducible_def", "macro", "macro_rules", "notation", "infix", "infixl", "infixr",
+    "prefix", "postfix", "syntax", "elab", "initialize",
 }
-ALLOWLIST_PREFIXES = ("Mathlib", "Init", "Std", "Lean")
+STRUCT_WORDS = {
+    "namespace", "end", "section", "variable", "open", "set_option", "universe", "omit",
+    "include", "attribute", "local", "scoped", "export", "public", "meta", "import", "module",
+}
+START_WORDS = DECL_WORDS | STRUCT_WORDS
 
 
-def vendor_path(mod: str) -> Path | None:
-    """Source path of a vendored (or Lake-pinned vendor-dependency) module, if it exists."""
-    root = VENDOR_ROOTS.get(mod.split(".")[0])
-    if root is None:
-        return None
-    path = root / Path(*mod.split(".")).with_suffix(".lean")
-    return path if path.is_file() else None
-
-
-def vendor_body(mod: str) -> str:
-    """Vendor module text with `module` / import lines stripped, so it can be inlined."""
-    path = vendor_path(mod)
-    if path is None:
-        raise SystemExit(f"missing vendored module {mod}")
-    lines = []
-    for ln in path.read_text(encoding="utf-8").splitlines():
-        if re.match(r"^(?:module\b|(?:public\s+)?import\s+|meta\s+import\s+)", ln):
+def closure_ranges() -> dict[str, list[tuple[str, int, int]]]:
+    """module -> [(name, startLine, endLine)] for the project constants the statements reach."""
+    text = RANGES_TEMPLATE.read_text(encoding="utf-8")
+    import json
+    cfg = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
+    targets = ", ".join("`" + n for n in cfg["theorem_names"])
+    text = text.replace("@@MODULE@@", cfg["solution_module"]).replace("@@TARGETS@@", targets)
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "Ranges.lean"
+        f.write_text(text, encoding="utf-8")
+        res = subprocess.run(["lake", "env", "lean", str(f)], cwd=ROOT, capture_output=True,
+                             text=True)
+    if res.returncode != 0:
+        raise SystemExit(res.stdout + res.stderr)
+    out: dict[str, list[tuple[str, int, int]]] = {}
+    for ln in res.stdout.splitlines():
+        parts = ln.split("\t")
+        if len(parts) != 4:
             continue
-        lines.append(ln)
-    return "\n".join(lines).strip("\n")
+        name, _kind, mod, rng = parts
+        if not mod.startswith(LIB + "."):
+            raise SystemExit(f"Challenge would need a non-Mathlib module: {mod} ({name})")
+        mod = mod[len(LIB) + 1:]
+        if rng == "-":
+            continue
+        a, b = rng.split("-")
+        out.setdefault(mod, []).append((name, int(a), int(b)))
+    return out
 
 
-def vendor_imports_of(mod: str) -> list[str]:
-    path = vendor_path(mod)
-    if path is None:
-        return []
-    return EXT_IMPORT_RE.findall(path.read_text(encoding="utf-8"))
+def module_imports(mod: str) -> list[str]:
+    text = (ROOT / LIB / (mod.replace(".", "/") + ".lean")).read_text(encoding="utf-8")
+    return re.findall(r"^public import " + LIB + r"\.([A-Za-z0-9_.]+)\s*$", text, re.M)
 
 
-def vendor_closure(starts: list[str]) -> list[str]:
-    """Import-order closure of vendored modules, starting from `starts`."""
-    order, seen = [], set()
+def import_order(needed: set[str]) -> list[str]:
+    order: list[str] = []
+    seen: set[str] = set()
 
     def visit(m: str) -> None:
         if m in seen:
             return
-        path = vendor_path(m)
-        if path is None:
-            if m.split(".")[0] not in ALLOWLIST_PREFIXES:
-                raise SystemExit(f"Challenge would need a non-allowlisted import: {m}")
-            return
         seen.add(m)
-        for d in vendor_imports_of(m):
+        for d in module_imports(m):
             visit(d)
-        order.append(m)
+        if m in needed:
+            order.append(m)
 
-    for m in starts:
+    for m in sorted(needed):
         visit(m)
     return order
 
 
-OMIT_NOTE = "/- [omitted from the Challenge: not used by the compared statements]\n"
+def first_word(chunk: list[str]) -> str:
+    """First token of the command in `chunk`, skipping docstrings and attribute lines."""
+    text = "\n".join(chunk)
+    i = 0
+    while True:
+        m = re.match(r"\s+", text[i:])
+        if m:
+            i += m.end()
+        if text.startswith("/-", i):
+            depth, j = 0, i
+            while j < len(text):
+                if text.startswith("/-", j):
+                    depth += 1
+                    j += 2
+                elif text.startswith("-/", j):
+                    depth -= 1
+                    j += 2
+                    if depth == 0:
+                        break
+                else:
+                    j += 1
+            if text.startswith("/-!", i):
+                return "/-!"
+            i = j
+            continue
+        if text.startswith("--", i):
+            i = text.find("\n", i) if "\n" in text[i:] else len(text)
+            continue
+        mi = re.match(r"(?:open|set_option)\b[^\n]*\bin[ \t]*\n", text[i:])
+        if mi:
+            i += mi.end()
+            continue
+        if text.startswith("@[", i):
+            depth, j = 0, i + 1
+            while j < len(text):
+                depth += text[j] == "["
+                depth -= text[j] == "]"
+                j += 1
+                if depth == 0:
+                    break
+            i = j
+            continue
+        break
+    m = re.match(r"[A-Za-z_#]+", text[i:])
+    return m.group(0) if m else ""
 
-RESET = "run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}"
 
-HEADER = f"""/-
+def split_commands(lines: list[str]) -> list[tuple[int, int]]:
+    """Top-level command line spans (1-based inclusive) of a module body."""
+    starts: list[int] = []
+    depth = 0
+    for idx, line in enumerate(lines):
+        if depth == 0 and line and not line[0].isspace():
+            tok = re.match(r"(/-!|/--|/-|@\[|[A-Za-z_#]+)", line)
+            if tok and (tok.group(1) in ("/-!", "/--", "/-", "@[") or tok.group(1) in START_WORDS):
+                starts.append(idx)
+        j = 0
+        while j < len(line):
+            if line.startswith("/-", j):
+                depth += 1
+                j += 2
+            elif line.startswith("-/", j) and depth > 0:
+                depth -= 1
+                j += 2
+            elif depth == 0 and line.startswith("--", j):
+                break
+            else:
+                j += 1
+    spans = []
+    for a, b in zip(starts, starts[1:] + [len(lines)]):
+        spans.append((a, b))
+    # attach a pure docstring / attribute prefix to the following command
+    merged: list[tuple[int, int]] = []
+    pending: int | None = None
+    for a, b in spans:
+        chunk = lines[a:b]
+        text = "\n".join(chunk).strip()
+        prefix_only = (text.startswith("/--") and text.endswith("-/") and text.count("/-") == 1) \
+            or (text.startswith("@[") and text.endswith("]")) \
+            or (re.match(r"(?:open|set_option)\b", text) and text.count("\n") == 0
+                and text.endswith(" in"))
+        if prefix_only:
+            pending = a if pending is None else pending
+            continue
+        merged.append((a if pending is None else pending, b))
+        pending = None
+    return merged
+
+
+def module_block(mod: str, ranges: list[tuple[str, int, int]]) -> str:
+    path = ROOT / LIB / (mod.replace(".", "/") + ".lean")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    ns = next(i for i, l in enumerate(lines) if l.strip() == f"namespace {LIB}")
+    end = max(i for i, l in enumerate(lines) if l.strip() == f"end {LIB}")
+    opens = [l for l in lines[:ns] if re.match(r"^open\b", l)]
+    body = lines[ns + 1:end]
+    off = ns + 2  # line number (1-based) of body[0]
+    out: list[str] = []
+    for a, b in split_commands(body):
+        chunk = body[a:b]
+        w = first_word(chunk)
+        if w == "/-!":
+            continue
+        if w in DECL_WORDS and not (w == "noncomputable" and chunk and
+                                   "section" in " ".join(chunk).split("\n")[0]):
+            lo, hi = a + off, b + off - 1
+            if not any(s <= hi and e >= lo for _, s, e in ranges):
+                continue
+        elif w == "attribute":
+            continue
+        out.extend(chunk)
+    text = "\n".join(out).strip("\n")
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    # drop namespaces that lost all their content
+    prev = None
+    while prev != text:
+        prev = text
+        text = re.sub(r"^namespace ([A-Za-z0-9_.]+)\n\s*(?:variable[^\n]*\n\s*)*end \1\n", "",
+                      text, flags=re.M)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")
+    if not text:
+        return ""
+    extra_opens = [o for o in opens if o not in HEADER_OPENS]
+    has_state = extra_opens or re.search(
+        r"^(variable|set_option|omit|include|universe|open)\b", text, re.M)
+    need_reset = True  # auxiliary-lemma cache must be empty at every library-module boundary
+    pre = (RESET + "\n\n") if need_reset else ""
+    pre += ("\n".join(extra_opens) + "\n\n") if extra_opens else ""
+    if has_state or need_reset:
+        text = f"section\n\n{pre}{text}\n\nend"
+    return f"-- {LIB}/{mod.replace('.', '/')}.lean\n{text}\n"
+
+
+HEADER = """/-
 Copyright (c) 2026 Lars Warren Ericson
 Released under Apache-2.0 license as described in file LICENSE.
 -/
@@ -117,18 +249,19 @@ meta import Lean.Meta.Tactic.AuxLemma
 /-!
 # Palomar Challenge (generated by `scripts/gen_challenge.py`; do not edit)
 
-Statement of record (Mathlib only) for A. Ananova and R. Cont, *A pathwise Ito formula for
-weakly differentiable functions*, arXiv:2608.07365v2. The definitions below are copied
-verbatim, in import order, from the `{LIB}/` library; supporting lemmas that the compared
-statements do not use are commented out. Declarations from the vendored `BrownianMotion`
-library and its `KolmogorovExtension4` pin that those proofs use are copied into this file
-as well, so the Challenge imports only Mathlib. The compared theorems (listed in
-`comparator.json`) are stated with `sorry`; `Solution.lean` supplies their proofs.
+Statement of record, importing Mathlib only, for A. Ananova and R. Cont, *A pathwise Ito formula
+for weakly differentiable functions*, arXiv:2608.07365v2. It states the six compared theorems
+listed in `comparator.json` with `sorry` proofs; `Solution.lean` supplies the proofs from the
+`WeakPathwiseIto/` library. Above the theorems are exactly the definitions and structures
+their statements reach (Section 2.2 notions: partitions, quadratic variation, occupation
+densities, the Sobolev spaces, the canonical Wiener space and Brownian polar sets, the pathwise
+integral and covariation, the Itô integral), copied verbatim from the library in import order,
+one `section` per library file. No lemma or theorem is replaced by a stub; the library's
+supporting theorems are not part of the statement and are not copied.
 
-Lean caches auxiliary `_proof_N` lemmas per file (`Lean.Meta.mkAuxLemma`), so each source
-module's block starts by clearing that cache: the Challenge then regenerates exactly the
-auxiliary lemmas of the per-module library build (technique from xodarev2026's
-`scripts/gen_challenge.py`).
+Lean caches auxiliary `_proof_N` lemmas per file (`Lean.Meta.mkAuxLemma`), so each library
+file's block starts by clearing that cache: the Challenge then regenerates exactly the
+auxiliary lemmas of the per-module library build.
 -/
 
 @[expose] public section
@@ -143,647 +276,44 @@ open scoped ENNReal NNReal RealInnerProductSpace
 """
 
 
-def path_of(mod: str) -> Path:
-    return ROOT / LIB / (mod.replace(".", "/") + ".lean")
-
-
-def body_of(mod: str) -> str:
-    text = path_of(mod).read_text(encoding="utf-8")
-    start = text.index(f"namespace {LIB}\n")
-    end = text.rindex(f"end {LIB}")
-    # Keep the module's own top-level `open` commands (e.g. `open scoped Pointwise`): they sit
-    # before `namespace WeakPathwiseIto` and affect elaboration of the copied body. They are
-    # emitted inside the module's `section … end`, so they stay local to that module.
-    opens = [ln for ln in text[:start].splitlines() if re.match(r"^open\b", ln)]
-    body = text[start + len(f"namespace {LIB}\n"):end].strip("\n")
-    return ("\n".join(opens) + "\n\n" + body) if opens else body
-
-
-THM_RE = re.compile(r"^(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
-SUBGOAL_DEF_RE = re.compile(r"^(?:noncomputable\s+)?def\s+([^\s:({\[]+)", re.M)
-
-
-def split_chunks(body: str) -> list[str]:
-    """Split on blank lines that are not inside a Lean block comment (`/- ... -/` / `/--`).
-
-    Docstrings often contain a blank line after the statement; splitting there would
-    leave an unclosed `/--` when a later fragment is commented out.
-    """
-    chunks: list[str] = []
-    buf: list[str] = []
-    depth = 0
-    i = 0
-    n = len(body)
-    # Scan line by line, tracking block-comment depth (Lean comments nest).
-    while i <= n:
-        nl = body.find("\n", i)
-        if nl < 0:
-            line = body[i:]
-            last = True
-        else:
-            line = body[i:nl]
-            last = False
-        j = 0
-        in_string = False
-        line_depth_start = depth
-        while j < len(line):
-            if depth == 0 and not in_string and line.startswith("--", j):
-                break
-            if depth == 0 and line[j] == '"' and (j == 0 or line[j - 1] != "\\"):
-                in_string = not in_string
-                j += 1
-                continue
-            if in_string:
-                j += 1
-                continue
-            if line.startswith("/-", j):
-                depth += 1
-                j += 2
-                continue
-            if depth > 0 and line.startswith("-/", j):
-                depth -= 1
-                j += 2
-                continue
-            j += 1
-        is_blank = line.strip() == ""
-        if is_blank and line_depth_start == 0 and depth == 0 and buf:
-            chunks.append("\n".join(buf))
-            buf = []
-        elif not is_blank or line_depth_start > 0 or depth > 0:
-            buf.append(line)
-        if last:
-            break
-        i = nl + 1
-    if buf:
-        chunks.append("\n".join(buf))
-    return chunks
-
-
-
-
-def prune(body: str, compared: set[str], keep_text: str) -> str:
-    """Drop theorem/lemma chunks that are neither compared nor referenced elsewhere."""
-    chunks = split_chunks(body)
-    out = []
-    for ch in chunks:
-        m = THM_RE.search(ch)
-        if not m and "**Subgoal**" in ch:
-            # helper defs labelled as subgoals are pruned like helper lemmas
-            m = SUBGOAL_DEF_RE.search(ch)
-        if m:
-            name = m.group(1)
-            short = name.split(".")[-1]
-            others = re.sub(r"/-.*?-/|--[^\n]*", "", keep_text.replace(ch, ""), flags=re.S)
-            others = THM_RE.sub("theorem", others)
-            if not any(c.endswith("." + short) or c == short for c in compared) and \
-                    not re.search(r"(?<![A-Za-z0-9_])" + re.escape(short) + r"(?![A-Za-z0-9_'])", others):
-                continue
-        out.append(ch)
-    return "\n\n".join(out)
-
-
-def closure() -> list[str]:
-    order, seen = [], set()
-
-    def visit(m: str) -> None:
-        if m in seen:
-            return
-        seen.add(m)
-        for d in IMPORT_RE.findall(path_of(m).read_text(encoding="utf-8")):
-            visit(d)
-        order.append(m)
-
-    for m in COMPARED_MODULES:
-        visit(m)
-    return order
-
-
-def chunk_name(ch: str) -> str | None:
-    """Short name of a theorem/lemma chunk or `**Subgoal**` helper-def chunk, else None."""
-    m = THM_RE.search(ch)
-    if not m and "**Subgoal**" in ch:
-        m = SUBGOAL_DEF_RE.search(ch)
-    return m.group(1).split(".")[-1] if m else None
-
-
-def strip_comments(t: str) -> str:
-    """Drop comments and `namespace`/`end`/`section`/`open` lines (names there are not uses)."""
-    t = re.sub(r"/-.*?-/|--[^\n]*", "", t, flags=re.S)
-    return re.sub(r"(?m)^\s*(?:namespace|end|section|open)\b[^\n]*$", "", t)
-
-
-def prune_all(bodies: list[str], compared: set[str]) -> list[str]:
-    """Keep exactly the theorem chunks reachable, by name reference, from the compared theorems
-    and from every non-theorem chunk (definitions, structures, instances, …). Reachability (not
-    a fixed point of "referenced by some kept chunk") so mutually referencing unused lemmas go."""
-    shorts = {c.split(".")[-1] for c in compared}
-    chunks = [split_chunks(b) for b in bodies]
-    named: dict[str, list[str]] = {}
-    roots: list[str] = []
-    for cs in chunks:
-        for ch in cs:
-            n = chunk_name(ch)
-            if n is None or n in shorts:
-                roots.append(ch)
-            if n is not None:
-                named.setdefault(n, []).append(ch)
-    tok = re.compile(r"[A-Za-z_][A-Za-z0-9_'.]*")
-    # After a name is kept, walk its full chunk — including the proof of a
-    # supporting theorem — so lemmas that proof uses (e.g. `Partition.nonneg`)
-    # stay in the Challenge. Compared theorems are already `sorry`.
-
-    keep_names: set[str] = set()
-    work = list(roots)
-    while work:
-        text = strip_comments(work.pop())
-        for t in set(tok.findall(text)):
-            for n in t.split("."):  # `h.foo.bar`: any component may name a lemma
-                if n in named and n not in keep_names:
-                    keep_names.add(n)
-                    work.extend(named[n])
-    out = []
-    for cs in chunks:
-        kept = [ch for ch in cs if chunk_name(ch) is None or chunk_name(ch) in shorts
-                or chunk_name(ch) in keep_names]
-        b = "\n\n".join(kept)
-        out.append(re.sub(r"\n{3,}", "\n\n", b))
-    return out
-
-
-def vendor_imports(mods: list[str]) -> list[str]:
-    """Vendored-library imports of the copied modules, in first-seen order."""
+def wrap_docstrings(text: str, width: int = 100) -> str:
+    """Rewrap over-long lines inside docstrings (comments only: no constant changes)."""
     out: list[str] = []
-    for m in mods:
-        for imp in EXT_IMPORT_RE.findall(path_of(m).read_text(encoding="utf-8")):
-            if imp.split(".")[0] in VENDOR_PREFIXES and imp not in out:
-                out.append(imp)
-    return out
-
-
-def nests_safely(chunk: str) -> bool:
-    """True if wrapping `chunk` in `/- … -/` comments it out exactly (Lean block comments nest):
-    every `/-`/`-/` outside block comments is balanced, and no line comment or string literal
-    contains a comment delimiter."""
-    t = chunk
-    while True:
-        u = re.sub(r"/-(?:(?!/-|-/).)*-/", "", t, flags=re.S)
-        if u == t:
-            break
-        t = u
-    if "/-" in t or "-/" in t:
-        return False
-    return not re.search(r'"[^"\n]*(?:/-|-/)[^"\n]*"', t)
-
-
-def comment_out_pruned(original: str, kept: str) -> str:
-    """Re-insert the theorem/lemma (and subgoal-def) chunks `prune_all` dropped, each commented
-    out completely; other chunks (namespace/section lines, defs) are kept as written."""
-    kept_chunks = set(split_chunks(kept))
-    out = []
-    for ch in split_chunks(original):
-        dropped = ch not in kept_chunks and (
-            THM_RE.search(ch) or ("**Subgoal**" in ch and SUBGOAL_DEF_RE.search(ch)))
-        if not dropped:
-            out.append(ch)
-            continue
-        if not nests_safely(ch):
-            # Docstrings with a blank line (or a literal `-/`) can split across
-            # chunks; line comments are always safe.
-            note = "-- [omitted from the Challenge: not used by the compared statements]"
-            out.append(note + "\n" + "\n".join(
-                ("-- " + ln) if ln else "--" for ln in ch.split("\n")))
-            continue
-        out.append(OMIT_NOTE + ch + "\n-/")
-    return "\n\n".join(out)
-
-
-def find_proof_start(ch: str) -> int:
-    """Index of the top-level `:=` ending the statement of a theorem chunk (bracket depth 0)."""
-    depth = 0
-    i = THM_RE.search(ch).end()
-    while i < len(ch) - 1:
-        c = ch[i]
-        if c in "([{⟨":
-            depth += 1
-        elif c in ")]}⟩":
-            depth -= 1
-        elif ch.startswith(":=", i) and depth == 0:
-            return i
-        i += 1
-    raise SystemExit("no proof start in compared theorem:\n" + ch[:200])
-
-
-def sorry_compared(body: str, compared: set[str]) -> str:
-    """Replace the proofs of the compared theorems by `sorry` (Palomar Challenge form)."""
-    shorts = {c.split(".")[-1] for c in compared}
-    out = []
-    for ch in split_chunks(body):
-        m = THM_RE.search(ch)
-        if m and m.group(1).split(".")[-1] in shorts:
-            ch = ch[:find_proof_start(ch)] + ":= by\n  sorry"
-        out.append(ch)
-    return "\n\n".join(out)
-
-
-def needs_vendor(kept: str) -> bool:
-    """True if the kept, uncommented text of a module still declares a theorem or a def."""
-    t = kept
-    while True:
-        u = re.sub(r"/-(?:(?!/-|-/).)*-/", "", t, flags=re.S)
-        if u == t:
-            break
-        t = u
-    return bool(THM_RE.search(t) or re.search(r"^(?:noncomputable\s+)?(?:def|abbrev|instance|structure)\b", t, re.M))
-
-
-def tidy(body: str) -> str:
-    """Collapse runs of blank lines left by pruned chunks."""
-    return re.sub(r"\n[ \t]*\n(?:[ \t]*\n)+", "\n\n", body).strip("\n")
-
-
-ROOT_DOC = """/-!
-# Palomar Challenge (statement of record)
-
-Generated by `scripts/gen_challenge.py`; do not edit by hand.
-
-Statement of record (Mathlib only) for A. Ananova and R. Cont, *A pathwise Ito formula for
-weakly differentiable functions*, arXiv:2608.07365v2. This root module states the compared
-theorems listed in `comparator.json`, with `sorry` proofs; `Solution.lean` supplies the
-library proofs. Supporting definitions and lemmas copied from the `WeakPathwiseIto/`
-library live in the imported `WeakPathwiseItoComparator.Challenge.PartNN` modules, so this
-file stays within
-Palomar's Challenge size limits and the Challenge import closure is Mathlib plus these
-parts. (If a copied proof needed a vendored library, that library would be inlined into
-a part rather than imported, so the Challenge would still not import it.)
-Supporting lemmas that the compared statements do not use are fully commented out.
--/
-"""
-
-
-def compared_chunk_map(full: str, compared: set[str]) -> dict[str, str]:
-    """Short name -> theorem chunk (including the sorry proof) for each compared theorem."""
-    shorts = {c.split(".")[-1] for c in compared}
-    found: dict[str, str] = {}
-    for ch in split_chunks(full):
-        m = THM_RE.search(ch)
-        if m and m.group(1).split(".")[-1] in shorts:
-            found[m.group(1).split(".")[-1]] = ch.strip("\n")
-    missing = shorts - set(found)
-    if missing:
-        raise SystemExit(f"compared theorems missing from generated Challenge: {sorted(missing)}")
-    return found
-
-
-def strip_compared(section: str, names: set[str]) -> str:
-    """Drop compared-theorem chunks from a section so the root module can restate them."""
-    out = []
-    for ch in split_chunks(section):
-        m = THM_RE.search(ch)
-        if m and m.group(1).split(".")[-1] in names:
-            short = m.group(1).split(".")[-1]
-            out.append(
-                f"/- compared theorem `{short}` is stated in "
-                f"`WeakPathwiseItoComparator.Challenge` -/\n"
-            )
-            continue
-        out.append(ch)
-    return "\n\n".join(out)
-
-
-def pack_sections(sections: list[str], limit: int) -> list[list[str]]:
-    """Pack section texts into groups of at most `limit` lines."""
-    packs: list[list[str]] = []
-    cur: list[str] = []
-    cur_lines = 0
-    for sec in sections:
-        n = sec.count("\n") + 1
-        if n > limit:
-            raise SystemExit(f"section exceeds part line limit ({n} > {limit}):\n{sec[:200]}")
-        # +2 for a blank line between sections
-        extra = (2 if cur else 0) + n
-        if cur and cur_lines + extra > limit:
-            packs.append(cur)
-            cur, cur_lines = [sec], n
-        else:
-            cur.append(sec)
-            cur_lines += extra
-    if cur:
-        packs.append(cur)
-    return packs
-
-
-def part_header(mod: str, prev: str | None, kind: str) -> str:
-    imps = "public import Mathlib\n"
-    if prev:
-        imps += f"public import {prev}\n"
-    imps += "meta import Lean.Meta.Tactic.AuxLemma\n"
-    opens = ""
-    if kind == "lib":
-        # Match the library HEADER opens. Vendor parts must not open Filter+Set
-        # together: copied Carleson/Mathlib-style proofs then see ambiguous `mem_sdiff`.
-        opens = (
-            "open MeasureTheory Filter Topology Set\n"
-            "open scoped ENNReal NNReal RealInnerProductSpace\n\n"
-        )
-    return (
-        "/-\nCopyright (c) 2026 Lars Warren Ericson\n"
-        "Released under Apache-2.0 license as described in file LICENSE.\n-/\n"
-        "module\n\n"
-        + imps
-        + "\n/-!\n# Palomar Challenge supporting module `"
-        + mod
-        + "`\n\nGenerated by `scripts/gen_challenge.py`; do not edit. Imported by the Challenge "
-        "root. Imports only Mathlib and earlier Challenge parts.\n-/\n\n"
-        "@[expose] public section\n\n"
-        "set_option warn.sorry false\n\n"
-        "noncomputable section\n\n"
-        + opens
-    )
-
-
-
-# Identifiers from the Carleson Lake dependency. Palomar's Challenge may not import
-# Carleson, and inlining Carleson.ToMathlib clashes with names already in this Mathlib
-# pin. Any supporting chunk that mentions one of these names is fully commented out
-# (never `sorry`). Chunks that mention a just-omitted declaration are then commented
-# out as well, until a fixpoint.
-CARLESON_IDENT_RE = re.compile(
-    r"\b("
-    r"vol|ofReal_vol|"
-    r"IsTwoSidedKernel|HasBoundedStrongType|HasStrongType|BoundedFiniteSupport|"
-    r"C_K|C_Ts|C_K_pos|C_K_pos_real|defaultA|"
-    r"czOperator|czOperator_aestronglyMeasurable|czOperator_weak_1_1|"
-    r"czOperator_riesz_ofReal|hasBoundedStrongType_czOperator_riesz|"
-    r"globalMaximalFunction|laverage_le_globalMaximalFunction|"
-    r"eLpNorm_globalMaximalFunction_le|"
-    r"CMB|CMB_eq_of_one_lt_q|CMB_def|CMB_defaultA_two_eq|"
-    r"hasStrongType_maximalFunction_one|hasStrongType_maximalFunction|"
-    r"C_weakType_maximalFunction|C_weakType_maximalFunction_lt_top|"
-    r"trunc_Lp_Lq_higher|truncCompl_Lp_Lq_lower|"
-    r"nontangentialSup|simpleNontangentialOperator|nontangentialOperator|"
-    r"measurable_nontangentialSup|eLpNorm_nontangentialSup_le|"
-    r"eLpNorm_nontangentialSup_le_memLp|"
-    r"lowerSemicontinuous_simpleNontangentialOperator|"
-    r"aestronglyMeasurable_simpleNontangentialOperator|"
-    r"aestronglyMeasurable_nontangentialOperator|"
-    r"norm_K_le_vol_inv"
-    r")\b"
-)
-
-
-def _comment_chunk(ch: str, note: str) -> str:
-    return note + "\n" + "\n".join(("-- " + ln) if ln else "--" for ln in ch.split("\n"))
-
-
-def _chunk_decl_names(ch: str) -> list[str]:
-    m = THM_RE.search(ch) or (
-        SUBGOAL_DEF_RE.search(ch) if "**Subgoal**" in ch else None
-    )
-    if not m:
-        return []
-    name = m.group(1)
-    return [name, name.split(".")[-1]]
-
-
-def drop_carleson_deps(bodies: list[str]) -> list[str]:
-    """Fully comment out, across all library modules, chunks that depend on Carleson.
-
-    A first pass drops every chunk that mentions a Carleson identifier. Subsequent
-    passes drop chunks that mention a just-omitted declaration, including across
-    module boundaries. Supporting theorems are commented out completely (never
-    `sorry`).
-    """
-    chunks_list = [split_chunks(b) for b in bodies]
-    keep = [[True] * len(cs) for cs in chunks_list]
-    omitted: set[str] = set()
-    note = "-- [omitted from the Challenge: depends on the Carleson dependency]"
-    changed = True
-    while changed:
-        changed = False
-        omre = (
-            re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(omitted, key=len, reverse=True)) + r")\b")
-            if omitted else None
-        )
-        for bi, chunks in enumerate(chunks_list):
-            for i, ch in enumerate(chunks):
-                if not keep[bi][i]:
-                    continue
-                text = strip_comments(ch)
-                if CARLESON_IDENT_RE.search(text) or (omre is not None and omre.search(text)):
-                    keep[bi][i] = False
-                    changed = True
-                    omitted.update(_chunk_decl_names(ch))
-    out = []
-    for bi, chunks in enumerate(chunks_list):
-        out.append("\n\n".join(
-            ch if keep[bi][i] else _comment_chunk(ch, note)
-            for i, ch in enumerate(chunks)
-        ))
-    return out
-
-
-
-def wrap_long_comment_lines(text: str, limit: int = 100) -> str:
-    """Reflow comment and docstring lines so none exceed `limit` characters."""
-    lines = text.splitlines()
-    out: list[str] = []
-    depth = 0
-    for line in lines:
-        j = 0
-        in_string = False
-        start = depth
-        while j < len(line):
-            if depth == 0 and not in_string and line.startswith("--", j):
-                break
-            if depth == 0 and line[j] == '"' and (j == 0 or line[j - 1] != "\\"):
-                in_string = not in_string
-                j += 1
-                continue
-            if in_string:
-                j += 1
-                continue
-            if line.startswith("/-", j):
-                depth += 1
-                j += 2
-                continue
-            if depth > 0 and line.startswith("-/", j):
-                depth -= 1
-                j += 2
-                continue
-            j += 1
-        is_comment = line.lstrip().startswith("--") or start > 0 or line.lstrip().startswith("/-")
-        if len(line) <= limit or not is_comment:
-            out.append(line)
-            continue
-        # Prefix preserved for `--` comments; docstring continuation keeps indent.
-        stripped = line.lstrip()
-        indent = line[: len(line) - len(stripped)]
-        if stripped.startswith("--"):
-            pref = indent + "-- "
-            body = stripped[2:].lstrip()
-        else:
-            pref = indent
-            body = stripped
-        width = limit - len(pref)
-        if width < 20:
-            out.append(line)
-            continue
-        words = body.split()
-        cur = ""
-        for w in words:
-            cand = w if not cur else cur + " " + w
-            if len(pref + cand) <= limit:
-                cur = cand
-            else:
-                if cur:
-                    out.append(pref + cur)
-                cur = w
-        if cur:
-            out.append(pref + cur)
-    return "\n".join(out) + ("\n" if text.endswith("\n") else "")
-
-
-def emit_split(full: str, compared: set[str], nlib: int, nvend: int) -> None:
-    """Write a small Challenge.lean plus PartNN modules under the Palomar size caps."""
-    shorts = {c.split(".")[-1] for c in compared}
-    chunks = compared_chunk_map(full, compared)
-    # Split the generated file into the prelude (before the first section header) and sections.
-    first = full.find("\n/-! ## `")
-    if first < 0:
-        raise SystemExit("no Challenge sections to split")
-    # Skip the generated single-file HEADER; parts get their own module headers.
-    # If there are no vendored sections, `namespace LIB` sits in this prelude.
-    prelude = full[:first]
-    seen_ns_prelude = f"namespace {LIB}" in prelude
-    body = full[first + 1 :]  # starts at first section header
-    # Drop the trailing `end WeakPathwiseIto` — each library part re-wraps the namespace.
-    body = re.sub(r"\nend " + re.escape(LIB) + r"\n?\Z", "\n", body)
-    raw_sections = re.split(r"(?=\n?/-! ## `)", body)
-    raw_sections = [s.strip("\n") + "\n" for s in raw_sections if s.strip()]
-    # Classify: vendor sections sit before `namespace LIB`; library sections after.
-    vendor_secs, lib_secs, seen_ns = [], [], seen_ns_prelude
-    ns_re = re.compile(rf"(?:^|\n)namespace {re.escape(LIB)}\s*\n?", re.M)
-    for sec in raw_sections:
-        if ns_re.search(sec):
-            pre, post = ns_re.split(sec, maxsplit=1)
-            if pre.strip():
-                if seen_ns:
-                    lib_secs.append(strip_compared(pre, shorts))
-                else:
-                    vendor_secs.append(pre if pre.endswith('\n') else pre + '\n')
-            seen_ns = True
-            if post.strip():
-                lib_secs.append(strip_compared(post, shorts))
-            continue
-        if seen_ns:
-            lib_secs.append(strip_compared(sec, shorts))
-        else:
-            vendor_secs.append(sec)
-    if not lib_secs:
-        raise SystemExit('no library sections in generated Challenge')
-    norm = ([('vendor', g) for g in pack_sections(vendor_secs, PART_LINE_LIMIT)]
-            + [('lib', g) for g in pack_sections(lib_secs, PART_LINE_LIMIT)])
-
-    if PARTS_DIR.exists():
-        for stale in PARTS_DIR.glob("Part*.lean"):
-            stale.unlink()
-    PARTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    prev = None
-    part_mods = []
-    for i, (kind, secs) in enumerate(norm, 1):
-        mod = f"{PART_MODULE_PREFIX}.Part{i:02d}"
-        header = part_header(mod, prev, kind)
-        # part_header used a typo for the copyright fence; fix below in the actual string
-        inner = "\n".join(secs).strip("\n") + "\n"
-        if kind == "lib":
-            inner = f"namespace {LIB}\n\n{inner}\nend {LIB}\n"
-        text = header + inner
-        path = PARTS_DIR / f"Part{i:02d}.lean"
-        # Fix copyright: part_header starts with "-\\nCopyright" missing "/-"
-        path.write_text(wrap_long_comment_lines(text), encoding="utf-8")
-        nlines = text.count("\n") + (0 if text.endswith("\n") else 1)
-        if nlines > 10000:
-            raise SystemExit(f"{path} has {nlines} lines (Palomar cap 10000)")
-        print(f"  wrote {path.relative_to(ROOT)} ({nlines} lines, {kind})")
-        part_mods.append(mod)
-        prev = mod
-
-    # Root Challenge: imports the last part and restates the compared theorems.
-    last = part_mods[-1] if part_mods else None
-    thm_block = "\n\n".join(
-        chunks[s] for s in [
-            "theorem_5_1_tendsto",
-            "theorem_5_1_unique",
-            "theorem_5_1",
-            "theorem_5_2_deterministic",
-            "theorem_5_2",
-            "proposition_5_3",
-        ]
-        if s in chunks
-    )
-    # Include any compared name not in the preferred order.
-    for s, ch in chunks.items():
-        if s not in {
-            "theorem_5_1_tendsto", "theorem_5_1_unique", "theorem_5_1",
-            "theorem_5_2_deterministic", "theorem_5_2", "proposition_5_3",
-        }:
-            thm_block += "\n\n" + ch
-    root = (
-        "/-\nCopyright (c) 2026 Lars Warren Ericson\n"
-        "Released under Apache-2.0 license as described in file LICENSE.\n-/\n"
-        "module\n\n"
-        "public import Mathlib\n"
-        + (f"public import {last}\n" if last else "")
-        + "\n"
-        + ROOT_DOC
-        + "\n@[expose] public section\n\n"
-        "set_option warn.sorry false\n\n"
-        "noncomputable section\n\n"
-        "open MeasureTheory Filter Topology Set\n"
-        "open scoped ENNReal NNReal RealInnerProductSpace\n\n"
-        f"namespace {LIB}\n\n"
-        "variable {T : ℝ} {d : ℕ} {π : ℕ → Partition T} {ω : ℝ → Rd d}\n\n"
-        + thm_block
-        + f"\n\nend {LIB}\n"
-    )
-    # Fix missing "/-" on copyright in this string too — we'll use proper fences.
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(wrap_long_comment_lines(root), encoding="utf-8")
-    nlines = root.count("\n") + (0 if root.endswith("\n") else 1)
-    nbytes = len(root.encode("utf-8"))
-    if nlines >= CHALLENGE_LINE_LIMIT:
-        raise SystemExit(f"{OUT} too long: {nlines} lines (limit {CHALLENGE_LINE_LIMIT})")
-    if nbytes >= CHALLENGE_BYTE_LIMIT:
-        raise SystemExit(f"{OUT} too large: {nbytes} bytes (limit {CHALLENGE_BYTE_LIMIT})")
-    print(f"wrote {OUT.relative_to(ROOT)} ({nlines} lines, {nbytes} bytes; "
-          f"{nlib} library modules, {nvend} vendored modules inlined into "
-          f"{len(part_mods)} parts, {len(compared)} compared theorems)")
-
+    in_doc = False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("/--"):
+            in_doc = True
+        if in_doc and len(line) > width:
+            indent = re.match(r"\s*", line).group(0)
+            while len(line) > width:
+                cut = line.rfind(" ", 0, width)
+                out.append(line[:cut])
+                line = indent + line[cut + 1:]
+        out.append(line)
+        if in_doc and line.rstrip().endswith("-/"):
+            in_doc = False
+    return "\n".join(out)
 
 
 def main() -> None:
-    cfg = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
-    mods = closure()
-    compared = set(cfg["theorem_names"])
-    originals = [sorry_compared(body_of(m), compared) for m in mods]
-    kept = prune_all(originals, compared)
-    bodies = drop_carleson_deps([comment_out_pruned(o, k) for o, k in zip(originals, kept)])
-    vmods = [m for m, k in zip(mods, kept) if vendor_imports([m]) and needs_vendor(k)]
-    vstarts = vendor_imports(vmods)
-    vorder = vendor_closure(vstarts)
-    parts = [HEADER, ""]
-    for vm in vorder:
-        parts.append(
-            f"\n/-! ## `{vm}` (vendored; copied so the Challenge imports only Mathlib) -/\n\n"
-            f"{RESET}\n\nsection\n\n{tidy(vendor_body(vm))}\n\nend\n"
-        )
-    parts.append(f"\nnamespace {LIB}\n")
-    for m, body in zip(mods, bodies):
-        parts.append(f"\n/-! ## `{LIB}.{m}` -/\n\n{RESET}\n\nsection\n\n{tidy(body)}\n\nend\n")
-    parts.append(f"\nend {LIB}\n")
-    emit_split("".join(parts), compared, len(closure()), len(vorder))
-
+    rng = closure_ranges()
+    needed = set(rng) - STATEMENT_MODULES
+    parts = [HEADER + f"namespace {LIB}\n"]
+    for mod in import_order(needed):
+        blk = module_block(mod, rng[mod])
+        if blk:
+            parts.append(blk)
+    parts.append("-- The compared theorems (comparator.json), proved in Solution.lean\nsection\n\n"
+                 + STATEMENTS.read_text(encoding="utf-8") + "\nend\n")
+    parts.append(f"end {LIB}\n")
+    text = "\n".join(parts)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = wrap_docstrings(text)
+    OUT.write_text(text, encoding="utf-8")
+    n, b = text.count("\n") + 1, len(text.encode("utf-8"))
+    print(f"wrote {OUT.relative_to(ROOT)}: {n} lines, {b} bytes")
+    if n >= CHALLENGE_LINE_LIMIT or b >= CHALLENGE_BYTE_LIMIT:
+        raise SystemExit("Challenge exceeds Palomar's 1000-line / 100 KiB limit")
 
 
 if __name__ == "__main__":
