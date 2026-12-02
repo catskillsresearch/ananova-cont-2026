@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:48:06Z  
-**`sorry` occurrences:** 8 · 7 open · 2 blocked · 1393 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 7, 'blocked': 1, 'provisional': 0, 'done': 1294} · 1 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:49:31Z  
+**`sorry` occurrences:** 7 · 6 open · 2 blocked · 1394 done + 1 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 1, 'provisional': 1, 'done': 99} · subgoals {'open': 6, 'blocked': 1, 'provisional': 0, 'done': 1295} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -805,7 +805,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of P53.D, helper | 0 |
 | done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of P53.D, helper | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le` | subgoal of P53.E, quadratic variation, deterministic step | 0 |
-| open | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path` | subgoal of P53.E, Brownian paths have quadratic variation along `π` | 1 |
+| done | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path` | subgoal of P53.E, Brownian paths have quadratic variation along `π` | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner` | subgoal of P53.E, quadratic variation in a fixed direction | 0 |
 | done | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at` | subgoal of P53.E, QV.6, fixed time | 0 |
 | open | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J` | subgoal of P53.E, `J_m → J` uniformly | 1 |
@@ -1442,7 +1442,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
 | done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
 | provisional | `Main.Proposition53` | Proposition 5.3 | 0 | `Main.Proposition53Assembly`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` |
-| blocked | `Main.Proposition53Assembly` |  | 8 | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path`, `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` |
+| blocked | `Main.Proposition53Assembly` |  | 7 | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J`, `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top`, `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof`, `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq`, `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad`, `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top`, `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` |
 | done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
 | done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
 | done | `Main.Remark54` | Remark 5.4 | 0 |  |

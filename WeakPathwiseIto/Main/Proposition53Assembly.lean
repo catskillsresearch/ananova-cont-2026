@@ -708,9 +708,23 @@ theorem ae_hasQuadraticVariation_path (hT : 0 < T) {π : ℕ → Partition T}
     (h2 : GeometricMeshDecay π) (x : Rd d) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       Nonempty (HasQuadraticVariation π (CanonicalWienerSpace.path ω)) := by
-  have := @ae_tendsto_discreteQV_inner
-  have := @summable_mesh
-  sorry
+  have hπ := h2.summable_mesh hT
+  have hc := ae_all_iff.2 fun i : Fin d =>
+    ae_tendsto_discreteQV_inner hT hπ x (Rd.basisVec i)
+  have hp := ae_all_iff.2 fun i : Fin d => ae_all_iff.2 fun j : Fin d =>
+    ae_tendsto_discreteQV_inner hT hπ x (Rd.basisVec i + Rd.basisVec j)
+  filter_upwards [hc, hp] with ω hωc hωp
+  have hmk : ∀ (c : ℝ), 0 ≤ c → ∀ (y : ℝ → ℝ),
+      (∀ t ∈ Icc 0 T, Tendsto (fun n => discreteQuadraticVariation (π n) y t) atTop
+        (𝓝 (c * t))) → HasScalarQuadraticVariation π y := fun c hc y hy =>
+    { qv := fun t => c * t
+      tendsto := hy
+      continuousOn := (continuous_const.mul continuous_id).continuousOn
+      monotoneOn := fun a _ b _ hab => mul_le_mul_of_nonneg_left hab hc }
+  refine ⟨{ coord := fun i => hmk _ (sq_nonneg _) _ (hωc i)
+            pair := fun i j => hmk (‖Rd.basisVec i + Rd.basisVec j‖ ^ 2) (sq_nonneg _) _
+              fun t ht => by simpa only [Rd.coord, inner_add_right] using hωp i j t ht }⟩
+
 
 /-- **Subgoal** (P53.E, `J_m → J` uniformly): with `D_m^R := ∫_0^{·∧τ_R} (g_m(B) - G(B)) dB`
 (existing by the `L²` theory), `sup_t |D_m^R| → 0` a.s. for each `R`, `D_m^R = J_m - J` when

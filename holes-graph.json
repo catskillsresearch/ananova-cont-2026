@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:48:06Z",
+ "updated": "2026-12-02T00:49:31Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 8,
+ "sorryCount": 7,
  "counts": {
-  "open": 7,
+  "open": 6,
   "blocked": 2,
   "provisional": 1,
-  "done": 1393
+  "done": 1394
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 99
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 1,
   "provisional": 0,
-  "done": 1294
+  "done": 1295
  },
  "untagged": [],
  "legend": {
@@ -28906,13 +28906,12 @@
    "sectionTitle": "§5 Main results",
    "paper": null,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 8,
+   "sorryCount": 7,
    "holes": [
     "theorem_5_2_deterministic_grad",
     "theorem52_subseq",
     "lintegral_stopped_sq_lt_top",
     "tsum_lintegral_stopped_sub_lt_top",
-    "ae_hasQuadraticVariation_path",
     "ae_tendsto_sup_J",
     "weakPathwiseIntegral_eq_limit",
     "proposition_5_3_proof"
@@ -28962,7 +28961,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof",
@@ -28971,7 +28969,7 @@
     "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit"
    ],
-   "detail": "8 sorry: theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_hasQuadraticVariation_path, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
+   "detail": "7 sorry: theorem_5_2_deterministic_grad, theorem52_subseq, lintegral_stopped_sq_lt_top, tsum_lintegral_stopped_sub_lt_top, ae_tendsto_sup_J, weakPathwiseIntegral_eq_limit, proposition_5_3_proof"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le",
@@ -29020,10 +29018,8 @@
    "parentGoal": "Main.Proposition53Assembly",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Proposition53Assembly.lean",
-   "sorryCount": 1,
-   "holes": [
-    "proposition_5_3.ae_hasQuadraticVariation_path"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -29032,15 +29028,13 @@
    "doc": "**Subgoal** (P53.E, Brownian paths have quadratic variation along `π`): under Assumption 2, almost every path has `[B^i]_π(t) = t` and `[B^i + B^j]_π(t) = |e_i + e_j|² t` (directions `e_i` and `e_i + e_j`; `Rd.coord i y = ⟨y, e_i⟩`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
     "Main.Proposition53Proof",
-    "Main.Proposition53Proof::proposition_5_3.summable_mesh",
     "Main.Theorem51",
     "Main.Theorem52",
     "Main.WeakCovariation",
@@ -29049,25 +29043,7 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [],
-   "detail": "sorry: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 55.5,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "36 tokens; 1 binders; cites 2; heavy: quadratic variation",
-    "features": {
-     "tokens": 36,
-     "binders": 1,
-     "uses": 2,
-     "deep": 0,
-     "heavy": [
-      "quadratic variation"
-     ],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: proposition_5_3.ae_hasQuadraticVariation_path — subgoal of P53.E, Brownian paths have quadratic variation along `π` (in Main.Proposition53Assembly) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner",
@@ -29724,7 +29700,6 @@
     "Sobolev.PreciseRepresentative"
    ],
    "blockers": [
-    "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
     "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J",
     "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top",
     "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq",
@@ -78537,11 +78512,6 @@
   },
   {
    "from": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
-   "to": "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path",
-   "kind": "uses"
-  },
-  {
-   "from": "Main.Proposition53Proof::proposition_5_3.summable_mesh",
    "to": "Main.Proposition53Proof",
    "kind": "subgoal"
   },
@@ -118620,7 +118590,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 3,
-   "T4": 2,
+   "T4": 1,
    "T5": 1
   },
   "blocked": {
