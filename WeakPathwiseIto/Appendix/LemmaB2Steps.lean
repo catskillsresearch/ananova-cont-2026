@@ -1517,15 +1517,36 @@ theorem proof {π : ℕ → Partition T}
       ∀ x₀ ∉ E, ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), Tendsto
         (fun k => limsup (fun n => discreteSeminorm (π n) 1 (fun x => ‖h (φ k) x‖ₑ)
           (CanonicalWienerSpace.path ω)) atTop) atTop (𝓝 0) := by
-  have := @exists_subseq_summable
-  have := @exists_polar_lintegral_path_lt_top
-  have := @exists_polar_tendsto_riemannSum
-  have := @discreteSeminorm_le_riemannSum
-  have := @lintegral_tsum_subseq_lt_top
-  have := @lintegral_path_tsum_eq
-  have := @exists_limsup_discreteSeminorm_le
-  have := @isBrownianPolar_union_iUnion
-  sorry
+  obtain ⟨φ, hφ, hφ1, hsum⟩ := exists_subseq_summable hL1
+  have hfm : Measurable fun x => ∑' k, ENNReal.ofReal (h (φ k) x) :=
+    Measurable.tsum fun k => (hmeas _ (hφ1 k)).ennreal_ofReal
+  obtain ⟨E₀, hE₀, hfin⟩ := exists_polar_lintegral_path_lt_top (T := T) hfm
+    (lintegral_tsum_subseq_lt_top hφ1 hmeas hnonneg hsum)
+  choose E hE hconv using fun k => exists_polar_tendsto_riemannSum (T := T) hT h1 h2
+    (hmeas _ (hφ1 k)) (hnonneg _ (hφ1 k)) (hreg _ (hφ1 k))
+  obtain ⟨M, hM⟩ := exists_limsup_discreteSeminorm_le (d := d) hT h1 h2
+  refine ⟨E₀ ∪ ⋃ k, E k, isBrownianPolar_union_iUnion hE₀ hE, φ, hφ, hφ1, fun x₀ hx₀ => ?_⟩
+  simp only [mem_union, mem_iUnion, not_or, not_exists] at hx₀
+  filter_upwards [hfin x₀ hx₀.1, ae_all_iff.2 fun k => hconv k x₀ (hx₀.2 k)] with ω hω hc
+  set I : ℕ → ℝ≥0∞ := fun k =>
+    ∫⁻ t in Ioc 0 T, ENNReal.ofReal (h (φ k) (CanonicalWienerSpace.path ω t)) with hIdef
+  have hsumI : ∑' k, I k ≠ ⊤ := by
+    rw [hIdef, ← lintegral_path_tsum_eq hT.le (fun k => (hmeas _ (hφ1 k)).ennreal_ofReal) ω]
+    exact hω.ne
+  have hIk : ∀ k, I k < ⊤ := fun k => lt_of_le_of_lt (ENNReal.le_tsum k) hsumI.lt_top
+  have hI0 : Tendsto I atTop (𝓝 0) := ENNReal.tendsto_atTop_zero_of_tsum_ne_top hsumI
+  have hb : ∀ k, limsup (fun n => discreteSeminorm (π n) 1 (fun x => ‖h (φ k) x‖ₑ)
+      (CanonicalWienerSpace.path ω)) atTop ≤ (1 + M) * I k := by
+    intro k
+    have he : (fun x => ‖h (φ k) x‖ₑ) = fun x => ENNReal.ofReal (h (φ k) x) :=
+      funext fun x => Real.enorm_eq_ofReal (hnonneg _ (hφ1 k) x)
+    rw [he]
+    exact hM _ _ _ ENNReal.ofReal_ne_top (hc k (hIk k))
+  have hR : Tendsto (fun k => (1 + (M : ℝ≥0∞)) * I k) atTop (𝓝 0) := by
+    simpa using ENNReal.Tendsto.const_mul (a := 1 + (M : ℝ≥0∞)) hI0
+      (Or.inr (by simp [ENNReal.add_eq_top]))
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hR (fun k => zero_le) hb
+
 
 end lemma_B_2
 

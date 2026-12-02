@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:22:53Z  
-**`sorry` occurrences:** 14 · 1 open · 15 blocked · 1370 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 1, 'blocked': 13, 'provisional': 1, 'done': 1274} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:24:16Z  
+**`sorry` occurrences:** 13 · 1 open · 14 blocked · 1372 done + 3 provisional (goals + subgoals) · goals {'open': 1, 'blocked': 1, 'provisional': 3, 'done': 96} · subgoals {'open': 0, 'blocked': 13, 'provisional': 0, 'done': 1276} · 1 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -23,7 +23,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 
 ## Open now
 
-_None._
+| Module | Paper | `sorry` | Holes |
+|---|---|---|---|
+| `Appendix.LemmaB2Steps` |  | 0 | (review → VERIFIED) |
 
 ## Subgoals (helper lemmas/defs)
 
@@ -71,7 +73,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel` | subgoal of Lemma B.1, `ν(|z| | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le` | subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
 | done | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 0 |
-| provisional | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
+| done | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le` | subgoal of Lemma B.2, R.6; the first interval | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top` | subgoal of Lemma B.2, P0.b; estimate (36 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero` | subgoal of Lemma B.2, R.3; `A_n(h | 0 |
@@ -107,7 +109,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod` | subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq` | subgoal of Lemma B.2, An.4c | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg` | subgoal of Lemma B.2, An.4d | 0 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq` | subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg` | subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1` | 0 |
@@ -1455,7 +1457,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
-| provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 1 | `Appendix.LemmaB2Steps::lemma_B_2.proof` |
+| provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2Steps` |
+| open | `Appendix.LemmaB2Steps` |  | 0 |  |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 
