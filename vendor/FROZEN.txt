@@ -16,8 +16,10 @@ vendor/brownian-motion   (lean_lib BrownianMotion)
     - Unfinished (sorry) declarations removed from the build closure, inherited from the
       lyasoff2016 copy: DoobLp L^p iSup; UniformIntegrable limitProcess / Submartingale
       stoppedValue; OptionalSampling stoppedValue_min; LocalMartingale isStable_submartingale.
-      Consequently the BrownianMotion umbrella (ClassD) does not build; only the concrete
-      modules we import are built.
+      Those earlier cuts left some later ClassD lemmas uncompilable; the 2026-12-02
+      removals below also delete those dependents, so the BrownianMotion umbrella
+      library now builds. Default `lake build` still compiles only the modules
+      imported by WeakPathwiseIto, the comparator, and MathFin.
     - 2026-11-27: ENNReal.one_le_toReal renamed ENNReal.one_le_toReal_of_ne_top in
       BrownianMotion/Auxiliary/ENNReal.lean (declaration line 29, use line 35) and
       BrownianMotion/Auxiliary/Jensen.lean (use line 47), to avoid a clash with
@@ -95,3 +97,136 @@ Recorded 2026-12-01 (America/New_York):
     after:  `contrapose h`
     reason: `push Not` made no progress on the goal; `simp [roundDown, Finset.max'_eq_iff] at h`
             is the next step either way.
+
+
+Sorry-declaration removals (2026-12-02)
+---------------------------------------
+Recorded 2026-12-02 (America/New_York). Unfinished (`sorry`) declarations were
+deleted from vendor/brownian-motion, together with everything that depended on
+them and four unused modules that could not stand without those proofs. Nothing
+in WeakPathwiseIto/, WeakPathwiseItoComparator/Challenge.lean or
+WeakPathwiseItoComparator/Solution.lean imported the removed declarations
+(confirmed against the WeakPathwiseIto and MathFin BrownianMotion import
+closures before deletion). formal-mathfin had no sorry proofs and was not
+edited. The Lake dependency carleson (.lake/packages/carleson, not a committed
+vendor tree) still has unfinished proofs in modules this project does not
+import. The proved theorem ProbabilityTheory.ClassD.doob_meyer in
+DoobMeyer.lean is kept.
+
+Sorry proofs removed (13 declarations):
+
+  StochasticIntegral/ClassD.lean
+    hasStronglyMeasurableSupProcess_const
+    hasIntegrableSup_const
+    hasLocallyIntegrableSup_const   (depended on hasIntegrableSup_const)
+
+  StochasticIntegral/Komlos.lean
+    komlos_convergence_L2
+    komlos_ennreal
+
+  StochasticIntegral/DoobMeyer.lean  (IsLocalSubmartingale section after the
+    proved ClassD.doob_meyer; the whole trailing section was deleted)
+    IsLocalSubmartingale.doob_meyer          (sorry)
+    IsLocalSubmartingale.martingalePart
+    IsLocalSubmartingale.predictablePart
+    IsLocalSubmartingale.martingalePart_add_predictablePart
+    IsLocalSubmartingale.isLocalMartingale_martingalePart
+    IsLocalSubmartingale.cadlag_martingalePart
+    IsLocalSubmartingale.isStronglyPredictable_predictablePart
+    IsLocalSubmartingale.cadlag_predictablePart
+    IsLocalSubmartingale.hasLocallyIntegrableSup_predictablePart
+    IsLocalSubmartingale.monotone_predictablePart
+
+  StochasticIntegral/SquareIntegrable.lean  (file deleted; sorry decls were)
+    tendsto_ae_condExp'
+    IsSquareIntegrable.tendsto_eLpNorm_two_limitProcess
+    IsSquareIntegrable.iSup_eLpNorm_eq_eLpNorm_limitProcess
+    indistinguishable_of_modification'
+    isStable_isSquareIntegrable
+
+  StochasticIntegral/QuadraticVariation.lean  (file deleted; sorry decl was)
+    hasLocallyIntegrableSup_predQuadCovariation
+
+  Gaussian/IteratedLogarithm.lean  (file deleted; sorry decls were)
+    IsBrownianReal.reflection
+    IsStandardGaussian.tail
+
+Files deleted outright (and dropped from BrownianMotion.lean):
+
+  Gaussian/IteratedLogarithm.lean — also
+    IsBrownianReal.ae_limsup_div_sqrt_log_log_le_one
+    IsBrownianReal.ae_one_le_limsup_div_sqrt_log_log
+    IsBrownianReal.ae_limsup_div_sqrt_log_log_eq_one
+
+  StochasticIntegral/QuadraticVariation.lean — also
+    predQuadVariation
+    predQuadVariation_of_not_isLocallySquareIntegrable
+    predQuadVariation_of_not_cadlag
+    isStronglyPredictable_predQuadVariation
+    isCadlag_predQuadVariation
+    hasLocallyIntegrableSup_predQuadVariation
+    monotone_predQuadVariation
+    predQuadCovariation
+    isStronglyPredictable_predQuadCovariation
+    isCadlag_predQuadCovariation
+
+  StochasticIntegral/SquareIntegrable.lean — every declaration in the file,
+    including the five sorry proofs above and their dependents
+    (memLp_limitProcess, iSup_lintegral_*, integral_iSup_*,
+    memLp_two_stoppedValue', SquareIntegrable.toL2, toL2_def, toL2_ae_eq,
+    injective_toL2, norm_def, enorm_def, inner_def, toL2Isom,
+    instCompleteSpaceSquareIntegrable,
+    IsLocalMartingale.isLocallySquareIntegrable_of_jump_le,
+    IsLocalMartingale.isLocallySquareIntegrable_of_continuous, and the rest of
+    the IsSquareIntegrable / IsAESquareIntegrable / SquareIntegrable /
+    IsLocallySquareIntegrable / IsPurelyDiscontinuous API).
+
+  StochasticIntegral/ContinuousSquareIntegrable.lean — every declaration,
+    all dependent on SquareIntegrable:
+    continuousSquareIntegrable, continuous_coe,
+    IsAESquareIntegrable.isSquareIntegrable_toContinuous,
+    mem_continuousSquareIntegrable,
+    IsAESquareIntegrable.mk_mem_continuousSquareIntegrable,
+    exists_subsequence_ae_tendsto_uniformly,
+    the completeness instance, continuousPart_congr,
+    continuous_continuousPart, isSquareIntegrable_continuousPart,
+    IsAESquareIntegrable.mk_continuousPart, discontinuousPart_def,
+    continuousPart_add_discontinuousPart,
+    IsAESquareIntegrable.discontinuousPart,
+    mem_discontinuousSquareIntegrable,
+    IsPurelyDiscontinuous.mk_mem_discontinuousSquareIntegrable,
+    isPurelyDiscontinuous_discontinuousPart, indist_continuousPart,
+    indist_discontinuousPart, IsPurelyDiscontinuous.stoppedProcess,
+    continuousPart_stoppedProcess, discontinuousPart_stoppedProcess.
+
+Pre-existing uncompilable ClassD lemmas also removed (not sorry; they already
+failed to compile at this pin because earlier pruning dropped
+Submartingale.stoppedValue_min_ae_le_condExp and isStable_submartingale).
+Removed so the BrownianMotion umbrella library builds. None were used by
+WeakPathwiseIto or the comparator:
+
+  MeasureTheory.Submartingale.classDL
+  MeasureTheory.Submartingale.uniformIntegrable_bounded_stoppingTime
+  MeasureTheory.Submartingale.classD_iff_uniformIntegrable
+  MeasureTheory.Martingale.classDL
+  MeasureTheory.Martingale.classD_iff_uniformIntegrable
+  MeasureTheory.Submartingale.locally_classD
+  IsLocalSubmartingale.locally_classD
+
+Minimal tactic edits (2026-12-02)
+---------------------------------
+Same pattern as 2026-12-01: two remaining `push Not` logWarnings, visible only
+when compiling the BrownianMotion umbrella (Debut is imported by ClassD),
+silenced by dropping the `!`. The rest of each proof is unchanged.
+
+  vendor/brownian-motion/BrownianMotion/Choquet/Debut.lean:383
+    before: `by_contra! h_notMem`
+    after:  `by_contra h_notMem`
+
+  vendor/brownian-motion/BrownianMotion/StochasticIntegral/MonotoneProcess.lean:81
+    before: `by_contra!`
+    after:  `by_contra`
+
+  vendor/brownian-motion/BrownianMotion/StochasticIntegral/MonotoneProcess.lean:87
+    before: `by_contra!`
+    after:  `by_contra`

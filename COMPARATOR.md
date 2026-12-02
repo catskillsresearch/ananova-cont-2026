@@ -23,7 +23,11 @@
   the strict closure check `scripts/compare_challenge_solution_strict.sh`),
   `python3 scripts/check_module_name_clash.py`, and the full toolkit
   `bash scripts/palomar_preflight.sh --mechanical-only`.
-* The `WeakPathwiseIto/` library is complete and sorry-free. The only `sorry`s in the
-  repository are the intended statement stubs in the Challenge. Palomar mechanical
-  verification (no `sorry`/`admit` in the Solution closure; standard axioms only) has
-  already accepted Challenge vs Solution.
+* The `WeakPathwiseIto/` library and the six compared Solution theorems are complete
+  and sorry-free. The only `sorry` proofs in this repository's Lean sources are the
+  intended statement stubs in the Challenge. Unfinished (`sorry`) declarations were
+  removed from vendored BrownianMotion on 2026-12-02 (see `vendor/FROZEN.txt`);
+  vendored formal-mathfin has no sorry proofs. The Lake dependency carleson still
+  contains unfinished proofs in modules this project does not import. Palomar
+  mechanical verification (no `sorry`/`admit` in the Solution closure; standard
+  axioms only) has already accepted Challenge vs Solution.

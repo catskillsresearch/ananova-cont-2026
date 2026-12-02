@@ -43,6 +43,21 @@ and its two uses `BrownianMotion/Auxiliary/ENNReal.lean:35` and
 environment. Nothing else in the copy changed; it is still an independent Lake package, so it
 stays in `vendor/` rather than being moved into the main body.
 
+**Unfinished proofs removed from `vendor/brownian-motion` (2026-12-02).** Thirteen
+declarations whose proofs were `sorry`, together with everything that depended on
+them, were deleted from the vendored copy (not commented out). Four unused modules
+were removed outright: `Gaussian/IteratedLogarithm.lean`,
+`StochasticIntegral/QuadraticVariation.lean`,
+`StochasticIntegral/SquareIntegrable.lean` and
+`StochasticIntegral/ContinuousSquareIntegrable.lean`. Further lemmas were deleted
+from `ClassD.lean`, `Komlos.lean` and `DoobMeyer.lean`. The proved
+`ProbabilityTheory.ClassD.doob_meyer` is kept. None of the removed declarations
+were in the import closure of `WeakPathwiseIto/` or of the compared
+Challenge/Solution theorems. Every removed name is listed in `vendor/FROZEN.txt`.
+Vendored `formal-mathfin` has no sorry proofs. The Lake dependency `carleson`
+(not a committed vendor tree) still contains unfinished proofs in modules this
+project does not import.
+
 **Carleson project** (`fpvandoorn/carleson` @ `f7487cc9da4d1e73f009dc0280cd5b958f3e2c78`,
 Apache-2.0, F. van Doorn et al. and contributors) is a Lake git dependency, not copied:
 `Sobolev/HardyLittlewood.lean` imports `Carleson.ToMathlib.HardyLittlewood` and uses

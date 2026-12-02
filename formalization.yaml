@@ -10,10 +10,15 @@ project:
     densities, the path-dependent Sobolev space W^2_{ω,π} (Definition 4.3), the weak
     pathwise integral and covariation, the change-of-variable formula (Theorem 5.1),
     Sobolev traces along Brownian paths outside a polar set (Theorem 5.2), and the
-    pathwise Föllmer–Protter formula (Proposition 5.3). The WeakPathwiseIto library is
-    sorry-free and declares no Lean `axiom`; every listed theorem depends only on
-    propext, Classical.choice and Quot.sound. The only `sorry`s in the repository are
-    the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean. Anna Ananova and Rama Cont did not participate in, review or endorse this formalization. They have not been contacted about it.
+    pathwise Föllmer–Protter formula (Proposition 5.3). The WeakPathwiseIto library
+    and the six compared Solution theorems are sorry-free and declare no Lean
+    `axiom`; every listed theorem depends only on propext, Classical.choice and
+    Quot.sound. The only `sorry` proofs in this repository's Lean sources are the
+    intended statement stubs in WeakPathwiseItoComparator/Challenge.lean. Unfinished
+    (`sorry`) declarations were removed from vendored BrownianMotion on 2026-12-02
+    (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The Lake
+    dependency carleson still contains unfinished proofs in modules this project
+    does not import. Anna Ananova and Rama Cont did not participate in, review or endorse this formalization. They have not been contacted about it.
   authors:
   - Lars Warren Ericson
   license: Apache-2.0
@@ -146,12 +151,17 @@ status:
     Complete. Every numbered result of the paper is proved in Lean 4 / Mathlib:
     Theorems 2.1, 2.3, 2.6 and 2.9; Lemma 2.2; Proposition 3.1 and Corollary 3.2;
     Lemma 4.2 and Remarks 4.4 and 4.5; Theorem 5.1, Theorem 5.2, Proposition 5.3
-    and Remark 5.4; Lemmas A.1, B.1 and B.2. The WeakPathwiseIto library is
-    sorry-free and declares no Lean `axiom`; every listed theorem depends only on
-    propext, Classical.choice and Quot.sound. The only `sorry`s in the repository
-    are the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean
-    (the comparator Challenge), whose proofs are in
-    WeakPathwiseItoComparator/Solution.lean. The holes board has 101 paper goals
+    and Remark 5.4; Lemmas A.1, B.1 and B.2. The WeakPathwiseIto library and the
+    six compared Solution theorems are sorry-free and declare no Lean `axiom`;
+    every listed theorem depends only on propext, Classical.choice and
+    Quot.sound. The only `sorry` proofs in this repository's Lean sources are the
+    intended statement stubs in WeakPathwiseItoComparator/Challenge.lean (the
+    comparator Challenge), whose proofs are in
+    WeakPathwiseItoComparator/Solution.lean. Unfinished (`sorry`) declarations
+    were removed from vendored BrownianMotion on 2026-12-02 (see
+    vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The Lake
+    dependency carleson still contains unfinished proofs in modules this project
+    does not import. The holes board has 101 paper goals
     and 1302 labelled subgoals, all done. Packaging follows the Challenge /
     Solution / comparator.json pattern. The informal proof account is the writeup WeakPathwiseIto.pdf
     (sources in Writeup/), which also records modelling choices (the Bojarski–Hajłasz form of the second estimate of

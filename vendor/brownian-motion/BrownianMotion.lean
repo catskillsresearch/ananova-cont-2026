@@ -50,7 +50,6 @@ public import BrownianMotion.Gaussian.BrownianMotion
 public import BrownianMotion.Gaussian.CovMatrix
 public import BrownianMotion.Gaussian.Gaussian
 public import BrownianMotion.Gaussian.GaussianProcess
-public import BrownianMotion.Gaussian.IteratedLogarithm
 public import BrownianMotion.Gaussian.Moment
 public import BrownianMotion.Gaussian.MultivariateGaussian
 public import BrownianMotion.Gaussian.ProjectiveLimit
@@ -58,7 +57,6 @@ public import BrownianMotion.Gaussian.StochasticProcesses
 public import BrownianMotion.StochasticIntegral.ApproxSeq
 public import BrownianMotion.StochasticIntegral.Cadlag
 public import BrownianMotion.StochasticIntegral.ClassD
-public import BrownianMotion.StochasticIntegral.ContinuousSquareIntegrable
 public import BrownianMotion.StochasticIntegral.ConvexWeights
 public import BrownianMotion.StochasticIntegral.DoobLp
 public import BrownianMotion.StochasticIntegral.DoobMeyer
@@ -76,13 +74,11 @@ public import BrownianMotion.StochasticIntegral.MonotoneProcess
 public import BrownianMotion.StochasticIntegral.OptionalSampling
 public import BrownianMotion.StochasticIntegral.Predictable
 public import BrownianMotion.StochasticIntegral.PredictableTime
-public import BrownianMotion.StochasticIntegral.QuadraticVariation
 public import BrownianMotion.StochasticIntegral.Quasimartingale.Basic
 public import BrownianMotion.StochasticIntegral.Quasimartingale.CadlagModification
 public import BrownianMotion.StochasticIntegral.Quasimartingale.CadlagModificationBanach
 public import BrownianMotion.StochasticIntegral.Quasimartingale.MaximalInequality
 public import BrownianMotion.StochasticIntegral.SimpleProcess
-public import BrownianMotion.StochasticIntegral.SquareIntegrable
 public import BrownianMotion.StochasticIntegral.StochasticIntegral
 public import BrownianMotion.StochasticIntegral.StochasticInterval
 public import BrownianMotion.StochasticIntegral.UniformIntegrable

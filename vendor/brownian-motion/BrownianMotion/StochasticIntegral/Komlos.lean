@@ -411,13 +411,6 @@ lemma komlos_convex_weights_diagonal {x : ℕ → ℕ → E} (hx : ∀ i : ℕ, 
   obtain ⟨N, hN⟩ := komlos_uniform_convergence x hcw hlim ε hε
   exact ⟨max N i, fun n hn ↦ hN n (le_of_max_le_left hn) n (le_of_max_le_right hn)⟩
 
-lemma komlos_convergence_L2
-    (f : ℕ → Ω → E) {P : Measure Ω} :
-    let f' : ℕ → ℕ → Ω → E := fun i n ↦ Set.indicator {ω : Ω | ‖f n ω‖ ≤ i} (f n);
-    ∃ cw : ℕ → StdSimplex ℝ ℕ, ∀ i : ℕ, ∃ lim : Ω → E,
-    Tendsto (fun n ↦ eLpNorm (fun ω ↦ ((cw n).weights.sum (fun i wi ↦ wi • f' i n)) ω - lim ω) 2 P)
-      atTop (𝓝 0) := by sorry
-
 private noncomputable def komlosTrunc (f : Ω → E) (i : ℕ) : Ω → E :=
   ({ω : Ω | ‖f ω‖ ≤ (i : ℝ)}).indicator f
 
@@ -552,10 +545,3 @@ theorem komlos_L1 {f : ℕ → Ω → E} {P : Measure Ω}
   exact ⟨g, ⇑L, Lp.memLp L, h_convex, ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ L).mp hL).congr fun n ↦
     eLpNorm_congr_ae ((hgmem1 n).coeFn_toLp.sub EventuallyEq.rfl)⟩
 
--- todo: check measurability hypothesis/conclusion
-lemma komlos_ennreal (X : ℕ → Ω → ℝ≥0∞) (hX : ∀ n, Measurable (X n))
-    {P : Measure Ω} [IsProbabilityMeasure P] :
-    ∃ (Y : ℕ → Ω → ℝ≥0∞) (Y_lim : Ω → ℝ≥0∞),
-      (∀ n, Y n ∈ convexHull ℝ≥0∞ (Set.range fun m ↦ X (n + m))) ∧ Measurable Y_lim ∧
-      ∀ᵐ ω ∂P, Tendsto (Y · ω) atTop (𝓝 (Y_lim ω)) :=
-  sorry

@@ -89,23 +89,12 @@ measurable as a function on the product. -/
 def HasStronglyMeasurableSupProcess [LinearOrder ι] [MeasurableSpace ι] (X : ι → Ω → E) : Prop :=
   (StronglyMeasurable (fun (tω : ι × Ω) ↦ ⨆ s ≤ tω.1, ‖X s tω.2‖ₑ))
 
-lemma hasStronglyMeasurableSupProcess_const [LinearOrder ι] [MeasurableSpace ι] (c : E) :
-    HasStronglyMeasurableSupProcess (fun _ _ ↦ c : ι → Ω → E) (mΩ := mΩ) := by
-  simp only [HasStronglyMeasurableSupProcess]
-  sorry
-
 /-- A stochastic process has integrable supremum if the function `(t, ω) ↦ sup_{s ≤ t} ‖X s ω‖`
 is strongly measurable and if for all `t`, the random variable `ω ↦ sup_{s ≤ t} ‖X s ω‖`
 is integrable. -/
 def HasIntegrableSup [LinearOrder ι] [MeasurableSpace ι] (X : ι → Ω → E)
     (P : Measure Ω := by volume_tac) : Prop :=
   HasStronglyMeasurableSupProcess (mΩ:= mΩ) X ∧ ∀ t, Integrable (fun ω ↦ ⨆ s ≤ t, ‖X s ω‖ₑ) P
-
-lemma hasIntegrableSup_const [LinearOrder ι] [MeasurableSpace ι] (c : E) :
-    HasIntegrableSup (fun _ _ ↦ c : ι → Ω → E) (mΩ := mΩ) (P := P) := by
-  simp only [HasIntegrableSup, hasStronglyMeasurableSupProcess_const c, true_and]
-  intro t
-  sorry
 
 /-- A jointly measurable, nonnegative real process with monotone paths and integrable values has
 integrable supremum. -/
@@ -129,11 +118,6 @@ def HasLocallyIntegrableSup [LinearOrder ι] [OrderBot ι] [TopologicalSpace ι]
     [MeasurableSpace ι]
     (X : ι → Ω → E) (𝓕 : Filtration ι mΩ) (P : Measure Ω := by volume_tac) : Prop :=
   Locally (HasIntegrableSup · P) 𝓕 X P
-
-lemma hasLocallyIntegrableSup_const [LinearOrder ι] [OrderBot ι] [TopologicalSpace ι]
-    [OrderTopology ι] [MeasurableSpace ι] (c : E) (𝓕 : Filtration ι mΩ) :
-    HasLocallyIntegrableSup (fun _ _ ↦ c : ι → Ω → E) 𝓕 P :=
-  Locally.of_prop (hasIntegrableSup_const c)
 
 section Defs
 
@@ -276,94 +260,7 @@ variable [PseudoMetrizableSpace ι] [BorelSpace ι] [Lattice E]
   [HasSolidNorm E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [IsFiniteMeasure P]
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 
-/-- A nonnegative right-continuous submartingale is of class DL. -/
-lemma _root_.MeasureTheory.Submartingale.classDL
-    (hX1 : Submartingale X 𝓕 P) (hX2 : ∀ ω, IsRightContinuous (X · ω))
-    (hX3 : 0 ≤ X) : ClassDL X 𝓕 P := by
-  refine ⟨StronglyAdapted.isStronglyProgressive_of_rightContinuous hX1.1 hX2, fun t => ?_⟩
-  have := (hX1.2.2 t).uniformIntegrable_condExp' (fun T :
-    {T | IsStoppingTime 𝓕 T ∧ ∀ (ω : Ω), T ω ≤ t} => IsStoppingTime.measurableSpace_le T.2.1)
-  refine uniformIntegrable_of_dominated this (fun T => ?_) (fun T => ⟨T, ?_⟩)
-  · exact ((stronglyMeasurable_stoppedValue_of_le (hX1.1.isStronglyProgressive_of_rightContinuous
-      hX2) T.2.1 T.2.2).mono (𝓕.le' t)).aestronglyMeasurable
-  · have : stoppedValue X T.1 ≤ᵐ[P] P[stoppedValue X (fun ω => t)|T.2.1.measurableSpace] := by
-      suffices lem : stoppedValue X ((fun ω => t) ⊓ T.1) ≤ᵐ[P]
-        P[stoppedValue X (fun ω => t)|T.2.1.measurableSpace] from by
-        have : T.1 ⊓ (fun ω => t) = T.1 := by simp only [inf_eq_left]; exact T.2.2
-        simpa [inf_comm, this] using lem
-      exact hX1.stoppedValue_min_ae_le_condExp 𝓕 hX2
-        (Eventually.of_forall (fun ω => le_rfl)) T.2.1 (isStoppingTime_const 𝓕 t)
-    simp only [stoppedValue_const] at this
-    filter_upwards [this] with ω hω
-    have p1 : 0 ≤ stoppedValue X T.1 ω := by simpa [stoppedValue] using (hX3 (T.1 ω).untopA ω)
-    have p2 := abs_of_nonneg (le_trans p1 hω)
-    rw [← abs_of_nonneg p1, ← p2] at hω
-    exact norm_le_norm_of_abs_le_abs hω
-
-omit [IsFiniteMeasure P] in
-lemma _root_.MeasureTheory.Submartingale.uniformIntegrable_bounded_stoppingTime
-    (hX1 : Submartingale X 𝓕 P) (hX2 : ∀ ω, IsRightContinuous (X · ω)) (hX3 : 0 ≤ X)
-    (hX4 : UniformIntegrable X 1 P) :
-    UniformIntegrable (fun T : {T | IsStoppingTime 𝓕 T ∧ ∃ t : ι, ∀ ω, T ω ≤ t}
-      ↦ stoppedValue X T) 1 P := by
-  have hcond := hX4.condExp' (fun T : {T | IsStoppingTime 𝓕 T ∧ ∃ t : ι, ∀ ω, T ω ≤ t} =>
-      IsStoppingTime.measurableSpace_le T.2.1)
-  refine uniformIntegrable_of_dominated hcond (fun ⟨T, hT, ⟨t, ht⟩⟩ => ?_)
-    (fun ⟨T, hT, ⟨t, ht⟩⟩ => ⟨⟨t, ⟨T, hT, ⟨t, ht⟩⟩⟩, ?_⟩)
-  · exact ((stronglyMeasurable_stoppedValue_of_le
-      (hX1.1.isStronglyProgressive_of_rightContinuous hX2) hT ht).mono
-        (𝓕.le' t)).aestronglyMeasurable
-  · have : stoppedValue X T ≤ᵐ[P] P[stoppedValue X (fun ω => t)|hT.measurableSpace] := by
-      suffices lem : stoppedValue X ((fun ω => t) ⊓ T) ≤ᵐ[P]
-          P[stoppedValue X (fun ω => t)|hT.measurableSpace] by
-        have : T ⊓ (fun _ ↦ t) = T := by simp only [inf_eq_left]; exact ht
-        simpa [inf_comm, this] using lem
-      exact hX1.stoppedValue_min_ae_le_condExp 𝓕 hX2
-        (ae_of_all _ fun _ ↦ le_rfl) hT (isStoppingTime_const 𝓕 t)
-    simp only [stoppedValue_const] at this
-    filter_upwards [this] with ω hω
-    apply norm_le_norm_of_abs_le_abs
-    have p1 : 0 ≤ stoppedValue X T ω := by simpa [stoppedValue] using (hX3 (T ω).untopA ω)
-    have p2 : |P[X t|hT.measurableSpace] ω| = P[X t|hT.measurableSpace] ω :=
-      abs_of_nonneg (p1.trans hω)
-    rwa [← abs_of_nonneg p1, ← p2] at hω
-
-omit [IsFiniteMeasure P] in
-/-- A nonnegative right-continuous submartingale is of class D iff it is uniformly integrable. -/
-lemma _root_.MeasureTheory.Submartingale.classD_iff_uniformIntegrable
-    (hX1 : Submartingale X 𝓕 P) (hX2 : ∀ ω, IsRightContinuous (X · ω)) (hX3 : 0 ≤ X) :
-    ClassD X 𝓕 P ↔ UniformIntegrable X 1 P := by
-  refine ⟨fun hp ↦ hp.uniformIntegrable', fun hq ↦ ?_⟩
-  refine classD_of_uniformIntegrable_bounded_stoppingTime ?_ ?_
-  · exact hX1.uniformIntegrable_bounded_stoppingTime hX2 hX3 hq
-  · exact hX1.1.isStronglyProgressive_of_rightContinuous hX2
-
 end Order
-
-/-- A martingale with right-continuous paths is of class DL. -/
-lemma _root_.MeasureTheory.Martingale.classDL [PseudoMetrizableSpace ι] [BorelSpace ι]
-    [IsFiniteMeasure P]
-    (hX1 : Martingale X 𝓕 P) (hX2 : ∀ ω, IsRightContinuous (X · ω)) :
-    ClassDL X 𝓕 P := by
-  rw [classDL_iff_norm (hX1.stronglyAdapted.isStronglyProgressive_of_rightContinuous hX2)]
-  let Y := fun t ω ↦ ‖X t ω‖
-  have hY_sub : Submartingale Y 𝓕 P := hX1.submartingale_convex_comp
-    (convexOn_norm convex_univ) continuous_norm
-    (fun t ↦ (hX1.integrable t).norm)
-  have hY_cont : ∀ ω, IsRightContinuous (Y · ω) := fun ω t ↦ (hX2 ω t).norm
-  have hY_nonneg : 0 ≤ Y := fun t ω ↦ norm_nonneg _
-  exact hY_sub.classDL hY_cont hY_nonneg
-
-lemma _root_.MeasureTheory.Martingale.classD_iff_uniformIntegrable
-    [PseudoMetrizableSpace ι] [BorelSpace ι] [IsFiniteMeasure P] (hX1 : Martingale X 𝓕 P)
-    (hX2 : ∀ ω, IsRightContinuous (X · ω)) :
-    ClassD X 𝓕 P ↔ UniformIntegrable X 1 P := by
-  rw [classD_iff_norm, uniformIntegrable_iff_norm, Submartingale.classD_iff_uniformIntegrable]
-  · exact hX1.submartingale_norm
-  · exact fun ω ↦ (hX2 ω).norm
-  · intro t ω; positivity
-  · exact fun t ↦ (hX1.stronglyAdapted t).aestronglyMeasurable.mono (𝓕.le' t)
-  · exact hX1.stronglyAdapted.isStronglyProgressive_of_rightContinuous hX2
 
 end RightContinuous
 
@@ -855,36 +752,6 @@ lemma locally_classD_iff_hasLocallyIntegrableSup [𝓕.IsComplete P] [𝓕.IsRig
   rw [locally_classD_iff_locally_classDL,
       locally_classDL_iff_hasLocallyIntegrableSup hX_prog hX1]
 
-/-- A right-continuous, nonnegative submartingale is locally of class D. -/
-lemma _root_.MeasureTheory.Submartingale.locally_classD
-    [NormedSpace ℝ E] [CompleteSpace E] [Lattice E] [HasSolidNorm E]
-    [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [MeasurableSpace E] [BorelSpace E]
-    [SecondCountableTopology E] (h𝓕 : 𝓕.IsRightContinuous) (hX : Submartingale X 𝓕 P)
-    (hC : ∀ ω, IsRightContinuous (X · ω)) (hX_nonneg : 0 ≤ X) :
-    Locally (ClassD · 𝓕 P) 𝓕 X P := by
-  rw [locally_classD_iff_locally_classDL]
-  exact .of_prop (hX.classDL hC hX_nonneg)
-
-/-- A nonnegative local submartingale is locally of class D. -/
-theorem IsLocalSubmartingale.locally_classD [NormedSpace ℝ E] [CompleteSpace E] [Lattice E]
-    [HasSolidNorm E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
-    [MeasureSpace E] [BorelSpace E] [SecondCountableTopology E]
-    [Approximable 𝓕 P]
-    (h𝓕 : 𝓕.IsRightContinuous) (hX : IsLocalSubmartingale X 𝓕 P) (hX_nonneg : 0 ≤ X) :
-    Locally (ClassD · 𝓕 P) 𝓕 X P := by
-  refine isStable_classD.locally_induction' ?_ ?_
-    (p := fun X : ι → Ω → E ↦ Submartingale X 𝓕 P ∧ (∀ ω, IsCadlag (X · ω)) ∧ 0 ≤ X)
-  · intro X ⟨hX, hXC, hX_nonneg⟩
-    exact hX.locally_classD h𝓕 (fun ω ↦ (hXC ω).isRightContinuous) hX_nonneg
-  · simp_rw [← and_assoc]
-    rw [isStable_submartingale.locally_and_iff]
-    · exact ⟨hX, .of_prop hX_nonneg⟩
-    · intro X hX τ hτ i ω
-      -- todo: stoppedProcess_nonneg
-      simp only [stoppedProcess, Pi.zero_apply, Set.indicator_apply, Set.mem_ofPred_eq]
-      split_ifs with h
-      · exact hX _ _
-      · rfl
 
 end ConditionallyCompleteLinearOrderBot
 
