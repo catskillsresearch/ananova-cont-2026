@@ -6,7 +6,10 @@ This formalization reconstructs, in Lean 4 [@lean4; @gh-lean4] on top of
 Mathlib [@mathlib2020; @gh-mathlib4], the proofs in Ananova and Cont
 [@AnanovaCont2026], *A pathwise Ito formula for weakly differentiable
 functions*, arXiv:2608.07365v2. Page references in the green boxes are to
-that arXiv PDF. The PDF itself is in `sources/2608.07365v2.pdf`.
+that arXiv PDF. The PDF itself is in `sources/2608.07365v2.pdf`. The arXiv
+listing for this version is under the single subject class Probability
+(math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99 (from the
+arXiv abstract page; the PDF itself does not print an MSC line).
 
 The Lean library `WeakPathwiseIto` follows the paper's section order, and so
 does this writeup: after this introduction come the preliminaries (the

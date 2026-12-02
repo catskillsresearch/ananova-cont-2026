@@ -5,6 +5,9 @@
 A complete Lean 4 / Mathlib formalization of Anna Ananova and Rama Cont,
 *A pathwise Ito formula for weakly differentiable functions*,
 arXiv:2608.07365v2 (<https://arxiv.org/abs/2608.07365v2>).
+The arXiv listing for this version is under the single subject class
+Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
+(from the arXiv abstract page; the PDF itself does not print an MSC line).
 
 Status: **complete**. Every paper definition is a Lean `def` / `structure` and every
 numbered result is a proved `theorem`, with no `sorry`. `#print axioms` on the main
