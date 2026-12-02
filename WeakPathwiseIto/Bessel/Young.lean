@@ -54,7 +54,8 @@ theorem rpow_lintegral_mul_le {α : Type*} [MeasurableSpace α] {μ : Measure α
       (∫⁻ a, u a * v a ^ q ∂μ) ^ (1 / q) * (∫⁻ a, u a ∂μ) ^ (1 / r) := by
     calc ∫⁻ a, u a * v a ∂μ
         = ∫⁻ a, (u a ^ (1 / q) * v a) * (u a ^ (1 / q)) ^ (q - 1) ∂μ := lintegral_congr hfg
-      _ ≤ (∫⁻ a, (u a ^ (1 / q) * v a) ^ q ∂μ) ^ (1 / q) * (∫⁻ a, (u a ^ (1 / q)) ^ q ∂μ) ^ (1 / r) :=
+      _ ≤ (∫⁻ a, (u a ^ (1 / q) * v a) ^ q ∂μ) ^ (1 / q) *
+          (∫⁻ a, (u a ^ (1 / q)) ^ q ∂μ) ^ (1 / r) :=
           ENNReal.lintegral_mul_rpow_le_lintegral_rpow_mul_lintegral_rpow hqr
             ((hu.pow_const _).mul hv) (hu.pow_const _)
       _ = _ := by simp_rw [hf2, hg2]
@@ -81,7 +82,8 @@ theorem lintegral_lintegral_sub_mul {d : ℕ} {K G : Rd d → ℝ≥0∞} (hK : 
   calc ∫⁻ y, ∫⁻ x, K (x - y) * G y
       = ∫⁻ y, (∫⁻ x, K (x - y)) * G y := lintegral_congr fun y =>
         lintegral_mul_const'' _
-        (hK.comp_quasiMeasurePreserving (measurePreserving_sub_right volume y).quasiMeasurePreserving)
+        (hK.comp_quasiMeasurePreserving
+          (measurePreserving_sub_right volume y).quasiMeasurePreserving)
     _ = ∫⁻ y, (∫⁻ z, K z) * G y := lintegral_congr fun y => by
         rw [lintegral_sub_right_eq_self]
     _ = (∫⁻ z, K z) * ∫⁻ y, G y := lintegral_const_mul'' _ hG
@@ -94,7 +96,8 @@ theorem lintegral_rpow_conv_le {d : ℕ} {q : ℝ} (hq : 1 ≤ q) {K F : Rd d �
   set A := ∫⁻ z, K z with hA
   have hFq : AEMeasurable (fun y => F y ^ q) := hF.pow_const q
   have hKx : ∀ x : Rd d, AEMeasurable (fun y => K (x - y)) := fun x =>
-    hK.comp_quasiMeasurePreserving (Measure.measurePreserving_sub_left volume x).quasiMeasurePreserving
+    hK.comp_quasiMeasurePreserving
+      (Measure.measurePreserving_sub_left volume x).quasiMeasurePreserving
   have hprod : AEMeasurable (fun p : Rd d × Rd d => K (p.1 - p.2) * F p.2 ^ q)
       ((volume : Measure (Rd d)).prod volume) :=
     (hK.comp_quasiMeasurePreserving
@@ -122,7 +125,8 @@ theorem lintegral_conv_le_of_ae_le {d : ℕ} {K F : Rd d → ℝ≥0∞} (hK : A
   calc ∫⁻ y, K (x - y) * F y ≤ ∫⁻ y, K (x - y) * C :=
         lintegral_mono_ae (hF.mono fun y hy => mul_le_mul' le_rfl hy)
     _ = (∫⁻ y, K (x - y)) * C := lintegral_mul_const'' _
-        (hK.comp_quasiMeasurePreserving (Measure.measurePreserving_sub_left volume x).quasiMeasurePreserving)
+        (hK.comp_quasiMeasurePreserving
+          (Measure.measurePreserving_sub_left volume x).quasiMeasurePreserving)
     _ = (∫⁻ z, K z) * C := by rw [lintegral_sub_left_eq_self]
 
 end young

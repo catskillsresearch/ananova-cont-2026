@@ -410,7 +410,7 @@ theorem lintegral_indicator_increment_le (x₀ : Rd d) (R : ℕ) {h : Rd d → �
 /-- **Subgoal** (Lemma B.2, estimate (35) under Assumption 1): the left Riemann sums of
 `∫_0^T p_t(x - x₀) dt` over the intervals not starting at `0` are bounded by `C ν(|x - x₀|)`,
 uniformly in `n ≥ 1`. -/
-theorem sum_heatKernel_le_potential {π : ℕ → Partition T} (hT : 0 < T)
+theorem sum_heatKernel_le_potential {π : ℕ → Partition T} (_hT : 0 < T)
     (h1 : BalancedPartitions π) :
     ∃ C : ℝ, ∀ n, 1 ≤ n → ∀ x₀ x : Rd d, x ≠ x₀ →
       ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ (i : ℕ)),
@@ -630,7 +630,7 @@ theorem lintegral_profile_lt_top (hd : 1 ≤ d) :
 
 /-- **Subgoal** (Lemma B.2, geometric decay with estimates (45) and (34)):
 `∑_n δ_n⁻¹ ∫_0^{δ_n} p_s(z) ds ≤ ∫_0^T p_s(z) M_3 / s ds ≤ C / |z|^d` for `z ≠ 0`. -/
-theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (hT : 0 < T)
+theorem tsum_avg_heatKernel_le {π : ℕ → Partition T} (_hT : 0 < T)
     (h2 : GeometricMeshDecay π) :
     ∃ C : ℝ, ∀ z : Rd d, z ≠ 0 →
       ∑' n, ENNReal.ofReal ((π (n + 1)).mesh⁻¹ *
@@ -1509,7 +1509,7 @@ theorem isBrownianPolar_union_iUnion {E₀ : Set (Rd d)} {E : ℕ → Set (Rd d)
 theorem proof {π : ℕ → Partition T}
     (hT : 0 < T) (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {h : ℕ → Rd d → ℝ}
     (hmeas : ∀ m, 1 ≤ m → Measurable (h m)) (hnonneg : ∀ m, 1 ≤ m → 0 ≤ h m)
-    (hint : ∀ m, 1 ≤ m → Integrable (h m))
+    (_hint : ∀ m, 1 ≤ m → Integrable (h m))
     (hL1 : Tendsto (fun m => eLpNorm (h m) 1 volume) atTop (𝓝 0))
     (hreg : ∀ m, 1 ≤ m → ∀ K : Set (Rd d), IsCompact K →
       ∫⁻ x in K, ∫⁻ y in K, ‖h m x - h m y‖ₑ / edist x y ^ (d : ℝ) < ⊤) :

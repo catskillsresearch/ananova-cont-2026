@@ -2163,7 +2163,7 @@ theorem tendsto_lintegral_ball_shift_far {d : ℕ} {g : Rd d → ℝ} (hg : Inte
 [Ste70]: the difference is bounded by `|K_j(y)| ∫_{|x| ≥ R} |f(x - y) - f(x + y)| dx` (T2.4d3c),
 split into `|y| < 1` (T2.4d3d) and `1 ≤ |y| < R` (T2.4d3f with `|K_j| ≤ C |y|^{-d}`)). -/
 theorem tendsto_ball_rieszKernel_inner_sub {d : ℕ} (hd : 0 < d) (j : Fin d)
-    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (_hξ : ξ ≠ 0) :
     Tendsto (fun R : ℝ => ∫ y in Metric.ball (0 : Rd d) R,
         ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
           ((∫ x in Metric.ball (0 : Rd d) R,
@@ -2409,7 +2409,7 @@ theorem tendsto_lintegral_compl_ball_shift {d : ℕ} {g : Rd d → ℝ} (hg : In
 
 /-- **Subgoal** (Theorem 2.6, T2.4d4: tail estimate `∫_{|y| ≥ R} K_j(y) J_R(y) dy → 0`). -/
 theorem tendsto_compl_ball_rieszKernel_inner {d : ℕ} (hd : 0 < d) (j : Fin d)
-    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (hξ : ξ ≠ 0) :
+    (f : SchwartzMap (Rd d) ℝ) (ξ : Rd d) (_hξ : ξ ≠ 0) :
     Tendsto (fun R : ℝ => ∫ y in (Metric.ball (0 : Rd d) R)ᶜ,
         ((Rd.coord j y / ‖y‖ ^ ((d : ℝ) + 1) : ℝ) : ℂ) *
           ∫ x in Metric.ball (0 : Rd d) R,
@@ -4022,7 +4022,7 @@ theorem eLpNorm_rieszTruncation_le_of_lt_two {d : ℕ} (hd : 0 < d) (j : Fin d)
     have hset : distribution (T f) s volume = volume {x | (s : ℝ) < |T f x|} := by
       rw [distribution]
       congr 1; ext x
-      simp only [mem_setOf_eq, Real.enorm_eq_ofReal_abs]
+      simp only [mem_ofPred_eq, Real.enorm_eq_ofReal_abs]
       rw [← ENNReal.ofReal_coe_nnreal]
       exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (NNReal.coe_nonneg s)
     rw [hset, ← ENNReal.ofReal_coe_nnreal]
@@ -6902,7 +6902,7 @@ theorem isWeakDerivative_smooth_mul_single {d : ℕ} {i : Fin d} {f g : Rd d →
       fderiv ℝ η x (Rd.basisVec i) * φ x + η x * fderiv ℝ φ x (Rd.basisVec i) := by
     intro x
     rw [fderiv_fun_mul (hη1.differentiable one_ne_zero x) (hφ1.differentiable one_ne_zero x)]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     ring
   rw [hord, pow_one, neg_one_mul] at hw ⊢
   simp only [theorem_2_1_first.testDeriv_single, hder] at hw ⊢
@@ -6952,7 +6952,7 @@ theorem exists_cutoff_seq {d : ℕ} : ∃ η : ℕ → Rd d → ℝ,
   · have hpos : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := by positivity
     show |fderiv ℝ (fun x => χ (((n : ℝ) + 1)⁻¹ • x)) x v| ≤ _
     rw [fderiv_comp_smul]
-    rw [ContinuousLinearMap.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hpos, div_eq_inv_mul]
+    rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hpos, div_eq_inv_mul]
     refine mul_le_mul_of_nonneg_left ?_ hpos.le
     calc |fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) v| = ‖fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) v‖ :=
           (Real.norm_eq_abs _).symm
@@ -7890,7 +7890,7 @@ theorem isWeakDerivative_of_add_single {α : Fin d → ℕ} {j : Fin d} {F D g :
   rw [this, hg']; ring
 
 /-- **Subgoal** (Theorem 2.6, T6.2: `W^{k+1,p} = {F ∈ W^{1,p} : ∂_j F ∈ W^{k,p} ∀ j}`). -/
-theorem memW_succ_iff {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {F : Rd d → ℝ} :
+theorem memW_succ_iff {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (_hp : 1 ≤ p) {F : Rd d → ℝ} :
     MemW (k + 1) p F ↔ MemW 1 p F ∧ ∀ j : Fin d, ∃ D : Rd d → ℝ,
       IsWeakDerivative (Pi.single j 1) F D ∧ MemW k p D := by
   have := @isWeakDerivative_add_single
@@ -7963,7 +7963,7 @@ theorem exists_eq_add_single {d : ℕ} {α : Fin d → ℕ} (hα : α ≠ 0) :
 
 /-- **Subgoal** (Theorem 2.6, T6.3: the `W^{k+1,p}` norm is equivalent to
 `‖F‖_p + ∑_j ‖∂_j F‖_{W^{k,p}}`). -/
-theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
+theorem memW_norm_succ_equiv {d : ℕ} (k : ℕ) {p : ℝ≥0∞} (_hp : 1 ≤ p) :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (F : Rd d → ℝ) (D : Fin d → Rd d → ℝ),
       (∀ j, IsWeakDerivative (Pi.single j 1) F (D j)) →
       MemW.norm (k + 1) p F ≤ C * (eLpNorm F p volume + ∑ j, MemW.norm k p (D j)) ∧

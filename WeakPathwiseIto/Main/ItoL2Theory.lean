@@ -602,9 +602,9 @@ theorem eLpNorm_two_sq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : 
 /-- **Subgoal** (L2.M, uniqueness of `L²` limits): `X_n → I`, `Y_n → I'` in `L²` and
 `X_n - Y_n → 0` in `L²` give `I = I'` a.e. -/
 theorem ae_eq_of_tendsto_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {X Y : ℕ → Ω → ℝ} {I I' : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ)
-    (hY : ∀ n, AEStronglyMeasurable (Y n) μ) (hI : AEStronglyMeasurable I μ)
-    (hI' : AEStronglyMeasurable I' μ)
+    {X Y : ℕ → Ω → ℝ} {I I' : Ω → ℝ} (_hX : ∀ n, AEStronglyMeasurable (X n) μ)
+    (_hY : ∀ n, AEStronglyMeasurable (Y n) μ) (_hI : AEStronglyMeasurable I μ)
+    (_hI' : AEStronglyMeasurable I' μ)
     (hXI : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0))
     (hYI : Tendsto (fun n => eLpNorm (Y n - I') 2 μ) atTop (𝓝 0))
     (hXY : Tendsto (fun n => eLpNorm (X n - Y n) 2 μ) atTop (𝓝 0)) : I =ᵐ[μ] I' := by
@@ -784,7 +784,7 @@ theorem measurable_path_naturalSigma {u t : ℝ} (hu0 : 0 ≤ u) (hut : u ≤ t)
 
 /-- **Subgoal** (L2.M, elementary integrals on a grid of `[0, t]` are `𝓕_t`-measurable). -/
 theorem measurable_elementaryIntegral_naturalSigma {k : ℕ} {s : Fin (k + 1) → ℝ}
-    (hs : Monotone s) (hs0 : s 0 = 0) {t : ℝ} (hst : s (Fin.last k) ≤ t) (htT : t ≤ T)
+    (hs : Monotone s) (hs0 : s 0 = 0) {t : ℝ} (hst : s (Fin.last k) ≤ t) (_htT : t ≤ T)
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
     (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j)) :
     Measurable[IsItoIntegral.naturalSigma d T t] (IsItoIntegral.elementaryIntegral s ξ) := by
@@ -965,7 +965,7 @@ theorem exists_truncated_elementary (x : Rd d) {t r : ℝ} (hr : 0 ≤ r) (hrt :
 
 /-- **Subgoal** (L2.M, conditional expectation is continuous on `L²`). -/
 theorem tendsto_eLpNorm_condExp {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
-    [IsFiniteMeasure μ] (hm : m ≤ m₀) {X : ℕ → Ω → ℝ} {Y : Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
+    [IsFiniteMeasure μ] (_hm : m ≤ m₀) {X : ℕ → Ω → ℝ} {Y : Ω → ℝ} (hX : ∀ n, MemLp (X n) 2 μ)
     (hY : MemLp Y 2 μ) (h : Tendsto (fun n => eLpNorm (X n - Y) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => eLpNorm (μ[X n | m] - μ[Y | m]) 2 μ) atTop (𝓝 0) := by
   have hle : ∀ n, eLpNorm (μ[X n | m] - μ[Y | m]) 2 μ ≤ eLpNorm (X n - Y) 2 μ := fun n => by
@@ -1324,7 +1324,7 @@ theorem memLp_two_of_bounded (x : Rd d) {ξ : CanonicalWienerSpace d T → Rd d}
 
 /-- **Subgoal** (L2.E, left-endpoint sampling of a continuous path converges): for `H(·, ω)`
 continuous and `u ∈ (0, t]`, `H(η_n(u)) → H(u)` along the dyadic grids of `[0, t]`. -/
-theorem tendsto_elementaryValue_dyadic {t : ℝ} (ht : 0 ≤ t)
+theorem tendsto_elementaryValue_dyadic {t : ℝ} (_ht : 0 ≤ t)
     {H : ℝ → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T)
     (hc : Continuous fun u => H u ω) {u : ℝ} (hu : u ∈ Ioc 0 t) :
     Tendsto (fun n => IsItoIntegral.elementaryValue (dyadicGrid t n)
@@ -1436,7 +1436,7 @@ def movingAverage (H : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u :
 
 /-- **Subgoal** (L2.E, the moving average of a bounded progressive process is progressive). -/
 theorem isProgressive_movingAverage {H : ℝ → CanonicalWienerSpace d T → Rd d}
-    (hH : IsProgressive H) {C : ℝ} (hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) :
+    (hH : IsProgressive H) {C : ℝ} (_hC : ∀ u ω, ‖H u ω‖ ≤ C) (n : ℕ) :
     IsProgressive (movingAverage H n) := by
   intro r hr
   let _ : MeasurableSpace (Icc (0:ℝ) r × CanonicalWienerSpace d T) :=
@@ -1748,7 +1748,7 @@ theorem exists_elementary_approx_of_continuous (x : Rd d) {t : ℝ} (ht : t ∈ 
 /-- **Subgoal** (L2.E, bounded progressive ⇒ continuous in time): a bounded progressive `H` is
 the `L²(dℙ ⊗ ds)` limit on `(0, t]` of the bounded progressive processes with continuous paths
 `H_n(u) = n ∫_{(u - 1/n) ∨ 0}^u H(v) dv`. -/
-theorem exists_continuous_approx_of_bounded (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T)
+theorem exists_continuous_approx_of_bounded (x : Rd d) {t : ℝ} (_ht : t ∈ Icc 0 T)
     {H : ℝ → CanonicalWienerSpace d T → Rd d} (hH : IsProgressive H) {C : ℝ}
     (hC : ∀ u ω, ‖H u ω‖ ≤ C) :
     ∃ Hn : ℕ → ℝ → CanonicalWienerSpace d T → Rd d, (∀ n, IsProgressive (Hn n)) ∧
@@ -1911,7 +1911,7 @@ theorem continuousOn_elementaryIntegral_min {k : ℕ} {s : Fin (k + 1) → ℝ}
 integral `∫_0^{s ∧ t} H dB`). -/
 theorem isL2ItoIntegral_elementary (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) {k : ℕ}
     {s : Fin (k + 1) → ℝ} (hs : Monotone s) (hs0 : s 0 = 0) (hts : t ≤ s (Fin.last k))
-    (hsT : s (Fin.last k) ≤ T) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
+    (_hsT : s (Fin.last k) ≤ T) {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
     (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
     (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
     IsL2ItoIntegral x (IsItoIntegral.elementaryValue s ξ) t
@@ -2044,8 +2044,8 @@ theorem exists_tendstoUniformlyOn_of_fast {Ω : Type*} [MeasurableSpace Ω] {μ 
 
 /-- **Subgoal** (L2.E, almost sure and `L²` limits agree (a subsequence converges a.s.)). -/
 theorem ae_eq_of_tendsto_ae_of_eLpNorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {X : ℕ → Ω → ℝ} {Y I : Ω → ℝ} (hX : ∀ n, AEStronglyMeasurable (X n) μ)
-    (hI : AEStronglyMeasurable I μ)
+    {X : ℕ → Ω → ℝ} {Y I : Ω → ℝ} (_hX : ∀ n, AEStronglyMeasurable (X n) μ)
+    (_hI : AEStronglyMeasurable I μ)
     (hae : ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 (Y ω)))
     (hL2 : Tendsto (fun n => eLpNorm (X n - I) 2 μ) atTop (𝓝 0)) : Y =ᵐ[μ] I := by
   have hm : TendstoInMeasure μ X atTop I :=

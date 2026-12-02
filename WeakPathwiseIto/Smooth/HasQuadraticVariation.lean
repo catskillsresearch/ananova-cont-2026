@@ -53,7 +53,8 @@ def traceMeasure : Measure ℝ := h.traceExt_monotone.stieltjesFunction.measure
 /-- The matrix Stieltjes integral `∫_0^t ⟨G(u), d[ω]_π(u)⟩ = ∑_{i,j} ∫_0^t G_{ij}(u) d[ω]_{ij}(u)`,
 computed by polarization. -/
 def matrixIntegral (G : ℝ → Fin d → Fin d → ℝ) (t : ℝ) : ℝ :=
-  ∑ i, ∑ j, ((h.pair i j).integral (fun u => G u i j) t - (h.coord i).integral (fun u => G u i j) t -
+  ∑ i, ∑ j, ((h.pair i j).integral (fun u => G u i j) t -
+    (h.coord i).integral (fun u => G u i j) t -
     (h.coord j).integral (fun u => G u i j) t) / 2
 
 open scoped Classical in

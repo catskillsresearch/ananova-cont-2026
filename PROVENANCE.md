@@ -1,13 +1,13 @@
 # Provenance
 
-This repository is a standalone Lean 4 / Mathlib formalization (in progress) of Anna
+This repository is a standalone Lean 4 / Mathlib formalization of Anna
 Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable functions*,
 arXiv:2608.07365v2. It is not a wrapper around, or reimplementation of, an independent
 formalization.
 
-**Anna Ananova and Rama Cont did not participate in, review, or endorse this
-formalization.** The Lean development is produced by Lars Warren Ericson with AI-agent
-assistance under his direction and review. The source paper is cited as literature only and
+**Anna Ananova and Rama Cont did not participate in, review or endorse this
+formalization.** They have not been contacted about it. The Lean development is
+produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature only and
 is not licensed under this repository's Apache-2.0 terms (see `NOTICE`).
 
 Not yet registered with Palomar. Packaging follows the Challenge / Solution /

@@ -212,7 +212,8 @@ theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) 
   have hc := hd.hasFDerivAt
   rw [← single_coord_zero v] at hc
   have := hc.comp_hasDerivAt (Rd.coord 0 v) (hγ (Rd.coord 0 v))
-  rw [show (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) = ψ ∘ EuclideanSpace.single 0 from rfl,
+  rw [show (fun t => ψ (EuclideanSpace.single (0 : Fin 1) t)) =
+      ψ ∘ EuclideanSpace.single 0 from rfl,
     this.deriv, single_coord_zero]
 
 /-- **Subgoal** (Remark 5.4 dim one, D2.4: the zeroth test derivative is the function). -/
@@ -327,7 +328,7 @@ theorem locallyIntegrable_of_memLp_two_Icc {h : ℝ → ℝ}
 
 /-- **Subgoal** (Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a
 bounded interval). -/
-theorem exists_vanish_off_Ioo {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+theorem exists_vanish_off_Ioo {φ : ℝ → ℝ} (_hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
     (hφc : HasCompactSupport φ) :
     ∃ R : ℝ, 0 < R ∧ ∀ t, t ∉ Ioo (-R) R → φ t = 0 ∧ deriv φ t = 0 := by
   obtain ⟨R, hR, hRb⟩ := hφc.isCompact.isBounded.exists_pos_norm_lt

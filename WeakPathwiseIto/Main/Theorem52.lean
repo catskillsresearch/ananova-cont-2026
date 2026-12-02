@@ -61,7 +61,8 @@ theorem theorem_5_2_deterministic {π : ℕ → Partition T}
   have hvlim : Tendsto (fun m => eLpNorm (v m) (ENNReal.ofReal p) volume) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       ((tendsto_add_atTop_iff_nat N).2 hA) (fun _ => zero_le) fun m => ?_
-    exact eLpNorm_mono_enorm (hvp m).aestronglyMeasurable fun x => by simp only [v, enorm_norm]; exact le_rfl
+    exact eLpNorm_mono_enorm (hvp m).aestronglyMeasurable fun x => by
+      simp only [v, enorm_norm]; exact le_rfl
   -- step 2: Lemma B.2 for `h_m = (M_1 u_m)^p`
   have hhyp := fun m => lemma_B_2_hyps_maximal hs.1 hp (hvp m) (hvs m)
   obtain ⟨E2, hE2, φ, hφ, -, hB2⟩ := lemma_B_2 hT h1 h2
@@ -101,14 +102,16 @@ theorem theorem_5_2_deterministic {π : ℕ → Partition T}
 /-- **Theorem 5.2.** Let `π` satisfy Assumptions 1 and 2 and
 `F ∈ W^{2+,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`, with `F` equal to its precise
 representative `F̃` at every Lebesgue point (the paper's implicit convention; see
-`WeakPathwiseIto.md`, "Theorem 5.2 and Proposition 5.3: representative of F"). Then there is a polar set `E` such that for
+`WeakPathwiseIto.md`, "Theorem 5.2 and Proposition 5.3: representative of F").
+Then there is a polar set `E` such that for
 every starting point `x₀ ∉ E`, `ℙ_{x₀}(F ∈ 𝓦^2_{B,π}) = 1`. -/
 theorem theorem_5_2 {π : ℕ → Partition T} (hT : 0 < T)
     (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
     {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F)
     (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
-      ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), F ∈ PathwiseSobolevSpace π (CanonicalWienerSpace.path ω) := by
+      ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
+        F ∈ PathwiseSobolevSpace π (CanonicalWienerSpace.path ω) := by
   obtain ⟨H, hH, Fm, hFm, E, hE, hdet⟩ := theorem_5_2_deterministic hT h1 h2 hp hF hF1 hFrep
   refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
   filter_upwards [hdet x₀ hx₀] with ω hω

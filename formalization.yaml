@@ -4,13 +4,16 @@ version: v0.4
 project:
   name: WeakPathwiseIto — A pathwise Ito formula for weakly differentiable functions in Lean 4
   description: >-
-    A Lean 4 / Mathlib formalization (blueprint stage) of Anna Ananova and Rama Cont,
-    "A pathwise Ito formula for weakly differentiable functions", arXiv:2608.07365v2.
-    Paths of finite quadratic variation along a sequence of partitions, discrete weighted
-    occupation densities, the path-dependent Sobolev space W^2_{ω,π} (Definition 4.3), the
-    weak pathwise integral and covariation, the change-of-variable formula (Theorem 5.1),
-    Sobolev traces along Brownian paths outside a polar set (Theorem 5.2), and the pathwise
-    Föllmer–Protter formula (Proposition 5.3).
+    A Lean 4 / Mathlib formalization of Anna Ananova and Rama Cont, "A pathwise Ito
+    formula for weakly differentiable functions", arXiv:2608.07365v2. Paths of finite
+    quadratic variation along a sequence of partitions, discrete weighted occupation
+    densities, the path-dependent Sobolev space W^2_{ω,π} (Definition 4.3), the weak
+    pathwise integral and covariation, the change-of-variable formula (Theorem 5.1),
+    Sobolev traces along Brownian paths outside a polar set (Theorem 5.2), and the
+    pathwise Föllmer–Protter formula (Proposition 5.3). The WeakPathwiseIto library is
+    sorry-free and declares no Lean `axiom`; every listed theorem depends only on
+    propext, Classical.choice and Quot.sound. The only `sorry`s in the repository are
+    the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean. Anna Ananova and Rama Cont did not participate in, review or endorse this formalization. They have not been contacted about it.
   authors:
   - Lars Warren Ericson
   license: Apache-2.0
@@ -29,26 +32,94 @@ classification:
   - '68V20'
 status:
   scope: >-
-    Blueprint: every paper definition is stated as a Lean def/structure and every numbered
-    result as a theorem with a sorry proof. Proofs not started.
-  sorry_count: 38
+    Complete. Every numbered result of the paper is proved in Lean 4 / Mathlib:
+    Theorems 2.1, 2.3, 2.6 and 2.9; Lemma 2.2; Proposition 3.1 and Corollary 3.2;
+    Lemma 4.2 and Remarks 4.4 and 4.5; Theorem 5.1, Theorem 5.2, Proposition 5.3
+    and Remark 5.4; Lemmas A.1, B.1 and B.2. The WeakPathwiseIto library is
+    sorry-free and declares no Lean `axiom`; every listed theorem depends only on
+    propext, Classical.choice and Quot.sound. The only `sorry`s in the repository
+    are the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean
+    (the comparator Challenge), whose proofs are in
+    WeakPathwiseItoComparator/Solution.lean. The holes board has 101 paper goals
+    and 1302 labelled subgoals, all done. Packaging follows the Challenge /
+    Solution / comparator.json pattern. See the writeup WeakPathwiseIto.pdf for
+    modelling choices (the Bojarski–Hajłasz form of the second estimate of
+    Theorem 2.1; the precise-representative hypothesis in Theorem 5.2 and
+    Proposition 5.3; the new proof that polar iff (1,2)-polar).
+  sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
-  - sorryAx
   main_results:
   - declaration: WeakPathwiseIto.theorem_5_1
     file: WeakPathwiseIto/Main/Theorem51.lean
+    paper_ref: Theorem 5.1
+    kind: statement
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WeakPathwiseIto.theorem_5_1_tendsto
+    file: WeakPathwiseIto/Main/Theorem51.lean
+    paper_ref: Theorem 5.1
+    kind: statement
+    note: convergence of the Föllmer sums
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WeakPathwiseIto.theorem_5_1_unique
+    file: WeakPathwiseIto/Main/Theorem51.lean
+    paper_ref: Theorem 5.1
+    kind: statement
+    note: uniqueness of the pathwise integral
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
   - declaration: WeakPathwiseIto.theorem_5_2
     file: WeakPathwiseIto/Main/Theorem52.lean
+    paper_ref: Theorem 5.2
+    kind: statement
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WeakPathwiseIto.theorem_5_2_deterministic
+    file: WeakPathwiseIto/Main/Theorem52.lean
+    paper_ref: Theorem 5.2
+    kind: statement
+    note: deterministic approximating sequence along Brownian paths
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
   - declaration: WeakPathwiseIto.proposition_5_3
     file: WeakPathwiseIto/Main/Proposition53.lean
+    paper_ref: Proposition 5.3
+    kind: statement
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
 references:
@@ -58,6 +129,11 @@ references:
   authors:
   - Anna Ananova
   - Rama Cont
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: >-
+    Primary source. Anna Ananova and Rama Cont did not participate in, review or
+    endorse this formalization. They have not been contacted about it.
 - doi: 10.4064/sm-106-1-77-92
   title: Pointwise inequalities for Sobolev functions and some applications
   authors:

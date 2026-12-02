@@ -179,7 +179,7 @@ theorem nonnegPotential_eq_ofReal_ae {h : Rd d → ℝ} (hm : Measurable h) (h0 
 
 /-- **Subgoal** (Thm 4.2.1 route, C3.1; Theorem 2.6 with `k = 1`, `p = 2`): `g_1 ⋆ h` has an
 `L²` weak gradient for `h ∈ L²`. -/
-theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (hm : Measurable h)
+theorem exists_weakGradient_potential_one {h : Rd d → ℝ} (_hm : Measurable h)
     (h2 : MemLp h 2 volume) :
     ∃ G : Rd d → Rd d, IsWeakGradient (BesselSpace.potential d 1 h) G ∧ MemLp G 2 volume := by
   -- Step 1: Theorem 2.6 (T4.5) with `p = 2` puts `g_1 ⋆ h` in `W^{1,2}`.
@@ -557,7 +557,7 @@ theorem energyOne_const_smul (u : Rd d → ℝ) (G : Rd d → Rd d) (c : ℝ) :
 /-- **Subgoal** (Thm 4.2.1 route, C4): the open superlevel set `{g_1 ⋆ h > 1 - δ}` has
 `Cap_1 ≤ (1 - δ)^{-2} ‖h‖²_{L²}` (test function `(1-δ)^{-1} g_1 ⋆ h`). -/
 theorem capOneOpen_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
-    (h2 : MemLp h 2 volume) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
+    (h2 : MemLp h 2 volume) {δ : ℝ} (_hδ0 : 0 < δ) (hδ1 : δ < 1) :
     capOneOpen {x | ENNReal.ofReal (1 - δ) < BesselSpace.nonnegPotential d 1 h x} ≤
       ENNReal.ofReal (((1 - δ)⁻¹) ^ 2) * eLpNorm h 2 volume ^ 2 := by
   have hc0 : 0 < 1 - δ := by linarith
@@ -783,7 +783,7 @@ theorem measurable_of_eval {α : Type*} [MeasurableSpace α] {T' : ℝ} {g : α 
 
 /-- **Subgoal** (Thm 4.2.1 route, M3): restricting `ℙ_y` on `C([0,T])` to `[0,T']` gives
 `ℙ_y` on `C([0,T'])` (uniqueness of the law). -/
-theorem map_restrictPath {T' : ℝ} (hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
+theorem map_restrictPath {T' : ℝ} (_hT' : 0 ≤ T') (h : T' ≤ T) (y : Rd d) :
     (CanonicalWienerSpace.P (T := T) y).map (restrictPath h) = CanonicalWienerSpace.P
         (T := T') y := by
   obtain ⟨Ω', _, Q, W, hW, hQ, hB, hind, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) y
@@ -914,7 +914,7 @@ theorem shiftPath_ofCoords {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) (y : Rd d) (
   ext u : 1
   have hu : 0 ≤ (u : ℝ) := u.2.1
   simp only [shiftPath, CanonicalWienerSpace.ofCoords, CanonicalWienerSpace.B,
-    dif_pos (show s ∈ Icc (0 : ℝ) T from ⟨hs, hsT⟩), ContinuousMap.coe_mk]
+    dite_eq_left (show s ∈ Icc (0 : ℝ) T from ⟨hs, hsT⟩), ContinuousMap.coe_mk]
   rw [Real.toNNReal_add hu hs, add_comm (u : ℝ).toNNReal, add_assoc, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -1034,7 +1034,7 @@ theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (Canon
     rfl
   have e2 : ∀ ω', CanonicalWienerSpace.B s (X ω') = Pz (Ψ ω') := by
     intro ω'
-    simp only [CanonicalWienerSpace.B, dif_pos hsI]
+    simp only [CanonicalWienerSpace.B, dite_eq_left hsI]
     rfl
   have e3 : ∀ ω', shiftPath s hs (X ω') = Ξ (CanonicalWienerSpace.B s (X ω'), Φ ω') := by
     intro ω'
@@ -1050,7 +1050,7 @@ theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (Canon
   have hBs : Measurable (CanonicalWienerSpace.B (d := d) (T := T) s) := by
     have : CanonicalWienerSpace.B (d := d) (T := T) s = fun ω => ω ⟨s, hsI⟩ := by
       funext ω
-      simp only [CanonicalWienerSpace.B, dif_pos hsI]
+      simp only [CanonicalWienerSpace.B, dite_eq_left hsI]
     rw [this]
     exact ContinuousMap.measurable_eval _
   set E : Rd d → ℝ≥0∞ := fun x => ∫⁻ ω', f ω' ∂CanonicalWienerSpace.P (T := T - s) x with hEdef
@@ -1094,10 +1094,10 @@ theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (Canon
           Iff.rfl
         simp only [hiff, e3 ω', e2 ω']
         by_cases h : Ψ ω' ∈ Λ ⁻¹' S
-        · rw [if_pos h, one_mul]
-          exact if_pos h
-        · rw [if_neg h, zero_mul]
-          exact if_neg h
+        · rw [ite_eq_left h, one_mul]
+          exact ite_eq_left h
+        · rw [ite_eq_right h, zero_mul]
+          exact ite_eq_right h
     _ = ∫⁻ q, G q ∂(Q.map fun ω' => (Ψ ω', Φ ω')) :=
         (lintegral_map' hG.aemeasurable (hΨm.prodMk hΦm)).symm
     _ = ∫⁻ p, ∫⁻ c, G (p, c) ∂(Q.map Φ) ∂(Q.map Ψ) := by
@@ -1120,10 +1120,10 @@ theorem markov_property {s : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) {A : Set (Canon
           Iff.rfl
         simp only [hiff, e2 ω']
         by_cases h : Ψ ω' ∈ Λ ⁻¹' S
-        · rw [if_pos h, one_mul]
-          exact (if_pos h).symm
-        · rw [if_neg h, zero_mul]
-          exact (if_neg h).symm
+        · rw [ite_eq_left h, one_mul]
+          exact (ite_eq_left h).symm
+        · rw [ite_eq_right h, zero_mul]
+          exact (ite_eq_right h).symm
 
 /-! ### E: equilibrium potentials are dominated by `1`-excessive functions -/
 
@@ -1326,7 +1326,7 @@ theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv
   have hHU : ∀ j, H j = ⋃ k, ⋃ (_ : k < j), ⋃ (_ : k ≤ N),
       CanonicalWienerSpace.B (d := d) (T := T) (tk k) ⁻¹' U := by
     intro j; ext ω
-    simp only [hHdef, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
+    simp only [hHdef, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
   have hHm : ∀ j, MeasurableSet (H j) := fun j => by
     rw [hHU]
     exact MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun _ =>
@@ -1361,10 +1361,10 @@ theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv
   have hK : ∀ j, (∫⁻ ω in H (j + 1), Xτ ω ∂P) + ∫⁻ ω in (H (j + 1))ᶜ, X j ω ∂P = G j := by
     intro j
     have hDm : MeasurableSet (H (j + 1) \ H j) := (hHm _).diff (hHm _)
-    have e1 : H (j + 1) = H j ∪ (H (j + 1) \ H j) := (Set.union_diff_cancel (hHmono j)).symm
+    have e1 : H (j + 1) = H j ∪ (H (j + 1) \ H j) := (Set.union_sdiff_cancel (hHmono j)).symm
     have e2 : (H j)ᶜ = (H (j + 1) \ H j) ∪ (H (j + 1))ᶜ := by
       ext ω
-      simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_diff]
+      simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_sdiff]
       constructor
       · intro h; by_cases h' : ω ∈ H (j + 1)
         · exact Or.inl ⟨h', h⟩
@@ -1377,7 +1377,7 @@ theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv
     rw [hG]
     simp only
     rw [e1, lintegral_union hDm Set.disjoint_sdiff_right, e2,
-      lintegral_union (hHm _).compl (Disjoint.mono_left Set.diff_subset disjoint_compl_right), e3,
+      lintegral_union (hHm _).compl (Disjoint.mono_left Set.sdiff_subset disjoint_compl_right), e3,
       ← e1]
     ring
   -- Step 5: supermartingale step `G (j+1) ≤ G j` for `j + 1 ≤ N`.
@@ -1404,7 +1404,7 @@ theorem optional_stopping_dyadicHit (hT : 0 ≤ T) {v : Rd d → ℝ≥0∞} (hv
   -- Step 7: assemble.
   have hE : dyadicHitEvent d T n U = H (N + 1) := by
     ext ω
-    simp only [dyadicHitEvent, hHdef, Set.mem_setOf_eq]
+    simp only [dyadicHitEvent, hHdef, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨k, hk, hkU⟩; exact ⟨k, Nat.lt_succ_of_le hk, hk, hkU⟩
     · rintro ⟨k, _, hk, hkU⟩; exact ⟨k, hk, hkU⟩
@@ -3665,7 +3665,7 @@ theorem ae_eventually_small_maximal {D : ℕ → Rd d → ℝ≥0∞} (hD : ∀ 
     exact ENNReal.mul_ne_top (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, hC⟩) ENNReal.ofReal_ne_top
   filter_upwards [ae_eventually_notMem hsum] with x hx
   filter_upwards [hx] with k hk
-  simp only [hsdef, mem_union, mem_setOf_eq, not_or, not_lt] at hk
+  simp only [hsdef, mem_union, mem_ofPred_eq, not_or, not_lt] at hk
   exact hk
 
 /-- **Subgoal** (Thm 4.2.1 route, O3.4; approximate identity): `P_t f → f` a.e. as

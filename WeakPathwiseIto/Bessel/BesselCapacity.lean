@@ -235,7 +235,7 @@ theorem lowerSemicontinuous_besselKernel {α : ℝ} (hα : 0 < α) :
 /-- **Subgoal** (Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`:
 Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0`). -/
 theorem lowerSemicontinuous_nonnegPotential {α : ℝ} (hα : 0 < α) {h : Rd d → ℝ}
-    (hm : Measurable h) (h0 : 0 ≤ h) :
+    (hm : Measurable h) (_h0 : 0 ≤ h) :
     LowerSemicontinuous (BesselSpace.nonnegPotential d α h) := by
   have hG := lowerSemicontinuous_besselKernel (d := d) hα
   have hGm : Measurable fun z : Rd d => ENNReal.ofReal (besselKernel d α z) := hG.measurable
@@ -1078,8 +1078,21 @@ theorem integrableOn_besselKernel_slice {α : ℝ} (hα : 0 < α) {x : Rd d} (hx
       Real.exp (-(1 / (4 * Real.pi)) * δ ^ (1 : ℝ)))) (Ioi 0) :=
     (integrableOn_rpow_mul_exp_neg_mul_rpow
       (by have : (0 : ℝ) ≤ d := d.cast_nonneg; linarith) one_pos (by positivity)).const_mul A
-  refine hg.mono' (by fun_prop) ((ae_restrict_iff' measurableSet_Ioi).2
+  refine hg.mono' (ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi)
+    ((ae_restrict_iff' measurableSet_Ioi).2
     (Eventually.of_forall fun δ hδ => ?_))
+  · have hne : ∀ δ ∈ Ioi (0 : ℝ), δ ≠ 0 := fun _ hδ => ne_of_gt hδ
+    have hid : ContinuousOn id (Ioi (0 : ℝ)) := continuousOn_id
+    refine ContinuousOn.div ?_ hid hne
+    refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
+    · exact Real.continuous_exp.comp_continuousOn
+        (ContinuousOn.div continuousOn_const hid hne)
+    · have hden : ContinuousOn (fun _ : ℝ => 4 * Real.pi) (Ioi (0 : ℝ)) :=
+        continuousOn_const
+      have hne4pi : ∀ _δ ∈ Ioi (0 : ℝ), (4 * Real.pi) ≠ 0 := fun _ _ => by positivity
+      exact Real.continuous_exp.comp_continuousOn
+        (ContinuousOn.div hid.neg hden hne4pi)
+    · exact hid.rpow_const fun δ hδ => Or.inl (ne_of_gt hδ)
   have hδ' : 0 < δ := hδ
   have hu : 0 ≤ q / δ := by positivity
   have hexp : Real.exp (-Real.pi * ‖x‖ ^ 2 / δ) ≤ A * δ ^ d := by
@@ -3764,7 +3777,7 @@ set (Meyers 1970 Thm. 6, p. 262, via Thm. 5): if `h_k` tests `G_{φ k}` and `f �
 Sketch: `x ∈ G_{φ k}` for all large `k`, and
 `1 ≤ g_1 ⋆ h_k(x) ≤ g_1 ⋆ f(x) + g_1 ⋆ |h_k - f|(x) < g_1 ⋆ f(x) + 2^{-k}`). -/
 theorem one_le_potential_of_not_mem_exceptional {G : ℕ → Set (Rd d)} (hmono : Monotone G)
-    {φ : ℕ → ℕ} (hφ : StrictMono φ) {h : ℕ → Rd d → ℝ} (hm : ∀ k, Measurable (h k))
+    {φ : ℕ → ℕ} (hφ : StrictMono φ) {h : ℕ → Rd d → ℝ} (_hm : ∀ k, Measurable (h k))
     (hG : ∀ k, ∀ x ∈ G (φ k), 1 ≤ BesselSpace.nonnegPotential d 1 (h k) x)
     {f : Rd d → ℝ} (hf : Measurable f) (K : ℕ) {x : Rd d} (hx : x ∈ ⋃ j, G j)
     (hxE : x ∉ ⋃ k ≥ K, {x | 2⁻¹ ^ k ≤
@@ -4528,11 +4541,11 @@ theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (
       ∫⁻ y in Metric.closedBall x ((1 / 2 : ℝ) ^ k), F y := by
     intro x
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨hxS, -⟩ := hcon 0
     have h1 := hgS x hxS
     have h2 := hpot _ hfm x η fun k => (hcon k).2
-    rw [BesselSpace.nonnegPotential, if_neg two_ne_zero] at h1
+    rw [BesselSpace.nonnegPotential, ite_eq_right two_ne_zero] at h1
     have hK' : K * η ^ (1 / p) ≤ ENNReal.ofReal (1 / 3) := by
       rw [hηp, ← ENNReal.ofReal_toReal hK, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg]
       exact ENNReal.ofReal_le_ofReal hKa
@@ -4556,7 +4569,7 @@ theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (
   have hrR : ∀ x ∈ S, r x ≤ R / 5 := by
     intro x hx
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 : η * ENNReal.ofReal (r x ^ s) < ∫⁻ y in Metric.closedBall x (r x), F y := hk x hx
     have h2 : ∫⁻ y in Metric.closedBall x (r x), F y ≤ ∫⁻ y, F y := setLIntegral_le_lintegral _ _
     have h3 : ENNReal.ofReal m ≤ η * ENNReal.ofReal (r x ^ s) := by

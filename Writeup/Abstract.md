@@ -43,3 +43,6 @@ together with the Gagliardo–Nirenberg–Sobolev inequality.
 
 The library, this writeup and the holes board are at
 <https://github.com/catskillsresearch/ananova-cont-2026>.
+
+Anna Ananova and Rama Cont did not participate in, review or
+endorse this formalization. They have not been contacted about it.

@@ -183,7 +183,8 @@ theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
       by_cases hyρ : y ∈ Iio ρ
       · rw [indicator_of_mem hyρ, indicator_of_mem hyρ, smul_eq_mul, ← Real.rpow_natCast,
           ← Real.rpow_add hy]
-        congr 1; rw [Nat.cast_sub hd]; push_cast; ring
+        rw [Nat.cast_sub hd]; push_cast
+        rw [show (d : ℝ) - 1 + (β - d) = β - 1 by ring]
       · simp [indicator_of_notMem hyρ]
     rw [setIntegral_congr_fun measurableSet_Ioi this, integral_indicator measurableSet_Iio,
       Measure.restrict_restrict measurableSet_Iio, Iio_inter_Ioi,
@@ -196,7 +197,8 @@ theorem lintegral_kernel_near {d : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 0 < β) :
       (by linarith : -1 < β - 1))).congr_fun
       (fun y hy => ?_) measurableSet_Ioo
     rw [hdim, smul_eq_mul, ← Real.rpow_natCast, ← Real.rpow_add hy.1]
-    congr 1; rw [Nat.cast_sub hd]; push_cast; ring
+    rw [Nat.cast_sub hd]; push_cast
+    rw [show (d : ℝ) - 1 + (β - d) = β - 1 by ring]
   have hball : ∫ h in Metric.ball (0 : Rd d) ρ, ‖h‖ ^ (β - d) = d * V * (ρ ^ β / β) := by
     have := integral_fun_norm_addHaar (volume : Measure (Rd d))
       ((Iio ρ).indicator (fun y => y ^ (β - d)))
@@ -249,7 +251,7 @@ theorem gradient_rpow_norm {d : ℕ} (b : ℝ) {x : Rd d} (hx : x ≠ 0) :
     ext w
     have : (‖x‖ ^ 2) ^ (-b / 2 - 1) = ‖x‖ ^ (-b - 2) := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; congr 1; push_cast; ring
-    simp only [InnerProductSpace.toDual_apply_apply, ContinuousLinearMap.smul_apply,
+    simp only [InnerProductSpace.toDual_apply_apply, smul_apply,
       innerSL_apply_apply, inner_smul_left, smul_eq_mul, this]
     simp
     ring

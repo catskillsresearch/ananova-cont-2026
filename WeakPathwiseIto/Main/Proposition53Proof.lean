@@ -237,7 +237,7 @@ theorem exists_polar_E1 (HR GR : ℕ → Rd d → ℝ≥0∞) (hHm : ∀ R, Meas
 
 /-- **Subgoal** (P53.C, `τ_R` is a first exit time): for `t ≥ 0`, `t ≤ τ_R` iff the path stays
 in the open ball `B_R` on `[0, t)`. -/
-theorem le_exitTime_iff (R : ℝ) {t : ℝ} (ht : 0 ≤ t) (ω : CanonicalWienerSpace d T) :
+theorem le_exitTime_iff (R : ℝ) {t : ℝ} (_ht : 0 ≤ t) (ω : CanonicalWienerSpace d T) :
     ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω ↔
       ∀ s : ℝ, 0 ≤ s → s < t → ‖CanonicalWienerSpace.B s ω‖ < R := by
   have key : ∀ s : ℝ≥0, ENNReal.ofReal t ≤ (s : ℝ≥0∞) ↔ t ≤ (s : ℝ) := fun s => by
@@ -295,7 +295,7 @@ theorem lintegral_path_eq_heatKernel (x₀ : Rd d) (g : Rd d → ℝ≥0∞) (hg
   have hpath : ∀ ω : CanonicalWienerSpace d T, ∀ u ∈ Ioc (0 : ℝ) T,
       CanonicalWienerSpace.path ω u = ω (Set.projIcc 0 T hT u) := fun ω u hu => by
     unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
-    rw [dif_pos ⟨hu.1.le, hu.2⟩, Set.projIcc_of_mem hT ⟨hu.1.le, hu.2⟩]
+    rw [dite_eq_left ⟨hu.1.le, hu.2⟩, Set.projIcc_of_mem hT ⟨hu.1.le, hu.2⟩]
   have e1 : ∀ ω : CanonicalWienerSpace d T,
       ∫⁻ u in Ioc 0 T, g (CanonicalWienerSpace.path ω u) =
         ∫⁻ u in Ioc 0 T, g (ω (Set.projIcc 0 T hT u)) := fun ω =>
@@ -598,8 +598,8 @@ theorem path_eq_ite (hT : 0 ≤ T) {u : ℝ} (hu : 0 ≤ u) (ω : CanonicalWiene
     CanonicalWienerSpace.path ω u = if u ≤ T then ω (Set.projIcc 0 T hT u) else 0 := by
   unfold CanonicalWienerSpace.path CanonicalWienerSpace.B
   by_cases h : u ≤ T
-  · rw [dif_pos ⟨hu, h⟩, if_pos h, Set.projIcc_of_mem hT ⟨hu, h⟩]
-  · rw [dif_neg fun h' => h h'.2, if_neg h]
+  · rw [dite_eq_left ⟨hu, h⟩, ite_eq_left h, Set.projIcc_of_mem hT ⟨hu, h⟩]
+  · rw [dite_eq_right fun h' => h h'.2, ite_eq_right h]
 
 /-- **Subgoal** (P53.C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`,
 `(u, ω) ↦ ω(proj_{[0,T]} u)` on `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: it is continuous in
@@ -693,7 +693,7 @@ theorem stoppedIntegrand_stoppedIntegrand (H : ℝ → CanonicalWienerSpace d T 
 /-- **Subgoal** (P53.C, linearity of the `L²` Itô integral): `I - I'` is the integral of
 `H - H'`. -/
 theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T → Rd d} {t : ℝ}
-    (ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
+    (_ht : t ∈ Icc 0 T) {I I' : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
     (hI' : IsL2ItoIntegral x H' t I') :
     IsL2ItoIntegral x (fun u ω => H u ω - H' u ω) t (I - I') := by
   exact itoL2.isL2ItoIntegral_sub x hI hI'
@@ -1064,7 +1064,7 @@ theorem ae_forall_of_continuousOn {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
 
 /-- **Subgoal** (P53.C, consistency of the stopped integrals): for `R ≤ R'`, `J^R = J^{R'}` almost
 surely on `{t ≤ τ_R}`, simultaneously for `t ∈ [0, T]`. -/
-theorem ae_stopped_consistent (x₀ : Rd d) {G : Rd d → Rd d} (hG : Measurable G) {R R' : ℕ}
+theorem ae_stopped_consistent (x₀ : Rd d) {G : Rd d → Rd d} (_hG : Measurable G) {R R' : ℕ}
     (hRR : R ≤ R') {JR JR' : ℝ → CanonicalWienerSpace d T → ℝ}
     (hJ : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x₀
       (stoppedIntegrand (fun u ω => G (CanonicalWienerSpace.path ω u)) R) t (JR t))
@@ -1124,11 +1124,11 @@ theorem exists_glued (x₀ : Rd d) (JR : ℕ → ℝ → CanonicalWienerSpace d 
   refine ⟨J, ?_, fun R hR => ?_⟩
   · filter_upwards [hc', htop] with ω hω hex
     have hJ : (fun t => J t ω) = fun t => JR (Nat.find hex) t ω := by
-      funext t; simp only [J, dif_pos hex]
+      funext t; simp only [J, dite_eq_left hex]
     rw [hJ]
     exact hω _ (Nat.find_spec hex).1
   · filter_upwards [hcons', htop] with ω hω hex t ht htR
-    simp only [J, dif_pos hex]
+    simp only [J, dite_eq_left hex]
     have h0 := (Nat.find_spec hex)
     rcases le_total R (Nat.find hex) with hle | hle
     · exact (hω R _ hR hle t ht htR).symm
@@ -1230,7 +1230,7 @@ theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Cont
       g (CanonicalWienerSpace.path p.2 (π.eta p.1))) =
       fun p => ∑ v ∈ S, if π.eta p.1 = v then g (CanonicalWienerSpace.path p.2 v) else 0 := by
     funext p
-    rw [Finset.sum_ite_eq, if_pos (hmemS _)]
+    rw [Finset.sum_ite_eq, ite_eq_left (hmemS _)]
   rw [hrep]
   refine Finset.measurable_fun_sum _ fun v hv => ?_
   by_cases hvr : v ≤ r
@@ -1242,7 +1242,7 @@ theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Cont
   · have h0 : (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
         if π.eta p.1 = v then g (CanonicalWienerSpace.path p.2 v) else 0) = fun _ => 0 := by
       funext p
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hvr (h ▸ (hle _ p.1.2.1).trans p.1.2.2)
     rw [h0]; exact measurable_const

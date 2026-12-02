@@ -325,7 +325,7 @@ theorem isNull_potential_eq_top {h : Rd d → ℝ} (hh : Integrable h) :
     refine (besselCapacity_le_of_feasible (h := fun x => ε * g x) (hgm.const_mul _)
       (fun x => mul_nonneg hε.le (abs_nonneg _)) fun x hx => ?_).trans_eq ?_
     · rw [nonnegPotential_const_mul two_ne_zero hε.le]
-      simp only [mem_setOf_eq, hpot] at hx
+      simp only [mem_ofPred_eq, hpot] at hx
       simp [hx, ENNReal.ofReal_pos.2 hε |>.ne']
     · have hsm : (fun x => ε * g x) = ε • g := rfl
       rw [hsm, eLpNorm_const_smul, ENNReal.toReal_one, ENNReal.rpow_one,

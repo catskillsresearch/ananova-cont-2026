@@ -56,13 +56,16 @@ theorem aestronglyMeasurable_potential {α : ℝ} (hα : 0 < α) {f : Rd d → �
   rw [h]
   exact hf.convolution _ (besselKernel.integrable hα).aestronglyMeasurable
 
-/-- **Subgoal** (Definition 2.5, Young's inequality). Young's inequality: `‖g_α ⋆ f‖_p ≤ ‖g_α‖_1 ‖f‖_p`. -/
+/-- **Subgoal** (Definition 2.5, Young's inequality). Young's inequality:
+`‖g_α ⋆ f‖_p ≤ ‖g_α‖_1 ‖f‖_p`. -/
 theorem eLpNorm_potential_le {α : ℝ} (hα : 0 < α) {p : ℝ≥0∞} (hp : 1 ≤ p) {f : Rd d → ℝ}
     (hf : MemLp f p) :
-    eLpNorm (potential d α f) p volume ≤ eLpNorm (besselKernel d α) 1 volume * eLpNorm f p volume := by
+    eLpNorm (potential d α f) p volume ≤
+      eLpNorm (besselKernel d α) 1 volume * eLpNorm f p volume := by
   have hfm : AEStronglyMeasurable f := hf.aestronglyMeasurable
   have hpm := aestronglyMeasurable_potential hα hfm
-  have hk : AEStronglyMeasurable (besselKernel d α) := (besselKernel.integrable hα).aestronglyMeasurable
+  have hk : AEStronglyMeasurable (besselKernel d α) :=
+    (besselKernel.integrable hα).aestronglyMeasurable
   set K : Rd d → ℝ≥0∞ := fun z => ‖besselKernel d α z‖ₑ with hKdef
   set F : Rd d → ℝ≥0∞ := fun y => ‖f y‖ₑ with hFdef
   have hKm : AEMeasurable K := hk.enorm

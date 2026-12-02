@@ -49,7 +49,7 @@ theorem volume_nonLebesgue_eq_zero {F : Rd d → ℝ} (hF : LocallyIntegrable F)
         rw [Subsingleton.elim y x]
         simp [hr, hr.le]
       rw [he]
-    · haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    · have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
       exact ae_eq_of_subset_of_measure_ge Metric.ball_subset_closedBall
         (Measure.addHaar_closedBall_eq_addHaar_ball volume x r).le
         measurableSet_ball.nullMeasurableSet measure_closedBall_lt_top.ne
@@ -103,7 +103,7 @@ theorem exists_potential_rep {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) {F 
 
 /-- **Subgoal** (Theorem 2.9, density): `f ∈ L^p`, `p < ∞`, is approximated by continuous
 compactly supported `f_j` with `‖f - f_j‖_p ≤ 4^{-j}`. -/
-theorem exists_continuous_approx {p : ℝ} (hp : 1 < p) {f : Rd d → ℝ}
+theorem exists_continuous_approx {p : ℝ} (_hp : 1 < p) {f : Rd d → ℝ}
     (hf : MemLp f (ENNReal.ofReal p)) :
     ∃ fj : ℕ → Rd d → ℝ, (∀ j, Continuous (fj j) ∧ HasCompactSupport (fj j)) ∧
       ∀ j, eLpNorm (f - fj j) (ENNReal.ofReal p) volume ≤ (1 / 4 : ℝ≥0∞) ^ j := by
@@ -121,7 +121,7 @@ theorem continuous_potential {k : ℕ} (hk : 1 ≤ k) {f : Rd d → ℝ} (hf : C
   have := hfc.continuous_convolution_left (ContinuousLinearMap.mul ℝ ℝ) hf hg (μ := volume)
   convert this using 1
   funext x
-  simp only [BesselSpace.potential, hk0, if_false, convolution, ContinuousLinearMap.mul_apply']
+  simp only [BesselSpace.potential, hk0, ite_false, convolution, ContinuousLinearMap.mul_apply']
   exact integral_congr_ae (Eventually.of_forall fun y => mul_comm _ _)
 
 /-- **Subgoal** (Theorem 2.9, maximal function of a potential): for `u ∈ L^p`, `p > 1`,

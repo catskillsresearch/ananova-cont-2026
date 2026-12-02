@@ -20,7 +20,8 @@ namespace WeakPathwiseIto
 `M_R f(x) := sup_{r < R} ⨍_{B(x,r)} |f(y)| dy` (Section 2.1). -/
 def localMaximalFunction {d : ℕ} {F : Type*} [NormedAddCommGroup F] (R : ℝ≥0∞)
     (f : Rd d → F) (x : Rd d) : ℝ≥0∞ :=
-  ⨆ (r : ℝ) (_ : 0 < r) (_ : ENNReal.ofReal r < R), laverage (volume.restrict (Metric.ball x r)) (fun y => ‖f y‖ₑ)
+  ⨆ (r : ℝ) (_ : 0 < r) (_ : ENNReal.ofReal r < R),
+    laverage (volume.restrict (Metric.ball x r)) (fun y => ‖f y‖ₑ)
 
 namespace localMaximalFunction
 
@@ -32,7 +33,8 @@ variable {d : ℕ}
 
 /-- **Subgoal** (`M_1`, `M_1 f` is Borel: `x ↦ c ν(B(x, r))` is lower semicontinuous for a
 measure `ν`, since `B(x, r - δ) ⊆ B(x', r)` for `x'` near `x` and `ν(B(x, r - δ)) → ν(B(x, r))`). -/
-theorem lowerSemicontinuous_mul_measure_ball (ν : Measure (Rd d)) {r : ℝ} (hr : 0 < r) (c : ℝ≥0∞) (hc : c ≠ ⊤) :
+theorem lowerSemicontinuous_mul_measure_ball (ν : Measure (Rd d)) {r : ℝ} (hr : 0 < r)
+    (c : ℝ≥0∞) (hc : c ≠ ⊤) :
     LowerSemicontinuous fun x => c * ν (Metric.ball x r) := by
   intro x y hy
   set s : ℕ → Set (Rd d) := fun n => Metric.ball x (r - r / ((n : ℝ) + 2)) with hs
@@ -83,7 +85,8 @@ theorem measurable (f : Rd d → ℝ) :
     rw [laverage_eq, withDensity_apply _ Metric.isOpen_ball.measurableSet,
       Measure.restrict_apply_univ, Measure.addHaar_ball_center, ENNReal.div_eq_inv_mul]
   simp_rw [h]
-  exact lowerSemicontinuous_mul_measure_ball _ hr _ (ENNReal.inv_ne_top.2 (Metric.measure_ball_pos volume _ hr).ne')
+  exact lowerSemicontinuous_mul_measure_ball _ hr _
+    (ENNReal.inv_ne_top.2 (Metric.measure_ball_pos volume _ hr).ne')
 
 /-- **Subgoal** (`M_1`, sublinearity: `|f| ≤ |g| + |h|` gives
 `M_1 f ≤ M_1 g + M_1 h`). -/

@@ -1549,7 +1549,7 @@ theorem memWLoc_dim_zero (F : Rd 0 → ℝ) : MemWLoc 1 2 F := by
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.1: case (a), `d ≥ 2`: `∂_i F ∈ W^{1,p}` lies in
 `L^{dp/(d-p)}_loc ⊂ L²_loc`). -/
-theorem grad_memLp_two_loc_case_a {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
+theorem grad_memLp_two_loc_case_a {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (_hs : s ∈ Ioo (0 : ℝ) 1)
     (hp : 1 < p) (hp2 : p < 2) (hcase : 1 / p - 1 / 2 ≤ 1 / (d : ℝ)) {F : Rd d → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd d → Rd d} (hG : IsWeakGradient F G) (i : Fin d) :
     ∀ K : Set (Rd d), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
@@ -1617,7 +1617,7 @@ theorem grad_memLp_two_loc_case_b {d : ℕ} (hd : 2 ≤ d) {s p : ℝ} (hs : s �
 
 /-- **Subgoal** (Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ)` is `L²_loc`
 (S6.6)). -/
-theorem grad_memLp_two_loc_dim_one {s p : ℝ} (hp : 1 < p) {F : Rd 1 → ℝ}
+theorem grad_memLp_two_loc_dim_one {s p : ℝ} (_hp : 1 < p) {F : Rd 1 → ℝ}
     (hF : MemW2PlusS s p F) {G : Rd 1 → Rd 1} (hG : IsWeakGradient F G) (i : Fin 1) :
     ∀ K : Set (Rd 1), IsCompact K → MemLp (fun x => Rd.coord i (G x)) 2 (volume.restrict K) := by
   obtain ⟨-, H, hH, -⟩ := hF
