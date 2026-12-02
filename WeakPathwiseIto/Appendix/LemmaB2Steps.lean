@@ -1110,7 +1110,32 @@ theorem tendsto_mesh_zero {π : ℕ → Partition T} (hT : 0 < T) (h2 : Geometri
 theorem riemannSum_sub_integral_eq (Q : Partition T) {g : ℝ → ℝ} (hg : IntegrableOn g (Ioc 0 T)) :
     ∑ i : Fin Q.m, g (Q.left i) * (Q.right i - Q.left i) - ∫ t in Ioc 0 T, g t =
       ∑ i : Fin Q.m, ∫ t in Q.left i..Q.right i, (g (Q.left i) - g t) := by
-  sorry
+  have hT : 0 ≤ T := by have := (Q.t_mem 0).2; rwa [Q.t_zero] at this
+  have hii : ∀ i, IntervalIntegrable g volume (Q.left i) (Q.right i) := by
+    intro i
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (Q.left_lt_right i).le]
+    exact hg.mono_set (Ioc_subset_Ioc (Q.t_mem _).1 (Q.t_mem _).2)
+  set a : ℕ → ℝ := fun k => if h : k < Q.m + 1 then Q.t ⟨k, h⟩ else T with ha
+  have hal : ∀ i : Fin Q.m, a i = Q.left i := fun i => by
+    simp only [ha, Partition.left, dite_eq_left (show (i : ℕ) < Q.m + 1 by omega)]; rfl
+  have har : ∀ i : Fin Q.m, a (i + 1) = Q.right i := fun i => by
+    simp only [ha, Partition.right, dite_eq_left (show (i : ℕ) + 1 < Q.m + 1 by omega)]; rfl
+  have hsplit : ∫ t in Ioc 0 T, g t = ∑ i : Fin Q.m, ∫ t in Q.left i..Q.right i, g t := by
+    have h1 : ∑ i : Fin Q.m, ∫ t in Q.left i..Q.right i, g t =
+        ∑ k ∈ Finset.range Q.m, ∫ t in a k..a (k + 1), g t := by
+      rw [← Fin.sum_univ_eq_sum_range (fun k => ∫ t in a k..a (k + 1), g t)]
+      exact Finset.sum_congr rfl fun i _ => by rw [hal, har]
+    rw [h1, intervalIntegral.sum_integral_adjacent_intervals fun k hk => by
+      have := hii ⟨k, hk⟩; rwa [← hal ⟨k, hk⟩, ← har ⟨k, hk⟩] at this]
+    have h0 : a 0 = 0 := by simp [ha, Q.t_zero]
+    have hm : a Q.m = T := by
+      simp only [ha, dite_eq_left (Nat.lt_succ_self Q.m)]
+      exact Q.t_last
+    rw [h0, hm, intervalIntegral.integral_of_le hT]
+  rw [hsplit, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [intervalIntegral.integral_sub intervalIntegrable_const (hii i),
+    intervalIntegral.integral_const, smul_eq_mul, mul_comm]
 
 /-- **Subgoal** (Lemma B.2, R.5; continuity of the primitive): for `G ∈ L¹(ℝ)` and `s_n → 0`,
 `∫_0^{s_n} G → 0`. -/
