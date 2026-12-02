@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:19:18Z",
+ "updated": "2026-12-02T00:20:50Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 18,
+ "sorryCount": 17,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 16,
   "provisional": 4,
-  "done": 1366
+  "done": 1367
  },
  "goalCounts": {
   "open": 0,
@@ -15,10 +15,10 @@
   "done": 96
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 14,
   "provisional": 1,
-  "done": 1270
+  "done": 1271
  },
  "untagged": [],
  "legend": {
@@ -1657,9 +1657,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 5,
+   "sorryCount": 4,
    "holes": [
-    "lintegral_tsum_subseq_lt_top",
     "lintegral_path_tsum_eq",
     "exists_limsup_discreteSeminorm_le",
     "isBrownianPolar_union_iUnion",
@@ -1734,10 +1733,9 @@
     "Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le",
     "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion",
     "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top",
     "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "5 sorry: lintegral_tsum_subseq_lt_top, lintegral_path_tsum_eq, exists_limsup_discreteSeminorm_le, isBrownianPolar_union_iUnion, proof"
+   "detail": "4 sorry: lintegral_path_tsum_eq, exists_limsup_discreteSeminorm_le, isBrownianPolar_union_iUnion, proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
@@ -2818,10 +2816,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.lintegral_tsum_subseq_lt_top"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2830,11 +2826,10 @@
    "doc": "**Subgoal** (Lemma B.2, S.1, `h̃ ∈ L^1`): along a subsequence with `∑_k ‖h_{m_k}‖_1 < ∞`, `h̃ := ∑_k h_{m_k}` has `∫ h̃ < ∞` (Tonelli; `‖h‖_1 = ∫ h` for `h ≥ 0`).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2844,23 +2839,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.lintegral_tsum_subseq_lt_top — subgoal of Lemma B.2, S.1, `h̃ ∈ L^1` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 20.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "97 tokens; 6 binders; cites 0; looks like bookkeeping",
-    "features": {
-     "tokens": 97,
-     "binders": 6,
-     "uses": 0,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": true
-    }
-   }
+   "detail": "proved: lemma_B_2.lintegral_tsum_subseq_lt_top — subgoal of Lemma B.2, S.1, `h̃ ∈ L^1` (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths",
@@ -3126,8 +3105,7 @@
    "blockers": [
     "Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le",
     "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq",
-    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top"
+    "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq"
    ],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
@@ -117622,7 +117600,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 1,
    "T4": 0,
    "T5": 0

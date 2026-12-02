@@ -1436,7 +1436,13 @@ theorem lintegral_tsum_subseq_lt_top {h : ℕ → Rd d → ℝ} {φ : ℕ → �
     (hmeas : ∀ m, 1 ≤ m → Measurable (h m)) (hnonneg : ∀ m, 1 ≤ m → 0 ≤ h m)
     (hsum : ∑' k, eLpNorm (h (φ k)) 1 volume < ∞) :
     ∫⁻ x, ∑' k, ENNReal.ofReal (h (φ k) x) < ∞ := by
-  sorry
+  rw [lintegral_tsum fun k => (hmeas _ (hφ1 k)).ennreal_ofReal.aemeasurable]
+  refine lt_of_le_of_lt (le_of_eq (tsum_congr fun k => ?_)) hsum
+  rw [eLpNorm_one_eq_lintegral_enorm]
+  refine lintegral_congr fun x => ?_
+  rw [Real.enorm_eq_ofReal (hnonneg _ (hφ1 k) x)]
+  exact (hmeas _ (hφ1 k)).aestronglyMeasurable
+
 
 /-- **Subgoal** (Lemma B.2, S.2, Tonelli along the path):
 `∫_0^T ∑_k g_k(B(t)) dt = ∑_k ∫_0^T g_k(B(t)) dt` for measurable `g_k ≥ 0`. -/

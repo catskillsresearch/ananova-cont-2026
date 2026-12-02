@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T00:19:18Z  
-**`sorry` occurrences:** 18 · 4 open · 16 blocked · 1366 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 4, 'blocked': 14, 'provisional': 1, 'done': 1270} · 2 file(s) with `sorry`.
+**Updated:** 2026-12-02T00:20:50Z  
+**`sorry` occurrences:** 17 · 3 open · 16 blocked · 1367 done + 4 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 2, 'provisional': 3, 'done': 96} · subgoals {'open': 3, 'blocked': 14, 'provisional': 1, 'done': 1271} · 2 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -100,7 +100,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero` | subgoal of Lemma B.2, P0.d; `d = 0` | 0 |
 | open | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq` | subgoal of Lemma B.2, S.2, Tonelli along the path | 1 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top` | subgoal of Lemma B.2, B2.5c.2; estimate (45 | 0 |
-| open | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top` | subgoal of Lemma B.2, S.1, `h̃ ∈ L^1` | 1 |
+| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top` | subgoal of Lemma B.2, S.1, `h̃ ∈ L^1` | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths` | subgoal of Lemma B.2, An.2a; `Ω_R` is an event | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry` | subgoal of Lemma B.2, An.2b; joint measurability for Tonelli | 0 |
 | done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An` | subgoal of Lemma B.2, R.3a | 0 |
@@ -1456,6 +1456,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
 | done | `Appendix.LemmaB1Steps` |  | 0 |  |
 | provisional | `Appendix.LemmaB2` | Lemma B.2 | 0 | `Appendix.LemmaB2::lemma_B_2_literal`, `Appendix.LemmaB2Steps`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
-| blocked | `Appendix.LemmaB2Steps` |  | 5 | `Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le`, `Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
+| blocked | `Appendix.LemmaB2Steps` |  | 4 | `Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le`, `Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion`, `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq`, `Appendix.LemmaB2Steps::lemma_B_2.proof` |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
 
