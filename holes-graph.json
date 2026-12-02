@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:22:12Z",
+ "updated": "2026-12-02T00:22:53Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v2",
- "sorryCount": 15,
+ "sorryCount": 14,
  "counts": {
   "open": 1,
-  "blocked": 16,
+  "blocked": 15,
   "provisional": 4,
-  "done": 1369
+  "done": 1370
  },
  "goalCounts": {
   "open": 0,
@@ -16,9 +16,9 @@
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 14,
+  "blocked": 13,
   "provisional": 1,
-  "done": 1273
+  "done": 1274
  },
  "untagged": [],
  "legend": {
@@ -1657,9 +1657,8 @@
    "sectionTitle": "Appendices A–B",
    "paper": null,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 2,
+   "sorryCount": 1,
    "holes": [
-    "isBrownianPolar_union_iUnion",
     "proof"
    ],
    "declKinds": {
@@ -1728,10 +1727,9 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion",
     "Appendix.LemmaB2Steps::lemma_B_2.proof"
    ],
-   "detail": "2 sorry: isBrownianPolar_union_iUnion, proof"
+   "detail": "1 sorry: proof"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le",
@@ -2217,10 +2215,8 @@
    "parentGoal": "Appendix.LemmaB2Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaB2Steps.lean",
-   "sorryCount": 1,
-   "holes": [
-    "lemma_B_2.isBrownianPolar_union_iUnion"
-   ],
+   "sorryCount": 0,
+   "holes": [],
    "declKinds": {
     "theorem": 1
    },
@@ -2229,11 +2225,10 @@
    "doc": "**Subgoal** (Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "open",
+   "status": "done",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -2244,23 +2239,7 @@
     "Occupation.DiscreteSeminorm"
    ],
    "blockers": [],
-   "detail": "sorry: lemma_B_2.isBrownianPolar_union_iUnion — subgoal of Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
-   "difficulty": {
-    "score": 27.2,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "61 tokens; 2 binders; cites 1",
-    "features": {
-     "tokens": 61,
-     "binders": 2,
-     "uses": 1,
-     "deep": 0,
-     "heavy": [],
-     "cite": false,
-     "assembly": false,
-     "light": false
-    }
-   }
+   "detail": "proved: lemma_B_2.isBrownianPolar_union_iUnion — subgoal of Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar (in Appendix.LemmaB2Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le",
@@ -3041,7 +3020,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "status": "blocked",
+   "status": "open",
    "deps": [
     "Appendix.HeatKernel",
     "Appendix.LemmaB1",
@@ -3060,9 +3039,7 @@
     "Main.GeometricMeshDecay",
     "Occupation.DiscreteSeminorm"
    ],
-   "blockers": [
-    "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion"
-   ],
+   "blockers": [],
    "detail": "sorry: lemma_B_2.proof — subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` (in Appendix.LemmaB2Steps) · axioms: propext, sorryAx, Classical.choice, Quot.sound",
    "difficulty": {
     "score": 85.0,
@@ -117556,17 +117533,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 0
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 4,
    "T4": 6,
-   "T5": 3
+   "T5": 2
   }
  }
 }

@@ -1488,8 +1488,20 @@ theorem exists_limsup_discreteSeminorm_le {π : ℕ → Partition T} (hT : 0 < T
 theorem isBrownianPolar_union_iUnion {E₀ : Set (Rd d)} {E : ℕ → Set (Rd d)}
     (h₀ : IsBrownianPolar d T E₀) (h : ∀ k, IsBrownianPolar d T (E k)) :
     IsBrownianPolar d T (E₀ ∪ ⋃ k, E k) := by
-  have := @IsBrownianPolar.iUnion
-  sorry
+  have hU := IsBrownianPolar.iUnion (d := d) (T := T)
+    (S := fun n => Nat.casesOn n E₀ E) fun n => by cases n <;> simp [h₀, h]
+  convert hU using 1
+  ext x
+  simp only [mem_union, mem_iUnion]
+  constructor
+  · rintro (hx | ⟨k, hx⟩)
+    · exact ⟨0, hx⟩
+    · exact ⟨k + 1, hx⟩
+  · rintro ⟨n, hx⟩
+    cases n with
+    | zero => exact Or.inl hx
+    | succ k => exact Or.inr ⟨k, hx⟩
+
 
 /-- **Subgoal** (Lemma B.2, assembly; same statement as `lemma_B_2`): `E := E⁰ ∪ ⋃_k E_{h_{m_k}}`;
 `limsup_n ‖h_{m_k}‖_{n,1,B} ≤ (1 + M_1) ∫_0^T h_{m_k}(B)`, and `∑_k ∫_0^T h_{m_k}(B) =
