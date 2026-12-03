@@ -12,7 +12,9 @@ formalization.** They have not been contacted about it. The Lean development is
 produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature only and
 is not licensed under this repository's Apache-2.0 terms (see `NOTICE`).
 
-Not yet registered with Palomar. Packaging follows the Challenge / Solution /
+Registered with [Palomar](https://palomar-registry.org/about) as
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
+version 1. Packaging follows the Challenge / Solution /
 `comparator.json` / `formalization.yaml` pattern.
 
 ## Original to this repository

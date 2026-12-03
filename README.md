@@ -1,4 +1,5 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/ananova-cont-2026/build.yml?label=Lean%204)](https://github.com/catskillsresearch/ananova-cont-2026/actions/workflows/build.yml)
+[![Palomar](https://img.shields.io/badge/Palomar-2026--12--03--000043-0f766e.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1)
 
 # WeakPathwiseIto: a pathwise Itô formula for weakly differentiable functions in Lean 4
 
@@ -8,6 +9,11 @@ arXiv:2608.07365v2 (<https://arxiv.org/abs/2608.07365v2>).
 The arXiv listing for this version is under the single subject class
 Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 (from the arXiv abstract page; the PDF itself does not print an MSC line).
+
+Standalone package. This repo is registered with
+[Palomar](https://palomar-registry.org/about) on its own as
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
+version 1 (see `PROVENANCE.md`).
 
 Status: **complete**. Every paper definition is a Lean `def` / `structure` and every
 numbered result is a proved `theorem`, with no `sorry`. `#print axioms` on the main

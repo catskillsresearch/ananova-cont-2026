@@ -42,7 +42,7 @@ AUTHOR = "Lars Warren Ericson"
 COMPANY = "Catskills Research Company"
 GITHUB_URL = r"https://github.com/catskillsresearch/ananova-cont-2026"
 # Palomar registry entry URL (title page).
-PALOMAR_URL = ""  # TBD until Palomar is run; do not mention TBD in Palomar setup files
+PALOMAR_URL = "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1"
 ORCID = "0000-0001-8299-9361"
 EMAIL = "lars.ericson@catskillsresearch.com"
 

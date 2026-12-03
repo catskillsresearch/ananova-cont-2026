@@ -72,7 +72,8 @@ The Mathlib-only Challenge in `WeakPathwiseItoComparator/` does not import
 the vendored libraries. Challenge/Solution packaging follows the Palomar
 policy and Comparator conventions [@gh-palomar-policy; @gh-comparator;
 @gh-formalization-yaml]. Palomar registration is recorded on the title page
-and has not been run for this formalization.
+([PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
+version 1).
 
 ## Judgment calls, interpretations and divergences
 
