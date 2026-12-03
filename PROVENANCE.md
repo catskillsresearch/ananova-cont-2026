@@ -8,7 +8,7 @@ Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 (from https://arxiv.org/abs/2608.07365v2; the source PDF does not print an MSC line).
 
 **Anna Ananova and Rama Cont did not participate in, review or endorse this
-formalization.** They have not been contacted about it. The Lean development is
+formalization.** The Lean development is
 produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature only and
 is not licensed under this repository's Apache-2.0 terms (see `NOTICE`).
 

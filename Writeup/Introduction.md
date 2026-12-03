@@ -260,4 +260,4 @@ mathematical-English module summaries from the Lean source. Following COPE
 guidance [@COPE24], no AI system is listed as an author.
 
 Anna Ananova and Rama Cont did not participate in, review or endorse this
-formalization. They have not been contacted about it.
+formalization.

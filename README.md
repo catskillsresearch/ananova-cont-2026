@@ -88,4 +88,4 @@ and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 | [`PROVENANCE.md`](PROVENANCE.md) | Provenance |
 
 Anna Ananova and Rama Cont did not participate in, review or
-endorse this formalization. They have not been contacted about it.
+endorse this formalization.

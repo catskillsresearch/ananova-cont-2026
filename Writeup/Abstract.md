@@ -28,21 +28,17 @@ precise representative at Lebesgue points. Those modelling choices, and every
 other divergence or added hypothesis, are listed in the Introduction and in the
 module notes below; none is smoothed over.
 
-The paper attributes Definition 2.8 (a set $E$ is polar iff it is almost surely
-never hit by Brownian motion, from every starting point) and the equivalence
-"polar iff $(1,2)$-polar" to Fukushima [@Fuk93, p. 25]. That reference contains
-neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$, with no
-hitting-probability notion. We keep the paper's Definition 2.8 and supply a new,
-mechanically checked proof of the equivalence for an arbitrary set
-$E\subset\mathbb R^d$, via a Borel-hull lemma, Choquet capacitability of
-$B_{1,2}$, an equilibrium-measure finite-energy step, and a second-moment
-hitting bound adapted from Mörters–Peres Theorem 8.23. Remark 5.4 is stated in
-the paper without proof; we supply a complete proof, using Hölder for $p\ge 2$
-and, for $1<p<2$, the fractional Sobolev embedding of Di Nezza–Palatucci–Valdinoci
-together with the Gagliardo–Nirenberg–Sobolev inequality.
+The paper attributes Definition 2.8 (polar = almost surely never hit by Brownian
+motion, from every starting point) and the equivalence "polar iff $(1,2)$-polar"
+to Fukushima [@Fuk93, p. 25]; that reference defines only $(r,p)$-polar sets
+$C_{r,p}(N)=0$. We keep Definition 2.8 and prove the equivalence for arbitrary
+$E\subset\mathbb R^d$ (Borel hull, Choquet capacitability of $B_{1,2}$,
+equilibrium measure, Mörters–Peres-style second-moment hitting). Remark 5.4 is
+stated without proof; we prove it via Hölder ($p\ge 2$) and, for $1<p<2$, the
+Di Nezza–Palatucci–Valdinoci fractional Sobolev embedding with
+Gagliardo–Nirenberg–Sobolev.
 
-The library, this writeup and the holes board are at
+Library, writeup and holes board:
 <https://github.com/catskillsresearch/ananova-cont-2026>.
-
-Anna Ananova and Rama Cont did not participate in, review or
-endorse this formalization. They have not been contacted about it.
+Anna Ananova and Rama Cont did not participate in, review or endorse this
+formalization.
