@@ -15,10 +15,10 @@ and led to revisions. Palomar `author_endorsement`: `other`. The Lean developmen
 produced by Lars Warren Ericson with AI-agent assistance under his direction and review. No full copy and no verbatim quotations or excerpts (including the acknowledgement) of `arXiv:2608.07365v3` or of any other third-party publication are included in this repository snapshot. All cited publications are referenced by arXiv identifier, DOI, or URL. The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (`arXiv:2608.07365v3`). Therefore all original Lean code, scripts, and documentation in this snapshot (including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0, while vendored code under `vendor/` and Lake dependencies retain their own licenses (see `NOTICE`).
 
 Registered with [Palomar](https://palomar-registry.org/about) as
-[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
-version 1 (formalizing v2). Version 2 of the same identifier, updating the registration to
-the new source version arXiv:2608.07365v3 at the authors' request, is being prepared with the
-same repository, project path and Comparator configuration path. Packaging follows the Challenge / Solution /
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=2),
+version 2, updating the registration to the new source version arXiv:2608.07365v3 at the
+authors' request, with the same repository, project path and Comparator configuration path as
+version 1, which registered the earlier formalization of v2. Packaging follows the Challenge / Solution /
 `comparator.json` / `formalization.yaml` pattern.
 
 ## Original to this repository

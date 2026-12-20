@@ -1,5 +1,5 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/ananova-cont-2026/build.yml?label=Lean%204)](https://github.com/catskillsresearch/ananova-cont-2026/actions/workflows/build.yml)
-[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-03-000043.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-03-000043.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=2)
 [![Zenodo 24782615](https://img.shields.io/badge/Zenodo-24782615-0f766e.svg)](https://zenodo.org/records/24782615) 
 [![HAL.science hal-05893023v1](https://img.shields.io/badge/HAL.science-hal--05893023v1-0f766e.svg)](https://hal.science/hal-05893023) 
 
@@ -16,10 +16,10 @@ Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 
 Standalone package. This repo is registered with
 [Palomar](https://palomar-registry.org/about) on its own as
-[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
-version 1 (formalizing v2; see `PROVENANCE.md`). Version 2 of the same identifier, updating
-the registration to the new source version arXiv:2608.07365v3 at the authors' request, is being
-prepared (same repository, project path and Comparator configuration).
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=2),
+version 2, updating the registration to the new source version arXiv:2608.07365v3 at the
+authors' request (same repository, project path and Comparator configuration; see
+`PROVENANCE.md`). Version 1 of the same identifier registered the earlier formalization of v2.
 
 Status: **complete**. Every paper definition is a Lean `def` / `structure` and every
 numbered result is a proved `theorem`, with no `sorry`. `#print axioms` on the main

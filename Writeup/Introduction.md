@@ -111,10 +111,10 @@ Vendored and Lake dependencies, with pins, are recorded in
 The Mathlib-only Challenge in `WeakPathwiseItoComparator/` does not import
 the vendored libraries. Challenge/Solution packaging follows the Palomar
 policy and Comparator conventions [@gh-palomar-policy; @gh-comparator;
-@gh-formalization-yaml]. The v2 formalization is registered as
-[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1)
-(version 1, shown on the title page); a version 2 registration for v3 is
-being prepared.
+@gh-formalization-yaml]. The v3 formalization is registered as
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=2)
+(version 2, shown on the title page); version 1 of the same identifier
+registered the earlier formalization of v2.
 
 ## Judgment calls, interpretations and divergences
 
