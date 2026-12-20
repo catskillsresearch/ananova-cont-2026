@@ -41,8 +41,7 @@
 * The `WeakPathwiseIto/` library and the eight compared Solution theorems are complete
   and sorry-free. The only `sorry` proofs in this repository's Lean sources are the
   intended statement stubs in the Challenge. Unfinished (`sorry`) declarations were
-  removed from vendored BrownianMotion on 2026-12-02 (see `vendor/FROZEN.txt`);
-  vendored formal-mathfin has no sorry proofs. The Lake dependency carleson still
+  removed from vendored BrownianMotion on 2026-12-02 (see `vendor/FROZEN.txt`). The Lake dependency carleson still
   contains unfinished proofs in modules this project does not import. Palomar
   mechanical verification (no `sorry`/`admit` in the Solution closure; standard
   axioms only) accepted Challenge vs Solution for version 1; the v3 Challenge (version 2)

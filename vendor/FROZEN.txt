@@ -19,7 +19,7 @@ vendor/brownian-motion   (lean_lib BrownianMotion)
       Those earlier cuts left some later ClassD lemmas uncompilable; the 2026-12-02
       removals below also delete those dependents, so the BrownianMotion umbrella
       library now builds. Default `lake build` still compiles only the modules
-      imported by WeakPathwiseIto, the comparator, and MathFin.
+      imported by WeakPathwiseIto and the comparator.
     - 2026-11-27: ENNReal.one_le_toReal renamed ENNReal.one_le_toReal_of_ne_top in
       BrownianMotion/Auxiliary/ENNReal.lean (declaration line 29, use line 35) and
       BrownianMotion/Auxiliary/Jensen.lean (use line 47), to avoid a clash with
@@ -31,28 +31,6 @@ vendor/brownian-motion   (lean_lib BrownianMotion)
       for file, line, before/after, and reason.
   requires: kolmogorov_extension4 @ c20f168ed693537c78111ffeabc2ab5f384e35d6 (root git require)
   used by:  WeakPathwiseIto/Bessel/WienerLawExists.lean (proof of CanonicalWienerSpace.exists_isLaw)
-
-vendor/formal-mathfin   (lean_lib MathFin, srcDir = "vendor/formal-mathfin", globs MathFin.+)
-  origin:   https://github.com/formal-applied-math/formal-mathfin   (Apache-2.0; LICENSE copied)
-  rev:      9f1c0ab5814f8f4be3863c43c11e9cbebf645cc4 (2026-11-27 00:26:52 -0300)
-  upstream toolchain: leanprover/lean4:v4.35.0, Mathlib e91b128, BrownianMotion 497e5e2
-            (the same brownian-motion revision as vendor/brownian-motion), kolmogorov c20f168
-  date:     2026-11-27 (copied into this repository)
-  contents: the import closure of MathFin/Probability/Brownian/Ito/*.lean (94 modules,
-            ~30k lines: MathFin/Init, Probability/{Analysis,Brownian,Discrete,Gaussian,Jumps,
-            Martingales}); files byte-identical to upstream; the other ~715 MathFin modules
-            (Markets, Pricing, Insurance, Risk, ...) are not copied.
-  in-tree edits: none. Builds unchanged on v4.36.0-rc1 / Mathlib d888143 against our
-            vendor/brownian-motion (one upstream deprecation warning,
-            StochasticIntegralCharacterisation.lean:672 SimpleFunc.coe_add, left verbatim).
-  checked:  #print axioms MathFin.ito_formula_unrestricted and
-            MathFin.ItoFormulaAdapted.tendstoInMeasure_riemannStieltjes_itoIntegral:
-            [propext, Classical.choice, Quot.sound].
-  used by:  nothing. Inspected as a candidate Itô integral for Proposition 5.3;
-            not imported by WeakPathwiseIto/ or any compared theorem. The proved
-            proposition uses the project-local d-dimensional L²_loc integral in
-            Main/IsLocalItoIntegral.lean and the related Main/IsItoIntegral.lean,
-            Main/IsL2ItoIntegral.lean, Main/ItoL2Theory.lean, Main/ItoRiemannSum.lean.
 
 vendor/palomar-policy     (not Lean; editorial policy snapshot)
   origin:   https://github.com/PalomarRegistry/PalomarPolicy
@@ -67,10 +45,10 @@ Linter silence (2026-12-01)
 ---------------------------
 Vendored Lean sources are not edited to clear linter warnings. The package
 lakefile sets `leanOptions = { linter.all = false }` on the `BrownianMotion`
-and `MathFin` lean_libs (see lakefile.toml) so `lake build` does not report
-linter warnings from `vendor/brownian-motion` or `vendor/formal-mathfin`.
+lean_lib (see lakefile.toml) so `lake build` does not report
+linter warnings from `vendor/brownian-motion`.
 This covers unused-variable, unused-tactic, deprecated-name, unused-simp,
-style, and related linters in those trees.
+style, and related linters in that tree.
 
 Minimal tactic edits (2026-12-01)
 ---------------------------------
@@ -106,9 +84,8 @@ deleted from vendor/brownian-motion, together with everything that depended on
 them and four unused modules that could not stand without those proofs. Nothing
 in WeakPathwiseIto/, WeakPathwiseItoComparator/Challenge.lean or
 WeakPathwiseItoComparator/Solution.lean imported the removed declarations
-(confirmed against the WeakPathwiseIto and MathFin BrownianMotion import
-closures before deletion). formal-mathfin had no sorry proofs and was not
-edited. The Lake dependency carleson (.lake/packages/carleson, not a committed
+(confirmed against the WeakPathwiseIto BrownianMotion import
+closure before deletion). The Lake dependency carleson (.lake/packages/carleson, not a committed
 vendor tree) still has unfinished proofs in modules this project does not
 import. The proved theorem ProbabilityTheory.ClassD.doob_meyer in
 DoobMeyer.lean is kept.

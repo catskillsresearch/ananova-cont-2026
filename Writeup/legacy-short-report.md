@@ -157,10 +157,7 @@ own text.
   (`brownian`, `gaussianLimit`). The vendored library is part of the submission and is
   compiled as a lean_lib of this package; the Mathlib-only Challenge does not import it. Polar sets (Definition 2.8) refer to times $t\in(0,T]$
   of this $\Omega$.
-* **Itô integral (Proposition 5.3): custom, documented.** The vendored MathFin integral
-  (`ItoIntegralCLM`, `localItoIntegral`, `predItoIntegral`) integrates scalar integrands
-  against one real Brownian motion, adapted to *that* motion's natural filtration, and needs
-  integrands that are bounded or have (a.s.) continuous paths. The paper's
+* **Itô integral (Proposition 5.3): custom, documented.** The paper's
   $\int_0^t\nabla F(B(s))\cdot dB(s)$ is a $d$-dimensional integral, adapted to the joint
   filtration of $B$, of an integrand $\nabla F(B)$ that for $F \in W^{1,2}_{loc}$ is only
   locally square integrable (not continuous). No vendored definition matches, so

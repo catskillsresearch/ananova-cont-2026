@@ -1,5 +1,5 @@
 name = "WeakPathwiseIto"
-defaultTargets = ["WeakPathwiseIto", "WeakPathwiseItoChallenge", "WeakPathwiseItoSolution", "MathFin"]
+defaultTargets = ["WeakPathwiseIto", "WeakPathwiseItoChallenge", "WeakPathwiseItoSolution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -32,18 +32,6 @@ rev = "c20f168ed693537c78111ffeabc2ab5f384e35d6"
 [[lean_lib]]
 name = "BrownianMotion"
 srcDir = "vendor/brownian-motion"
-# Vendored sources are frozen (see vendor/FROZEN.txt). Silence their linters
-# rather than editing upstream files.
-leanOptions = { linter.all = false }
-
-# formal-mathfin (Apache-2.0): verbatim copy of the import closure of
-# MathFin/Probability/Brownian/Ito at formal-applied-math/formal-mathfin 9f1c0ab
-# (see vendor/FROZEN.txt). Built on the same brownian-motion revision we vendor (497e5e2).
-# Vendored for inspection only; not imported by WeakPathwiseIto or the compared theorems.
-[[lean_lib]]
-name = "MathFin"
-srcDir = "vendor/formal-mathfin"
-globs = ["MathFin.+"]
 # Vendored sources are frozen (see vendor/FROZEN.txt). Silence their linters
 # rather than editing upstream files.
 leanOptions = { linter.all = false }

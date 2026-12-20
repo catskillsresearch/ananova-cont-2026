@@ -31,8 +31,7 @@ project:
     listed theorem depends only on propext, Classical.choice and Quot.sound. The only
     `sorry` proofs in this repository's Lean sources are the intended statement stubs
     in WeakPathwiseItoComparator/Challenge.lean. Unfinished (`sorry`) declarations were
-    removed from vendored BrownianMotion on 2026-12-02 (see vendor/FROZEN.txt); vendored
-    formal-mathfin has no sorry proofs. The Lake dependency carleson still contains
+    removed from vendored BrownianMotion on 2026-12-02 (see vendor/FROZEN.txt). The Lake dependency carleson still contains
     unfinished proofs in modules this project does not import.
   authors:
   - Lars Warren Ericson
@@ -240,7 +239,7 @@ status:
     sources are the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean
     (the comparator Challenge), whose proofs are in WeakPathwiseItoComparator/Solution.lean.
     Unfinished (`sorry`) declarations were removed from vendored BrownianMotion on
-    2026-12-02 (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The
+    2026-12-02 (see vendor/FROZEN.txt). The
     Lake dependency carleson still contains unfinished proofs in modules this project does
     not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. No full copy and no verbatim quotations or excerpts (including the acknowledgement) of arXiv:2608.07365v3 or of any other third-party publication are included in this snapshot. All cited publications are referenced by arXiv identifier, DOI or URL. The writeup's green paper boxes (scripts/writeup_paper_boxes.py, the generated Writeup/*_math.txt files, and WeakPathwiseIto.pdf) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (arXiv:2608.07365v3). Therefore all original Lean code, scripts, and documentation in this snapshot (including scripts/writeup_paper_boxes.py, Writeup/, and WeakPathwiseIto.pdf) are original work licensed under Apache-2.0 (see NOTICE and PROVENANCE.md), while vendored code under vendor/ and Lake dependencies retain their own licenses. The
     informal proof account is the writeup WeakPathwiseIto.pdf (sources in Writeup/), revised

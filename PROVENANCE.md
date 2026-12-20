@@ -60,7 +60,7 @@ from `ClassD.lean`, `Komlos.lean` and `DoobMeyer.lean`. The proved
 `ProbabilityTheory.ClassD.doob_meyer` is kept. None of the removed declarations
 were in the import closure of `WeakPathwiseIto/` or of the compared
 Challenge/Solution theorems. Every removed name is listed in `vendor/FROZEN.txt`.
-Vendored `formal-mathfin` has no sorry proofs. The Lake dependency `carleson`
+The Lake dependency `carleson`
 (not a committed vendor tree) still contains unfinished proofs in modules this
 project does not import.
 
@@ -70,13 +70,8 @@ Apache-2.0, F. van Doorn et al. and contributors) is a Lake git dependency, not 
 `globalMaximalFunction`, `laverage_le_globalMaximalFunction`, `hasStrongType_maximalFunction_one`,
 `CMB_eq_of_one_lt_q`, `measurable_maximalFunction`.
 
-formal-mathfin (an earlier xodarev2026 copy at `c47908e` was never imported and was removed on
-2026-11-27) is vendored again, unchanged, as `vendor/formal-mathfin/` at upstream `9f1c0ab`
-(import closure of `MathFin/Probability/Brownian/Ito`, 94 modules, Apache-2.0; see
-`vendor/FROZEN.txt`), for inspection only. It is not imported by `WeakPathwiseIto/`, by
-`WeakPathwiseItoComparator/`, or by any compared theorem. Its integral is scalar (one real
-Brownian motion) and does not match the paper's d-dimensional L²_loc integral of ∇F(B).
-Proposition 5.4 therefore uses a completed project-local implementation: elementary and L²
+The Itô integral needed for Proposition 5.4 is a d-dimensional L²_loc integral of ∇F(B).
+Proposition 5.4 uses a completed project-local implementation: elementary and L²
 integrals in `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean` and `Main/ItoL2Theory.lean`, and the
 general local Itô integral, localized at `σ_n = inf{t : ∫_0^t |θ|² > n}`, in
 `Stochastic/IsGeneralLocalItoIntegral.lean` and `Stochastic/GeneralLocalIto.lean` (v3 drops v2's
@@ -89,14 +84,15 @@ general local Itô integral, localized at `σ_n = inf{t : ∫_0^t |θ|² > n}`, 
 | Brownian motion predicate in `CanonicalWienerSpace.IsLaw` | Mathlib `ProbabilityTheory.IsBrownianReal` (upstreamed from RemyDegenne/brownian-motion) | imported from Mathlib |
 | Proof of `CanonicalWienerSpace.exists_isLaw` (`Bessel/WienerLawExists.lean`) | `vendor/brownian-motion`: `ProbabilityTheory.brownian`, `gaussianLimit`, `isBrownianReal_brownian`, `continuous_brownian`, `measurable_brownian` | imported unchanged by the library (`Solution.lean`); the Mathlib-only Challenge does not need it |
 | Hardy–Littlewood maximal theorem (`Sobolev/HardyLittlewood.lean`) | Carleson project `Carleson/ToMathlib/HardyLittlewood.lean` @ `f7487cc` | imported unchanged (Lake dependency); our file only bridges the paper's `M_1` to `globalMaximalFunction` |
-| Itô integral used by Proposition 5.4 (complete) | project-local `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean`, `Main/ItoL2Theory.lean`, `Stochastic/IsGeneralLocalItoIntegral.lean`, `Stochastic/GeneralLocalIto.lean`, `Stochastic/ItoLimit.lean` | written for this formalization: a d-dimensional general local Itô integral (localized by the energy clock). No import of `MathFin`. |
-| Vendored formal-mathfin Itô integral | `vendor/formal-mathfin` @ `9f1c0ab`: one-dimensional L² Itô integral (`ItoIntegralCLM`), isometry, continuous modification, Itô formula | vendored unchanged (lean_lib `MathFin`); still a default `lake` target, but not imported anywhere in `WeakPathwiseIto/` or the Challenge/Solution. Inspected and unused, because it is scalar and does not match the paper. |
+| Itô integral used by Proposition 5.4 (complete) | project-local `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean`, `Main/ItoL2Theory.lean`, `Stochastic/IsGeneralLocalItoIntegral.lean`, `Stochastic/GeneralLocalIto.lean`, `Stochastic/ItoLimit.lean` | written for this formalization: a d-dimensional general local Itô integral (localized by the energy clock). |
 
 ## Borrowed unchanged tooling (kept at the path the tooling requires)
 
 These generic Palomar-check scripts resolve the project root as `$(dirname $0)/..`, so they
 must live in `scripts/`; they are byte-for-byte copies of
-`catskillsresearch/xodarev2026` `scripts/` at `0e1f1f3b0739fdf472511da2207599ab11085660`:
+`catskillsresearch/xodarev2026` `scripts/` at `0e1f1f3b0739fdf472511da2207599ab11085660`
+(except that the example dependency name in the docstring of `check_module_name_clash.py`
+was replaced by `SomeDep` on 2026-12-20):
 `check-lean-sources.py`, `check_module_name_clash.py`,
 `compare_challenge_solution_strict.sh`, `compare_challenge_solution_types.sh`,
 `StrictCompare.lean.in`. Also verbatim: `LICENSE` (Apache-2.0 text) and
@@ -106,7 +102,7 @@ must live in `scripts/`; they are byte-for-byte copies of
 
 | File | Derived from |
 |------|--------------|
-| `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | xodarev2026 `0e1f1f3b0739fdf472511da2207599ab11085660` (structure; toolchain and Mathlib pin since moved to the Carleson project's, formal-mathfin dropped, Carleson added; renamed package) |
+| `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | xodarev2026 `0e1f1f3b0739fdf472511da2207599ab11085660` (structure; toolchain and Mathlib pin since moved to the Carleson project's, Carleson added; renamed package) |
 | `scripts/build_holes.py`, `holes.html`, `scripts/serve_holes.sh` | Board design of xodarev2026 `scripts/build_holes.py` / `holes.html` / `scripts/serve_holes.sh` at `0e1f1f3b0739fdf472511da2207599ab11085660` (same goal status rules, file formats and embed marker; code rewritten, no data copied). The subgoal axiom check (`scripts/axioms_check.py`, `holes-axioms.json`) is new in this project |
 | `scripts/gen_challenge.py` | Technique of xodarev2026 `scripts/gen_challenge.py` at `0e1f1f3b0739fdf472511da2207599ab11085660` (per-module `auxLemmasExt` reset); code rewritten: copies only the definitions the compared statements reach, into one Mathlib-only file |
 | `scripts/palomar_preflight.sh` | `catskillsresearch/palomar-preflight` `examples/project-wrapper.sh` at `cd89b1336ad1f189f44dd6facd2634ce8a9a4447`, and lyasoff2016 `scripts/palomar_preflight.sh` at `3376bd2b8c18cab4322ca5b1db46d7fc477eed1a` |

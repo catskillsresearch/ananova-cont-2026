@@ -106,9 +106,6 @@ Vendored and Lake dependencies, with pins, are recorded in
   Carleson, for the existence of Wiener measure;
 - Kolmogorov extension [@gh-kolmogorov], pin `c20f168`, a requirement of
   BrownianMotion;
-- a slice of formal-mathfin [@gh-formal-mathfin], vendored for inspection
-  and *not* used in the proofs (the paper's Itô integral does not match its
-  API; see below);
 - Palomar policy [@gh-palomar-policy], an editorial snapshot only.
 
 The Mathlib-only Challenge in `WeakPathwiseItoComparator/` does not import
@@ -196,9 +193,9 @@ $d$-dimensional Brownian motion from $x$, whose existence is proved from the
 vendored BrownianMotion construction. Polar sets (Definition 2.8) refer to
 times $t\in(0,T]$ of this $\Omega$.
 
-**Itô integrals.** The vendored MathFin integral does not match the paper: it
-is scalar, against one real Brownian motion, and wants bounded or
-path-continuous integrands. We define the standard $d$-dimensional $L^2$
+**Itô integrals.** The paper's Itô integral is $d$-dimensional, against the
+joint filtration of $B$, with an integrand $\nabla F(B)$ that need only be
+locally square integrable. We define the standard $d$-dimensional $L^2$
 integral (`IsL2ItoIntegral`), the $L^2_{\rm loc}$ integral (`IsItoIntegral`)
 [@KS91, §3.2.D; @RY99, IV.2], and, for Proposition 5.4, the general local Itô
 integral of an integrand with $\int_0^T|\theta|^2<\infty$ a.s.
